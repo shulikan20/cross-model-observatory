@@ -1,0 +1,8 @@
+name: m1x-knowledge-vs-identity
+date: 2026-12-11
+seed: 0
+m1_run: runs/2026-12-11_m1-platos-key-v4
+donor_layers: {mid: 0.4, deep: 0.85, chosen: m1_val_choice}
+cross_relation_templates: [P36, P37, P364]
+batch_size: 64
+n_boot: 2000

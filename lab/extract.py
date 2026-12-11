@@ -89,7 +89,9 @@ def load_cache(out_dir: str, which: str = "subj", layers=None):
     with open(os.path.join(out_dir, "meta.json")) as f:
         meta = json.load(f)
     with safe_open(os.path.join(out_dir, "states.safetensors"), framework="numpy") as f:
-        arr = f.get_tensor(which)
-    if layers is not None:
-        arr = arr[list(layers)]
+        if layers is None:
+            arr = f.get_tensor(which)
+        else:  # read only the requested layers
+            sl = f.get_slice(which)
+            arr = np.stack([sl[int(l)] for l in layers])
     return arr, meta
