@@ -8,3 +8,5 @@
 21:59:24 [extract] olmo1b 1344/1658  recall so far 0.001  444s
 22:01:16 [extract] olmo1b: recall 0.001, max|h| 97, 555s
 22:01:51 [extract] qwen3b 64/1658  recall so far 0.016  34s
+22:15:08 [extract] qwen3b 1344/1658  recall so far 0.001  831s
+22:19:00 [extract] qwen3b: recall 0.001, max|h| 334, 1063s
