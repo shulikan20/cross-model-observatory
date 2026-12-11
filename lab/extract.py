@@ -43,7 +43,7 @@ def extract(model_name: str, facts, out_dir: str, batch_size: int = 64, device: 
         i, c = models.subject_last_token(tok, f["prompt"], f["subj_start"], f["subj_end"])
         subj_pos.append(i)
         clean.append(c)
-    lens = [len(tok(f["prompt"])["input_ids"]) for f in facts]
+    lens = [len(models.encode(tok, f["prompt"])) for f in facts]
     order = np.argsort(lens, kind="stable")
     subj = np.zeros((L + 1, n, d), np.float16)
     last = np.zeros((L + 1, n, d), np.float16)

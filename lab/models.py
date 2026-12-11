@@ -63,16 +63,26 @@ def hook_module(model, layer: int):
     return embed_module(model) if layer == 0 else blocks(model)[layer - 1]
 
 
+def prefix_id(tok) -> int:
+    """Document-boundary token placed at position 0 of every prompt (DECISIONS D-012).
+    For all four models this is <|endoftext|>, the token that precedes documents in pretraining."""
+    return tok.bos_token_id if tok.bos_token_id is not None else tok.eos_token_id
+
+
+def encode(tok, prompt: str) -> list[int]:
+    return [prefix_id(tok)] + tok(prompt, add_special_tokens=False)["input_ids"]
+
+
 def subject_last_token(tok, prompt: str, subj_start: int, subj_end: int):
-    """Index (in tok(prompt) with special tokens) of the token containing the last subject character.
+    """Index (in encode(tok, prompt), i.e. after the prefix token) of the token containing the last subject character.
 
     Returns (index, clean) where clean=False if that token extends past the subject end
     (the subject's last token is merged with following text)."""
-    enc = tok(prompt, return_offsets_mapping=True)
+    enc = tok(prompt, return_offsets_mapping=True, add_special_tokens=False)
     last_char = subj_end - 1
     for i, (a, b) in enumerate(enc["offset_mapping"]):
         if a == b:  # special token
             continue
         if a <= last_char < b:
-            return i, b == subj_end
+            return i + 1, b == subj_end
     raise ValueError(f"subject end not found in tokens: {prompt!r}")

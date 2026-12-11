@@ -1,0 +1,8 @@
+name: b1-shared-specific
+date: 2026-12-11
+seed: 0
+m1_run: runs/2026-12-11_m1-platos-key-v3
+method: probes (standardise -> PCA -> logistic), C chosen on val AUROC
+n_pca: 256
+Cs: [0.001, 0.01, 0.1, 1.0]
+n_boot: 2000

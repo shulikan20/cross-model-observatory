@@ -33,7 +33,7 @@ def test_subject_last_token(mt):
     _, tok = mt
     for prompt, s, a, b in _subject_examples():
         i, clean = models.subject_last_token(tok, prompt, a, b)
-        ids = tok(prompt)["input_ids"]
+        ids = models.encode(tok, prompt)
         upto = tok.decode(ids[: i + 1])
         assert upto.rstrip().endswith(s) or not clean, (prompt, upto)
         assert s[-1] in tok.decode(ids[i]), (prompt, tok.decode(ids[i]))
@@ -46,10 +46,11 @@ def test_manual_greedy_matches_generate_and_unpadded(mt):
     mine, _ = greedy(m, ids, mask, 5)
     ref = m.generate(input_ids=ids, attention_mask=mask, max_new_tokens=5, do_sample=False, pad_token_id=tok.pad_token_id)[:, ids.shape[1]:]
     assert torch.equal(mine, ref)
-    for j, p in enumerate(prompts):  # padding must not change the greedy answer's first token
+    for j, p in enumerate(prompts):  # padding may only flip bf16 near-ties
         i1, m1 = encode_batch(tok, [p], "cpu")
-        single, _ = greedy(m, i1, m1, 1)
-        assert single[0, 0] == mine[j, 0]
+        with torch.no_grad():
+            lp = torch.log_softmax(m(input_ids=i1, attention_mask=m1).logits[0, -1].float(), -1)
+        assert lp.max() - lp[mine[j, 0]] < 0.1, (p, (lp.max() - lp[mine[j, 0]]).item())
 
 
 def test_hook_location_and_identity_patch(mt):
@@ -114,3 +115,28 @@ def test_no_patch_when_position_negative(mt):
     with patch_hidden(m, 2, torch.tensor([-1, -1]), torch.zeros(2, m.config.hidden_size)):
         out, _ = greedy(m, ids, mask, 2)
     assert torch.equal(out, base)
+
+
+def test_candidate_logprobs_match_unbatched(mt):
+    from lab.score import candidate_logprobs
+    m, tok = mt
+    prompts = ["The capital of Germany is", "The official language of Finland is", "The capital of Germany is"]
+    cands = ["Berlin", "Finnish", "Munich"]
+    lp = candidate_logprobs(m, tok, prompts, cands)
+    assert lp[0] > lp[2]  # Berlin beats Munich
+    for p, c, v in zip(prompts, cands, lp):
+        ids = torch.tensor([models.encode(tok, p + " " + c)])
+        n_c = len(tok(" " + c, add_special_tokens=False)["input_ids"])
+        with torch.no_grad():
+            l = torch.log_softmax(m(ids).logits.float(), -1)[0]
+        ref = sum(l[ids.shape[1] - n_c - 1 + t, ids[0, ids.shape[1] - n_c + t]].item() for t in range(n_c))
+        assert abs(ref - v) < 0.15, (p, c, ref, v)
+
+
+def test_prefix_token_is_first(mt):
+    m, tok = mt
+    ids, mask = encode_batch(tok, ["Samsung is headquartered in", "The capital of Germany is"], "cpu")
+    first = [row[mk.bool()][0].item() for row, mk in zip(ids, mask)]
+    assert all(f == models.prefix_id(tok) for f in first)
+    i, _ = models.subject_last_token(tok, "Samsung is headquartered in", 0, 7)
+    assert i >= 1

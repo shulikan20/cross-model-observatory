@@ -43,3 +43,10 @@
 17:56:07 [extract] recall rates {'qwen1.5b': 0.30767074651966736, 'smollm1.7b': 0.31598617210128, 'olmo1b': 0.2947771652807624, 'qwen3b': 0.3371017471736896}
 17:56:07 === stage select
 17:56:16 [select] ['P101', 'P159', 'P17', 'P176', 'P178', 'P20', 'P27', 'P36', 'P364', 'P37', 'P495', 'P740', 'P937']
+17:58:45 === stage sweep
+18:03:29 [sweep] self-swap curve qwen1.5b: best L10 0.513 (281s)
+18:25:43 [sweep] smollm1.7b->qwen1.5b: n_train=1409 val=300 best (L20,L16) no_patch=0.000 self_swap=0.453 transfer=0.300 random_rotation=0.017 shuffled_fit=0.030 unmapped=0.020 mean_key=0.023 (1334s)
+18:49:59 [sweep] olmo1b->qwen1.5b: n_train=1390 val=300 best (L14,L16) no_patch=0.000 self_swap=0.430 transfer=0.297 random_rotation=0.027 shuffled_fit=0.020 unmapped=0.017 mean_key=0.013 (1455s)
+19:13:19 [sweep] qwen3b->qwen1.5b: n_train=1521 val=300 best (L20,L9) no_patch=0.000 self_swap=0.537 transfer=0.383 random_rotation=0.020 shuffled_fit=0.030 unmapped=0.023 mean_key=0.027 (1400s)
+19:17:27 [sweep] self-swap curve smollm1.7b: best L11 0.507 (247s)
+19:41:03 [sweep] qwen1.5b->smollm1.7b: n_train=1409 val=300 best (L1,L5) no_patch=0.000 self_swap=0.370 transfer=0.177 random_rotation=0.027 shuffled_fit=0.037 unmapped=0.017 mean_key=0.013 (1416s)

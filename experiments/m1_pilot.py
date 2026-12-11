@@ -6,7 +6,7 @@ from lab.data import counterfact as cf
 A, B = sys.argv[1], sys.argv[2]
 cells = [tuple(map(int, c.split(','))) for c in sys.argv[3:]]
 cfg = yaml.safe_load(open(f'{ROOT}/configs/m1.yaml'))
-ctx = Ctx(cfg, f'{ROOT}/runs/2026-12-11_m1-platos-key-v2', print)
+ctx = Ctx(cfg, f'{ROOT}/runs/2026-12-11_m1-platos-key-v3', print)
 ctx.facts = cf.read_jsonl(f'{ROOT}/data/facts_v2.jsonl')
 model, tok = models.load(B); ctx._cur_meta = ctx.meta(B)
 joint = ctx.joint_ids([A, B]); train = {i for i in joint if ctx.facts[i]['split'] == 'train'}

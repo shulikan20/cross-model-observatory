@@ -5,6 +5,7 @@ import numpy as np
 import torch
 
 from .extract import answer_token_len
+from .models import encode
 from .metrics import matches, normalize
 from .patch import encode_batch, greedy, patch_hidden
 from .data.counterfact import leaks
@@ -42,7 +43,7 @@ def run_patched(model, tok, prompts, subj_pos, vectors, layer, answers, batch_si
     dev = next(model.parameters()).device
     n = len(prompts)
     d = model.config.hidden_size
-    lens = np.array([len(tok(p)["input_ids"]) for p in prompts])
+    lens = np.array([len(encode(tok, p)) for p in prompts])
     order = np.argsort(lens, kind="stable")
     conts = [""] * n
     for bi in range(0, n, batch_size):

@@ -74,3 +74,30 @@ are P37, P17, P364, P178, P495, P937, P159, P27, P20, P101, P36, P740, P176. 1,6
 
 [Res] The pipeline passes the stop criterion. Controls are ≤ 2%, matching the paper's ≤ 2.2%. Self-swap is far
 above them. Transfer is clearly non-zero and depends on the layers. Proceeding to the full sweep.
+
+---
+
+## 2026-12-11 — M1 v2 sweep aborted: attention-sink outlier keys (bug found and fixed)
+
+[Obs] The v2 sweep finished 4 of 12 pairs (val only). Three pairs into qwen1.5b looked normal (transfer
+30/30/38%, self-swap 45/43/54%, controls ≤ 3%). But qwen1.5b → smollm1.7b chose donor layer 1: layer 1 gave 12–18%
+transfer, while every donor layer from 2 to 21 gave ≤ 9%.
+
+[Obs] Cause, found by checking norms. Qwen2.5 and SmolLM2 add no BOS token. For subject-first templates with a
+one-token subject ("Samsung is headquartered in"), the subject's last token is at sequence position 0. That
+position becomes the attention sink: from layer 2 on, qwen1.5b has state norm ≈ 11,000 there, against a median ≈ 50.
+SmolLM2 also has rare-token "secondary sinks" ("VP9", "Final Fantasy V"). Counts of keys above 5× the layer median
+norm: qwen1.5b 22, smollm 43, qwen3b 30, olmo 0. These few rows dominate the centred Procrustes SVD and the
+Frobenius spread scale s, so the fitted maps were corrupted for any pair involving Qwen or SmolLM2. Layer 1 has no
+sinks yet, which explains why it looked like the best donor layer.
+
+[Res] Fix (D-012), defined without looking at transfer numbers:
+- Every prompt for every model starts with the model's document-boundary token `<|endoftext|>`. This matches
+  pretraining, where documents follow that separator, and means no subject can sit at position 0.
+- Facts whose key norm exceeds 5× the layer median at any layer 1..L-1 in any model are excluded.
+
+Unit test added: the prefix token is at position 0 and the subject index is ≥ 1. All v2 sweep results are
+discarded. Re-extract and re-sweep as v3. Note that no test data had been looked at.
+
+[Obs] Side finding: in bf16, padding can flip greedy near-ties (log-prob gap < 0.1). The test was relaxed to
+assert that, rather than exact equality.

@@ -41,8 +41,16 @@ def patch_hidden(model, layer: int, positions, vectors):
 
 
 def encode_batch(tok, prompts, device):
-    enc = tok(prompts, return_tensors="pt", padding=True)
-    return enc["input_ids"].to(device), enc["attention_mask"].to(device)
+    """Left-padded batch of models.encode(prompt) (prefix token + prompt tokens)."""
+    from .models import encode
+    seqs = [encode(tok, p) for p in prompts]
+    T = max(len(s) for s in seqs)
+    ids = torch.full((len(seqs), T), tok.pad_token_id, dtype=torch.long)
+    mask = torch.zeros((len(seqs), T), dtype=torch.long)
+    for i, s in enumerate(seqs):
+        ids[i, T - len(s):] = torch.tensor(s)
+        mask[i, T - len(s):] = 1
+    return ids.to(device), mask.to(device)
 
 
 @torch.no_grad()

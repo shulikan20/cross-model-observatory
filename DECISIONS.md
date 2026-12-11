@@ -70,3 +70,11 @@ non-entity continuation, such as a year. Changes:
 - Selection requires ≥ 20 all-model recalled facts.
 
 This was decided on recall only, which is a filter and not the measured outcome. It was done before any patching.
+
+## D-012 (2026-12-11) Document-boundary prefix token + outlier-key exclusion
+Cause: position-0 subject tokens become attention sinks with norms ~200× the median, which corrupts the map fit
+(FINDINGS "v2 sweep aborted"). Fix:
+- All prompts become `<|endoftext|>` + prompt (`lab.models.encode`).
+- Facts with any key norm > 5× the layer median (layers 1..L-1, any model) are excluded from map fitting and
+  swaps (`selection.json: outlier_ids`).
+- The cache directory name now includes `prompt_format` so stale caches cannot be reused.

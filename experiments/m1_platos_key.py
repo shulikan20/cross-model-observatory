@@ -40,7 +40,7 @@ class Ctx:
         return os.path.join(self.run_dir, *p)
 
     def cache_dir(self, model):
-        return os.path.join(ROOT, "cache", self.cfg["dataset"]["facts_sha256"][:12], model)
+        return cache_dir(self.cfg, model)
 
     def meta(self, model):
         if model not in self._meta:
@@ -64,11 +64,21 @@ class Ctx:
             return json.load(f)
 
     def joint_ids(self, model_list):
-        sel = set(self.selected()["relations"])
+        s = self.selected()
+        sel, bad = set(s["relations"]), set(s["outlier_ids"])
         ok = np.ones(len(self.facts), bool)
         for m in model_list:
             ok &= self.recall(m)
-        return {f["id"] for f in self.facts if ok[f["id"]] and f["relation"] in sel}
+        return {f["id"] for f in self.facts if ok[f["id"]] and f["relation"] in sel and f["id"] not in bad}
+
+
+def cache_dir(cfg, model):
+    return os.path.join(ROOT, "cache", cfg["dataset"]["facts_sha256"][:12] + "_" + cfg["extract"]["prompt_format"], model)
+
+
+def excluded_ids(run_dir):
+    with open(os.path.join(run_dir, "selection.json")) as f:
+        return set(json.load(f)["outlier_ids"])
 
 
 def layer_grid(L, step, max_frac):
@@ -159,9 +169,25 @@ def stage_select(ctx):
     if os.path.exists(ctx.path("selection.json")):
         return
     ms = ctx.cfg["models"]
+    # outlier keys (attention-sink-like massive activations, D-012): norm > k x layer median at any layer 1..L-1
+    k_out = ctx.cfg["dataset"]["outlier_norm_ratio"]
+    bad = set()
+    outlier_counts = {}
+    for m in ms:
+        S, _ = load_cache(ctx.cache_dir(m), "subj")
+        L = S.shape[0] - 1
+        cnt = 0
+        for l in range(1, L):
+            n = np.linalg.norm(S[l].astype(np.float32), axis=1)
+            ids = set(np.where(n > k_out * np.median(n))[0].tolist())
+            cnt = max(cnt, len(ids))
+            bad |= ids
+        outlier_counts[m] = cnt
+        del S
     ok = np.ones(len(ctx.facts), bool)
     for m in ms:
         ok &= ctx.recall(m)
+    ok[list(bad)] = False
     per_rel = {}
     for f in ctx.facts:
         r = per_rel.setdefault(f["relation"], dict(n=0, all_recall=0, **{m: 0 for m in ms}))
@@ -173,9 +199,10 @@ def stage_select(ctx):
     mn = ctx.cfg["dataset"].get("min_all_recall", 0)
     chosen = sorted([r for r in ranked if per_rel[r]["all_recall"] >= mn][: ctx.cfg["dataset"]["n_relations"]])
     clean = {m: float(np.mean(ctx.meta(m)["subj_clean"])) for m in ms}
-    dump(dict(relations=chosen, per_relation=per_rel, ranked=ranked, subj_token_clean_frac=clean),
+    dump(dict(relations=chosen, per_relation=per_rel, ranked=ranked, subj_token_clean_frac=clean,
+              outlier_ids=sorted(bad), outlier_max_per_layer=outlier_counts),
          ctx.path("selection.json"))
-    ctx.log(f"[select] {chosen}")
+    ctx.log(f"[select] {chosen}; excluded {len(bad)} outlier-key facts {outlier_counts}")
 
 
 def stage_sweep(ctx):
