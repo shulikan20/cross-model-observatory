@@ -1,0 +1,4 @@
+23:29:34 [extract] qwen1.5b 64/1659  recall so far 0.047  14s
+23:36:24 [extract] qwen1.5b 1344/1659  recall so far 0.004  424s
+23:37:58 [extract] qwen1.5b: recall 0.004, max|h| 235, 518s
+23:38:27 [extract] smollm1.7b 64/1659  recall so far 0.047  28s
