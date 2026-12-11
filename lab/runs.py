@@ -1,0 +1,65 @@
+"""Run directories: config, git commit, pip freeze, logging."""
+from __future__ import annotations
+
+import datetime
+import json
+import os
+import subprocess
+import sys
+
+import yaml
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+
+def git_commit() -> str:
+    try:
+        h = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True).strip()
+        return h + ("-dirty" if dirty else "")
+    except Exception:
+        return "unknown"
+
+
+def make_run_dir(cfg: dict, run_dir: str | None = None) -> str:
+    if run_dir is None:
+        date = cfg.get("date") or datetime.date.today().isoformat()
+        run_dir = os.path.join(ROOT, "runs", f"{date}_{cfg['name']}")
+    os.makedirs(os.path.join(run_dir, "plots"), exist_ok=True)
+    with open(os.path.join(run_dir, "config.yaml"), "w") as f:
+        yaml.safe_dump(cfg, f, sort_keys=False)
+    with open(os.path.join(run_dir, "git_commit.txt"), "a") as f:
+        f.write(f"{datetime.datetime.now().isoformat(timespec='seconds')} {git_commit()} argv={' '.join(sys.argv)}\n")
+    freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout
+    with open(os.path.join(run_dir, "pip_freeze.txt"), "w") as f:
+        f.write(freeze)
+    return run_dir
+
+
+class Logger:
+    def __init__(self, path):
+        self.path = path
+
+    def __call__(self, *msg):
+        line = f"{datetime.datetime.now().strftime('%H:%M:%S')} " + " ".join(str(m) for m in msg)
+        print(line, flush=True)
+        with open(self.path, "a") as f:
+            f.write(line + "\n")
+
+
+def dump(obj, path):
+    with open(path, "w") as f:
+        json.dump(obj, f, indent=1, default=_default)
+
+
+def _default(o):
+    import numpy as np
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, (np.floating,)):
+        return float(o)
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    if isinstance(o, (np.bool_,)):
+        return bool(o)
+    raise TypeError(type(o))

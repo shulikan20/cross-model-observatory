@@ -1,0 +1,61 @@
+# DECISIONS
+
+Each non-obvious choice, with its reason. Newest at the bottom. IDs are stable.
+
+## D-001 (2026-12-11) Compute: this container's CPU, not the MacBook
+The session runs in a Linux container (4 Xeon cores with bf16 support, 15 GB RAM, no GPU), not on the M3 Pro.
+Code is device-agnostic (`lab.models.default_device()` picks mps > cuda > cpu). Measured throughput on CPU in
+bf16: OLMo-2-1B ≈ 50 prompts/s and Qwen2.5-3B ≈ 19 prompts/s (batch 64–256, ~9 tokens, 4 new tokens). bf16
+was 4× faster than fp32 on this CPU, so bf16 is used everywhere, matching the lab spec.
+
+## D-002 (2026-12-11) Layer index convention
+`layer l` = `output_hidden_states[l]`: l=0 is the embedding output, l=1..L the residual stream after block l-1.
+Tested: for l<L, hidden_states[l] equals the forward-hook output of that module exactly. hidden_states[L] is
+after the final norm in transformers 5.x, so layer L is never patched. Sweeps run over 1..0.8L.
+
+## D-003 (2026-12-11) Patch only in the prefill pass
+The hook overwrites one position at one layer only when seq_len > 1. Decoding then continues from the patched KV
+cache. This is "swap a single hidden state". A unit test checks that earlier positions and layers are untouched.
+
+## D-004 (2026-12-11) One canonical template per relation
+CounterFact gives each record one of several templates, chosen at random. If S and S' had different templates,
+the key for S' would come from a different context than the S prompt it is inserted into. That confound is not in
+the paper's description ("The capital of Germany is"). So each relation gets one template, picked by hand from
+CounterFact's own set before any model was run (`lab/data/counterfact.py: CANONICAL_TEMPLATES`). The rule was to
+pick an unambiguous phrasing that ends right before the answer. No model behaviour was looked at.
+
+## D-005 (2026-12-11) Filters
+- Dedup by (relation, subject).
+- Leak filter: drop a fact if its answer string occurs in its prompt (2,016 dropped, e.g. "Apple A5 → Apple").
+- Diversity filter: drop a relation if its top answer covers >35% of facts or it has <15 distinct answers. This
+  dropped 13 of 34 relations. Low-diversity relations let a broken key hit the donor's answer by chance.
+- Swaps additionally require: same relation, different normalised answer, different subject, and the S' answer
+  must not occur in the S prompt.
+- Relation selection: of the 21 eligible relations, keep the 16 with the most facts that all four models recall.
+  This uses only the recall pass, never transfer.
+
+## D-006 (2026-12-11) Recall and success rule
+Greedy decoding for (answer tokens + 2) new tokens, capped at 12. A hit is when the normalised continuation, with
+one leading article optionally stripped, starts with the normalised answer at a word boundary (`lab.metrics.matches`,
+unit-tested). The same rule is used for recall, transfer and every control.
+
+## D-007 (2026-12-11) Scale for semi-orthogonal maps
+The post's formula for s is garbled in extraction. Its stated intent is to "roughly match the recipient's overall
+spread". I use s = ||X̃_B||_F / ||X̃_A Rᵀ||_F. This equals ||X̃_B||/||X̃_A|| when d_A ≤ d_B. When d_A > d_B, it
+corrects for the norm R discards. The least-squares scale is reported as a secondary condition.
+
+## D-008 (2026-12-11) Controls, all at the chosen layers with the same swap list
+- random_rotation: Haar (semi-)orthogonal R, same centring and spread scale.
+- shuffled_fit: Procrustes fit on donor rows permuted relative to recipient rows.
+- unmapped: identity (pad/truncate) instead of R, same centring and scale.
+- mean_key: the recipient's train-mean key. This removes subject identity and measures the answer-prior fallback.
+- no_patch: the rate of the S' answer without intervention.
+
+## D-009 (2026-12-11) Layer search
+Coarse grid over layers 1..⌊0.8L⌋ with steps qwen1.5b 2, smollm 2, olmo 1, qwen3b 3, on 300 validation swaps.
+Then every unevaluated cell within ±2 of the best is added. The chosen cell is the val-argmax. Self-swap is
+reported at the chosen recipient layer (the paper's convention), and also at the recipient's own best self-swap
+layer, which is chosen on val.
+
+## D-010 (2026-12-11) Splits
+60/20/20 by normalised subject string, across all relations, seed 0. A subject never crosses splits.
