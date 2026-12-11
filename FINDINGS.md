@@ -186,3 +186,20 @@ pairs.
 2. Leak target changed. The pre-registered metric used CounterFact X-answers, which exist for only 5/449 items. The new target is the donor's own greedy first word on the X prompt for S′, dropped when it equals the Y-answer. It is reported for every both-recall condition, so the same_* conditions give the base rate.
 
 Both are additions; the pre-registered conditions and layer rules are unchanged.
+
+## 2026-12-11 23:30 — M1-X val debug rerun with the amended controls (same pair, val)
+
+**Observation (val, smollm1.7b → qwen1.5b).**
+- Donor-only `self_same` (the recipient's own state for S′, a fact it does not recall) = 0.140. Donor transfer: deep 0.296, mid 0.196.
+- So roughly half of the donor-only deep effect is reachable from the recipient's own state. The rest needs the donor state.
+- Leak of the donor's X-prompt first word (n=449):
+  - cross conditions: 0.065–0.071;
+  - same conditions: 0.062–0.071;
+  - self_cross / self_same: 0.062 / 0.069;
+  - controls: 0.013–0.027.
+- So there is no leak of the X-attribute above the base rate set by the same-relation states.
+- Other numbers are identical to the first debug run (same seeds), as expected.
+
+**Hypothesis (to be tested on test):** the subject-token state at these layers carries mainly subject identity, which the recipient decodes under its own relation context. A donor-specific component exists on donor-only facts: transfer 0.30 vs recipient self 0.14.
+
+Code is now frozen for the test run.
