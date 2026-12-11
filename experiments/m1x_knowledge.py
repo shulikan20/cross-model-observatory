@@ -57,6 +57,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/m1x.yaml")
     ap.add_argument("--pairs", default=None, help="comma list donor__recipient (debug)")
+    ap.add_argument("--extract-only", action="store_true", help="only build the cross-prompt caches")
     ap.add_argument("--split", default="test", help="'val' for a debug run that leaves test untouched")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(args.config))
@@ -87,6 +88,8 @@ def main():
     xcache = lambda m: os.path.join(ROOT, "cache", "m1x", m1cfg["dataset"]["facts_sha256"][:12] + "_" + args.split, m)  # noqa: E731
     for m in ms:
         extract(m, xf, xcache(m), batch_size=64, log=log)
+    if args.extract_only:
+        return
     xrow = {x["id"]: k for k, x in enumerate(xf)}
     xmeta = {m: json.load(open(os.path.join(xcache(m), "meta.json"))) for m in ms}
 
