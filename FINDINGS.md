@@ -116,3 +116,46 @@ not form normally. [Hyp] A leading `<|endoftext|>` is out of distribution for Qw
 [Res] Prefix abandoned (D-012b). The native prompt format is restored for all models. The attention-sink
 contamination is removed by exclusion instead: facts whose subject token is at position 0 in any model, and keys
 above 5× the layer-median norm. The v3 sweep was stopped before any pair finished. Re-extracting as v4.
+
+---
+
+## 2026-12-11 — M1-X pre-registration: do deep donor states carry retrieved knowledge or only subject identity?
+
+**Motivation.** [Obs] In v4 validation the chosen donor layers are deep: smollm 21/24 and olmo 14/16 into qwen1.5b.
+A deep subject state could transfer because it identifies the subject, which the recipient then looks up itself.
+Or it could carry the donor's already-retrieved attribute.
+
+**Design** (`experiments/m1x_knowledge.py`; test split; run once after the M1 test stage). Donor layers are fixed
+by rule, not by search: mid = round(0.4·L_A), deep = round(0.85·L_A), plus the M1-chosen ℓA for reference. The
+recipient layer is M1's chosen ℓB. Each map is refit per donor layer on train facts both models recall. 12 ordered
+pairs.
+
+(1) **Donor-only facts.**
+- Source fact S′: the donor recalls it, the recipient does not.
+- Target prompt S: same relation, recipient recalls it, different answer.
+- Success: the recipient outputs S′'s answer.
+- Conditions: transfer_mid, transfer_deep, transfer_chosen, random rotation (deep), mean key.
+- Reference: the same conditions on standard swaps where both models recall S′.
+
+(2) **Cross-relation states.**
+- Source: the donor's state for subject S′ taken from a prompt of a different relation X that has context before
+  the subject. X is one of "The capital of {}", "The official language of {}", "The original language of {}",
+  chosen by a fixed rule ≠ Y.
+- This state is planted into the recipient's relation-Y prompt about S (same Y as S′'s fact, both models recall S′).
+- Success: the recipient outputs S′'s Y-answer.
+- Compared with the standard same-relation state (from S′'s Y prompt), at mid and deep donor layers.
+- Reference: the recipient's own cross-relation state (self-swap with X context).
+- Secondary: on the few subjects whose X-fact is also in the data, how often the recipient outputs the X-answer
+  instead (leakage of retrieved X content).
+
+**Predictions.**
+- P1. Transfer on donor-only facts is clearly above controls but far below both-recall transfer.
+  Deep: 5–15%. Mid: 2–8%. deep > mid.
+- P2. Cross/same-relation ratio ≥ 0.8 at mid layers. At deep layers it is lower, 0.5–0.9, because deep subject
+  states that have seen the relation-X prefix partly encode X-specific retrieval.
+- P3. Recipient self-swap with cross-relation states shows the same mid/deep pattern.
+
+**What would count as failure.**
+- P1 fails if deep donor-only transfer is ≤ the best control, which would mean identity only. It also fails if
+  deep transfer is ≥ 30%, which would mean the full answer is carried.
+- P2 fails if the deep cross ratio is ≥ 0.9 (no relation-specific content) or < 0.5.
