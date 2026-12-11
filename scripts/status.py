@@ -1,7 +1,7 @@
 """One-line progress summary of the M1 run: stage, % done, ETA, liveness."""
 import numpy as np
 import glob, os, re, subprocess, sys, time, datetime
-RUN = sys.argv[1] if len(sys.argv) > 1 else "runs/2026-12-11_m1-platos-key-v3"
+RUN = sys.argv[1] if len(sys.argv) > 1 else "runs/2026-12-11_m1-platos-key-v4"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 run = os.path.join(ROOT, RUN)
 log = os.path.join(run, "log.txt")

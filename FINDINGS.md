@@ -101,3 +101,18 @@ discarded. Re-extract and re-sweep as v3. Note that no test data had been looked
 
 [Obs] Side finding: in bf16, padding can flip greedy near-ties (log-prob gap < 0.1). The test was relaxed to
 assert that, rather than exact equality.
+
+---
+
+## 2026-12-11 — M1 v3 aborted: the `<|endoftext|>` prefix breaks Qwen2.5-3B
+
+[Obs] With the D-012 prefix, recall changed as follows: qwen1.5b 30.8 → 33.3%, smollm 31.6 → 31.0%,
+olmo 29.5 → 33.6%, but qwen3b 33.7 → 14.9%. qwen3b continuations degenerate ("by by by", "the city of" repeated).
+The same happens unpadded and in fp32, so it is model behaviour and not numerics.
+
+[Obs] With the prefix, qwen3b's position-0 norm at layer 5 is 566, against 4,191 without it. The usual sink does
+not form normally. [Hyp] A leading `<|endoftext|>` is out of distribution for Qwen2.5-3B.
+
+[Res] Prefix abandoned (D-012b). The native prompt format is restored for all models. The attention-sink
+contamination is removed by exclusion instead: facts whose subject token is at position 0 in any model, and keys
+above 5× the layer-median norm. The v3 sweep was stopped before any pair finished. Re-extracting as v4.

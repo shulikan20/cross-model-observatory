@@ -115,7 +115,7 @@ def main():
             S_A = load_cache(m1cache(A), "subj", layers=[lA])[0][0].astype(np.float64)
             S_B = load_cache(m1cache(B), "subj", layers=[lB])[0][0].astype(np.float64)
             in_sel = np.array([f["relation"] in sel for f in facts])
-    in_sel[list(excluded_ids(m1))] = False
+            in_sel[list(excluded_ids(m1))] = False
             split = np.array([f["split"] for f in facts])
             tr = np.where(recA & recB & in_sel & (split == "train"))[0]
             mp = align.fit_procrustes(S_A[tr], S_B[tr])

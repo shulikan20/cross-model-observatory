@@ -30,7 +30,6 @@ from collections import Counter
 
 import numpy as np
 import yaml
-from sklearn.metrics import roc_auc_score
 
 from lab import align, models
 from lab.data import counterfact as cf

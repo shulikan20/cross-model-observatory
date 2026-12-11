@@ -1,0 +1,46 @@
+19:45:20 [data] 10703 facts, sha 3a4d0ea506bf
+19:45:21 === stage extract
+19:45:38 [extract] qwen1.5b 64/10703  recall so far 0.578  13s
+19:46:17 [extract] qwen1.5b 1344/10703  recall so far 0.357  53s
+19:46:53 [extract] qwen1.5b 2624/10703  recall so far 0.332  89s
+19:47:30 [extract] qwen1.5b 3904/10703  recall so far 0.316  125s
+19:48:06 [extract] qwen1.5b 5184/10703  recall so far 0.312  162s
+19:48:47 [extract] qwen1.5b 6464/10703  recall so far 0.305  202s
+19:49:27 [extract] qwen1.5b 7744/10703  recall so far 0.308  243s
+19:50:07 [extract] qwen1.5b 9024/10703  recall so far 0.312  283s
+19:50:52 [extract] qwen1.5b 10304/10703  recall so far 0.325  328s
+19:51:10 [extract] qwen1.5b: recall 0.333, max|h| 242, 346s
+19:51:15 [extract] smollm1.7b 64/10703  recall so far 0.469  4s
+19:51:57 [extract] smollm1.7b 1344/10703  recall so far 0.332  46s
+19:52:37 [extract] smollm1.7b 2624/10703  recall so far 0.298  86s
+19:53:26 [extract] smollm1.7b 3904/10703  recall so far 0.290  135s
+19:54:09 [extract] smollm1.7b 5184/10703  recall so far 0.281  178s
+19:54:51 [extract] smollm1.7b 6464/10703  recall so far 0.274  220s
+19:55:36 [extract] smollm1.7b 7744/10703  recall so far 0.277  265s
+19:56:25 [extract] smollm1.7b 9024/10703  recall so far 0.285  313s
+19:57:19 [extract] smollm1.7b 10304/10703  recall so far 0.300  367s
+19:57:42 [extract] smollm1.7b: recall 0.310, max|h| 27776, 391s
+19:57:49 [extract] olmo1b 64/10703  recall so far 0.562  1s
+19:58:14 [extract] olmo1b 1344/10703  recall so far 0.357  26s
+19:58:39 [extract] olmo1b 2624/10703  recall so far 0.324  51s
+19:59:03 [extract] olmo1b 3904/10703  recall so far 0.309  75s
+19:59:29 [extract] olmo1b 5184/10703  recall so far 0.308  101s
+19:59:57 [extract] olmo1b 6464/10703  recall so far 0.304  129s
+20:00:30 [extract] olmo1b 7744/10703  recall so far 0.311  162s
+20:01:01 [extract] olmo1b 9024/10703  recall so far 0.317  193s
+20:01:33 [extract] olmo1b 10304/10703  recall so far 0.329  226s
+20:01:48 [extract] olmo1b: recall 0.336, max|h| 111, 240s
+20:01:55 [extract] qwen3b 64/10703  recall so far 0.281  6s
+20:02:48 [extract] qwen3b 1344/10703  recall so far 0.225  59s
+20:03:44 [extract] qwen3b 2624/10703  recall so far 0.179  115s
+20:04:46 [extract] qwen3b 3904/10703  recall so far 0.157  177s
+20:05:59 [extract] qwen3b 5184/10703  recall so far 0.146  250s
+20:07:06 [extract] qwen3b 6464/10703  recall so far 0.142  317s
+20:08:12 [extract] qwen3b 7744/10703  recall so far 0.141  383s
+20:09:21 [extract] qwen3b 9024/10703  recall so far 0.142  452s
+20:10:38 [extract] qwen3b 10304/10703  recall so far 0.146  529s
+20:11:09 [extract] qwen3b: recall 0.149, max|h| 580, 560s
+20:11:09 [extract] recall rates {'qwen1.5b': 0.33261702326450526, 'smollm1.7b': 0.31000654022236757, 'olmo1b': 0.3364477249369336, 'qwen3b': 0.1486499112398393}
+20:11:09 === stage select
+20:11:31 [select] ['P101', 'P159', 'P17', 'P176', 'P178', 'P20', 'P27', 'P36', 'P37', 'P495', 'P937']; excluded 54 outlier-key facts {'qwen1.5b': 0, 'smollm1.7b': 35, 'olmo1b': 0, 'qwen3b': 22}
+20:11:31 === stage sweep

@@ -64,25 +64,26 @@ def hook_module(model, layer: int):
 
 
 def prefix_id(tok) -> int:
-    """Document-boundary token placed at position 0 of every prompt (DECISIONS D-012).
-    For all four models this is <|endoftext|>, the token that precedes documents in pretraining."""
+    """Document-boundary token (<|endoftext|> for all four models). Not prepended to prompts:
+    Qwen2.5-3B degenerates with it (FINDINGS 2026-12-11, D-012b). Kept for corpus chunking."""
     return tok.bos_token_id if tok.bos_token_id is not None else tok.eos_token_id
 
 
 def encode(tok, prompt: str) -> list[int]:
-    return [prefix_id(tok)] + tok(prompt, add_special_tokens=False)["input_ids"]
+    """Native prompt format: the tokenizer's own special-token convention (none of the four adds a BOS)."""
+    return tok(prompt)["input_ids"]
 
 
 def subject_last_token(tok, prompt: str, subj_start: int, subj_end: int):
-    """Index (in encode(tok, prompt), i.e. after the prefix token) of the token containing the last subject character.
+    """Index (in encode(tok, prompt)) of the token containing the last subject character.
 
     Returns (index, clean) where clean=False if that token extends past the subject end
     (the subject's last token is merged with following text)."""
-    enc = tok(prompt, return_offsets_mapping=True, add_special_tokens=False)
+    enc = tok(prompt, return_offsets_mapping=True)
     last_char = subj_end - 1
     for i, (a, b) in enumerate(enc["offset_mapping"]):
         if a == b:  # special token
             continue
         if a <= last_char < b:
-            return i + 1, b == subj_end
+            return i, b == subj_end
     raise ValueError(f"subject end not found in tokens: {prompt!r}")

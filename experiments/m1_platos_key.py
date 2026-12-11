@@ -184,6 +184,10 @@ def stage_select(ctx):
             bad |= ids
         outlier_counts[m] = cnt
         del S
+    pos0 = set()
+    for m in ms:  # subject at sequence position 0 = attention sink in models without BOS (D-012b)
+        pos0 |= {i for i, p in enumerate(ctx.meta(m)["subj_pos"]) if p == 0}
+    bad |= pos0
     ok = np.ones(len(ctx.facts), bool)
     for m in ms:
         ok &= ctx.recall(m)
@@ -200,7 +204,7 @@ def stage_select(ctx):
     chosen = sorted([r for r in ranked if per_rel[r]["all_recall"] >= mn][: ctx.cfg["dataset"]["n_relations"]])
     clean = {m: float(np.mean(ctx.meta(m)["subj_clean"])) for m in ms}
     dump(dict(relations=chosen, per_relation=per_rel, ranked=ranked, subj_token_clean_frac=clean,
-              outlier_ids=sorted(bad), outlier_max_per_layer=outlier_counts),
+              outlier_ids=sorted(bad), outlier_max_per_layer=outlier_counts, n_subject_at_pos0=len(pos0)),
          ctx.path("selection.json"))
     ctx.log(f"[select] {chosen}; excluded {len(bad)} outlier-key facts {outlier_counts}")
 

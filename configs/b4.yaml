@@ -1,7 +1,7 @@
 name: b4-latent-vs-text
 date: 2026-12-11
 seed: 0
-m1_run: runs/2026-12-11_m1-platos-key-v3
+m1_run: runs/2026-12-11_m1-platos-key-v4
 ks: [8, 32, 128, 512]
 qs: [2, 4, 8, null]
 n_harm: 150

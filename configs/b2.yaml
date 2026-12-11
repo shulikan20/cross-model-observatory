@@ -1,7 +1,7 @@
 name: b2-pool-repair
 date: 2026-12-11
 seed: 0
-m1_run: runs/2026-12-11_m1-platos-key-v3
+m1_run: runs/2026-12-11_m1-platos-key-v4
 method: mean of Procrustes-mapped donor subject states patched into recipient's own prompt
 batch_size: 64
 n_candidates: 30

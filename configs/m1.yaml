@@ -1,4 +1,4 @@
-name: m1-platos-key-v3
+name: m1-platos-key-v4
 date: 2026-12-11
 seed: 0
 models: [qwen1.5b, smollm1.7b, olmo1b, qwen3b]
@@ -24,7 +24,7 @@ token: subject_last
 method: procrustes_centred_spread_scale
 extract:
   batch_size: 64
-  prompt_format: eot-prefix
+  prompt_format: native
 patch_batch_size: 64
 sweep:
   max_val_swaps: 300

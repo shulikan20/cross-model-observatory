@@ -133,10 +133,9 @@ def test_candidate_logprobs_match_unbatched(mt):
         assert abs(ref - v) < 0.15, (p, c, ref, v)
 
 
-def test_prefix_token_is_first(mt):
+def test_encode_is_native_and_batch_consistent(mt):
     m, tok = mt
-    ids, mask = encode_batch(tok, ["Samsung is headquartered in", "The capital of Germany is"], "cpu")
-    first = [row[mk.bool()][0].item() for row, mk in zip(ids, mask)]
-    assert all(f == models.prefix_id(tok) for f in first)
-    i, _ = models.subject_last_token(tok, "Samsung is headquartered in", 0, 7)
-    assert i >= 1
+    ps = ["Samsung is headquartered in", "The capital of Germany is"]
+    ids, mask = encode_batch(tok, ps, "cpu")
+    for row, mk, p in zip(ids, mask, ps):
+        assert row[mk.bool()].tolist() == tok(p)["input_ids"] == models.encode(tok, p)

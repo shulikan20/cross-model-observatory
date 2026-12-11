@@ -78,3 +78,13 @@ Cause: position-0 subject tokens become attention sinks with norms ~200× the me
 - Facts with any key norm > 5× the layer median (layers 1..L-1, any model) are excluded from map fitting and
   swaps (`selection.json: outlier_ids`).
 - The cache directory name now includes `prompt_format` so stale caches cannot be reused.
+
+## D-013 (2026-12-11) pyarrow added
+Used only to read the wikitext-103 validation parquet (HF dataset Salesforce/wikitext, revision pinned in
+configs/b5.yaml), which is the general-text corpus for the draft-head experiment. It is a standard, widely used
+data library. `datasets` is not used.
+
+## D-012b (2026-12-11) Revision of D-012: native prompts + exclusion
+The `<|endoftext|>` prefix degraded Qwen2.5-3B (recall 33.7 → 14.9%, degenerate text), so it was removed.
+Contaminated keys are handled by excluding facts with the subject at position 0 in any model, plus keys above
+5× the layer-median norm (any model, any layer 1..L-1). The cache key is `prompt_format: native`.
