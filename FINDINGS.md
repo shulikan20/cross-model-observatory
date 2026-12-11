@@ -159,3 +159,30 @@ pairs.
 - P1 fails if deep donor-only transfer is ≤ the best control, which would mean identity only. It also fails if
   deep transfer is ≥ 30%, which would mean the full answer is carried.
 - P2 fails if the deep cross ratio is ≥ 0.9 (no relation-specific content) or < 0.5.
+
+## 2026-12-11 23:00 — M1-X val debug (smollm1.7b → qwen1.5b), and design amendment before test
+
+**Observation (val only, one pair; not the pre-registered test).** Donor layers: mid 10, deep 20, chosen 21. Recipient layer 7.
+
+| set | condition | acc | 95% CI |
+|---|---|---|---|
+| donor-only (n=179) | same_mid | 0.196 | 0.140–0.256 |
+| | same_deep | 0.296 | 0.229–0.369 |
+| | same_chosen | 0.285 | 0.217–0.357 |
+| | ctrl_random_deep | 0.022 | 0.005–0.046 |
+| | ctrl_mean_key | 0.011 | 0.000–0.029 |
+| both-recall (n=449) | same_mid / cross_mid | 0.347 / 0.339 | |
+| | same_deep / cross_deep | 0.432 / 0.405 | |
+| | same_chosen / cross_chosen | 0.434 / 0.452 | |
+| | self_same / self_cross | 0.506 / 0.499 | |
+| | ctrls | 0.033 | |
+
+- Controls are near chance. same_chosen (0.434) matches the M1 sweep val transfer for this pair (0.450), so the pipeline is consistent.
+- Donor-only transfer at the deep layer (0.30) is above the pre-registered P1 range (5–15%). If test agrees, P1's range fails, though its ordering (deep > mid) holds.
+- The cross/same ratio is about 1 at all three donor layers (0.98 mid, 0.94 deep, 1.04 chosen). P2 predicted 0.5–0.9 at deep.
+
+**Design amendment (made after seeing val only; test untouched).**
+1. Added `donor_only/self_same`: the recipient's own subject state for S′, a fact it fails to recall. The reason: a donor-only hit could be donor knowledge, or latent recipient knowledge released by a clean subject state. Without this reference the two cannot be told apart.
+2. Leak target changed. The pre-registered metric used CounterFact X-answers, which exist for only 5/449 items. The new target is the donor's own greedy first word on the X prompt for S′, dropped when it equals the Y-answer. It is reported for every both-recall condition, so the same_* conditions give the base rate.
+
+Both are additions; the pre-registered conditions and layer rules are unchanged.

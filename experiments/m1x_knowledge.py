@@ -88,7 +88,11 @@ def main():
     for m in ms:
         extract(m, xf, xcache(m), batch_size=64, log=log)
     xrow = {x["id"]: k for k, x in enumerate(xf)}
-    x_answer = {x["id"]: x["answer"] for x in xf}
+    xmeta = {m: json.load(open(os.path.join(xcache(m), "meta.json"))) for m in ms}
+
+    def first_word(c):
+        w = normalize(c).split()
+        return w[0] if w else "<none>"
     results = {}
     for B in ms:
         model = None
@@ -133,13 +137,19 @@ def main():
                 add(setname, "ctrl_random_deep", sw, lambda t: rnd(SA["deep"][t:t + 1])[0])
                 add(setname, "ctrl_mean_key", sw, lambda t: mu_B)
             add("both_recall", "self_same", ref, lambda t: SB[t])
+            # recipient's own state for S' (which it fails to recall): separates donor knowledge from
+            # latent recipient knowledge released by a clean subject state (added after val debug, before test)
+            add("donor_only", "self_same", don, lambda t: SB[t])
             add("both_recall", "self_cross", ref, lambda t: XB[xrow[t]])
             for nm in layers:
                 add("both_recall", f"cross_{nm}", ref, lambda t, nm=nm: maps[nm](XA[nm][xrow[t]:xrow[t] + 1])[0])
             prompts = [facts[s]["prompt"] for _, _, s, _, _, _ in rows]
             pos = [metas[B]["subj_pos"][s] for _, _, s, _, _, _ in rows]
             ans = [a for *_, a in rows]
-            xans = [x_answer.get(t, "<none>") for _, _, _, t, _, _ in rows]
+            # leak target: the donor's own greedy first word on the X prompt for S' (CounterFact X-answers
+            # exist for too few subjects); dropped when it equals the Y-answer
+            xw = {t: first_word(xmeta[A]["continuation"][xrow[t]]) for t in {r[3] for r in rows}}
+            xans = [xw[t] if xw[t] != first_word(a) else "<none>" for (_, _, _, t, _, a) in rows]
             hit, hit_x, _ = run_patched(model, tok, prompts, pos, [r[4] for r in rows], lB, ans, cfg["batch_size"],
                                         extra_answers=xans)
             out = dict(layers=layers, lB=lB, n_donor_only=len(don), n_both=len(ref), acc={}, x_leak={})
@@ -150,8 +160,8 @@ def main():
                 setname, cond = tg.split("|")
                 out["acc"].setdefault(setname, {})[cond] = bootstrap_mean_ci(hit[m].astype(float), g, n_boot=cfg["n_boot"])
                 has_x = np.array([xa != "<none>" for xa in xans]) & m
-                if cond.startswith(("cross", "self_cross")) and has_x.any():
-                    out["x_leak"][cond] = dict(n=int(has_x.sum()), outputs_X_answer=float(hit_x[has_x].mean()),
+                if setname == "both_recall" and has_x.any():
+                    out["x_leak"][cond] = dict(n=int(has_x.sum()), outputs_donor_X_word=float(hit_x[has_x].mean()),
                                                outputs_Y_answer=float(hit[has_x].mean()))
             dump(out, path)
             results[key] = out
