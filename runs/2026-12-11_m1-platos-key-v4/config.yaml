@@ -1,0 +1,55 @@
+name: m1-platos-key-v4
+date: 2026-12-11
+seed: 0
+models:
+- qwen1.5b
+- smollm1.7b
+- olmo1b
+- qwen3b
+model_revisions:
+  qwen1.5b: Qwen/Qwen2.5-1.5B@8faed761d45a263340a0528343f099c05c9a4323
+  smollm1.7b: HuggingFaceTB/SmolLM2-1.7B@effd688a12921b4cc83e3312b6feb579f70f9c71
+  olmo1b: allenai/OLMo-2-0425-1B@a1847dff35000b4271fa70afc5db10fd29fedbdf
+  qwen3b: Qwen/Qwen2.5-3B@3aab1f1954e9cc14eb9509a215f9e5ca08227a9b
+dtype: bfloat16
+dataset:
+  name: counterfact-true-facts
+  raw_sha256: d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f
+  facts_path: data/facts_v2.jsonl
+  facts_sha256: 3a4d0ea506bf4369f27380e16a36fd5df43da47cedb2e45cd072635739947afd
+  max_top_share: 0.35
+  min_distinct: 15
+  n_relations: 16
+  min_all_recall: 20
+  outlier_norm_ratio: 5.0
+  split:
+  - 0.6
+  - 0.2
+  - 0.2
+  split_unit: subject
+token: subject_last
+method: procrustes_centred_spread_scale
+extract:
+  batch_size: 64
+  prompt_format: native
+patch_batch_size: 64
+sweep:
+  max_val_swaps: 300
+  max_frac_depth: 0.8
+  refine: 2
+  steps:
+    qwen1.5b: 2
+    smollm1.7b: 2
+    olmo1b: 1
+    qwen3b: 3
+extras:
+  pca_ks:
+  - 16
+  - 32
+  - 64
+  - 128
+  - 256
+  - 512
+  - 1024
+  chains: true
+n_boot: 10000
