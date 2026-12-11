@@ -1,1 +1,2 @@
 2026-12-11T21:30:14 b2d2567074459e8ad32eee9b04a28b8d6952f0e7-dirty argv=/home/user/cross-model-observatory/experiments/m1x_knowledge.py --config /tmp/claude-0/s/553678134305/scratchpad/m1x_debug.yaml --pairs smollm1.7b__qwen1.5b --split val
+2026-12-11T22:51:46 b5ed3234818d477540f406cca832f739b0aa1dee-dirty argv=/home/user/cross-model-observatory/experiments/m1x_knowledge.py --config /tmp/claude-0/s/553678134305/scratchpad/m1x_debug.yaml --pairs smollm1.7b__qwen1.5b --split val

@@ -10,3 +10,8 @@
 22:01:51 [extract] qwen3b 64/1658  recall so far 0.016  34s
 22:15:08 [extract] qwen3b 1344/1658  recall so far 0.001  831s
 22:19:00 [extract] qwen3b: recall 0.001, max|h| 334, 1063s
+22:50:56 [m1x] smollm1.7b__qwen1.5b L{'mid': 10, 'deep': 20, 'chosen': 21} lB=7 donor_only(n=179): ctrl_mean_key=0.011 ctrl_random_deep=0.022 same_chosen=0.285 same_deep=0.296 same_mid=0.196 | both(n=449): cross_chosen=0.452 cross_deep=0.405 cross_mid=0.339 ctrl_mean_key=0.033 ctrl_random_deep=0.033 same_chosen=0.434 same_deep=0.432 same_mid=0.347 self_cross=0.499 self_same=0.506 (1915s)
+22:51:46 [extract] cache hit /home/user/cross-model-observatory/cache/m1x/3a4d0ea506bf_val/qwen1.5b
+22:51:46 [extract] cache hit /home/user/cross-model-observatory/cache/m1x/3a4d0ea506bf_val/smollm1.7b
+22:51:46 [extract] cache hit /home/user/cross-model-observatory/cache/m1x/3a4d0ea506bf_val/olmo1b
+22:51:46 [extract] cache hit /home/user/cross-model-observatory/cache/m1x/3a4d0ea506bf_val/qwen3b
