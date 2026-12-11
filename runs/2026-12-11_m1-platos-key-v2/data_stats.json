@@ -1,0 +1,229 @@
+{
+ "raw_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+ "facts_sha256": "3a4d0ea506bf4369f27380e16a36fd5df43da47cedb2e45cd072635739947afd",
+ "n_facts": 10703,
+ "per_relation": {
+  "P101": {
+   "n": 509,
+   "distinct": 80,
+   "top_answer": "mathematics",
+   "top_share": 0.136,
+   "eligible": true
+  },
+  "P103": {
+   "n": 916,
+   "distinct": 30,
+   "top_answer": "french",
+   "top_share": 0.641,
+   "eligible": false
+  },
+  "P106": {
+   "n": 821,
+   "distinct": 31,
+   "top_answer": "actor",
+   "top_share": 0.396,
+   "eligible": false
+  },
+  "P108": {
+   "n": 346,
+   "distinct": 28,
+   "top_answer": "bbc",
+   "top_share": 0.601,
+   "eligible": false
+  },
+  "P127": {
+   "n": 272,
+   "distinct": 98,
+   "top_answer": "germany",
+   "top_share": 0.136,
+   "eligible": true
+  },
+  "P1303": {
+   "n": 507,
+   "distinct": 6,
+   "top_answer": "piano",
+   "top_share": 0.424,
+   "eligible": false
+  },
+  "P136": {
+   "n": 830,
+   "distinct": 21,
+   "top_answer": "jazz",
+   "top_share": 0.598,
+   "eligible": false
+  },
+  "P140": {
+   "n": 419,
+   "distinct": 8,
+   "top_answer": "islam",
+   "top_share": 0.587,
+   "eligible": false
+  },
+  "P1412": {
+   "n": 923,
+   "distinct": 38,
+   "top_answer": "english",
+   "top_share": 0.255,
+   "eligible": true
+  },
+  "P159": {
+   "n": 673,
+   "distinct": 163,
+   "top_answer": "london",
+   "top_share": 0.126,
+   "eligible": true
+  },
+  "P17": {
+   "n": 835,
+   "distinct": 91,
+   "top_answer": "india",
+   "top_share": 0.092,
+   "eligible": true
+  },
+  "P176": {
+   "n": 174,
+   "distinct": 24,
+   "top_answer": "fiat",
+   "top_share": 0.138,
+   "eligible": true
+  },
+  "P178": {
+   "n": 352,
+   "distinct": 16,
+   "top_answer": "microsoft",
+   "top_share": 0.315,
+   "eligible": true
+  },
+  "P19": {
+   "n": 771,
+   "distinct": 226,
+   "top_answer": "london",
+   "top_share": 0.077,
+   "eligible": true
+  },
+  "P190": {
+   "n": 229,
+   "distinct": 89,
+   "top_answer": "shanghai",
+   "top_share": 0.048,
+   "eligible": true
+  },
+  "P20": {
+   "n": 808,
+   "distinct": 167,
+   "top_answer": "london",
+   "top_share": 0.123,
+   "eligible": true
+  },
+  "P264": {
+   "n": 52,
+   "distinct": 12,
+   "top_answer": "brunswick",
+   "top_share": 0.231,
+   "eligible": false
+  },
+  "P27": {
+   "n": 937,
+   "distinct": 97,
+   "top_answer": "canada",
+   "top_share": 0.104,
+   "eligible": true
+  },
+  "P30": {
+   "n": 945,
+   "distinct": 5,
+   "top_answer": "antarctica",
+   "top_share": 0.741,
+   "eligible": false
+  },
+  "P36": {
+   "n": 111,
+   "distinct": 57,
+   "top_answer": "berlin",
+   "top_share": 0.054,
+   "eligible": true
+  },
+  "P364": {
+   "n": 733,
+   "distinct": 38,
+   "top_answer": "english",
+   "top_share": 0.286,
+   "eligible": true
+  },
+  "P37": {
+   "n": 708,
+   "distinct": 38,
+   "top_answer": "finnish",
+   "top_share": 0.208,
+   "eligible": true
+  },
+  "P39": {
+   "n": 460,
+   "distinct": 11,
+   "top_answer": "bishop",
+   "top_share": 0.517,
+   "eligible": false
+  },
+  "P407": {
+   "n": 194,
+   "distinct": 32,
+   "top_answer": "french",
+   "top_share": 0.201,
+   "eligible": true
+  },
+  "P413": {
+   "n": 952,
+   "distinct": 14,
+   "top_answer": "midfielder",
+   "top_share": 0.417,
+   "eligible": false
+  },
+  "P449": {
+   "n": 758,
+   "distinct": 15,
+   "top_answer": "nbc",
+   "top_share": 0.364,
+   "eligible": false
+  },
+  "P463": {
+   "n": 160,
+   "distinct": 15,
+   "top_answer": "fifa",
+   "top_share": 0.644,
+   "eligible": false
+  },
+  "P495": {
+   "n": 886,
+   "distinct": 65,
+   "top_answer": "japan",
+   "top_share": 0.141,
+   "eligible": true
+  },
+  "P641": {
+   "n": 318,
+   "distinct": 5,
+   "top_answer": "soccer",
+   "top_share": 0.252,
+   "eligible": false
+  },
+  "P740": {
+   "n": 756,
+   "distinct": 153,
+   "top_answer": "london",
+   "top_share": 0.085,
+   "eligible": true
+  },
+  "P937": {
+   "n": 832,
+   "distinct": 88,
+   "top_answer": "london",
+   "top_share": 0.168,
+   "eligible": true
+  }
+ },
+ "drops": {
+  "leak": 1482,
+  "no_template_or_excluded": 1606,
+  "duplicate": 644
+ }
+}

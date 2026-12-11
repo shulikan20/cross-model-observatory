@@ -1,4 +1,4 @@
-name: m1-platos-key
+name: m1-platos-key-v2
 date: 2026-12-11
 seed: 0
 models: [qwen1.5b, smollm1.7b, olmo1b, qwen3b]
@@ -11,11 +11,12 @@ dtype: bfloat16
 dataset:
   name: counterfact-true-facts
   raw_sha256: d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f
-  facts_path: data/facts_v1.jsonl
-  facts_sha256: 0a28f147845d31cf1df6dd8cf430407e7acf31982113bfcdc4d08a6980609ca2
+  facts_path: data/facts_v2.jsonl
+  facts_sha256: 3a4d0ea506bf4369f27380e16a36fd5df43da47cedb2e45cd072635739947afd
   max_top_share: 0.35
   min_distinct: 15
   n_relations: 16
+  min_all_recall: 20
   split: [0.6, 0.2, 0.2]
   split_unit: subject
 token: subject_last

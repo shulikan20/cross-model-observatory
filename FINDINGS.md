@@ -29,3 +29,48 @@ facts, 16 relations, one template per relation. Layers chosen on validation. Tes
 **What would count as failure.**
 - Of the replication: median ratio < 0.4, or transfer not above controls for most pairs.
 - Of the pipeline (debug before interpreting): any control > 5% on val, or self-swap not clearly above controls.
+
+---
+
+## 2026-12-11 — M1 extraction v1: failed relation selection (template ambiguity)
+
+[Obs] Recall pass with the v1 canonical templates (run dir `runs/2026-12-11_m1-platos-key/`, log + selection only):
+qwen1.5b 27.1%, smollm1.7b 27.6%, olmo1b 26.3%, qwen3b 29.3% of 11,732 facts. Prediction 1 (25–45%) holds,
+but only barely.
+
+[Obs] Several relations had almost no recall by any model, and the top-16 rule then picked relations with
+0–5 jointly recalled facts (P190 0, P19 5, P276 5).
+
+[Obs] The cause is visible in the greedy continuations: the zero-shot templates do not name the answer type.
+- "X was born in" → " 19…" (a year); P19 recall 3–6%.
+- "X was formed in" → years.
+- "The language used by X is" → "a mixture of".
+- "X is located in" → "the heart of".
+- "X was written in" → years.
+
+[Res] Fix, applied by a rule and with no transfer numbers seen (D-011):
+- Templates that admit a date get the answer type appended ("… in the city of").
+- P1412 and P407 switch to CounterFact templates that ask for a language.
+- Relations whose answers mix entity types (P131, P276, P138) are excluded.
+- A relation needs ≥ 20 facts recalled by all four models to be selected.
+
+The facts file is now `data/facts_v2.jsonl`. The v1 activation caches were deleted.
+
+---
+
+## 2026-12-11 — M1 v2 recall + val pilot (debug check, val only)
+
+[Obs] v2 recall: qwen1.5b 30.8%, smollm1.7b 31.6%, olmo1b 29.5%, qwen3b 33.7% of 10,703 facts.
+13 relations have ≥ 20 facts recalled by all four models, so 13 are used, not 16. Ranked by joint recall they
+are P37, P17, P364, P178, P495, P937, P159, P27, P20, P101, P36, P740, P176. 1,641 facts are recalled by all four.
+
+[Obs] Val pilot, smollm1.7b → qwen1.5b, 150 val swaps, 1,409 train facts (`experiments/m1_pilot.py`):
+
+| (ℓA,ℓB) | self-swap | transfer | random rot | shuffled | unmapped | mean key | no patch |
+|---|---|---|---|---|---|---|---|
+| (4,6) | 42.7% | 10.0% | 0.7% | 0.7% | 0.7% | 0.7% | 0% |
+| (7,8) | 46.0% | 9.3% | 0.7% | 1.3% | 0.7% | 1.3% | 0% |
+| (10,12) | 42.0% | 23.3% | 0.7% | 0.7% | 0.7% | 2.0% | 0% |
+
+[Res] The pipeline passes the stop criterion. Controls are ≤ 2%, matching the paper's ≤ 2.2%. Self-swap is far
+above them. Transfer is clearly non-zero and depends on the layers. Proceeding to the full sweep.

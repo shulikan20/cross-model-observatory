@@ -59,3 +59,14 @@ layer, which is chosen on val.
 
 ## D-010 (2026-12-11) Splits
 60/20/20 by normalised subject string, across all relations, seed 0. A subject never crosses splits.
+
+## D-011 (2026-12-11) Template revision v2 after the v1 recall pass
+Triggered by v1 recall (FINDINGS 2026-12-11, "extraction v1"). The named cause is zero-shot templates that admit a
+non-entity continuation, such as a year. Changes:
+- P19 and P740 get "… in the city of".
+- P1412 uses "{} speaks the language".
+- P407 uses "The language of {} is".
+- P131, P276 and P138 are excluded because their answers mix entity types.
+- Selection requires ≥ 20 all-model recalled facts.
+
+This was decided on recall only, which is a filter and not the measured outcome. It was done before any patching.

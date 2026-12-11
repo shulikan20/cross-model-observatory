@@ -170,7 +170,8 @@ def stage_select(ctx):
         for m in ms:
             r[m] += int(ctx.recall(m)[f["id"]])
     ranked = sorted(per_rel, key=lambda r: -per_rel[r]["all_recall"])
-    chosen = sorted(ranked[: ctx.cfg["dataset"]["n_relations"]])
+    mn = ctx.cfg["dataset"].get("min_all_recall", 0)
+    chosen = sorted([r for r in ranked if per_rel[r]["all_recall"] >= mn][: ctx.cfg["dataset"]["n_relations"]])
     clean = {m: float(np.mean(ctx.meta(m)["subj_clean"])) for m in ms}
     dump(dict(relations=chosen, per_relation=per_rel, ranked=ranked, subj_token_clean_frac=clean),
          ctx.path("selection.json"))

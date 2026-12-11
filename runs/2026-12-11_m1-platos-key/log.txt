@@ -1,1 +1,49 @@
 17:00:47 [data] 11732 facts, sha 0a28f147845d
+17:01:22 === stage extract
+17:01:29 [extract] qwen1.5b 64/11732  recall so far 0.219  4s
+17:01:55 [extract] qwen1.5b 1344/11732  recall so far 0.192  30s
+17:02:25 [extract] qwen1.5b 2624/11732  recall so far 0.201  60s
+17:03:01 [extract] qwen1.5b 3904/11732  recall so far 0.204  96s
+17:03:33 [extract] qwen1.5b 5184/11732  recall so far 0.208  128s
+17:04:07 [extract] qwen1.5b 6464/11732  recall so far 0.214  162s
+17:04:41 [extract] qwen1.5b 7744/11732  recall so far 0.225  196s
+17:05:22 [extract] qwen1.5b 9024/11732  recall so far 0.237  237s
+17:06:03 [extract] qwen1.5b 10304/11732  recall so far 0.248  278s
+17:06:48 [extract] qwen1.5b 11584/11732  recall so far 0.267  323s
+17:06:57 [extract] qwen1.5b: recall 0.271, max|h| 7040, 332s
+17:07:04 [extract] smollm1.7b 64/11732  recall so far 0.203  5s
+17:07:44 [extract] smollm1.7b 1344/11732  recall so far 0.196  45s
+17:08:28 [extract] smollm1.7b 2624/11732  recall so far 0.191  89s
+17:09:07 [extract] smollm1.7b 3904/11732  recall so far 0.203  128s
+17:09:55 [extract] smollm1.7b 5184/11732  recall so far 0.209  176s
+17:10:37 [extract] smollm1.7b 6464/11732  recall so far 0.218  218s
+17:11:18 [extract] smollm1.7b 7744/11732  recall so far 0.225  259s
+17:11:57 [extract] smollm1.7b 9024/11732  recall so far 0.236  298s
+17:12:36 [extract] smollm1.7b 10304/11732  recall so far 0.250  337s
+17:13:20 [extract] smollm1.7b 11584/11732  recall so far 0.273  382s
+17:13:29 [extract] smollm1.7b: recall 0.276, max|h| 27264, 390s
+17:13:40 [extract] olmo1b 64/11732  recall so far 0.219  1s
+17:14:00 [extract] olmo1b 1344/11732  recall so far 0.167  22s
+17:14:25 [extract] olmo1b 2624/11732  recall so far 0.175  46s
+17:14:50 [extract] olmo1b 3904/11732  recall so far 0.184  71s
+17:15:17 [extract] olmo1b 5184/11732  recall so far 0.192  98s
+17:15:42 [extract] olmo1b 6464/11732  recall so far 0.202  124s
+17:16:08 [extract] olmo1b 7744/11732  recall so far 0.214  149s
+17:16:33 [extract] olmo1b 9024/11732  recall so far 0.227  175s
+17:17:01 [extract] olmo1b 10304/11732  recall so far 0.239  203s
+17:17:30 [extract] olmo1b 11584/11732  recall so far 0.259  232s
+17:17:36 [extract] olmo1b: recall 0.263, max|h| 118, 237s
+17:18:42 [extract] qwen3b 64/11732  recall so far 0.250  12s
+17:19:25 [extract] qwen3b 1344/11732  recall so far 0.228  55s
+17:20:11 [extract] qwen3b 2624/11732  recall so far 0.231  101s
+17:20:57 [extract] qwen3b 3904/11732  recall so far 0.231  147s
+17:21:52 [extract] qwen3b 5184/11732  recall so far 0.231  202s
+17:22:44 [extract] qwen3b 6464/11732  recall so far 0.237  254s
+17:23:43 [extract] qwen3b 7744/11732  recall so far 0.249  313s
+17:24:41 [extract] qwen3b 9024/11732  recall so far 0.260  371s
+17:25:40 [extract] qwen3b 10304/11732  recall so far 0.272  430s
+17:26:52 [extract] qwen3b 11584/11732  recall so far 0.290  502s
+17:27:06 [extract] qwen3b: recall 0.293, max|h| 2816, 516s
+17:27:07 [extract] recall rates {'qwen1.5b': 0.2712240027275827, 'smollm1.7b': 0.2760825093760655, 'olmo1b': 0.26346743948175927, 'qwen3b': 0.292618479372656}
+17:27:07 === stage select
+17:27:17 [select] ['P101', 'P127', 'P159', 'P17', 'P176', 'P178', 'P19', 'P190', 'P20', 'P27', 'P276', 'P36', 'P364', 'P37', 'P495', 'P937']

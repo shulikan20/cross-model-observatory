@@ -23,15 +23,15 @@ RAW_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "data", "raw", "c
 # (see DECISIONS.md D-004). Every template ends right before the answer.
 CANONICAL_TEMPLATES = {
     "P27": "{} is a citizen of",
-    "P1412": "The language used by {} is",
+    "P1412": "{} speaks the language",
     "P176": "{} is produced by",
     "P495": "{} was created in the country of",
     "P37": "The official language of {} is",
     "P17": "{} is located in the country of",
     "P937": "{} worked in the city of",
     "P20": "{} died in the city of",
-    "P19": "{} was born in",
-    "P740": "{} was formed in",
+    "P19": "{} was born in the city of",
+    "P740": "{} was formed in the city of",
     "P159": "{} is headquartered in",
     "P364": "The original language of {} is",
     "P131": "{} is located in",
@@ -41,7 +41,7 @@ CANONICAL_TEMPLATES = {
     "P101": "{} works in the field of",
     "P127": "{} is owned by",
     "P138": "{} is named after",
-    "P407": "{} was written in",
+    "P407": "The language of {} is",
     "P36": "The capital of {} is",
     "P106": "The occupation of {} is",
     "P449": "{} premiered on",
@@ -57,6 +57,10 @@ CANONICAL_TEMPLATES = {
     "P463": "{} is a member of",
     "P264": "{} is signed to the record label",
 }
+
+# Relations excluded because their answers mix entity types (city / region / country / person),
+# so no zero-shot template can name the answer type (v2, DECISIONS D-011).
+EXCLUDED = {"P131", "P276", "P138"}
 
 # Readable names, used only as data labels in reports.
 RELATION_NAMES = {
@@ -109,8 +113,8 @@ def build_facts(raw_path: str, max_top_share: float = 0.35, min_distinct: int = 
     for rec in raw:
         r = rec["requested_rewrite"]
         rel = r["relation_id"]
-        if rel not in CANONICAL_TEMPLATES:
-            drops["no_template"] += 1
+        if rel not in CANONICAL_TEMPLATES or rel in EXCLUDED:
+            drops["no_template_or_excluded"] += 1
             continue
         subj = r["subject"].strip()
         ans = r["target_true"]["str"].strip()
