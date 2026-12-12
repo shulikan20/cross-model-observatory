@@ -1,0 +1,20 @@
+name: b5-smoke
+date: 2026-12-11
+seed: 0
+pair:
+- qwen1.5b
+- qwen3b
+wikitext_revision: b08601e04326c79dfdd32d625aee71d232d685c3
+chunk_len: 128
+test_frac: 0.25
+n_train_chunks: 16
+n_test_chunks: 6
+layer_fracs:
+- 0.25
+- 0.5
+- 0.75
+n_fit: 1500
+ridge_alpha: 0.001
+n_boot: 100
+method: ridge early-exit head per model; Procrustes/ridge map between models on token-aligned
+  states
