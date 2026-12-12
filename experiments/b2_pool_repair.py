@@ -185,6 +185,12 @@ def main():
         for sname, m in subsets.items():
             g = [x for x, mm in zip(groups, m) if mm]
             res["acc"][sname] = {c: bootstrap_mean_ci(h[m], g, n_boot=cfg["n_boot"]) for c, h in hits.items()}
+            # effect over the strongest control (the prompt still names the subject, so controls are not ~0)
+            ctrls = ["ctrl_random", "ctrl_other_subj", "ctrl_mean_key"]
+            best_c = max(ctrls, key=lambda c: hits[c][m].mean() if m.any() else 0)
+            res.setdefault("minus_best_ctrl", {})[sname] = dict(best_ctrl=best_c, **{
+                c: bootstrap_mean_ci((hits[c] - hits[best_c])[m].astype(float), g, n_boot=cfg["n_boot"])
+                for c in hits if c.startswith(("donor_", "pool"))})
         # disagreement between mapped donor states as an error detector for B (and for pool3)
         M = np.stack([mapped[A] for A in donors])  # (3, n, d)
         spread = np.linalg.norm(M - M.mean(0), axis=2).mean(0) / np.linalg.norm(SB[trB] - SB[trB].mean(0), axis=1).mean()
