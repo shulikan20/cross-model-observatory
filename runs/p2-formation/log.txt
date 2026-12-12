@@ -1,1 +1,7 @@
 17:23:17 [formation] qwen1.5b 16/2280
+17:24:09 [formation] qwen1.5b 176/2280
+17:24:40 [formation] qwen1.5b 336/2280
+17:25:13 [formation] qwen1.5b 496/2280
+17:25:36 [formation] qwen1.5b 656/2280
+17:26:03 [formation] qwen1.5b 816/2280
+17:26:32 [formation] qwen1.5b 976/2280
