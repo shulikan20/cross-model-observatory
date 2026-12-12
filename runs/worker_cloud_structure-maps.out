@@ -41,3 +41,38 @@
 19:42:34 [structure] pythia410m|rand:qwen1.5b done {}
 19:43:01 [structure] pythia410m|rand:pythia410m done {}
 19:43:49 [structure] pythia1.4b|qwen0.5b done {}
+19:45:03 [structure] pythia1.4b|qwen1.5b done {}
+19:46:54 [structure] pythia1.4b|qwen3b done {}
+19:47:56 [structure] pythia1.4b|smollm360m done {}
+19:49:10 [structure] pythia1.4b|smollm1.7b done {}
+19:49:58 [structure] pythia1.4b|pythia410m done {}
+19:51:12 [structure] pythia1.4b|rand:qwen1.5b done {}
+19:52:07 [structure] pythia1.4b|rand:pythia410m done {}
+19:53:04 [structure] rand:qwen1.5b|smollm360m done {}
+19:54:19 [structure] rand:qwen1.5b|smollm1.7b done {}
+19:54:52 [structure] rand:pythia410m|smollm360m done {}
+19:55:45 [structure] rand:pythia410m|smollm1.7b done {}
+19:56:27 [structure] rand:pythia410m|rand:qwen1.5b done {}
+19:56:27 [structure] language qwen0.5b: de peak L10=0.96 uk peak L10=0.49 ru peak L8=0.91 fr peak L10=0.94
+19:56:27 [structure] language qwen1.5b: de peak L10=0.99 uk peak L9=0.72 ru peak L7=0.97 fr peak L7=0.98
+19:56:28 [structure] language qwen3b: de peak L12=1.00 uk peak L16=0.83 ru peak L11=0.99 fr peak L13=1.00
+19:56:28 [structure] language smollm360m: de peak L16=0.71 uk peak L20=0.28 ru peak L21=0.41 fr peak L19=0.78
+19:56:28 [structure] language smollm1.7b: de peak L16=0.94 uk peak L16=0.49 ru peak L18=0.75 fr peak L11=0.92
+19:56:29 [structure] language olmo1b: de peak L8=0.95 uk peak L11=0.35 ru peak L9=0.74 fr peak L7=0.91
+19:56:29 [structure] language pythia410m: de peak L11=0.67 uk peak L10=0.19 ru peak L13=0.36 fr peak L12=0.59
+19:56:29 [structure] language pythia1.4b: de peak L11=0.85 uk peak L12=0.47 ru peak L12=0.66 fr peak L12=0.82
+19:56:29 [structure] language rand:qwen1.5b: de peak L3=0.02 uk peak L8=0.03 ru peak L18=0.03 fr peak L0=0.08
+19:56:30 [structure] language rand:pythia410m: de peak L9=0.03 uk peak L0=0.02 ru peak L0=0.01 fr peak L1=0.09
+19:56:30 [structure] senses qwen0.5b: peak margin L24 = 0.487
+19:56:30 [structure] senses qwen1.5b: peak margin L28 = 0.462
+19:56:30 [structure] senses qwen3b: peak margin L15 = 0.427
+19:56:30 [structure] senses smollm360m: peak margin L32 = 0.635
+19:56:30 [structure] senses smollm1.7b: peak margin L24 = 0.654
+19:56:30 [structure] senses olmo1b: peak margin L16 = 0.493
+19:56:30 [structure] senses pythia410m: peak margin L20 = 0.502
+19:56:30 [structure] senses pythia1.4b: peak margin L24 = 0.492
+19:56:30 [structure] senses rand:qwen1.5b: peak margin L0 = 0.000
+19:56:30 [structure] senses rand:pythia410m: peak margin L0 = 0.000
+19:56:30 [structure] basis: {"nature": {"mean": 0.708410138248848, "lo": 0.6838680875576036, "hi": 0.7305313940092165, "n": 62}, "convention": {"mean": 0.6383116883116883, "lo": 0.6074540043290043, "hi": 0.6703463203463204, "n": 33}, "diff_nature_minus_convention": {"mean": 0.07009844993715975, "lo": 0.0298981462086303, "hi": 0.11003128927524089}}
+19:56:30 [structure] offsets: qwen0.5b:capital_of=0.55,currency_of=0.68,language_of=0.88,material_of=0.30,melts_into=0.36,opposite_of=0.25,piece_moves=0.48,sound_of=0.51,young_of=0.31 qwen1.5b:capital_of=0.66,currency_of=0.63,language_of=0.88,material_of=0.29,melts_into=0.34,opposite_of=0.15,piece_moves=0.57,sound_of=0.51,young_of=0.39
+19:56:31 [structure] done
