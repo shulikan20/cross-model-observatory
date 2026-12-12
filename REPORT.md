@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Milestone: M1 complete (2026-12-12 12:00 UTC). B5 complete. B1 running on test; B2–B4 queued. M1-X on hold for your review. B6 needs cloud budget.*
+*Milestone: M1 complete (2026-12-12 12:00 UTC). B5 complete. B1 done (negative); B2 running; B3–B4 queued. M1-X on hold for your review. B6 needs cloud budget.*
 
 Labels: **Result** = pre-registered and run once on test. **Observation** = measured but not pre-registered, or val only. **Hypothesis** = explanation not yet tested.
 CIs are 95% bootstraps clustered by subject unless stated. Details are in FINDINGS.md (dated, never edited) and DECISIONS.md.
@@ -134,7 +134,7 @@ All failures are logged in FINDINGS.md.
 | item | status | ETA |
 |---|---|---|
 | **M1-X** knowledge vs identity | **On hold.** Plan for your review: `docs/m1x_plan.md` (6 options, runtime 2.5–8 h) | after your reply |
-| **B1** shared/specific → error probes | running on test (started 11:45) | ~2–3 h |
+| **B1** shared/specific → error probes | **done, negative (Result):** the B-specific remainder predicts B's errors *worse* than the shared part in 12/12 pairs (median ΔAUROC −0.08, CI < 0 in 9/12), no better than the relation prior. B's last-token state is the best error probe (AUROC 0.76–0.82). | done 12:21 |
 | **B2** pool vs voting | queued; val: pool of 3 donors repairs 0.26 of recipient misses vs controls 0.10–0.14 | ~2 h |
 | **B3** in-context knowledge transfer | queued; val: counterfactual transfer 0.02–0.06 (likely negative) | ~1.5 h |
 | **B4** latent vs text | queued; val: text hint 0.85 ≫ full latent 0.38 ≫ 16-bit latent ≈ control | ~2 h |
