@@ -386,3 +386,33 @@ Two val controls for qwen3b→smollm1.7b reached 0.050 (unmapped) and 0.047 (shu
 - Chosen recipient layers are shallow for qwen1.5b (7–13), smollm (9–10) and olmo (5–7), and mid for qwen3b (16–17).
 - Donor layers are mostly deep: about 0.5–0.9 of depth, and 0.88 for OLMo, its layer 14 of 16.
 - The test stage started at 10:11 with these layers, run once. Unit tests (non-model) pass: 15/15.
+
+## 2026-12-12 11:00 — M1 RESULT (test, run once): the effect reproduces, with a higher transfer/self ratio than the paper
+
+Run `runs/2026-12-11_m1-platos-key-v4`, test stage. 446–496 swaps per pair; layers fixed on val.
+
+| donor→recipient | transfer | self-swap | ratio | max control | majority-answer chance |
+|---|---|---|---|---|---|
+| olmo1b→qwen1.5b | 0.507 | 0.496 | 1.02 | 0.033 | 0.167 |
+| olmo1b→qwen3b | 0.475 | 0.518 | 0.92 | 0.054 | 0.137 |
+| olmo1b→smollm1.7b | 0.535 | 0.524 | 1.02 | 0.034 | 0.178 |
+| qwen1.5b→olmo1b | 0.473 | 0.491 | 0.96 | 0.027 | 0.167 |
+| qwen1.5b→qwen3b | 0.518 | 0.583 | 0.89 | 0.052 | 0.165 |
+| qwen1.5b→smollm1.7b | 0.528 | 0.591 | 0.89 | 0.032 | 0.146 |
+| qwen3b→olmo1b | 0.529 | 0.478 | 1.11 | 0.049 | 0.137 |
+| qwen3b→qwen1.5b | 0.472 | 0.514 | 0.92 | 0.038 | 0.165 |
+| qwen3b→smollm1.7b | 0.510 | 0.536 | 0.95 | 0.026 | 0.140 |
+| smollm1.7b→olmo1b | 0.573 | 0.480 | 1.19 | 0.025 | 0.178 |
+| smollm1.7b→qwen1.5b | 0.468 | 0.498 | 0.94 | 0.032 | 0.146 |
+| smollm1.7b→qwen3b | 0.518 | 0.564 | 0.92 | 0.024 | 0.140 |
+
+**Result:**
+- Median transfer 0.514, median self-swap 0.516, median ratio 0.95 (range 0.89–1.19).
+- Controls ≤ 0.054 in every pair (median max-control ≈ 0.033), all at least 2.5× below the majority-answer chance level.
+- M1 done criteria are met: controls near chance, and self-swap clearly above them.
+- Against the paper (transfer 41%, self 55%, ratio 0.73, best control ≤ 2.2%): the effect reproduces; our ratio is higher and our controls are slightly higher.
+- Pre-registered predictions, and CIs, are evaluated in the report stage and REPORT.md.
+
+**Observation:**
+- Test ratios track val ratios closely (val median 0.98). The val layer choice was not badly overfit.
+- In 4 pairs transfer beats self-swap, always with deep donor layers into shallow recipient layers (olmo1b recipient at layer 5–7; qwen1.5b recipient from olmo layer 14).
