@@ -22,3 +22,9 @@
 22:49:37 [transplant] smollm1.7b 60/200 classify/eurocap gap 1.56
 22:53:22 [transplant] smollm1.7b 80/200 classify/euro gap 1.02
 22:56:27 [transplant] smollm1.7b 110/200 classify1/fly gap 1.98
+23:06:04 [transplant] smollm1.7b 170/200 classify1/eurocap gap 3.02
+23:10:58 [transplant] recipient smollm1.7b done in 2174s
+23:12:07 [transplant] olmo1b 0/200 classify/fly gap 1.51
+23:14:47 [transplant] olmo1b 20/200 classify/water gap 1.87
+23:19:06 [transplant] olmo1b 50/200 classify/metal gap 1.47
+23:20:57 [transplant] olmo1b 60/200 classify/eurocap gap 2.45

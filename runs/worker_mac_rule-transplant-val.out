@@ -31,3 +31,10 @@
 22:49:37 [transplant] smollm1.7b 60/200 classify/eurocap gap 1.56
 22:53:22 [transplant] smollm1.7b 80/200 classify/euro gap 1.02
 22:56:27 [transplant] smollm1.7b 110/200 classify1/fly gap 1.98
+23:06:04 [transplant] smollm1.7b 170/200 classify1/eurocap gap 3.02
+23:10:58 [transplant] recipient smollm1.7b done in 2174s
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:05<17:42,  5.97s/it]Loading weights:  34%|███▎      | 60/179 [00:06<00:09, 12.59it/s]Loading weights:  39%|███▉      | 70/179 [00:06<00:07, 14.76it/s]Loading weights:  45%|████▍     | 80/179 [00:07<00:06, 15.26it/s]Loading weights:  51%|█████     | 91/179 [00:07<00:05, 15.78it/s]Loading weights:  53%|█████▎    | 95/179 [00:08<00:04, 16.81it/s]Loading weights:  57%|█████▋    | 102/179 [00:08<00:04, 16.42it/s]Loading weights:  63%|██████▎   | 113/179 [00:09<00:03, 17.54it/s]Loading weights:  69%|██████▉   | 124/179 [00:09<00:02, 19.38it/s]Loading weights:  71%|███████   | 127/179 [00:09<00:02, 20.18it/s]Loading weights:  75%|███████▌  | 135/179 [00:09<00:01, 22.64it/s]Loading weights:  82%|████████▏ | 146/179 [00:10<00:01, 24.65it/s]Loading weights:  83%|████████▎ | 149/179 [00:10<00:01, 24.91it/s]Loading weights:  88%|████████▊ | 157/179 [00:10<00:00, 23.80it/s]Loading weights:  89%|████████▉ | 160/179 [00:11<00:01, 13.42it/s]Loading weights: 100%|██████████| 179/179 [00:11<00:00, 15.47it/s]
+23:12:07 [transplant] olmo1b 0/200 classify/fly gap 1.51
+23:14:47 [transplant] olmo1b 20/200 classify/water gap 1.87
+23:19:06 [transplant] olmo1b 50/200 classify/metal gap 1.47
+23:20:57 [transplant] olmo1b 60/200 classify/eurocap gap 2.45
