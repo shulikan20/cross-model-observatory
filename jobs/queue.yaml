@@ -31,6 +31,11 @@ jobs:
     deps: [rules-behaviour-val2]
     done: runs/p2-rule-locus/olmo1b.json
     cmd: python3 -m experiments.p2_rule_locus --config configs/p2_rule_locus.yaml
+  - id: rule-transplant-val
+    where: mac
+    deps: [rule-locus-train]
+    done: runs/p2-rule-transplant/qwen0.5b.json
+    cmd: python3 -m experiments.p2_rule_transplant --config configs/p2_rule_transplant.yaml
   - id: bank-extract-core
     where: mac   # caches stay on the machine that made them; step-2 analyses on these run there too
     deps: [env-check-mac]

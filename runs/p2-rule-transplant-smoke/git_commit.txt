@@ -1,1 +1,0 @@
-2026-12-12T15:16:42 c4bdf29680eaf62744f48d0e6af09c21bea2ec76-dirty argv=/home/user/cross-model-observatory/experiments/p2_rule_transplant.py --config /tmp/claude-0/s/553678134305/scratchpad/tp_smoke.yaml

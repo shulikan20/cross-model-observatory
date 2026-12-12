@@ -667,3 +667,17 @@ Run `runs/p2-rule-locus/qwen1.5b.json`, produced on the Mac (MPS); summary from 
 **Hypothesis (H-017, new).** In qwen1.5b, classification rules given in context are not re-encoded at later rule positions. The label-to-property binding is read from the label tokens at answer time, through attention in layers about 21–24. The operator rule is instead partly re-encoded on the tokens after it. Testable predictions:
 1. The same "late lookup" pattern in other models.
 2. Transplanting 'restw' states (the positions after the labels) transfers nothing for classify, but transfers part of the effect for the operator.
+
+## 2026-12-12 15:32 UTC — Step 3b rule transplantation: expectations (exploratory, val twins; written before results)
+Design: `experiments/p2_rule_transplant.py`.
+- The donor's clean-minus-flipped difference at word-final rule positions is mapped by ridge regression into the recipient's layer at the same relative depth.
+- The map is fit on bank sentences plus the rule texts of other rule families only.
+- Effect is normalised as in step 3a.
+
+**Expectations:**
+- **T1.** Within model (identity map, word-final tokens only), 'diffw' restores ≥ 0.7 for classify at depth 0.25–0.55, and 'restw' gives ≈ 0 for classify (H-017). For the operator, 'restw' gives 0.2–0.5.
+- **T2.** Cross-model with the ridge map: 'diffw' transfer is ≥ 0.3 within the Qwen family, and lower but above the controls cross-family. The randomly rotated, shuffled-fit and noise controls stay ≤ 0.1 on average.
+- **T3.** Dose-response is monotone up to α = 2 for maps that transfer at all.
+- **T4.** The structured-data prompt (lexicon table) gives about the same behaviour as the sentence (|E − 1| ≤ 0.3).
+
+**Interpretation boundary:** a 'diffw' transfer moves the label identity at the label position. It is evidence that the mapped state carries "which label sits here". That is close to text-level transfer, and is not evidence of a transferred abstract rule. Only 'restw' transfer would move something the recipient did not get from tokens.
