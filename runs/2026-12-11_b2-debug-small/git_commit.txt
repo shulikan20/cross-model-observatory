@@ -1,0 +1,1 @@
+2026-12-12T05:19:56 951b7619af3f322369023dccf4d6399ccd467428 argv=/home/user/cross-model-observatory/experiments/b2_pool_repair.py --config /tmp/claude-0/s/553678134305/scratchpad/b2_small.yaml --split val --max-n 40 --recipients qwen1.5b
