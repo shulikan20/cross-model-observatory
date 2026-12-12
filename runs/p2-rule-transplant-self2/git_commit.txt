@@ -1,0 +1,1 @@
+2026-12-12T16:35:06 fb3df0beba4dcfff79bfc8db8e6f575160e32b12 argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rule_transplant.py --config configs/p2_rule_transplant_self2.yaml

@@ -1,0 +1,6 @@
+16:35:07 [transplant] 90 pairs; recipients ['qwen1.5b']; donors ['qwen1.5b']
+16:35:33 [transplant] donor pass qwen1.5b done
+16:35:42 [transplant] qwen1.5b 0/90 classify1/fly gap 1.26
+16:36:28 [transplant] qwen1.5b 20/90 classify1/water gap 1.03
+16:36:47 [transplant] qwen1.5b 30/90 classify1/water gap 1.31
+16:37:11 [transplant] recipient qwen1.5b done in 124s
