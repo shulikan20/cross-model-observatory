@@ -2,3 +2,16 @@
 14:21:53 [extract] qwen0.5b: recall 0.097, max|h| 328, 287s
 14:21:53 [bank] qwen0.5b: L=24 d=896 target merged with next text: 0
 14:21:53 [bank] done
+18:08:37 [extract] qwen0.5b 64/1196  recall so far 0.062  13s
+18:10:42 [extract] qwen0.5b: recall 0.097, max|h| 328, 138s
+18:10:42 [bank] qwen0.5b: L=24 d=896 target merged with next text: 0
+18:10:53 [extract] qwen1.5b 64/1196  recall so far 0.219  9s
+18:11:19 [extract] qwen1.5b: recall 0.326, max|h| 216, 35s
+18:11:19 [bank] qwen1.5b: L=28 d=1536 target merged with next text: 0
+18:11:25 [extract] qwen3b 64/1196  recall so far 0.125  4s
+18:12:23 [extract] qwen3b: recall 0.558, max|h| 364, 63s
+18:12:23 [bank] qwen3b: L=36 d=2048 target merged with next text: 0
+18:12:31 [extract] smollm360m 64/1196  recall so far 0.219  6s
+18:12:43 [extract] smollm360m: recall 0.318, max|h| 1216, 18s
+18:12:43 [bank] smollm360m: L=32 d=960 target merged with next text: 0
+18:12:48 [extract] smollm1.7b 64/1196  recall so far 0.219  5s
