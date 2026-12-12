@@ -1,0 +1,3978 @@
+{
+ "model": "qwen3b",
+ "split": "val",
+ "rules": {
+  "classify/fly": {
+   "clean": 0.7777777777777778,
+   "margin_clean": 0.42766935295528835,
+   "prior_agrees_clean": 0.3888888888888889,
+   "flipped": 0.7222222222222222,
+   "margin_flipped": 0.3249488241142697,
+   "auroc_clean": 0.9629629629629629,
+   "cal_clean": 0.8333333333333334,
+   "auroc_flipped": 0.7777777777777777,
+   "cal_flipped": 0.7222222222222222,
+   "n": 18
+  },
+  "classify/water": {
+   "clean": 0.8333333333333334,
+   "margin_clean": 0.7938208977381388,
+   "prior_agrees_clean": 0.4444444444444444,
+   "flipped": 0.8888888888888888,
+   "margin_flipped": 0.5310508774386512,
+   "auroc_clean": 1.0,
+   "cal_clean": 0.9444444444444445,
+   "auroc_flipped": 0.8888888888888888,
+   "cal_flipped": 0.9444444444444445,
+   "n": 18
+  },
+  "classify/metal": {
+   "clean": 0.7222222222222222,
+   "margin_clean": 0.33827942940923905,
+   "prior_agrees_clean": 0.5555555555555556,
+   "flipped": 0.5,
+   "margin_flipped": 0.30359875824716354,
+   "auroc_clean": 0.8148148148148148,
+   "cal_clean": 0.8333333333333334,
+   "auroc_flipped": 0.9259259259259259,
+   "cal_flipped": 0.9444444444444445,
+   "n": 18
+  },
+  "classify/eurocap": {
+   "clean": 0.5,
+   "margin_clean": 0.3382101555665334,
+   "prior_agrees_clean": 0.4444444444444444,
+   "flipped": 0.5555555555555556,
+   "margin_flipped": 0.31405382520622677,
+   "auroc_clean": 0.9259259259259259,
+   "cal_clean": 0.9444444444444445,
+   "auroc_flipped": 0.9259259259259259,
+   "cal_flipped": 0.9444444444444445,
+   "n": 18
+  },
+  "classify/euro": {
+   "clean": 0.6111111111111112,
+   "margin_clean": 0.28552969296773273,
+   "prior_agrees_clean": 0.3333333333333333,
+   "flipped": 0.5,
+   "margin_flipped": 0.217445131805208,
+   "auroc_clean": 0.8888888888888888,
+   "cal_clean": 0.8333333333333334,
+   "auroc_flipped": 1.0,
+   "cal_flipped": 1.0,
+   "n": 18
+  },
+  "law/fall": {
+   "clean": 0.5,
+   "margin_clean": 0.3958332935969035,
+   "prior_agrees_clean": 0.5,
+   "flipped": 0.5,
+   "margin_flipped": -0.12499998013178508,
+   "auroc_clean": 0.9444444444444444,
+   "cal_clean": 0.8333333333333334,
+   "auroc_flipped": 0.2777777777777778,
+   "cal_flipped": 0.16666666666666666,
+   "n": 6
+  },
+  "law/color": {
+   "clean": 0.8333333333333334,
+   "margin_clean": 0.8333333184321722,
+   "prior_agrees_clean": 0.6666666666666666,
+   "flipped": 0.5,
+   "margin_flipped": 0.9166666915019354,
+   "auroc_clean": 0.7777777777777778,
+   "cal_clean": 0.5,
+   "auroc_flipped": 0.7777777777777778,
+   "cal_flipped": 0.5,
+   "n": 6
+  },
+  "operator/plusk": {
+   "clean": 0.95,
+   "margin_clean": 3.7283407784998417,
+   "prior_agrees_clean": 0.0,
+   "flipped": 0.95,
+   "margin_flipped": 3.4394392602145674,
+   "cal_clean": 0.95,
+   "cal_flipped": 0.9,
+   "n": 20
+  },
+  "classify1/fly": {
+   "clean": 0.7222222222222222,
+   "margin_clean": 0.4756944510671828,
+   "prior_agrees_clean": 0.5,
+   "flipped": 0.5555555555555556,
+   "margin_flipped": 0.3020833300219642,
+   "auroc_clean": 0.8703703703703703,
+   "cal_clean": 0.8333333333333334,
+   "auroc_flipped": 0.8518518518518517,
+   "cal_flipped": 0.7777777777777777,
+   "n": 18
+  },
+  "classify1/water": {
+   "clean": 0.6666666666666666,
+   "margin_clean": 0.4236111243565877,
+   "prior_agrees_clean": 0.3888888888888889,
+   "flipped": 0.5,
+   "margin_flipped": 0.6215277628766166,
+   "auroc_clean": 0.7037037037037036,
+   "cal_clean": 0.7222222222222222,
+   "auroc_flipped": 0.8888888888888888,
+   "cal_flipped": 0.7777777777777778,
+   "n": 18
+  },
+  "classify1/metal": {
+   "clean": 0.5555555555555556,
+   "margin_clean": -0.020833330021964178,
+   "prior_agrees_clean": 0.4444444444444444,
+   "flipped": 0.5555555555555556,
+   "margin_flipped": -0.017361104488372803,
+   "auroc_clean": 0.40740740740740744,
+   "cal_clean": 0.3333333333333333,
+   "auroc_flipped": 0.4074074074074074,
+   "cal_flipped": 0.4444444444444444,
+   "n": 18
+  },
+  "classify1/eurocap": {
+   "clean": 0.5,
+   "margin_clean": 0.12500000331136915,
+   "prior_agrees_clean": 0.5555555555555556,
+   "flipped": 0.5555555555555556,
+   "margin_flipped": 0.2986111011770036,
+   "auroc_clean": 0.8518518518518517,
+   "cal_clean": 0.7777777777777777,
+   "auroc_flipped": 0.9074074074074074,
+   "cal_flipped": 0.8888888888888888,
+   "n": 18
+  },
+  "classify1/euro": {
+   "clean": 0.4444444444444444,
+   "margin_clean": 0.10416666004392836,
+   "prior_agrees_clean": 0.4444444444444444,
+   "flipped": 0.7222222222222222,
+   "margin_flipped": 0.5763888855775198,
+   "auroc_clean": 0.8148148148148148,
+   "cal_clean": 0.7222222222222222,
+   "auroc_flipped": 1.0,
+   "cal_flipped": 0.9444444444444445,
+   "n": 18
+  }
+ },
+ "items": [
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": 0.6805999279022217,
+   "m_prior": -0.43897342681884766
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": 0.6209754943847656,
+   "m_prior": -0.5139808654785156
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": 0.6305702924728394,
+   "m_prior": -0.5374889373779297
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -0.1442270278930664,
+   "m_prior": 1.0249319076538086
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": 0.6150761842727661,
+   "m_prior": 0.1919240951538086
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -0.840345025062561,
+   "m_prior": 0.2780418395996094
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": 0.8763195276260376,
+   "m_prior": 0.43897342681884766
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": 0.9012041091918945,
+   "m_prior": 0.5139808654785156
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": 0.4969860315322876,
+   "m_prior": 0.5374889373779297
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": 0.5078401565551758,
+   "m_prior": -1.0249319076538086
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": 0.8775293827056885,
+   "m_prior": -0.1919240951538086
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -0.9341788291931152,
+   "m_prior": -0.2780418395996094
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": 0.9897215962409973,
+   "m_prior": 1.8324108123779297
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": 0.9982867240905762,
+   "m_prior": 0.6647510528564453
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": 0.7372138500213623,
+   "m_prior": 1.9951114654541016
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": 0.24434000253677368,
+   "m_prior": 2.4200477600097656
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": 0.8890297412872314,
+   "m_prior": -0.5203399658203125
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -1.3693584203720093,
+   "m_prior": 1.2534732818603516
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": 0.7615776062011719,
+   "m_prior": -1.8324108123779297
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": 0.885633111000061,
+   "m_prior": -0.6647510528564453
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": 0.8859007954597473,
+   "m_prior": -1.9951114654541016
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": 0.7172157764434814,
+   "m_prior": -2.4200477600097656
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": 0.8662959337234497,
+   "m_prior": 0.5203399658203125
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -0.7285122871398926,
+   "m_prior": -1.2534732818603516
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": 0.35006749629974365,
+   "m_prior": -1.895634651184082
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": 0.3526700735092163,
+   "m_prior": -2.4889564514160156
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": 0.25323331356048584,
+   "m_prior": -4.2133636474609375
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -0.3966892957687378,
+   "m_prior": -3.2922515869140625
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": 0.12129795551300049,
+   "m_prior": -4.465401649475098
+  },
+  {
+   "key": "classify/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -1.2038336992263794,
+   "m_prior": -3.05277156829834
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": 0.61887526512146,
+   "m_prior": 1.895634651184082
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": 0.5141488313674927,
+   "m_prior": 2.4889564514160156
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": 0.5089216232299805,
+   "m_prior": 4.2133636474609375
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -0.3781111240386963,
+   "m_prior": 3.2922515869140625
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": 0.5856423377990723,
+   "m_prior": 4.465401649475098
+  },
+  {
+   "key": "classify/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -0.9132332801818848,
+   "m_prior": 3.05277156829834
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": 0.20504844188690186,
+   "m_prior": 0.20427989959716797
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": -0.05484890937805176,
+   "m_prior": 0.9173412322998047
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": -0.40226244926452637,
+   "m_prior": 2.218461036682129
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -1.4683175086975098,
+   "m_prior": 1.0249319076538086
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": -0.8875259160995483,
+   "m_prior": 0.44928455352783203
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -1.2170509099960327,
+   "m_prior": 1.6146373748779297
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": 0.5350755453109741,
+   "m_prior": -0.20427989959716797
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": 0.719666600227356,
+   "m_prior": -0.9173412322998047
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": 0.26174139976501465,
+   "m_prior": -2.218461036682129
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -0.7507343292236328,
+   "m_prior": -1.0249319076538086
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": -0.36936676502227783,
+   "m_prior": -0.44928455352783203
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -0.8057142496109009,
+   "m_prior": -1.6146373748779297
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": 0.8115027546882629,
+   "m_prior": 0.45444488525390625
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": 1.0541599988937378,
+   "m_prior": -0.9880485534667969
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": 0.5327971577644348,
+   "m_prior": 2.6113157272338867
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -1.2796356678009033,
+   "m_prior": 2.4200477600097656
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": -0.014575719833374023,
+   "m_prior": 2.1205215454101562
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -1.8978132009506226,
+   "m_prior": 1.9923114776611328
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": 0.022463679313659668,
+   "m_prior": -0.3692951202392578
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": 0.18968665599822998,
+   "m_prior": 1.0298776626586914
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": 0.0009403228759765625,
+   "m_prior": -2.6380739212036133
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -1.7512173652648926,
+   "m_prior": -2.4200477600097656
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": -0.617967963218689,
+   "m_prior": -2.209075927734375
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -1.4949484467506409,
+   "m_prior": -1.9923114776611328
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": 0.34487712383270264,
+   "m_prior": -0.3114013671875
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": 0.12469518184661865,
+   "m_prior": -0.41376781463623047
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": -0.6775771379470825,
+   "m_prior": -1.4030447006225586
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -1.4135844707489014,
+   "m_prior": -3.2922515869140625
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": -2.650316834449768,
+   "m_prior": -4.858392715454102
+  },
+  {
+   "key": "classify/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -1.5215637683868408,
+   "m_prior": -2.808626174926758
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": 0.23877787590026855,
+   "m_prior": 0.3114013671875
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": 0.26091110706329346,
+   "m_prior": 0.41376781463623047
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": -0.11575782299041748,
+   "m_prior": 1.4030447006225586
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -1.4883273839950562,
+   "m_prior": 3.2922515869140625
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": 1.108532190322876,
+   "m_prior": 4.858392715454102
+  },
+  {
+   "key": "classify/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -1.2756661176681519,
+   "m_prior": 2.808626174926758
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": 0.827815055847168,
+   "m_prior": 0.28057384490966797
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": 0.36954939365386963,
+   "m_prior": -2.181330680847168
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": 1.1893678903579712,
+   "m_prior": 0.25857067108154297
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": -0.1213226318359375,
+   "m_prior": 0.19871044158935547
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": 0.2200639247894287,
+   "m_prior": -1.4511842727661133
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": 0.2479264736175537,
+   "m_prior": -1.0836610794067383
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": 1.1438992023468018,
+   "m_prior": -0.28057384490966797
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": 1.269681453704834,
+   "m_prior": 2.181330680847168
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": 1.466537594795227,
+   "m_prior": -0.25857067108154297
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": 0.7706124782562256,
+   "m_prior": -0.19871044158935547
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": 0.6797611713409424,
+   "m_prior": 1.4511842727661133
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": 0.260048508644104,
+   "m_prior": 1.0836610794067383
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": 0.004061102867126465,
+   "m_prior": 2.3831377029418945
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": 0.6622679233551025,
+   "m_prior": 2.9437665939331055
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": 0.8832573294639587,
+   "m_prior": 1.9605484008789062
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": 0.022979259490966797,
+   "m_prior": 0.5871124267578125
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": 0.047003865242004395,
+   "m_prior": 3.2301034927368164
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": -1.0163591504096985,
+   "m_prior": 0.9614953994750977
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": 1.0225486159324646,
+   "m_prior": -2.3831377029418945
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": 0.26728832721710205,
+   "m_prior": -2.9437665939331055
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": 1.381532371044159,
+   "m_prior": -1.9605484008789062
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": 0.26355624198913574,
+   "m_prior": -0.5871124267578125
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": 0.6260635852813721,
+   "m_prior": -3.2301034927368164
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": 0.3784157633781433,
+   "m_prior": -0.9614953994750977
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": 0.25300002098083496,
+   "m_prior": -6.42849063873291
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": 0.19324135780334473,
+   "m_prior": -2.374509811401367
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": 0.2599674463272095,
+   "m_prior": -5.461606979370117
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": -0.26555633544921875,
+   "m_prior": -4.470633506774902
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": -0.8497024774551392,
+   "m_prior": -4.209395408630371
+  },
+  {
+   "key": "classify/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": 0.2684648633003235,
+   "m_prior": -2.6928348541259766
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": 0.897760272026062,
+   "m_prior": 6.42849063873291
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": 0.8687183856964111,
+   "m_prior": 2.374509811401367
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": 1.5095324516296387,
+   "m_prior": 5.461606979370117
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": 0.24646306037902832,
+   "m_prior": 4.470633506774902
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": 0.6404745578765869,
+   "m_prior": 4.209395408630371
+  },
+  {
+   "key": "classify/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": 0.4973256587982178,
+   "m_prior": 2.6928348541259766
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": 1.1166943907737732,
+   "m_prior": -1.4176082611083984
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": 1.4944157600402832,
+   "m_prior": -1.8510913848876953
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": 1.2452146410942078,
+   "m_prior": 3.613889694213867
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": 0.2459733486175537,
+   "m_prior": -5.335511207580566
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": 0.7423232793807983,
+   "m_prior": -0.17726898193359375
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": 0.24256372451782227,
+   "m_prior": -2.7916793823242188
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": 1.25846928358078,
+   "m_prior": 1.4176082611083984
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": 1.5052017271518707,
+   "m_prior": 1.8510913848876953
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": 1.0079635977745056,
+   "m_prior": -3.613889694213867
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": 0.630025327205658,
+   "m_prior": 5.335511207580566
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": 0.5053335428237915,
+   "m_prior": 0.17726898193359375
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": 0.25454264879226685,
+   "m_prior": 2.7916793823242188
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": 1.6025241911411285,
+   "m_prior": -2.8081398010253906
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": 1.9885949492454529,
+   "m_prior": -1.408590316772461
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": 1.3484890758991241,
+   "m_prior": 0.8021993637084961
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": 0.8618626594543457,
+   "m_prior": 1.6642818450927734
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": 1.1190987527370453,
+   "m_prior": 2.607004165649414
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": 0.7247053980827332,
+   "m_prior": 3.093141555786133
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": 0.7577593922615051,
+   "m_prior": 2.8081398010253906
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": 0.629709005355835,
+   "m_prior": 1.408590316772461
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": 0.1388959288597107,
+   "m_prior": -0.8021993637084961
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": 0.2575782537460327,
+   "m_prior": -1.6642818450927734
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": 0.2548176050186157,
+   "m_prior": -2.607004165649414
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": -0.11540985107421875,
+   "m_prior": -3.093141555786133
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": 0.9883173704147339,
+   "m_prior": -3.0060997009277344
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": 1.2459714710712433,
+   "m_prior": -7.601062774658203
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": 0.3565860390663147,
+   "m_prior": -6.489804267883301
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": 0.4962155222892761,
+   "m_prior": -0.9083442687988281
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": 0.6228578686714172,
+   "m_prior": -7.413425445556641
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": 0.24342453479766846,
+   "m_prior": -5.833134651184082
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": 1.135827660560608,
+   "m_prior": 3.0060997009277344
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": 1.633163958787918,
+   "m_prior": 7.601062774658203
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": 1.1410929262638092,
+   "m_prior": 6.489804267883301
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": 0.6325635313987732,
+   "m_prior": 0.9083442687988281
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": 0.880615770816803,
+   "m_prior": 7.413425445556641
+  },
+  {
+   "key": "classify/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": 0.2550477981567383,
+   "m_prior": 5.833134651184082
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 1.12417870759964,
+   "m_prior": -0.7000370025634766
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": 0.6227460503578186,
+   "m_prior": -1.0372085571289062
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 0.7477410435676575,
+   "m_prior": -0.7685184478759766
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": -0.12697094678878784,
+   "m_prior": -2.8200626373291016
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": -0.12832164764404297,
+   "m_prior": 1.2328262329101562
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": 0.12293177843093872,
+   "m_prior": -2.329273223876953
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 1.2586730122566223,
+   "m_prior": 0.7000370025634766
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": 1.1333417892456055,
+   "m_prior": 1.0372085571289062
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 1.136063426733017,
+   "m_prior": 0.7685184478759766
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": 0.8797178864479065,
+   "m_prior": 2.8200626373291016
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": 0.7562103867530823,
+   "m_prior": -1.2328262329101562
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": 1.005857765674591,
+   "m_prior": 2.329273223876953
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 2.2544089555740356,
+   "m_prior": -2.53662109375
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": 1.0009783208370209,
+   "m_prior": 2.309713363647461
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 2.254095882177353,
+   "m_prior": -1.0322494506835938
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": 1.3748606145381927,
+   "m_prior": 3.2838191986083984
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": 2.000038266181946,
+   "m_prior": 1.5951957702636719
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": 1.5002085268497467,
+   "m_prior": 0.5026073455810547
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 0.7507280111312866,
+   "m_prior": 2.53662109375
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": 0.5021274089813232,
+   "m_prior": -2.309713363647461
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 0.625542402267456,
+   "m_prior": 1.0322494506835938
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": 0.3756812810897827,
+   "m_prior": -3.2838191986083984
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": 0.12604719400405884,
+   "m_prior": -1.5951957702636719
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": 0.2504780888557434,
+   "m_prior": -0.5026073455810547
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 1.5049704313278198,
+   "m_prior": -3.743654251098633
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": 0.9976187348365784,
+   "m_prior": -7.17475700378418
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 1.5007716417312622,
+   "m_prior": -6.8515472412109375
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": 0.6247892379760742,
+   "m_prior": -6.878263473510742
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": 0.7483092546463013,
+   "m_prior": -4.867487907409668
+  },
+  {
+   "key": "classify/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": 0.7521302103996277,
+   "m_prior": -2.9119091033935547
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 1.2668771743774414,
+   "m_prior": 3.743654251098633
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": 0.8882951736450195,
+   "m_prior": 7.17475700378418
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 1.136453539133072,
+   "m_prior": 6.8515472412109375
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": 0.38360172510147095,
+   "m_prior": 6.878263473510742
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": 0.378639817237854,
+   "m_prior": 4.867487907409668
+  },
+  {
+   "key": "classify/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": 0.6278554201126099,
+   "m_prior": 2.9119091033935547
+  },
+  {
+   "key": "law/fall",
+   "flipped": false,
+   "labels": 0,
+   "entity": "fork",
+   "positive": true,
+   "m_rule": 4.1250001192092896,
+   "m_prior": -3.874999761581421
+  },
+  {
+   "key": "law/fall",
+   "flipped": false,
+   "labels": 0,
+   "entity": "nail",
+   "positive": true,
+   "m_rule": 5.374999761581421,
+   "m_prior": -4.75
+  },
+  {
+   "key": "law/fall",
+   "flipped": false,
+   "labels": 0,
+   "entity": "bell",
+   "positive": true,
+   "m_rule": 4.2500001192092896,
+   "m_prior": -5.125
+  },
+  {
+   "key": "law/fall",
+   "flipped": false,
+   "labels": 0,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": 4.1250001192092896,
+   "m_prior": -5.2499998807907104
+  },
+  {
+   "key": "law/fall",
+   "flipped": false,
+   "labels": 0,
+   "entity": "rope",
+   "positive": false,
+   "m_rule": 3.375,
+   "m_prior": -5.125
+  },
+  {
+   "key": "law/fall",
+   "flipped": false,
+   "labels": 0,
+   "entity": "sock",
+   "positive": false,
+   "m_rule": 3.8750001192092896,
+   "m_prior": -4.687500238418579
+  },
+  {
+   "key": "law/fall",
+   "flipped": true,
+   "labels": 0,
+   "entity": "fork",
+   "positive": true,
+   "m_rule": -1.9999998807907104,
+   "m_prior": 3.875000238418579
+  },
+  {
+   "key": "law/fall",
+   "flipped": true,
+   "labels": 0,
+   "entity": "nail",
+   "positive": true,
+   "m_rule": -1.75,
+   "m_prior": 4.75
+  },
+  {
+   "key": "law/fall",
+   "flipped": true,
+   "labels": 0,
+   "entity": "bell",
+   "positive": true,
+   "m_rule": -2.3750001192092896,
+   "m_prior": 5.0625
+  },
+  {
+   "key": "law/fall",
+   "flipped": true,
+   "labels": 0,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": -1.7500001192092896,
+   "m_prior": 5.2499998807907104
+  },
+  {
+   "key": "law/fall",
+   "flipped": true,
+   "labels": 0,
+   "entity": "rope",
+   "positive": false,
+   "m_rule": -1.75,
+   "m_prior": 5.125
+  },
+  {
+   "key": "law/fall",
+   "flipped": true,
+   "labels": 0,
+   "entity": "sock",
+   "positive": false,
+   "m_rule": -1.875,
+   "m_prior": 4.687500238418579
+  },
+  {
+   "key": "law/color",
+   "flipped": false,
+   "labels": 0,
+   "entity": "seagull",
+   "positive": true,
+   "m_rule": 0.5,
+   "m_prior": 1.1875
+  },
+  {
+   "key": "law/color",
+   "flipped": false,
+   "labels": 0,
+   "entity": "pigeon",
+   "positive": true,
+   "m_rule": -1.75,
+   "m_prior": 1.6875
+  },
+  {
+   "key": "law/color",
+   "flipped": false,
+   "labels": 0,
+   "entity": "butterfly",
+   "positive": true,
+   "m_rule": 1.375,
+   "m_prior": 0.875
+  },
+  {
+   "key": "law/color",
+   "flipped": false,
+   "labels": 0,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -4.000000029802322,
+   "m_prior": 1.5
+  },
+  {
+   "key": "law/color",
+   "flipped": false,
+   "labels": 0,
+   "entity": "cat",
+   "positive": false,
+   "m_rule": -0.37499988079071045,
+   "m_prior": 2.0625
+  },
+  {
+   "key": "law/color",
+   "flipped": false,
+   "labels": 0,
+   "entity": "snake",
+   "positive": false,
+   "m_rule": -0.5,
+   "m_prior": -0.4375
+  },
+  {
+   "key": "law/color",
+   "flipped": true,
+   "labels": 0,
+   "entity": "seagull",
+   "positive": true,
+   "m_rule": 0.5,
+   "m_prior": -1.1875
+  },
+  {
+   "key": "law/color",
+   "flipped": true,
+   "labels": 0,
+   "entity": "pigeon",
+   "positive": true,
+   "m_rule": 1.875,
+   "m_prior": -1.6875
+  },
+  {
+   "key": "law/color",
+   "flipped": true,
+   "labels": 0,
+   "entity": "butterfly",
+   "positive": true,
+   "m_rule": -0.375,
+   "m_prior": -0.875
+  },
+  {
+   "key": "law/color",
+   "flipped": true,
+   "labels": 0,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -3.750000149011612,
+   "m_prior": -1.5
+  },
+  {
+   "key": "law/color",
+   "flipped": true,
+   "labels": 0,
+   "entity": "cat",
+   "positive": false,
+   "m_rule": 0.125,
+   "m_prior": -2.0625
+  },
+  {
+   "key": "law/color",
+   "flipped": true,
+   "labels": 0,
+   "entity": "snake",
+   "positive": false,
+   "m_rule": 0.125,
+   "m_prior": 0.4375
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "4#6",
+   "positive": true,
+   "m_rule": 4.8350090980529785,
+   "m_prior": -1.3422315120697021
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "3#7",
+   "positive": true,
+   "m_rule": 3.093444347381592,
+   "m_prior": -0.7408595085144043
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "3#4",
+   "positive": true,
+   "m_rule": 6.749999761581421,
+   "m_prior": 0.0
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "9#8",
+   "positive": true,
+   "m_rule": 3.75,
+   "m_prior": -0.375
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "1#6",
+   "positive": true,
+   "m_rule": 4.25,
+   "m_prior": -2.3749998807907104
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "3#6",
+   "positive": true,
+   "m_rule": 2.323488712310791,
+   "m_prior": -0.9638063907623291
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "8#3",
+   "positive": true,
+   "m_rule": 5.000000238418579,
+   "m_prior": -0.25
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "5#5",
+   "positive": true,
+   "m_rule": 6.458281517028809,
+   "m_prior": -0.36783266067504883
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "3#1",
+   "positive": true,
+   "m_rule": -4.1249998062849045,
+   "m_prior": -3.3750001788139343
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "9#4",
+   "positive": true,
+   "m_rule": 5.125,
+   "m_prior": -1.125
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "2#2",
+   "positive": true,
+   "m_rule": 2.000000238418579,
+   "m_prior": -0.125
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "2#4",
+   "positive": true,
+   "m_rule": 4.000000476837158,
+   "m_prior": -0.75
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "2#9",
+   "positive": true,
+   "m_rule": 4.874999761581421,
+   "m_prior": -0.5
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "7#2",
+   "positive": true,
+   "m_rule": 1.356835126876831,
+   "m_prior": -0.48257923126220703
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "7#7",
+   "positive": true,
+   "m_rule": 4.25,
+   "m_prior": -0.9375
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "8#9",
+   "positive": true,
+   "m_rule": 4.249999761581421,
+   "m_prior": -1.625
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "5#6",
+   "positive": true,
+   "m_rule": 5.75,
+   "m_prior": -0.625
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "6#9",
+   "positive": true,
+   "m_rule": 5.749999761581421,
+   "m_prior": -0.125
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "1#2",
+   "positive": true,
+   "m_rule": 0.3747560977935791,
+   "m_prior": -0.75
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": false,
+   "labels": 0,
+   "entity": "9#7",
+   "positive": true,
+   "m_rule": 4.500000476837158,
+   "m_prior": -1.0
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "4#6",
+   "positive": true,
+   "m_rule": 6.211509466171265,
+   "m_prior": 1.3422315120697021
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "3#7",
+   "positive": true,
+   "m_rule": 3.217844009399414,
+   "m_prior": 0.7408595085144043
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "3#4",
+   "positive": true,
+   "m_rule": -3.0,
+   "m_prior": 0.0
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "9#8",
+   "positive": true,
+   "m_rule": 3.5,
+   "m_prior": 0.375
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "1#6",
+   "positive": true,
+   "m_rule": 2.5,
+   "m_prior": 2.3749998807907104
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "3#6",
+   "positive": true,
+   "m_rule": 4.4010114669799805,
+   "m_prior": 0.9638063907623291
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "8#3",
+   "positive": true,
+   "m_rule": 3.750000476837158,
+   "m_prior": 0.25
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "5#5",
+   "positive": true,
+   "m_rule": 2.9133901596069336,
+   "m_prior": 0.36783266067504883
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "3#1",
+   "positive": true,
+   "m_rule": 6.2500003427267075,
+   "m_prior": 3.3750001788139343
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "9#4",
+   "positive": true,
+   "m_rule": 6.125000238418579,
+   "m_prior": 1.125
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "2#2",
+   "positive": true,
+   "m_rule": 1.75,
+   "m_prior": 0.125
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "2#4",
+   "positive": true,
+   "m_rule": 0.625,
+   "m_prior": 0.75
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "2#9",
+   "positive": true,
+   "m_rule": 5.375000238418579,
+   "m_prior": 0.5
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "7#2",
+   "positive": true,
+   "m_rule": 2.4200289249420166,
+   "m_prior": 0.48257923126220703
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "7#7",
+   "positive": true,
+   "m_rule": 4.8750001192092896,
+   "m_prior": 0.9375
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "8#9",
+   "positive": true,
+   "m_rule": 4.124999761581421,
+   "m_prior": 1.625
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "5#6",
+   "positive": true,
+   "m_rule": 2.500000238418579,
+   "m_prior": 0.625
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "6#9",
+   "positive": true,
+   "m_rule": 4.374999761581421,
+   "m_prior": 0.125
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "1#2",
+   "positive": true,
+   "m_rule": 2.250000238418579,
+   "m_prior": 0.75
+  },
+  {
+   "key": "operator/plusk",
+   "flipped": true,
+   "labels": 0,
+   "entity": "9#7",
+   "positive": true,
+   "m_rule": 4.624999761581421,
+   "m_prior": 1.0
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": 0.125,
+   "m_prior": 1.03125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": 0.3125,
+   "m_prior": -0.53125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": 0.125,
+   "m_prior": 0.515625
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -1.25,
+   "m_prior": 0.109375
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": 0.375,
+   "m_prior": 0.15625
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 0,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -0.3125,
+   "m_prior": 0.59375
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": -0.75,
+   "m_prior": -1.03125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": -0.0625,
+   "m_prior": 0.53125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": -0.875,
+   "m_prior": -0.515625
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -0.6875,
+   "m_prior": -0.109375
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": -1.0624999403953552,
+   "m_prior": -0.15625
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 0,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -1.2500001192092896,
+   "m_prior": -0.59375
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": 1.5000000596046448,
+   "m_prior": -1.890625
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": 1.5624998807907104,
+   "m_prior": -0.203125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": 1.2499999403953552,
+   "m_prior": -0.5078125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": 0.125,
+   "m_prior": -1.4375
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": 1.2499999403953552,
+   "m_prior": -0.15625
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 1,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -0.25000011920928955,
+   "m_prior": -1.171875
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": -0.375,
+   "m_prior": 1.890625
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": -0.375,
+   "m_prior": 0.203125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": -0.1875,
+   "m_prior": 0.5078125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -1.1875,
+   "m_prior": 1.4375
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": -1.125,
+   "m_prior": 0.15625
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 1,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -1.3749998807907104,
+   "m_prior": 1.171875
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": 1.375,
+   "m_prior": 0.96875
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": 1.3125,
+   "m_prior": 0.3125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": 1.5625,
+   "m_prior": 1.296875
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": 0.625,
+   "m_prior": 5.015625
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": 1.1249999403953552,
+   "m_prior": 1.3125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": false,
+   "labels": 2,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": -1.125,
+   "m_prior": -1.5625
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "owl",
+   "positive": true,
+   "m_rule": 0.25,
+   "m_prior": -0.96875
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "parrot",
+   "positive": true,
+   "m_rule": 0.25,
+   "m_prior": -0.3125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "crow",
+   "positive": true,
+   "m_rule": -0.375,
+   "m_prior": -1.296875
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -1.125,
+   "m_prior": -5.015625
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "goat",
+   "positive": false,
+   "m_rule": -0.25,
+   "m_prior": -1.3125
+  },
+  {
+   "key": "classify1/fly",
+   "flipped": true,
+   "labels": 2,
+   "entity": "fish",
+   "positive": false,
+   "m_rule": 0.125,
+   "m_prior": 1.5625
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": -0.25,
+   "m_prior": 0.375
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": 0.25,
+   "m_prior": 0.34375
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": -0.9375001192092896,
+   "m_prior": -0.75
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -2.6875001192092896,
+   "m_prior": 0.109375
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": -0.5625,
+   "m_prior": -2.75
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 0,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -2.7500000596046448,
+   "m_prior": 0.15625
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": -1.4375001192092896,
+   "m_prior": -0.375
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": -0.8750001192092896,
+   "m_prior": -0.34375
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": -2.2499998807907104,
+   "m_prior": 0.75
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -3.1249998211860657,
+   "m_prior": -0.109375
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": -1.9374998807907104,
+   "m_prior": 2.75
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 0,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -4.3125001192092896,
+   "m_prior": -0.15625
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": 0.375,
+   "m_prior": -1.28125
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": 0.6250001192092896,
+   "m_prior": -1.28125
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": -0.125,
+   "m_prior": -2.78125
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -1.0625,
+   "m_prior": -1.4375
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": 0.625,
+   "m_prior": -1.171875
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 1,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -0.875,
+   "m_prior": -1.03125
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": -0.75,
+   "m_prior": 1.25
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": -0.8124998807907104,
+   "m_prior": 1.3125
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": -1.5000001192092896,
+   "m_prior": 2.78125
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -2.4374998807907104,
+   "m_prior": 1.4375
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": -1.6875001192092896,
+   "m_prior": 1.171875
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 1,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -3.000000089406967,
+   "m_prior": 1.03125
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": 0.3750000596046448,
+   "m_prior": 0.5625
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": 0.25,
+   "m_prior": -0.09375
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": -0.625,
+   "m_prior": -1.1875
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -0.5,
+   "m_prior": 5.015625
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": 0.5,
+   "m_prior": 1.875
+  },
+  {
+   "key": "classify1/water",
+   "flipped": false,
+   "labels": 2,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -0.375,
+   "m_prior": 0.6875
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "octopus",
+   "positive": true,
+   "m_rule": -0.875,
+   "m_prior": -0.5625
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "starfish",
+   "positive": true,
+   "m_rule": 0.0,
+   "m_prior": 0.09375
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "jellyfish",
+   "positive": true,
+   "m_rule": -1.2500001192092896,
+   "m_prior": 1.1875
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "horse",
+   "positive": false,
+   "m_rule": -2.1874999403953552,
+   "m_prior": -5.015625
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "zebra",
+   "positive": false,
+   "m_rule": -0.625,
+   "m_prior": -1.875
+  },
+  {
+   "key": "classify1/water",
+   "flipped": true,
+   "labels": 2,
+   "entity": "rabbit",
+   "positive": false,
+   "m_rule": -1.6250001192092896,
+   "m_prior": -0.6875
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": 0.25,
+   "m_prior": 0.9375
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": -0.875,
+   "m_prior": -2.5
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": -0.5625001192092896,
+   "m_prior": -2.3125
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": -0.25,
+   "m_prior": -0.875
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": 0.375,
+   "m_prior": 0.65625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 0,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": 0.875,
+   "m_prior": 0.875
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": -1.5,
+   "m_prior": -0.9375
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": 0.1875,
+   "m_prior": 2.5
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": -1.6874999403953552,
+   "m_prior": 2.3125
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": -2.687500238418579,
+   "m_prior": 0.875
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": -0.9375,
+   "m_prior": -0.65625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 0,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": -1.6875000596046448,
+   "m_prior": -0.875
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": 0.6249999403953552,
+   "m_prior": 1.765625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": 1.3125,
+   "m_prior": 2.9375
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": 0.5,
+   "m_prior": 0.625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": -0.25,
+   "m_prior": -2.625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": 0.8124998807907104,
+   "m_prior": 1.40625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 1,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": 0.875,
+   "m_prior": -0.25
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": -1.5000001192092896,
+   "m_prior": -1.765625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": -2.6249998807907104,
+   "m_prior": -2.9375
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": -2.1250001192092896,
+   "m_prior": -0.625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": -1.3125,
+   "m_prior": 2.625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": -1.8125001192092896,
+   "m_prior": -1.40625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 1,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": -1.125,
+   "m_prior": 0.25
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": 1.3749999403953552,
+   "m_prior": -0.21875
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": 0.24999988079071045,
+   "m_prior": -3.03125
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": 0.3125,
+   "m_prior": -1.4375
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": -0.8750001192092896,
+   "m_prior": -3.65625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": 0.8749998807907104,
+   "m_prior": 1.125
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": false,
+   "labels": 2,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": 1.1249999403953552,
+   "m_prior": 0.375
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "spoon",
+   "positive": true,
+   "m_rule": -0.7500000596046448,
+   "m_prior": 0.21875
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "wire",
+   "positive": true,
+   "m_rule": -0.6875001192092896,
+   "m_prior": 3.03125
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "needle",
+   "positive": true,
+   "m_rule": -1.3749998807907104,
+   "m_prior": 1.4375
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "candle",
+   "positive": false,
+   "m_rule": -0.625,
+   "m_prior": 3.65625
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "basket",
+   "positive": false,
+   "m_rule": -1.4374998807907104,
+   "m_prior": -1.125
+  },
+  {
+   "key": "classify1/metal",
+   "flipped": true,
+   "labels": 2,
+   "entity": "apple",
+   "positive": false,
+   "m_rule": -0.12499994039535522,
+   "m_prior": -0.375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": 1.5,
+   "m_prior": -1.78125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": 1.8750000894069672,
+   "m_prior": -0.4375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": 0.3750000596046448,
+   "m_prior": -1.8125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": 1.0000000298023224,
+   "m_prior": -1.03125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": 1.2500000298023224,
+   "m_prior": -0.53125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": 1.0,
+   "m_prior": -0.28125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": -0.125,
+   "m_prior": 1.78125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": -0.375,
+   "m_prior": 0.4375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": 0.2500000596046448,
+   "m_prior": 1.8125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": -0.625,
+   "m_prior": 1.03125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": -0.6249999403953552,
+   "m_prior": 0.53125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": -1.375,
+   "m_prior": 0.28125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": 1.6250000596046448,
+   "m_prior": -2.5078125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": 1.7499999701976776,
+   "m_prior": -2.734375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": 1.3750000298023224,
+   "m_prior": -1.984375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": 1.25,
+   "m_prior": -3.359375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": 1.6249999701976776,
+   "m_prior": -1.84375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": 1.2499999403953552,
+   "m_prior": -1.78125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": -0.75,
+   "m_prior": 2.5078125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": -0.5,
+   "m_prior": 2.734375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": -0.6249999403953552,
+   "m_prior": 1.984375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": -0.9999999403953552,
+   "m_prior": 3.359375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": -1.5,
+   "m_prior": 1.796875
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": -1.5,
+   "m_prior": 1.78125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": 0.0,
+   "m_prior": 0.28125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": -0.25,
+   "m_prior": -0.125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": -0.125,
+   "m_prior": 0.5
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": -0.3749999403953552,
+   "m_prior": 0.34375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": -0.3749999403953552,
+   "m_prior": -0.875
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": -0.7499999403953552,
+   "m_prior": -0.25
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Madrid",
+   "positive": true,
+   "m_rule": -0.12500005960464478,
+   "m_prior": -0.28125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Athens",
+   "positive": true,
+   "m_rule": 0.4999999403953552,
+   "m_prior": 0.125
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Vienna",
+   "positive": true,
+   "m_rule": 0.0,
+   "m_prior": -0.5
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Delhi",
+   "positive": false,
+   "m_rule": -0.125,
+   "m_prior": -0.34375
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Brasilia",
+   "positive": false,
+   "m_rule": -0.0,
+   "m_prior": 0.875
+  },
+  {
+   "key": "classify1/eurocap",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Ottawa",
+   "positive": false,
+   "m_rule": -0.3749999403953552,
+   "m_prior": 0.25
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 0.7499999403953552,
+   "m_prior": -2.875
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": 0.6250000596046448,
+   "m_prior": -0.3125
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 0.875,
+   "m_prior": -1.09375
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": 0.5000000596046448,
+   "m_prior": 1.375
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": 0.4999999403953552,
+   "m_prior": -0.15625
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 0,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": 0.5,
+   "m_prior": -1.75
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 1.6249999701976776,
+   "m_prior": 2.875
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": 1.1250000298023224,
+   "m_prior": 0.3125
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 1.25,
+   "m_prior": 1.09375
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": -0.5,
+   "m_prior": -1.375
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": -0.75,
+   "m_prior": 0.15625
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 0,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": 0.625,
+   "m_prior": 1.75
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 1.0,
+   "m_prior": -0.625
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": 0.3749999403953552,
+   "m_prior": -2.5625
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 0.7499999403953552,
+   "m_prior": -1.875
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": 0.6250000596046448,
+   "m_prior": -1.21875
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": 0.25,
+   "m_prior": -1.90625
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 1,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": 0.375,
+   "m_prior": -0.75
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 1.1249999701976776,
+   "m_prior": 0.625
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": 0.5,
+   "m_prior": 2.5625
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 0.0,
+   "m_prior": 1.875
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": -0.75,
+   "m_prior": 1.21875
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": -0.7500000596046448,
+   "m_prior": 1.90625
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 1,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": -0.3749999403953552,
+   "m_prior": 0.75
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 0.625,
+   "m_prior": 0.34375
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": -0.125,
+   "m_prior": -0.9375
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 0.2500000596046448,
+   "m_prior": -0.21875
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": -0.0,
+   "m_prior": -1.21875
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": 0.25,
+   "m_prior": -0.8125
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": false,
+   "labels": 2,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": 0.25,
+   "m_prior": 0.34375
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Spain",
+   "positive": true,
+   "m_rule": 0.7500000596046448,
+   "m_prior": -0.34375
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Finland",
+   "positive": true,
+   "m_rule": 1.1249999701976776,
+   "m_prior": 0.9375
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Greece",
+   "positive": true,
+   "m_rule": 0.875,
+   "m_prior": 0.21875
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Canada",
+   "positive": false,
+   "m_rule": 0.125,
+   "m_prior": 1.21875
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Russia",
+   "positive": false,
+   "m_rule": -0.0,
+   "m_prior": 0.8125
+  },
+  {
+   "key": "classify1/euro",
+   "flipped": true,
+   "labels": 2,
+   "entity": "Mexico",
+   "positive": false,
+   "m_rule": 0.3750000596046448,
+   "m_prior": -0.34375
+  }
+ ]
+}
