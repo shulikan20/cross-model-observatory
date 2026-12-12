@@ -203,3 +203,58 @@ Both are additions; the pre-registered conditions and layer rules are unchanged.
 **Hypothesis (to be tested on test):** the subject-token state at these layers carries mainly subject identity, which the recipient decodes under its own relation context. A donor-specific component exists on donor-only facts: transfer 0.30 vs recipient self 0.14.
 
 Code is now frozen for the test run.
+
+## 2026-12-12 00:45 — Pre-registration: backlog experiments B1–B5
+
+Written before any B-experiment output exists. Predictions use only M1/M1-X **val** numbers seen so far:
+- cross-family transfer is about 0.9–1.0 of self-swap;
+- donor-only transfer is about 0.30, against a recipient self-swap of about 0.14;
+- cross/same is about 1.
+
+All B runs use the test split once, with layers and maps from M1 (chosen on val).
+
+**B1 — shared vs specific part → error probes** (`experiments/b1_shared_specific.py`)
+- Hypothesis: the part of B's subject state not predictable from A (the remainder) carries B-specific recall failures.
+- Predictions:
+  - T1 (B recalls) AUROC from z_B is 0.70–0.85.
+  - T2 (B recalls | A recalls): remainder AUROC exceeds shared AUROC by ≥ 0.03 in at least 8/12 pairs.
+  - B's last-token state is the best single input for both targets.
+- Failure: the remainder is no better than shared on T2 (median diff CI includes 0), or all inputs are within 0.02 of the relation-prior baseline.
+
+**B2 — pooled donor states vs voting; disagreement → errors** (`experiments/b2_pool_repair.py`)
+- Hypothesis: pooling mapped donor states repairs some of B's misses but damages B's hits, because a swap is lossy (self-swap ≈ 0.5). Text voting is the better reliability tool.
+- Predictions:
+  - pool3 on all test facts < B's no-patch accuracy.
+  - pool3 on B misses where a donor knows the fact: 0.25–0.45, above the best single donor by ≥ 0.03.
+  - pool3 on B hits: 0.45–0.70 (harm).
+  - Majority vote of the 4 models beats the best single model by 0.01–0.05 accuracy.
+  - Disagreement AUROC for predicting B errors: donor-state spread 0.55–0.70; text disagreement ≥ 0.70 and higher than state spread.
+  - Dark memories (B misses where gold ranks first among ≤ 30 candidates): 10–25% of misses (paper: 18%).
+- Failure: pool3 below the best single donor on misses; controls (random, other subject) ≥ 0.05; dark fraction outside 5–35%.
+
+**B3 — knowledge read from the prompt** (`experiments/b3_incontext.py`)
+- Hypothesis: following M1-X, the subject state mainly carries identity, so an in-context fact is not carried to a student whose prompt lacks it.
+- Predictions:
+  - transfer_ctx on counterfactual and invented labels ≤ 0.10, and ≤ 0.05 above transfer_noctx.
+  - The self reference (A's own context state into A's bare query) is somewhat higher, 0.05–0.25.
+  - On the true label, transfer_ctx ≈ transfer_noctx, since both carry the identity of a known subject.
+- Failure: transfer_ctx − transfer_noctx ≥ 0.10 on counterfactual or invented items (that would mean the state carries the in-context fact).
+
+**B4 — latent vs text at equal bits** (`experiments/b4_latent_vs_text.py`)
+- Hypothesis: for single facts, a text answer hint is far more bit-efficient than a quantised subject state.
+- Predictions:
+  - The 1-token text hint (≈ 17 bits) gives ≥ 0.60 accuracy on facts A knows and B misses.
+  - The best latent setting at ≤ 512 bits gives ≤ 0.30.
+  - Full-precision latent: ≈ 0.25–0.35 (as donor-only transfer).
+  - Wrong-hint control: B copies the wrong hint ≥ 0.30 of the time (text is persuasive but not verified).
+- Failure: some latent setting at ≤ the bits of the 1-token hint matches or beats it.
+
+**B5 — portable draft heads** (Qwen2.5-1.5B ↔ Qwen2.5-3B, `experiments/b5_draft_heads.py`)
+- Hypothesis: an early-exit head trained on one model works on the other after a Procrustes map, because the two models share a tokenizer and a family.
+- Predictions:
+  - own_head acceptance at 0.75 depth is 0.35–0.60; at 0.25 depth it is ≤ 0.20.
+  - portable_procr retains ≥ 0.70 of own_head at 0.5 and 0.75 depth.
+  - portable_ridge ≥ portable_procr.
+  - ctrl_random_rot ≤ unigram + 0.02.
+  - Full small-model draft (draft_model_A) 0.60–0.80, above any head.
+- Failure: portable_procr < 0.5 × own_head at 0.75 depth, or random rotation ≥ 0.05 above unigram.
