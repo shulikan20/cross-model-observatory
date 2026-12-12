@@ -1,0 +1,1 @@
+01:04:18 [b5] 400 train / 100 test chunks of 128 tokens
