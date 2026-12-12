@@ -38,3 +38,9 @@
 20:19:57 [locus] qwen3b 250/288 classify1/eurocap gap 1.41
 20:29:21 [locus] qwen3b done in 7077s; used {'classify/fly': 10, 'classify/water': 17, 'classify/metal': 12, 'classify/eurocap': 12, 'classify/euro': 11, 'law/fall': 6, 'law/color': 6, 'operator/plusk': 24, 'classify1/fly': 8, 'classify1/water': 16, 'classify1/metal': 12, 'classify1/eurocap': 6, 'classify1/euro': 9}
 20:30:00 [locus] smollm1.7b 0/288 classify/fly gap 2.11
+20:40:28 [locus] smollm1.7b 40/288 classify/water gap 1.74
+20:42:47 [locus] smollm1.7b 50/288 classify/metal gap 1.64
+20:45:05 [locus] smollm1.7b 60/288 classify/metal gap 2.33
+20:55:19 [locus] smollm1.7b 100/288 classify/euro gap 1.02
+20:55:52 [locus] smollm1.7b 110/288 classify/euro gap 1.02
+20:56:47 [locus] smollm1.7b 120/288 law/fall gap 1.95
