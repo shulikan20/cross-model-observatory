@@ -13,3 +13,23 @@
 19:10:56 [structure] qwen1.5b|rand:qwen1.5b done {}
 19:13:08 [structure] qwen1.5b|rand:pythia410m done {}
 19:18:44 [structure] qwen3b|qwen1.5b done {"spearman_cka_vs_transfer": 0.5039141714005577, "cka_argmax_cell": [0, 0], "spearman_rsa_vs_transfer": 0.3940854525219895, "rsa_argmax_cell": [33, 27], "spearman_mknn_vs_transfer": 0.3494692322403557
+19:20:20 [structure] qwen3b|smollm360m done {}
+19:22:06 [structure] qwen3b|smollm1.7b done {"spearman_cka_vs_transfer": 0.6679324807755629, "cka_argmax_cell": [11, 7], "spearman_rsa_vs_transfer": 0.6112785706352123, "rsa_argmax_cell": [26, 17], "spearman_mknn_vs_transfer": 0.753177376596526
+19:23:16 [structure] qwen3b|olmo1b done {"spearman_cka_vs_transfer": 0.43985500350256995, "cka_argmax_cell": [11, 5], "spearman_rsa_vs_transfer": 0.2618514688257135, "rsa_argmax_cell": [8, 12], "spearman_mknn_vs_transfer": 0.538928493809701
+19:24:55 [structure] qwen3b|rand:qwen1.5b done {}
+19:26:05 [structure] qwen3b|rand:pythia410m done {}
+19:27:19 [structure] smollm1.7b|qwen1.5b done {"spearman_cka_vs_transfer": 0.3146825156376557, "cka_argmax_cell": [20, 26], "spearman_rsa_vs_transfer": 0.3851909916622979, "rsa_argmax_cell": [16, 19], "spearman_mknn_vs_transfer": 0.07543229522255
+19:29:06 [structure] smollm1.7b|qwen3b done {"spearman_cka_vs_transfer": 0.4007391439216747, "cka_argmax_cell": [7, 11], "spearman_rsa_vs_transfer": 0.41525753305727514, "rsa_argmax_cell": [17, 26], "spearman_mknn_vs_transfer": 0.34331337813269
+19:30:10 [structure] smollm1.7b|smollm360m done {}
+19:30:58 [structure] smollm1.7b|olmo1b done {"spearman_cka_vs_transfer": 0.2876513219100794, "cka_argmax_cell": [20, 14], "spearman_rsa_vs_transfer": 0.3750582388415707, "rsa_argmax_cell": [13, 10], "spearman_mknn_vs_transfer": 0.12484663819671
+19:31:29 [structure] olmo1b|qwen0.5b done {}
+19:32:17 [structure] olmo1b|qwen1.5b done {"spearman_cka_vs_transfer": 0.7313982136960665, "cka_argmax_cell": [14, 26], "spearman_rsa_vs_transfer": 0.781860152976381, "rsa_argmax_cell": [11, 19], "spearman_mknn_vs_transfer": 0.588726333486313
+19:33:34 [structure] olmo1b|qwen3b done {"spearman_cka_vs_transfer": 0.7033655021411874, "cka_argmax_cell": [5, 11], "spearman_rsa_vs_transfer": 0.6373759305951625, "rsa_argmax_cell": [12, 8], "spearman_mknn_vs_transfer": 0.73326885341901, 
+19:34:19 [structure] olmo1b|smollm360m done {}
+19:35:12 [structure] olmo1b|smollm1.7b done {"spearman_cka_vs_transfer": 0.5939270648518121, "cka_argmax_cell": [14, 20], "spearman_rsa_vs_transfer": 0.7024269379602623, "rsa_argmax_cell": [10, 13], "spearman_mknn_vs_transfer": 0.62781302324964
+19:35:48 [structure] olmo1b|pythia410m done {}
+19:36:40 [structure] olmo1b|pythia1.4b done {}
+19:37:30 [structure] olmo1b|rand:qwen1.5b done {}
+19:38:06 [structure] olmo1b|rand:pythia410m done {}
+19:38:31 [structure] pythia410m|qwen0.5b done {}
+19:39:13 [structure] pythia410m|qwen1.5b done {}
