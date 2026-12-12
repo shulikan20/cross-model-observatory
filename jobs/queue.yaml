@@ -1,0 +1,21 @@
+# Shared job list for all workers (scripts/worker.py). Edit only from the cloud session.
+# where: any | cloud | mac | gpu | legacy (legacy = run by scripts/resume_all.sh, listed for dependencies only)
+# done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
+# Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
+jobs:
+  - id: b3-incontext
+    where: legacy
+    done: runs/2026-12-11_b3-incontext/results.json
+    cmd: python3 -m experiments.b3_incontext --config configs/b3.yaml
+  - id: b4-latent-vs-text
+    where: legacy
+    done: runs/2026-12-11_b4-latent-vs-text/results.json
+    cmd: python3 -m experiments.b4_latent_vs_text --config configs/b4.yaml
+  - id: m1x-knowledge
+    where: legacy
+    done: runs/2026-12-11_m1x-knowledge-vs-identity/results.json
+    cmd: python3 -m experiments.m1x_knowledge --config configs/m1x.yaml
+  - id: env-check-mac
+    where: mac
+    done: runs/env_check_mac.json
+    cmd: python3 scripts/env_check.py --out runs/env_check_mac.json

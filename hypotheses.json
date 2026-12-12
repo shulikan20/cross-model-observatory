@@ -1,0 +1,241 @@
+{
+ "hypotheses": [
+  {
+   "id": "H-001",
+   "statement": "A rotation + scale fit on centred subject-token states lets a recipient 1-3B model use a donor's subject state for factual recall (Plato's Key replication).",
+   "mode": "confirmatory",
+   "prediction": "median transfer/self 0.55-0.90; every pair above every control; controls <= 5%",
+   "kill_criterion": "median ratio < 0.4, or transfer not above controls for most pairs",
+   "status": "replicated",
+   "family": "D-intervention",
+   "findings_ref": "FINDINGS 2026-12-11 M1 pre-registration; 2026-12-12 11:00 / 11:55",
+   "created": "2026-12-12T13:46:09",
+   "updated": "2026-12-12T13:46:09"
+  },
+  {
+   "id": "H-002",
+   "statement": "At 1-3B scale transfer is closer to self-swap (ratio ~0.95) and lower-dimensional (PCA-128 keeps 0.89) than at the paper's scale, because shallow recipient layers leave little to reconcile.",
+   "mode": "exploratory",
+   "prediction": "-",
+   "kill_criterion": "-",
+   "status": "alive",
+   "family": "A-structure",
+   "findings_ref": "FINDINGS 2026-12-12 11:55",
+   "created": "2026-12-12T13:46:09",
+   "updated": "2026-12-12T13:46:09"
+  },
+  {
+   "id": "H-003",
+   "statement": "The part of B's subject state not predictable from A carries B-specific recall failures.",
+   "mode": "confirmatory",
+   "prediction": "T2 remainder AUROC exceeds shared by >= 0.03 in >= 8/12 pairs",
+   "kill_criterion": "remainder no better than shared on T2",
+   "status": "refuted",
+   "family": "A-structure",
+   "findings_ref": "FINDINGS 2026-12-12 12:30",
+   "created": "2026-12-12T13:46:09",
+   "updated": "2026-12-12T13:46:09"
+  },
+  {
+   "id": "H-004",
+   "statement": "Pooling mapped donor states repairs recipient misses better than the best single donor.",
+   "mode": "confirmatory",
+   "prediction": "pool3 >= best single donor + 0.03 on donor-known misses",
+   "kill_criterion": "pool3 below the best single donor on misses",
+   "status": "refuted",
+   "family": "E-integration",
+   "findings_ref": "FINDINGS 2026-12-12 13:30",
+   "created": "2026-12-12T13:46:09",
+   "updated": "2026-12-12T13:46:09"
+  },
+  {
+   "id": "H-005",
+   "statement": "Text majority voting is a better reliability tool than pooled latent states; text disagreement detects errors better than state spread.",
+   "mode": "confirmatory",
+   "prediction": "vote beats best single by 0.01-0.05; text AUROC >= 0.70 and > state spread",
+   "kill_criterion": "-",
+   "status": "supported",
+   "family": "E-integration",
+   "findings_ref": "FINDINGS 2026-12-12 13:30",
+   "created": "2026-12-12T13:46:09",
+   "updated": "2026-12-12T13:46:09"
+  },
+  {
+   "id": "H-006",
+   "statement": "A linear next-token head trained on one model's layer transfers to a same-family sibling through a Procrustes rotation with >= 0.70 retention.",
+   "mode": "confirmatory",
+   "prediction": "retention >= 0.70",
+   "kill_criterion": "retention < 0.5",
+   "status": "confirmed_heldout",
+   "family": "D-intervention",
+   "findings_ref": "FINDINGS 2026-12-12 02:50",
+   "created": "2026-12-12T13:46:09",
+   "updated": "2026-12-12T13:46:09"
+  },
+  {
+   "id": "H-007",
+   "statement": "Deep donor states deliver the donor's retrieved knowledge, not only subject identity (transfer on facts B does not know, including truly unknown ones).",
+   "mode": "confirmatory",
+   "prediction": "unknown facts: same_deep - self_same > 0 (CI) in >= 8/12 pairs",
+   "kill_criterion": "CI includes 0 in >= 7/12 pairs or median diff < 0.05",
+   "status": "running",
+   "family": "D-intervention",
+   "findings_ref": "FINDINGS 2026-12-11 M1-X pre-registration; 2026-12-12 13:55",
+   "created": "2026-12-12T13:46:09",
+   "updated": "2026-12-12T13:46:09"
+  },
+  {
+   "id": "H-008",
+   "statement": "'Transfer > self-swap' in some M1 pairs is a layer effect (deep state into shallow layer), not a donor effect.",
+   "mode": "confirmatory",
+   "prediction": "self_deep_map within 0.05 of same_chosen in the 4 pairs",
+   "kill_criterion": "self_deep_map below same_chosen by > 0.05 in >= 3/4",
+   "status": "running",
+   "family": "D-intervention",
+   "findings_ref": "FINDINGS 2026-12-12 13:55",
+   "created": "2026-12-12T13:46:09",
+   "updated": "2026-12-12T13:46:09"
+  },
+  {
+   "id": "H-009",
+   "statement": "Facts given in context are not carried by the subject token's state (counterfactual in-context facts do not transfer through it).",
+   "mode": "confirmatory",
+   "prediction": "see FINDINGS B1-B5 pre-registration (B3)",
+   "kill_criterion": "-",
+   "status": "running",
+   "family": "D-intervention",
+   "findings_ref": "FINDINGS 2026-12-12 00:45",
+   "created": "2026-12-12T13:46:09",
+   "updated": "2026-12-12T13:46:09"
+  },
+  {
+   "id": "H-010",
+   "statement": "For discrete facts a short text hint transfers more than an aligned latent state of any size.",
+   "mode": "confirmatory",
+   "prediction": "see FINDINGS B1-B5 pre-registration (B4)",
+   "kill_criterion": "-",
+   "status": "running",
+   "family": "E-integration",
+   "findings_ref": "FINDINGS 2026-12-12 00:45",
+   "created": "2026-12-12T13:46:09",
+   "updated": "2026-12-12T13:46:09"
+  },
+  {
+   "id": "H-011",
+   "statement": "Self-swap and transfer depend on a low-dimensional readout subspace of the recipient's subject state; Procrustes R^2 ~ 0 because alignment is good inside that subspace and poor outside.",
+   "mode": "investigative",
+   "prediction": "to be written before the run",
+   "kill_criterion": "to be written before the run",
+   "status": "proposed",
+   "family": "A-structure",
+   "findings_ref": "",
+   "created": "2026-12-12T13:46:09",
+   "updated": "2026-12-12T13:46:09"
+  }
+ ],
+ "hypothesis_runs": [
+  [
+   "H-001",
+   "2026-12-11_m1-platos-key-v4",
+   "evidence"
+  ],
+  [
+   "H-002",
+   "2026-12-11_m1-platos-key-v4",
+   "evidence"
+  ],
+  [
+   "H-003",
+   "2026-12-11_b1-shared-specific",
+   "evidence"
+  ],
+  [
+   "H-004",
+   "2026-12-11_b2-pool-repair",
+   "evidence"
+  ],
+  [
+   "H-005",
+   "2026-12-11_b2-pool-repair",
+   "evidence"
+  ],
+  [
+   "H-006",
+   "2026-12-11_b5-draft-heads",
+   "evidence"
+  ],
+  [
+   "H-009",
+   "2026-12-11_b3-incontext",
+   "evidence"
+  ]
+ ],
+ "status_history": [
+  [
+   "H-001",
+   "replicated",
+   "seeded from phase-1 FINDINGS",
+   "2026-12-12T13:46:09"
+  ],
+  [
+   "H-002",
+   "alive",
+   "seeded from phase-1 FINDINGS",
+   "2026-12-12T13:46:09"
+  ],
+  [
+   "H-003",
+   "refuted",
+   "seeded from phase-1 FINDINGS",
+   "2026-12-12T13:46:09"
+  ],
+  [
+   "H-004",
+   "refuted",
+   "seeded from phase-1 FINDINGS",
+   "2026-12-12T13:46:09"
+  ],
+  [
+   "H-005",
+   "supported",
+   "seeded from phase-1 FINDINGS",
+   "2026-12-12T13:46:09"
+  ],
+  [
+   "H-006",
+   "confirmed_heldout",
+   "seeded from phase-1 FINDINGS",
+   "2026-12-12T13:46:09"
+  ],
+  [
+   "H-007",
+   "running",
+   "seeded from phase-1 FINDINGS",
+   "2026-12-12T13:46:09"
+  ],
+  [
+   "H-008",
+   "running",
+   "seeded from phase-1 FINDINGS",
+   "2026-12-12T13:46:09"
+  ],
+  [
+   "H-009",
+   "running",
+   "seeded from phase-1 FINDINGS",
+   "2026-12-12T13:46:09"
+  ],
+  [
+   "H-010",
+   "running",
+   "seeded from phase-1 FINDINGS",
+   "2026-12-12T13:46:09"
+  ],
+  [
+   "H-011",
+   "proposed",
+   "seeded from phase-1 FINDINGS",
+   "2026-12-12T13:46:09"
+  ]
+ ]
+}

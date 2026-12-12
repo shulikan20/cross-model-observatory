@@ -18,7 +18,8 @@ import sys
 import yaml
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DB = os.environ.get("LAB_DB", os.path.join(ROOT, "lab.db"))
+DB = os.environ.get("LAB_DB", os.path.join(ROOT, "lab.db"))  # local, not committed (rebuilt from text)
+BOARD_JSON = os.path.join(ROOT, "hypotheses.json")  # committed source of truth for the board
 MODES = ("exploratory", "investigative", "confirmatory")
 STATUSES = ("proposed", "running", "alive", "supported", "confirmed_heldout", "replicated", "refuted", "dropped")
 
@@ -52,7 +53,34 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     con = sqlite3.connect(path or DB, timeout=30)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    if path is None and os.path.exists(BOARD_JSON) and con.execute("SELECT count(*) FROM hypotheses").fetchone()[0] == 0:
+        _import_board(con)
     return con
+
+
+def _import_board(con):
+    d = json.load(open(BOARD_JSON))
+    for h in d["hypotheses"]:
+        con.execute("INSERT OR REPLACE INTO hypotheses VALUES (?,?,?,?,?,?,?,?,?,?)",
+                    tuple(h[k] for k in ("id", "statement", "mode", "prediction", "kill_criterion", "status", "family",
+                                         "findings_ref", "created", "updated")))
+    for r in d["hypothesis_runs"]:
+        con.execute("INSERT OR IGNORE INTO hypothesis_runs VALUES (?,?,?)", tuple(r))
+    for r in d["status_history"]:
+        con.execute("INSERT INTO status_history VALUES (?,?,?,?)", tuple(r))
+    con.commit()
+
+
+def export_board(con):
+    """Write the board to hypotheses.json (text, diff-able, merge-safe), so every machine shares it."""
+    if con.execute("PRAGMA database_list").fetchone()[2] != os.path.abspath(DB):
+        return
+    d = dict(hypotheses=[dict(r) for r in con.execute("SELECT * FROM hypotheses ORDER BY id")],
+             hypothesis_runs=[list(r) for r in con.execute("SELECT * FROM hypothesis_runs ORDER BY 1, 2")],
+             status_history=[list(r) for r in con.execute("SELECT * FROM status_history ORDER BY ts, 1")])
+    tmp = BOARD_JSON + ".tmp"
+    json.dump(d, open(tmp, "w"), indent=1)
+    os.replace(tmp, BOARD_JSON)
 
 
 def _models_from_cfg(cfg):
@@ -145,6 +173,7 @@ def add_hypothesis(hid, statement, mode, prediction="", kill_criterion="", statu
     for r in runs:
         con.execute("INSERT OR IGNORE INTO hypothesis_runs VALUES (?,?,?)", (hid, r, "evidence"))
     con.commit()
+    export_board(con)
     if own:
         con.close()
 
@@ -159,6 +188,7 @@ def set_status(hid, status, note, runs=(), con=None):
     for r in runs:
         con.execute("INSERT OR IGNORE INTO hypothesis_runs VALUES (?,?,?)", (hid, r, "evidence"))
     con.commit()
+    export_board(con)
     if own:
         con.close()
 
