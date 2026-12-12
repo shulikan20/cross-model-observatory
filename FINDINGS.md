@@ -624,3 +624,5 @@ Run when the Mac's bank caches exist (`experiments/p2_structure.py`; job structu
   - for the operator: the fraction of items where the rule shifts the margin toward the correct answer relative to the no-rule prior.
 
   The behavioural screen is now exploratory and is used only to choose rules for localisation on train/val. v1 was stopped; v2 reruns on the Mac.
+
+*Timestamp note (14:38 UTC): the two entries above, stamped 15:00 and 15:20, were actually written at about 14:33 and 14:37 UTC. I misread the Mac's local-time log (UTC+1). The commit times are authoritative; the entries are left unedited.*
