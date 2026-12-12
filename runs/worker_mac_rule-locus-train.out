@@ -54,3 +54,4 @@
 21:47:34 [locus] olmo1b 170/288 classify1/fly gap 2.54
 21:55:18 [locus] olmo1b 220/288 classify1/metal gap 2.28
 21:56:53 [locus] olmo1b 240/288 classify1/eurocap gap 3.45
+22:04:07 [locus] olmo1b done in 2278s; used {'classify/fly': 11, 'classify/water': 12, 'classify/metal': 12, 'classify/eurocap': 12, 'classify/euro': 1, 'law/fall': 2, 'law/color': 0, 'operator/plusk': 3, 'classify1/fly': 10, 'classify1/water': 12, 'classify1/metal': 6, 'classify1/eurocap': 12, 'classify1/euro': 8}
