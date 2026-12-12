@@ -1,0 +1,1 @@
+2026-12-12T05:26:46 2790933f48b57c81f2ac27282460a0ac1cbb6f31 argv=/home/user/cross-model-observatory/experiments/b3_incontext.py --config /tmp/claude-0/s/553678134305/scratchpad/b3_debug.yaml --split val --students qwen1.5b
