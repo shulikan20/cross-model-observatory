@@ -35,3 +35,9 @@
 19:38:06 [structure] olmo1b|rand:pythia410m done {}
 19:38:31 [structure] pythia410m|qwen0.5b done {}
 19:39:13 [structure] pythia410m|qwen1.5b done {}
+19:40:27 [structure] pythia410m|qwen3b done {}
+19:41:01 [structure] pythia410m|smollm360m done {}
+19:41:52 [structure] pythia410m|smollm1.7b done {}
+19:42:34 [structure] pythia410m|rand:qwen1.5b done {}
+19:43:01 [structure] pythia410m|rand:pythia410m done {}
+19:43:49 [structure] pythia1.4b|qwen0.5b done {}
