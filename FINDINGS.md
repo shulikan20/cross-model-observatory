@@ -640,3 +640,30 @@ Design: `experiments/p2_rule_locus.py`. Train twins only. Up to 24 pairs per rul
 
 **Noise floor:** the 95th percentile of |effect| at pre-difference positions and of sham patches, both reported per rule. Effects below 2× that floor are not interpreted.
 **Why it matters:** the layer and group with the highest specific effect is where step 3b (transplantation) will take its rule state from.
+
+## 2026-12-12 15:25 UTC — Result (exploratory): rule localisation in qwen1.5b (train twins)
+Run `runs/p2-rule-locus/qwen1.5b.json`, produced on the Mac (MPS); summary from `experiments/p2_rule_locus_report.py`.
+- Layers patched: 0, 4, 7, 10, 14, 18, 21, 24, 27 (of 28).
+- Items used, i.e. clean-vs-flipped gap ≥ 1 nat:
+  - operator 24/24;
+  - classify fly 12, water 12, metal 12, euro 11, but eurocap only 1;
+  - laws 6/12 each.
+- **Noise floor:** sham and pre-difference positions give 0.000 for classify, 0.02 for the operator and 0.06 for law/color. MPS is deterministic here, unlike the CPU batch drift.
+
+**Observations (patch effect at α=1; 0 = flipped behaviour, 1 = clean):**
+- **Classify rules (all 5).** The effect stays at the label tokens ('diff', about 0.9–1.2) from layer 0 to layer 21 (75% depth). It then appears at the last position (0.6–0.9 at layers 24–27).
+  - 'rule_rest' and 'query' positions carry ≈ 0 at every layer (|E| ≤ 0.14).
+  - No position between the labels and the answer holds the rule.
+- **Operator.** From layer 4 to 18 the effect is split: the sign token carries 0.4–0.5 and the following rule tokens ('rule_rest') 0.35–0.5. At layer 21 it is at the last position (0.81), and 1.0 at layer 27.
+- **law/fall.** The last position carries the effect from mid-depth (0.47 at layer 14, 0.73 at layer 18), earlier than for classify. law/color behaves like classify.
+- **Controls.** Random directions and norm-matched noise at the same positions give ≤ 0.1, mostly negative. The large effects are specific to the clean state.
+
+**Scoring the 14:56 expectations:**
+- E1 holds trivially.
+- E2 (migration via rule_rest and query): **wrong for classify**, partly right for the operator.
+- E3: right in direction (operator concentrated; classify not spread but concentrated at the labels).
+- E4: random directions here are not large, unlike the qwen0.5b smoke test. Diagnosis: the smoke used gaps < 1 and the bf16 CPU path.
+
+**Hypothesis (H-017, new).** In qwen1.5b, classification rules given in context are not re-encoded at later rule positions. The label-to-property binding is read from the label tokens at answer time, through attention in layers about 21–24. The operator rule is instead partly re-encoded on the tokens after it. Testable predictions:
+1. The same "late lookup" pattern in other models.
+2. Transplanting 'restw' states (the positions after the labels) transfers nothing for classify, but transfers part of the effect for the operator.

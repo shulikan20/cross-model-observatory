@@ -260,8 +260,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/p2_rule_transplant.yaml")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--donors", default=None)
+    ap.add_argument("--recipients", default=None)
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
+    for k in ("donors", "recipients"):
+        if getattr(a, k):
+            cfg[k] = getattr(a, k).split(",")
     run = os.path.join(ROOT, "runs", cfg["name"] + ("-debug" if a.limit else ""))
     make_run_dir(cfg, run)
     log = Logger(os.path.join(run, "log.txt"))

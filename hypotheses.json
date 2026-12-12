@@ -191,6 +191,18 @@
    "findings_ref": "FINDINGS 2026-12-12 15:00",
    "created": "2026-12-12T14:35:34",
    "updated": "2026-12-12T14:35:34"
+  },
+  {
+   "id": "H-017",
+   "statement": "In-context classification rules are not re-encoded at later rule positions: the label-property binding is read from the label tokens at answer time (late lookup), whereas an arithmetic operator is partly re-encoded on following tokens.",
+   "mode": "investigative",
+   "prediction": "Other models show the same pattern (restw/rule_rest effect <0.15 for classify, >0.3 for operator at mid depth); transplant of restw states transfers nothing for classify.",
+   "kill_criterion": "rule_rest/query positions carry >0.3 for classify in >=2 of 4 other models",
+   "status": "proposed",
+   "family": "D-intervention",
+   "findings_ref": "FINDINGS 2026-12-12 15:25",
+   "created": "2026-12-12T15:22:40",
+   "updated": "2026-12-12T15:22:40"
   }
  ],
  "hypothesis_runs": [
@@ -343,6 +355,12 @@
    "proposed",
    "created",
    "2026-12-12T14:35:34"
+  ],
+  [
+   "H-017",
+   "proposed",
+   "created",
+   "2026-12-12T15:22:40"
   ]
  ]
 }
