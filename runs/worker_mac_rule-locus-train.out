@@ -27,3 +27,8 @@
 19:43:23 [locus] qwen3b 160/288 operator/plusk gap 10.84
 19:56:46 [locus] qwen3b 200/288 classify1/water gap 3.42
 20:03:11 [locus] qwen3b 210/288 classify1/water gap 2.31
+20:17:15 [locus] qwen3b 240/288 classify1/eurocap gap 1.29
+20:19:57 [locus] qwen3b 250/288 classify1/eurocap gap 1.41
+20:29:21 [locus] qwen3b done in 7077s; used {'classify/fly': 10, 'classify/water': 17, 'classify/metal': 12, 'classify/eurocap': 12, 'classify/euro': 11, 'law/fall': 6, 'law/color': 6, 'operator/plusk': 24, 'classify1/fly': 8, 'classify1/water': 16, 'classify1/metal': 12, 'classify1/eurocap': 6, 'classify1/euro': 9}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 4700.90it/s]
+20:30:00 [locus] smollm1.7b 0/288 classify/fly gap 2.11
