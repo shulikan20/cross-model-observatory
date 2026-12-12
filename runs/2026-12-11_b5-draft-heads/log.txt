@@ -6,3 +6,5 @@
 01:30:41 [b5] sanity qwen1.5b: final-state argmax agreement 0.9785
 01:30:52 [b5] sanity qwen3b: final-state argmax agreement 0.9797
 01:30:56 [b5] dropped 59 sink tokens of 64000 (0.0009)
+01:40:43 [b5] alphas: headA 0.01 (val 0.290) headB 0.001 (val 0.287) map 0.01 (val 0.265)
+01:43:29 [b5] qwen1.5b head -> qwen3b (L7/L9): own_head=0.279 portable_procr=0.266 portable_ridge=0.269 ctrl_random_rot=0.036 A_own_head_on_A=0.288
