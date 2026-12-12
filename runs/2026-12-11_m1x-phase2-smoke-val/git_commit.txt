@@ -1,0 +1,1 @@
+2026-12-12T13:35:52 a9513c67feef90a403749afa68908aed1e53f1be-dirty argv=/home/user/cross-model-observatory/experiments/m1x_knowledge.py --split val --limit 300 --pairs smollm1.7b__qwen1.5b --set name=m1x-phase2-smoke-val --set max_both=20 --set n_candidates=5

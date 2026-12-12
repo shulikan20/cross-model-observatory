@@ -1,1 +1,24 @@
 13:19:33 [extract] qwen1.5b 64/744  recall so far 0.906  9s
+13:20:17 [extract] qwen1.5b: recall 0.906, max|h| 236, 54s
+13:20:20 [extract] qwen1.5b 64/744  recall so far 0.203  2s
+13:20:44 [extract] qwen1.5b: recall 0.152, max|h| 254, 26s
+13:20:58 [extract] smollm1.7b 64/744  recall so far 0.781  13s
+13:21:44 [extract] smollm1.7b: recall 0.929, max|h| 1400, 59s
+13:21:48 [extract] smollm1.7b 64/744  recall so far 0.234  3s
+13:22:20 [extract] smollm1.7b: recall 0.151, max|h| 1384, 35s
+13:22:39 [extract] olmo1b 64/744  recall so far 0.781  2s
+13:23:11 [extract] olmo1b: recall 0.919, max|h| 70, 34s
+13:23:25 [extract] olmo1b 64/744  recall so far 0.125  1s
+13:23:45 [extract] olmo1b: recall 0.164, max|h| 95, 21s
+13:24:13 [extract] qwen3b 64/744  recall so far 0.906  27s
+13:25:26 [extract] qwen3b: recall 0.962, max|h| 344, 100s
+13:25:32 [extract] qwen3b 64/744  recall so far 0.281  5s
+13:26:21 [extract] qwen3b: recall 0.173, max|h| 472, 54s
+13:26:21 [b3] teacher follows context: {'qwen1.5b': {'true': 0.979757085020243, 'counterfactual': 0.7975708502024291, 'invented': 0.94}, 'smollm1.7b': {'true': 0.979757085020243, 'counterfactual': 0.8582995951417004, 'invented': 0.948}, 'olmo1b': {'true': 0.9878542510121457, 'counterfactual': 0.7732793522267206, 'invented': 0.996}, 'qwen3b': {'true': 0.9959514170040485, 'counterfactual': 0.8906882591093117, 'invented': 1.0}}
+13:26:21 [b3] bare query acc (in-context answer): {'qwen1.5b': {'true': 0.44534412955465585, 'counterfactual': 0.008097165991902834, 'invented': 0.004}, 'smollm1.7b': {'true': 0.4493927125506073, 'counterfactual': 0.0, 'invented': 0.004}, 'olmo1b': {'true': 0.4898785425101215, 'counterfactual': 0.004048582995951417, 'invented': 0.0}, 'qwen3b': {'true': 0.5060728744939271, 'counterfactual': 0.004048582995951417, 'invented': 0.012}}
+13:28:26 [b3] smollm1.7b->qwen1.5b no_patch: tru=0.450 cou=0.009 inv=0.004 | transfer_ctx: tru=0.393 cou=0.042 inv=0.025 | transfer_noctx: tru=0.459 cou=0.005 inv=0.000 | random_ctx: tru=0.269 cou=0.028 inv=0.000
+13:29:50 [b3] olmo1b->qwen1.5b no_patch: tru=0.451 cou=0.010 inv=0.004 | transfer_ctx: tru=0.480 cou=0.058 inv=0.024 | transfer_noctx: tru=0.484 cou=0.005 inv=0.004 | random_ctx: tru=0.266 cou=0.026 inv=0.000
+13:31:13 [b3] qwen3b->qwen1.5b no_patch: tru=0.447 cou=0.009 inv=0.004 | transfer_ctx: tru=0.443 cou=0.023 inv=0.004 | transfer_noctx: tru=0.455 cou=0.018 inv=0.004 | random_ctx: tru=0.236 cou=0.009 inv=0.016
+13:31:13 [b3] self qwen1.5b: tru=0.479 cou=0.041 inv=0.013 (291s)
+13:33:31 [b3] qwen1.5b->smollm1.7b no_patch: tru=0.450 cou=0.000 inv=0.004 | transfer_ctx: tru=0.500 cou=0.015 inv=0.009 | transfer_noctx: tru=0.504 cou=0.000 inv=0.004 | random_ctx: tru=0.236 cou=0.000 inv=0.000
+13:35:14 [b3] olmo1b->smollm1.7b no_patch: tru=0.447 cou=0.000 inv=0.004 | transfer_ctx: tru=0.545 cou=0.073 inv=0.080 | transfer_noctx: tru=0.492 cou=0.005 inv=0.004 | random_ctx: tru=0.258 cou=0.005 inv=0.004

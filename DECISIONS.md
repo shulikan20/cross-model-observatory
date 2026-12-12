@@ -109,3 +109,12 @@ At 03:20 the sweep crashed with `LinAlgError: SVD did not converge`. It happened
 - **Fix.** `align.svd_robust` retries with the QR-iteration driver (gesvd, scipy) on that error. Non-finite input still raises. Results are mathematically identical; this is tested against the default driver.
 - **Scope.** Used for every SVD in the code (Procrustes, PCA-Procrustes, B4 PCA).
 - **Cost.** The qwen3b→smollm1.7b pair's in-memory grid, about 2 h with CPU sharing, was lost. It reruns from scratch, now with per-batch checkpoints (D-015).
+
+## D-017 — Phase 2 starts; M1-X un-held (2026-12-12)
+The user replaced the brief (now CLAUDE.md) and released M1-X. Of the options in docs/m1x_plan.md I run: all 12 pairs, plus the dark split (option 3), plus the cross-layer self-swap control the brief asks for. Not run: deeper recipient layer (option 4) and more X relations (option 5). The self-deep control answers the layer question more directly than option 4, and option 5 adds extraction time for a test that val already showed is clean (no X leak).
+
+## D-018 — M1-X runtime cap and additions (2026-12-12, before test output)
+- Val took 37 min per pair. both_recall swaps are capped at 250 per pair (seeded), so 12 pairs fit in about 4–5 h.
+- CI half-width at n = 250 is about ±0.06, enough to compare same/cross and self conditions.
+- The donor_only set is not capped; it is the scarce one.
+- Debug flags `--limit` and `--set` were added for smoke runs on val only.

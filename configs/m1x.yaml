@@ -6,3 +6,7 @@ donor_layers: {mid: 0.4, deep: 0.85, chosen: m1_val_choice}
 cross_relation_templates: [P36, P37, P364]
 batch_size: 64
 n_boot: 2000
+# phase-2 additions (2026-12-12, before any M1-X test output; FINDINGS 13:55, D-018)
+n_candidates: 30        # dark split: B ranks gold first among 30 relation answers
+self_deep_frac: 0.85    # cross-layer self-swap control: B's own state from round(0.85 L_B)
+max_both: 250           # runtime cap on both-recall swaps per pair (seeded subsample)

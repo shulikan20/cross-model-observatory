@@ -1,0 +1,4 @@
+13:35:53 [extract] cache hit /home/user/cross-model-observatory/cache/m1x/3a4d0ea506bf_val/qwen1.5b
+13:35:53 [extract] cache hit /home/user/cross-model-observatory/cache/m1x/3a4d0ea506bf_val/smollm1.7b
+13:35:53 [extract] cache hit /home/user/cross-model-observatory/cache/m1x/3a4d0ea506bf_val/olmo1b
+13:35:54 [extract] cache hit /home/user/cross-model-observatory/cache/m1x/3a4d0ea506bf_val/qwen3b

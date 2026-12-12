@@ -497,3 +497,30 @@ Text ensembles on the same facts: best single model 0.418 (qwen3b); **majority v
 - Pooling states is not better than the single best donor.
 
 **Observation:** a mapped donor state does repair recipient misses well above control: +0.18 to +0.29 over the best control. So latent transfer carries usable fact information, but it is not the best way to combine models.
+
+---
+
+# Phase 2 begins (2026-12-12 13:50). Brief: CLAUDE.md. Phase-1 close-out first.
+
+## 2026-12-12 13:55 — Pre-registration: M1-X on test with two phase-2 additions (confirmatory)
+
+M1-X is no longer on hold (CLAUDE.md §3). The original M1-X predictions (2026-12-11 entry and the 23:00 amendment) stand unchanged. Added before any M1-X test output exists (D-018):
+
+**(a) Dark split of donor-only facts.**
+- Definition: a donor-only fact (A recalls S′, B does not) is *dark* if B, on its own unpatched prompt, ranks the gold answer first among 30 answers of the same relation (teacher-forced log-prob, as in B2). Otherwise it is *unknown*.
+- Question: does transfer on donor-only facts deliver the donor's knowledge, or does a clean subject state release something B half-knew?
+- Predictions, as medians over 12 pairs:
+  - On *unknown* facts: same_deep is 0.12–0.30; self_same is ≤ 0.08; same_deep − self_same > 0 with CI excluding 0 in ≥ 8/12 pairs.
+  - On *dark* facts both are higher: same_deep 0.30–0.55, self_same 0.15–0.40.
+- Kill criterion for "the donor's knowledge is transferred": on unknown facts, same_deep − self_same has a CI including 0 in ≥ 7/12 pairs, or the median difference is < 0.05.
+
+**(b) Cross-layer self-swap control.**
+- self_deep_map: B's *own* subject state from layer round(0.85·L_B), Procrustes-mapped onto ℓB on train. self_deep_raw: the same state, unmapped.
+- Question: is "transfer > self-swap" (4 M1 pairs, all with deep donor layers) a layer effect or a donor effect?
+- Predictions:
+  - both_recall: self_deep_map ≥ self_same − 0.03 (median), and in the four M1 pairs where transfer > self, self_deep_map is within 0.05 of same_chosen. That would mean a layer effect.
+  - donor_only: self_deep_map ≤ self_same + 0.05 and well below same_deep. A deep state of B cannot supply facts B lacks.
+  - self_deep_raw < self_deep_map (scale mismatch).
+- Kill criterion for "layer effect": in those four pairs self_deep_map is below same_chosen by > 0.05 in ≥ 3/4. Then the excess is a donor effect.
+
+**Runtime cap:** 250 both-recall swaps per pair (seeded). Donor-only facts are not capped.

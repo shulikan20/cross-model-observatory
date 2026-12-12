@@ -24,6 +24,7 @@ from lab.data import counterfact as cf
 from lab.extract import extract, load_cache
 from lab.metrics import bootstrap_mean_ci, normalize
 from lab.runs import Logger, dump, make_run_dir
+from lab.score import candidate_logprobs
 from lab.swaps import build_swaps, run_patched
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -59,8 +60,13 @@ def main():
     ap.add_argument("--pairs", default=None, help="comma list donor__recipient (debug)")
     ap.add_argument("--extract-only", action="store_true", help="only build the cross-prompt caches")
     ap.add_argument("--split", default="test", help="'val' for a debug run that leaves test untouched")
+    ap.add_argument("--limit", type=int, default=0, help="debug: seeded subsample of eval facts")
+    ap.add_argument("--set", action="append", default=[], help="debug: override cfg key=value (yaml)")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(args.config))
+    for kv in args.set:
+        k, v = kv.split("=", 1)
+        cfg[k] = yaml.safe_load(v)
     run_dir = make_run_dir(cfg, os.path.join(ROOT, "runs", f"{cfg['date']}_{cfg['name']}"))
     log = Logger(os.path.join(run_dir, "log.txt"))
     m1 = os.path.join(ROOT, cfg["m1_run"])
@@ -91,14 +97,42 @@ def main():
     if args.extract_only:
         return
     xrow = {x["id"]: k for k, x in enumerate(xf)}
+    if args.limit:
+        test_ids = np.sort(np.random.default_rng(1).choice(test_ids, min(args.limit, len(test_ids)), replace=False))
     xmeta = {m: json.load(open(os.path.join(xcache(m), "meta.json"))) for m in ms}
 
     def first_word(c):
         w = normalize(c).split()
         return w[0] if w else "<none>"
+    rel = np.array([f["relation"] for f in facts])
+    from collections import Counter
+    ans_by_rel = {r: [a for a, _ in Counter(facts[j]["answer"] for j in np.where(ok & (rel == r))[0]).most_common()]
+                  for r in sel}
+
+    def dark_flags(model, tok, B):
+        """For every eval fact B misses: does B rank the gold answer first among n_candidates relation answers
+        (teacher-forced, unpatched prompt)? 'dark' = half-known; else truly unknown (phase-2 addition)."""
+        path = os.path.join(run_dir, f"dark_{B}.json")
+        if os.path.exists(path):
+            return {int(k): v for k, v in json.load(open(path)).items()}
+        miss = [int(i) for i in test_ids if not recall[B][i]]
+        P, C, owner = [], [], []
+        for i in miss:
+            g = facts[i]["answer"]
+            cands = [g] + [a for a in ans_by_rel[facts[i]["relation"]] if normalize(a) != normalize(g)][: cfg["n_candidates"] - 1]
+            P += [facts[i]["prompt"]] * len(cands)
+            C += cands
+            owner += [i] * len(cands)
+        lp = candidate_logprobs(model, tok, P, C, cfg["batch_size"])
+        owner = np.array(owner)
+        out = {i: bool(lp[owner == i][0] >= lp[owner == i].max()) for i in miss}
+        dump({str(k): v for k, v in out.items()}, path)
+        log(f"[m1x] dark flags {B}: {sum(out.values())}/{len(out)} misses rank gold first")
+        return out
     results = {}
     for B in ms:
         model = None
+        dark = None
         for A in [a for a in ms if a != B]:
             key = f"{A}__{B}"
             if args.pairs and key not in args.pairs.split(","):
@@ -109,23 +143,31 @@ def main():
                 continue
             if model is None:
                 model, tok = models.load(B)
+                dark = dark_flags(model, tok, B)
             t0 = time.time()
             LA = metas[A]["n_layers"]
             chosenA, lB = json.load(open(os.path.join(m1, "sweep", f"{key}.json")))["chosen"]
             layers = {"mid": int(round(0.4 * LA)), "deep": int(round(0.85 * LA)), "chosen": int(chosenA)}
             tr = np.where(ok & (split == "train") & recall[A] & recall[B])[0]
             SB = load_cache(cache_dir(m1cfg, B), "subj", layers=[lB])[0][0].astype(np.float64)
+            # cross-layer self-swap control (phase 2): B's own state from a deep layer of B, raw and
+            # Procrustes-mapped onto lB, to separate a layer effect from a donor effect
+            lBd = int(round(cfg["self_deep_frac"] * metas[B]["n_layers"]))
+            SBd = load_cache(cache_dir(m1cfg, B), "subj", layers=[lBd])[0][0].astype(np.float64)
             XB = load_cache(xcache(B), "subj", layers=[lB])[0][0].astype(np.float64)
             maps, SA, XA = {}, {}, {}
             for nm, l in layers.items():
                 SA[nm] = load_cache(cache_dir(m1cfg, A), "subj", layers=[l])[0][0].astype(np.float64)
                 XA[nm] = load_cache(xcache(A), "subj", layers=[l])[0][0].astype(np.float64)
                 maps[nm] = align.fit_procrustes(SA[nm][tr], SB[tr])
+            map_self_deep = align.fit_procrustes(SBd[tr], SB[tr])
             rnd = align.fit_random_rotation(SA["deep"][tr], SB[tr], np.random.default_rng(cfg["seed"]))
             mu_B = SB[tr].mean(0)
             rng = np.random.default_rng(cfg["seed"] + 7)
             both_test = {int(i) for i in test_ids if recall[A][i] and recall[B][i]}
             ref = build_swaps(facts, both_test, args.split, rng)  # (S target, S' source), both recall S'
+            if cfg.get("max_both") and len(ref) > cfg["max_both"]:  # runtime cap, fixed before test (D-018)
+                ref = [ref[k] for k in sorted(rng.choice(len(ref), cfg["max_both"], replace=False))]
             don_src = {int(i) for i in test_ids if recall[A][i] and not recall[B][i]}
             tgt = {int(i) for i in test_ids if recall[B][i]}
             don = donor_only_swaps(facts, don_src, tgt, rng)
@@ -143,6 +185,9 @@ def main():
             # recipient's own state for S' (which it fails to recall): separates donor knowledge from
             # latent recipient knowledge released by a clean subject state (added after val debug, before test)
             add("donor_only", "self_same", don, lambda t: SB[t])
+            for setname, sw in [("donor_only", don), ("both_recall", ref)]:
+                add(setname, "self_deep_map", sw, lambda t: map_self_deep(SBd[t:t + 1])[0])
+                add(setname, "self_deep_raw", sw, lambda t: SBd[t])
             add("both_recall", "self_cross", ref, lambda t: XB[xrow[t]])
             for nm in layers:
                 add("both_recall", f"cross_{nm}", ref, lambda t, nm=nm: maps[nm](XA[nm][xrow[t]:xrow[t] + 1])[0])
@@ -155,8 +200,16 @@ def main():
             xans = [xw[t] if xw[t] != first_word(a) else "<none>" for (_, _, _, t, _, a) in rows]
             hit, hit_x, _ = run_patched(model, tok, prompts, pos, [r[4] for r in rows], lB, ans, cfg["batch_size"],
                                         extra_answers=xans)
-            out = dict(layers=layers, lB=lB, n_donor_only=len(don), n_both=len(ref), acc={}, x_leak={})
-            tags = np.array([f"{r[0]}|{r[1]}" for r in rows])
+            out = dict(layers=layers, lB=lB, lB_deep_self=lBd, n_donor_only=len(don), n_both=len(ref), acc={}, x_leak={})
+            # split donor-only facts into half-known (dark) and truly unknown, by B's own candidate ranking
+            sub = [("donor_only_dark" if dark.get(r[3], False) else "donor_only_unknown") if r[0] == "donor_only" else None
+                   for r in rows]
+            dup = [k for k, sb in enumerate(sub) if sb]  # donor-only rows are counted again under their sub-split
+            tags = np.array([f"{r[0]}|{r[1]}" for r in rows] + [f"{sub[k]}|{rows[k][1]}" for k in dup])
+            rows = rows + [rows[k] for k in dup]
+            hit = np.concatenate([hit, hit[dup]])
+            hit_x = np.concatenate([hit_x, np.zeros(len(dup), bool)])
+            xans = xans + ["<none>"] * (len(rows) - len(xans))
             for tg in sorted(set(tags)):
                 m = tags == tg
                 g = [facts[r[2]]["subject"] for r, mm in zip(rows, m) if mm]
@@ -179,9 +232,10 @@ def main():
         return
     # summary over pairs
     summ = {}
-    for setname in ("donor_only", "both_recall"):
-        conds = sorted({c for r in results.values() for c in r["acc"][setname]})
-        summ[setname] = {c: float(np.median([r["acc"][setname][c]["mean"] for r in results.values()])) for c in conds}
+    for setname in ("donor_only", "donor_only_dark", "donor_only_unknown", "both_recall"):
+        conds = sorted({c for r in results.values() for c in r["acc"].get(setname, {})})
+        summ[setname] = {c: float(np.median([r["acc"][setname][c]["mean"] for r in results.values() if c in r["acc"].get(setname, {})]))
+                         for c in conds}
     br = [r["acc"]["both_recall"] for r in results.values()]
     for nm in ("mid", "deep", "chosen"):
         summ[f"cross_over_same_{nm}_median"] = float(np.median([b[f"cross_{nm}"]["mean"] / b[f"same_{nm}"]["mean"]
