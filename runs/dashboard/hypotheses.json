@@ -1,0 +1,138 @@
+[
+ {
+  "id": "H-001",
+  "statement": "A rotation + scale fit on centred subject-token states lets a recipient 1-3B model use a donor's subject state for factual recall (Plato's Key replication).",
+  "mode": "confirmatory",
+  "status": "replicated",
+  "family": "D-intervention",
+  "updated": "2026-12-12T13:46:09"
+ },
+ {
+  "id": "H-002",
+  "statement": "At 1-3B scale transfer is closer to self-swap (ratio ~0.95) and lower-dimensional (PCA-128 keeps 0.89) than at the paper's scale, because shallow recipient layers leave little to reconcile.",
+  "mode": "exploratory",
+  "status": "alive",
+  "family": "A-structure",
+  "updated": "2026-12-12T13:46:09"
+ },
+ {
+  "id": "H-003",
+  "statement": "The part of B's subject state not predictable from A carries B-specific recall failures.",
+  "mode": "confirmatory",
+  "status": "refuted",
+  "family": "A-structure",
+  "updated": "2026-12-12T13:46:09"
+ },
+ {
+  "id": "H-004",
+  "statement": "Pooling mapped donor states repairs recipient misses better than the best single donor.",
+  "mode": "confirmatory",
+  "status": "refuted",
+  "family": "E-integration",
+  "updated": "2026-12-12T13:46:09"
+ },
+ {
+  "id": "H-005",
+  "statement": "Text majority voting is a better reliability tool than pooled latent states; text disagreement detects errors better than state spread.",
+  "mode": "confirmatory",
+  "status": "supported",
+  "family": "E-integration",
+  "updated": "2026-12-12T13:46:09"
+ },
+ {
+  "id": "H-006",
+  "statement": "A linear next-token head trained on one model's layer transfers to a same-family sibling through a Procrustes rotation with >= 0.70 retention.",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "family": "D-intervention",
+  "updated": "2026-12-12T13:46:09"
+ },
+ {
+  "id": "H-007",
+  "statement": "Deep donor states deliver the donor's retrieved knowledge, not only subject identity (transfer on facts B does not know, including truly unknown ones).",
+  "mode": "confirmatory",
+  "status": "running",
+  "family": "D-intervention",
+  "updated": "2026-12-12T13:46:09"
+ },
+ {
+  "id": "H-008",
+  "statement": "'Transfer > self-swap' in some M1 pairs is a layer effect (deep state into shallow layer), not a donor effect.",
+  "mode": "confirmatory",
+  "status": "running",
+  "family": "D-intervention",
+  "updated": "2026-12-12T13:46:09"
+ },
+ {
+  "id": "H-009",
+  "statement": "Facts given in context are not carried by the subject token's state (counterfactual in-context facts do not transfer through it).",
+  "mode": "confirmatory",
+  "status": "supported",
+  "family": "D-intervention",
+  "updated": "2026-12-12T14:13:49"
+ },
+ {
+  "id": "H-010",
+  "statement": "For discrete facts a short text hint transfers more than an aligned latent state of any size.",
+  "mode": "confirmatory",
+  "status": "supported",
+  "family": "E-integration",
+  "updated": "2026-12-12T14:32:33"
+ },
+ {
+  "id": "H-011",
+  "statement": "Self-swap and transfer depend on a low-dimensional readout subspace of the recipient's subject state; Procrustes R^2 ~ 0 because alignment is good inside that subspace and poor outside.",
+  "mode": "investigative",
+  "status": "proposed",
+  "family": "A-structure",
+  "updated": "2026-12-12T13:46:09"
+ },
+ {
+  "id": "H-012",
+  "statement": "Layer-wise geometric agreement (CKA/RSA/mKNN) ranks layer pairs by cross-model swap transfer, but its optimum differs from the transfer optimum.",
+  "mode": "confirmatory",
+  "status": "proposed",
+  "family": "A-structure",
+  "updated": "2026-12-12T14:35:34"
+ },
+ {
+  "id": "H-013",
+  "statement": "The phase-1 deep-donor -> shallow-recipient offset is functional, not geometric: geometric best partners sit at equal relative depth.",
+  "mode": "confirmatory",
+  "status": "proposed",
+  "family": "A-structure",
+  "updated": "2026-12-12T14:35:34"
+ },
+ {
+  "id": "H-014",
+  "statement": "There is a mid-depth band where a word state is closer to its translations than to other concepts, in every trained model >=1B.",
+  "mode": "confirmatory",
+  "status": "proposed",
+  "family": "A-structure",
+  "updated": "2026-12-12T14:35:34"
+ },
+ {
+  "id": "H-015",
+  "statement": "Word senses are separated in mid layers of trained models (same-sense closer than other-sense).",
+  "mode": "confirmatory",
+  "status": "proposed",
+  "family": "A-structure",
+  "updated": "2026-12-12T14:35:34"
+ },
+ {
+  "id": "H-016",
+  "statement": "Nature-tagged concepts have more cross-model neighbourhood agreement than convention-tagged ones (or the reverse).",
+  "mode": "exploratory",
+  "status": "proposed",
+  "family": "A-structure",
+  "updated": "2026-12-12T14:35:34"
+ },
+ {
+  "id": "H-017",
+  "statement": "In-context classification rules are not re-encoded at later rule positions: the label-property binding is read from the label tokens at answer time (late lookup), whereas an arithmetic operator is partly re-encoded on following tokens.",
+  "mode": "investigative",
+  "status": "proposed",
+  "family": "D-intervention",
+  "updated": "2026-12-12T15:22:40"
+ }
+]

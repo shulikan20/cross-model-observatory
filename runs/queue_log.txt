@@ -19,3 +19,7 @@
 2026-12-12 14:32:02 skip b3 (done)
 2026-12-12 14:32:02 skip b4 (done)
 2026-12-12 14:32:02 start m1x: python3 -m experiments.m1x_knowledge --config configs/m1x.yaml
+2026-12-12 16:33:00 done m1x
+2026-12-12 16:33:00 start r1: python3 -m experiments.r1_readout_subspace --config configs/r1.yaml
+2026-12-12 16:51:15 done r1
+2026-12-12 16:51:15 queue finished

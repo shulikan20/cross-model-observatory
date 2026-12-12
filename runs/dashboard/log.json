@@ -1,0 +1,18 @@
+[
+ {
+  "at": "2026-12-12T14:50:00Z",
+  "text": "Structure pre-registration and H-012..H-016 on the board. Rule-localisation experiment built; smoke test fixed three measurement problems."
+ },
+ {
+  "at": "2026-12-12T15:25:00Z",
+  "text": "qwen1.5b rule map: classification rules stay on the label words until ~75% depth, then the answer reads them directly; the operator is half re-encoded on later tokens (H-017)."
+ },
+ {
+  "at": "2026-12-12T15:45:00Z",
+  "text": "Within-model transplant: operator 0.9 of the full effect; classify failed at first because multi-token labels carry the rule on their first sub-token - added single-token labels (now ~1.0)."
+ },
+ {
+  "at": "2026-12-12T16:20:00Z",
+  "text": "Core models downloaded to the Mac. M1-X 9/12 pairs done on the cloud."
+ }
+]

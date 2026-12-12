@@ -1,1 +1,40 @@
 16:36:35 [r1] smollm1.7b__qwen1.5b L21/7 (211s) self_full=0.503 transfer_full=0.490 ctrl_mean_key=0.027 self_in_grad8=0.037 self_out_grad8=0.483 transfer_in_grad8=0.067 transfer_out_grad8=0.477 self_in_pca8=0.080 transfer_in_pca8=0.087 self_in_rand8=0.030 self_in_grad32=0.123 self_out_grad32=0.403 transfer_in_grad32=0.167 transfer_out_grad32=0.363 self_in_pca32=0.233 transfer_in_pca32=0.310 self_in_rand32=0.020 self_in_grad128=0.320 self_out_grad128=0.273 transfer_in_grad128=0.350 transfer_out_grad128=0.237 self_in_pca128=0.360 transfer_in_pca128=0.443 self_in_rand128=0.017 | R2 full=-0.08 in_grad8=0.22 out_grad8=-0.08 in_pca8=0.53 in_grad32=0.21 out_grad32=-0.09 in_pca32=0.48 in_grad128=0.14 out_grad128=-0.11 in_pca128=0.37
+16:41:29 [r1] qwen3b__olmo1b L13/5 (294s) self_full=0.480 transfer_full=0.513 ctrl_mean_key=0.030 self_in_grad8=0.130 self_out_grad8=0.360 transfer_in_grad8=0.167 transfer_out_grad8=0.400 self_in_pca8=0.037 transfer_in_pca8=0.043 self_in_rand8=0.023 self_in_grad32=0.287 self_out_grad32=0.240 transfer_in_grad32=0.353 transfer_out_grad32=0.247 self_in_pca32=0.210 transfer_in_pca32=0.227 self_in_rand32=0.033 self_in_grad128=0.377 self_out_grad128=0.137 transfer_in_grad128=0.470 transfer_out_grad128=0.140 self_in_pca128=0.290 transfer_in_pca128=0.427 self_in_rand128=0.040 | R2 full=-0.36 in_grad8=0.25 out_grad8=-0.36 in_pca8=0.80 in_grad32=0.19 out_grad32=-0.38 in_pca32=0.68 in_grad128=0.05 out_grad128=-0.41 in_pca128=0.44
+16:45:23 [r1] olmo1b__smollm1.7b L14/10 (234s) self_full=0.563 transfer_full=0.530 ctrl_mean_key=0.013 self_in_grad8=0.043 self_out_grad8=0.553 transfer_in_grad8=0.063 transfer_out_grad8=0.513 self_in_pca8=0.077 transfer_in_pca8=0.103 self_in_rand8=0.013 self_in_grad32=0.200 self_out_grad32=0.370 transfer_in_grad32=0.233 transfer_out_grad32=0.397 self_in_pca32=0.270 transfer_in_pca32=0.337 self_in_rand32=0.017 self_in_grad128=0.377 self_out_grad128=0.230 transfer_in_grad128=0.420 transfer_out_grad128=0.270 self_in_pca128=0.433 transfer_in_pca128=0.497 self_in_rand128=0.023 | R2 full=-0.04 in_grad8=0.37 out_grad8=-0.05 in_pca8=0.67 in_grad32=0.35 out_grad32=-0.06 in_pca32=0.62 in_grad128=0.26 out_grad128=-0.09 in_pca128=0.50
+16:51:14 [r1] qwen1.5b__qwen3b L17/16 (351s) self_full=0.590 transfer_full=0.470 ctrl_mean_key=0.023 self_in_grad8=0.020 self_out_grad8=0.590 transfer_in_grad8=0.020 transfer_out_grad8=0.457 self_in_pca8=0.083 transfer_in_pca8=0.093 self_in_rand8=0.023 self_in_grad32=0.130 self_out_grad32=0.507 transfer_in_grad32=0.137 transfer_out_grad32=0.400 self_in_pca32=0.293 transfer_in_pca32=0.303 self_in_rand32=0.027 self_in_grad128=0.350 self_out_grad128=0.353 transfer_in_grad128=0.283 transfer_out_grad128=0.250 self_in_pca128=0.573 transfer_in_pca128=0.453 self_in_rand128=0.030 | R2 full=0.16 in_grad8=0.53 out_grad8=0.16 in_pca8=0.84 in_grad32=0.51 out_grad32=0.15 in_pca32=0.76 in_grad128=0.42 out_grad128=0.12 in_pca128=0.59
+16:51:14 {
+ "ctrl_mean_key": 0.025,
+ "self_full": 0.5333333333333333,
+ "self_in_grad128": 0.3633333333333333,
+ "self_in_grad32": 0.165,
+ "self_in_grad8": 0.04,
+ "self_in_pca128": 0.39666666666666667,
+ "self_in_pca32": 0.2516666666666667,
+ "self_in_pca8": 0.07833333333333334,
+ "self_in_rand128": 0.026666666666666665,
+ "self_in_rand32": 0.023333333333333334,
+ "self_in_rand8": 0.023333333333333334,
+ "self_out_grad128": 0.25166666666666665,
+ "self_out_grad32": 0.38666666666666666,
+ "self_out_grad8": 0.5183333333333333,
+ "transfer_full": 0.5016666666666667,
+ "transfer_in_grad128": 0.385,
+ "transfer_in_grad32": 0.2,
+ "transfer_in_grad8": 0.065,
+ "transfer_in_pca128": 0.44833333333333336,
+ "transfer_in_pca32": 0.30666666666666664,
+ "transfer_in_pca8": 0.09,
+ "transfer_out_grad128": 0.24333333333333335,
+ "transfer_out_grad32": 0.38,
+ "transfer_out_grad8": 0.4666666666666667,
+ "R2_full": -0.061817270362708565,
+ "R2_in_grad128": 0.20191597899447855,
+ "R2_in_grad32": 0.28113926742378276,
+ "R2_in_grad8": 0.31212168583963346,
+ "R2_in_pca128": 0.46867402890132465,
+ "R2_in_pca32": 0.6472998087896507,
+ "R2_in_pca8": 0.7334399579412905,
+ "R2_out_grad128": -0.09811990190586906,
+ "R2_out_grad32": -0.07597157598788484,
+ "R2_out_grad8": -0.0656931335457227
+}
