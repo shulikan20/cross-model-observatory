@@ -23,3 +23,4 @@
 18:31:15 [locus] qwen0.5b 280/288 classify1/euro gap 10.09
 18:31:24 [locus] qwen0.5b done in 909s; used {'classify/fly': 12, 'classify/water': 11, 'classify/metal': 0, 'classify/eurocap': 12, 'classify/euro': 12, 'law/fall': 3, 'law/color': 4, 'operator/plusk': 8, 'classify1/fly': 7, 'classify1/water': 12, 'classify1/metal': 10, 'classify1/eurocap': 12, 'classify1/euro': 12}
 18:32:23 [locus] qwen3b 0/288 classify/fly gap 1.23
+18:51:37 [locus] qwen3b 40/288 classify/water gap 3.57
