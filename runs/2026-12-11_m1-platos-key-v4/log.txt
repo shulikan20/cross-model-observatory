@@ -88,3 +88,5 @@
 11:27:31 [extras] qwen3b->olmo1b pca16=0.150 pca32=0.238 pca64=0.363 pca128=0.464 pca256=0.531 pca512=0.567 pca1024=0.565 mknn[25, 12]=0.240 chain via qwen1.5b: 0.543/0.568 chain via smollm1.7b: 0.505/0.553 (170s)
 11:33:54 [extras] qwen1.5b->qwen3b pca16=0.188 pca32=0.290 pca64=0.419 pca128=0.458 pca256=0.516 pca512=0.516 pca1024=0.508 mknn[1, 1]=0.105 chain via smollm1.7b: 0.479/0.464 chain via olmo1b: 0.492/0.516 (382s)
 11:39:30 [extras] smollm1.7b->qwen3b pca16=0.190 pca32=0.328 pca64=0.471 pca128=0.497 pca256=0.523 pca512=0.542 pca1024=0.512 mknn[15, 25]=0.313 chain via qwen1.5b: 0.523/0.528 chain via olmo1b: 0.471/0.527 (336s)
+11:45:09 [extras] olmo1b->qwen3b pca16=0.244 pca32=0.343 pca64=0.401 pca128=0.453 pca256=0.489 pca512=0.500 pca1024=0.480 mknn[12, 25]=0.399 chain via qwen1.5b: 0.546/0.538 chain via smollm1.7b: 0.495/0.535 (339s)
+11:45:30 [report] wrote results.json and plots
