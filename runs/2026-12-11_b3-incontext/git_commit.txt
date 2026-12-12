@@ -1,0 +1,1 @@
+2026-12-12T13:19:18 c41dc2da6a3dd02e4df1b33270b77919d3ba84c0-dirty argv=/home/user/cross-model-observatory/experiments/b3_incontext.py --config configs/b3.yaml

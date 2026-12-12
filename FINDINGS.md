@@ -466,3 +466,34 @@ Run `runs/2026-12-11_b1-shared-specific` (results.json, summary.json). 12 pairs;
 - Ridge R² on test is 0.15–0.47, median 0.33. Procrustes R² ≈ 0.
 
 **Reading (Hypothesis):** the recall-predictive information in B's subject state is what B shares with other models, for example how familiar or frequent the subject is. It is not B-specific. A cheap error probe should use B's own last-token state. An error probe for a "where models disagree" signal should be built on the shared part, which B2 tests directly.
+
+## 2026-12-12 13:30 — B2 RESULT (test, run once; 1,000 facts per recipient): text voting beats pooled states; pooling repairs about a third of donor-known misses
+
+Run `runs/2026-12-11_b2-pool-repair`. pool3 = mean of the 3 mapped donor states, patched into recipient B. Text ensembles answer the same 1,000 facts (seeded subsample, val-fixed). CIs are bootstraps clustered by subject.
+
+| recipient B | B alone | pool3, all facts | misses that a donor knows: n / pool3 / best single donor / best control / pool3 − control [CI] | B hits kept by pool3 | dark memories / misses | disagreement AUROC: state / text |
+|---|---|---|---|---|---|---|
+| qwen1.5b | 0.382 | 0.410 | 200 / 0.300 / 0.325 / 0.115 / 0.19 [0.12, 0.25] | 0.885 | 0.30 | 0.62 / 0.71 |
+| smollm1.7b | 0.389 | 0.421 | 193 / 0.363 / 0.337 / 0.083 / 0.28 [0.21, 0.35] | 0.859 | 0.32 | 0.58 / 0.70 |
+| olmo1b | 0.369 | 0.429 | 213 / 0.385 / 0.404 / 0.099 / 0.29 [0.22, 0.36] | 0.892 | 0.30 | 0.60 / 0.69 |
+| qwen3b | 0.418 | 0.400 | 164 / 0.256 / 0.293 / 0.079 / 0.18 [0.11, 0.25] | 0.842 | 0.35 | 0.60 / 0.67 |
+
+Text ensembles on the same facts: best single model 0.418 (qwen3b); **majority vote of 4: 0.4635**; any-correct oracle 0.582.
+
+**Predictions:**
+- pool3 on all facts < B alone: ✗ in 3/4. Pooling *raises* accuracy by +0.03 to +0.06 for the three weaker recipients, and lowers it by 0.02 for qwen3b.
+- pool3 on donor-known misses within 0.25–0.45: ✓ (0.26–0.39).
+- pool3 ≥ best single donor + 0.03: ✗. pool3 is below the best single donor in 3/4 recipients, which meets my pre-registered failure criterion for B2's pooling claim. Caveat: "best single donor" is picked on test, which favours it.
+- pool3 on B hits within 0.45–0.70 (harm): ✗. Harm is much smaller; 0.84–0.89 of hits are kept.
+- Majority vote beats the best single model by 0.01–0.05: ✓ (+0.045).
+- State spread AUROC 0.55–0.70: ✓ (0.58–0.62).
+- Text disagreement ≥ 0.70 and above state spread: ✓ above state in 4/4; ≥ 0.70 in only 2/4 (0.67–0.71), so partial.
+- Dark memories 10–25%: ✗ (30–35%). qwen3b at 35.4% is just outside my failure band of 5–35%.
+- Controls < 0.05: ✗ as expected (0.08–0.12). This criterion is mis-specified for this design (05:25 entry); the donor effect is measured against the best control and is clearly positive in 4/4.
+
+**Result:**
+- For reliability (goal 4), plain text majority voting (0.46) beats every pooled-state configuration (0.40–0.43).
+- Text disagreement is the better error detector (AUROC 0.67–0.71 vs 0.58–0.62).
+- Pooling states is not better than the single best donor.
+
+**Observation:** a mapped donor state does repair recipient misses well above control: +0.18 to +0.29 over the best control. So latent transfer carries usable fact information, but it is not the best way to combine models.

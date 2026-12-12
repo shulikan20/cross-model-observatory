@@ -5,3 +5,5 @@
 2026-12-12 11:45:43 start b1: python3 -m experiments.b1_shared_specific --config configs/b1.yaml
 2026-12-12 12:21:08 done b1
 2026-12-12 12:21:08 start b2: python3 -m experiments.b2_pool_repair --config configs/b2.yaml
+2026-12-12 13:19:16 done b2
+2026-12-12 13:19:16 start b3: python3 -m experiments.b3_incontext --config configs/b3.yaml

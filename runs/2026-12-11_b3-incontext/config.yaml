@@ -1,0 +1,20 @@
+name: b3-incontext
+date: 2026-12-11
+seed: 0
+m1_run: runs/2026-12-11_m1-platos-key-v4
+relations:
+- P27
+- P937
+- P20
+- P159
+- P178
+- P37
+- P36
+- P17
+- P364
+- P495
+n_per_label_rel: 25
+batch_size: 64
+n_boot: 2000
+method: M1 Procrustes map applied to teacher subject state computed with the fact
+  in context

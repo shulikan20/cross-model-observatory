@@ -17,3 +17,9 @@
 12:56:46    dark_donor_knows: no_patch=0.000 donor_qwen1.5b=0.387 donor_smollm1.7b=0.405 donor_qwen3b=0.432 pool3=0.459 pool3_self=0.423 pool_oracle=0.486 ctrl_random=0.099 ctrl_other_subj=0.090 ctrl_mean_key=0.144
 12:56:46    B_hit: no_patch=1.000 donor_qwen1.5b=0.832 donor_smollm1.7b=0.827 donor_qwen3b=0.875 pool3=0.892 pool3_self=0.911 pool_oracle=0.913 ctrl_random=0.434 ctrl_other_subj=0.255 ctrl_mean_key=0.447
 12:56:46    disagreement AUROC: state_spread->B_error=0.601 text_distinct_answers->B_error=0.691 state_spread->pool3_error=0.596
+13:19:14 [b2] qwen3b lB=16 lA={'qwen1.5b': 17, 'smollm1.7b': 20, 'olmo1b': 14} sizes={'all': 1000, 'B_hit': 418, 'B_miss': 582, 'B_miss_donor_knows': 164, 'dark': 206, 'dark_donor_knows': 114} (1349s)
+13:19:14    all: no_patch=0.418 donor_qwen1.5b=0.380 donor_smollm1.7b=0.373 donor_olmo1b=0.376 pool3=0.400 pool3_self=0.423 pool_oracle=0.427 ctrl_random=0.195 ctrl_other_subj=0.147 ctrl_mean_key=0.230
+13:19:14    B_miss_donor_knows: no_patch=0.000 donor_qwen1.5b=0.226 donor_smollm1.7b=0.262 donor_olmo1b=0.293 pool3=0.256 pool3_self=0.226 pool_oracle=0.317 ctrl_random=0.073 ctrl_other_subj=0.073 ctrl_mean_key=0.079
+13:19:14    dark_donor_knows: no_patch=0.000 donor_qwen1.5b=0.263 donor_smollm1.7b=0.298 donor_olmo1b=0.325 pool3=0.289 pool3_self=0.272 pool_oracle=0.351 ctrl_random=0.079 ctrl_other_subj=0.096 ctrl_mean_key=0.105
+13:19:14    B_hit: no_patch=1.000 donor_qwen1.5b=0.806 donor_smollm1.7b=0.770 donor_olmo1b=0.751 pool3=0.842 pool3_self=0.916 pool_oracle=0.897 ctrl_random=0.431 ctrl_other_subj=0.313 ctrl_mean_key=0.507
+13:19:14    disagreement AUROC: state_spread->B_error=0.603 text_distinct_answers->B_error=0.674 state_spread->pool3_error=0.600
