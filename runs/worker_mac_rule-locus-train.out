@@ -23,3 +23,5 @@
 19:25:42 [locus] qwen3b 110/288 classify/euro gap 3.61
 19:29:03 [locus] qwen3b 120/288 law/fall gap 2.98
 19:34:17 [locus] qwen3b 140/288 law/color gap 1.71
+19:38:38 [locus] qwen3b 150/288 operator/plusk gap 7.74
+19:43:23 [locus] qwen3b 160/288 operator/plusk gap 10.84
