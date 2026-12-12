@@ -1,0 +1,13 @@
+05:27:16 [extract] qwen1.5b 64/450  recall so far 0.891  27s
+05:29:49 [extract] qwen1.5b: recall 0.918, max|h| 232, 180s
+05:30:17 [extract] qwen1.5b 64/450  recall so far 0.172  27s
+05:32:26 [extract] qwen1.5b: recall 0.160, max|h| 252, 157s
+05:32:59 [extract] smollm1.7b 64/450  recall so far 0.922  31s
+05:36:05 [extract] smollm1.7b: recall 0.953, max|h| 1456, 218s
+05:36:33 [extract] smollm1.7b 64/450  recall so far 0.219  28s
+05:38:59 [extract] smollm1.7b: recall 0.160, max|h| 1376, 173s
+05:39:33 [extract] olmo1b 64/450  recall so far 0.875  22s
+05:41:52 [extract] olmo1b: recall 0.927, max|h| 68, 161s
+05:42:29 [extract] olmo1b 64/450  recall so far 0.172  26s
+05:44:38 [extract] olmo1b: recall 0.147, max|h| 87, 155s
+05:45:23 [extract] qwen3b 64/450  recall so far 0.938  43s
