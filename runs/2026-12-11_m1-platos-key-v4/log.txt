@@ -66,3 +66,4 @@
 10:11:08 === stage test
 10:16:05 [test] smollm1.7b->qwen1.5b n=472 no_patch=0.000 self_swap=0.498 transfer=0.468 transfer_ls_scale=0.436 random_rotation=0.032 shuffled_fit=0.030 unmapped=0.011 mean_key=0.017 self_swap_bestlayer=0.504 (268s)
 10:18:05 [test] olmo1b->qwen1.5b n=448 no_patch=0.000 self_swap=0.496 transfer=0.507 transfer_ls_scale=0.496 random_rotation=0.033 shuffled_fit=0.018 unmapped=0.033 mean_key=0.020 self_swap_bestlayer=0.493 (121s)
+10:20:23 [test] qwen3b->qwen1.5b n=496 no_patch=0.000 self_swap=0.514 transfer=0.472 transfer_ls_scale=0.431 random_rotation=0.032 shuffled_fit=0.032 unmapped=0.038 mean_key=0.022 self_swap_bestlayer=0.544 (138s)
