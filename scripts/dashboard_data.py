@@ -19,8 +19,10 @@ def main():
     plan = yaml.safe_load(open(os.path.join(ROOT, "docs", "progress.yaml")))
     work = [dict(item) | {"updated": plan["updated"], "eta_finish": plan["eta_finish"]} for item in plan["items"]]
     hyp = json.load(open(os.path.join(ROOT, "hypotheses.json")))["hypotheses"]
-    hyp = [dict(id=h["id"], statement=h["statement"], mode=h["mode"], status=h["status"],
-                family=h.get("family", ""), updated=h["updated"]) for h in hyp]
+    plain = yaml.safe_load(open(os.path.join(ROOT, "docs", "hypotheses_plain.yaml")))
+    hyp = [dict(id=h["id"], plain=plain.get(h["id"], {}).get("plain", ""), evidence=plain.get(h["id"], {}).get("evidence", ""),
+                statement=h["statement"], mode=h["mode"], status=h["status"], prediction=h.get("prediction", ""),
+                kill=h.get("kill_criterion", ""), family=h.get("family", ""), updated=h["updated"]) for h in hyp]
     log = yaml.safe_load(open(os.path.join(ROOT, "docs", "progress_log.yaml")))
     for name, rows in (("work", work), ("hypotheses", hyp), ("log", log)):
         json.dump(rows, open(os.path.join(OUT, f"{name}.json"), "w"), indent=1)
