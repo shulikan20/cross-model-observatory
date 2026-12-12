@@ -17,3 +17,5 @@
 Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6417.56it/s]
 18:32:23 [locus] qwen3b 0/288 classify/fly gap 1.23
 18:51:37 [locus] qwen3b 40/288 classify/water gap 3.57
+18:58:09 [locus] qwen3b 50/288 classify/metal gap 1.31
+19:03:00 [locus] qwen3b 60/288 classify/metal gap 1.34
