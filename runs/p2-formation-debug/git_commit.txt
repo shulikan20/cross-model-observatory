@@ -1,1 +1,0 @@
-2026-12-12T17:01:18 9237f77dab42a3cf601118d265baf80169963552 argv=/home/user/cross-model-observatory/experiments/p2_formation.py --models qwen0.5b --limit 8
