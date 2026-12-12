@@ -18,3 +18,7 @@
 22:35:34 [transplant] smollm1.7b 0/200 classify/fly gap 1.65
 22:40:46 [transplant] smollm1.7b 20/200 classify/water gap 1.83
 22:42:08 [transplant] smollm1.7b 30/200 classify/water gap 1.35
+22:47:19 [transplant] smollm1.7b 50/200 classify/metal gap 1.42
+22:49:37 [transplant] smollm1.7b 60/200 classify/eurocap gap 1.56
+22:53:22 [transplant] smollm1.7b 80/200 classify/euro gap 1.02
+22:56:27 [transplant] smollm1.7b 110/200 classify1/fly gap 1.98
