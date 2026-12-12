@@ -1,0 +1,14 @@
+{
+ "platform": "macOS-26.3-arm64-arm-64bit-Mach-O",
+ "python": "3.14.5",
+ "torch": "2.15.0",
+ "device": "mps",
+ "load_s": 960.1,
+ "greedy_s": 4.01,
+ "continuations": [
+  " Paris. The capital of France",
+  " French, and she is a",
+  " role of a young man who"
+ ],
+ "fwd_48x_20_s": 7.63
+}
