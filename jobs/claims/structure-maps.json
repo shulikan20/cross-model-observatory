@@ -1,7 +1,0 @@
-{
- "worker": "cloud",
- "host": "vm",
- "started": "2026-12-12T18:39:35+00:00",
- "heartbeat": "2026-12-12T19:19:45+00:00",
- "cmd": "python3 -m experiments.p2_structure"
-}
