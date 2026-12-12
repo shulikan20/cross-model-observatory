@@ -24,3 +24,12 @@
 18:26:04 [extract] pythia410m: recall 0.382, max|h| 49, 225s
 18:26:04 [bank] pythia410m: L=24 d=1024 target merged with next text: 0
 18:26:30 [extract] pythia1.4b 64/1196  recall so far 0.250  4s
+18:29:06 [extract] pythia1.4b: recall 0.418, max|h| 201, 160s
+18:29:06 [bank] pythia1.4b: L=24 d=2048 target merged with next text: 0
+18:30:04 [extract] rand:qwen1.5b 64/1196  recall so far 0.000  23s
+18:36:21 [extract] rand:qwen1.5b: recall 0.005, max|h| 20, 401s
+18:36:21 [bank] rand:qwen1.5b: L=28 d=1536 target merged with next text: 0
+18:36:28 [extract] rand:pythia410m 64/1196  recall so far 0.000  2s
+18:39:26 [extract] rand:pythia410m: recall 0.005, max|h| 14, 179s
+18:39:26 [bank] rand:pythia410m: L=24 d=1024 target merged with next text: 0
+18:39:26 [bank] done

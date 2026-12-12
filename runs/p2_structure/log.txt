@@ -1,0 +1,5 @@
+18:39:40 [structure] models with caches: ['qwen0.5b', 'qwen1.5b', 'qwen3b', 'smollm360m', 'smollm1.7b', 'olmo1b', 'pythia410m', 'pythia1.4b', 'rand:qwen1.5b', 'rand:pythia410m']
+18:39:49 [structure] core rows 289 (dropped 0 outlier rows)
+18:40:57 [structure] qwen0.5b|qwen1.5b done {}
+18:45:22 [structure] qwen0.5b|qwen3b done {}
+18:47:20 [structure] qwen0.5b|smollm360m done {}
