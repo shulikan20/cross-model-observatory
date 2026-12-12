@@ -114,11 +114,11 @@
    "mode": "confirmatory",
    "prediction": "see FINDINGS B1-B5 pre-registration (B4)",
    "kill_criterion": "-",
-   "status": "running",
+   "status": "supported",
    "family": "E-integration",
    "findings_ref": "FINDINGS 2026-12-12 00:45",
    "created": "2026-12-12T13:46:09",
-   "updated": "2026-12-12T13:46:09"
+   "updated": "2026-12-12T14:32:33"
   },
   {
    "id": "H-011",
@@ -167,6 +167,11 @@
   [
    "H-009",
    "2026-12-11_b3-incontext",
+   "evidence"
+  ],
+  [
+   "H-010",
+   "2026-12-11_b4-latent-vs-text",
    "evidence"
   ]
  ],
@@ -242,6 +247,12 @@
    "supported",
    "B3 test: transfer_ctx - noctx median 0.015/0.009, max 0.076 (< 0.10 failure line); self-reference <= 0.041",
    "2026-12-12T14:13:49"
+  ],
+  [
+   "H-010",
+   "supported",
+   "B4 test: 1-token text hint 0.74-0.85 vs latent at <= hint bits 0.12-0.20 (control level) and full latent 0.30-0.45",
+   "2026-12-12T14:32:33"
   ]
  ]
 }

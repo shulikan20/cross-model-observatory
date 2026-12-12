@@ -567,3 +567,29 @@ Run `runs/2026-12-11_b3-incontext`.
 4. transfer_in_grad128 / transfer_full ≥ 0.6.
 
 **Kill criterion for H-011:** self_in_grad128 ≤ self_in_rand128 + 0.05 *and* self_in_pca128 ≤ self_in_rand128 + 0.05. Then no low-dimensional subspace of either kind carries what self-swap needs, and the information is spread out. That would also be informative: it would explain R² ≈ 0 as low per-dimension alignment of a distributed code.
+
+## 2026-12-12 14:50 — B4 RESULT (test, run once; 6 pairs into qwen1.5b and smollm1.7b): text wins by a wide margin at equal bits
+
+Run `runs/2026-12-11_b4-latent-vs-text`. Facts A recalls and B misses (n = 134–200 per pair).
+- Latent message = PCA-k of A's subject state, q-bit quantised, mapped and patched.
+- Text message = the answer as a hint before B's prompt.
+
+| pair | 1-token text hint (31–34 bits) | best latent at ≤ hint bits | best latent ≤ 512 bits | full latent (32k bits) | latent controls | B copies a wrong hint (misses / hits) |
+|---|---|---|---|---|---|---|
+| smollm→qwen1.5b | 0.81 | 0.19 | 0.33 | 0.30 | 0.14 / 0.14 | 0.52 / 0.47 |
+| olmo→qwen1.5b | 0.85 | 0.20 | 0.39 | 0.40 | 0.09 / 0.10 | 0.62 / 0.33 |
+| qwen3b→qwen1.5b | 0.84 | 0.15 | 0.36 | 0.38 | 0.11 / 0.10 | 0.61 / 0.40 |
+| qwen1.5b→smollm | 0.74 | 0.12 | 0.42 | 0.38 | 0.11 / 0.14 | 0.33 / 0.19 |
+| olmo→smollm | 0.77 | 0.20 | 0.40 | 0.37 | 0.09 / 0.16 | 0.40 / 0.16 |
+| qwen3b→smollm | 0.76 | 0.12 | 0.40 | 0.45 | 0.09 / 0.09 | 0.33 / 0.13 |
+
+**Predictions:**
+- Text hint ≥ 0.60: ✓ (0.74–0.85).
+- Best latent ≤ 512 bits ≤ 0.30: ✗. It is 0.33–0.42 (k = 128 at 4 bits); latent does better than I expected, though far below text.
+- Full latent 0.25–0.35: ✗ in 4/6 pairs (0.30–0.45).
+- Wrong-hint copy ≥ 0.30: ✓ (0.33–0.62 on misses). On facts B *knows*, a wrong hint still flips B in 0.13–0.47 of cases; qwen1.5b is more suggestible than smollm.
+- Failure criterion (a latent setting at ≤ hint bits matching the hint): not met. At equal bits the latent channel (0.12–0.20) is at control level (0.09–0.16).
+
+**Result:** for discrete facts, text is the better channel: about 4× the accuracy of any latent message up to 512 bits, and about 2× the full-precision state. The latent message saturates near 128 dims × 4 bits; extra precision adds nothing.
+
+**Observation (reliability, goal 4):** text is persuasive but unverified. A wrong hint overrides a fact B knows in up to 47% of cases. Any text-channel integration (phase-2 E) must measure confident wrong consensus, as the brief asks.

@@ -9,3 +9,13 @@
 2026-12-12 13:19:16 start b3: python3 -m experiments.b3_incontext --config configs/b3.yaml
 2026-12-12 14:01:34 done b3
 2026-12-12 14:01:34 start b4: python3 -m experiments.b4_latent_vs_text --config configs/b4.yaml
+2026-12-12 14:31:58 done b4
+2026-12-12 14:31:58 queue finished
+14:32:02 old queue ended, restarting queue for m1x
+2026-12-12 14:32:02 skip m1 (done)
+2026-12-12 14:32:02 skip b5 (done)
+2026-12-12 14:32:02 skip b1 (done)
+2026-12-12 14:32:02 skip b2 (done)
+2026-12-12 14:32:02 skip b3 (done)
+2026-12-12 14:32:02 skip b4 (done)
+2026-12-12 14:32:02 start m1x: python3 -m experiments.m1x_knowledge --config configs/m1x.yaml

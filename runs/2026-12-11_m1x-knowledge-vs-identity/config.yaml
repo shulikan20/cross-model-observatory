@@ -12,3 +12,6 @@ cross_relation_templates:
 - P364
 batch_size: 64
 n_boot: 2000
+n_candidates: 30
+self_deep_frac: 0.85
+max_both: 250
