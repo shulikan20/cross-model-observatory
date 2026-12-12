@@ -202,5 +202,17 @@
   "kill": "rule_rest/query positions carry >0.3 for classify in >=2 of 4 other models",
   "family": "D-intervention",
   "updated": "2026-12-12T15:22:40"
+ },
+ {
+  "id": "H-018",
+  "plain": "When a prompt gives a rule ('everything that eats X glows') and an entity, models mostly just link the entity with 'glows' whether or not the rule actually applies to it. Bigger models do a bit more real rule application.",
+  "evidence": "Train/val, 5 models: the 'rule doesn't apply' case still gets 76-86% of the effect. The extra effect when the rule really applies grows with Qwen size (0.64, 1.14, 1.84). Pre-registered test on held-out worlds is queued on the Mac.",
+  "statement": "When a rule and an entity are in context, models attach the rule's property to the entity mostly by association, whether or not the entity satisfies the rule; larger models add a growing application component.",
+  "mode": "confirmatory",
+  "status": "proposed",
+  "prediction": "Test worlds: application index CI>0 in qwen1.5b/qwen3b/smollm; association ratio >=0.6 in all 5; Qwen ordering 0.5b<1.5b<3b; probe gap >=0.10 in qwen3b, <0.10 in qwen0.5b.",
+  "kill": "Qwen ordering fails, or association ratio <0.6 in >=2 models.",
+  "family": "formation",
+  "updated": "2026-12-12T18:12:38"
  }
 ]

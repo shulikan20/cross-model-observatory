@@ -17,3 +17,4 @@
 18:12:48 [extract] smollm1.7b 64/1196  recall so far 0.219  5s
 18:15:34 [extract] smollm1.7b: recall 0.444, max|h| 2736, 170s
 18:15:34 [bank] smollm1.7b: L=24 d=2048 target merged with next text: 0
+18:16:28 [extract] olmo1b 64/1196  recall so far 0.219  33s
