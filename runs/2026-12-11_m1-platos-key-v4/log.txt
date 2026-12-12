@@ -74,3 +74,4 @@
 10:39:00 [test] smollm1.7b->olmo1b n=471 no_patch=0.000 self_swap=0.480 transfer=0.573 transfer_ls_scale=0.552 random_rotation=0.021 shuffled_fit=0.025 unmapped=0.015 mean_key=0.017 self_swap_bestlayer=0.522 (107s)
 10:40:47 [test] qwen3b->olmo1b n=446 no_patch=0.000 self_swap=0.478 transfer=0.529 transfer_ls_scale=0.511 random_rotation=0.038 shuffled_fit=0.043 unmapped=0.049 mean_key=0.029 self_swap_bestlayer=0.511 (107s)
 10:49:08 [test] qwen1.5b->qwen3b n=496 no_patch=0.000 self_swap=0.583 transfer=0.518 transfer_ls_scale=0.498 random_rotation=0.032 shuffled_fit=0.052 unmapped=0.040 mean_key=0.040 self_swap_bestlayer=0.589 (467s)
+10:53:01 [test] smollm1.7b->qwen3b n=463 no_patch=0.000 self_swap=0.564 transfer=0.518 transfer_ls_scale=0.512 random_rotation=0.013 shuffled_fit=0.022 unmapped=0.015 mean_key=0.024 self_swap_bestlayer=0.562 (233s)
