@@ -11,3 +11,9 @@
 05:42:29 [extract] olmo1b 64/450  recall so far 0.172  26s
 05:44:38 [extract] olmo1b: recall 0.147, max|h| 87, 155s
 05:45:23 [extract] qwen3b 64/450  recall so far 0.938  43s
+05:50:11 [extract] qwen3b: recall 0.973, max|h| 340, 331s
+05:50:57 [extract] qwen3b 64/450  recall so far 0.234  45s
+05:55:06 [extract] qwen3b: recall 0.178, max|h| 456, 293s
+05:55:06 [b3] teacher follows context: {'qwen1.5b': {'true': 0.9733333333333334, 'counterfactual': 0.8, 'invented': 0.98}, 'smollm1.7b': {'true': 0.9933333333333333, 'counterfactual': 0.9, 'invented': 0.9666666666666667}, 'olmo1b': {'true': 1.0, 'counterfactual': 0.78, 'invented': 1.0}, 'qwen3b': {'true': 0.9933333333333333, 'counterfactual': 0.9266666666666666, 'invented': 1.0}}
+05:55:06 [b3] bare query acc (in-context answer): {'qwen1.5b': {'true': 0.4666666666666667, 'counterfactual': 0.006666666666666667, 'invented': 0.006666666666666667}, 'smollm1.7b': {'true': 0.46, 'counterfactual': 0.013333333333333334, 'invented': 0.006666666666666667}, 'olmo1b': {'true': 0.44, 'counterfactual': 0.0, 'invented': 0.0}, 'qwen3b': {'true': 0.5333333333333333, 'counterfactual': 0.0, 'invented': 0.0}}
+06:07:01 [b3] smollm1.7b->qwen1.5b no_patch: tru=0.470 cou=0.007 inv=0.007 | transfer_ctx: tru=0.416 cou=0.059 inv=0.007 | transfer_noctx: tru=0.470 cou=0.000 inv=0.000 | random_ctx: tru=0.235 cou=0.015 inv=0.007
