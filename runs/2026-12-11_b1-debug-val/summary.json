@@ -1,0 +1,23 @@
+{
+ "T1_B_recalls": {
+  "z_B": 0.8006333049061417,
+  "shared": 0.7934253372942901,
+  "remainder": 0.7622446741854637,
+  "z_A": 0.8028291385814113,
+  "B_last_token": 0.8279017995176551,
+  "relation_prior": 0.6897014417420708,
+  "pairs_remainder_gt_shared": 0,
+  "pairs_shared_gt_remainder": 6
+ },
+ "T2_B_recalls_given_A": {
+  "z_B": 0.7166261904712955,
+  "shared": 0.7034919976846369,
+  "remainder": 0.6465433477635242,
+  "z_A": 0.6938363157463263,
+  "B_last_token": 0.7551882234189262,
+  "relation_prior": 0.6494857691793928,
+  "pairs_remainder_gt_shared": 0,
+  "pairs_shared_gt_remainder": 3
+ },
+ "median_R2_test": -0.0589886200028239
+}

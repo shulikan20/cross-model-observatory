@@ -2,3 +2,28 @@
 03:56:02 olmo1b->smollm1.7b L14/10 R2=-0.09 T1_B_recalls: z_B=0.812 shared=0.817 remainder=0.782 z_A=0.818 B_last_token=0.836 relation_prior=0.691 | T2_B_recalls_given_A: z_B=0.758 shared=0.780 remainder=0.664 z_A=0.780 B_last_token=0.808 relation_prior=0.667
 04:00:05 qwen1.5b->smollm1.7b L11/10 R2=-0.03 T1_B_recalls: z_B=0.812 shared=0.793 remainder=0.754 z_A=0.802 B_last_token=0.836 relation_prior=0.691 | T2_B_recalls_given_A: z_B=0.760 shared=0.723 remainder=0.692 z_A=0.711 B_last_token=0.783 relation_prior=0.653
 04:04:17 qwen3b->qwen1.5b L23/7 R2=-0.04 T1_B_recalls: z_B=0.773 shared=0.785 remainder=0.749 z_A=0.806 B_last_token=0.814 relation_prior=0.689 | T2_B_recalls_given_A: z_B=0.675 shared=0.637 remainder=0.599 z_A=0.672 B_last_token=0.719 relation_prior=0.617
+04:08:51 qwen3b->smollm1.7b L21/9 R2=-0.13 T1_B_recalls: z_B=0.795 shared=0.798 remainder=0.768 z_A=0.804 B_last_token=0.820 relation_prior=0.691 | T2_B_recalls_given_A: z_B=0.765 shared=0.727 remainder=0.645 z_A=0.757 B_last_token=0.794 relation_prior=0.660
+04:13:43 smollm1.7b->qwen1.5b L21/7 R2=-0.08 T1_B_recalls: z_B=0.773 shared=0.794 remainder=0.758 z_A=0.789 B_last_token=0.814 relation_prior=0.689 | T2_B_recalls_given_A: z_B=0.664 shared=0.684 remainder=0.648 z_A=0.674 B_last_token=0.727 relation_prior=0.646
+04:13:43 {
+ "T1_B_recalls": {
+  "z_B": 0.8006333049061417,
+  "shared": 0.7934253372942901,
+  "remainder": 0.7622446741854637,
+  "z_A": 0.8028291385814113,
+  "B_last_token": 0.8279017995176551,
+  "relation_prior": 0.6897014417420708,
+  "pairs_remainder_gt_shared": 0,
+  "pairs_shared_gt_remainder": 6
+ },
+ "T2_B_recalls_given_A": {
+  "z_B": 0.7166261904712955,
+  "shared": 0.7034919976846369,
+  "remainder": 0.6465433477635242,
+  "z_A": 0.6938363157463263,
+  "B_last_token": 0.7551882234189262,
+  "relation_prior": 0.6494857691793928,
+  "pairs_remainder_gt_shared": 0,
+  "pairs_shared_gt_remainder": 3
+ },
+ "median_R2_test": -0.0589886200028239
+}

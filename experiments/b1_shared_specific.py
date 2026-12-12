@@ -72,10 +72,31 @@ def main():
         mp = align.fit_procrustes(zA[tr_map], zB[tr_map])
         shared = mp(zA)
         rem = zB - shared
+        # primary decomposition (amended after val debug): best linear prediction of z_B from z_A.
+        # The spread-scaled Procrustes map transfers facts but explains ~0 variance (val R2 -0.13..0.13),
+        # so its "remainder" is not B's unpredictable part. Ridge alpha (relative to mean Gram eigenvalue)
+        # is chosen on val R2 over pairs where both models recall.
+        va_map = np.where(both & (split == "val"))[0]
+        A0 = zA[tr_map] - zA[tr_map].mean(0)
+        g = np.trace(A0.T @ A0) / A0.shape[1]
+
+        def r2(P, Y):
+            return float(1 - np.sum((Y - P) ** 2) / np.sum((Y - Y.mean(0)) ** 2))
+        best = None
+        for a in cfg["ridge_alphas"]:
+            m_r = align.fit_ridge(zA[tr_map], zB[tr_map], alpha=a * g)
+            v = r2(m_r(zA[va_map]), zB[va_map])
+            if best is None or v > best[0]:
+                best = (v, a, m_r)
+        shared_r = best[2](zA)
+        rem_r = zB - shared_r
         if (B, lB) not in lastst:  # recipient layer differs between pairs into the same B
             lastst[(B, lB)] = load_cache(cache(B), "last", layers=[lB])[0][0].astype(np.float64)
-        feats = {"z_B": zB, "shared": shared, "remainder": rem, "z_A": zA, "B_last_token": lastst[(B, lB)]}
-        res = dict(layers=[lA, lB], n_map_train=len(tr_map),
+        feats = {"z_B": zB, "shared": shared, "remainder": rem, "shared_ridge": shared_r, "remainder_ridge": rem_r,
+                 "z_A": zA, "B_last_token": lastst[(B, lB)]}
+        ev = both & (split == eval_split)
+        res = dict(layers=[lA, lB], n_map_train=len(tr_map), ridge_alpha=best[1], ridge_val_R2=best[0],
+                   ridge_R2_eval=r2(shared_r[ev], zB[ev]),
                    var_explained=float(1 - np.sum((rem[tr_map] - rem[tr_map].mean(0)) ** 2)
                                        / np.sum((zB[tr_map] - zB[tr_map].mean(0)) ** 2)),
                    var_explained_test=float(1 - np.sum((rem[(split == eval_split) & both] - rem[(split == eval_split) & both].mean(0)) ** 2)
@@ -94,9 +115,11 @@ def main():
             r["relation_prior"] = auc_ci(y[te], base + 1e-9 * np.random.default_rng(0).standard_normal(len(base)), n_boot=cfg["n_boot"])
             r["diff_remainder_minus_shared"] = paired_auc_diff_ci(y[te], scores["remainder"], scores["shared"], n_boot=cfg["n_boot"])
             r["diff_zB_minus_remainder"] = paired_auc_diff_ci(y[te], scores["z_B"], scores["remainder"], n_boot=cfg["n_boot"])
+            r["diff_remainder_ridge_minus_shared_ridge"] = paired_auc_diff_ci(
+                y[te], scores["remainder_ridge"], scores["shared_ridge"], n_boot=cfg["n_boot"])
             res[task] = r
         out[f"{A}__{B}"] = res
-        log(f"{A}->{B} L{lA}/{lB} R2={res['var_explained_test']:.2f} " + " | ".join(
+        log(f"{A}->{B} L{lA}/{lB} R2 procr={res['var_explained_test']:.2f} ridge={res['ridge_R2_eval']:.2f} (a={best[1]}) " + " | ".join(
             f"{t}: " + " ".join(f"{k}={res[t][k]['auc']:.3f}" for k in list(feats) + ["relation_prior"])
             for t in ("T1_B_recalls", "T2_B_recalls_given_A")))
     dump(out, os.path.join(run_dir, "results.json"))
@@ -104,9 +127,14 @@ def main():
     summ = {}
     for t in ("T1_B_recalls", "T2_B_recalls_given_A"):
         summ[t] = {k: float(np.median([v[t][k]["auc"] for v in out.values()]))
-                   for k in ["z_B", "shared", "remainder", "z_A", "B_last_token", "relation_prior"]}
+                   for k in ["z_B", "shared", "remainder", "shared_ridge", "remainder_ridge", "z_A", "B_last_token",
+                             "relation_prior"]}
         summ[t]["pairs_remainder_gt_shared"] = int(sum(v[t]["diff_remainder_minus_shared"]["lo"] > 0 for v in out.values()))
         summ[t]["pairs_shared_gt_remainder"] = int(sum(v[t]["diff_remainder_minus_shared"]["hi"] < 0 for v in out.values()))
+    for t in ("T1_B_recalls", "T2_B_recalls_given_A"):
+        summ[t]["pairs_remainder_ridge_gt_shared_ridge"] = int(sum(v[t]["diff_remainder_ridge_minus_shared_ridge"]["lo"] > 0 for v in out.values()))
+        summ[t]["pairs_shared_ridge_gt_remainder_ridge"] = int(sum(v[t]["diff_remainder_ridge_minus_shared_ridge"]["hi"] < 0 for v in out.values()))
+    summ["median_R2_ridge"] = float(np.median([v["ridge_R2_eval"] for v in out.values()]))
     summ["median_R2_test"] = float(np.median([v["var_explained_test"] for v in out.values()]))
     dump(summ, os.path.join(run_dir, "summary.json"))
     log(json.dumps(summ, indent=1))
