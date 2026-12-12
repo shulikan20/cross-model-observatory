@@ -1,5 +1,5 @@
 # Hand-maintained work plan for the progress dashboard (scripts/dashboard_data.py). Updated about hourly.
-updated: "2026-12-12T19:20:00Z"
+updated: "2026-12-12T20:00:00Z"
 eta_finish: "Wed 16 - Thu 17 Dec 2026"
 items:
   - {step: "1 Phase-1 close-out", title: "B1-B4 (shared vs remainder, pooling, in-context facts, latent vs text)", why: "Close-out tests of what transplanted states do and don't carry", state: done, machine: cloud, pct: 100, note: "All four logged in FINDINGS"}
@@ -8,7 +8,7 @@ items:
   - {step: "1 Phase-1 close-out", title: "REPORT.md rewrite for phase 1", why: "Plain-language summary of phase 1", state: done, machine: cloud, pct: 100, note: "REPORT.md rewritten: phase 1 closed"}
   - {step: "2 Structure", title: "Stimulus bank v1 (1,196 rows, nature/convention tagged)", why: "Shared test material: concepts, translations, senses, relations, statements", state: done, machine: cloud, pct: 100, note: "Pre-registration written (H-012..H-016)"}
   - {step: "2 Structure", title: "Bank activation extraction (10 models incl. random-init)", why: "Record every model's internal states on the bank", state: done, machine: cloud, pct: 100, note: "10 models recorded"}
-  - {step: "2 Structure", title: "Layer x layer maps, translation band, senses, nature vs convention", why: "Which parts of different models look alike, and does that predict function?", state: running, machine: cloud, pct: 10, note: "45 model pairs; ~2-3 h"}
+  - {step: "2 Structure", title: "Layer x layer maps, translation band, senses, nature vs convention", why: "Which parts of different models look alike, and does that predict function?", state: done, machine: cloud, pct: 100, note: "Geometry ranks layers but misses the best one (H-012); offset is functional (H-013 confirmed); translation band and senses found (H-014/15 supported)"}
   - {step: "3 Rules (intervention)", title: "Rule behaviour screen (which invented rules models follow)", why: "Which made-up rules do models actually follow from the prompt?", state: done, machine: mac, pct: 100, note: "All models use invented-label rules (AUROC 0.74-1.0); operator mainly in Qwen; real-word labels fight label priors"}
   - {step: "3 Rules (intervention)", title: "Rule localisation: layer x position patching with controls", why: "Where inside the model does a rule given in the prompt live?", state: running, machine: mac, pct: 50, note: "2 of 5 done; qwen3b running"}
   - {step: "3 Rules (intervention)", title: "Rule transplantation within one model", why: "Can we move that rule state and change the answer?", state: done, machine: mac, pct: 100, note: "Operator 0.9 of full effect; classify needed single-token labels"}

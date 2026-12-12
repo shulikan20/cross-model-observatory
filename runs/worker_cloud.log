@@ -3,3 +3,5 @@
 2026-12-12T18:08:17+00:00 cloud: running bank-extract-core
 2026-12-12T18:39:34+00:00 cloud: bank-extract-core -> done
 2026-12-12T18:39:35+00:00 cloud: running structure-maps
+2026-12-12T19:56:34+00:00 cloud: structure-maps -> done
+2026-12-12T20:01:34+00:00 cloud: running convergence-extract

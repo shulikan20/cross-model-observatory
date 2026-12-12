@@ -920,3 +920,78 @@ Run `runs/p2-formation-test/` (cloud, 18:12–19:11 UTC); scorer `experiments/p2
 - The qwen0.5b probe gap (0.08) is close to the 0.10 line.
 - The size trend rests on 3 Qwen sizes. Outside Qwen, smollm1.7b applies the rule as much as qwen1.5b, yet its states don't separate matched from mismatched (gap 0.01). So behavioural application and a decodable "rule applies" state come apart in smollm.
   - Hypothesis: smollm computes the application later, at the answer, rather than storing it on the entity mention.
+
+## 2026-12-12 19:57 UTC — Step 2 structure RESULT (run once on bank v1) scored against the 15:00 pre-registration
+Run `runs/p2_structure/` (cloud, 18:39–19:56 UTC). 10 models (8 trained, 2 random-init); 289 core rows (0 outliers dropped).
+Scorer `experiments/p2_structure_score.py` → `score.json`. It applies the pre-registered criteria literally and was written after the results existed, so I have checked it against the 15:00 text.
+
+**1. Geometry vs function (H-012).**
+
+| metric | median Spearman vs transfer grid, 12 pairs | range | argmax cell ≠ transfer argmax |
+|---|---|---|---|
+| CKA | 0.55 | 0.29–0.77 | 12/12 |
+| RSA | 0.62 | 0.26–0.78 | 12/12 |
+| mKNN | 0.61 | 0.08–0.83 | 12/12 |
+
+- Medians lie in 0.2–0.7: met. The optimum differs in 12/12: met.
+- "None above 0.8": missed by one mKNN pair (qwen1.5b → smollm1.7b, 0.83).
+- Kill not met. **H-012 → supported**: geometry ranks layer pairs by usefulness but never picks the best pair.
+- Observation: CKA's best cell is the embedding layer (0, 0) in the two Qwen–Qwen pairs. Shared tokenizer and embeddings make layer 0 look maximally similar, which is a reason never to read "most similar layer" as "most useful layer".
+
+**2. The deep → shallow offset (H-013).**
+- Geometric (CKA) best partners sit at about equal relative depth: mean |offset| 0.09, ≤ 0.15 in 10/12 pairs. The exceptions are qwen3b → olmo1b at 0.22 and olmo1b → qwen3b at 0.15.
+- The functional (M1) offsets were 0.3–0.6.
+- Prediction met; kill not met. **H-013 → confirmed on held-out** (pre-registered, run once; not replicated).
+- Plain words: geometry says "layer k matches layer k"; transfer says "a deeper donor works better". Phase 1's offset is about what the recipient can use, not about where the representations look alike.
+
+**3. Language band (H-014).** EN → X retrieval among 116 concepts; chance 0.009.
+- Every trained model ≥ 1B peaks for de and fr at 0.25–0.75 relative depth, with peaks 0.82–1.00: met.
+- uk and ru peaks are below de and fr in every model ≥ 1B: met.
+- Pythia-1.4B has the lowest mean peak among the ≥ 1B models: met.
+- Random-init floor (≤ 0.05 beyond layer 0): **missed narrowly.** rand:pythia410m reaches 0.086 for fr at layer 1; rand:qwen1.5b reaches 0.043.
+  - Diagnosis: French–English cognates share tokens (e.g. "table"), so a near-embedding layer retrieves them by spelling. That is surface overlap, not a language-independent band.
+  - Trained peaks are 10× higher, so the kill ("random-init comparable") is not met.
+- **H-014 → supported** (not confirmed, because one sub-prediction missed).
+- Observation, Qwen: retrieval is near-perfect (≥ 0.96 for de, ru, fr) across a wide band from about 25% to 75% depth. Even Ukrainian reaches 0.72–0.83 in qwen1.5b and qwen3b.
+
+**4. Senses (H-015).**
+- The same-sense minus other-sense margin peaks at 0.43–0.65 in all trained models: met (threshold 0.05).
+- Random-init within ±0.02: **missed.** The random models drift to −0.035 and −0.044 in deeper layers: same-sense sentences come out slightly *less* similar than other-sense ones.
+  - Diagnosis: not yet identified. One candidate is that sense sentences differ in length or in shared function words across senses, and a random network averages those.
+  - It is 10–15× smaller than the trained effect and has the opposite sign.
+- Unpredicted observation: the margin peaks late (last or second-to-last layer in 5 of 8 trained models), not mid-depth as the H-015 statement says.
+- **H-015 → supported**, with the depth claim corrected to "late".
+
+**5. Nature vs convention (H-016, exploratory).**
+- Per-item cross-model neighbourhood agreement at mid depth: nature 0.71 [0.68, 0.73] (n = 62); convention 0.64 [0.61, 0.67] (n = 33).
+- Difference **+0.07 [0.03, 0.11]**.
+- Observation: models agree more about the neighbourhoods of nature-tagged concepts.
+- Confound not yet controlled: word frequency and concreteness differ between the two groups.
+- **H-016 → alive** (direction now set). It needs a frequency-matched confirmatory test before any claim.
+
+**Relation offsets (exploratory).**
+- Offset consistency is high for language_of (0.88) and currency_of / capital_of (0.55–0.68).
+- It is low for opposite_of (0.15–0.25), material_of (≈ 0.3) and young_of (0.31–0.39).
+- Convention relations (capitals, currencies, languages) are the *more* linear ones here. That runs opposite to the neighbourhood result above, which is a reason to keep nature/convention a variable, not a classification.
+
+## 2026-12-12 20:00 UTC — Pre-registration: step 6 convergence over training (H-019; confirmatory predictions, written before any checkpoint is extracted)
+**Design.**
+- Checkpoints: Pythia-160M and Pythia-410M at steps 0, 64, 512, 2k, 8k, 32k and 143k (final). Step 0 is the real initialisation.
+- Stimuli: bank v1 states (the same caches and definitions as step 2).
+- References: the final checkpoints of three other families (qwen1.5b, smollm1.7b, olmo1b). The floor is rand:pythia410m.
+- Script: `experiments/p2_convergence.py`. All metric definitions are in its docstring:
+  - xfam: mean CKA with the references at 0.5 depth;
+  - xfam_best;
+  - xsize: CKA of 160M vs 410M at the same step;
+  - lang: de/fr retrieval peak;
+  - sense: margin peak.
+- Jobs: convergence-extract, then convergence (cloud).
+
+**H-019: models trained on different data, by different teams, grow more alike over training, and the alignment is not present at initialisation.**
+- **C1.** For each size, Spearman(step, xfam) ≥ 0.8 over the 7 steps, and xfam(143k) − xfam(0) ≥ 0.2.
+- **C2.** xfam at step 0 is within 0.05 of rand:pythia410m.
+- **C3.** Spearman(step, xsize) ≥ 0.8.
+- **C4.** Sense separation emerges before translation retrieval, in both sizes. Defined as: the first step where sense ≥ 50% of its final value is ≤ the first step where lang ≥ 50% of its final value.
+- **C5** (within-family "Anna Karenina" at the end of training): xfam(410M final) > xfam(160M final).
+- **Kill:** Spearman(step, xfam) < 0.5 in either size, or xfam(143k) − xfam(0) < 0.1 in either size.
+- **Exploratory:** whether alignment rises monotonically or peaks before the end of training, and whether that happens at different times for the geometric (xfam) and functional-ish (lang, sense) measures.
