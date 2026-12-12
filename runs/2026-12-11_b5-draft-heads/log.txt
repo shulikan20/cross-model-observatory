@@ -1,3 +1,8 @@
 01:04:18 [b5] 400 train / 100 test chunks of 128 tokens
 01:06:08 [b5] qwen1.5b 16/500 chunks 86s
 01:11:02 [b5] qwen1.5b 336/500 chunks 380s
+01:17:17 [b5] qwen3b 16/500 chunks 170s
+01:25:50 [b5] qwen3b 336/500 chunks 682s
+01:30:41 [b5] sanity qwen1.5b: final-state argmax agreement 0.9785
+01:30:52 [b5] sanity qwen3b: final-state argmax agreement 0.9797
+01:30:56 [b5] dropped 59 sink tokens of 64000 (0.0009)
