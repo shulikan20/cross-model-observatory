@@ -1,3 +1,4 @@
 2026-12-11T20:13:59 8c0680c1c2de718ff71cfab12bb87992a069abc1 argv=/home/user/cross-model-observatory/experiments/m1_platos_key.py --stages data,extract,select,sweep
 2026-12-12T00:45:38 bc4b95b4bc7effdd7171d3b6afeeae6f4b96e9be-dirty argv=/home/user/cross-model-observatory/experiments/m1_platos_key.py --config configs/m1.yaml --stages sweep
 2026-12-12T03:20:32 0a2ea0dba5d81d21122dc7f3fe06057b1ca444b5 argv=/home/user/cross-model-observatory/experiments/m1_platos_key.py --config configs/m1.yaml --stages sweep,test,extras,report
+2026-12-12T03:21:28 3f5de9a874b32825e51cd7fe4681169a3a9b24e6-dirty argv=/home/user/cross-model-observatory/experiments/m1_platos_key.py --config configs/m1.yaml --stages sweep,test,extras,report
