@@ -897,3 +897,26 @@ Run `runs/p2-formation/` (cloud, 17:23–18:08 UTC). 30 worlds (train+val) × 4 
 - **Kill:**
   - P3 fails, or P2 fails in ≥ 2 models → H-018 refuted.
   - P1 or P4 failing alone → H-018 weakened, with a diagnosis written.
+
+## 2026-12-12 19:20 UTC — H-018 RESULT (confirmatory; 10 held-out test worlds; run once) scored against the 18:12 pre-registration
+Run `runs/p2-formation-test/` (cloud, 18:12–19:11 UTC); scorer `experiments/p2_formation_test_score.py` (committed before the run) → `score.json`.
+
+| model | matched | mismatched | ratio | application index [95% CI] | probe @0.75L matched / mismatched (gap) |
+|---|---|---|---|---|---|
+| qwen0.5b | +4.85 | +4.14 | 0.85 | +0.71 [0.44, 1.00] | 0.88 / 0.79 (0.08) |
+| qwen1.5b | +6.15 | +5.00 | 0.81 | +1.14 [0.89, 1.37] | 0.93 / 0.75 (0.18) |
+| qwen3b | +7.46 | +5.86 | 0.79 | +1.59 [1.18, 1.98] | 0.96 / 0.76 (0.20) |
+| smollm1.7b | +6.15 | +5.04 | 0.82 | +1.10 [0.92, 1.31] | 0.95 / 0.94 (0.01) |
+| olmo1b | +5.50 | +4.91 | 0.89 | +0.59 [0.43, 0.73] | 0.90 / 0.88 (0.02) |
+
+- **P1 met:** application CI excludes 0 in qwen1.5b, qwen3b and smollm1.7b (and in fact in all 5).
+- **P2 met:** association ratio is 0.79–0.89 in all 5 (threshold 0.6).
+- **P3 met:** within Qwen 0.71 < 1.14 < 1.59; qwen3b's lower bound 1.18 > 0.71.
+- **P4 met:** gap 0.20 in qwen3b, 0.08 in qwen0.5b.
+- **Kill criterion not met. H-018 → confirmed on held-out** (same models; not independently replicated).
+
+**Caveats:**
+- Only 10 test worlds, so the CIs are wide.
+- The qwen0.5b probe gap (0.08) is close to the 0.10 line.
+- The size trend rests on 3 Qwen sizes. Outside Qwen, smollm1.7b applies the rule as much as qwen1.5b, yet its states don't separate matched from mismatched (gap 0.01). So behavioural application and a decodable "rule applies" state come apart in smollm.
+  - Hypothesis: smollm computes the application later, at the answer, rather than storing it on the entity mention.

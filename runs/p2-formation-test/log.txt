@@ -18,3 +18,13 @@
 18:55:56 [formation] qwen3b done in 939s
 18:56:20 [formation] smollm1.7b 16/760
 18:58:08 [formation] smollm1.7b 176/760
+18:59:52 [formation] smollm1.7b 336/760
+19:01:56 [formation] smollm1.7b 496/760
+19:03:24 [formation] smollm1.7b 656/760
+19:04:26 [formation] smollm1.7b done in 509s
+19:05:02 [formation] olmo1b 16/760
+19:06:33 [formation] olmo1b 176/760
+19:08:02 [formation] olmo1b 336/760
+19:09:20 [formation] olmo1b 496/760
+19:10:38 [formation] olmo1b 656/760
+19:11:34 [formation] olmo1b done in 428s

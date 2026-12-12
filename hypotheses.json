@@ -210,11 +210,11 @@
    "mode": "confirmatory",
    "prediction": "Test worlds: application index CI>0 in qwen1.5b/qwen3b/smollm; association ratio >=0.6 in all 5; Qwen ordering 0.5b<1.5b<3b; probe gap >=0.10 in qwen3b, <0.10 in qwen0.5b.",
    "kill_criterion": "Qwen ordering fails, or association ratio <0.6 in >=2 models.",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "formation",
    "findings_ref": "FINDINGS 2026-12-12 18:12",
    "created": "2026-12-12T18:12:38",
-   "updated": "2026-12-12T18:12:38"
+   "updated": "2026-12-12T19:19:05"
   }
  ],
  "hypothesis_runs": [
@@ -417,6 +417,12 @@
    "proposed",
    "created",
    "2026-12-12T18:12:38"
+  ],
+  [
+   "H-018",
+   "confirmed_heldout",
+   "FINDINGS 2026-12-12 19:20: P1-P4 met on 10 held-out worlds",
+   "2026-12-12T19:19:05"
   ]
  ]
 }
