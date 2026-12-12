@@ -767,3 +767,27 @@ AUROC = how well the margin on the fixed label axis separates positive from nega
   - Cross-model transplant of classify rules is best done with the invented-label family, all models with gap ≥ 1. Classify1 helps only where the label prior does not dominate.
   - Operator transfer is interpretable only into Qwen recipients.
   - Stimulus sets of 18 items are small. The confirmatory test-split run will pool rules within each family.
+
+## 2026-12-12 17:10 UTC — Step 4 formation: design and expectations (exploratory; written before the full run)
+**Design.** `experiments/p2_formation.py`, `lab/data/worlds.py`.
+- 40 synthetic worlds; train+val = 30 worlds are used now, the test worlds are held back.
+- Each world introduces an invented entity in three pieces:
+  - E: "A zorbel is a kind of animal."
+  - R: "The zorbel eats glimmerfruit."
+  - U: "Everything that eats glimmerfruit glows."
+- All 6 orders; text after 0–3 pieces, then a probe "In short, the zorbel …".
+- Each world has a twin with the opposite property, and a **mismatch** variant whose relation names another object, so the rule does not apply.
+- States are recorded at the entity's mention in the probe and at the last position, at every layer.
+- **Architectural note.** In a causal model, the states of earlier tokens never change when text is appended. "Reorganisation of earlier representations" can therefore only be measured at a *new* mention of the entity, which is what the probe provides.
+
+**Smoke (qwen0.5b, 4 train worlds; diagnostic only).**
+- Twin-averaged margin toward the rule's property: +3.65 when the rule applies, +3.01 when it does not.
+- So most of the effect is association: the rule's property is attached to the entity whatever the relation.
+- The application index (matched − mismatched) is +0.64.
+
+**Expectations (not confirmatory):**
+- **F1.** In all models, association (mismatch margin) is > 50% of the matched margin. Application index > 0 with CI excluding 0 in the Qwen models ≥ 1.5B; smaller in smollm and olmo.
+- **F2.** Pieces change the entity-mention state most in the middle layers. U (the rule) changes it less than E or R.
+- **F3.** Order invariance of the full-stage state is high in early layers (lexical content is the same) and lowest in middle layers.
+- **F4.** A probe trained to decode "which property is asserted" from matched-world states also fires on mismatched worlds (accuracy within 0.1 of matched). That would mean the state stores the association, not the application.
+- **F5.** Cross-model RDMs over (variant × pieces present) correlate at Spearman ≥ 0.5 at mid depth among trained models, and ≈ 0 for random-init.

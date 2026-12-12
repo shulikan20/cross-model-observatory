@@ -45,3 +45,7 @@ jobs:
     deps: [bank-extract-core]
     done: runs/p2_structure/results.json
     cmd: python3 -m experiments.p2_structure
+  - id: formation-trainval
+    where: cloud
+    done: runs/p2-formation/rand_qwen1.5b_behaviour.json
+    cmd: python3 -m experiments.p2_formation --config configs/p2_formation.yaml

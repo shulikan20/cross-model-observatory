@@ -1,0 +1,8 @@
+name: p2-formation
+date: 2026-12-12
+mode: exploratory          # first pass on train+val worlds; a confirmatory pass on test worlds follows
+seed: 0
+n_worlds: 40
+splits: [train, val]
+batch_size: 16
+models: [qwen1.5b, smollm1.7b, olmo1b, qwen3b, qwen0.5b, "rand:qwen1.5b"]
