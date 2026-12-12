@@ -1,0 +1,8 @@
+15:31:30 [rules] qwen1.5b classify/fly: clean 0.50 flipped 0.50 prior 0.50 (n=18)
+15:31:30 [rules] qwen1.5b classify/water: clean 0.61 flipped 0.50 prior 0.44 (n=18)
+15:31:30 [rules] qwen1.5b classify/metal: clean 0.50 flipped 0.50 prior 0.50 (n=18)
+15:31:30 [rules] qwen1.5b classify/eurocap: clean 0.61 flipped 0.50 prior 0.56 (n=18)
+15:31:30 [rules] qwen1.5b classify/euro: clean 0.67 flipped 0.50 prior 0.61 (n=18)
+15:31:30 [rules] qwen1.5b law/fall: clean 0.50 flipped 0.50 prior 0.50 (n=6)
+15:31:30 [rules] qwen1.5b law/color: clean 0.50 flipped 0.50 prior 0.67 (n=6)
+15:31:30 [rules] qwen1.5b operator/plusk: clean 0.95 flipped 0.90 prior 0.10 (n=20)
