@@ -2,3 +2,5 @@
 13:35:53 [extract] cache hit /home/user/cross-model-observatory/cache/m1x/3a4d0ea506bf_val/smollm1.7b
 13:35:53 [extract] cache hit /home/user/cross-model-observatory/cache/m1x/3a4d0ea506bf_val/olmo1b
 13:35:54 [extract] cache hit /home/user/cross-model-observatory/cache/m1x/3a4d0ea506bf_val/qwen3b
+13:38:44 [m1x] dark flags qwen1.5b: 83/190 misses rank gold first
+13:45:34 [m1x] smollm1.7b__qwen1.5b L{'mid': 10, 'deep': 20, 'chosen': 21} lB=7 donor_only(n=28): ctrl_mean_key=0.036 ctrl_random_deep=0.000 same_chosen=0.393 same_deep=0.357 same_mid=0.357 self_deep_map=0.250 self_deep_raw=0.143 self_same=0.250 | both(n=20): cross_chosen=0.350 cross_deep=0.350 cross_mid=0.250 ctrl_mean_key=0.000 ctrl_random_deep=0.050 same_chosen=0.350 same_deep=0.350 same_mid=0.300 self_cross=0.400 self_deep_map=0.350 self_deep_raw=0.200 self_same=0.450 (410s)

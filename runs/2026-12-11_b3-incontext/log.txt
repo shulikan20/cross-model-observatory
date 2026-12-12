@@ -22,3 +22,5 @@
 13:31:13 [b3] self qwen1.5b: tru=0.479 cou=0.041 inv=0.013 (291s)
 13:33:31 [b3] qwen1.5b->smollm1.7b no_patch: tru=0.450 cou=0.000 inv=0.004 | transfer_ctx: tru=0.500 cou=0.015 inv=0.009 | transfer_noctx: tru=0.504 cou=0.000 inv=0.004 | random_ctx: tru=0.236 cou=0.000 inv=0.000
 13:35:14 [b3] olmo1b->smollm1.7b no_patch: tru=0.447 cou=0.000 inv=0.004 | transfer_ctx: tru=0.545 cou=0.073 inv=0.080 | transfer_noctx: tru=0.492 cou=0.005 inv=0.004 | random_ctx: tru=0.258 cou=0.005 inv=0.004
+13:45:49 [b3] qwen3b->smollm1.7b no_patch: tru=0.451 cou=0.000 inv=0.004 | transfer_ctx: tru=0.528 cou=0.018 inv=0.004 | transfer_noctx: tru=0.528 cou=0.000 inv=0.004 | random_ctx: tru=0.268 cou=0.005 inv=0.004
+13:45:49 [b3] self smollm1.7b: tru=0.517 cou=0.009 inv=0.004 (876s)

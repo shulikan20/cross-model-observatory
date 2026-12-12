@@ -1,0 +1,299 @@
+{
+ "layers": {
+  "mid": 10,
+  "deep": 20,
+  "chosen": 21
+ },
+ "lB": 7,
+ "lB_deep_self": 24,
+ "n_donor_only": 28,
+ "n_both": 20,
+ "acc": {
+  "both_recall": {
+   "cross_chosen": {
+    "mean": 0.35,
+    "lo": 0.15,
+    "hi": 0.55,
+    "n": 20
+   },
+   "cross_deep": {
+    "mean": 0.35,
+    "lo": 0.15,
+    "hi": 0.55,
+    "n": 20
+   },
+   "cross_mid": {
+    "mean": 0.25,
+    "lo": 0.05,
+    "hi": 0.45,
+    "n": 20
+   },
+   "ctrl_mean_key": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 20
+   },
+   "ctrl_random_deep": {
+    "mean": 0.05,
+    "lo": 0.0,
+    "hi": 0.15,
+    "n": 20
+   },
+   "same_chosen": {
+    "mean": 0.35,
+    "lo": 0.15,
+    "hi": 0.55,
+    "n": 20
+   },
+   "same_deep": {
+    "mean": 0.35,
+    "lo": 0.15,
+    "hi": 0.55,
+    "n": 20
+   },
+   "same_mid": {
+    "mean": 0.3,
+    "lo": 0.1,
+    "hi": 0.5,
+    "n": 20
+   },
+   "self_cross": {
+    "mean": 0.4,
+    "lo": 0.2,
+    "hi": 0.6,
+    "n": 20
+   },
+   "self_deep_map": {
+    "mean": 0.35,
+    "lo": 0.15,
+    "hi": 0.55,
+    "n": 20
+   },
+   "self_deep_raw": {
+    "mean": 0.2,
+    "lo": 0.05,
+    "hi": 0.4,
+    "n": 20
+   },
+   "self_same": {
+    "mean": 0.45,
+    "lo": 0.25,
+    "hi": 0.65,
+    "n": 20
+   }
+  },
+  "donor_only_dark": {
+   "ctrl_mean_key": {
+    "mean": 0.05555555555555555,
+    "lo": 0.0,
+    "hi": 0.1875,
+    "n": 18
+   },
+   "ctrl_random_deep": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 18
+   },
+   "same_chosen": {
+    "mean": 0.4444444444444444,
+    "lo": 0.2,
+    "hi": 0.6842105263157895,
+    "n": 18
+   },
+   "same_deep": {
+    "mean": 0.3888888888888889,
+    "lo": 0.15,
+    "hi": 0.6191964285714278,
+    "n": 18
+   },
+   "same_mid": {
+    "mean": 0.3333333333333333,
+    "lo": 0.1111111111111111,
+    "hi": 0.5714285714285714,
+    "n": 18
+   },
+   "self_deep_map": {
+    "mean": 0.3888888888888889,
+    "lo": 0.14285714285714285,
+    "hi": 0.6470588235294118,
+    "n": 18
+   },
+   "self_deep_raw": {
+    "mean": 0.16666666666666666,
+    "lo": 0.0,
+    "hi": 0.3500735294117643,
+    "n": 18
+   },
+   "self_same": {
+    "mean": 0.3888888888888889,
+    "lo": 0.11764705882352941,
+    "hi": 0.65,
+    "n": 18
+   }
+  },
+  "donor_only_unknown": {
+   "ctrl_mean_key": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 10
+   },
+   "ctrl_random_deep": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 10
+   },
+   "same_chosen": {
+    "mean": 0.3,
+    "lo": 0.0,
+    "hi": 0.6666666666666666,
+    "n": 10
+   },
+   "same_deep": {
+    "mean": 0.3,
+    "lo": 0.0,
+    "hi": 0.6666666666666666,
+    "n": 10
+   },
+   "same_mid": {
+    "mean": 0.4,
+    "lo": 0.1,
+    "hi": 0.7,
+    "n": 10
+   },
+   "self_deep_map": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 10
+   },
+   "self_deep_raw": {
+    "mean": 0.1,
+    "lo": 0.0,
+    "hi": 0.3333333333333333,
+    "n": 10
+   },
+   "self_same": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 10
+   }
+  },
+  "donor_only": {
+   "ctrl_mean_key": {
+    "mean": 0.03571428571428571,
+    "lo": 0.0,
+    "hi": 0.12,
+    "n": 28
+   },
+   "ctrl_random_deep": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 28
+   },
+   "same_chosen": {
+    "mean": 0.39285714285714285,
+    "lo": 0.21875,
+    "hi": 0.5833333333333334,
+    "n": 28
+   },
+   "same_deep": {
+    "mean": 0.35714285714285715,
+    "lo": 0.17857142857142858,
+    "hi": 0.56,
+    "n": 28
+   },
+   "same_mid": {
+    "mean": 0.35714285714285715,
+    "lo": 0.1724137931034483,
+    "hi": 0.5588529411764704,
+    "n": 28
+   },
+   "self_deep_map": {
+    "mean": 0.25,
+    "lo": 0.08,
+    "hi": 0.44,
+    "n": 28
+   },
+   "self_deep_raw": {
+    "mean": 0.14285714285714285,
+    "lo": 0.0,
+    "hi": 0.3103448275862069,
+    "n": 28
+   },
+   "self_same": {
+    "mean": 0.25,
+    "lo": 0.07692307692307693,
+    "hi": 0.4444444444444444,
+    "n": 28
+   }
+  }
+ },
+ "x_leak": {
+  "cross_chosen": {
+   "n": 20,
+   "outputs_donor_X_word": 0.05,
+   "outputs_Y_answer": 0.35
+  },
+  "cross_deep": {
+   "n": 20,
+   "outputs_donor_X_word": 0.05,
+   "outputs_Y_answer": 0.35
+  },
+  "cross_mid": {
+   "n": 20,
+   "outputs_donor_X_word": 0.05,
+   "outputs_Y_answer": 0.25
+  },
+  "ctrl_mean_key": {
+   "n": 20,
+   "outputs_donor_X_word": 0.0,
+   "outputs_Y_answer": 0.0
+  },
+  "ctrl_random_deep": {
+   "n": 20,
+   "outputs_donor_X_word": 0.05,
+   "outputs_Y_answer": 0.05
+  },
+  "same_chosen": {
+   "n": 20,
+   "outputs_donor_X_word": 0.05,
+   "outputs_Y_answer": 0.35
+  },
+  "same_deep": {
+   "n": 20,
+   "outputs_donor_X_word": 0.05,
+   "outputs_Y_answer": 0.35
+  },
+  "same_mid": {
+   "n": 20,
+   "outputs_donor_X_word": 0.05,
+   "outputs_Y_answer": 0.3
+  },
+  "self_cross": {
+   "n": 20,
+   "outputs_donor_X_word": 0.2,
+   "outputs_Y_answer": 0.4
+  },
+  "self_deep_map": {
+   "n": 20,
+   "outputs_donor_X_word": 0.1,
+   "outputs_Y_answer": 0.35
+  },
+  "self_deep_raw": {
+   "n": 20,
+   "outputs_donor_X_word": 0.05,
+   "outputs_Y_answer": 0.2
+  },
+  "self_same": {
+   "n": 20,
+   "outputs_donor_X_word": 0.15,
+   "outputs_Y_answer": 0.45
+  }
+ }
+}

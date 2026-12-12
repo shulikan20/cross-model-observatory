@@ -33,6 +33,11 @@ def make_run_dir(cfg: dict, run_dir: str | None = None) -> str:
     freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout
     with open(os.path.join(run_dir, "pip_freeze.txt"), "w") as f:
         f.write(freeze)
+    try:  # experiment registry (lab.db); a registry failure never stops a run
+        from .registry import register_run
+        register_run(run_dir, cfg)
+    except Exception as e:  # noqa: BLE001
+        print(f"[registry] not recorded: {e}", flush=True)
     return run_dir
 
 
