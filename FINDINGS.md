@@ -354,3 +354,25 @@ Two val controls for qwen3b→smollm1.7b reached 0.050 (unmapped) and 0.047 (shu
 - The code runs end to end.
 
 **Runtime amendment:** 1,895 s for one student at 15 items per label and relation. Test uses 25 instead of 40 (≈ 250 items per label), fixed now, before any B3 test output.
+
+## 2026-12-12 07:30 — B4 val debug (smollm1.7b → qwen1.5b, val) and amendments before test
+
+**Observation (code check), B misses (A recalls, B does not), n = 179:**
+- Latent message (PCA-k of A's state, q-bit quantised, mapped, patched):
+  - k8 q2 (16 bits): 0.21;
+  - k32 (64–512 bits): 0.29–0.32;
+  - k128 (256–2,048 bits): 0.34–0.37;
+  - full precision (32,768 bits): 0.38.
+- New latent controls (added after the first debug, see below): mean key 0.17; random-rotation full state 0.21. So low-bit latent messages carry nothing above control, and the full state adds about +0.17–0.21.
+- Text hint "<answer>. ": 0.85 at about 34–42 bits.
+- Wrong-hint control: B gives the gold 0.16, and copies the wrong hint 0.54.
+- On B hits (n = 100): full latent 0.88, latent controls 0.45–0.46. A wrong hint makes B abandon a known fact for the hint 38% of the time.
+
+**Amendments (val only; test untouched):**
+1. Added latent-channel controls (mean key, random rotation). As in B2, the recipient's prompt names the subject, so overwriting the subject state alone repairs some misses.
+2. Added the wrong-hint copy rate, which the pre-registered prediction is about. The first version only measured gold accuracy.
+3. Runtime: about 41 min per pair at full settings with contention, ≈ 12 h for 12 pairs. Test is restricted to:
+   - the 6 ordered pairs into qwen1.5b and smollm1.7b;
+   - q ∈ {2, 4, unquantised};
+   - ≤ 200 targets and 100 hit-set facts per pair.
+   Fixed now, before any B4 test output.
