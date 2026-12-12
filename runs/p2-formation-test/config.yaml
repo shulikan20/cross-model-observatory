@@ -1,0 +1,14 @@
+name: p2-formation-test
+date: 2026-12-12
+mode: confirmatory
+seed: 0
+n_worlds: 40
+splits:
+- test
+batch_size: 16
+models:
+- qwen0.5b
+- qwen1.5b
+- qwen3b
+- smollm1.7b
+- olmo1b

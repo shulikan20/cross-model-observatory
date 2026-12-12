@@ -1,0 +1,8 @@
+name: p2-formation-test
+date: 2026-12-12
+mode: confirmatory         # pre-registered in FINDINGS 2026-12-12 18:12 UTC (H-018); held-out test worlds, run once
+seed: 0
+n_worlds: 40
+splits: [test]
+batch_size: 16
+models: [qwen0.5b, qwen1.5b, qwen3b, smollm1.7b, olmo1b]

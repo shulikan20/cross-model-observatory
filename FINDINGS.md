@@ -827,3 +827,73 @@ The gradient spectrum is spread out: 79–85 directions are needed for 90% of th
 - **Redundancy.** Removing the top-128 gradient directions still leaves about half of recall (0.25), so the code is partly redundant.
 
 H-011 → supported: 3/4 predictions met, the kill criterion was not triggered, and the gradient-specificity part failed. Consistent with H-002 (PCA-128 keeps about 0.89 of transfer: here 0.448/0.502 = 0.89).
+
+## 2026-12-12 18:12 UTC — Step 4 formation: train+val OBSERVATION (exploratory), scored against F1–F5; pre-registration of H-018 for the test worlds
+Run `runs/p2-formation/` (cloud, 17:23–18:08 UTC). 30 worlds (train+val) × 4 variants × 6 orders × 4 stages; 5 trained models + random-init qwen1.5b. Analysis: `python3 -m experiments.p2_formation_analysis` → `analysis.json`.
+
+**Behaviour.** "Margin" = twin-averaged log-prob margin toward the rule's property at "In short, the <entity> …", full stage (all 3 pieces).
+
+| model | matched (rule applies) | mismatched (rule doesn't apply) | ratio | application index [95% CI] |
+|---|---|---|---|---|
+| qwen0.5b | +4.58 | +3.94 | 0.86 | +0.64 [0.51, 0.77] |
+| qwen1.5b | +5.56 | +4.42 | 0.80 | +1.14 [0.97, 1.30] |
+| qwen3b | +7.58 | +5.74 | 0.76 | +1.84 [1.51, 2.14] |
+| smollm1.7b | +5.64 | +4.57 | 0.81 | +1.08 [0.95, 1.21] |
+| olmo1b | +4.87 | +4.21 | 0.86 | +0.66 [0.57, 0.75] |
+| random-init | −0.04 | −0.05 | — | +0.02 [−0.04, 0.08] |
+
+- Observation: margins are exactly 0 without the rule piece by construction (the twins differ only in the rule).
+- Observation: "U alone" (the rule without E or R) already gives +3.3–3.5. The rule sentence by itself pushes the entity toward the property.
+
+**Scoring against F1–F5.**
+- **F1 — mostly met.**
+  - Association is 76–86% of the matched margin in every trained model (> 50%: met).
+  - Application index CI > 0 in qwen ≥ 1.5B: met; it is in fact > 0 in all trained models.
+  - "Smaller in smollm and olmo": olmo yes, smollm no (≈ qwen1.5b).
+  - New observation: within Qwen, application grows with size (0.64 → 1.14 → 1.84), and the association share falls (0.86 → 0.80 → 0.76).
+- **F2 — half wrong.**
+  - U changes the entity-mention state less than E or R: met in all trained models (U ≈ 0.3–0.6 × E/R). In random-init U ≈ E ≈ R.
+  - "Most in the middle layers": **not met**. The change, normalised by between-world distance at that layer, rises monotonically to the last layer. At the last layer it exceeds the between-world distance (1.1–2.5).
+  - Caveat: the last layer here is the post-final-norm state.
+- **F3 — met.**
+  - Order invariance at full stage is ≈ 1.0 in early layers.
+  - It is lowest at about 75% depth (qwen3b 0.50, qwen1.5b 0.60, qwen0.5b 0.68, smollm 0.70, olmo 0.74) and partly recovers at the last layer.
+  - Random-init falls monotonically to 0.25. So trained models *re-converge* order variants late; random ones don't.
+- **F4 — met in small models, not in larger Qwen.**
+  - A "which property" probe trained on matched train worlds decodes mismatched val worlds about as well in olmo, qwen0.5b and smollm (gap ≤ 0.08).
+  - In qwen1.5b (layer 21: 0.91 vs 0.75) and qwen3b (layer 27: 0.86 vs 0.63; layer 36: 0.95 vs 0.85) the mismatched states are decoded worse.
+  - So the larger Qwen models' states partly reflect whether the rule applies, which is consistent with their larger application index.
+- **F5 — trained part met, random part failed. Diagnosis: insufficient sensitivity of the planned measure.**
+  - Trained pairs: Spearman 0.85–0.99.
+  - Random-init vs trained: 0.51–0.83 (predicted ≈ 0).
+  - The planned RDM over (variant × pieces present) cells is dominated by *which text is present*, which a random network also encodes.
+
+**Post-hoc follow-up (exploratory; new definitions after seeing results).** `experiments/p2_formation_rdm2.py` → `rdm2.json`.
+- Two RDMs with the text confound reduced:
+  - **items:** full-stage states per world variant;
+  - **twin:** twin-difference vectors, i.e. how "which property" is encoded across worlds.
+- Each comes with a partial Spearman controlling for the random-init RDM.
+
+| RDM | trained pairs | trained pairs, partial on random | random-init vs trained |
+|---|---|---|---|
+| items | 0.83–0.96 | barely lower | 0.21–0.34 |
+| twin | 0.69–0.93 | 0.65–0.92 | 0.29–0.53 |
+
+- Observation: trained models share the geometry of these worlds far above the random-init floor, including how a property change is encoded.
+- Not yet tested: whether this sharing is about the *formation* process rather than shared lexical semantics of the vocabulary.
+
+**Interpretation (Hypothesis H-018).**
+- When a rule ("everything that eats X glows") and an entity are in context, models mostly attach the rule's property to the entity by **association**, whether or not the entity satisfies the rule.
+- Larger models add a growing **application** component on top.
+
+**Pre-registration for H-018 (confirmatory; held-out test worlds, never looked at; run once).**
+- Run: `configs/p2_formation_test.yaml` (10 test worlds; qwen0.5b, qwen1.5b, qwen3b, smollm1.7b, olmo1b). Queued on the Mac.
+- Definitions: exactly as in `p2_formation_analysis.py` at this commit (margins, application index, bootstrap over worlds with seed 0, 2000 resamples).
+- For P4: probe = the same logistic probe (C = 0.1, standardised on train), trained on the **train-split matched** full-stage entity-mention states from the train+val cache, at layer round(0.75·L). It is applied to the test-split matched and mismatched states.
+- **P1.** Application index > 0 with the 95% CI excluding 0 in qwen1.5b, qwen3b and smollm1.7b.
+- **P2.** Association ratio (mismatched / matched margin) ≥ 0.6 in all 5 models.
+- **P3.** Within Qwen, the point estimates are ordered qwen0.5b < qwen1.5b < qwen3b, and qwen3b's CI lower bound > qwen0.5b's point estimate.
+- **P4.** Probe accuracy gap (matched − mismatched test) ≥ 0.10 in qwen3b and < 0.10 in qwen0.5b.
+- **Kill:**
+  - P3 fails, or P2 fails in ≥ 2 models → H-018 refuted.
+  - P1 or P4 failing alone → H-018 weakened, with a diagnosis written.

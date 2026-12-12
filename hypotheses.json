@@ -203,6 +203,18 @@
    "findings_ref": "FINDINGS 2026-12-12 15:25",
    "created": "2026-12-12T15:22:40",
    "updated": "2026-12-12T15:22:40"
+  },
+  {
+   "id": "H-018",
+   "statement": "When a rule and an entity are in context, models attach the rule's property to the entity mostly by association, whether or not the entity satisfies the rule; larger models add a growing application component.",
+   "mode": "confirmatory",
+   "prediction": "Test worlds: application index CI>0 in qwen1.5b/qwen3b/smollm; association ratio >=0.6 in all 5; Qwen ordering 0.5b<1.5b<3b; probe gap >=0.10 in qwen3b, <0.10 in qwen0.5b.",
+   "kill_criterion": "Qwen ordering fails, or association ratio <0.6 in >=2 models.",
+   "status": "proposed",
+   "family": "formation",
+   "findings_ref": "FINDINGS 2026-12-12 18:12",
+   "created": "2026-12-12T18:12:38",
+   "updated": "2026-12-12T18:12:38"
   }
  ],
  "hypothesis_runs": [
@@ -259,6 +271,11 @@
   [
    "H-011",
    "2026-12-12_r1-readout-subspace",
+   "evidence"
+  ],
+  [
+   "H-018",
+   "p2-formation",
    "evidence"
   ]
  ],
@@ -394,6 +411,12 @@
    "supported",
    "R1 test: subspaces of ~128 dims carry 70-75% of self-swap (random: 0); R2 inside 0.3-0.7 vs -0.06 full; but PCA >= gradient subspace (prediction 2 failed) (FINDINGS 17:30)",
    "2026-12-12T17:22:53"
+  ],
+  [
+   "H-018",
+   "proposed",
+   "created",
+   "2026-12-12T18:12:38"
   ]
  ]
 }
