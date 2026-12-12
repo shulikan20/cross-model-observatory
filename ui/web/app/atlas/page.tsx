@@ -5,6 +5,7 @@ import Plot from "./Plot";
 
 // Atlas: reads precomputed view files (runs/views/*.json) written by engine jobs; computes nothing.
 // View schema "layer_matrix": {kind, models:[..], metrics:{name:{"A|B": [[...]]}}, functional:{...}}
+// View schema "heatmaps": {kind, title, panels:[{title, x:[..], y:[..], z:[[..]], xlabel, ylabel}]}
 // View schema "points": {kind, model, layers:[..], projections:{name:{layer:[[x,y],..]}}, labels:[..], meta:[{..}]}
 export default function Atlas() {
   const { data: views } = useApi<string[]>("/api/views");
@@ -19,6 +20,7 @@ export default function Atlas() {
       <select value={name ?? ""} onChange={(e) => setName(e.target.value)}>{(views ?? []).map((x) => <option key={x}>{x}</option>)}</select>
       {v?.kind === "layer_matrix" && <LayerMatrix v={v} />}
       {v?.kind === "points" && <Points v={v} />}
+      {v?.kind === "heatmaps" && <Heatmaps v={v} />}
     </>
   );
 }
@@ -62,6 +64,20 @@ function Points({ v }: { v: any }) {
       <Plot data={Object.entries(groups).map(([k, idx]) => ({ x: idx.map((i) => pts[i]?.[0]), y: idx.map((i) => pts[i]?.[1]),
         text: idx.map((i) => v.labels[i]), mode: "markers", type: "scattergl", name: k }))}
         layout={{ width: 900, height: 640, title: { text: `${v.model} · ${proj} · layer ${layers[li]}` } }} />
+    </div>
+  );
+}
+
+function Heatmaps({ v }: { v: any }) {
+  const [pi, setPi] = useState(0);
+  const p = v.panels?.[pi];
+  return (
+    <div className="panel kind-metric">
+      <p className="muted">{v.title}</p>
+      <select value={pi} onChange={(e) => setPi(+e.target.value)}>{(v.panels ?? []).map((q: any, i: number) => <option key={i} value={i}>{q.title}</option>)}</select>
+      {p && <Plot data={[{ z: p.z, x: p.x, y: p.y, type: "heatmap", colorscale: "RdBu", reversescale: true, zmid: 0 }]}
+        layout={{ width: 720, height: 360, title: { text: p.title },
+          xaxis: { title: { text: p.xlabel } }, yaxis: { title: { text: p.ylabel } } }} />}
     </div>
   );
 }
