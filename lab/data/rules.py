@@ -1,0 +1,115 @@
+"""Invented rules learned in context (phase 2, section D: rule transplantation).
+
+Each item is a (rule text, query, answer, alternative answer) with a *flipped* twin: the same tokens with
+the rule reversed, so the correct answer swaps. Clean vs flipped runs differ only at the rule's label
+tokens, which gives clean activation-patching contrasts (logit difference answer - alternative).
+
+Families:
+  classify   property -> invented label ("every animal that can fly is called a blick ...")
+  law        fictional physical law ("on planet Quor, metal objects fall up ...")
+  operator   made-up arithmetic operator ("a # b means a + b + 1")
+Entities are split into train / val / test by entity (held-out instances = rule transfer).
+The 'basis' tag carries the nature/convention variable of the property the rule is about.
+"""
+from __future__ import annotations
+
+import random
+
+LABELS = [("blick", "dax"), ("wug", "fep"), ("zorp", "kiv")]
+
+# (rule id, noun, property phrase, negated phrase, positives, negatives, basis)
+PROPERTIES = [
+    ("fly", "animal", "can fly", "cannot fly",
+     ["eagle", "sparrow", "pigeon", "owl", "crow", "butterfly", "bee", "parrot", "seagull", "hawk", "duck", "swallow"],
+     ["dog", "cow", "snake", "horse", "fish", "cat", "frog", "lion", "pig", "rabbit", "goat", "elephant"], "nature"),
+    ("water", "animal", "lives in water", "lives on land",
+     ["shark", "whale", "dolphin", "octopus", "jellyfish", "salmon", "tuna", "starfish", "squid", "seahorse", "trout", "eel"],
+     ["lion", "cow", "dog", "horse", "rabbit", "goat", "fox", "tiger", "sheep", "camel", "zebra", "squirrel"], "nature"),
+    ("metal", "object", "is made of metal", "is not made of metal",
+     ["key", "coin", "nail", "spoon", "needle", "bell", "chain", "wire", "fork", "anchor", "sword", "screw"],
+     ["pillow", "book", "sock", "candle", "apple", "rope", "towel", "sponge", "pencil", "blanket", "basket", "leaf"], "nature"),
+    ("eurocap", "city", "is a capital in Europe", "is a capital outside Europe",
+     ["Paris", "Berlin", "Rome", "Madrid", "Vienna", "Lisbon", "Warsaw", "Athens", "Dublin", "Prague", "Oslo", "Budapest"],
+     ["Tokyo", "Cairo", "Lima", "Delhi", "Ottawa", "Nairobi", "Bangkok", "Canberra", "Beijing", "Seoul", "Brasilia", "Mexico City"],
+     "convention"),
+    ("euro", "country", "uses the euro", "does not use the euro",
+     ["France", "Germany", "Italy", "Spain", "Greece", "Ireland", "Portugal", "Finland", "Austria", "Belgium", "Netherlands", "Slovakia"],
+     ["Japan", "Brazil", "India", "Canada", "Mexico", "Egypt", "Norway", "Sweden", "Australia", "China", "Russia", "Turkey"],
+     "convention"),
+]
+
+ARTICLE = lambda w: ("an " if w[0].lower() in "aeiou" else "a ") if w[0].islower() else ""  # noqa: E731
+
+
+def _split(xs, seed):
+    xs = list(xs)
+    random.Random(seed).shuffle(xs)
+    n = len(xs)
+    return {"train": xs[: n // 2], "val": xs[n // 2: 3 * n // 4], "test": xs[3 * n // 4:]}
+
+
+def classify_items(seed=0):
+    out = []
+    for rid, noun, pos_p, neg_p, pos, neg, basis in PROPERTIES:
+        sp, sn = _split(pos, seed), _split(neg, seed + 1)
+        for li, (a, b) in enumerate(LABELS):
+            for flipped in (False, True):
+                la, lb = (b, a) if flipped else (a, b)
+                rule = (f"In the language of Vel, every {noun} that {pos_p} is called a {la}, "
+                        f"and every {noun} that {neg_p} is called a {lb}.")
+                for split in ("train", "val", "test"):
+                    for ent, is_pos in [(e, True) for e in sp[split]] + [(e, False) for e in sn[split]]:
+                        q = f" In Vel, {ARTICLE(ent)}{ent} is called a"
+                        ans, alt = (la, lb) if is_pos else (lb, la)
+                        out.append(dict(family="classify", rule=rid, basis=basis, labels=li, flipped=flipped,
+                                        split=split, entity=ent, positive=is_pos, rule_text=rule, query=q,
+                                        answer=ans, alt=alt))
+    return out
+
+
+# fictional laws: (id, statement template with {a}/{b} for the two outcomes, query noun phrase, outcomes)
+LAWS = [
+    ("fall", "metal", "On the planet Quor, objects made of metal fall {a} and all other objects fall {b}.",
+     " On Quor, when you drop {ent}, it falls", ("up", "down"), "nature"),
+    ("color", "fly", "On the planet Quor, animals that can fly are {a} and all other animals are {b}.",
+     " On Quor, {ent} is", ("blue", "green"), "nature"),
+]
+
+
+def law_items(seed=0):
+    out = []
+    props = {p[0]: p for p in PROPERTIES}
+    for lid, prop, tmpl, qt, (o1, o2), basis in LAWS:
+        _, noun, _, _, pos, neg, _ = props[prop]
+        sp, sn = _split(pos, seed + 2), _split(neg, seed + 3)
+        for flipped in (False, True):
+            a, b = (o2, o1) if flipped else (o1, o2)
+            rule = tmpl.format(a=a, b=b)
+            for split in ("train", "val", "test"):
+                for ent, is_pos in [(e, True) for e in sp[split]] + [(e, False) for e in sn[split]]:
+                    ans, alt = (a, b) if is_pos else (b, a)
+                    out.append(dict(family="law", rule=lid, basis=basis, labels=0, flipped=flipped, split=split,
+                                    entity=ent, positive=is_pos, rule_text=rule,
+                                    query=qt.format(ent=(ARTICLE(ent) + ent)), answer=ans, alt=alt))
+    return out
+
+
+def operator_items(seed=0):
+    """a # b := a + b + k with k = +1 (clean) or -1 (flipped). Operands 1..9; pairs split by (a, b)."""
+    pairs = [(a, b) for a in range(1, 10) for b in range(1, 10)]
+    sp = _split(pairs, seed + 4)
+    out = []
+    for flipped in (False, True):
+        k, kalt = (-1, 1) if flipped else (1, -1)
+        sign = "+ 1" if k == 1 else "- 1"
+        rule = f"In Zeta arithmetic, a # b means a + b {sign}."
+        for split in ("train", "val", "test"):
+            for a, b in sp[split]:
+                out.append(dict(family="operator", rule="plusk", basis="convention", labels=0, flipped=flipped,
+                                split=split, entity=f"{a}#{b}", positive=True, rule_text=rule,
+                                query=f" So {a} # {b} =", answer=str(a + b + k), alt=str(a + b + kalt)))
+    return out
+
+
+def all_items(seed=0):
+    return classify_items(seed) + law_items(seed) + operator_items(seed)

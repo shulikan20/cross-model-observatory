@@ -118,3 +118,16 @@ The user replaced the brief (now CLAUDE.md) and released M1-X. Of the options in
 - CI half-width at n = 250 is about ±0.06, enough to compare same/cross and self conditions.
 - The donor_only set is not capped; it is the scarce one.
 - Debug flags `--limit` and `--set` were added for smoke runs on val only.
+
+## D-019 — Middle scope, two machines (2026-12-12)
+The user asked for a scope between minimal and full, on cloud + Mac, with a cloud GPU decision after one day.
+- Kept: steps 0–7, with reduced variants as listed in docs/phase2_plan.md v2.
+- Deferred: images (step 8), OLMo checkpoints, model stitching, and 6-order formation.
+- Coordination is git-based: scripts/worker.py + jobs/queue.yaml. Claims and partial results are pushed, so any machine, including a future GPU box, resumes the queue without redoing work.
+- The hypothesis board is now committed as hypotheses.json, because SQLite does not merge. lab.db is a local index rebuilt from runs/ and hypotheses.json.
+
+## D-020 — Phase-2 model population (2026-12-12)
+- Added: Qwen2.5-0.5B, SmolLM2-360M, Pythia-160M/410M/1.4B (revisions pinned in lab/models.py).
+- Random-init floor: `rand:<base>` gives the same architecture and tokenizer with seeded config-only weights.
+- Pythia checkpoints: `<name>@step<N>`.
+- Gated models: none.
