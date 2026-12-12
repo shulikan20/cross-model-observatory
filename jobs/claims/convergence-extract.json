@@ -1,0 +1,7 @@
+{
+ "worker": "cloud",
+ "host": "vm",
+ "started": "2026-12-12T20:01:34+00:00",
+ "heartbeat": "2026-12-12T20:01:34+00:00",
+ "cmd": "python3 -m experiments.p2_bank_extract --models pythia160m@step0,pythia160m@step64,pythia160m@step512,pythia160m@step2000,pythia160m@step8000,pythia160m@step32000,pythia160m@step143000,pythia410m@step0,pythia410m@step64,pythia410m@step512,pythia410m@step2000,pythia410m@step8000,pythia410m@step32000,pythia410m@step143000"
+}
