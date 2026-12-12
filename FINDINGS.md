@@ -416,3 +416,32 @@ Run `runs/2026-12-11_m1-platos-key-v4`, test stage. 446–496 swaps per pair; la
 **Observation:**
 - Test ratios track val ratios closely (val median 0.98). The val layer choice was not badly overfit.
 - In 4 pairs transfer beats self-swap, always with deep donor layers into shallow recipient layers (olmo1b recipient at layer 5–7; qwen1.5b recipient from olmo layer 14).
+
+## 2026-12-12 11:55 — M1 pre-registered predictions scored against test, plus extras
+
+Run `runs/2026-12-11_m1-platos-key-v4` (results.json; plots/). Test, run once. 95% CIs are bootstraps clustered by subject.
+
+| # | prediction | test outcome | verdict |
+|---|---|---|---|
+| 1 | recall 25–45%, qwen3b highest | 0.29–0.34 (olmo 0.29, qwen1.5b 0.31, smollm 0.32, qwen3b 0.34) | ✓ |
+| 2 | median self-swap 40–65% | 0.516 | ✓ |
+| 3a | median ratio 0.55–0.90 | 0.95 (range 0.89–1.19) | ✗ (higher) |
+| 3b | every pair: CI lower bound of transfer − best control > 0 | 12/12; lower bounds 0.375–0.504 | ✓ |
+| 4a | best control ≤ 5% in every pair | ≤ 5% in 10/12; olmo1b→qwen3b 0.054, qwen1.5b→qwen3b 0.052 | ✗ (narrowly) |
+| 4b | mean_key is the highest control | highest in 1/12 (random_rotation 5, shuffled_fit 3, unmapped 3) | ✗ |
+| 5 | recipient layer at 15–45% of depth | 0.25–0.47; 10/12 inside (qwen3b recipient 0.46, 0.47) | ~ |
+| 6 | within-family not clearly better | within 0.90 vs cross 0.96 | ✓ |
+| 7 | PCA256 keeps 55–90% of transfer | median 1.00 (pca64 0.76, pca128 0.89) | ✗ (higher) |
+| 8 | chain/direct median ≥ 0.85 | 0.97 (min 0.89) | ✓ |
+| 9 | mKNN layers ≤ 50% of val-chosen transfer | median 0.47; 5/12 pairs above 0.50 (max 0.86) | ✓ on median only |
+
+**Result:** no failure criterion met. The two clear misses (3a, 7) err in the same direction: transfer is closer to
+self-swap, and needs fewer dimensions, than at the paper's scale.
+
+**Hypothesis for the gaps:**
+- The higher ratio may come from choosing recipient layers by transfer (D-009) in shallow 1–3B models: the patched state carries less to reconcile.
+- The PCA result fits the same picture: the useful subject signal sits in ≤ 128 dims here.
+- The slightly higher controls fit the frequent-answer distribution (majority chance 0.14–0.18; 03:50 entry).
+- None of these is tested.
+
+**Observation:** mKNN layer choice agrees only moderately with transfer (median Spearman 0.49). It fails worst for qwen1.5b↔qwen3b, where it picks layer 1 (0.10–0.11 transfer).
