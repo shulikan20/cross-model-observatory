@@ -46,3 +46,6 @@
 23:34:12 [transplant] qwen3b 0/200 classify/fly gap 1.51
 23:55:28 [transplant] qwen3b 50/200 classify/metal gap 1.64
 23:59:15 [transplant] qwen3b 60/200 classify/eurocap gap 2.35
+00:08:32 [transplant] qwen3b 80/200 classify/euro gap 3.02
+00:11:53 [transplant] qwen3b 90/200 operator/plusk gap 8.54
+00:16:44 [transplant] qwen3b 100/200 operator/plusk gap 3.87
