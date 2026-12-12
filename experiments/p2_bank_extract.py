@@ -35,8 +35,16 @@ def bank_facts():
     return rows, facts
 
 
+def bank_hash():
+    import hashlib
+    if not os.path.exists(BANK):
+        write()
+    return hashlib.sha256(open(BANK, "rb").read()).hexdigest()[:10]
+
+
 def cache_dir(model):
-    return os.path.join(ROOT, "cache", "bank_v1", model.replace(":", "_"))
+    """Keyed by the bank file's hash, so a changed bank never reuses stale states."""
+    return os.path.join(ROOT, "cache", f"bank_v1_{bank_hash()}", model.replace(":", "_"))
 
 
 if __name__ == "__main__":

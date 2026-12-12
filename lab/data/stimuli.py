@@ -297,8 +297,9 @@ def build():
     for rel, basis, pairs in RELATIONS:
         for h, t in pairs:
             rows.append(dict(id=f"r:{rel}:{h}", type="relation", relation=rel, head=h, tail=t, lang="en",
-                             text=CARRIER["en"].format(h), target=h, tail_text=CARRIER["en"].format(t), basis=basis,
-                             synthetic=False))
+                             text=CARRIER["en"].format(h), target=h, basis=basis, synthetic=False))
+            rows.append(dict(id=f"r:{rel}:{h}:tail", type="relation_tail", relation=rel, head=h, tail=t, lang="en",
+                             text=CARRIER["en"].format(t), target=t, basis=basis, synthetic=False))
     for k, (s, truth, basis, fam) in enumerate(STATEMENTS):
         rows.append(dict(id=f"t:{k}", type="statement", text=s, truth=truth, basis=basis, family=fam, lang="en",
                          target=None, synthetic=False))

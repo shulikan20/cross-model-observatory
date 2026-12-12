@@ -27,5 +27,9 @@ jobs:
   - id: bank-extract-core
     where: mac   # caches stay on the machine that made them; step-2 analyses on these run there too
     deps: [env-check-mac]
-    done: cache/bank_v1/rand_pythia410m/meta.json
     cmd: python3 -m experiments.p2_bank_extract
+  - id: structure-maps
+    where: mac
+    deps: [bank-extract-core]
+    done: runs/p2_structure/results.json
+    cmd: python3 -m experiments.p2_structure
