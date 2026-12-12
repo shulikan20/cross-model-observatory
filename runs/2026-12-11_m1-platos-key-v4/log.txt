@@ -58,3 +58,4 @@
 04:08:28 [sweep] self-swap curve olmo1b: best L7 0.487 (1274s)
 06:59:00 [sweep] qwen1.5b->olmo1b: n_train=1382 val=300 best (L15,L7) no_patch=0.000 self_swap=0.453 transfer=0.480 random_rotation=0.047 shuffled_fit=0.027 unmapped=0.013 mean_key=0.030 (10232s)
 07:45:06 [sweep] smollm1.7b->olmo1b: n_train=1405 val=300 best (L21,L5) no_patch=0.000 self_swap=0.463 transfer=0.587 random_rotation=0.040 shuffled_fit=0.030 unmapped=0.030 mean_key=0.040 (2766s)
+08:06:05 [sweep] qwen3b->olmo1b: n_train=1380 val=300 best (L13,L5) no_patch=0.000 self_swap=0.487 transfer=0.517 random_rotation=0.013 shuffled_fit=0.020 unmapped=0.033 mean_key=0.023 (1258s)
