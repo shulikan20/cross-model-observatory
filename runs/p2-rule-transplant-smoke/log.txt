@@ -1,0 +1,4 @@
+15:16:42 [transplant] 2 pairs; recipients ['qwen0.5b']; donors ['qwen0.5b']
+15:20:50 [transplant] donor pass qwen0.5b done
+15:21:11 [transplant] qwen0.5b 0/2 operator/plusk gap 0.47
+15:21:30 [transplant] recipient qwen0.5b done in 288s

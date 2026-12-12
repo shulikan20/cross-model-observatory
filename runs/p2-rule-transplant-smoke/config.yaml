@@ -1,0 +1,21 @@
+name: p2-rule-transplant-smoke
+date: 2026-12-12
+mode: exploratory
+seed: 0
+splits:
+- val
+rules:
+- operator/plusk
+max_pairs_per_rule: 2
+min_gap: -100
+layer_fracs:
+- 0.25
+- 0.5
+alphas:
+- 1.0
+- 2.0
+ridge: 0.1
+donors:
+- qwen0.5b
+recipients:
+- qwen0.5b
