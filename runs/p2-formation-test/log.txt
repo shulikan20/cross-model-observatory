@@ -1,0 +1,7 @@
+18:16:30 [formation] qwen0.5b 16/760
+18:19:21 [formation] qwen0.5b 176/760
+18:21:31 [formation] qwen0.5b 336/760
+18:22:40 [formation] qwen0.5b 496/760
+18:25:18 [formation] qwen0.5b 656/760
+18:26:09 [formation] qwen0.5b done in 613s
+18:26:56 [formation] qwen1.5b 16/760

@@ -26,5 +26,9 @@
  {
   "at": "2026-12-12T17:30:00Z",
   "text": "R1 done: recall uses ~128 high-variance directions, and inside them the two models line up well (H-011 supported). Phase 1 closed; REPORT.md rewritten. Formation running on the cloud; rule localisation on model 2 of 5 on the Mac."
+ },
+ {
+  "at": "2026-12-12T18:20:00Z",
+  "text": "Formation (6 models): a rule's property gets attached to an entity mostly by association, even when the rule does not apply (76-86% of the effect); larger Qwen models apply the rule more (0.64 -> 1.14 -> 1.84). Planned cross-model measure failed its random-init control (diagnosed: it tracked the text); a stricter post-hoc version separates trained from random. H-018 pre-registered and running on held-out worlds."
  }
 ]
