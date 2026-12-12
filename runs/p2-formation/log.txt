@@ -82,3 +82,15 @@
 18:01:41 [formation] rand:qwen1.5b 176/2280
 18:02:11 [formation] rand:qwen1.5b 336/2280
 18:02:44 [formation] rand:qwen1.5b 496/2280
+18:03:11 [formation] rand:qwen1.5b 656/2280
+18:03:38 [formation] rand:qwen1.5b 816/2280
+18:04:08 [formation] rand:qwen1.5b 976/2280
+18:04:38 [formation] rand:qwen1.5b 1136/2280
+18:05:10 [formation] rand:qwen1.5b 1296/2280
+18:05:42 [formation] rand:qwen1.5b 1456/2280
+18:06:12 [formation] rand:qwen1.5b 1616/2280
+18:06:41 [formation] rand:qwen1.5b 1776/2280
+18:07:10 [formation] rand:qwen1.5b 1936/2280
+18:07:42 [formation] rand:qwen1.5b 2096/2280
+18:08:08 [formation] rand:qwen1.5b 2256/2280
+18:08:13 [formation] rand:qwen1.5b done in 446s
