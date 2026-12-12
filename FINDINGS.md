@@ -749,3 +749,21 @@ Run `runs/2026-12-11_m1x-knowledge-vs-identity/`, finished 16:33 UTC on the clou
 **Diagnosis of the phase-1 puzzle.** Two effects together explain "transfer ≈ self-swap, sometimes above":
 1. Deep subject states are better keys than the recipient's own state at ℓB. That is a layer effect, and the recipient's own deep state shows it.
 2. On facts the recipient lacks, the donor state carries the donor's own retrieved knowledge (+0.23).
+
+## 2026-12-12 17:05 UTC — Observation (exploratory): calibrated rule-behaviour screen v2 (val; qwen1.5b, qwen3b, smollm1.7b, olmo1b; qwen0.5b pending)
+AUROC = how well the margin on the fixed label axis separates positive from negative entities (0.5 = rule ignored). Clean/flipped twins; n = 18 per classify rule, 6 per law, 20 for the operator.
+- **Classify, invented multi-token labels.** All four models use the rule. AUROC is 0.74–1.00 in 37 of 40 rule × twin cells. The exceptions are all in qwen1.5b: metal-clean 0.22, and eurocap 0.63/0.56.
+  - This is the same task where raw accuracy read exactly 0.50. The 15:20 metric change was needed.
+- **Classify1, real-word labels.** Weaker and inconsistent: AUROC 0.15–1.0.
+  - The metal rule fails in every model (≤ 0.52).
+  - Clean and flipped twins often disagree, e.g. water 0.30 vs 0.74 in olmo1b. That is the signature of a label prior ("kettle" vs "violin" for animals) fighting the rule.
+- **Operator** (fraction shifted toward the correct answer vs no rule):
+  - Qwen models: 0.95/0.80–0.95/0.90;
+  - smollm1.7b: 0.90/0.45;
+  - olmo1b: 0.50/0.75.
+  - Raw accuracy: Qwen ≥ 0.90; smollm and olmo 0.35–0.80.
+- **Laws** (n=6): too few items to read.
+- **Consequence for step 3.**
+  - Cross-model transplant of classify rules is best done with the invented-label family, all models with gap ≥ 1. Classify1 helps only where the label prior does not dominate.
+  - Operator transfer is interpretable only into Qwen recipients.
+  - Stimulus sets of 18 items are small. The confirmatory test-split run will pool rules within each family.
