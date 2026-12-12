@@ -49,3 +49,15 @@
 00:08:32 [transplant] qwen3b 80/200 classify/euro gap 3.02
 00:11:53 [transplant] qwen3b 90/200 operator/plusk gap 8.54
 00:16:44 [transplant] qwen3b 100/200 operator/plusk gap 3.87
+00:47:38 [transplant] recipient qwen3b done in 4486s
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5234.46it/s]
+00:48:15 [transplant] qwen0.5b 0/200 classify/fly gap 2.07
+00:49:33 [transplant] qwen0.5b 20/200 classify/water gap 1.49
+00:51:15 [transplant] qwen0.5b 60/200 classify/eurocap gap 3.46
+00:52:53 [transplant] qwen0.5b 80/200 classify/euro gap 3.77
+00:54:12 [transplant] qwen0.5b 110/200 classify1/fly gap 2.00
+00:55:21 [transplant] qwen0.5b 130/200 classify1/water gap 2.17
+00:55:51 [transplant] qwen0.5b 140/200 classify1/water gap 1.34
+00:57:38 [transplant] qwen0.5b 170/200 classify1/eurocap gap 5.13
+00:59:13 [transplant] qwen0.5b 190/200 classify1/euro gap 7.65
+00:59:37 [transplant] recipient qwen0.5b done in 719s
