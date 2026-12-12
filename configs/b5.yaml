@@ -9,7 +9,7 @@ n_train_chunks: 400
 n_test_chunks: 100
 layer_fracs: [0.25, 0.5, 0.75]
 n_fit: 20000
-ridge_alphas: [0.0001, 0.001, 0.01, 0.1, 1.0]
+ridge_alphas: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0]
 n_boot: 1000
 method: ridge early-exit head per model; Procrustes/ridge map between models on token-aligned states
 outlier_norm_ratio: 5.0

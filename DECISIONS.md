@@ -88,3 +88,10 @@ data library. `datasets` is not used.
 The `<|endoftext|>` prefix degraded Qwen2.5-3B (recall 33.7 → 14.9%, degenerate text), so it was removed.
 Contaminated keys are handled by excluding facts with the subject at position 0 in any model, plus keys above
 5× the layer-median norm (any model, any layer 1..L-1). The cache key is `prompt_format: native`.
+
+## D-014 — B5 fixes from the smoke run (2026-12-12)
+- **Sink tokens.** Tokens with norm > 5× the layer median in either model, at any analysed layer, are dropped from fitting and scoring. This is the same rule as D-012b. Reason: two Qwen2.5-1.5B tokens with norm ≈ 12,000 (median ≈ 50) made the Procrustes portable head score ≈ 0.
+- **Ridge strength.** Chosen per head and per map on a validation slice (the last 20% of train chunks), by next-token agreement, from the grid {1e-4 … 10} × mean Gram eigenvalue. Reason: the fixed tiny alpha overfit, putting own heads below the unigram baseline.
+- **Sanity check in code.** Cached final states times the LM head must reproduce the model's own argmax on > 97% of tokens. Observed 0.979 / 0.981; the gap is fp16 caching of bf16 states.
+- **Cache keyed by config.** Reason: the smoke cache would otherwise have been reused by the full run.
+- None of this used test data: the smoke test chunks are a code check only and are not reported.
