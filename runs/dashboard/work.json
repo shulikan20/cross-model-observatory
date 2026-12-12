@@ -6,27 +6,27 @@
   "machine": "cloud",
   "pct": 100,
   "note": "All four logged in FINDINGS",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
   "step": "1 Phase-1 close-out",
   "title": "M1-X: donor knowledge, dark split, cross-layer self-swap",
-  "state": "running",
+  "state": "done",
   "machine": "cloud",
-  "pct": 75,
-  "note": "9 of 12 model pairs done",
-  "updated": "2026-12-12T16:35:00Z",
+  "pct": 100,
+  "note": "Donor knowledge transfers (H-007 confirmed on held-out); transfer>self is a layer effect (H-008 supported)",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
   "step": "1 Phase-1 close-out",
   "title": "R1: readout subspace (why R2~0 yet transfer ~ self-swap)",
-  "state": "queued",
+  "state": "running",
   "machine": "cloud",
-  "pct": 0,
-  "note": "Starts automatically after M1-X; ~1-2 h",
-  "updated": "2026-12-12T16:35:00Z",
+  "pct": 5,
+  "note": "Started 16:33 UTC; ~1-2 h",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -36,7 +36,7 @@
   "machine": "cloud",
   "pct": 0,
   "note": "After M1-X and R1",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -46,7 +46,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Pre-registration written (H-012..H-016)",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -56,7 +56,7 @@
   "machine": "mac",
   "pct": 0,
   "note": "After the rule jobs on the Mac queue",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -66,7 +66,7 @@
   "machine": "mac",
   "pct": 0,
   "note": "Needs the bank extraction",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -76,7 +76,7 @@
   "machine": "mac",
   "pct": 40,
   "note": "v1 finishing; calibrated v2 next",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -86,7 +86,7 @@
   "machine": "mac",
   "pct": 20,
   "note": "qwen1.5b done; 4 models queued",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -96,7 +96,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Operator 0.9 of full effect; classify needed single-token labels",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -106,7 +106,7 @@
   "machine": "mac",
   "pct": 0,
   "note": "After localisation",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -116,7 +116,7 @@
   "machine": "any",
   "pct": 0,
   "note": "",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -126,7 +126,7 @@
   "machine": "any",
   "pct": 0,
   "note": "",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -136,7 +136,7 @@
   "machine": "mac",
   "pct": 0,
   "note": "Pythia models downloading",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -146,7 +146,7 @@
   "machine": "any",
   "pct": 0,
   "note": "",
-  "updated": "2026-12-12T16:35:00Z",
+  "updated": "2026-12-12T16:48:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  }
 ]

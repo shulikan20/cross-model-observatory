@@ -1,10 +1,10 @@
 # Hand-maintained work plan for the progress dashboard (scripts/dashboard_data.py). Updated about hourly.
-updated: "2026-12-12T16:35:00Z"
+updated: "2026-12-12T16:48:00Z"
 eta_finish: "Wed 16 - Thu 17 Dec 2026"
 items:
   - {step: "1 Phase-1 close-out", title: "B1-B4 (shared vs remainder, pooling, in-context facts, latent vs text)", state: done, machine: cloud, pct: 100, note: "All four logged in FINDINGS"}
-  - {step: "1 Phase-1 close-out", title: "M1-X: donor knowledge, dark split, cross-layer self-swap", state: running, machine: cloud, pct: 75, note: "9 of 12 model pairs done"}
-  - {step: "1 Phase-1 close-out", title: "R1: readout subspace (why R2~0 yet transfer ~ self-swap)", state: queued, machine: cloud, pct: 0, note: "Starts automatically after M1-X; ~1-2 h"}
+  - {step: "1 Phase-1 close-out", title: "M1-X: donor knowledge, dark split, cross-layer self-swap", state: done, machine: cloud, pct: 100, note: "Donor knowledge transfers (H-007 confirmed on held-out); transfer>self is a layer effect (H-008 supported)"}
+  - {step: "1 Phase-1 close-out", title: "R1: readout subspace (why R2~0 yet transfer ~ self-swap)", state: running, machine: cloud, pct: 5, note: "Started 16:33 UTC; ~1-2 h"}
   - {step: "1 Phase-1 close-out", title: "REPORT.md rewrite for phase 1", state: queued, machine: cloud, pct: 0, note: "After M1-X and R1"}
   - {step: "2 Structure", title: "Stimulus bank v1 (1,196 rows, nature/convention tagged)", state: done, machine: cloud, pct: 100, note: "Pre-registration written (H-012..H-016)"}
   - {step: "2 Structure", title: "Bank activation extraction (10 models incl. random-init)", state: queued, machine: mac, pct: 0, note: "After the rule jobs on the Mac queue"}

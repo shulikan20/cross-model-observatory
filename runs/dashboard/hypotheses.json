@@ -51,17 +51,17 @@
   "id": "H-007",
   "statement": "Deep donor states deliver the donor's retrieved knowledge, not only subject identity (transfer on facts B does not know, including truly unknown ones).",
   "mode": "confirmatory",
-  "status": "running",
+  "status": "confirmed_heldout",
   "family": "D-intervention",
-  "updated": "2026-12-12T13:46:09"
+  "updated": "2026-12-12T16:53:02"
  },
  {
   "id": "H-008",
   "statement": "'Transfer > self-swap' in some M1 pairs is a layer effect (deep state into shallow layer), not a donor effect.",
   "mode": "confirmatory",
-  "status": "running",
+  "status": "supported",
   "family": "D-intervention",
-  "updated": "2026-12-12T13:46:09"
+  "updated": "2026-12-12T16:53:02"
  },
  {
   "id": "H-009",
