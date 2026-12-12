@@ -1,0 +1,12 @@
+name: p2-rule-locus
+date: 2026-12-12
+mode: exploratory          # localisation map on TRAIN twins; confirmatory follow-up pre-registered separately
+seed: 0
+splits: [train]
+rules: [operator/plusk, classify/fly, classify/water, classify/metal, classify/eurocap, classify/euro, law/fall, law/color]
+max_pairs_per_rule: 24
+min_gap: 1.0               # nats: clean-vs-flipped margin difference required for an item to count
+layer_fracs: [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0]
+alphas: [0.25, 0.5, 1.0, 1.5, 2.0]
+n_random: 3
+models: [qwen1.5b, qwen0.5b, qwen3b, smollm1.7b, olmo1b]
