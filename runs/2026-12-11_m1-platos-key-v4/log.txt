@@ -50,3 +50,4 @@
 23:50:54 [sweep] qwen3b->qwen1.5b: n_train=1513 val=300 best (L23,L7) no_patch=0.000 self_swap=0.507 transfer=0.497 random_rotation=0.033 shuffled_fit=0.040 unmapped=0.037 mean_key=0.023 (8783s)
 00:13:58 [sweep] self-swap curve smollm1.7b: best L10 0.537 (1384s)
 00:33:54 [sweep] qwen1.5b->smollm1.7b: n_train=1403 val=300 best (L11,L10) no_patch=0.000 self_swap=0.543 transfer=0.533 random_rotation=0.040 shuffled_fit=0.013 unmapped=0.043 mean_key=0.033 (1196s)
+00:45:40 === stage sweep

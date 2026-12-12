@@ -1,1 +1,3 @@
 2026-12-12T00:41:27 751114618a0ea276da2952c977bdd5f02fe44ccf argv=/home/user/cross-model-observatory/experiments/b5_draft_heads.py --config /tmp/claude-0/s/553678134305/scratchpad/b5_smoke.yaml
+2026-12-12T00:46:48 bc4b95b4bc7effdd7171d3b6afeeae6f4b96e9be-dirty argv=/home/user/cross-model-observatory/experiments/b5_draft_heads.py --config /tmp/claude-0/s/553678134305/scratchpad/b5_smoke.yaml
+2026-12-12T00:51:22 bc4b95b4bc7effdd7171d3b6afeeae6f4b96e9be-dirty argv=/home/user/cross-model-observatory/experiments/b5_draft_heads.py --config /tmp/claude-0/s/553678134305/scratchpad/b5_smoke.yaml

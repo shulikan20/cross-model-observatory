@@ -1,1 +1,29 @@
 00:41:30 [b5] 16 train / 6 test chunks of 128 tokens
+00:41:45 [b5] qwen1.5b 16/22 chunks 13s
+00:42:18 [b5] qwen3b 16/22 chunks 22s
+00:43:00 [b5] qwen1.5b head -> qwen3b (L7/L9): own_head=0.092 portable_procr=0.018 portable_ridge=0.115 ctrl_random_rot=0.000 A_own_head_on_A=0.044
+00:43:59 [b5] qwen1.5b head -> qwen3b (L14/L18): own_head=0.064 portable_procr=0.003 portable_ridge=0.081 ctrl_random_rot=0.000 A_own_head_on_A=0.090
+00:46:59 [b5] 16 train / 6 test chunks of 128 tokens
+00:47:19 [b5] dropped 2 sink tokens of 2816 (0.0007)
+00:48:45 [b5] qwen1.5b head -> qwen3b (L7/L9): own_head=0.094 portable_procr=0.033 portable_ridge=0.086 ctrl_random_rot=0.001 A_own_head_on_A=0.046
+00:49:47 [b5] qwen1.5b head -> qwen3b (L14/L18): own_head=0.057 portable_procr=0.021 portable_ridge=0.073 ctrl_random_rot=0.000 A_own_head_on_A=0.086
+00:50:03 [b5] qwen1.5b head -> qwen3b (L21/L27): own_head=0.143 portable_procr=0.027 portable_ridge=0.140 ctrl_random_rot=0.000 A_own_head_on_A=0.031
+00:50:03 [b5] qwen1.5b->qwen3b draft_model_A=0.763 unigram=0.066
+00:50:14 [b5] qwen3b head -> qwen1.5b (L9/L7): own_head=0.050 portable_procr=0.063 portable_ridge=0.052 ctrl_random_rot=0.000 A_own_head_on_A=0.087
+00:50:30 [b5] qwen3b head -> qwen1.5b (L18/L14): own_head=0.074 portable_procr=0.069 portable_ridge=0.040 ctrl_random_rot=0.000 A_own_head_on_A=0.098
+00:50:42 [b5] qwen3b head -> qwen1.5b (L27/L21): own_head=0.042 portable_procr=0.112 portable_ridge=0.008 ctrl_random_rot=0.000 A_own_head_on_A=0.163
+00:50:42 [b5] qwen3b->qwen1.5b draft_model_A=0.763 unigram=0.065
+00:51:25 [b5] 16 train / 6 test chunks of 128 tokens
+00:51:33 [b5] sanity qwen1.5b: final-state argmax agreement 0.9787
+00:51:44 [b5] sanity qwen3b: final-state argmax agreement 0.9812
+00:51:44 [b5] dropped 2 sink tokens of 2816 (0.0007)
+00:52:59 [b5] alphas: headA 0.1 (val 0.310) headB 0.1 (val 0.286) map 0.1 (val 0.279)
+00:53:27 [b5] qwen1.5b head -> qwen3b (L7/L9): own_head=0.239 portable_procr=0.218 portable_ridge=0.228 ctrl_random_rot=0.039 A_own_head_on_A=0.231
+00:54:23 [b5] alphas: headA 0.1 (val 0.352) headB 0.1 (val 0.315) map 1.0 (val 0.294)
+00:55:04 [b5] qwen1.5b head -> qwen3b (L14/L18): own_head=0.262 portable_procr=0.218 portable_ridge=0.239 ctrl_random_rot=0.035 A_own_head_on_A=0.229
+00:56:18 [b5] alphas: headA 0.1 (val 0.474) headB 0.1 (val 0.411) map 0.1 (val 0.385)
+00:56:37 [b5] qwen1.5b head -> qwen3b (L21/L27): own_head=0.297 portable_procr=0.269 portable_ridge=0.295 ctrl_random_rot=0.039 A_own_head_on_A=0.360
+00:56:37 [b5] qwen1.5b->qwen3b draft_model_A=0.763 unigram=0.066
+00:57:42 [b5] alphas: headA 1.0 (val 0.289) headB 1.0 (val 0.323) map 0.1 (val 0.307)
+00:58:55 [b5] qwen3b head -> qwen1.5b (L9/L7): own_head=0.210 portable_procr=0.240 portable_ridge=0.213 ctrl_random_rot=0.040 A_own_head_on_A=0.248
+01:00:12 [b5] alphas: headA 0.1 (val 0.323) headB 0.1 (val 0.349) map 0.1 (val 0.331)

@@ -79,10 +79,23 @@ def run_model(name, chunks, layers_frac, out_dir, log, bs=16):
 
 
 def ridge(X, Y, alpha):
+    """alpha is relative to the mean eigenvalue of the centred Gram matrix."""
     mx, my = X.mean(0), Y.mean(0)
     A = X - mx
-    W = np.linalg.solve(A.T @ A + alpha * len(A) * np.eye(A.shape[1]), A.T @ (Y - my))
+    G = A.T @ A
+    W = np.linalg.solve(G + alpha * np.trace(G) / len(G) * np.eye(len(G)), A.T @ (Y - my))
     return lambda Z: (Z - mx) @ W + my
+
+
+def ridge_cv(X, Y, Xv, tv, lm, alphas):
+    """Pick alpha by next-token agreement on a validation slice of the train chunks."""
+    best = None
+    for a in alphas:
+        f = ridge(X, Y, a)
+        acc = float(np.mean(argmax_logits(f(Xv), lm) == tv))
+        if best is None or acc > best[0]:
+            best = (acc, a, f)
+    return best[2], best[1], best[0]
 
 
 def argmax_logits(H, W, chunk=2048):
@@ -100,7 +113,8 @@ def main():
     cfg = yaml.safe_load(open(args.config))
     run_dir = make_run_dir(cfg, os.path.join(ROOT, "runs", f"{cfg['date']}_{cfg['name']}"))
     log = Logger(os.path.join(run_dir, "log.txt"))
-    cache = os.path.join(ROOT, "cache", "b5")
+    cache = os.path.join(ROOT, "cache", "b5", f"T{cfg['chunk_len']}_tr{cfg['n_train_chunks']}_te{cfg['n_test_chunks']}_"
+                         + "_".join(str(f) for f in cfg["layer_fracs"]))
     os.makedirs(cache, exist_ok=True)
     arts = corpus(cfg)
     rng = np.random.default_rng(cfg["seed"])
@@ -126,27 +140,50 @@ def main():
     chunks = [chunks[i] for i in sel]
     is_test = np.r_[np.zeros(len(keep_tr), bool), np.ones(len(keep_te), bool)]
     pos_test = np.repeat(is_test, T)
+    n_val_chunks = max(1, len(keep_tr) // 5)  # last 20% of train chunks: validation for ridge alpha
+    pos_val = np.repeat(np.r_[np.zeros(len(keep_tr) - n_val_chunks, bool), np.ones(n_val_chunks, bool),
+                              np.zeros(len(keep_te), bool)], T)
     log(f"[b5] {len(keep_tr)} train / {len(keep_te)} test chunks of {T} tokens")
     for m in cfg["pair"]:
         run_model(m, chunks, cfg["layer_fracs"], cache, log)
     D = {m: np.load(os.path.join(cache, f"{m}.npz")) for m in cfg["pair"]}
     LM = {m: np.load(os.path.join(cache, f"{m}_lmhead.npy")) for m in cfg["pair"]}
-    results = {}
+    for m in cfg["pair"]:  # sanity: cached final states + LM head reproduce the model's own argmax
+        agree = float(np.mean(argmax_logits(D[m]["final"][:4096], LM[m]) == D[m]["target"][:4096]))
+        log(f"[b5] sanity {m}: final-state argmax agreement {agree:.4f}")
+        assert agree > 0.97, f"final-state/LM-head misalignment for {m}"
+    # attention-sink tokens (norm > ratio x median at any analysed layer, either model) are dropped from
+    # fitting and scoring, as in M1 (D-012b); they otherwise dominate the Procrustes fit and scale
+    ok = np.ones(len(pos_test), bool)
+    for m in cfg["pair"]:
+        for l in D[m]["layers"]:
+            nrm = np.linalg.norm(D[m][f"h{l}"].astype(np.float32), axis=1)
+            ok &= nrm < cfg["outlier_norm_ratio"] * np.median(nrm)
+    log(f"[b5] dropped {int((~ok).sum())} sink tokens of {len(ok)} ({(~ok).mean():.4f})")
+    results = {"n_dropped_sink_tokens": int((~ok).sum()), "n_tokens": int(len(ok))}
     for A, B in [cfg["pair"], cfg["pair"][::-1]]:
         tgtB = D[B]["target"]
         tgtA = D[A]["target"]
-        te, tr = pos_test, ~pos_test
+        te, tr, va = pos_test & ok, ~pos_test & ~pos_val & ok, pos_val & ok
         res = {"draft_model_A": bootstrap_mean_ci((tgtA[te] == tgtB[te]).astype(float), n_boot=cfg["n_boot"])}
         uni = np.bincount(tgtB[tr]).argmax()
         res["unigram"] = bootstrap_mean_ci((tgtB[te] == uni).astype(float), n_boot=cfg["n_boot"])
         for lA, lB in zip(D[A]["layers"], D[B]["layers"]):
             hA, hB = D[A][f"h{lA}"].astype(np.float64), D[B][f"h{lB}"].astype(np.float64)
             sub = rng.choice(np.where(tr)[0], size=min(cfg["n_fit"], tr.sum()), replace=False)
-            headA = ridge(hA[sub], D[A]["final"][sub].astype(np.float64), cfg["ridge_alpha"])
-            headB = ridge(hB[sub], D[B]["final"][sub].astype(np.float64), cfg["ridge_alpha"])
+            headA, aA, vA = ridge_cv(hA[sub], D[A]["final"][sub].astype(np.float64), hA[va], tgtA[va], LM[A], cfg["ridge_alphas"])
+            headB, aB, vB = ridge_cv(hB[sub], D[B]["final"][sub].astype(np.float64), hB[va], tgtB[va], LM[B], cfg["ridge_alphas"])
             mp = align.fit_procrustes(hB[sub], hA[sub])
             rr = align.fit_random_rotation(hB[sub], hA[sub], np.random.default_rng(cfg["seed"]))
-            rg = align.fit_ridge(hB[sub], hA[sub], alpha=cfg["ridge_alpha"] * len(sub))
+            # B->A ridge map: alpha chosen on val by downstream agreement through A's head
+            best = None
+            for a in cfg["ridge_alphas"]:
+                f = ridge(hB[sub], hA[sub], a)
+                acc = float(np.mean(argmax_logits(headA(f(hB[va])), LM[A]) == tgtB[va]))
+                if best is None or acc > best[0]:
+                    best = (acc, a, f)
+            rg, aM = best[2], best[1]
+            log(f"[b5] alphas: headA {aA} (val {vA:.3f}) headB {aB} (val {vB:.3f}) map {aM} (val {best[0]:.3f})")
             r = {}
             for name, feat, head, lm in [("own_head", hB[te], headB, LM[B]), ("portable_procr", mp(hB[te]), headA, LM[A]),
                                          ("portable_ridge", rg(hB[te]), headA, LM[A]), ("ctrl_random_rot", rr(hB[te]), headA, LM[A]),
@@ -154,8 +191,9 @@ def main():
                 pred = argmax_logits(head(feat), lm)
                 ref = tgtA[te] if name == "A_own_head_on_A" else tgtB[te]
                 r[name] = bootstrap_mean_ci((pred == ref).astype(float), n_boot=cfg["n_boot"])
+            r["alphas"] = dict(headA=aA, headB=aB, map=aM)
             res[f"layers_A{lA}_B{lB}"] = r
-            log(f"[b5] {A} head -> {B} (L{lA}/L{lB}): " + " ".join(f"{k}={v['mean']:.3f}" for k, v in r.items()))
+            log(f"[b5] {A} head -> {B} (L{lA}/L{lB}): " + " ".join(f"{k}={v['mean']:.3f}" for k, v in r.items() if k != "alphas"))
         results[f"{A}__{B}"] = res
         log(f"[b5] {A}->{B} draft_model_A={res['draft_model_A']['mean']:.3f} unigram={res['unigram']['mean']:.3f}")
     dump(results, os.path.join(run_dir, "results.json"))
