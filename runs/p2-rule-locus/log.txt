@@ -5,3 +5,7 @@
 16:03:06 [locus] qwen1.5b 60/168 classify/metal gap 1.54
 16:08:16 [locus] qwen1.5b 100/168 classify/euro gap 2.07
 16:09:37 [locus] qwen1.5b 110/168 classify/euro gap 1.67
+16:11:17 [locus] qwen1.5b 120/168 law/fall gap 1.22
+16:16:08 [locus] qwen1.5b 150/168 operator/plusk gap 5.82
+16:18:33 [locus] qwen1.5b 160/168 operator/plusk gap 6.63
+16:20:12 [locus] qwen1.5b done in 1842s; used {'classify/fly': 12, 'classify/water': 12, 'classify/metal': 12, 'classify/eurocap': 1, 'classify/euro': 11, 'law/fall': 6, 'law/color': 6, 'operator/plusk': 24}
