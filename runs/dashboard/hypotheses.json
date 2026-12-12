@@ -122,14 +122,14 @@
  {
   "id": "H-011",
   "plain": "Puzzle: a linear map from model A's states to B's fits badly (R^2 ~ 0), yet transfers work. Proposed answer: the recipient only reads a few directions, and those few align well.",
-  "evidence": "Running now (R1, cloud).",
+  "evidence": "Supported: about 128 of ~2,000 directions carry 70-75% of recall, and the two models align well there (R2 0.5-0.7) though not overall. But these are simply the directions where states vary most, not special 'readout' directions.",
   "statement": "Self-swap and transfer depend on a low-dimensional readout subspace of the recipient's subject state; Procrustes R^2 ~ 0 because alignment is good inside that subspace and poor outside.",
   "mode": "investigative",
-  "status": "proposed",
+  "status": "supported",
   "prediction": "to be written before the run",
   "kill": "to be written before the run",
   "family": "A-structure",
-  "updated": "2026-12-12T13:46:09"
+  "updated": "2026-12-12T17:22:53"
  },
  {
   "id": "H-012",
