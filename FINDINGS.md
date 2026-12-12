@@ -613,3 +613,14 @@ Run when the Mac's bank caches exist (`experiments/p2_structure.py`; job structu
 - Scale ladders (Qwen 0.5 / 1.5 / 3B, SmolLM 360M / 1.7B, Pythia 410M / 1.4B): is the cross-family CKA of bigger models higher? This is the "Anna Karenina" question.
 
 **Controls:** random-init models (same tokenizer and architecture), and layer 0 (embeddings).
+
+## 2026-12-12 15:20 — Observation: rule behaviour screen v1 (val, qwen1.5b); metric change
+- **Observation.** With the rule in context, qwen1.5b's raw accuracy (answer label vs alternative label) is 0.50 for both the clean and the flipped twin on every classify rule; law/fall is also 0.50.
+- **Observation.** The operator rule `a # b = a + b ± 1` is followed: clean 0.95, flipped 0.90, against a 0.10 prior.
+- **Diagnosis (measurement).** Exactly 0.50 on balanced classes means the model picks the same label for every entity, i.e. a label preference (summed log-prob of e.g. "blick" vs "dax"). Raw accuracy cannot see whether the rule shifts positives relative to negatives.
+- **Definition change after seeing results.** Two new scores, both on a fixed label axis log p(la) − log p(lb) within each (rule, label pair, twin) group:
+  - AUROC (positives vs negatives);
+  - calibrated accuracy (threshold at the group mean);
+  - for the operator: the fraction of items where the rule shifts the margin toward the correct answer relative to the no-rule prior.
+
+  The behavioural screen is now exploratory and is used only to choose rules for localisation on train/val. v1 was stopped; v2 reruns on the Mac.

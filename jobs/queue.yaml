@@ -19,10 +19,12 @@ jobs:
     where: mac
     done: runs/env_check_mac.json
     cmd: python3 scripts/env_check.py --out runs/env_check_mac.json
-  - id: rules-behaviour-val
-    where: any
+  # rules-behaviour-val (v1) was stopped after qwen1.5b: raw accuracy is blind to rule use under a label bias.
+  # v2 adds calibrated accuracy / AUROC and per-item margins (exploratory definition, see FINDINGS 15:20).
+  - id: rules-behaviour-val2
+    where: mac
     deps: [env-check-mac]
-    done: runs/p2_rules_behaviour/qwen0.5b_val.json
+    done: runs/p2_rules_behaviour_v2/qwen0.5b_val.json
     cmd: python3 -m experiments.p2_rules_behaviour --split val --models qwen1.5b,smollm1.7b,olmo1b,qwen3b,qwen0.5b
   - id: bank-extract-core
     where: mac   # caches stay on the machine that made them; step-2 analyses on these run there too
