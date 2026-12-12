@@ -57,3 +57,16 @@
 17:55:22 [rules] qwen3b classify1/eurocap: clean 0.50 flipped 0.56 prior 0.56 | cal 0.78/0.89 auroc 0.85/0.91 (n=18)
 17:55:22 [rules] qwen3b classify1/euro: clean 0.44 flipped 0.72 prior 0.44 | cal 0.72/0.94 auroc 0.81/1.00 (n=18)
 Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5691.72it/s]
+18:15:59 [rules] qwen0.5b classify/fly: clean 0.50 flipped 0.56 prior 0.44 | cal 0.39/0.56 auroc 0.30/0.70 (n=18)
+18:15:59 [rules] qwen0.5b classify/water: clean 0.39 flipped 0.56 prior 0.56 | cal 0.11/0.11 auroc 0.07/0.11 (n=18)
+18:15:59 [rules] qwen0.5b classify/metal: clean 0.44 flipped 0.44 prior 0.44 | cal 0.50/0.44 auroc 0.37/0.33 (n=18)
+18:15:59 [rules] qwen0.5b classify/eurocap: clean 0.50 flipped 0.50 prior 0.50 | cal 0.72/0.56 auroc 0.78/0.67 (n=18)
+18:15:59 [rules] qwen0.5b classify/euro: clean 0.50 flipped 0.50 prior 0.44 | cal 0.39/0.50 auroc 0.44/0.78 (n=18)
+18:15:59 [rules] qwen0.5b law/fall: clean 0.50 flipped 0.50 prior 0.50 | cal 0.67/0.33 auroc 0.67/0.33 (n=6)
+18:15:59 [rules] qwen0.5b law/color: clean 0.50 flipped 0.50 prior 0.67 | cal 0.67/0.67 auroc 0.33/0.67 (n=6)
+18:15:59 [rules] qwen0.5b operator/plusk: clean 0.40 flipped 0.85 prior 0.25 | cal 0.60/0.60 auroc nan/nan (n=20)
+18:15:59 [rules] qwen0.5b classify1/fly: clean 0.44 flipped 0.44 prior 0.61 | cal 0.44/0.72 auroc 0.39/0.74 (n=18)
+18:15:59 [rules] qwen0.5b classify1/water: clean 0.17 flipped 0.50 prior 0.39 | cal 0.11/0.72 auroc 0.06/0.70 (n=18)
+18:15:59 [rules] qwen0.5b classify1/metal: clean 0.39 flipped 0.44 prior 0.56 | cal 0.39/0.33 auroc 0.48/0.41 (n=18)
+18:15:59 [rules] qwen0.5b classify1/eurocap: clean 0.50 flipped 0.50 prior 0.39 | cal 0.67/0.67 auroc 0.85/0.81 (n=18)
+18:15:59 [rules] qwen0.5b classify1/euro: clean 0.50 flipped 0.50 prior 0.39 | cal 0.67/0.83 auroc 0.76/0.89 (n=18)
