@@ -1,0 +1,44 @@
+name: p2-rule-transplant
+date: 2026-12-12
+mode: exploratory
+seed: 0
+splits:
+- val
+rules:
+- operator/plusk
+- classify/fly
+- classify/water
+- classify/metal
+- classify/eurocap
+- classify/euro
+- classify1/fly
+- classify1/water
+- classify1/metal
+- classify1/eurocap
+- classify1/euro
+max_pairs_per_rule: 24
+min_gap: 1.0
+layer_fracs:
+- 0.25
+- 0.4
+- 0.55
+- 0.7
+alphas:
+- 0.5
+- 1.0
+- 2.0
+- 4.0
+n_random: 3
+ridge: 0.1
+donors:
+- qwen0.5b
+- qwen1.5b
+- qwen3b
+- smollm1.7b
+- olmo1b
+recipients:
+- qwen1.5b
+- smollm1.7b
+- olmo1b
+- qwen3b
+- qwen0.5b
