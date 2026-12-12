@@ -9,8 +9,8 @@ This replaces v1 (full scope, single CPU container, estimated 12–15 days).
 
 | | cloud container | Mac (M3 Pro, 11 cores, 18 GB, MPS) |
 |---|---|---|
-| speed (1.5B forward) | baseline | expected about 4–8× faster; measured by the env-check job |
-| model downloads | fast | slow (about 0.7 MB/s unauthenticated, about 1.2 h per 3 GB model); each model once |
+| speed (1.5B forward) | baseline | **measured 26× faster** (7.6 s vs 199 s on the env-check benchmark; identical greedy outputs) |
+| model downloads | fast | slow (about 1–2 MB/s, about 30–50 min per 3 GB model); each model once, prefetched in parallel |
 | holds | the phase-1 caches (16 GB) | its own caches |
 | gets | jobs that need phase-1 caches (M1-X, R1); cheap cache analyses; extraction for models it already has; UI and docs | long intervention runs (patching maps, steering curves, transplantation, integration rounds) |
 
@@ -44,12 +44,12 @@ This replaces v1 (full scope, single CPU container, estimated 12–15 days).
 | Thu 17 | step 4 dynamics, DTW; REPORT rewrite | step 5 latent channel and loss measurement; step 4 interventions |
 | Fri 18 | buffer for follow-ups, replication of the strongest result on held-out models; final REPORT | buffer |
 
-**Estimate:** about **6–7 days** with cloud + Mac (v1: 12–15 days on cloud alone), finishing around Fri 18 Dec. Weekly-scale risk:
+**Estimate (revised after the Mac benchmark, 15:35):** the Mac is 26× faster than the cloud CPU, so compute stops being the bottleneck once models are downloaded; design, analysis and debugging time dominate. Revised estimate **about 4–5 days**, finishing around **Wed 16 – Thu 17 Dec** (the table above is the order; the dates compress). v1 was 12–15 days on the cloud alone. Weekly-scale risk:
 - slow Mac downloads;
 - results that send work in a different direction (that is intended);
 - debugging time.
 
-**With a cloud GPU** added after your one-day check, the Mac rows shrink by about 3–5×, and the end moves to about Wed 16 Dec. The GPU continues from the same queue, so nothing is redone.
+**A cloud GPU** would now save little (perhaps half a day), because the Mac already removes most of the compute wait. My recommendation after the benchmark: no GPU needed for the middle scope. The GPU continues from the same queue, so nothing is redone.
 
 ## Reporting
 - Hourly progress update.
