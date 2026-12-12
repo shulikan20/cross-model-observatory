@@ -19,3 +19,13 @@ jobs:
     where: mac
     done: runs/env_check_mac.json
     cmd: python3 scripts/env_check.py --out runs/env_check_mac.json
+  - id: rules-behaviour-val
+    where: any
+    deps: [env-check-mac]
+    done: runs/p2_rules_behaviour/qwen0.5b_val.json
+    cmd: python3 -m experiments.p2_rules_behaviour --split val --models qwen1.5b,smollm1.7b,olmo1b,qwen3b,qwen0.5b
+  - id: bank-extract-core
+    where: any
+    deps: [env-check-mac]
+    done: cache/bank_v1/rand_pythia410m/meta.json
+    cmd: python3 -m experiments.p2_bank_extract
