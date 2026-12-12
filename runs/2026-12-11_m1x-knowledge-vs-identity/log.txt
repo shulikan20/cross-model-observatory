@@ -5,3 +5,7 @@
 23:44:40 [extract] smollm1.7b 1344/1659  recall so far 0.004  401s
 23:46:41 [extract] smollm1.7b: recall 0.004, max|h| 1408, 521s
 23:46:54 [extract] olmo1b 64/1659  recall so far 0.047  7s
+23:52:16 [extract] olmo1b 1344/1659  recall so far 0.006  329s
+23:53:03 [extract] olmo1b: recall 0.005, max|h| 110, 376s
+23:53:51 [extract] qwen3b 64/1659  recall so far 0.031  47s
+00:10:15 [extract] qwen3b 1344/1659  recall so far 0.004  1030s
