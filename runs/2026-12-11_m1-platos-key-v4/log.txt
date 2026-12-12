@@ -79,3 +79,4 @@
 10:56:49 === stage extras
 11:00:21 [extras] smollm1.7b->qwen1.5b pca16=0.169 pca32=0.254 pca64=0.326 pca128=0.377 pca256=0.456 pca512=0.487 pca1024=0.449 mknn[17, 19]=0.324 chain via olmo1b: 0.497/0.532 chain via qwen3b: 0.466/0.479 (211s)
 11:03:41 [extras] olmo1b->qwen1.5b pca16=0.259 pca32=0.371 pca64=0.478 pca128=0.493 pca256=0.509 pca512=0.509 pca1024=0.507 mknn[12, 19]=0.402 chain via smollm1.7b: 0.508/0.553 chain via qwen3b: 0.524/0.527 (199s)
+11:06:49 [extras] qwen3b->qwen1.5b pca16=0.161 pca32=0.238 pca64=0.296 pca128=0.387 pca256=0.450 pca512=0.468 pca1024=0.476 mknn[1, 1]=0.109 chain via smollm1.7b: 0.448/0.482 chain via olmo1b: 0.441/0.468 (188s)
