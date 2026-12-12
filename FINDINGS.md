@@ -258,3 +258,34 @@ All B runs use the test split once, with layers and maps from M1 (chosen on val)
   - ctrl_random_rot ≤ unigram + 0.02.
   - Full small-model draft (draft_model_A) 0.60–0.80, above any head.
 - Failure: portable_procr < 0.5 × own_head at 0.75 depth, or random rotation ≥ 0.05 above unigram.
+
+## 2026-12-12 02:50 — B5 result: portable draft heads (Qwen2.5-1.5B ↔ Qwen2.5-3B), test, run once
+
+Run: `runs/2026-12-11_b5-draft-heads`. Setup: 400 train and 100 test Wikitext-103 chunks of 128 tokens, split by article. 59/64,000 sink tokens dropped (D-014).
+- Metric: agreement with the recipient's own greedy next token, n = 12,788 test tokens.
+- Reference points: the full small/large model as draft scores 0.721 [0.713, 0.728]; unigram 0.077.
+
+| head used by recipient B | depth | own_head (B's) | portable_procr (A's head after Procrustes B→A) | ratio | portable_ridge | random-rotation ctrl |
+|---|---|---|---|---|---|---|
+| 1.5B head → 3B | 0.25 | 0.279 | 0.266 | 0.95 | 0.269 | 0.036 |
+| | 0.50 | 0.322 | 0.304 | 0.94 | 0.302 | 0.041 |
+| | 0.75 | 0.399 | 0.371 | 0.93 | 0.375 | 0.038 |
+| 3B head → 1.5B | 0.25 | 0.287 | 0.271 | 0.94 | 0.269 | 0.040 |
+| | 0.50 | 0.328 | 0.310 | 0.95 | 0.301 | 0.035 |
+| | 0.75 | 0.437 | 0.407 | 0.93 | 0.392 | 0.028 |
+
+**Result vs pre-registration:**
+- own_head at 0.75 depth is 0.40 / 0.44, inside 0.35–0.60 ✓.
+- At 0.25 depth it is 0.28 / 0.29, above the predicted ≤ 0.20 ✗ (early layers already agree with the final token more often than I expected).
+- Procrustes retention is 0.93–0.95 of the own head at every depth (predicted ≥ 0.70) ✓.
+- portable_ridge ≥ procr is not supported: ridge is equal or lower in 4/6 cells ✗.
+- Random rotation (0.028–0.041) is below unigram ✓.
+- The full draft model (0.72) beats every head ✓.
+- No failure criterion was met.
+
+**Caveats:**
+- CIs are token-level bootstraps (±0.008). They ignore within-chunk correlation and are too narrow. Own-vs-portable gaps (0.013–0.030) are small in absolute terms; the retention ratio is the robust number.
+- At 0.75 depth, val chose the smallest ridge alpha on the grid (1e-4) for all heads. Deep heads may be slightly under-fit, equally for own and portable.
+- Same family and same tokenizer only. Cross-family heads need token alignment and were not tested.
+
+**Hypothesis (relevance to goals 1 and 2):** within a model family, an early-exit head trained once can be reused by a sibling model through a rotation, at about 6% relative loss, so a separate head need not be trained per model. As a drafter it is weak (0.40 agreement against 0.72 for the small model as draft), so the inference speed-up case rests on cost per drafted token, not acceptance.
