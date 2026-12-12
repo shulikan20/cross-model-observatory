@@ -32,3 +32,5 @@
 19:34:17 [locus] qwen3b 140/288 law/color gap 1.71
 19:38:38 [locus] qwen3b 150/288 operator/plusk gap 7.74
 19:43:23 [locus] qwen3b 160/288 operator/plusk gap 10.84
+19:56:46 [locus] qwen3b 200/288 classify1/water gap 3.42
+20:03:11 [locus] qwen3b 210/288 classify1/water gap 2.31
