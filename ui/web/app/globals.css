@@ -1,0 +1,18 @@
+:root { --bg:#fbfbfa; --fg:#1d1d1f; --muted:#6b6b70; --line:#e4e4e2; --accent:#2b5fd9;
+  --obs:#eef3ff; --metric:#f3f8ee; --interp:#fff7e6; --hyp:#f7eefc; --ext:#f0f0f0; }
+@media (prefers-color-scheme: dark) { :root { --bg:#151517; --fg:#ececee; --muted:#9a9aa2; --line:#2c2c30;
+  --obs:#1b2438; --metric:#1d2a1b; --interp:#2e2616; --hyp:#2a1d31; --ext:#262628; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 -apple-system, system-ui, sans-serif; }
+nav { display:flex; gap:18px; padding:12px 24px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:2 }
+nav a { color:var(--fg); text-decoration:none } nav a:hover { color:var(--accent) }
+main { padding:20px 24px; max-width:1400px }
+table { border-collapse:collapse; width:100% } td, th { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top }
+th { color:var(--muted); font-weight:500 }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line) }
+.kind-observation { background:var(--obs) } .kind-metric { background:var(--metric) }
+.kind-interpretation { background:var(--interp) } .kind-hypothesis { background:var(--hyp) } .kind-external { background:var(--ext) }
+.panel { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:12px 0 }
+.muted { color:var(--muted) } pre { white-space:pre-wrap; font-size:12px }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap:12px }
+code { font-size:12px }

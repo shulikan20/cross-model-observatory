@@ -95,7 +95,8 @@ def register_run(run_dir: str, cfg: dict, mode: str | None = None, status: str =
     """Called by lab.runs.make_run_dir. Idempotent: re-registering a folder updates it."""
     rid = os.path.basename(os.path.normpath(run_dir))
     argv = " ".join(sys.argv)
-    mode = mode or cfg.get("mode") or ("exploratory" if "debug" in rid or "smoke" in rid else "confirmatory")
+    debug = any(t in rid for t in ("debug", "smoke"))
+    mode = "exploratory" if debug else (mode or cfg.get("mode") or "confirmatory")
     reproduce = f"python3 -m {sys.argv[0].replace(os.sep, '.').removesuffix('.py').split('cross-model-observatory.')[-1]}" \
         if sys.argv and sys.argv[0] else ""
     reproduce = ("python3 " + argv) if argv and not argv.startswith("-m") else reproduce
@@ -137,7 +138,7 @@ def index_runs(con=None):
         commit = last.split(" ")[1] if len(last.split(" ")) > 1 else ""
         argv = last.split("argv=", 1)[1] if "argv=" in last else ""
         done = any(os.path.exists(os.path.join(p, f)) for f in ("results.json", "summary.json"))
-        mode = cfg.get("mode") or ("exploratory" if any(t in d for t in ("debug", "smoke")) else "confirmatory")
+        mode = "exploratory" if any(t in d for t in ("debug", "smoke")) else (cfg.get("mode") or "confirmatory")
         summ = None
         for f in ("summary.json", "results.json"):
             fp = os.path.join(p, f)
@@ -151,7 +152,7 @@ def index_runs(con=None):
                 break
         con.execute("""INSERT INTO runs (id, name, date, mode, status, config, git_commit, argv, models, results_path,
                        reproduce, summary, created, updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-                       ON CONFLICT(id) DO UPDATE SET status=excluded.status, summary=excluded.summary,
+                       ON CONFLICT(id) DO UPDATE SET status=excluded.status, mode=excluded.mode, summary=excluded.summary,
                        git_commit=excluded.git_commit, argv=excluded.argv, updated=excluded.updated""",
                     (d, cfg.get("name"), str(cfg.get("date")), mode, "done" if done else "partial",
                      json.dumps(cfg, default=str), commit, argv, json.dumps(_models_from_cfg(cfg)),
