@@ -94,8 +94,9 @@ def main():
     metas = {m: json.load(open(os.path.join(cache(m), "meta.json"))) for m in ms}
     recall = {m: np.array(metas[m]["recall"], bool) for m in ms}
     test = np.where(in_sel & (split == args.split))[0]
-    if args.max_n:
-        test = np.random.default_rng(cfg["seed"]).permutation(test)[: args.max_n]
+    max_n = args.max_n or cfg.get("max_n")
+    if max_n:
+        test = np.random.default_rng(cfg["seed"]).permutation(test)[: max_n]
         test.sort()
     rng = np.random.default_rng(cfg["seed"])
     # other-subject partner for the control: same relation, different answer

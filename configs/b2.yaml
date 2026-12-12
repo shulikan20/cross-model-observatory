@@ -6,3 +6,4 @@ method: mean of Procrustes-mapped donor subject states patched into recipient's 
 batch_size: 64
 n_candidates: 30
 n_boot: 2000
+max_n: 1000  # seeded subsample of test facts (runtime; fixed before test, see FINDINGS 2026-12-12 05:25)

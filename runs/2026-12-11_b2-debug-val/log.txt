@@ -1,1 +1,7 @@
 04:51:44 [b2] test facts 300; text ensembles {'qwen1.5b': 0.37, 'smollm1.7b': 0.35333333333333333, 'olmo1b': 0.3433333333333333, 'qwen3b': 0.3933333333333333, 'majority_vote_4': 0.435, 'any_correct_4 (oracle)': 0.5366666666666666}
+05:19:01 [b2] qwen1.5b lB=13 lA={'smollm1.7b': 19, 'olmo1b': 14, 'qwen3b': 25} sizes={'all': 300, 'B_hit': 111, 'B_miss': 189, 'B_miss_donor_knows': 50, 'dark': 52, 'dark_donor_knows': 28} (1637s)
+05:19:01    all: no_patch=0.370 donor_smollm1.7b=0.363 donor_olmo1b=0.323 donor_qwen3b=0.363 pool3=0.357 pool3_self=0.377 pool_oracle=0.380 ctrl_random=0.177 ctrl_other_subj=0.140 ctrl_mean_key=0.180
+05:19:01    B_miss_donor_knows: no_patch=0.000 donor_smollm1.7b=0.240 donor_olmo1b=0.300 donor_qwen3b=0.220 pool3=0.260 pool3_self=0.200 pool_oracle=0.320 ctrl_random=0.120 ctrl_other_subj=0.100 ctrl_mean_key=0.140
+05:19:01    dark_donor_knows: no_patch=0.000 donor_smollm1.7b=0.250 donor_olmo1b=0.286 donor_qwen3b=0.286 pool3=0.286 pool3_self=0.214 pool_oracle=0.357 ctrl_random=0.143 ctrl_other_subj=0.107 ctrl_mean_key=0.143
+05:19:01    B_hit: no_patch=1.000 donor_smollm1.7b=0.802 donor_olmo1b=0.739 donor_qwen3b=0.865 pool3=0.802 pool3_self=0.910 pool_oracle=0.883 ctrl_random=0.396 ctrl_other_subj=0.324 ctrl_mean_key=0.423
+05:19:01    disagreement AUROC: state_spread->B_error=0.601 text_distinct_answers->B_error=0.723 state_spread->pool3_error=0.607

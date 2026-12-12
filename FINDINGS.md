@@ -315,3 +315,22 @@ Two val controls for qwen3b→smollm1.7b reached 0.050 (unmapped) and 0.047 (shu
 - For T2, remainder < shared in 3/6 pairs (Procrustes) and 4/6 (ridge).
 - B's last-token state is the best input: T1 0.83, T2 0.76.
 - If test agrees, the B1 hypothesis fails.
+
+## 2026-12-12 05:25 — B2 val debug (recipient qwen1.5b, 300 val facts) and amendments before test
+
+**Observation (val, code check):**
+- Text ensembles: B alone 0.370; best single model 0.393; majority vote of 4 is 0.435; any-correct oracle 0.537.
+- Patched B, all facts: pool3 0.357 < no-patch 0.370; pool3_self 0.377.
+- On B misses where a donor knows the fact (n=50): single donors 0.22–0.30, pool3 0.26, pool_oracle 0.32.
+- Controls are **not** near zero:
+  - all facts: random 0.18, other-subject 0.14, mean-key 0.18;
+  - B misses: 0.10–0.14;
+  - B hits: 0.32–0.42.
+- Dark memories: 52/189 misses = 28%.
+- Disagreement AUROC for B's errors: donor-state spread 0.60, text disagreement 0.72.
+
+**Why the controls are high (not a bug).** In B2 the recipient's prompt is about the *same* subject as the gold answer. Only the subject's last token is overwritten, so the other subject tokens and the prompt still identify the subject. In M1 the swap asks for a *different* subject's answer, which the prompt cannot supply; that is why M1 controls are about 0.02–0.05.
+- So a B2 control measures what B does when its last subject token is destroyed. On misses it is even "repaired" by noise 10–14% of the time.
+- The pre-registered B2 failure criterion "controls ≥ 0.05" was written by analogy with M1 and is mis-specified for this design. On test, the donor effect is reported as donor (or pool) minus the best control, with paired CIs. The original criterion is reported as failed if the controls exceed 0.05, with this explanation.
+
+**Runtime amendment.** 1,637 s for 300 facts and one recipient, so the full test split would take ≈ 16 h. Test is capped at a seeded subsample of 1,000 facts (`max_n` in configs/b2.yaml), fixed now, before any B2 test output exists.
