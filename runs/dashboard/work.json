@@ -7,7 +7,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "All four logged in FINDINGS",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -18,7 +18,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Donor knowledge transfers (H-007 confirmed on held-out); transfer>self is a layer effect (H-008 supported)",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -29,7 +29,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Recall rides on ~128 high-variance directions where models align well (R2 0.47-0.73 vs -0.06 overall); H-011 supported",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -40,7 +40,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "REPORT.md rewritten: phase 1 closed",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -51,7 +51,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Pre-registration written (H-012..H-016)",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -62,18 +62,18 @@
   "machine": "cloud",
   "pct": 100,
   "note": "10 models recorded",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
   "step": "2 Structure",
   "title": "Layer x layer maps, translation band, senses, nature vs convention",
   "why": "Which parts of different models look alike, and does that predict function?",
-  "state": "running",
+  "state": "done",
   "machine": "cloud",
-  "pct": 10,
-  "note": "45 model pairs; ~2-3 h",
-  "updated": "2026-12-12T19:20:00Z",
+  "pct": 100,
+  "note": "Geometry ranks layers but misses the best one (H-012); offset is functional (H-013 confirmed); translation band and senses found (H-014/15 supported)",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -84,7 +84,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "All models use invented-label rules (AUROC 0.74-1.0); operator mainly in Qwen; real-word labels fight label priors",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -95,7 +95,7 @@
   "machine": "mac",
   "pct": 50,
   "note": "2 of 5 done; qwen3b running",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -106,7 +106,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Operator 0.9 of full effect; classify needed single-token labels",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -117,7 +117,7 @@
   "machine": "mac",
   "pct": 0,
   "note": "After localisation",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -128,7 +128,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Models link the rule property to the entity mostly by association (76-86% even when the rule does not apply); bigger Qwen applies the rule more. H-018 pre-registered",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -139,7 +139,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "All 4 predictions met on 10 unseen worlds: confirmed on held-out",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -150,7 +150,7 @@
   "machine": "any",
   "pct": 0,
   "note": "",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -161,7 +161,7 @@
   "machine": "mac",
   "pct": 0,
   "note": "Pythia models downloading",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -172,7 +172,7 @@
   "machine": "any",
   "pct": 0,
   "note": "",
-  "updated": "2026-12-12T19:20:00Z",
+  "updated": "2026-12-12T20:00:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  }
 ]

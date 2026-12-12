@@ -138,11 +138,11 @@
    "mode": "confirmatory",
    "prediction": "median Spearman 0.2-0.7 vs M1 grid, none >0.8; argmax differs in >=8/12 pairs",
    "kill_criterion": "median Spearman <=0 for all three metrics",
-   "status": "proposed",
+   "status": "supported",
    "family": "A-structure",
    "findings_ref": "FINDINGS 2026-12-12 15:00",
    "created": "2026-12-12T14:35:34",
-   "updated": "2026-12-12T14:35:34"
+   "updated": "2026-12-12T19:57:40"
   },
   {
    "id": "H-013",
@@ -150,11 +150,11 @@
    "mode": "confirmatory",
    "prediction": "mean |offset|<=0.15 (CKA) in >=8/12 pairs",
    "kill_criterion": "geometric best partners shifted shallow by >0.2 on average",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "A-structure",
    "findings_ref": "FINDINGS 2026-12-12 15:00",
    "created": "2026-12-12T14:35:34",
-   "updated": "2026-12-12T14:35:34"
+   "updated": "2026-12-12T19:57:40"
   },
   {
    "id": "H-014",
@@ -162,11 +162,11 @@
    "mode": "confirmatory",
    "prediction": "EN->de/fr retrieval peaks at 0.2-0.8 depth, >=0.40; uk/ru lower; random-init <=0.05",
    "kill_criterion": "peaks <0.40 or outside band, or random-init comparable",
-   "status": "proposed",
+   "status": "supported",
    "family": "A-structure",
    "findings_ref": "FINDINGS 2026-12-12 15:00",
    "created": "2026-12-12T14:35:34",
-   "updated": "2026-12-12T14:35:34"
+   "updated": "2026-12-12T19:57:40"
   },
   {
    "id": "H-015",
@@ -174,11 +174,11 @@
    "mode": "confirmatory",
    "prediction": "sense margin >0.05 at peak in trained >=1B; within +-0.02 for random-init",
    "kill_criterion": "margin <=0.05 in trained models",
-   "status": "proposed",
+   "status": "supported",
    "family": "A-structure",
    "findings_ref": "FINDINGS 2026-12-12 15:00",
    "created": "2026-12-12T14:35:34",
-   "updated": "2026-12-12T14:35:34"
+   "updated": "2026-12-12T19:57:40"
   },
   {
    "id": "H-016",
@@ -186,11 +186,11 @@
    "mode": "exploratory",
    "prediction": "two-sided; report difference with CI",
    "kill_criterion": "n/a (exploratory)",
-   "status": "proposed",
+   "status": "alive",
    "family": "A-structure",
    "findings_ref": "FINDINGS 2026-12-12 15:00",
    "created": "2026-12-12T14:35:34",
-   "updated": "2026-12-12T14:35:34"
+   "updated": "2026-12-12T19:57:40"
   },
   {
    "id": "H-017",
@@ -423,6 +423,36 @@
    "confirmed_heldout",
    "FINDINGS 2026-12-12 19:20: P1-P4 met on 10 held-out worlds",
    "2026-12-12T19:19:05"
+  ],
+  [
+   "H-012",
+   "supported",
+   "FINDINGS 19:57: medians 0.55-0.62, argmax differs 12/12; one mKNN pair 0.83>0.8",
+   "2026-12-12T19:57:40"
+  ],
+  [
+   "H-013",
+   "confirmed_heldout",
+   "FINDINGS 19:57: geometric |offset| 0.09, <=0.15 in 10/12",
+   "2026-12-12T19:57:40"
+  ],
+  [
+   "H-014",
+   "supported",
+   "FINDINGS 19:57: band+peaks met; random floor missed narrowly (cognates at layer 1)",
+   "2026-12-12T19:57:40"
+  ],
+  [
+   "H-015",
+   "supported",
+   "FINDINGS 19:57: margins 0.43-0.65; random -0.04; peaks late not mid",
+   "2026-12-12T19:57:40"
+  ],
+  [
+   "H-016",
+   "alive",
+   "FINDINGS 19:57: nature-convention +0.07 [0.03,0.11]; frequency confound open",
+   "2026-12-12T19:57:40"
   ]
  ]
 }

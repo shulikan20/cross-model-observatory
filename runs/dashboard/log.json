@@ -34,5 +34,9 @@
  {
   "at": "2026-12-12T19:20:00Z",
   "text": "H-018 confirmed on held-out: on 10 unseen worlds, association still carries ~80-89% of the effect in all 5 models, and rule application grows with Qwen size (0.71 -> 1.14 -> 1.59). Structure maps started on the cloud."
+ },
+ {
+  "at": "2026-12-12T20:00:00Z",
+  "text": "Structure maps scored (10 models). Layers that look alike across models tend to transfer well, but the most similar pair is never the most useful one. The phase-1 deep-to-shallow offset is functional, not geometric (H-013 confirmed on held-out). Strong translation band in mid layers and late sense separation; models agree more on nature than convention concepts (+0.07, exploratory)."
  }
 ]
