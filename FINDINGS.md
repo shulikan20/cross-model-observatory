@@ -376,3 +376,13 @@ Two val controls for qwen3b→smollm1.7b reached 0.050 (unmapped) and 0.047 (shu
    - q ∈ {2, 4, unquantised};
    - ≤ 200 targets and 100 hit-set facts per pair.
    Fixed now, before any B4 test output.
+
+## 2026-12-12 10:15 — M1 v4 sweep complete (val; layers now fixed for test)
+
+**Observation (val, 300 swaps per pair; layers = val argmax, so transfer is optimistically biased):**
+- Across the 12 ordered pairs, median transfer is 0.503 and median self-swap 0.500.
+- Median ratio is 0.98 (range 0.88–1.27). The paper reports 0.73 (range 0.60–0.93).
+- Maximum control per pair: 0.030–0.050. The majority-answer chance level is 0.15–0.19.
+- Chosen recipient layers are shallow for qwen1.5b (7–13), smollm (9–10) and olmo (5–7), and mid for qwen3b (16–17).
+- Donor layers are mostly deep: about 0.5–0.9 of depth, and 0.88 for OLMo, its layer 14 of 16.
+- The test stage started at 10:11 with these layers, run once. Unit tests (non-model) pass: 15/15.
