@@ -85,4 +85,12 @@ done qwen0.5b
 Fetching 5 files:  60%|██████    | 3/5 [00:10<00:06,  3.34s/it][A[A[A
 
 
-Fetching 5 files:  80%|████████  | 4/5 [00:12<00:02,  2.70s/it][A[A[A
+Fetching 5 files:  80%|████████  | 4/5 [00:12<00:02,  2.70s/it][A[A[AFetching 8 files: 100%|██████████| 8/8 [23:52<00:00, 329.89s/it]Fetching 8 files: 100%|██████████| 8/8 [23:52<00:00, 179.12s/it]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  5.91it/s]Fetching 5 files:  40%|████      | 2/5 [00:00<00:00,  5.73it/s]Fetching 5 files:  60%|██████    | 3/5 [00:00<00:00,  2.66it/s]Fetching 5 files:  80%|████████  | 4/5 [00:01<00:00,  3.25it/s]
+Fetching 9 files: 100%|██████████| 9/9 [1:48:43<00:00, 1425.26s/it][AFetching 9 files: 100%|██████████| 9/9 [1:48:43<00:00, 724.84s/it] 
+done qwen3b
+done smollm360m
+
+
+Fetching 5 files: 100%|██████████| 5/5 [27:15<00:00, 589.64s/it][A[AFetching 5 files: 100%|██████████| 5/5 [27:15<00:00, 327.15s/it]
+done pythia410m

@@ -1,0 +1,70 @@
+{
+ "model": "qwen3b",
+ "split": "val",
+ "rules": {
+  "classify/fly": {
+   "clean": 0.7777777777777778,
+   "margin_clean": 0.42766935295528835,
+   "prior_agrees_clean": 0.3888888888888889,
+   "flipped": 0.7222222222222222,
+   "margin_flipped": 0.32489266329341465,
+   "n": 18
+  },
+  "classify/water": {
+   "clean": 0.8333333333333334,
+   "margin_clean": 0.8001856837007735,
+   "prior_agrees_clean": 0.4444444444444444,
+   "flipped": 0.8888888888888888,
+   "margin_flipped": 0.5272663401232826,
+   "n": 18
+  },
+  "classify/metal": {
+   "clean": 0.7222222222222222,
+   "margin_clean": 0.33827942940923905,
+   "prior_agrees_clean": 0.5555555555555556,
+   "flipped": 0.5,
+   "margin_flipped": 0.30359875824716354,
+   "n": 18
+  },
+  "classify/eurocap": {
+   "clean": 0.5,
+   "margin_clean": 0.3591824637518989,
+   "prior_agrees_clean": 0.4444444444444444,
+   "flipped": 0.5555555555555556,
+   "margin_flipped": 0.3139517025815116,
+   "n": 18
+  },
+  "classify/euro": {
+   "clean": 0.6111111111111112,
+   "margin_clean": 0.28552969296773273,
+   "prior_agrees_clean": 0.3333333333333333,
+   "flipped": 0.5,
+   "margin_flipped": 0.21736480130089653,
+   "n": 18
+  },
+  "law/fall": {
+   "clean": 0.5,
+   "margin_clean": 0.39583338300387066,
+   "prior_agrees_clean": 0.5,
+   "flipped": 0.5,
+   "margin_flipped": -0.14583328366279602,
+   "n": 6
+  },
+  "law/color": {
+   "clean": 0.8333333333333334,
+   "margin_clean": 0.8229166865348816,
+   "prior_agrees_clean": 0.6666666666666666,
+   "flipped": 0.5,
+   "margin_flipped": 0.9166666915019354,
+   "n": 6
+  },
+  "operator/plusk": {
+   "clean": 0.95,
+   "margin_clean": 3.712605772167444,
+   "prior_agrees_clean": 0.0,
+   "flipped": 0.95,
+   "margin_flipped": 3.416387789696455,
+   "n": 20
+  }
+ }
+}
