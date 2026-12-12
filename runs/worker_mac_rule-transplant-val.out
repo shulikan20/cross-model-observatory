@@ -38,3 +38,9 @@
 23:14:47 [transplant] olmo1b 20/200 classify/water gap 1.87
 23:19:06 [transplant] olmo1b 50/200 classify/metal gap 1.47
 23:20:57 [transplant] olmo1b 60/200 classify/eurocap gap 2.45
+23:24:30 [transplant] olmo1b 110/200 classify1/fly gap 1.44
+23:26:13 [transplant] olmo1b 130/200 classify1/water gap 1.42
+23:29:45 [transplant] olmo1b 170/200 classify1/eurocap gap 4.31
+23:32:52 [transplant] recipient olmo1b done in 1315s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 4520.98it/s]
+23:34:12 [transplant] qwen3b 0/200 classify/fly gap 1.51
