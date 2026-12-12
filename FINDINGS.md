@@ -626,3 +626,17 @@ Run when the Mac's bank caches exist (`experiments/p2_structure.py`; job structu
   The behavioural screen is now exploratory and is used only to choose rules for localisation on train/val. v1 was stopped; v2 reruns on the Mac.
 
 *Timestamp note (14:38 UTC): the two entries above, stamped 15:00 and 15:20, were actually written at about 14:33 and 14:37 UTC. I misread the Mac's local-time log (UTC+1). The commit times are authoritative; the entries are left unedited.*
+
+## 2026-12-12 14:56 UTC — Step 3a rule localisation: expectations (exploratory, written before any full-run result)
+Design: `experiments/p2_rule_locus.py`. Train twins only. Up to 24 pairs per rule; an item counts if the clean-vs-flipped gap is ≥ 1 nat.
+- Effect is normalised (0 = flipped behaviour, 1 = clean behaviour).
+- "Specific" effect = full patch minus max(random direction, norm-matched noise).
+
+**Expectations, not a confirmatory test:**
+- **E1.** At layer 0 the whole effect sits at the 'diff' tokens (the swapped label or sign). This is trivially true, since only those tokens differ.
+- **E2.** With depth, the effect migrates from 'diff' to 'rule_rest' (later rule tokens that read the label assignment), then to 'query' and 'last'. 'last' carries it only in the final third of layers.
+- **E3.** At mid depth, some single group's specific effect is ≥ 0.5 for the operator. For classify rules it is more spread out (no single group ≥ 0.5).
+- **E4.** Random directions at the 'diff' tokens produce large non-specific effects (seen in the smoke test: 0.4–0.9). Specificity must come from the difference between the full patch and the random-direction control.
+
+**Noise floor:** the 95th percentile of |effect| at pre-difference positions and of sham patches, both reported per rule. Effects below 2× that floor are not interpreted.
+**Why it matters:** the layer and group with the highest specific effect is where step 3b (transplantation) will take its rule state from.
