@@ -1,2 +1,7 @@
 15:49:29 [locus] 168 twin pairs, rules ['operator/plusk', 'classify/fly', 'classify/water', 'classify/metal', 'classify/eurocap', 'classify/euro', 'law/fall', 'law/color']
 15:50:04 [locus] qwen1.5b 0/168 classify/fly gap 1.87
+15:59:19 [locus] qwen1.5b 40/168 classify/water gap 2.30
+16:01:11 [locus] qwen1.5b 50/168 classify/metal gap 1.64
+16:03:06 [locus] qwen1.5b 60/168 classify/metal gap 1.54
+16:08:16 [locus] qwen1.5b 100/168 classify/euro gap 2.07
+16:09:37 [locus] qwen1.5b 110/168 classify/euro gap 1.67
