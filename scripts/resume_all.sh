@@ -22,7 +22,7 @@ step() {  # step <name> <done-file> <command...>
   fi
 }
 step m1  runs/2026-12-11_m1-platos-key-v4/results.json       python3 -m experiments.m1_platos_key --config configs/m1.yaml --stages sweep,test,extras,report
-step m1x runs/2026-12-11_m1x-knowledge-vs-identity/results.json python3 -m experiments.m1x_knowledge --config configs/m1x.yaml
+# m1x (knowledge-vs-identity) is on hold: the user reviews docs/m1x_plan.md first (2026-12-12)
 step b5  runs/2026-12-11_b5-draft-heads/results.json          python3 -m experiments.b5_draft_heads --config configs/b5.yaml
 step b1  runs/2026-12-11_b1-shared-specific/summary.json   python3 -m experiments.b1_shared_specific --config configs/b1.yaml
 step b2  runs/2026-12-11_b2-pool-repair/results.json        python3 -m experiments.b2_pool_repair --config configs/b2.yaml
