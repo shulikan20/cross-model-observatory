@@ -13,3 +13,8 @@
 02:05:00 [b5] alphas: headA 0.0001 (val 0.455) headB 0.0001 (val 0.405) map 0.0001 (val 0.372)
 02:07:47 [b5] qwen1.5b head -> qwen3b (L21/L27): own_head=0.399 portable_procr=0.371 portable_ridge=0.375 ctrl_random_rot=0.038 A_own_head_on_A=0.435
 02:07:47 [b5] qwen1.5b->qwen3b draft_model_A=0.721 unigram=0.077
+02:17:28 [b5] alphas: headA 0.01 (val 0.282) headB 0.001 (val 0.284) map 0.1 (val 0.266)
+02:21:07 [b5] qwen3b head -> qwen1.5b (L9/L7): own_head=0.287 portable_procr=0.271 portable_ridge=0.269 ctrl_random_rot=0.040 A_own_head_on_A=0.281
+02:30:41 [b5] alphas: headA 0.01 (val 0.311) headB 0.01 (val 0.316) map 0.001 (val 0.294)
+02:34:03 [b5] qwen3b head -> qwen1.5b (L18/L14): own_head=0.328 portable_procr=0.310 portable_ridge=0.301 ctrl_random_rot=0.035 A_own_head_on_A=0.319
+02:43:40 [b5] alphas: headA 0.0001 (val 0.399) headB 0.0001 (val 0.453) map 0.0001 (val 0.393)
