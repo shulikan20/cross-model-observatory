@@ -704,3 +704,14 @@ Run `runs/p2-rule-transplant-self/qwen1.5b.json`, produced on the Mac. Identity 
 - This is a stimulus change after seeing results, so all classify1 work is exploratory until a pre-registered test-split run.
 
 **Structured data.** The lexicon table gives E ≈ 0.9–1.35 for classify (eurocap 0.34, n=1): the same information in table form is used about as well as the sentence.
+
+## 2026-12-12 15:55 UTC — Observation (exploratory): classify1 (single-token labels) within-model transplant, qwen1.5b val
+- **Usable items.** Few items depend on the rule: gap ≥ 1 nat for fly 9/18, water 8/18, metal 1/18, eurocap 0/18, euro 0/18. Real-word labels carry priors, and the model follows the rule less than with invented labels.
+- **Where the transplant works.** On usable items, 'diffw' (now the whole label) restores 0.88–1.14 at α=1 in every layer from 7 to 20. 'restw' ≈ 0 (|E| ≤ 0.09). This confirms the 15:45 diagnosis: the label token carries the rule, and nothing after it does (consistent with H-017).
+- **Controls.**
+  - At the label token alone the controls are large: random rotation or noise reaches 0.2–1.8. Destroying the label token's state moves the small-gap margin a lot.
+  - The specific effect is clear only where α=1 clearly exceeds the controls (fly and water at layers 11–15).
+  - The 'both' group has smaller controls (≤ 0.45).
+- **Dose-response.** α=2 is lower than α=1 in most cells: the effect does not grow with dose past the natural difference.
+- **Structured data.** The lexicon table gives E = 2.2–4.9, i.e. a much stronger rule effect than the sentence. The table format makes these models apply the assignment more decisively.
+- **Implication for cross-model transfer.** With these stimuli, transfer can only move label identity at the label position (diffw). A pass means "the mapped state carries which label sits here", not an abstract rule. The operator is the only rule here whose later tokens carry rule content.
