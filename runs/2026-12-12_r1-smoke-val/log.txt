@@ -1,0 +1,17 @@
+14:24:59 [r1] smollm1.7b__qwen1.5b L21/7 (126s) self_full=0.550 transfer_full=0.600 ctrl_mean_key=0.000 self_in_grad8=0.000 self_out_grad8=0.450 transfer_in_grad8=0.000 transfer_out_grad8=0.550 self_in_pca8=0.200 transfer_in_pca8=0.100 self_in_rand8=0.000 | R2 full=-0.22 in_grad8=-0.00 out_grad8=-0.22 in_pca8=0.42
+14:24:59 {
+ "ctrl_mean_key": 0.0,
+ "self_full": 0.55,
+ "self_in_grad8": 0.0,
+ "self_in_pca8": 0.2,
+ "self_in_rand8": 0.0,
+ "self_out_grad8": 0.45,
+ "transfer_full": 0.6,
+ "transfer_in_grad8": 0.0,
+ "transfer_in_pca8": 0.1,
+ "transfer_out_grad8": 0.55,
+ "R2_full": -0.22010327171791122,
+ "R2_in_grad8": -0.003214931686954081,
+ "R2_in_pca8": 0.4201335487389485,
+ "R2_out_grad8": -0.2214234273380642
+}

@@ -547,3 +547,23 @@ Run `runs/2026-12-11_b3-incontext`.
 **Diagnosis:** the intervention reached the representation and behaviour did not change, so the information is not there or is not used. The fact read from context is not stored on the subject's last token in a form that survives the swap, not even within one model (self ≤ 0.04). This fits phase-1 M1-X val ("identity, not in-context facts") and points the phase-2 search to other positions (context tokens, final position, KV).
 
 **Observation (exploratory, not pre-registered):** the small leak (≤ 0.08) appears with OLMo as donor, whose M1 donor layer is 14 of 16, the deepest relative layer. Possibly in-context information reaches the subject position only in late layers. To check in phase 2 with a layer × position patching map.
+
+## 2026-12-12 14:30 — Pre-registration: R1 readout subspace (confirmatory; H-011)
+
+**Question:** B1 found Procrustes R² ≈ 0 between donor and recipient subject states, yet M1 transfer ≈ self-swap. Does recall read a low-dimensional subspace of B's state, in which alignment is good?
+
+**Setup** (`experiments/r1_readout_subspace.py`, configs/r1.yaml):
+- 4 pairs, one per recipient: smollm→qwen1.5b, qwen3b→olmo, olmo→smollm, qwen1.5b→qwen3b. M1 layers.
+- Readout subspace U_k = top-k singular directions of ∂ log P(answer first token)/∂(patched state), from 300 train self-swaps.
+- Comparators: PCA-k of B's train states, and random k. k ∈ {8, 32, 128}.
+- 300 test swaps. Patches are mu + P(z−mu) ("in") and mu + (I−P)(z−mu) ("out"), with z = B's own state or the mapped donor state.
+
+**Val smoke run** (20 swaps, 16 gradients, k=8; a code check, not evidence): self_in_grad8 = 0.00, in_pca8 = 0.20, R² in_grad8 ≈ 0, R² in_pca8 = 0.42.
+
+**Predictions** (medians over the 4 pairs; written with low confidence, since the gradient subspace from only first-token gradients may not capture what generation needs):
+1. self_in_grad128 ≥ 0.6 × self_full, and self_in_grad128 > self_in_rand128 + 0.15.
+2. self_in_grad32 > self_in_pca32 (the readout subspace is not just the high-variance subspace).
+3. R² inside grad32 > R² full + 0.2.
+4. transfer_in_grad128 / transfer_full ≥ 0.6.
+
+**Kill criterion for H-011:** self_in_grad128 ≤ self_in_rand128 + 0.05 *and* self_in_pca128 ≤ self_in_rand128 + 0.05. Then no low-dimensional subspace of either kind carries what self-swap needs, and the information is spread out. That would also be informative: it would explain R² ≈ 0 as low per-dimension alignment of a distributed code.

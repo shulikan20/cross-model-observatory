@@ -1,0 +1,12 @@
+name: r1-readout-subspace
+date: 2026-12-12
+mode: confirmatory
+seed: 0
+m1_run: runs/2026-12-11_m1-platos-key-v4
+pairs: [smollm1.7b__qwen1.5b, qwen3b__olmo1b, olmo1b__smollm1.7b, qwen1.5b__qwen3b]
+ks: [8, 32, 128]
+n_grad: 300      # train swaps for gradients
+n_test: 300      # test swaps
+grad_batch: 16
+batch_size: 64
+n_boot: 2000

@@ -8,7 +8,7 @@
 set -u
 cd "$(dirname "$0")/.."
 LOG=runs/queue_log.txt
-if pgrep -f "experiments\.(m1_platos_key|m1x_knowledge|b[1-5]_)" >/dev/null; then
+if pgrep -f "experiments\.(m1_platos_key|m1x_knowledge|r1_readout|b[1-5]_)" >/dev/null; then
   echo "an experiment is already running:"; pgrep -af "experiments\." ; exit 1
 fi
 step() {  # step <name> <done-file> <command...>
@@ -28,5 +28,6 @@ step b2  runs/2026-12-11_b2-pool-repair/results.json        python3 -m experimen
 step b3  runs/2026-12-11_b3-incontext/results.json          python3 -m experiments.b3_incontext --config configs/b3.yaml
 step b4  runs/2026-12-11_b4-latent-vs-text/results.json      python3 -m experiments.b4_latent_vs_text --config configs/b4.yaml
 step m1x runs/2026-12-11_m1x-knowledge-vs-identity/results.json python3 -m experiments.m1x_knowledge --config configs/m1x.yaml
+step r1  runs/2026-12-12_r1-readout-subspace/results.json python3 -m experiments.r1_readout_subspace --config configs/r1.yaml
 # all backlog steps that run locally are queued above; B6 is a written proposal only
 echo "$(date '+%F %T') queue finished" | tee -a "$LOG"

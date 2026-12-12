@@ -1,0 +1,14 @@
+name: r1-smoke-val
+date: 2026-12-12
+mode: confirmatory
+seed: 0
+m1_run: runs/2026-12-11_m1-platos-key-v4
+pairs:
+- smollm1.7b__qwen1.5b
+ks:
+- 8
+n_grad: 16
+n_test: 20
+grad_batch: 16
+batch_size: 64
+n_boot: 2000

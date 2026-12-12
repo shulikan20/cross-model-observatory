@@ -1,0 +1,1 @@
+2026-12-12T14:22:52 e4d38eddc41a498792e1f09f7e1e1edbfb5750c6-dirty argv=/home/user/cross-model-observatory/experiments/r1_readout_subspace.py --split val --set name=r1-smoke-val --set pairs=[smollm1.7b__qwen1.5b] --set n_grad=16 --set n_test=20 --set ks=[8]

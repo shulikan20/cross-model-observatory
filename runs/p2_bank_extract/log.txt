@@ -1,1 +1,4 @@
 14:17:16 [extract] qwen0.5b 64/1110  recall so far 0.062  10s
+14:21:53 [extract] qwen0.5b: recall 0.097, max|h| 328, 287s
+14:21:53 [bank] qwen0.5b: L=24 d=896 target merged with next text: 0
+14:21:53 [bank] done
