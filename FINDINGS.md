@@ -715,3 +715,55 @@ Run `runs/p2-rule-transplant-self/qwen1.5b.json`, produced on the Mac. Identity 
 - **Dose-response.** α=2 is lower than α=1 in most cells: the effect does not grow with dose past the natural difference.
 - **Structured data.** The lexicon table gives E = 2.2–4.9, i.e. a much stronger rule effect than the sentence. The table format makes these models apply the assignment more decisively.
 - **Implication for cross-model transfer.** With these stimuli, transfer can only move label identity at the label position (diffw). A pass means "the mapped state carries which label sits here", not an abstract rule. The operator is the only rule here whose later tokens carry rule content.
+
+## 2026-12-12 16:45 UTC — M1-X RESULT (test, run once; 12 pairs) scored against the 13:55 pre-registration
+Run `runs/2026-12-11_m1x-knowledge-vs-identity/`, finished 16:33 UTC on the cloud.
+
+**Deviation from the pre-registered analysis.** The run saved per-condition accuracies with their CIs, but not per-item outcomes. So the CI of same_deep − self_same is the unpaired normal approximation, which is conservative (wider than a paired CI when the conditions are positively correlated). The direction of the error can only hide effects, not create them.
+
+**(a) Dark split of donor-only facts.** Medians over 12 pairs:
+
+| set | same_deep | self_same | difference |
+|---|---|---|---|
+| unknown (B does not rank gold first; n = 28–107 per pair) | 0.298 | 0.081 | +0.230 |
+| dark (B ranks gold first; n = 81–133) | 0.331 | 0.217 | +0.11 |
+
+- **Unknown.** The difference's CI excludes 0 in **9/12** pairs (predicted ≥ 8). The three pairs where it does not are olmo→qwen3b, qwen1.5b→qwen3b and smollm→qwen3b, all into qwen3b and all with the smallest unknown sets or the highest self_same.
+- **Predicted ranges.** same_deep 0.12–0.30: **met** (0.298, at the top edge). self_same ≤ 0.08: **missed by 0.001** (0.081). Dark same_deep 0.30–0.55 and dark self_same 0.15–0.40: both **met**.
+- **Kill criterion** (CI includes 0 in ≥ 7/12, or median difference < 0.05): **not triggered.**
+- **Result.** On facts the recipient does not know even weakly, a deep donor subject state raises recall from 8% to 30%. The donor's knowledge is delivered, not only a clean subject identity. H-007 → confirmed on held-out (test stimuli, same 4 models; not independently replicated).
+
+**(b) Cross-layer self-swap control (both-recall facts).**
+- The recipient's *own* deep subject state, Procrustes-mapped to ℓB (self_deep_map), gives median 0.550, against self_same 0.526 (median difference +0.004). Predicted ≥ self_same − 0.03: **met**.
+- In the four M1 pairs where transfer beat self-swap, self_deep_map − same_chosen is −0.044 (olmo→qwen1.5b), +0.048 (smollm→olmo), +0.084 (olmo→smollm) and +0.124 (qwen3b→olmo).
+  - The prediction "within 0.05" holds in 2/4. In the other two, the recipient's own deep state is *better* than the donor's.
+  - Kill criterion (self_deep_map below same_chosen by > 0.05 in ≥ 3/4): **0/4, not triggered.**
+- self_deep_raw < self_deep_map in 12/12 pairs (predicted).
+- **Result.** "Transfer > self-swap" is reproduced, and in 2 of the 4 pairs exceeded, by the recipient's own deep state. It is a layer effect, not a donor effect. Because the literal "within 0.05" prediction failed in the over-performing direction in 2/4 pairs, H-008 → supported (not confirmed).
+
+**(b) on donor-only facts.**
+- self_deep_map 0.228 vs self_same 0.180 (median difference +0.066). Predicted ≤ +0.05: **missed** (slightly).
+- self_deep_map is still well below same_deep (0.338): predicted, **met**.
+- **Observation.** A deeper own state helps a little on facts the recipient does not output. Most plausibly this comes from the dark subset (dark self_same is already 0.22). This is consistent with (a): a better-formed own state releases half-known facts, while the donor adds facts the recipient lacks.
+
+**Diagnosis of the phase-1 puzzle.** Two effects together explain "transfer ≈ self-swap, sometimes above":
+1. Deep subject states are better keys than the recipient's own state at ℓB. That is a layer effect, and the recipient's own deep state shows it.
+2. On facts the recipient lacks, the donor state carries the donor's own retrieved knowledge (+0.23).
+
+## 2026-12-12 17:05 UTC — Observation (exploratory): calibrated rule-behaviour screen v2 (val; qwen1.5b, qwen3b, smollm1.7b, olmo1b; qwen0.5b pending)
+AUROC = how well the margin on the fixed label axis separates positive from negative entities (0.5 = rule ignored). Clean/flipped twins; n = 18 per classify rule, 6 per law, 20 for the operator.
+- **Classify, invented multi-token labels.** All four models use the rule. AUROC is 0.74–1.00 in 37 of 40 rule × twin cells. The exceptions are all in qwen1.5b: metal-clean 0.22, and eurocap 0.63/0.56.
+  - This is the same task where raw accuracy read exactly 0.50. The 15:20 metric change was needed.
+- **Classify1, real-word labels.** Weaker and inconsistent: AUROC 0.15–1.0.
+  - The metal rule fails in every model (≤ 0.52).
+  - Clean and flipped twins often disagree, e.g. water 0.30 vs 0.74 in olmo1b. That is the signature of a label prior ("kettle" vs "violin" for animals) fighting the rule.
+- **Operator** (fraction shifted toward the correct answer vs no rule):
+  - Qwen models: 0.95/0.80–0.95/0.90;
+  - smollm1.7b: 0.90/0.45;
+  - olmo1b: 0.50/0.75.
+  - Raw accuracy: Qwen ≥ 0.90; smollm and olmo 0.35–0.80.
+- **Laws** (n=6): too few items to read.
+- **Consequence for step 3.**
+  - Cross-model transplant of classify rules is best done with the invented-label family, all models with gap ≥ 1. Classify1 helps only where the label prior does not dominate.
+  - Operator transfer is interpretable only into Qwen recipients.
+  - Stimulus sets of 18 items are small. The confirmatory test-split run will pool rules within each family.

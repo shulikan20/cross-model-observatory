@@ -1,0 +1,250 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .pg { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+  .pg h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .pg h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+  .pg .lede { margin: 0; color: var(--color-fg); }
+  .pg .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .pg .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .pg .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+  .pg .tile .v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; min-height: 1.2em; }
+  .pg .tile .k { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .pg .chart { position: relative; min-height: 220px; }
+  .pg .chart svg { display: block; width: 100%; }
+  .pg .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .pg .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); }
+  .pg .tw { overflow-x: auto; }
+  .pg table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+  .pg th, .pg td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .pg th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); }
+  .pg td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pg .pill { display: inline-block; padding: 0 var(--cds-pad-sm); border-radius: 999px; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); white-space: nowrap; }
+  .pg .s-done, .pg .s-supported, .pg .s-confirmed_heldout, .pg .s-replicated { color: var(--color-ok); }
+  .pg .s-running, .pg .s-alive { color: var(--color-warn); }
+  .pg .s-refuted, .pg .s-failed, .pg .s-blocked { color: var(--color-bad); }
+  .pg .bar { height: 6px; background: var(--color-border-line); border-radius: 3px; min-width: 60px; }
+  .pg .bar > span { display: block; height: 100%; border-radius: 3px; }
+  .pg ol.log { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .pg .err { color: var(--color-bad); }
+  .pg .explain p, .pg .explain li { max-width: 72ch; line-height: 1.5; }
+  .pg .explain ol, .pg .explain ul { margin: var(--cds-gap-xs) 0; padding-left: 1.3em; }
+  .pg .explain h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 var(--cds-gap-xs); }
+  .pg dl.legend { display: grid; grid-template-columns: max-content 1fr; gap: var(--cds-gap-xs) var(--cds-gap-md); margin: var(--cds-gap-sm) 0; font-size: var(--cds-font-size-caption); }
+  .pg dl.legend dt { white-space: nowrap; } .pg dl.legend dd { margin: 0; color: var(--color-fg-muted); }
+  .pg td.why { color: var(--color-fg-muted); }
+  .pg td .formal { margin-top: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pg td .formal summary { cursor: pointer; }
+</style>
+
+<div class="pg">
+  <header id="top">
+    <h1>Cross-model lab: phase 2 progress</h1>
+    <p class="lede" data-read lang="en"><span data-draw="lede" data-source="counts">—</span></p>
+    <p class="muted">Last updated <span data-draw="updated" data-source="work" data-field="updated" data-row="0">—</span> · expected finish <span data-draw="eta" data-source="work" data-field="eta_finish" data-row="0">—</span></p>
+  </header>
+
+  <section class="tiles" id="tiles">
+    <div class="card tile" id="tile-done" data-embeddable><div class="k">Work items done</div><div class="v" data-draw="n_done" data-source="counts" data-field="done" data-row="0">—</div></div>
+    <div class="card tile" id="tile-running" data-embeddable><div class="k">Running now</div><div class="v" data-draw="n_running" data-source="counts" data-field="running" data-row="0">—</div></div>
+    <div class="card tile" id="tile-left" data-embeddable><div class="k">Queued or planned</div><div class="v" data-draw="n_left" data-source="counts" data-field="left" data-row="0">—</div></div>
+    <div class="card tile" id="tile-hyp" data-embeddable><div class="k">Hypotheses supported or confirmed</div><div class="v" data-draw="n_hyp" data-source="hypcounts" data-field="positive" data-row="0">—</div></div>
+  </section>
+
+  <section class="card explain" id="about" data-read lang="en">
+    <h2>What this lab is doing</h2>
+    <p>Language models store what they "know" as patterns of numbers inside them (internal states). Different models are trained separately and use different internal coordinates. The question is whether, underneath, they organise the world in similar ways, and whether those internal states can be moved, changed or combined between models to change what a model computes.</p>
+    <p>The work runs on five small, openly available models (Qwen2.5 0.5B, 1.5B and 3B; SmolLM2-1.7B; OLMo-2-1B), plus untrained copies as a baseline. It is split between a cloud machine and your Mac.</p>
+    <h3>The main tool: transplanting internal states</h3>
+    <p>We take an internal state from one place (another model, another layer, another prompt), insert it into a model while it runs, and see whether its answer changes. Similarity tells us where to look; transplanting tells us what actually matters for the answer. Every transplant is compared with controls that insert random or meaningless changes of the same size, so that we don't mistake damage for an effect.</p>
+    <h3>The steps</h3>
+    <ol>
+      <li><b>Phase-1 close-out</b> – finish the replication of "Plato's Key": a subject's internal state (e.g. for "Paris") from one model can be rotated into another model and used there.</li>
+      <li><b>Structure</b> – which parts of different models look alike (concepts, translations, word senses, relations), and does looking alike predict working alike?</li>
+      <li><b>Rules</b> – give a model a made-up rule in the prompt, find where it is held inside, and try to transplant it into another model that never saw it.</li>
+      <li><b>Formation and dynamics</b> – how internal states build up and reorganise as information arrives piece by piece, or when it is contradicted.</li>
+      <li><b>Integration</b> – when two models each hold part of the information, does combining them produce something neither had, and what is lost?</li>
+      <li><b>Convergence</b> – do models become more alike with more training and more size?</li>
+      <li><b>Experience words</b> – do models arrange emotion words the way people rate them?</li>
+    </ol>
+  </section>
+
+  <section class="card" id="by-step" data-embeddable>
+    <h2>Progress by step</h2>
+    <p class="muted">Mean progress of the work items in each step (0–100%).</p>
+    <div class="chart" data-draw="stepchart" data-source="bystep"></div>
+  </section>
+
+  <section class="card" id="work">
+    <h2>Work items</h2>
+    <div class="tw">
+      <table data-source="work" data-row-key="title">
+        <thead><tr><th data-field="step">Step</th><th data-field="title">Item</th><th data-field="why">What it asks</th><th data-field="state">State</th><th data-field="machine">Where</th><th data-field="pct">Progress</th><th data-field="note">Note</th></tr></thead>
+        <tbody data-draw="worktable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="hypotheses">
+    <h2>Hypothesis board</h2>
+    <div class="explain" data-read lang="en">
+      <p>Each hypothesis is a claim that could turn out false. Before an experiment runs, the prediction and a "kill criterion" (the result that would count against it) are written down in the lab notebook, so results can't be reinterpreted afterwards.</p>
+      <dl class="legend">
+        <dt><span class="pill">proposed</span></dt><dd>written down, not yet tested</dd>
+        <dt><span class="pill s-running">running</span></dt><dd>an experiment testing it is in progress</dd>
+        <dt><span class="pill s-alive">alive</span></dt><dd>consistent with evidence so far, but not directly tested</dd>
+        <dt><span class="pill s-supported">supported</span></dt><dd>the test came out as predicted, but not on fully held-out material, or only partly as predicted</dd>
+        <dt><span class="pill s-confirmed_heldout">confirmed heldout</span></dt><dd>a prediction written in advance held on test material that was never used to design the experiment</dd>
+        <dt><span class="pill s-replicated">replicated</span></dt><dd>a published result reproduced independently here</dd>
+        <dt><span class="pill s-refuted">refuted</span></dt><dd>the kill criterion was met: the claim is false as stated</dd>
+      </dl>
+      <p class="muted">Mode: <b>exploratory</b> = looking for patterns; <b>investigative</b> = following up a pattern; <b>confirmatory</b> = prediction fixed in advance, tested once on held-out material.</p>
+    </div>
+    <div class="tw">
+      <table data-source="hyp" data-row-key="id">
+        <thead><tr><th data-field="id">ID</th><th data-field="status">Status</th><th data-field="plain">In plain words</th><th data-field="evidence">Evidence so far</th><th data-field="mode">Mode</th></tr></thead>
+        <tbody data-draw="hyptable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="log">
+    <h2>Progress notes</h2>
+    <ol class="log" data-draw="log" data-source="log" reversed></ol>
+  </section>
+</div>
+
+<script>
+  dash.calc('counts', {
+    inputs: ['work'],
+    title: 'Work item counts',
+    description: 'Number of work items by state; "left" is queued plus planned.',
+    fn: (work) => {
+      const n = (s) => work.filter((r) => r.state === s).length;
+      const pct = work.length ? Math.round(work.reduce((a, r) => a + Number(r.pct || 0), 0) / work.length) : 0;
+      return [{ done: n('done'), running: n('running'), left: n('queued') + n('planned'), total: work.length, overall_pct: pct }];
+    },
+  });
+  dash.calc('hypcounts', {
+    inputs: ['hyp'],
+    title: 'Hypothesis counts',
+    description: 'Hypotheses whose status is supported, confirmed on held-out or replicated.',
+    fn: (hyp) => [{ positive: hyp.filter((h) => ['supported', 'confirmed_heldout', 'replicated'].includes(h.status)).length, total: hyp.length }],
+  });
+  dash.calc('bystep', {
+    inputs: ['work'],
+    title: 'Progress by step',
+    description: 'Mean progress (%) of the work items in each step.',
+    fn: (work) => {
+      const m = new Map();
+      for (const r of work) { if (!m.has(r.step)) m.set(r.step, []); m.get(r.step).push(Number(r.pct || 0)); }
+      return [...m].map(([step, v]) => ({ step, pct: Math.round(v.reduce((a, b) => a + b, 0) / v.length) }));
+    },
+  });
+
+  const fmtTime = (s) => { const d = new Date(s); return isNaN(d) ? String(s) : d3.utcFormat('%a %d %b, %H:%M UTC')(d); };
+  const stateColor = { done: 'var(--color-ok)', running: 'var(--color-warn)', queued: 'var(--cds-chart-muted)', planned: 'var(--cds-chart-muted)', blocked: 'var(--color-bad)' };
+
+  function text(el, v) { el.textContent = v; el.classList.remove('dash-skeleton'); }
+  function one(id, field, fmt) {
+    return (el) => {
+      const d = dash.data(id);
+      if (d.status !== 'ok' || !d.data || !d.data.length) { text(el, '—'); return; }
+      text(el, fmt ? fmt(d.data[0][field]) : String(d.data[0][field]));
+    };
+  }
+  dash.draw('n_done', one('counts', 'done'));
+  dash.draw('n_running', one('counts', 'running'));
+  dash.draw('n_left', one('counts', 'left'));
+  dash.draw('n_hyp', one('hypcounts', 'positive'));
+  dash.draw('updated', one('work', 'updated', fmtTime));
+  dash.draw('eta', one('work', 'eta_finish'));
+  dash.draw('lede', (el) => {
+    const c = dash.data('counts');
+    if (c.status !== 'ok' || !c.data || !c.data.length) { text(el, '—'); return; }
+    const r = c.data[0];
+    text(el, `${r.done} of ${r.total} work items are done and ${r.running} are running; overall progress is about ${r.overall_pct}%.`);
+  });
+
+  dash.draw('stepchart', (el) => {
+    const d = dash.data('bystep');
+    el.replaceChildren();
+    if (d.status === 'error') { const p = document.createElement('p'); p.className = 'err'; p.textContent = 'This chart could not load.'; el.append(p); return; }
+    if (d.status !== 'ok' || !d.data || !d.data.length) { el.textContent = '—'; return; }
+    const rows = d.data;
+    const W = el.clientWidth || 600, rowH = 30;
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Horizontal bars: mean progress per step, 0 to 100 percent');
+    const labels = svg.append('g');
+    labels.selectAll('text').data(rows).join('text').text((r) => r.step);
+    let lw = 0; labels.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+    labels.remove();
+    const m = { l: Math.min(lw + 10, W * 0.45), r: 44, t: 4, b: 22 };
+    const H = rows.length * rowH + m.t + m.b;
+    svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const x = d3.scaleLinear().domain([0, 100]).range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.step)).range([m.t, H - m.b]).padding(0.3);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 450 ? 3 : 5).tickFormat((v) => v + '%'))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)')).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', m.l - 8).attr('y', (r) => y(r.step) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.step);
+    svg.append('g').selectAll('rect.bg').data(rows).join('rect').attr('x', x(0)).attr('y', (r) => y(r.step)).attr('width', x(100) - x(0)).attr('height', y.bandwidth()).style('fill', 'var(--cds-chart-grid)');
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('opacity', 0);
+    svg.append('g').selectAll('rect.v').data(rows).join('rect').attr('x', x(0)).attr('y', (r) => y(r.step)).attr('width', (r) => x(r.pct) - x(0)).attr('height', y.bandwidth()).style('fill', dash.colors[0])
+      .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); tip.style('opacity', 1).style('left', Math.min(px + 10, W - 160) + 'px').style('top', (py - 30) + 'px').text(`${r.step}: ${r.pct}%`); })
+      .on('pointerleave', () => tip.style('opacity', 0));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x(r.pct) + 4).attr('y', (r) => y(r.step) + y.bandwidth() / 2).attr('dy', '0.35em').text((r) => r.pct + '%');
+  });
+
+  function errRow(tb, cols, msg) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols; td.className = 'err'; td.textContent = msg; tr.append(td); tb.append(tr); }
+  dash.draw('worktable', (tb) => {
+    const d = dash.data('work');
+    tb.replaceChildren();
+    if (d.status === 'error') { errRow(tb, 7, 'Work items could not load.'); return; }
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      const td = (v, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = v ?? ''; tr.append(c); return c; };
+      td(r.step); td(r.title); td(r.why, 'why');
+      const s = td(''); const pill = document.createElement('span'); pill.className = 'pill s-' + r.state; pill.textContent = r.state; s.append(pill);
+      td(r.machine);
+      const p = td('', 'num'); const bar = document.createElement('div'); bar.className = 'bar'; const fill = document.createElement('span');
+      fill.style.width = Math.max(0, Math.min(100, Number(r.pct || 0))) + '%'; fill.style.background = stateColor[r.state] || dash.colors[0]; bar.append(fill);
+      const lab = document.createElement('span'); lab.textContent = `${r.pct}%`; p.append(lab, bar);
+      td(r.note);
+      tb.append(tr);
+    }
+  });
+  dash.draw('hyptable', (tb) => {
+    const d = dash.data('hyp');
+    tb.replaceChildren();
+    if (d.status === 'error') { errRow(tb, 5, 'The hypothesis board could not load.'); return; }
+    if (d.status !== 'ok') return;
+    for (const h of d.data) {
+      const tr = document.createElement('tr');
+      const td = (v) => { const c = document.createElement('td'); c.textContent = v ?? ''; tr.append(c); return c; };
+      td(h.id);
+      const s = td(''); const pill = document.createElement('span'); pill.className = 'pill s-' + h.status; pill.textContent = String(h.status).replace('_', ' '); s.append(pill);
+      const pl = td(h.plain || h.statement);
+      const det = document.createElement('details'); det.className = 'formal';
+      const sum = document.createElement('summary'); sum.textContent = 'Formal statement, prediction and kill criterion';
+      const f1 = document.createElement('div'); f1.textContent = 'Statement: ' + (h.statement || '');
+      const f2 = document.createElement('div'); f2.textContent = 'Prediction: ' + (h.prediction || '—');
+      const f3 = document.createElement('div'); f3.textContent = 'Kill criterion: ' + (h.kill || '—');
+      det.append(sum, f1, f2, f3); pl.append(det);
+      td(h.evidence); td(h.mode);
+      tb.append(tr);
+    }
+  });
+  dash.draw('log', (ol) => {
+    const d = dash.data('log');
+    ol.replaceChildren();
+    if (d.status === 'error') { const li = document.createElement('li'); li.className = 'err'; li.textContent = 'Notes could not load.'; ol.append(li); return; }
+    if (d.status !== 'ok') return;
+    [...d.data].reverse().forEach((r, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('data-source', 'log'); li.setAttribute('data-field', 'text'); li.setAttribute('data-row', String(d.data.length - 1 - i));
+      const t = document.createElement('span'); t.className = 'muted'; t.textContent = fmtTime(r.at) + ' — ';
+      const x = document.createElement('span'); x.textContent = r.text;
+      li.append(t, x); ol.append(li);
+    });
+  });
+</script>

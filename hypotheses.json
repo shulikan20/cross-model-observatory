@@ -78,11 +78,11 @@
    "mode": "confirmatory",
    "prediction": "unknown facts: same_deep - self_same > 0 (CI) in >= 8/12 pairs",
    "kill_criterion": "CI includes 0 in >= 7/12 pairs or median diff < 0.05",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "D-intervention",
    "findings_ref": "FINDINGS 2026-12-11 M1-X pre-registration; 2026-12-12 13:55",
    "created": "2026-12-12T13:46:09",
-   "updated": "2026-12-12T13:46:09"
+   "updated": "2026-12-12T16:53:02"
   },
   {
    "id": "H-008",
@@ -90,11 +90,11 @@
    "mode": "confirmatory",
    "prediction": "self_deep_map within 0.05 of same_chosen in the 4 pairs",
    "kill_criterion": "self_deep_map below same_chosen by > 0.05 in >= 3/4",
-   "status": "running",
+   "status": "supported",
    "family": "D-intervention",
    "findings_ref": "FINDINGS 2026-12-12 13:55",
    "created": "2026-12-12T13:46:09",
-   "updated": "2026-12-12T13:46:09"
+   "updated": "2026-12-12T16:53:02"
   },
   {
    "id": "H-009",
@@ -237,6 +237,16 @@
    "evidence"
   ],
   [
+   "H-007",
+   "2026-12-11_m1x-knowledge-vs-identity",
+   "evidence"
+  ],
+  [
+   "H-008",
+   "2026-12-11_m1x-knowledge-vs-identity",
+   "evidence"
+  ],
+  [
    "H-009",
    "2026-12-11_b3-incontext",
    "evidence"
@@ -361,6 +371,18 @@
    "proposed",
    "created",
    "2026-12-12T15:22:40"
+  ],
+  [
+   "H-007",
+   "confirmed_heldout",
+   "M1-X test: unknown-fact same_deep-self_same CI>0 in 9/12, median +0.23 (FINDINGS 2026-12-12 16:45)",
+   "2026-12-12T16:53:02"
+  ],
+  [
+   "H-008",
+   "supported",
+   "M1-X test: own deep state matches/exceeds transfer in the 4 pairs; kill 0/4; literal 'within 0.05' 2/4 (exceeded) (FINDINGS 16:45)",
+   "2026-12-12T16:53:02"
   ]
  ]
 }
