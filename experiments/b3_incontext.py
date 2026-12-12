@@ -43,6 +43,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/b3.yaml")
+    ap.add_argument("--split", default="test", help="subjects come from this split; 'val' for a code check")
+    ap.add_argument("--students", default=None, help="debug: comma list of students")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(args.config))
     run_dir = make_run_dir(cfg, os.path.join(ROOT, "runs", f"{cfg['date']}_{cfg['name']}"))
@@ -56,7 +58,9 @@ def main():
     m1cache = lambda m: cache_dir(m1cfg, m)  # noqa: E731
     answers = {r: [a for a, _ in collections.Counter(f["answer"] for f in facts if f["relation"] == r).most_common(30)]
                for r in rels}
-    items = ic.build(facts, cf.ensure_raw(), rels, cfg["n_per_label_rel"], cfg["seed"], answers)
+    # subjects only from the evaluation split: the M1 maps were fit on train-split subjects
+    split_facts = [f for f in facts if f["split"] == args.split and f["id"] not in excluded_ids(m1)]
+    items = ic.build(split_facts, cf.ensure_raw(), rels, cfg["n_per_label_rel"], cfg["seed"], answers)
     for i, x in enumerate(items):
         x["id"] = i
     cf.write_jsonl(items, os.path.join(run_dir, "items.jsonl"))
@@ -64,7 +68,7 @@ def main():
                       subj_end=x["ctx_subj_end"], answer=x["answer"]) for x in items]
     q_facts = [dict(id=x["id"], prompt=x["query"], subj_start=x["subj_start"], subj_end=x["subj_end"],
                     answer=x["answer"]) for x in items]
-    cache = lambda m, kind: os.path.join(ROOT, "cache", "b3", f"{cfg['name']}_{len(items)}", m, kind)  # noqa: E731
+    cache = lambda m, kind: os.path.join(ROOT, "cache", "b3", f"{cfg['name']}_{args.split}_{len(items)}", m, kind)  # noqa: E731
     for m in ms:
         extract(m, ctx_facts, cache(m, "ctx"), batch_size=64, log=log)
         extract(m, q_facts, cache(m, "query"), batch_size=64, log=log)
@@ -87,6 +91,8 @@ def main():
         return out
 
     for B in ms:
+        if args.students and B not in args.students.split(","):
+            continue
         out_path = os.path.join(run_dir, f"student_{B}.json")
         if os.path.exists(out_path):
             res["pairs"].update(json.load(open(out_path))["pairs"])

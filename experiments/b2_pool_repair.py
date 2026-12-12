@@ -74,6 +74,9 @@ def common_layers(m1, B, donors):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/b2.yaml")
+    ap.add_argument("--split", default="test", help="'val' for a code check that leaves test untouched")
+    ap.add_argument("--max-n", type=int, default=None, help="debug: cap the number of facts")
+    ap.add_argument("--recipients", default=None, help="debug: comma list of recipients")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(args.config))
     run_dir = make_run_dir(cfg, os.path.join(ROOT, "runs", f"{cfg['date']}_{cfg['name']}"))
@@ -90,7 +93,10 @@ def main():
     in_sel[list(excluded_ids(m1))] = False
     metas = {m: json.load(open(os.path.join(cache(m), "meta.json"))) for m in ms}
     recall = {m: np.array(metas[m]["recall"], bool) for m in ms}
-    test = np.where(in_sel & (split == "test"))[0]
+    test = np.where(in_sel & (split == args.split))[0]
+    if args.max_n:
+        test = np.random.default_rng(cfg["seed"]).permutation(test)[: args.max_n]
+        test.sort()
     rng = np.random.default_rng(cfg["seed"])
     # other-subject partner for the control: same relation, different answer
     partner = {}
@@ -108,6 +114,8 @@ def main():
     results["text_ensembles_test_acc"] = ens
     log(f"[b2] test facts {len(test)}; text ensembles {ens}")
     for B in ms:
+        if args.recipients and B not in args.recipients.split(","):
+            continue
         out_path = os.path.join(run_dir, f"recipient_{B}.json")
         if os.path.exists(out_path):
             results[B] = json.load(open(out_path))

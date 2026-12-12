@@ -52,6 +52,8 @@ def answer_text(cont):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/b4.yaml")
+    ap.add_argument("--split", default="test", help="'val' for a code check that leaves test untouched")
+    ap.add_argument("--pairs", default=None, help="debug: comma list donor__recipient")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(args.config))
     run_dir = make_run_dir(cfg, os.path.join(ROOT, "runs", f"{cfg['date']}_{cfg['name']}"))
@@ -73,6 +75,8 @@ def main():
         model = None
         for A in [a for a in m1cfg["models"] if a != B]:
             key = f"{A}__{B}"
+            if args.pairs and key not in args.pairs.split(","):
+                continue
             path = os.path.join(run_dir, f"{key}.json")
             if os.path.exists(path):
                 results[key] = json.load(open(path))
@@ -89,8 +93,8 @@ def main():
             trA = np.where(in_sel & (split == "train"))[0]  # PCA codebook: all of A's train states
             mu = SA[trA].mean(0)
             Vt = align.svd_robust(SA[trA] - mu)[2]
-            targets = np.where(in_sel & (split == "test") & recall[A] & ~recall[B])[0]
-            hitsB = np.where(in_sel & (split == "test") & recall[A] & recall[B])[0]
+            targets = np.where(in_sel & (split == args.split) & recall[A] & ~recall[B])[0]
+            hitsB = np.where(in_sel & (split == args.split) & recall[A] & recall[B])[0]
             hitsB = rng.choice(hitsB, size=min(len(hitsB), cfg["n_harm"]), replace=False)
             out = dict(layers=[lA, lB], n_target=len(targets), n_harm=len(hitsB), latent={}, text={})
             for setname, ids in [("B_miss", targets), ("B_hit", hitsB)]:

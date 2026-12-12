@@ -57,7 +57,7 @@ def build(facts, raw_path, relations, n_per_label_rel, seed, answers_by_rel):
                     subj_start=s0, subj_end=s0 + len(subj), ctx_subj_start=c0, ctx_subj_end=c0 + len(subj))
 
     for rel in relations:
-        pool = [f for f in facts if f["relation"] == rel and f["split"] == "test"]
+        pool = [f for f in facts if f["relation"] == rel]  # caller passes one split (test, or val for debug)
         idx = rng.permutation(len(pool))[:n_per_label_rel]
         for i in idx:
             f = pool[i]
