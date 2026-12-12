@@ -1,1 +1,2 @@
 2026-12-12T06:27:18 6d48ed9517e8be290563fc38cb4e5918a4162faf argv=/home/user/cross-model-observatory/experiments/b4_latent_vs_text.py --config /tmp/claude-0/s/553678134305/scratchpad/b4_debug.yaml --split val --pairs smollm1.7b__qwen1.5b
+2026-12-12T07:08:56 ddf90c6964d5a6076531c73832f9e6f5a567c37c-dirty argv=/home/user/cross-model-observatory/experiments/b4_latent_vs_text.py --config /tmp/claude-0/s/553678134305/scratchpad/b4_debug.yaml --split val --pairs smollm1.7b__qwen1.5b

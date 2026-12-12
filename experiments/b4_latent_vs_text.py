@@ -75,7 +75,8 @@ def main():
         model = None
         for A in [a for a in m1cfg["models"] if a != B]:
             key = f"{A}__{B}"
-            if args.pairs and key not in args.pairs.split(","):
+            if (args.pairs and key not in args.pairs.split(",")) or (not args.pairs and cfg.get("recipients")
+                                                                         and B not in cfg["recipients"]):
                 continue
             path = os.path.join(run_dir, f"{key}.json")
             if os.path.exists(path):
@@ -94,6 +95,8 @@ def main():
             mu = SA[trA].mean(0)
             Vt = align.svd_robust(SA[trA] - mu)[2]
             targets = np.where(in_sel & (split == args.split) & recall[A] & ~recall[B])[0]
+            if cfg.get("max_targets") and len(targets) > cfg["max_targets"]:
+                targets = np.sort(rng.choice(targets, size=cfg["max_targets"], replace=False))
             hitsB = np.where(in_sel & (split == args.split) & recall[A] & recall[B])[0]
             hitsB = rng.choice(hitsB, size=min(len(hitsB), cfg["n_harm"]), replace=False)
             out = dict(layers=[lA, lB], n_target=len(targets), n_harm=len(hitsB), latent={}, text={})
@@ -115,6 +118,14 @@ def main():
                         lat[f"k{k}_q{q}"] = dict(bits=bits, **bootstrap_mean_ci(h, groups, n_boot=cfg["n_boot"]))
                 h, _, _ = run_patched(model, tok, prompts, pos, list(mp(SA[ids])), lB, gold, cfg["batch_size"])
                 lat["full"] = dict(bits=SA.shape[1] * 16, **bootstrap_mean_ci(h, groups, n_boot=cfg["n_boot"]))
+                # latent-channel controls (added after val debug): the recipient's prompt still names the subject,
+                # so overwriting the subject state alone already repairs some misses (cf. B2)
+                trB = np.where(recall[B] & in_sel & (split == "train"))[0]
+                h, _, _ = run_patched(model, tok, prompts, pos, [SB[trB].mean(0)] * len(ids), lB, gold, cfg["batch_size"])
+                lat["ctrl_mean_key"] = dict(bits=0, **bootstrap_mean_ci(h, groups, n_boot=cfg["n_boot"]))
+                rr = align.fit_random_rotation(SA[tr], SB[tr], np.random.default_rng(cfg["seed"]))
+                h, _, _ = run_patched(model, tok, prompts, pos, list(rr(SA[ids])), lB, gold, cfg["batch_size"])
+                lat["ctrl_random_rot_full"] = dict(bits=SA.shape[1] * 16, **bootstrap_mean_ci(h, groups, n_boot=cfg["n_boot"]))
                 out["latent"][setname] = lat
                 # text channel
                 txt = {}
@@ -128,9 +139,12 @@ def main():
                 for name, hint in [("answer", msgs), ("answer_first_token", first_tok), ("wrong_answer_ctrl", others)]:
                     pr = [f"{hh}. {p}" for hh, p in zip(hint, prompts)]
                     ntok = np.mean([len(tok(" " + hh + ".", add_special_tokens=False)["input_ids"]) for hh in hint])
-                    h, _, _ = run_patched(model, tok, pr, [0] * len(pr), [None] * len(pr), 1, gold, cfg["batch_size"])
+                    h, hw, _ = run_patched(model, tok, pr, [0] * len(pr), [None] * len(pr), 1, gold, cfg["batch_size"],
+                                           extra_answers=others)
                     txt[name] = dict(bits=float(ntok * math.log2(VB)), mean_tokens=float(ntok),
                                      **bootstrap_mean_ci(h, groups, n_boot=cfg["n_boot"]))
+                    if name == "wrong_answer_ctrl":  # how often B repeats the wrong hint
+                        txt[name]["copied_wrong_hint"] = bootstrap_mean_ci(hw.astype(float), groups, n_boot=cfg["n_boot"])
                 out["text"][setname] = txt
             dump(out, path)
             results[key] = out

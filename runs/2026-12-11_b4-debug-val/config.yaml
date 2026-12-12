@@ -10,9 +10,14 @@ ks:
 qs:
 - 2
 - 4
-- 8
 - null
-n_harm: 150
+n_harm: 100
 batch_size: 64
 n_boot: 2000
 method: PCA+uniform quantisation of donor state, M1 map, patch; vs text hint prefix
+max_targets: 200
+recipients:
+- qwen1.5b
+- smollm1.7b
+runtime_note: qs, n_harm, max_targets, recipients reduced for runtime before test
+  (FINDINGS 2026-12-12 07:20)
