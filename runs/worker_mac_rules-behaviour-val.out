@@ -1,0 +1,12 @@
+
+=== 2026-12-12T14:30:39+00:00 mac start: python3 -m experiments.p2_rules_behaviour --split val --models qwen1.5b,smollm1.7b,olmo1b,qwen3b,qwen0.5b
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4948.48it/s]
+15:31:30 [rules] qwen1.5b classify/fly: clean 0.50 flipped 0.50 prior 0.50 (n=18)
+15:31:30 [rules] qwen1.5b classify/water: clean 0.61 flipped 0.50 prior 0.44 (n=18)
+15:31:30 [rules] qwen1.5b classify/metal: clean 0.50 flipped 0.50 prior 0.50 (n=18)
+15:31:30 [rules] qwen1.5b classify/eurocap: clean 0.61 flipped 0.50 prior 0.56 (n=18)
+15:31:30 [rules] qwen1.5b classify/euro: clean 0.67 flipped 0.50 prior 0.61 (n=18)
+15:31:30 [rules] qwen1.5b law/fall: clean 0.50 flipped 0.50 prior 0.50 (n=6)
+15:31:30 [rules] qwen1.5b law/color: clean 0.50 flipped 0.50 prior 0.67 (n=6)
+15:31:30 [rules] qwen1.5b operator/plusk: clean 0.95 flipped 0.90 prior 0.10 (n=20)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

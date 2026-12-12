@@ -1,0 +1,19 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8320.22it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{
+ "platform": "macOS-26.3-arm64-arm-64bit-Mach-O",
+ "python": "3.14.5",
+ "torch": "2.15.0",
+ "device": "mps",
+ "load_s": 960.1,
+ "greedy_s": 4.01,
+ "continuations": [
+  " Paris. The capital of France",
+  " French, and she is a",
+  " role of a young man who"
+ ],
+ "fwd_48x_20_s": 7.63
+}
