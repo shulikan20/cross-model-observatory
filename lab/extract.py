@@ -76,7 +76,7 @@ def extract(model_name: str, facts, out_dir: str, batch_size: int = 64, device: 
             log(f"[extract] {model_name} {done}/{n}  recall so far {recall[order[:done]].mean():.3f}  {time.time() - t0:.0f}s")
     del model
     save_file({"subj": subj, "last": last}, st_path)
-    meta = dict(model=model_name, hf_id=models.MODELS[model_name][0], revision=models.MODELS[model_name][1],
+    meta = dict(model=model_name, hf_id=models.resolve(model_name)[0], revision=models.resolve(model_name)[1],
                 n_layers=L, d_model=d, n=n, fact_ids=[f["id"] for f in facts], subj_pos=subj_pos,
                 subj_clean=clean, recall=recall.tolist(), continuation=conts, max_abs_activation=maxabs,
                 seconds=time.time() - t0, dtype=str(models.default_dtype(str(dev))))

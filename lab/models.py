@@ -16,7 +16,16 @@ MODELS = {
     "smollm1.7b": ("HuggingFaceTB/SmolLM2-1.7B", "effd688a12921b4cc83e3312b6feb579f70f9c71"),
     "olmo1b": ("allenai/OLMo-2-0425-1B", "a1847dff35000b4271fa70afc5db10fd29fedbdf"),
     "qwen3b": ("Qwen/Qwen2.5-3B", "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"),
+    # phase 2 population (CLAUDE.md section 5)
+    "qwen0.5b": ("Qwen/Qwen2.5-0.5B", "060db6499f32faf8b98477b0a26969ef7d8b9987"),
+    "smollm360m": ("HuggingFaceTB/SmolLM2-360M", "f8027fd0eaeea54caa13c31d31b9fdc459c38b49"),
+    "pythia160m": ("EleutherAI/pythia-160m", "50f5173d932e8e61f858120bcb800b97af589f46"),
+    "pythia410m": ("EleutherAI/pythia-410m", "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f"),
+    "pythia1.4b": ("EleutherAI/pythia-1.4b", "fedc38a16eea3bd36a96b906d78d11d2ce18ed79"),
 }
+# random-initialisation floor: same architecture and tokenizer as the base model, weights from config only
+# (seeded). Name "rand:<base>". Pythia checkpoints: "<pythia name>@step<N>" (revision = that branch).
+RANDOM_SEED = 1234
 
 
 def default_device() -> str:
@@ -31,15 +40,32 @@ def default_dtype(device: str):
     return torch.bfloat16
 
 
-def load(name: str, device: str | None = None, dtype=None):
+def resolve(name: str):
+    """name -> (hf_id, revision, random_init). Supports 'rand:<base>' and '<pythia>@step<N>'."""
+    if name.startswith("rand:"):
+        hf_id, rev = MODELS[name[5:]]
+        return hf_id, rev, True
+    if "@step" in name:
+        base, step = name.split("@")
+        return MODELS[base][0], step, False
     hf_id, rev = MODELS[name]
+    return hf_id, rev, False
+
+
+def load(name: str, device: str | None = None, dtype=None):
+    hf_id, rev, rand = resolve(name)
     device = device or default_device()
     dtype = dtype or default_dtype(device)
     tok = AutoTokenizer.from_pretrained(hf_id, revision=rev)
     tok.padding_side = "left"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(hf_id, revision=rev, dtype=dtype)
+    if rand:
+        from transformers import AutoConfig
+        torch.manual_seed(RANDOM_SEED)
+        model = AutoModelForCausalLM.from_config(AutoConfig.from_pretrained(hf_id, revision=rev), dtype=dtype)
+    else:
+        model = AutoModelForCausalLM.from_pretrained(hf_id, revision=rev, dtype=dtype)
     model.to(device).eval()
     if device == "cpu":
         torch.set_num_threads(os.cpu_count() or 4)
@@ -51,10 +77,14 @@ def n_layers(model) -> int:
 
 
 def blocks(model):
+    if hasattr(model, "gpt_neox"):  # Pythia
+        return model.gpt_neox.layers
     return model.model.layers
 
 
 def embed_module(model):
+    if hasattr(model, "gpt_neox"):
+        return model.gpt_neox.embed_in
     return model.model.embed_tokens
 
 
