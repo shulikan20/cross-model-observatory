@@ -32,8 +32,8 @@ jobs:
     done: runs/p2-rule-locus/olmo1b.json
     cmd: python3 -m experiments.p2_rule_locus --config configs/p2_rule_locus.yaml
   - id: formation-test
-    where: mac     # confirmatory H-018 (pre-registered FINDINGS 18:12); small, runs before the transplant
-    deps: [rule-locus-train]
+    where: cloud   # confirmatory H-018 (pre-registered FINDINGS 18:12); needs the train+val cache, which is on the cloud
+    deps: []
     done: runs/p2-formation-test/olmo1b_behaviour.json
     cmd: python3 -m experiments.p2_formation --config configs/p2_formation_test.yaml
   - id: rule-transplant-val

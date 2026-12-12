@@ -1,0 +1,7 @@
+{
+ "worker": "cloud-manual",
+ "host": "vm",
+ "started": "2026-12-12T18:15:33+00:00",
+ "heartbeat": "2026-12-12T18:15:33+00:00",
+ "cmd": "python3 -m experiments.p2_formation --config configs/p2_formation_test.yaml"
+}
