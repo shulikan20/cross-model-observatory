@@ -54,3 +54,4 @@
 02:58:22 [sweep] olmo1b->smollm1.7b: n_train=1405 val=300 best (L14,L10) no_patch=0.000 self_swap=0.527 transfer=0.553 random_rotation=0.030 shuffled_fit=0.020 unmapped=0.030 mean_key=0.023 (7925s)
 03:20:33 === stage sweep
 03:21:28 === stage sweep
+03:44:48 [sweep] qwen3b->smollm1.7b: n_train=1448 val=300 best (L21,L9) no_patch=0.000 self_swap=0.490 transfer=0.513 random_rotation=0.040 shuffled_fit=0.047 unmapped=0.050 mean_key=0.017 (1397s)

@@ -289,3 +289,11 @@ Run: `runs/2026-12-11_b5-draft-heads`. Setup: 400 train and 100 test Wikitext-10
 - Same family and same tokenizer only. Cross-family heads need token alignment and were not tested.
 
 **Hypothesis (relevance to goals 1 and 2):** within a model family, an early-exit head trained once can be reused by a sibling model through a rotation, at about 6% relative loss, so a separate head need not be trained per model. As a drafter it is weak (0.40 agreement against 0.72 for the small model as draft), so the inference speed-up case rests on cost per drafted token, not acceptance.
+
+## 2026-12-12 03:50 — Observation: what "chance" means for the M1 controls
+
+Two val controls for qwen3b→smollm1.7b reached 0.050 (unmapped) and 0.047 (shuffled fit), at my informal 5% line. To define chance, `scripts/chance_baseline.py` computes the **majority-answer baseline**: always answering the most frequent train answer of the relation, on exactly the val swap sets the sweep used.
+- That baseline is 0.147–0.187 across the 6 pairs done so far. It is high because the swap targets include frequent answers (English, United States, …).
+- All controls (0.010–0.050) are 3–10× below it, and the mean-key control (0.010–0.033) is lowest.
+- Reading: the controls are well under any reasonable chance level. A garbage subject state seldom makes the recipient emit even the relation's most common answer.
+- The paper's controls (≤ 2.2%) are lower; their answer distribution may differ. The report will show the majority-answer baseline next to the controls, per pair, on test.
