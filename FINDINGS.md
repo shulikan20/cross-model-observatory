@@ -334,3 +334,23 @@ Two val controls for qwen3b→smollm1.7b reached 0.050 (unmapped) and 0.047 (shu
 - The pre-registered B2 failure criterion "controls ≥ 0.05" was written by analogy with M1 and is mis-specified for this design. On test, the donor effect is reported as donor (or pool) minus the best control, with paired CIs. The original criterion is reported as failed if the controls exceed 0.05, with this explanation.
 
 **Runtime amendment.** 1,637 s for 300 facts and one recipient, so the full test split would take ≈ 16 h. Test is capped at a seeded subsample of 1,000 facts (`max_n` in configs/b2.yaml), fixed now, before any B2 test output exists.
+
+## 2026-12-12 06:35 — B3 val debug (student qwen1.5b; 10 relations × 15 items per label; val subjects)
+
+**Observation (code check):**
+- The teacher follows the context on 0.78–1.00 of items across models and labels.
+- With the context sentence in front, the context-free query gives the in-context answer on true items only (0.44–0.53), and on ≤ 0.013 of counterfactual and invented items.
+- Student qwen1.5b, counterfactual label:
+
+  | donor | transfer_ctx | transfer_noctx | random_ctx |
+  |---|---|---|---|
+  | smollm | 0.059 | 0.000 | 0.015 |
+  | olmo | 0.034 | 0.017 | 0.026 |
+  | qwen3b | 0.022 | 0.029 | 0.014 |
+
+- Invented label: all conditions ≤ 0.013.
+- Self reference (qwen1.5b's own context state into its own bare query): 0.008 counterfactual, 0.007 invented.
+- If test agrees, the subject state carries almost none of an in-context fact, even within one model. This is consistent with the M1-X identity reading.
+- The code runs end to end.
+
+**Runtime amendment:** 1,895 s for one student at 15 items per label and relation. Test uses 25 instead of 40 (≈ 250 items per label), fixed now, before any B3 test output.
