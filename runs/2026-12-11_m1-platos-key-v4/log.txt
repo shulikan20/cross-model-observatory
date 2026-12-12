@@ -78,3 +78,4 @@
 10:56:48 [test] olmo1b->qwen3b n=446 no_patch=0.000 self_swap=0.518 transfer=0.475 transfer_ls_scale=0.475 random_rotation=0.031 shuffled_fit=0.054 unmapped=0.029 mean_key=0.036 self_swap_bestlayer=0.536 (228s)
 10:56:49 === stage extras
 11:00:21 [extras] smollm1.7b->qwen1.5b pca16=0.169 pca32=0.254 pca64=0.326 pca128=0.377 pca256=0.456 pca512=0.487 pca1024=0.449 mknn[17, 19]=0.324 chain via olmo1b: 0.497/0.532 chain via qwen3b: 0.466/0.479 (211s)
+11:03:41 [extras] olmo1b->qwen1.5b pca16=0.259 pca32=0.371 pca64=0.478 pca128=0.493 pca256=0.509 pca512=0.509 pca1024=0.507 mknn[12, 19]=0.402 chain via smollm1.7b: 0.508/0.553 chain via qwen3b: 0.524/0.527 (199s)
