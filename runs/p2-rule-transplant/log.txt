@@ -33,3 +33,5 @@
 23:29:45 [transplant] olmo1b 170/200 classify1/eurocap gap 4.31
 23:32:52 [transplant] recipient olmo1b done in 1315s
 23:34:12 [transplant] qwen3b 0/200 classify/fly gap 1.51
+23:55:28 [transplant] qwen3b 50/200 classify/metal gap 1.64
+23:59:15 [transplant] qwen3b 60/200 classify/eurocap gap 2.35
