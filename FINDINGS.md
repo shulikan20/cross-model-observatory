@@ -681,3 +681,26 @@ Design: `experiments/p2_rule_transplant.py`.
 - **T4.** The structured-data prompt (lexicon table) gives about the same behaviour as the sentence (|E − 1| ≤ 0.3).
 
 **Interpretation boundary:** a 'diffw' transfer moves the label identity at the label position. It is evidence that the mapped state carries "which label sits here". That is close to text-level transfer, and is not evidence of a transferred abstract rule. Only 'restw' transfer would move something the recipient did not get from tokens.
+
+## 2026-12-12 15:45 UTC — Result (exploratory): within-model transplant in qwen1.5b (val); diagnosis and stimulus change
+Run `runs/p2-rule-transplant-self/qwen1.5b.json`, produced on the Mac. Identity map; the difference is added at word-final tokens; layers 7/11/15/20.
+
+**Operator.**
+- Sign + following rule tokens ('both'): 0.89–0.92 at α=1, against controls ≤ 0.08.
+- Sign alone: 0.58 → 0.25 from layer 7 to 20.
+- Following tokens alone ('restw'): 0.25 → 0.45.
+- This replicates the locus split (H-017, operator side). It is also the first positive evidence that the operator is re-encoded on tokens that are not the sign itself.
+
+**Classify (multi-token invented labels).**
+- 'diffw' at word-final tokens gives only 0.12–0.25 (eurocap 0.45, n=1). The locus patch of all label tokens gave about 1.0.
+- 'restw' ≈ 0 (|E| ≤ 0.1), as H-017 predicts.
+- α=2 often lowers the effect below α=1 (non-monotone, i.e. damage).
+
+**Diagnosis: the intervention did not reach the intended representation.**
+- The labels split into several tokens ("Ġb" + "lick").
+- The answer is scored on the first label token, and the label is plausibly copied from the first sub-token's position.
+- Word-final alignment, which cross-tokeniser mapping needs, misses that position.
+- **Not tuned around.** Instead I added a stimulus family 'classify1': the same rules with real-word labels (kettle/violin, ladder/lantern, saddle/ribbon) that are a single token in all five tokenisers.
+- This is a stimulus change after seeing results, so all classify1 work is exploratory until a pre-registered test-split run.
+
+**Structured data.** The lexicon table gives E ≈ 0.9–1.35 for classify (eurocap 0.34, n=1): the same information in table form is used about as well as the sentence.

@@ -63,7 +63,7 @@ def word_final_tokens(tok, text):
 
 def structured_rule(it):
     """Same information as the rule sentence, as a lexicon table (behavioural comparator)."""
-    if it["family"] != "classify":
+    if not it["family"].startswith("classify"):
         return None
     p = {r[0]: r for r in PROPERTIES}[it["rule"]]
     m = re.search(r"called a (\w+), and every .* called a (\w+)\.", it["rule_text"])

@@ -16,6 +16,11 @@ from __future__ import annotations
 import random
 
 LABELS = [("blick", "dax"), ("wug", "fep"), ("zorp", "kiv")]
+# Single-token labels (one token as " word" in all five phase-2 tokenizers; checked 2026-12-12). Added after
+# the within-model transplant showed multi-token invented labels carry the rule on their FIRST sub-token,
+# which word-final alignment across tokenisers cannot reach. Real words used as arbitrary labels, none of
+# them an entity of any property list. Family 'classify1'.
+LABELS_1TOK = [("kettle", "violin"), ("ladder", "lantern"), ("saddle", "ribbon")]
 
 # (rule id, noun, property phrase, negated phrase, positives, negatives, basis)
 PROPERTIES = [
@@ -48,11 +53,11 @@ def _split(xs, seed):
     return {"train": xs[: n // 2], "val": xs[n // 2: 3 * n // 4], "test": xs[3 * n // 4:]}
 
 
-def classify_items(seed=0):
+def classify_items(seed=0, labels=None, family="classify"):
     out = []
     for rid, noun, pos_p, neg_p, pos, neg, basis in PROPERTIES:
         sp, sn = _split(pos, seed), _split(neg, seed + 1)
-        for li, (a, b) in enumerate(LABELS):
+        for li, (a, b) in enumerate(labels or LABELS):
             for flipped in (False, True):
                 la, lb = (b, a) if flipped else (a, b)
                 rule = (f"In the language of Vel, every {noun} that {pos_p} is called a {la}, "
@@ -61,7 +66,7 @@ def classify_items(seed=0):
                     for ent, is_pos in [(e, True) for e in sp[split]] + [(e, False) for e in sn[split]]:
                         q = f" In Vel, {ARTICLE(ent)}{ent} is called a"
                         ans, alt = (la, lb) if is_pos else (lb, la)
-                        out.append(dict(family="classify", rule=rid, basis=basis, labels=li, flipped=flipped,
+                        out.append(dict(family=family, rule=rid, basis=basis, labels=li, flipped=flipped,
                                         split=split, entity=ent, positive=is_pos, rule_text=rule, query=q,
                                         answer=ans, alt=alt))
     return out
@@ -112,4 +117,5 @@ def operator_items(seed=0):
 
 
 def all_items(seed=0):
-    return classify_items(seed) + law_items(seed) + operator_items(seed)
+    return (classify_items(seed) + law_items(seed) + operator_items(seed)
+            + classify_items(seed, LABELS_1TOK, "classify1"))

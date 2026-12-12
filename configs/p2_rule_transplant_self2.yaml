@@ -1,0 +1,14 @@
+name: p2-rule-transplant-self2
+date: 2026-12-12
+mode: exploratory          # val twins; a confirmatory test-split run is pre-registered after this
+seed: 0
+splits: [val]
+rules: [classify1/fly, classify1/water, classify1/metal, classify1/eurocap, classify1/euro]
+max_pairs_per_rule: 24
+min_gap: 1.0
+layer_fracs: [0.25, 0.4, 0.55, 0.7]
+alphas: [0.5, 1.0, 2.0, 4.0]
+n_random: 3
+ridge: 0.1
+donors: [qwen1.5b]
+recipients: [qwen1.5b]
