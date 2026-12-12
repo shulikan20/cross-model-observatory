@@ -30,5 +30,9 @@
  {
   "at": "2026-12-12T18:20:00Z",
   "text": "Formation (6 models): a rule's property gets attached to an entity mostly by association, even when the rule does not apply (76-86% of the effect); larger Qwen models apply the rule more (0.64 -> 1.14 -> 1.84). Planned cross-model measure failed its random-init control (diagnosed: it tracked the text); a stricter post-hoc version separates trained from random. H-018 pre-registered and running on held-out worlds."
+ },
+ {
+  "at": "2026-12-12T19:20:00Z",
+  "text": "H-018 confirmed on held-out: on 10 unseen worlds, association still carries ~80-89% of the effect in all 5 models, and rule application grows with Qwen size (0.71 -> 1.14 -> 1.59). Structure maps started on the cloud."
  }
 ]
