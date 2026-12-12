@@ -297,3 +297,21 @@ Two val controls for qwen3b→smollm1.7b reached 0.050 (unmapped) and 0.047 (shu
 - All controls (0.010–0.050) are 3–10× below it, and the mean-key control (0.010–0.033) is lowest.
 - Reading: the controls are well under any reasonable chance level. A garbage subject state seldom makes the recipient emit even the relation's most common answer.
 - The paper's controls (≤ 2.2%) are lower; their answer distribution may differ. The report will show the majority-answer baseline next to the controls, per pair, on test.
+
+## 2026-12-12 04:55 — B1 val debug and design amendment (before test)
+
+**Observation (val, 6 pairs whose M1 layers exist):**
+- The spread-scaled Procrustes map explains essentially none of the recipient's subject-state variance: R² from −0.13 to 0.13, median −0.06.
+- Yet the same maps transfer facts at about 0.9–1.05 of self-swap in the M1 sweep.
+- So the M1 effect does not require the mapped state to be close to the recipient's own state in Euclidean terms. Similarity is not function.
+
+**Amendment (val only; test untouched):**
+- The pre-registered "shared = Procrustes map of z_A" is not B's predictable part, so its "remainder" does not isolate B-specific content.
+- Added a ridge decomposition: shared_ridge = the best linear prediction of z_B from z_A, with alpha chosen on val R²; remainder_ridge = z_B − shared_ridge. Val R² is 0.27–0.47.
+- Both decompositions will be reported. The pre-registered prediction is evaluated on both, and ridge is treated as the primary test of the hypothesis.
+
+**Val numbers (code check, not results):**
+- remainder < shared in 6/6 pairs for T1 under both decompositions.
+- For T2, remainder < shared in 3/6 pairs (Procrustes) and 4/6 (ridge).
+- B's last-token state is the best input: T1 0.83, T2 0.76.
+- If test agrees, the B1 hypothesis fails.

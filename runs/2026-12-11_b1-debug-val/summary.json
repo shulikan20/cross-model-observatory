@@ -3,21 +3,30 @@
   "z_B": 0.8006333049061417,
   "shared": 0.7934253372942901,
   "remainder": 0.7622446741854637,
+  "shared_ridge": 0.7936848730153951,
+  "remainder_ridge": 0.7409532749021694,
   "z_A": 0.8028291385814113,
   "B_last_token": 0.8279017995176551,
   "relation_prior": 0.6897014417420708,
   "pairs_remainder_gt_shared": 0,
-  "pairs_shared_gt_remainder": 6
+  "pairs_shared_gt_remainder": 6,
+  "pairs_remainder_ridge_gt_shared_ridge": 0,
+  "pairs_shared_ridge_gt_remainder_ridge": 6
  },
  "T2_B_recalls_given_A": {
   "z_B": 0.7166261904712955,
   "shared": 0.7034919976846369,
   "remainder": 0.6465433477635242,
+  "shared_ridge": 0.6984944974911553,
+  "remainder_ridge": 0.6079993270833426,
   "z_A": 0.6938363157463263,
   "B_last_token": 0.7551882234189262,
   "relation_prior": 0.6494857691793928,
   "pairs_remainder_gt_shared": 0,
-  "pairs_shared_gt_remainder": 3
+  "pairs_shared_gt_remainder": 3,
+  "pairs_remainder_ridge_gt_shared_ridge": 0,
+  "pairs_shared_ridge_gt_remainder_ridge": 4
  },
+ "median_R2_ridge": 0.31967627140582133,
  "median_R2_test": -0.0589886200028239
 }
