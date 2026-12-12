@@ -19,3 +19,7 @@
 18:51:37 [locus] qwen3b 40/288 classify/water gap 3.57
 18:58:09 [locus] qwen3b 50/288 classify/metal gap 1.31
 19:03:00 [locus] qwen3b 60/288 classify/metal gap 1.34
+19:22:07 [locus] qwen3b 100/288 classify/euro gap 1.22
+19:25:42 [locus] qwen3b 110/288 classify/euro gap 3.61
+19:29:03 [locus] qwen3b 120/288 law/fall gap 2.98
+19:34:17 [locus] qwen3b 140/288 law/color gap 1.71
