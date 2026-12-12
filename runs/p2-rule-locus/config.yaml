@@ -13,6 +13,11 @@ rules:
 - classify/euro
 - law/fall
 - law/color
+- classify1/fly
+- classify1/water
+- classify1/metal
+- classify1/eurocap
+- classify1/euro
 max_pairs_per_rule: 24
 min_gap: 1.0
 layer_fracs:
@@ -34,3 +39,7 @@ alphas:
 n_random: 3
 models:
 - qwen1.5b
+- qwen0.5b
+- qwen3b
+- smollm1.7b
+- olmo1b

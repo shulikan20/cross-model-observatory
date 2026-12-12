@@ -9,3 +9,17 @@
 16:16:08 [locus] qwen1.5b 150/168 operator/plusk gap 5.82
 16:18:33 [locus] qwen1.5b 160/168 operator/plusk gap 6.63
 16:20:12 [locus] qwen1.5b done in 1842s; used {'classify/fly': 12, 'classify/water': 12, 'classify/metal': 12, 'classify/eurocap': 1, 'classify/euro': 11, 'law/fall': 6, 'law/color': 6, 'operator/plusk': 24}
+18:16:14 [locus] 288 twin pairs, rules ['operator/plusk', 'classify/fly', 'classify/water', 'classify/metal', 'classify/eurocap', 'classify/euro', 'law/fall', 'law/color', 'classify1/fly', 'classify1/water', 'classify1/metal', 'classify1/eurocap', 'classify1/euro']
+18:16:26 [locus] qwen0.5b 0/288 classify/fly gap 2.18
+18:19:16 [locus] qwen0.5b 40/288 classify/water gap 2.20
+18:21:56 [locus] qwen0.5b 100/288 classify/euro gap 4.38
+18:22:31 [locus] qwen0.5b 110/288 classify/euro gap 3.62
+18:23:25 [locus] qwen0.5b 140/288 law/color gap 1.93
+18:24:37 [locus] qwen0.5b 170/288 classify1/fly gap 1.37
+18:24:59 [locus] qwen0.5b 180/288 classify1/fly gap 2.72
+18:27:23 [locus] qwen0.5b 220/288 classify1/metal gap 2.66
+18:27:48 [locus] qwen0.5b 230/288 classify1/metal gap 1.24
+18:28:14 [locus] qwen0.5b 240/288 classify1/eurocap gap 8.04
+18:31:15 [locus] qwen0.5b 280/288 classify1/euro gap 10.09
+18:31:24 [locus] qwen0.5b done in 909s; used {'classify/fly': 12, 'classify/water': 11, 'classify/metal': 0, 'classify/eurocap': 12, 'classify/euro': 12, 'law/fall': 3, 'law/color': 4, 'operator/plusk': 8, 'classify1/fly': 7, 'classify1/water': 12, 'classify1/metal': 10, 'classify1/eurocap': 12, 'classify1/euro': 12}
+18:32:23 [locus] qwen3b 0/288 classify/fly gap 1.23
