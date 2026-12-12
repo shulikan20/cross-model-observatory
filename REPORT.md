@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Milestone: M1 complete (2026-12-12 12:00 UTC). B5 complete. B1 done (negative); B2 done (text voting wins); B3 running; B4 queued. M1-X on hold for your review. B6 needs cloud budget.*
+*Milestone: M1 complete (2026-12-12 12:00 UTC). B5 complete. B1 done (negative); B2 done (text voting wins); B3 done (subject state carries identity, not in-context facts); B4 running; M1-X queued. M1-X on hold for your review. B6 needs cloud budget.*
 
 Labels: **Result** = pre-registered and run once on test. **Observation** = measured but not pre-registered, or val only. **Hypothesis** = explanation not yet tested.
 CIs are 95% bootstraps clustered by subject unless stated. Details are in FINDINGS.md (dated, never edited) and DECISIONS.md.
@@ -136,7 +136,7 @@ All failures are logged in FINDINGS.md.
 | **M1-X** knowledge vs identity | **On hold.** Plan for your review: `docs/m1x_plan.md` (6 options, runtime 2.5–8 h) | after your reply |
 | **B1** shared/specific → error probes | **done, negative (Result):** the B-specific remainder predicts B's errors *worse* than the shared part in 12/12 pairs (median ΔAUROC −0.08, CI < 0 in 9/12), no better than the relation prior. B's last-token state is the best error probe (AUROC 0.76–0.82). | done 12:21 |
 | **B2** pool vs voting | **done (Result):** text majority vote of 4 models 0.46 beats pooled-state patching (0.40–0.43) and the best single model (0.42); text disagreement detects errors better (AUROC 0.67–0.71 vs 0.58–0.62). Pooled states repair 0.26–0.39 of donor-known misses (+0.18–0.29 over control) but no better than the best single donor. | done 13:19 |
-| **B3** in-context knowledge transfer | queued; val: counterfactual transfer 0.02–0.06 (likely negative) | ~1.5 h |
+| **B3** in-context knowledge transfer | **done (Result):** an in-context fact does not travel on the subject state: counterfactual/invented transfer 0.00–0.08 (median 0.015 above the no-context baseline), even within one model (≤ 0.04). Small leak only with OLMo as donor (deepest donor layer) — a phase-2 lead. | done 14:01 |
 | **B4** latent vs text | queued; val: text hint 0.85 ≫ full latent 0.38 ≫ 16-bit latent ≈ control | ~2 h |
 | **B6** consensus-space LET | **needs cloud budget**; see `docs/b6_proposal.md` | — |
 

@@ -102,11 +102,11 @@
    "mode": "confirmatory",
    "prediction": "see FINDINGS B1-B5 pre-registration (B3)",
    "kill_criterion": "-",
-   "status": "running",
+   "status": "supported",
    "family": "D-intervention",
    "findings_ref": "FINDINGS 2026-12-12 00:45",
    "created": "2026-12-12T13:46:09",
-   "updated": "2026-12-12T13:46:09"
+   "updated": "2026-12-12T14:13:49"
   },
   {
    "id": "H-010",
@@ -236,6 +236,12 @@
    "proposed",
    "seeded from phase-1 FINDINGS",
    "2026-12-12T13:46:09"
+  ],
+  [
+   "H-009",
+   "supported",
+   "B3 test: transfer_ctx - noctx median 0.015/0.009, max 0.076 (< 0.10 failure line); self-reference <= 0.041",
+   "2026-12-12T14:13:49"
   ]
  ]
 }

@@ -524,3 +524,26 @@ M1-X is no longer on hold (CLAUDE.md §3). The original M1-X predictions (2026-1
 - Kill criterion for "layer effect": in those four pairs self_deep_map is below same_chosen by > 0.05 in ≥ 3/4. Then the excess is a donor effect.
 
 **Runtime cap:** 250 both-recall swaps per pair (seeded). Donor-only facts are not capped.
+
+## 2026-12-12 14:40 — B3 RESULT (test, run once; 744 items, ≈ 250 per label): the subject state carries almost none of an in-context fact
+
+Run `runs/2026-12-11_b3-incontext`.
+- Setup: the teacher A reads a context sentence stating a fact (true / counterfactual / invented answer). A's subject state from that context is mapped and patched into student B's bare query.
+- The teacher follows the context on 0.77–1.00 of items. Without context, the bare query gives the counterfactual or invented answer on ≤ 0.008.
+
+**Result (12 pairs, counterfactual / invented labels):**
+- transfer_ctx: 0.015–0.073 / 0.000–0.080.
+- transfer_noctx: ≤ 0.023 / ≤ 0.013. random_ctx: ≤ 0.028.
+- transfer_ctx − transfer_noctx: median 0.015 / 0.009, max 0.068 / 0.076.
+- Self reference (A's own context state into A's own bare query): 0.009–0.041 / 0.004–0.016.
+- True label: transfer_ctx ≈ transfer_noctx (0.39–0.56 vs 0.46–0.56), as predicted: both carry a known subject's identity.
+
+**Predictions:**
+- transfer_ctx ≤ 0.10: ✓ (12/12).
+- ≤ 0.05 above transfer_noctx: ✓ in 9/12 pairs. ✗ in 3, all with an **OLMo donor**: olmo→smollm 0.068 / 0.076, olmo→qwen1.5b 0.052 cf, olmo→qwen3b 0.060 inv.
+- Self reference 0.05–0.25: ✗, it is lower (≤ 0.041).
+- Failure criterion (diff ≥ 0.10): not met. The hypothesis survives.
+
+**Diagnosis:** the intervention reached the representation and behaviour did not change, so the information is not there or is not used. The fact read from context is not stored on the subject's last token in a form that survives the swap, not even within one model (self ≤ 0.04). This fits phase-1 M1-X val ("identity, not in-context facts") and points the phase-2 search to other positions (context tokens, final position, KV).
+
+**Observation (exploratory, not pre-registered):** the small leak (≤ 0.08) appears with OLMo as donor, whose M1 donor layer is 14 of 16, the deepest relative layer. Possibly in-context information reaches the subject position only in late layers. To check in phase 2 with a layer × position patching map.

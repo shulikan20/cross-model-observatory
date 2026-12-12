@@ -1,0 +1,14 @@
+{
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "torch": "2.15.0+cpu",
+ "device": "cpu",
+ "load_s": 4.4,
+ "greedy_s": 19.73,
+ "continuations": [
+  " Paris. The capital of France",
+  " French, and she is a",
+  " role of a young man who"
+ ],
+ "fwd_48x_20_s": 198.67
+}

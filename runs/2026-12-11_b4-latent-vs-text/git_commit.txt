@@ -1,0 +1,1 @@
+2026-12-12T14:01:40 a754dea8dc6f1f12e85f6ea69576481fe0ac2574-dirty argv=/home/user/cross-model-observatory/experiments/b4_latent_vs_text.py --config configs/b4.yaml
