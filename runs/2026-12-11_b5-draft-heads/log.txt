@@ -8,3 +8,5 @@
 01:30:56 [b5] dropped 59 sink tokens of 64000 (0.0009)
 01:40:43 [b5] alphas: headA 0.01 (val 0.290) headB 0.001 (val 0.287) map 0.01 (val 0.265)
 01:43:29 [b5] qwen1.5b head -> qwen3b (L7/L9): own_head=0.279 portable_procr=0.266 portable_ridge=0.269 ctrl_random_rot=0.036 A_own_head_on_A=0.288
+01:52:23 [b5] alphas: headA 0.001 (val 0.321) headB 0.01 (val 0.315) map 0.001 (val 0.290)
+01:55:05 [b5] qwen1.5b head -> qwen3b (L14/L18): own_head=0.322 portable_procr=0.304 portable_ridge=0.302 ctrl_random_rot=0.041 A_own_head_on_A=0.329
