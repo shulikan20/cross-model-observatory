@@ -1,0 +1,1 @@
+2026-12-12T03:47:15 4e1ebb1f286bb41a412a51c5632f0c3f806604b0 argv=/home/user/cross-model-observatory/experiments/b1_shared_specific.py --config /tmp/claude-0/s/553678134305/scratchpad/b1_debug.yaml --debug-val
