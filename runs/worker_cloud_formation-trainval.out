@@ -1,0 +1,4 @@
+
+=== 2026-12-12T17:23:03+00:00 cloud start: python3 -m experiments.p2_formation --config configs/p2_formation.yaml
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  35%|███▍      | 117/338 [00:00<00:00, 1159.74it/s]Loading weights:  69%|██████▉   | 233/338 [00:00<00:00, 1131.50it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1617.14it/s]
+17:23:17 [formation] qwen1.5b 16/2280
