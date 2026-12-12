@@ -91,3 +91,21 @@ def test_bootstrap():
 def test_mknn_identical_is_one():
     X = np.random.default_rng(6).standard_normal((100, 5))
     assert mknn(X, X @ np.diag([1, 1, 1, 1, 1.0])) == 1.0
+
+
+def test_svd_fallback_matches_default(monkeypatch):
+    import numpy as np
+    from lab import align
+    rng = np.random.default_rng(0)
+    XA, XB = rng.normal(size=(300, 20)), rng.normal(size=(300, 16))
+    ref = align.fit_procrustes(XA, XB)
+    real = np.linalg.svd
+
+    def failing(*a, **k):
+        raise np.linalg.LinAlgError("SVD did not converge")
+    monkeypatch.setattr(np.linalg, "svd", failing)
+    before = align.SVD_FALLBACKS[0]
+    alt = align.fit_procrustes(XA, XB)
+    monkeypatch.setattr(np.linalg, "svd", real)
+    assert align.SVD_FALLBACKS[0] == before + 1
+    assert np.allclose(ref.W, alt.W, atol=1e-10)

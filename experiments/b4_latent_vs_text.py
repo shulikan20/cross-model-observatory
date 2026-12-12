@@ -88,7 +88,7 @@ def main():
             mp = align.fit_procrustes(SA[tr], SB[tr])
             trA = np.where(in_sel & (split == "train"))[0]  # PCA codebook: all of A's train states
             mu = SA[trA].mean(0)
-            Vt = np.linalg.svd(SA[trA] - mu, full_matrices=False)[2]
+            Vt = align.svd_robust(SA[trA] - mu)[2]
             targets = np.where(in_sel & (split == "test") & recall[A] & ~recall[B])[0]
             hitsB = np.where(in_sel & (split == "test") & recall[A] & recall[B])[0]
             hitsB = rng.choice(hitsB, size=min(len(hitsB), cfg["n_harm"]), replace=False)

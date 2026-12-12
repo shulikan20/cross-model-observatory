@@ -24,8 +24,24 @@ class LinearMap:
 def procrustes_R(Xa_c, Xb_c):
     """argmin_R ||Xb_c - Xa_c R^T||_F over (semi-)orthogonal R (d_b x d_a)."""
     M = Xb_c.T @ Xa_c  # (d_b, d_a)
-    U, _, Vt = np.linalg.svd(M, full_matrices=False)
+    U, _, Vt = svd_robust(M)
     return U @ Vt
+
+
+SVD_FALLBACKS = [0]
+
+
+def svd_robust(M):
+    """Thin SVD. LAPACK's divide-and-conquer driver (gesdd, numpy's default) occasionally fails to
+    converge on finite matrices; fall back to the slower QR-iteration driver (gesvd) in that case."""
+    try:
+        return np.linalg.svd(M, full_matrices=False)
+    except np.linalg.LinAlgError:
+        import scipy.linalg
+        if not np.all(np.isfinite(M)):
+            raise
+        SVD_FALLBACKS[0] += 1
+        return scipy.linalg.svd(M, full_matrices=False, lapack_driver="gesvd")
 
 
 def spread_scale(Xa_c, Xb_c, R):
@@ -103,8 +119,8 @@ def fit_pca_procrustes(XA, XB, k):
     XB = np.asarray(XB, float)
     mu_a, mu_b = XA.mean(0), XB.mean(0)
     Xa_c, Xb_c = XA - mu_a, XB - mu_b
-    Pa = np.linalg.svd(Xa_c, full_matrices=False)[2][:k]  # (k, d_a)
-    Pb = np.linalg.svd(Xb_c, full_matrices=False)[2][:k]  # (k, d_b)
+    Pa = svd_robust(Xa_c)[2][:k]  # (k, d_a)
+    Pb = svd_robust(Xb_c)[2][:k]  # (k, d_b)
     Za, Zb = Xa_c @ Pa.T, Xb_c @ Pb.T
     Rk = procrustes_R(Za, Zb)
     s = float(np.linalg.norm(Zb) / np.linalg.norm(Za @ Rk.T))

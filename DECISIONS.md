@@ -103,3 +103,9 @@ The container restarted once mid-sweep and killed the runs. Resume already worke
 - **`scripts/resume_all.sh`.** One idempotent command runs the remaining queue in order. It skips finished runs, refuses to start while an experiment is already running, and logs to `runs/queue_log.txt`.
 - **Limit.** `cache/` (activations, checkpoints) is on the container disk and gitignored. It survived the restart. A brand-new container would need re-extraction (~1 h); all results are committed after each run.
 - **Timing.** The jobs running when this was written keep their old code. The queue takes over when they finish.
+
+## D-016 — SVD fallback (2026-12-12)
+At 03:20 the sweep crashed with `LinAlgError: SVD did not converge`. It happened in the shuffled-fit control for qwen3b→smollm1.7b at the chosen val cell. All cached states are finite (checked every layer of both models). The cause is LAPACK's divide-and-conquer driver (gesdd, numpy's default), which occasionally fails to converge on valid matrices.
+- **Fix.** `align.svd_robust` retries with the QR-iteration driver (gesvd, scipy) on that error. Non-finite input still raises. Results are mathematically identical; this is tested against the default driver.
+- **Scope.** Used for every SVD in the code (Procrustes, PCA-Procrustes, B4 PCA).
+- **Cost.** The qwen3b→smollm1.7b pair's in-memory grid, about 2 h with CPU sharing, was lost. It reruns from scratch, now with per-batch checkpoints (D-015).
