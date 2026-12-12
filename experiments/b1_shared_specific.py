@@ -34,6 +34,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/b1.yaml")
+    ap.add_argument("--debug-val", action="store_true",
+                    help="code check: score on val (val also picks C), use whatever sweep pairs exist; test untouched")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(args.config))
     run_dir = make_run_dir(cfg, os.path.join(ROOT, "runs", f"{cfg['date']}_{cfg['name']}"))
@@ -48,34 +50,39 @@ def main():
     in_sel[list(excluded_ids(m1))] = False
     rel = np.array([f["relation"] for f in facts])
     out = {}
-    states, recall, lastst = {}, {}, {}
+    recall, lastst, _st = {}, {}, {}
     for m in m1cfg["models"]:
-        s, meta = load_cache(cache(m), "subj")
-        states[m] = s
-        recall[m] = np.array(meta["recall"], bool)
-    for key in sorted(os.listdir(os.path.join(m1, "sweep"))):
-        if key.startswith("selfswap"):
-            continue
+        recall[m] = np.array(json.load(open(os.path.join(cache(m), "meta.json")))["recall"], bool)
+
+    def layer(m, lyr):  # one layer at a time: all layers of 4 models would need ~4.5 GB
+        if (m, lyr) not in _st:
+            _st[(m, lyr)] = load_cache(cache(m), "subj", layers=[lyr])[0][0].astype(np.float64)
+        return _st[(m, lyr)]
+    keys = [k for k in sorted(os.listdir(os.path.join(m1, "sweep"))) if not k.startswith("selfswap") and k.endswith(".json")]
+    n_models = len(m1cfg["models"])
+    if not args.debug_val:
+        assert len(keys) == n_models * (n_models - 1), f"M1 sweep incomplete: {len(keys)} pairs"
+    eval_split = "val" if args.debug_val else "test"
+    for key in keys:
         A, B = key[:-5].split("__")
         lA, lB = json.load(open(os.path.join(m1, "sweep", key)))["chosen"]
         both = recall[A] & recall[B] & in_sel
         tr_map = np.where(both & (split == "train"))[0]
-        mp = align.fit_procrustes(states[A][lA][tr_map], states[B][lB][tr_map])
-        zA = states[A][lA].astype(np.float64)
-        zB = states[B][lB].astype(np.float64)
+        zA, zB = layer(A, lA), layer(B, lB)
+        mp = align.fit_procrustes(zA[tr_map], zB[tr_map])
         shared = mp(zA)
         rem = zB - shared
-        if B not in lastst:
-            lastst[B] = load_cache(cache(B), "last", layers=[lB])[0][0].astype(np.float64)
-        feats = {"z_B": zB, "shared": shared, "remainder": rem, "z_A": zA, "B_last_token": lastst[B]}
+        if (B, lB) not in lastst:  # recipient layer differs between pairs into the same B
+            lastst[(B, lB)] = load_cache(cache(B), "last", layers=[lB])[0][0].astype(np.float64)
+        feats = {"z_B": zB, "shared": shared, "remainder": rem, "z_A": zA, "B_last_token": lastst[(B, lB)]}
         res = dict(layers=[lA, lB], n_map_train=len(tr_map),
                    var_explained=float(1 - np.sum((rem[tr_map] - rem[tr_map].mean(0)) ** 2)
                                        / np.sum((zB[tr_map] - zB[tr_map].mean(0)) ** 2)),
-                   var_explained_test=float(1 - np.sum((rem[(split == 'test') & both] - rem[(split == 'test') & both].mean(0)) ** 2)
-                                            / np.sum((zB[(split == 'test') & both] - zB[(split == 'test') & both].mean(0)) ** 2)))
+                   var_explained_test=float(1 - np.sum((rem[(split == eval_split) & both] - rem[(split == eval_split) & both].mean(0)) ** 2)
+                                            / np.sum((zB[(split == eval_split) & both] - zB[(split == eval_split) & both].mean(0)) ** 2)))
         for task, mask in [("T1_B_recalls", in_sel), ("T2_B_recalls_given_A", in_sel & recall[A])]:
             y = recall[B]
-            tr, va, te = (mask & (split == s) for s in ("train", "val", "test"))
+            tr, va, te = (mask & (split == s) for s in ("train", "val", eval_split))
             scores, r = {}, {}
             for name, X in feats.items():
                 p = fit_probe(X[tr], y[tr], X[va], y[va], n_pca=cfg["n_pca"], Cs=cfg["Cs"], seed=cfg["seed"])
