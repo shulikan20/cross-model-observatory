@@ -3,3 +3,5 @@
 2026-12-12 11:45:43 skip m1 (done)
 2026-12-12 11:45:43 skip b5 (done)
 2026-12-12 11:45:43 start b1: python3 -m experiments.b1_shared_specific --config configs/b1.yaml
+2026-12-12 12:21:08 done b1
+2026-12-12 12:21:08 start b2: python3 -m experiments.b2_pool_repair --config configs/b2.yaml

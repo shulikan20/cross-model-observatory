@@ -1,0 +1,32 @@
+{
+ "T1_B_recalls": {
+  "z_B": 0.7974380958389014,
+  "shared": 0.7841172426475049,
+  "remainder": 0.7540574871604291,
+  "shared_ridge": 0.78389724587191,
+  "remainder_ridge": 0.7377418404133711,
+  "z_A": 0.7926668852294356,
+  "B_last_token": 0.8175559379317436,
+  "relation_prior": 0.7163239229885606,
+  "pairs_remainder_gt_shared": 0,
+  "pairs_shared_gt_remainder": 10,
+  "pairs_remainder_ridge_gt_shared_ridge": 0,
+  "pairs_shared_ridge_gt_remainder_ridge": 12
+ },
+ "T2_B_recalls_given_A": {
+  "z_B": 0.7212774064923151,
+  "shared": 0.7187051417299912,
+  "remainder": 0.6661012526498996,
+  "shared_ridge": 0.7205036518098722,
+  "remainder_ridge": 0.6369134871743958,
+  "z_A": 0.7293742876950275,
+  "B_last_token": 0.7590624566246664,
+  "relation_prior": 0.6750413866062177,
+  "pairs_remainder_gt_shared": 0,
+  "pairs_shared_gt_remainder": 9,
+  "pairs_remainder_ridge_gt_shared_ridge": 0,
+  "pairs_shared_ridge_gt_remainder_ridge": 9
+ },
+ "median_R2_ridge": 0.32762093734841763,
+ "median_R2_test": -0.03636585828246208
+}

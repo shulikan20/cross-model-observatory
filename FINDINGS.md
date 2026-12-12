@@ -445,3 +445,24 @@ self-swap, and needs fewer dimensions, than at the paper's scale.
 - None of these is tested.
 
 **Observation:** mKNN layer choice agrees only moderately with transfer (median Spearman 0.49). It fails worst for qwen1.5b↔qwen3b, where it picks layer 1 (0.10–0.11 transfer).
+
+## 2026-12-12 12:30 — B1 RESULT (test, run once): the B-specific remainder does not predict B's errors — negative
+
+Run `runs/2026-12-11_b1-shared-specific` (results.json, summary.json). 12 pairs; T2 n = 605–671 facts per pair. AUROC from logistic probes, C chosen on val. CIs are bootstraps clustered by subject.
+
+**Primary test (ridge decomposition, per the 04:55 amendment).** T2 = B recalls, given that A recalls.
+- The remainder AUROC is *below* the shared AUROC in 12/12 pairs. The difference is −0.02 to −0.16, median −0.08.
+- The CI excludes 0 (negative) in 9/12 pairs.
+- The prediction "remainder exceeds shared by ≥ 0.03 in ≥ 8/12 pairs" fails. The hypothesis is rejected.
+- Under the Procrustes decomposition the remainder is also below shared, in 9/12 pairs (no pair the other way).
+
+**Remainder vs the relation prior:**
+- The T2 remainder AUROC (median ≈ 0.64) is at or below the relation-prior baseline (median 0.68).
+- The part of B's state that A cannot predict carries no recall signal beyond knowing the relation.
+
+**Other predictions:**
+- T1 AUROC from z_B is 0.80 (inside 0.70–0.85) ✓.
+- B's last-token state is the best single input in 10/12 pairs for T2 (median 0.76) and on average for T1 (0.82) ✓. In 2 pairs into olmo1b, shared_ridge ties or beats it.
+- Ridge R² on test is 0.15–0.47, median 0.33. Procrustes R² ≈ 0.
+
+**Reading (Hypothesis):** the recall-predictive information in B's subject state is what B shares with other models, for example how familiar or frequent the subject is. It is not B-specific. A cheap error probe should use B's own last-token state. An error probe for a "where models disagree" signal should be built on the shared part, which B2 tests directly.

@@ -7,3 +7,38 @@
 12:06:48 qwen3b->olmo1b L13/5 R2 procr=-0.37 ridge=0.17 (a=10.0) T1_B_recalls: z_B=0.767 shared=0.774 remainder=0.750 shared_ridge=0.775 remainder_ridge=0.724 z_A=0.777 B_last_token=0.793 relation_prior=0.734 | T2_B_recalls_given_A: z_B=0.729 shared=0.731 remainder=0.693 shared_ridge=0.750 remainder_ridge=0.665 z_A=0.746 B_last_token=0.749 relation_prior=0.650
 12:09:36 qwen3b->qwen1.5b L23/7 R2 procr=-0.06 ridge=0.30 (a=1.0) T1_B_recalls: z_B=0.785 shared=0.785 remainder=0.750 shared_ridge=0.785 remainder_ridge=0.725 z_A=0.796 B_last_token=0.810 relation_prior=0.702 | T2_B_recalls_given_A: z_B=0.675 shared=0.657 remainder=0.638 shared_ridge=0.653 remainder_ridge=0.630 z_A=0.679 B_last_token=0.733 relation_prior=0.608
 12:12:29 qwen3b->smollm1.7b L21/9 R2 procr=-0.14 ridge=0.26 (a=1.0) T1_B_recalls: z_B=0.787 shared=0.781 remainder=0.751 shared_ridge=0.778 remainder_ridge=0.721 z_A=0.788 B_last_token=0.812 relation_prior=0.701 | T2_B_recalls_given_A: z_B=0.746 shared=0.726 remainder=0.660 shared_ridge=0.735 remainder_ridge=0.652 z_A=0.744 B_last_token=0.779 relation_prior=0.675
+12:15:24 smollm1.7b->olmo1b L21/5 R2 procr=-0.33 ridge=0.15 (a=1.0) T1_B_recalls: z_B=0.767 shared=0.798 remainder=0.771 shared_ridge=0.797 remainder_ridge=0.720 z_A=0.801 B_last_token=0.793 relation_prior=0.734 | T2_B_recalls_given_A: z_B=0.684 shared=0.766 remainder=0.687 shared_ridge=0.759 remainder_ridge=0.596 z_A=0.770 B_last_token=0.726 relation_prior=0.700
+12:18:13 smollm1.7b->qwen1.5b L21/7 R2 procr=-0.10 ridge=0.29 (a=1.0) T1_B_recalls: z_B=0.785 shared=0.791 remainder=0.765 shared_ridge=0.789 remainder_ridge=0.731 z_A=0.796 B_last_token=0.810 relation_prior=0.702 | T2_B_recalls_given_A: z_B=0.679 shared=0.695 remainder=0.667 shared_ridge=0.691 remainder_ridge=0.615 z_A=0.692 B_last_token=0.750 relation_prior=0.685
+12:21:07 smollm1.7b->qwen3b L20/16 R2 procr=0.05 ridge=0.40 (a=1.0) T1_B_recalls: z_B=0.807 shared=0.792 remainder=0.741 shared_ridge=0.788 remainder_ridge=0.741 z_A=0.799 B_last_token=0.853 relation_prior=0.730 | T2_B_recalls_given_A: z_B=0.757 shared=0.755 remainder=0.699 shared_ridge=0.759 remainder_ridge=0.662 z_A=0.756 B_last_token=0.802 relation_prior=0.723
+12:21:07 {
+ "T1_B_recalls": {
+  "z_B": 0.7974380958389014,
+  "shared": 0.7841172426475049,
+  "remainder": 0.7540574871604291,
+  "shared_ridge": 0.78389724587191,
+  "remainder_ridge": 0.7377418404133711,
+  "z_A": 0.7926668852294356,
+  "B_last_token": 0.8175559379317436,
+  "relation_prior": 0.7163239229885606,
+  "pairs_remainder_gt_shared": 0,
+  "pairs_shared_gt_remainder": 10,
+  "pairs_remainder_ridge_gt_shared_ridge": 0,
+  "pairs_shared_ridge_gt_remainder_ridge": 12
+ },
+ "T2_B_recalls_given_A": {
+  "z_B": 0.7212774064923151,
+  "shared": 0.7187051417299912,
+  "remainder": 0.6661012526498996,
+  "shared_ridge": 0.7205036518098722,
+  "remainder_ridge": 0.6369134871743958,
+  "z_A": 0.7293742876950275,
+  "B_last_token": 0.7590624566246664,
+  "relation_prior": 0.6750413866062177,
+  "pairs_remainder_gt_shared": 0,
+  "pairs_shared_gt_remainder": 9,
+  "pairs_remainder_ridge_gt_shared_ridge": 0,
+  "pairs_shared_ridge_gt_remainder_ridge": 9
+ },
+ "median_R2_ridge": 0.32762093734841763,
+ "median_R2_test": -0.03636585828246208
+}

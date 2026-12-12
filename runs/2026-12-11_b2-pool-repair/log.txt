@@ -1,0 +1,1 @@
+12:21:12 [b2] test facts 1000; text ensembles {'qwen1.5b': 0.382, 'smollm1.7b': 0.389, 'olmo1b': 0.369, 'qwen3b': 0.418, 'majority_vote_4': 0.4635, 'any_correct_4 (oracle)': 0.582}
