@@ -791,3 +791,39 @@ AUROC = how well the margin on the fixed label axis separates positive from nega
 - **F3.** Order invariance of the full-stage state is high in early layers (lexical content is the same) and lowest in middle layers.
 - **F4.** A probe trained to decode "which property is asserted" from matched-world states also fires on mismatched worlds (accuracy within 0.1 of matched). That would mean the state stores the association, not the application.
 - **F5.** Cross-model RDMs over (variant × pieces present) correlate at Spearman ≥ 0.5 at mid depth among trained models, and ≈ 0 for random-init.
+
+## 2026-12-12 17:30 UTC — R1 RESULT (test, run once; 4 pairs, 300 test swaps each) scored against the 14:30 pre-registration
+Run `runs/2026-12-12_r1-readout-subspace/`, finished 16:51 UTC on the cloud. Medians over the 4 pairs (per-pair table in the run folder).
+
+| condition | self-swap | transfer |
+|---|---|---|
+| full state | 0.533 | 0.502 |
+| inside gradient subspace k=8 / 32 / 128 | 0.040 / 0.165 / 0.363 | 0.065 / 0.200 / 0.385 |
+| inside PCA subspace k=8 / 32 / 128 | 0.078 / 0.252 / 0.397 | 0.090 / 0.307 / 0.448 |
+| inside random subspace k=8 / 32 / 128 | 0.023 / 0.023 / 0.027 | — |
+| outside gradient subspace k=8 / 32 / 128 | 0.518 / 0.387 / 0.252 | 0.467 / 0.380 / 0.243 |
+| mean-key control | 0.025 | |
+
+Procrustes R² (donor → recipient):
+
+| full | in grad 8 / 32 / 128 | in PCA 8 / 32 / 128 | out grad 8 / 32 / 128 |
+|---|---|---|---|
+| −0.062 | 0.31 / 0.28 / 0.20 | 0.73 / 0.65 / 0.47 | −0.07 / −0.08 / −0.10 |
+
+The gradient spectrum is spread out: 79–85 directions are needed for 90% of the gradient energy, and the top direction carries 11–22%.
+
+**Predictions:**
+1. self_in_grad128 ≥ 0.6 × self_full (0.363 vs 0.320): **met**. self_in_grad128 > self_in_rand128 + 0.15 (0.363 vs 0.177): **met**.
+2. self_in_grad32 > self_in_pca32: **failed** (0.165 vs 0.252, and PCA ≥ gradient at every k in 4/4 pairs at k=32). The readout directions are *not* more useful than the high-variance directions.
+3. R² inside grad32 > R² full + 0.2 (0.281 vs 0.138): **met**.
+4. transfer_in_grad128 / transfer_full ≥ 0.6 (0.77): **met**.
+
+**Kill criterion** (grad128 and pca128 both ≤ rand128 + 0.05): **not triggered.** Random 128-dimensional subspaces carry nothing (0.027), while gradient and PCA subspaces of the same size carry 70–75% of self-swap.
+
+**Result.** The phase-1 puzzle (R² ≈ 0 yet transfer ≈ self-swap) is resolved.
+- Recall uses the recipient's high-variance subspace, about 128 of 1,500–2,000 dimensions. Inside that subspace the cross-model alignment is reasonable (R² 0.47–0.73).
+- The remaining directions align badly (R² < 0) but matter little for recall, and they dominate the full-state R².
+- The relevant subspace is not specific to the answer gradient. It is the subspace where the states vary most, so "readout subspace" in the hypothesis should read "high-variance subspace".
+- **Redundancy.** Removing the top-128 gradient directions still leaves about half of recall (0.25), so the code is partly redundant.
+
+H-011 → supported: 3/4 predictions met, the kill criterion was not triggered, and the gradient-specificity part failed. Consistent with H-002 (PCA-128 keeps about 0.89 of transfer: here 0.448/0.502 = 0.89).

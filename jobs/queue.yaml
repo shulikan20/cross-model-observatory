@@ -37,11 +37,11 @@ jobs:
     done: runs/p2-rule-transplant/qwen0.5b.json
     cmd: python3 -m experiments.p2_rule_transplant --config configs/p2_rule_transplant.yaml
   - id: bank-extract-core
-    where: mac   # caches stay on the machine that made them; step-2 analyses on these run there too
-    deps: [env-check-mac]
+    where: cloud   # moved from mac 17:25 UTC: the Mac is busy with rule jobs for hours; caches stay on the cloud
+    deps: []
     cmd: python3 -m experiments.p2_bank_extract
   - id: structure-maps
-    where: mac
+    where: cloud
     deps: [bank-extract-core]
     done: runs/p2_structure/results.json
     cmd: python3 -m experiments.p2_structure

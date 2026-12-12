@@ -1,40 +1,57 @@
 # Cross-Model Representation Lab — Report
 
-*Milestone: M1 complete (2026-12-12 12:00 UTC). B5 complete. B1 done (negative); B2 done (text voting wins); B3 done (subject state carries identity, not in-context facts); B4 done (text ≫ latent); M1-X running. M1-X on hold for your review. B6 needs cloud budget.*
+*Rewritten 2026-12-12 17:45 UTC. Phase 1 is closed. Phase 2 (structure, rules, formation) is under way.*
 
-Labels: **Result** = pre-registered and run once on test. **Observation** = measured but not pre-registered, or val only. **Hypothesis** = explanation not yet tested.
-CIs are 95% bootstraps clustered by subject unless stated. Details are in FINDINGS.md (dated, never edited) and DECISIONS.md.
+- **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
+- **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
+- **Previous version:** the full M1 per-pair table is in FINDINGS 2026-12-12 11:00 and in git history.
+
+**Labels used below:**
+- **Result:** pre-registered and run once on held-out test material.
+- **Observation:** measured but not pre-registered, or on val/train only.
+- **Hypothesis:** an explanation not yet tested.
+
+"Confirmed on held-out" means a prediction written in advance held on unseen test items with the same models. It does **not** mean independently replicated.
 
 ---
 
-## 1. What is established
+## In plain words
 
-### M1 — Plato's Key reproduces at 1–3B scale (Result)
+1. **A subject's internal state can be moved between unrelated small models** (Plato's Key, replicated). Rotate Qwen's internal "this is about Paris" state into SmolLM's coordinates, and SmolLM answers questions about Paris about as well as with its own state (51% vs 52%; controls ≤ 5%).
+2. **The transplanted state carries knowledge, not just identity.** On facts the receiving model doesn't know at all, the donor's state raises recall from 8% to 30%.
+3. **"Another model's state beats your own" was mostly about depth, not about the other model.** A deep state of the *same* model does as well or better. In 1 of the 4 cases the donor still keeps a small edge.
+4. **Why transfer works although the models look unalike.** Recall uses about 128 of ~2,000 directions: the ones where states vary most. There the two models line up well. Everywhere else they don't, and that hides the match in overall similarity scores.
+5. **For passing information between models, plain text still wins.**
+   - A one-word hint beats a transplanted state carrying the same number of bits.
+   - Text voting across 4 models beats merging their states.
+   - Facts given in the prompt don't ride on the subject's state at all.
+6. **Phase 2, first findings** (exploratory, mostly one model):
+   - **Classification rules:** made-up rules given in a prompt are *looked up* at answer time from the label words. They aren't digested into a summary.
+   - **Arithmetic rules:** a made-up arithmetic rule *is* partly digested onto the words that follow it.
+   - **Transplant:** inside one model, the rule's state can be transplanted to flip the answer.
+   - **Formation:** early sign that models attach a rule's property to a nearby entity even when the rule doesn't apply to it.
 
-**Setup:**
-- Models: Qwen2.5-1.5B, SmolLM2-1.7B, OLMo-2-0425-1B, Qwen2.5-3B, giving 12 ordered pairs.
-- Data: CounterFact true facts (13 relations with all-model recall).
-- Method: the donor's subject last-token state is mapped by rotation + scale and patched into the recipient at prefill.
-- Layers were chosen on val; test ran once, with 446–496 swaps per pair.
+---
 
-| donor→recipient | transfer [CI] | self-swap [CI] | ratio [CI] | best control |
-|---|---|---|---|---|
-| olmo1b→qwen1.5b | 0.507 [0.461, 0.553] | 0.496 [0.449, 0.542] | 1.02 [0.94, 1.11] | 0.033 |
-| olmo1b→qwen3b | 0.475 [0.429, 0.522] | 0.518 [0.472, 0.564] | 0.92 [0.84, 1.00] | 0.054 |
-| olmo1b→smollm1.7b | 0.535 [0.490, 0.580] | 0.524 [0.478, 0.569] | 1.02 [0.94, 1.11] | 0.034 |
-| qwen1.5b→olmo1b | 0.473 [0.427, 0.521] | 0.491 [0.444, 0.537] | 0.96 [0.90, 1.04] | 0.027 |
-| qwen1.5b→qwen3b | 0.518 [0.475, 0.563] | 0.583 [0.540, 0.626] | 0.89 [0.83, 0.96] | 0.052 |
-| qwen1.5b→smollm1.7b | 0.528 [0.482, 0.573] | 0.591 [0.546, 0.635] | 0.89 [0.83, 0.96] | 0.032 |
-| qwen3b→olmo1b | 0.529 [0.481, 0.577] | 0.478 [0.430, 0.524] | 1.11 [1.02, 1.21] | 0.049 |
-| qwen3b→qwen1.5b | 0.472 [0.428, 0.516] | 0.514 [0.471, 0.558] | 0.92 [0.85, 1.00] | 0.038 |
-| qwen3b→smollm1.7b | 0.510 [0.463, 0.555] | 0.536 [0.490, 0.580] | 0.95 [0.87, 1.04] | 0.026 |
-| smollm1.7b→olmo1b | 0.573 [0.529, 0.618] | 0.480 [0.433, 0.526] | 1.19 [1.09, 1.31] | 0.025 |
-| smollm1.7b→qwen1.5b | 0.468 [0.423, 0.514] | 0.498 [0.453, 0.542] | 0.94 [0.85, 1.04] | 0.032 |
-| smollm1.7b→qwen3b | 0.518 [0.472, 0.565] | 0.564 [0.519, 0.609] | 0.92 [0.85, 1.00] | 0.024 |
+## Hypothesis board (17 hypotheses)
 
-**Summary against the paper:**
+| status | hypotheses |
+|---|---|
+| **replicated** | H-001: Plato's Key at 1–3B scale |
+| **confirmed on held-out** | H-006: portable next-token heads within a family (≥ 0.93 retention) · **H-007: transplanted states carry the donor's knowledge** (new) |
+| **supported** | H-005: text voting beats pooled states · **H-008: transfer > self-swap is mostly a depth effect** (new) · H-009: in-context facts are not on the subject token · H-010: text beats latent for discrete facts · **H-011: recall lives in a ~128-dim high-variance subspace** (new) |
+| **alive** | H-002: small models make transfer easy (the "why" is untested) |
+| **refuted** | H-003: B's unshared remainder carries B's errors · H-004: pooling beats the best single donor |
+| **proposed** | H-012–H-016: structure cartography (pre-registered; data being extracted) · H-017: classification rules are looked up, not digested (seen in qwen1.5b; 4 more models running) |
 
-| | this lab (median of 12) | paper |
+---
+
+## Phase 1 — final results
+
+### M1: Plato's Key reproduces (Result, 12 pairs)
+- **Models and setup:** Qwen2.5-1.5B, SmolLM2-1.7B, OLMo-2-1B, Qwen2.5-3B; CounterFact facts. Layers chosen on val; test run once.
+
+| | this lab (median of 12) | paper (larger models) |
 |---|---|---|
 | transfer | 0.514 | 0.41 |
 | self-swap | 0.516 | 0.55 |
@@ -42,111 +59,112 @@ CIs are 95% bootstraps clustered by subject unless stated. Details are in FINDIN
 | best control per pair | ≤ 0.054 (median 0.033) | ≤ 0.022 |
 | majority-answer chance | 0.14–0.18 | — |
 | PCA-256 fraction of full transfer | 1.00 | 0.74 |
-| chain (A→C→B) / direct | 0.97 (min 0.89) | 0.99 |
-| transfer at mKNN-chosen layers | 0.24 (0.47 of val-chosen) | 0.045 |
+| chain (A→C→B) / direct | 0.97 | 0.99 |
 
-**What the controls mean:**
-- The controls are random rotation, shuffled-pair fit, unmapped, mean key, and no patch (0.000).
-- Every control is 2.5–7× below the majority-answer baseline. That baseline always answers the relation's most frequent answer.
-- Transfer exceeds the best control in 12/12 pairs. The CI lower bounds of the difference are 0.38–0.50.
+- Transfer beats every control in 12/12 pairs.
+- **Controls:** random rotation, shuffled-pair fit, unmapped state, mean key, no patch.
+- **Predictions:** 6 hit, 4 missed, 1 partial.
+  - The ratio and the PCA retention came out *higher* than predicted.
+  - Two controls landed just above 5%.
 
-**Verdict:** the effect reproduces. Our ratio and PCA retention are higher than the paper's, and our controls are slightly higher.
+### M1-X: knowledge vs identity (Result, 12 pairs; FINDINGS 16:45)
 
-**Pre-registered predictions:** 6 hit, 4 missed, 1 partly hit.
-
-| # | prediction | test outcome | verdict |
-|---|---|---|---|
-| 1 | Recall 25–45% | 0.29–0.34 | hit |
-| 2 | Median self-swap 40–65% | 0.516 | hit |
-| 3a | Median ratio 0.55–0.90 | 0.95 | miss (higher) |
-| 3b | Transfer above every control in every pair | 12/12 | hit |
-| 4a | Best control ≤ 5% in every pair | 0.052 and 0.054 in 2 pairs | miss (narrowly) |
-| 4b | mean_key is the highest control | 1/12 pairs | miss |
-| 5 | Recipient depth 15–45% | 10/12 pairs | partial |
-| 6 | Within-family pairs not better | 0.90 vs 0.96 | hit |
-| 7 | PCA256 keeps 55–90% | 1.00 | miss (higher) |
-| 8 | Chains ≥ 0.85 | 0.97 | hit |
-| 9 | mKNN layers ≤ 50% | median 0.47 | hit on the median only (5/12 pairs above 0.5) |
-
-**Observation:**
-- Transfer beats self-swap in 4 pairs. All four use deep donor layers into shallow recipient layers (OLMo recipient at layers 5–7).
-- Val ratios (median 0.98) closely track test ratios (0.95), so the val layer choice did not overfit badly.
-
-**Hypothesis (gaps vs paper):**
-- In small, shallow models the recipient layer chosen for transfer receives a state with little left to reconcile. That would give a higher ratio and a low-dimensional signal: 64 PCs already keep 0.76 of transfer, 128 keep 0.89.
-- Higher controls follow from frequent answers in the swap targets.
-- Neither is tested.
-
-### B5 — Portable draft heads, Qwen2.5-1.5B ↔ 3B (Result)
-
-**Result:**
-- A linear next-token head trained on one model's layer can be used by its sibling after a Procrustes rotation. It keeps **0.93–0.95** of the sibling's own head's agreement, at every depth and in both directions.
-- At 0.75 depth the own head reaches 0.40 / 0.44 and the portable head 0.37 / 0.41.
-- Random rotation scores 0.03–0.04, below unigram (0.077). The full small model as drafter scores 0.72.
-- Prediction misses: shallow heads were better than predicted, and ridge maps were not better than Procrustes.
-- Caveats:
-  - Token-level CIs are too narrow.
-  - This was tested within one family only.
-  - As a drafter the head is weak, so any speed-up rests on cost per draft, not on acceptance.
-
-### Engineering (Observation)
-- Runs are now restart-safe: per-batch checkpoints, atomic writes, and an idempotent queue (D-015). A container restart costs at most one batch.
-- An SVD non-convergence on one control crashed the sweep. A LAPACK fallback fixes it, and a unit test covers it (D-016).
-
----
-
-## 2. What failed or had to be fixed
-All failures are logged in FINDINGS.md.
-
-**M1:**
-- v1: template ambiguity picked the wrong relations.
-- v2: attention-sink outlier keys (norm about 12,000) broke Procrustes.
-- v3: an `<|endoftext|>` prefix broke Qwen2.5-3B.
-- Each was found by controls or sanity checks and fixed at the cause (D-011, D-012b).
-
-**B5 smoke run:**
-- The same sink-token problem appeared.
-- A too-small ridge alpha made own-model heads worse than unigram (D-014).
-
-**B1 (val):**
-- The pre-registered Procrustes "shared/specific" split explains about 0 variance (R² −0.13 to 0.13).
-- A ridge decomposition was added before test. The Procrustes version is still reported.
-
-**B2 (val):**
-- The pre-registered "controls < 0.05" criterion is wrong for that design: the recipient's own prompt still names the subject, so controls reach 0.10–0.14.
-- The effect is now reported as donor minus best control.
-
-**Lost time:** one container restart (sweep resumed from cache) and the SVD crash (about 2 h).
-
----
-
-## 3. What is uncertain
-- **Whether our higher ratio is a scale effect or a method difference.** We used one template per relation, all-model recall filtering, and prefix-match scoring. The paper's exact layer-selection protocol may differ. The test that would settle it is the same pipeline on a 7B pair (cloud).
-- **Knowledge vs identity:** does a transferred state carry the donor's *retrieved fact*, or only *which subject* it is?
-  - Val debug, one pair: on facts only the donor knows, deep-layer transfer is 0.30 vs 0.14 for self-swap. That hints at knowledge.
-  - It is one pair, on val. This is M1-X, on hold, see §4.
-- Similarity ≠ function: none of the above shows the recipient *uses* the donor's knowledge in reasoning. It only shows the recipient's next tokens.
-
----
-
-## 4. What's next
-
-| item | status | ETA |
+| facts only the donor knows | donor's deep state | recipient's own state |
 |---|---|---|
-| **M1-X** knowledge vs identity | **On hold.** Plan for your review: `docs/m1x_plan.md` (6 options, runtime 2.5–8 h) | after your reply |
-| **B1** shared/specific → error probes | **done, negative (Result):** the B-specific remainder predicts B's errors *worse* than the shared part in 12/12 pairs (median ΔAUROC −0.08, CI < 0 in 9/12), no better than the relation prior. B's last-token state is the best error probe (AUROC 0.76–0.82). | done 12:21 |
-| **B2** pool vs voting | **done (Result):** text majority vote of 4 models 0.46 beats pooled-state patching (0.40–0.43) and the best single model (0.42); text disagreement detects errors better (AUROC 0.67–0.71 vs 0.58–0.62). Pooled states repair 0.26–0.39 of donor-known misses (+0.18–0.29 over control) but no better than the best single donor. | done 13:19 |
-| **B3** in-context knowledge transfer | **done (Result):** an in-context fact does not travel on the subject state: counterfactual/invented transfer 0.00–0.08 (median 0.015 above the no-context baseline), even within one model (≤ 0.04). Small leak only with OLMo as donor (deepest donor layer) — a phase-2 lead. | done 14:01 |
-| **B4** latent vs text | **done (Result):** a 1-token text hint (≈ 33 bits) fixes 0.74–0.85 of recipient misses; latent messages at the same bits are at control level (0.12–0.20), and even the full state gives only 0.30–0.45. Wrong hints are copied 33–62% of the time, and override known facts up to 47%. | done 14:32 |
-| **B6** consensus-space LET | **needs cloud budget**; see `docs/b6_proposal.md` | — |
+| recipient doesn't know at all (n = 28–107 per pair) | **0.30** | 0.08 |
+| recipient half-knows ("dark": ranks the right answer first among 30) | 0.33 | 0.22 |
 
-**B6 cost estimate:**
-- Full run: about 430 H100-hours, ≈ **$1,200–2,100** on-demand. That is a 400M student on 10B tokens, 4 arms × 2 seeds.
-- A 100M / 2B-token pilot: ≈ 25 H100-hours, ≈ **$70–120**.
-- Nothing is spent without your approval.
+- **Unknown facts:** the difference is above 0 in 9/12 pairs. The kill criterion wasn't met, so **H-007 is confirmed on held-out**.
+  - **Caveat:** the CI is unpaired, because per-item outcomes weren't saved. That makes it conservative. Per-item outputs are now saved in every run.
+- **Cross-layer self-swap control:** the recipient's *own* deep state, mapped to the patch layer, scores 0.55 vs 0.53 for its usual state.
+  - In the 4 pairs where transfer beat self-swap, this control exceeds transfer in 3 (by 0.05–0.12) and falls 0.04 short in 1.
+  - So the advantage is mostly depth, not the donor: **H-008 supported**.
+  - Not "confirmed", because the pre-registered "within 0.05 of transfer" held in only 2/4 pairs. The other two missed by *exceeding* transfer.
 
-**Mapping to the four goals:**
-- Model-to-model communication (goal 3): M1 shows that a ~128-dim rotated state carries a subject between unrelated 1–3B models nearly as well as the model's own state. B4 will say whether that beats plain text, and val suggests it does not.
-- Faster inference (goal 2): B5 shows draft heads are portable within a family at about 6% loss.
-- Reliability (goal 4): B1 and B2 are next.
-- Faster training (goal 1): only B6, which needs cloud.
+### R1: why R² ≈ 0 yet transfer works (Result, 4 pairs; FINDINGS 17:30)
+
+| keep only these directions of the state | self-swap | transfer | cross-model R² there |
+|---|---|---|---|
+| all (~1,500–2,000) | 0.53 | ≈ 0.50 | −0.06 |
+| top 128 by variance (PCA) | 0.40 | — | 0.47–0.73 |
+| top 128 by answer-gradient | 0.36 | 0.77 of full transfer | 0.20–0.31 |
+| 128 random | 0.03 | — | — |
+
+- 3 of 4 predictions met; the kill criterion wasn't met. **H-011 supported.**
+- **The failed prediction:** I expected the gradient ("readout") directions to beat the high-variance ones. They don't. Recall simply uses the directions where states vary most.
+
+### B1–B5 (Results)
+- **B1 (negative):** the part of B's state that A can't predict does *not* carry B's errors. It predicts them worse than the shared part in 12/12 pairs. B's own last-token state is the best error detector (AUROC 0.76–0.82).
+- **B2:** text majority voting across 4 models (0.46) beats pooled-state patching (0.40–0.43) and the best single model (0.42). Text disagreement also flags errors better (AUROC 0.67–0.71 vs 0.58–0.62).
+- **B3:** a fact given in the prompt doesn't travel on the subject's state: a median of 0.015 above baseline, ≤ 0.04 even within one model. There is a small leak only with OLMo as donor.
+- **B4:** a one-token text hint (≈ 33 bits) fixes 74–85% of the recipient's misses.
+  - Latent messages with the same number of bits are at control level (12–20%).
+  - Even the full state gives only 30–45%.
+  - Wrong hints are copied 33–62% of the time.
+- **B5:** a linear next-token head trained on Qwen-1.5B works on Qwen-3B after a rotation. It keeps 0.93–0.95 of the own head's quality.
+
+### What failed in phase 1, and why
+- **M1 v1–v3:** three causes, each fixed at the source (D-011, D-012b):
+  - ambiguous templates;
+  - attention-sink outliers (norm ≈ 12,000) breaking the fit;
+  - an `<|endoftext|>` prefix breaking Qwen-3B.
+- **B1:** the Procrustes split explains ≈ 0 of the variance, so a ridge decomposition was added before the test run.
+- **B2:** the pre-registered "controls < 0.05" was wrong for that design, because the prompt still names the subject.
+- **M1-X:** per-item outcomes weren't saved, so the CIs are unpaired (fixed going forward).
+
+---
+
+## Phase 2 — status
+
+### Step 3: rules (intervention, the centre of gravity) — exploratory so far
+1. **Which rules do models follow?**
+   - The first scoring gave exactly 50%. Diagnosis: a label preference that raw accuracy can't see.
+   - Calibrated scoring fixes that. This is a definition change made after seeing results; it is logged, and the work is exploratory from here.
+   - With it, all 4 models tested follow made-up classification rules (AUROC 0.74–1.0 in 37/40 cells).
+   - The made-up operator is followed reliably by Qwen, weakly by SmolLM and OLMo.
+2. **Where is the rule?** Layer × position patching in qwen1.5b. Sham, random-direction and noise controls are all ≤ 0.1.
+   - Classification rules sit on the label words until about 75% depth; then the answer position reads them directly.
+   - The operator is about half re-encoded onto the following words in early-to-middle layers.
+   - The same mapping is now running on 4 more models (Mac).
+3. **Transplant within one model** (val).
+   - **Operator:** patching the sign plus the following words restores 0.9 of the clean behaviour. Controls are ≤ 0.08.
+   - **Classification:** the first attempt reached only 0.12–0.25.
+     - Diagnosis: invented labels are several tokens long, and the rule rides on the *first* sub-token, which word-level alignment missed.
+     - Single-token labels transplant at about 1.0.
+4. **Cross-model rule transplant:** queued on the Mac after the localisation run.
+
+### Step 4: formation — running (cloud)
+- **Design:** worlds are built piece by piece in all 6 orders (an entity, its relation, a rule). Mismatch controls carry a rule that doesn't apply to the entity.
+- **Smoke test (one model):** the rule's property gets attached to the entity almost as strongly when the rule doesn't apply (+3.0) as when it does (+3.6).
+- Expectations F1–F5 are in FINDINGS 17:10.
+
+### Step 2: structure — data extraction next (cloud)
+Pre-registered as H-012 to H-016:
+- layer agreement vs transfer;
+- a translation band;
+- word senses;
+- nature vs convention;
+- relation offsets.
+
+---
+
+## Most surprising so far
+- Transfer between *unrelated* models works about as well as a model's own state at this scale (ratio 0.95, vs 0.73 in the paper).
+- The relevant subspace is just the high-variance one. No special "readout" directions were needed.
+- In-context classification rules aren't compiled anywhere before the answer; the answer reads the label words directly. Arithmetic-style rules are partly compiled.
+
+## What I'd explore next
+- **Cross-model rule transplant:** does a rule transfer only through the label words, or also through the positions where the operator gets digested?
+- **Formation across models:** is the split between association and application the same in every model?
+- **Structure maps:** does geometric similarity predict the transfer grid at all? (H-012)
+- **Pythia checkpoints:** when during training does the high-variance subspace that carries recall appear?
+
+## Pending on the ask-list
+- **B6 (consensus-space training):** needs a cloud GPU budget, about $70–120 for a pilot (docs/b6_proposal.md). Nothing is spent without your approval.
+- Nothing else needs your accounts or money.
+
+## Where to look
+- **The dashboard:** progress, the hypothesis board in plain words, dated notes.
+- **The lab UI** (`ui/start.sh`):
+  - Atlas → `rule_locus`: rule-localisation heatmaps.
+  - The Hypotheses and Runs pages link every run with its reproduce command.

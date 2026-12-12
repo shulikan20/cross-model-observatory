@@ -22,5 +22,9 @@
  {
   "at": "2026-12-12T17:05:00Z",
   "text": "Rule screen on 4 models: all follow invented classification rules; the made-up operator mainly in Qwen. Formation experiment (step 4) built: smoke test suggests models attach a rule's property to a nearby entity even when the rule does not apply to it."
+ },
+ {
+  "at": "2026-12-12T17:30:00Z",
+  "text": "R1 done: recall uses ~128 high-variance directions, and inside them the two models line up well (H-011 supported). Phase 1 closed; REPORT.md rewritten. Formation running on the cloud; rule localisation on model 2 of 5 on the Mac."
  }
 ]

@@ -126,11 +126,11 @@
    "mode": "investigative",
    "prediction": "to be written before the run",
    "kill_criterion": "to be written before the run",
-   "status": "proposed",
+   "status": "supported",
    "family": "A-structure",
    "findings_ref": "",
    "created": "2026-12-12T13:46:09",
-   "updated": "2026-12-12T13:46:09"
+   "updated": "2026-12-12T17:22:53"
   },
   {
    "id": "H-012",
@@ -254,6 +254,11 @@
   [
    "H-010",
    "2026-12-11_b4-latent-vs-text",
+   "evidence"
+  ],
+  [
+   "H-011",
+   "2026-12-12_r1-readout-subspace",
    "evidence"
   ]
  ],
@@ -383,6 +388,12 @@
    "supported",
    "M1-X test: own deep state matches/exceeds transfer in the 4 pairs; kill 0/4; literal 'within 0.05' 2/4 (exceeded) (FINDINGS 16:45)",
    "2026-12-12T16:53:02"
+  ],
+  [
+   "H-011",
+   "supported",
+   "R1 test: subspaces of ~128 dims carry 70-75% of self-swap (random: 0); R2 inside 0.3-0.7 vs -0.06 full; but PCA >= gradient subspace (prediction 2 failed) (FINDINGS 17:30)",
+   "2026-12-12T17:22:53"
   ]
  ]
 }

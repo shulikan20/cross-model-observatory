@@ -1,0 +1,31 @@
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s][A
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s][A[A
+
+
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s][A[A[AYour IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  9.69it/s][A
+
+Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00, 15.66it/s][A[AFetching 5 files:  20%|██        | 1/5 [00:00<00:01,  2.70it/s]
+Fetching 5 files:  60%|██████    | 3/5 [00:00<00:00,  7.67it/s][A
+
+Fetching 8 files:  50%|█████     | 4/8 [00:00<00:00,  9.67it/s][A[A
+
+
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:01,  2.65it/s][A[A[A
+
+Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 15.12it/s][A[AFetching 5 files: 100%|██████████| 5/5 [00:04<00:00,  1.16it/s]Fetching 5 files: 100%|██████████| 5/5 [00:04<00:00,  1.20it/s]
+
+Fetching 5 files: 100%|██████████| 5/5 [00:07<00:00,  1.92s/it][AFetching 5 files: 100%|██████████| 5/5 [00:07<00:00,  1.53s/it]
+Fetching 8 files: 100%|██████████| 8/8 [00:13<00:00,  1.64s/it]
+done smollm360m
+done pythia410m
+
+
+
+Fetching 5 files: 100%|██████████| 5/5 [00:21<00:00,  4.56s/it][A[A[AFetching 5 files: 100%|██████████| 5/5 [00:21<00:00,  4.31s/it]
+done pythia1.4b
+done pythia160m
