@@ -1,1 +1,2 @@
 2026-12-12T15:49:29 670a5c524e06a117647d128a3c797b5481d2ac1a argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rule_locus.py --config configs/p2_rule_locus.yaml --models qwen1.5b
+2026-12-12T18:16:14 d352d26f39362cf71ff26af997b2466a44ca0f10-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rule_locus.py --config configs/p2_rule_locus.yaml
