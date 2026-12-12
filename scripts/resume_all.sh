@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Resume the experiment queue after a container restart (or start it). Every step is idempotent:
+# finished runs (results.json present) are skipped, finished pairs/stages are skipped inside each
+# experiment, and finished model batches are reloaded from cache/memo (lab/memo.py), so a restart
+# costs at most one batch. Steps run one at a time, in this order.
+#   bash scripts/resume_all.sh            # foreground
+#   nohup bash scripts/resume_all.sh &    # background; progress in runs/queue_log.txt
+set -u
+cd "$(dirname "$0")/.."
+LOG=runs/queue_log.txt
+if pgrep -f "experiments\.(m1_platos_key|m1x_knowledge|b[1-5]_)" >/dev/null; then
+  echo "an experiment is already running:"; pgrep -af "experiments\." ; exit 1
+fi
+step() {  # step <name> <done-file> <command...>
+  local name=$1 done=$2; shift 2
+  if [ -e "$done" ]; then echo "$(date '+%F %T') skip $name (done)" | tee -a "$LOG"; return 0; fi
+  echo "$(date '+%F %T') start $name: $*" | tee -a "$LOG"
+  if "$@" >> "runs/queue_${name}.out" 2>&1; then
+    echo "$(date '+%F %T') done $name" | tee -a "$LOG"
+  else
+    echo "$(date '+%F %T') FAILED $name (exit $?), see runs/queue_${name}.out; stopping" | tee -a "$LOG"; exit 1
+  fi
+}
+step m1  runs/2026-12-11_m1-platos-key-v4/results.json       python3 -m experiments.m1_platos_key --config configs/m1.yaml --stages sweep,test,extras,report
+step m1x runs/2026-12-11_m1x-knowledge-vs-identity/results.json python3 -m experiments.m1x_knowledge --config configs/m1x.yaml
+step b5  runs/2026-12-11_b5-draft-heads/results.json          python3 -m experiments.b5_draft_heads --config configs/b5.yaml
+# B1-B4 are added here once each has passed a val/smoke check.
+echo "$(date '+%F %T') queue finished" | tee -a "$LOG"

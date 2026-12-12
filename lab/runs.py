@@ -48,8 +48,11 @@ class Logger:
 
 
 def dump(obj, path):
-    with open(path, "w") as f:
+    """Atomic write: a process killed mid-write never leaves a truncated file that a resume would trust."""
+    tmp = f"{path}.tmp{os.getpid()}"
+    with open(tmp, "w") as f:
         json.dump(obj, f, indent=1, default=_default)
+    os.replace(tmp, path)
 
 
 def _default(o):

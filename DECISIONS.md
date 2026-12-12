@@ -95,3 +95,11 @@ Contaminated keys are handled by excluding facts with the subject at position 0 
 - **Sanity check in code.** Cached final states times the LM head must reproduce the model's own argmax on > 97% of tokens. Observed 0.979 / 0.981; the gap is fp16 caching of bf16 states.
 - **Cache keyed by config.** Reason: the smoke cache would otherwise have been reused by the full run.
 - None of this used test data: the smoke test chunks are a code check only and are not reported.
+
+## D-015 — Restart-safe runs (2026-12-12)
+The container restarted once mid-sweep and killed the runs. Resume already worked per pair, but the pair in progress was lost: up to ~1 h for pairs into Qwen2.5-3B. Changes:
+- **`lab/memo.py`.** Every batch of patched generation (`lab/swaps.run_patched`, used by the M1 sweep and test, M1-X and B2–B4) is checkpointed under a SHA-256 of all its inputs: model id, revision, dtype, layer, decode length, prompts, positions and patch vectors. A rerun with identical inputs loads the stored batch, so a resumed run gives exactly the numbers an uninterrupted one would. A restart now costs at most one batch, a few seconds. Writes are atomic; a truncated file is ignored. Disable with `LAB_MEMO=0`. Tested in `tests/test_memo.py`, including a real-model resume test.
+- **`lab/runs.dump` is atomic.** A kill mid-write can no longer leave a truncated per-pair file that resume would treat as done.
+- **`scripts/resume_all.sh`.** One idempotent command runs the remaining queue in order. It skips finished runs, refuses to start while an experiment is already running, and logs to `runs/queue_log.txt`.
+- **Limit.** `cache/` (activations, checkpoints) is on the container disk and gitignored. It survived the restart. A brand-new container would need re-extraction (~1 h); all results are committed after each run.
+- **Timing.** The jobs running when this was written keep their old code. The queue takes over when they finish.

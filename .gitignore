@@ -8,3 +8,4 @@ runs/*/*.safetensors
 runs/*/*.npy
 runs/*/*.npz
 *.egg-info/
+runs/queue_*.out

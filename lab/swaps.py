@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import numpy as np
+
+from . import memo
 import torch
 
 from .extract import answer_token_len
@@ -61,9 +63,17 @@ def run_patched(model, tok, prompts, subj_pos, vectors, layer, answers, batch_si
         new_tok = max(answer_token_len(tok, answers[j]) for j in idx) + 2
         if extra_answers is not None:
             new_tok = max(new_tok, max(answer_token_len(tok, extra_answers[j]) for j in idx) + 2)
-        with patch_hidden(model, layer, pos.to(dev), vec.to(dev)):
-            out, _ = greedy(model, ids, mask, min(new_tok, 12))
-        for k, t in zip(idx, tok.batch_decode(out, skip_special_tokens=True)):
+        n_new = min(new_tok, 12)
+        mk = memo.key("run_patched", getattr(model.config, "_name_or_path", ""),
+                      getattr(model.config, "_commit_hash", ""), str(next(model.parameters()).dtype), layer, n_new,
+                      [prompts[j] for j in idx], pos.tolist(), vec.numpy())
+        cached = memo.load(mk)
+        if cached is None:
+            with patch_hidden(model, layer, pos.to(dev), vec.to(dev)):
+                out, _ = greedy(model, ids, mask, n_new)
+            cached = tok.batch_decode(out, skip_special_tokens=True)
+            memo.save(mk, cached)
+        for k, t in zip(idx, cached):
             conts[k] = t
     hit = np.array([matches(c, a) for c, a in zip(conts, answers)])
     hit2 = None if extra_answers is None else np.array([matches(c, a) for c, a in zip(conts, extra_answers)])
