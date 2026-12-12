@@ -1,0 +1,29 @@
+
+=== 2026-12-12T18:08:18+00:00 cloud start: python3 -m experiments.p2_bank_extract
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3451.15it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+18:08:37 [extract] qwen0.5b 64/1196  recall so far 0.062  13s
+18:10:42 [extract] qwen0.5b: recall 0.097, max|h| 328, 138s
+18:10:42 [bank] qwen0.5b: L=24 d=896 target merged with next text: 0
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   7%|▋         | 22/338 [00:00<00:01, 202.87it/s]Loading weights:  13%|█▎        | 44/338 [00:00<00:01, 206.77it/s]Loading weights:  20%|██        | 68/338 [00:00<00:01, 219.47it/s]Loading weights:  27%|██▋       | 90/338 [00:00<00:01, 193.74it/s]Loading weights:  33%|███▎      | 110/338 [00:00<00:01, 166.75it/s]Loading weights:  39%|███▉      | 132/338 [00:00<00:01, 178.90it/s]Loading weights:  47%|████▋     | 158/338 [00:00<00:00, 201.16it/s]Loading weights:  56%|█████▌    | 189/338 [00:00<00:00, 228.46it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 351.42it/s]
+18:10:53 [extract] qwen1.5b 64/1196  recall so far 0.219  9s
+18:11:19 [extract] qwen1.5b: recall 0.326, max|h| 216, 35s
+18:11:19 [bank] qwen1.5b: L=28 d=1536 target merged with next text: 0
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 63/434 [00:00<00:00, 619.11it/s]Loading weights:  35%|███▌      | 152/434 [00:00<00:00, 767.73it/s]Loading weights:  56%|█████▌    | 243/434 [00:00<00:00, 827.06it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 1381.46it/s]
+18:11:25 [extract] qwen3b 64/1196  recall so far 0.125  4s
+18:12:23 [extract] qwen3b: recall 0.558, max|h| 364, 63s
+18:12:23 [bank] qwen3b: L=36 d=2048 target merged with next text: 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   5%|▍         | 14/290 [00:00<00:01, 138.10it/s]Loading weights:  14%|█▍        | 42/290 [00:00<00:01, 220.94it/s]Loading weights:  22%|██▏       | 65/290 [00:00<00:01, 182.29it/s]Loading weights:  29%|██▉       | 85/290 [00:00<00:01, 187.61it/s]Loading weights:  36%|███▌      | 105/290 [00:00<00:01, 177.52it/s]Loading weights:  43%|████▎     | 124/290 [00:00<00:01, 145.50it/s]Loading weights:  48%|████▊     | 140/290 [00:00<00:01, 138.23it/s]Loading weights:  53%|█████▎    | 155/290 [00:01<00:01, 132.95it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 280.95it/s]
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+18:12:31 [extract] smollm360m 64/1196  recall so far 0.219  6s
+18:12:43 [extract] smollm360m: recall 0.318, max|h| 1216, 18s
+18:12:43 [bank] smollm360m: L=32 d=960 target merged with next text: 0
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 69/218 [00:00<00:00, 683.24it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 1350.23it/s]
+18:12:48 [extract] smollm1.7b 64/1196  recall so far 0.219  5s
+18:15:34 [extract] smollm1.7b: recall 0.444, max|h| 2736, 170s
+18:15:34 [bank] smollm1.7b: L=24 d=2048 target merged with next text: 0
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:12<37:03, 12.49s/it]
