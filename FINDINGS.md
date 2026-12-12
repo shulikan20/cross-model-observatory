@@ -593,3 +593,23 @@ Run `runs/2026-12-11_b4-latent-vs-text`. Facts A recalls and B misses (n = 134�
 **Result:** for discrete facts, text is the better channel: about 4× the accuracy of any latent message up to 512 bits, and about 2× the full-precision state. The latent message saturates near 128 dims × 4 bits; extra precision adds nothing.
 
 **Observation (reliability, goal 4):** text is persuasive but unverified. A wrong hint overrides a fact B knows in up to 47% of cases. Any text-channel integration (phase-2 E) must measure confident wrong consensus, as the brief asks.
+
+## 2026-12-12 15:00 — Pre-registration: step 2 structure cartography on the stimulus bank (mixed modes)
+
+Run when the Mac's bank caches exist (`experiments/p2_structure.py`; job structure-maps).
+- Bank v1: 1,196 rows (121 concepts, 4 paraphrase carriers, translations de/uk/ru/fr for 105 concepts, 40 sense sentences for 10 ambiguous words, 86 relation pairs, 36 statements).
+- 8 trained models plus 2 random-init models.
+- Target state is the word's last token, with no context beyond a carrier sentence.
+
+**Confirmatory predictions:**
+1. *Geometry vs function.* Over the 12 phase-1 pairs, Spearman(layer-map metric, M1 transfer grid) is positive for CKA, RSA and mKNN, with medians 0.2–0.7 and none above 0.8. The geometric argmax cell differs from the transfer argmax cell in ≥ 8/12 pairs. Kill: median ≤ 0 for all three metrics, meaning the geometry does not even rank layers by usefulness.
+2. *The deep → shallow offset is functional, not geometric.* The geometric best-partner depth tracks the donor's own relative depth: mean |offset| ≤ 0.15 for CKA in ≥ 8/12 pairs, whereas the functional M1 choice has offsets of 0.3–0.6. Kill: geometric best partners are also shifted shallow by > 0.2 on average.
+3. *Language band.* In every trained model ≥ 1B, EN → de and EN → fr retrieval peaks in layers at 0.2–0.8 relative depth, with peak ≥ 0.40; uk and ru peaks are lower than de and fr. Chance is about 0.01. Random-init models peak ≤ 0.05 except at layer 0. Pythia, trained on English-heavy data, peaks lowest.
+4. *Senses.* The same-sense vs other-sense margin is > 0.05 at its peak layer in every trained model ≥ 1B, and lies within ±0.02 in random-init models beyond layer 0.
+
+**Exploratory, no directional prediction:**
+- Nature vs convention: per-item cross-model neighbourhood agreement at mid depth, nature minus convention, reported with CI.
+- Relation-offset consistency per relation and basis.
+- Scale ladders (Qwen 0.5 / 1.5 / 3B, SmolLM 360M / 1.7B, Pythia 410M / 1.4B): is the cross-family CKA of bigger models higher? This is the "Anna Karenina" question.
+
+**Controls:** random-init models (same tokenizer and architecture), and layer 0 (embeddings).
