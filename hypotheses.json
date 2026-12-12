@@ -215,6 +215,18 @@
    "findings_ref": "FINDINGS 2026-12-12 18:12",
    "created": "2026-12-12T18:12:38",
    "updated": "2026-12-12T19:19:05"
+  },
+  {
+   "id": "H-019",
+   "statement": "Models trained on different data by different teams grow more alike over training; the alignment is absent at initialisation.",
+   "mode": "confirmatory",
+   "prediction": "Pythia 160M/410M checkpoints: Spearman(step, cross-family CKA) >=0.8 and gain >=0.2; step0 ~ random floor; 160M-410M CKA rises; senses before translations; 410M > 160M at the end.",
+   "kill_criterion": "Spearman(step, xfam) <0.5 or gain <0.1 in either size.",
+   "status": "proposed",
+   "family": "convergence",
+   "findings_ref": "FINDINGS 2026-12-12 20:00",
+   "created": "2026-12-12T19:59:44",
+   "updated": "2026-12-12T19:59:44"
   }
  ],
  "hypothesis_runs": [
@@ -453,6 +465,12 @@
    "alive",
    "FINDINGS 19:57: nature-convention +0.07 [0.03,0.11]; frequency confound open",
    "2026-12-12T19:57:40"
+  ],
+  [
+   "H-019",
+   "proposed",
+   "created",
+   "2026-12-12T19:59:44"
   ]
  ]
 }

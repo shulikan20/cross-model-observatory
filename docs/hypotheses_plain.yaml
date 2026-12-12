@@ -52,3 +52,6 @@ H-017:
 H-018:
   plain: When a prompt gives a rule ('everything that eats X glows') and an entity, models mostly just link the entity with 'glows' whether or not the rule actually applies to it. Bigger models do a bit more real rule application.
   evidence: 'Train/val, 5 models: the ''rule doesn''t apply'' case still gets 76-86% of the effect. The extra effect when the rule really applies grows with Qwen size (0.64, 1.14, 1.84). Held-out test (10 unseen worlds, run once): all 4 predictions met - H-018 confirmed on held-out. Caveat: few worlds; the size trend is from 3 Qwen sizes.'
+H-019:
+  plain: Language models from different teams start out unrelated and become more alike as they train. We check this on saved training snapshots of Pythia.
+  evidence: Pre-registered; snapshots being recorded on the cloud.

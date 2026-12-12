@@ -973,3 +973,25 @@ Scorer `experiments/p2_structure_score.py` → `score.json`. It applies the pre-
 - Offset consistency is high for language_of (0.88) and currency_of / capital_of (0.55–0.68).
 - It is low for opposite_of (0.15–0.25), material_of (≈ 0.3) and young_of (0.31–0.39).
 - Convention relations (capitals, currencies, languages) are the *more* linear ones here. That runs opposite to the neighbourhood result above, which is a reason to keep nature/convention a variable, not a classification.
+
+## 2026-12-12 20:00 UTC — Pre-registration: step 6 convergence over training (H-019; confirmatory predictions, written before any checkpoint is extracted)
+**Design.**
+- Checkpoints: Pythia-160M and Pythia-410M at steps 0, 64, 512, 2k, 8k, 32k and 143k (final). Step 0 is the real initialisation.
+- Stimuli: bank v1 states (the same caches and definitions as step 2).
+- References: the final checkpoints of three other families (qwen1.5b, smollm1.7b, olmo1b). The floor is rand:pythia410m.
+- Script: `experiments/p2_convergence.py`. All metric definitions are in its docstring:
+  - xfam: mean CKA with the references at 0.5 depth;
+  - xfam_best;
+  - xsize: CKA of 160M vs 410M at the same step;
+  - lang: de/fr retrieval peak;
+  - sense: margin peak.
+- Jobs: convergence-extract, then convergence (cloud).
+
+**H-019: models trained on different data, by different teams, grow more alike over training, and the alignment is not present at initialisation.**
+- **C1.** For each size, Spearman(step, xfam) ≥ 0.8 over the 7 steps, and xfam(143k) − xfam(0) ≥ 0.2.
+- **C2.** xfam at step 0 is within 0.05 of rand:pythia410m.
+- **C3.** Spearman(step, xsize) ≥ 0.8.
+- **C4.** Sense separation emerges before translation retrieval, in both sizes. Defined as: the first step where sense ≥ 50% of its final value is ≤ the first step where lang ≥ 50% of its final value.
+- **C5** (within-family "Anna Karenina" at the end of training): xfam(410M final) > xfam(160M final).
+- **Kill:** Spearman(step, xfam) < 0.5 in either size, or xfam(143k) − xfam(0) < 0.1 in either size.
+- **Exploratory:** whether alignment rises monotonically or peaks before the end of training, and whether that happens at different times for the geometric (xfam) and functional-ish (lang, sense) measures.
