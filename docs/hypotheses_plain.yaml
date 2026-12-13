@@ -73,3 +73,6 @@ H-025:
 H-024:
   plain: If a rule says which made-up label goes with which category, can we move that 'which label sits here' information from one model's internal state into a different model and change its answer?
   evidence: 'Confirmed on held-out items: yes, 0.85 of the full effect across models (0.84 even between different families). What crosses is the label identity; the rest of the rule text carries ~0.'
+H-026:
+  plain: When models become alike during training, is that built by the internal layers while the word-embedding layer still looks like random initialisation?
+  evidence: 'Refuted on OLMo (true in Pythia): by the time OLMo is mostly alike to other models, its embedding has already changed (0.59 similarity to init). What holds in both: the early dip happens while the embedding is untouched - the internal layers scramble the inherited structure first.'

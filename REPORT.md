@@ -44,7 +44,7 @@ For passing information, **text still beats latent states** at equal size (phase
 | **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
 | **alive** | H-002 |
 | **dropped** | H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
-| **refuted** | H-003 · H-004 |
+| **refuted** | H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
 | **testing now** | — |
 
 Predictions that failed, all logged:
@@ -107,6 +107,14 @@ Predictions that failed, all logged:
 - **Diagnosis, which reverses the reading:** the map was the limit. Refit the map on same-format prompts from *other* worlds (train) instead of bank sentences, and cross-family transfer is 0.45 against self 0.47 (val). Fidelity rises from 0.35 to 0.85 and now predicts transfer (ρ = 0.83). So H-023 holds only for generic bank maps. What crosses is the answer's identity (fact transfer), which is shared across families once the map is fit on matching inputs. **H-025, confirmed on 20 held-out twins:** cross-family 0.41 against self 0.40 (ratio 1.01 [0.95, 1.08]).
 - **Contrast with H-020:** for the digested operator state, a better-fitted map did *not* help. The answer state is shared; the intermediate computation isn't.
 
+### Step 6b · The early dip (dense checkpoints)
+- **Plain words:** in the first ~64 training steps, the internal layers scramble the structure the random network had, before the word embeddings change at all. That's why models first get *less* alike. This holds in Pythia (2 sizes) and OLMo.
+- **Stages in Pythia:**
+  1. a common direction grows (steps 8–32);
+  2. the inherited geometry breaks (32–64, minimum at 64);
+  3. shared structure builds (128–1000, xfam 0.26 → 0.75) while the embedding is still at 0.92–0.97 to its random init.
+- **H-026 refuted:** the idea that convergence is built on a near-random embedding failed on OLMo. By step 10k, OLMo is 0.89 aligned and its embedding has already moved (0.59). OLMo's checkpoints jump from 300 to 10k, so the order within that gap is unknown.
+
 ### Step 6 · Convergence over training (H-019, replicated)
 
 | | init | early dip | by ~6% | end |
@@ -139,7 +147,6 @@ Predictions that failed, all logged:
 
 ## What I'd explore next
 1. **Model stitching at the digested-operator layers (H-020).** A better linear map didn't help, and the answer state transfers (H-025) while the rule computation doesn't. Is the digested state non-linear across models, or spread across positions?
-2. **The early training dip:** what is destroyed first? Probe token-identity structure across the first 1,000 steps (Pythia has dense early checkpoints).
 3. **Vision (G):** not started. It needs care and new stimuli.
 4. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
 5. **Nature vs convention** (dropped as H-016): only worth retesting with about 20+ categories per side.

@@ -1464,3 +1464,28 @@ Run `runs/p2-dip/results_dense.json`: 15 checkpoints × 2 sizes, 289 core rows.
 **Interpretation (hypothesis).** Most of the early convergence towards other model families is built by the transformer blocks on top of an almost random embedding. The embedding's own reorganisation comes later (emb0 0.90 → 0.68 between 2k and 143k), when xfam only gains a further 0.11–0.16.
 - Caveat: CKA on 289 bank words. Layer 0 is the embedding of the target token only.
 - Possible confirmatory follow-up: OLMo's step-300 dip (H-019 R4) predicts emb0 ≈ 1 there too. But OLMo has no dense early checkpoints in this set.
+
+## 2026-12-13 05:25 UTC — Pre-registration: H-026, convergence is built in the blocks on a near-unchanged embedding (held-out model family: OLMo)
+**H-026:** cross-family alignment (xfam) reaches most of its final value while the input embedding is still close to its initialisation.
+Data: the cached OLMo-2-1B checkpoints (0, 300, 10k, 30k, 100k, 300k, 1M, 1.9M). The same `p2_dip.py` measures, with OLMo's refs = qwen1.5b, smollm1.7b, pythia1.4b, as in the H-019 OLMo run. Not seen before writing this.
+- **P1.** At the earliest checkpoint where xfam ≥ 0.8 × its final value, emb0 ≥ 0.85.
+- **P2.** emb0 at step 300 (the dip) ≥ 0.99.
+- **P3.** init at step 300 < 0.95: the blocks have already moved at the dip.
+- **Kill:** P1 fails, i.e. the embedding has already reorganised (emb0 < 0.85) by the time xfam is mostly built.
+- Caveat fixed in advance: OLMo-2 uses weight decay and a different LR schedule, and its checkpoints are sparse. A pass here is held-out-family support, not a mechanism.
+
+## 2026-12-13 05:26 UTC — Result: H-026 refuted on the held-out family (OLMo)
+`runs/p2-dip/olmo_h026.json`.
+
+| step | 0 | 300 | 10k | 30k | 100k | 1.9M |
+|---|---|---|---|---|---|---|
+| xfam | 0.35 | 0.31 | 0.89 | 0.90 | 0.91 | 0.92 |
+| init | 1.00 | 0.79 | 0.43 | 0.43 | 0.43 | 0.35 |
+| emb0 | 1.00 | 1.00 | 0.59 | 0.65 | 0.72 | 0.67 |
+| aniso | 0.63 | 0.77 | 0.24 | 0.28 | 0.33 | 0.60 |
+
+- **P1 failed (kill).** xfam first reaches ≥ 0.8 × final (0.922) at step 10k, where emb0 = 0.59 < 0.85. **H-026 → refuted** as stated, for OLMo.
+- **P2 met.** emb0 = 1.00 at step 300. **P3 met.** init = 0.79 at step 300.
+- **Diagnosis: the behaviour didn't generalise, with a resolution caveat.** OLMo's checkpoints jump from step 300 to 10k (about 40B tokens, against Pythia's 2B at step 1000). Whether OLMo's xfam rose before its embedding moved, inside that gap, can't be seen. As tested, the claim fails.
+- **What does hold in both families (observation):** at the early dip, the input embedding is unchanged (emb0 = 1.00) while the blocks have moved (init 0.67–0.79) and anisotropy has spiked (0.77–0.83). The dip is a block-side event in Pythia (2 sizes) and OLMo.
+- **Observation.** Embedding drift is non-monotone in OLMo: emb0 goes 0.59 → 0.72 → 0.67, i.e. the embedding partly drifts back toward its init geometry later in training. Pythia does not show this.

@@ -182,14 +182,14 @@
  {
   "id": "H-016",
   "plain": "Models agree more about 'truths by nature' (physics, animals) than about 'truths by convention' (capitals, laws) - or the reverse. Exploratory, no direction assumed.",
-  "evidence": "Exploratory lead: models agree more about the neighbourhoods of nature concepts (0.71) than convention concepts (0.64), difference +0.07 [0.03, 0.11]. Word frequency not yet controlled.",
+  "evidence": "Dropped by its pre-registered rule: on 120 new words models again agreed a bit more about nature words (+0.04, random networks 0), but with only 6 categories per side the uncertainty interval just touched zero. The direction held twice; the test couldn't separate 'nature vs convention' from 'which categories'.",
   "statement": "Nature-tagged concepts have more cross-model neighbourhood agreement than convention-tagged ones (or the reverse).",
   "mode": "exploratory",
-  "status": "alive",
+  "status": "dropped",
   "prediction": "two-sided; report difference with CI",
   "kill": "n/a (exploratory)",
   "family": "A-structure",
-  "updated": "2026-12-12T19:57:40"
+  "updated": "2026-12-13T05:12:32"
  },
  {
   "id": "H-017",
@@ -230,14 +230,14 @@
  {
   "id": "H-020",
   "plain": "When we move a rule's internal state from one model into another, what arrives is 'which label sits here' - not the model's digested understanding of the rule.",
-  "evidence": "Supported (val, 5x5 models): single-token labels transfer ~0.9 even across families; the digested operator state (0.36-0.56 within Qwen) transfers <=0.08 to other models, even with maps fitted on sibling operator rules (H-020a). So it was not the map's fault, at least for linear maps.",
+  "evidence": "Confirmed on held-out items: the digested operator state (0.36 within Qwen) transfers only 0.06 to other models - also with operator-family maps. Not the map's fault (H-020a).",
   "statement": "Across models, transplanted rule states carry the label assignment at the label position, not the rule digested onto later tokens.",
   "mode": "investigative",
-  "status": "running",
+  "status": "confirmed_heldout",
   "prediction": "Test twins: cross-model restw transfer <=0.1 even with an operator-family-fitted map, while within-model restw in qwen1.5b/qwen3b >=0.3; a transplanted classify1 label generalises to new query items (>=0.5 of the within-source effect).",
   "kill": "Cross-model restw >=0.3 with an operator-fitted map (then the earlier null was the map's fault).",
   "family": "rules",
-  "updated": "2026-12-13T03:05:52"
+  "updated": "2026-12-13T05:24:43"
  },
  {
   "id": "H-021",
@@ -277,15 +277,15 @@
  },
  {
   "id": "H-024",
-  "plain": "",
-  "evidence": "",
+  "plain": "If a rule says which made-up label goes with which category, can we move that 'which label sits here' information from one model's internal state into a different model and change its answer?",
+  "evidence": "Confirmed on held-out items: yes, 0.85 of the full effect across models (0.84 even between different families). What crosses is the label identity; the rest of the rule text carries ~0.",
   "statement": "A rule whose label is a single token: its in-context state transplanted at the label positions changes another model's answer (label identity transfers across models).",
   "mode": "confirmatory",
-  "status": "running",
+  "status": "confirmed_heldout",
   "prediction": "Test twins, val-chosen layers: classify1 diffw cross-model median >= 0.60",
   "kill": "median < 0.30",
   "family": "D",
-  "updated": "2026-12-13T03:05:52"
+  "updated": "2026-12-13T05:24:43"
  },
  {
   "id": "H-025",
@@ -298,5 +298,17 @@
   "kill": "cross-family task T < 0.5*self T",
   "family": "E",
   "updated": "2026-12-13T05:03:40"
+ },
+ {
+  "id": "H-026",
+  "plain": "When models become alike during training, is that built by the internal layers while the word-embedding layer still looks like random initialisation?",
+  "evidence": "Refuted on OLMo (true in Pythia): by the time OLMo is mostly alike to other models, its embedding has already changed (0.59 similarity to init). What holds in both: the early dip happens while the embedding is untouched - the internal layers scramble the inherited structure first.",
+  "statement": "Cross-family alignment is mostly built by the transformer blocks while the input embedding is still near its initialisation.",
+  "mode": "confirmatory",
+  "status": "refuted",
+  "prediction": "OLMo: emb0>=0.85 at first step with xfam>=0.8*final; emb0(300)>=0.99; init(300)<0.95",
+  "kill": "emb0 < 0.85 when xfam first reaches 0.8*final",
+  "family": "F",
+  "updated": "2026-12-13T05:26:16"
  }
 ]

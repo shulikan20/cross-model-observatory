@@ -299,6 +299,18 @@
    "findings_ref": "FINDINGS 2026-12-13 04:45",
    "created": "2026-12-13T04:45:08",
    "updated": "2026-12-13T05:03:40"
+  },
+  {
+   "id": "H-026",
+   "statement": "Cross-family alignment is mostly built by the transformer blocks while the input embedding is still near its initialisation.",
+   "mode": "confirmatory",
+   "prediction": "OLMo: emb0>=0.85 at first step with xfam>=0.8*final; emb0(300)>=0.99; init(300)<0.95",
+   "kill_criterion": "emb0 < 0.85 when xfam first reaches 0.8*final",
+   "status": "refuted",
+   "family": "F",
+   "findings_ref": "FINDINGS 2026-12-13 05:25",
+   "created": "2026-12-13T05:25:36",
+   "updated": "2026-12-13T05:26:16"
   }
  ],
  "hypothesis_runs": [
@@ -390,6 +402,11 @@
   [
    "H-025",
    "p2-integration-latent-taskmap-test",
+   "evidence"
+  ],
+  [
+   "H-026",
+   "p2-dip",
    "evidence"
   ]
  ],
@@ -693,6 +710,18 @@
    "confirmed_heldout",
    "test twins, val-chosen layers: classify1 diffw cross-model median 0.85 (>=0.60) (FINDINGS 2026-12-13 05:24)",
    "2026-12-13T05:24:43"
+  ],
+  [
+   "H-026",
+   "running",
+   "created",
+   "2026-12-13T05:25:36"
+  ],
+  [
+   "H-026",
+   "refuted",
+   "OLMo: xfam reaches 0.8*final (step 10k) with emb0 0.59 < 0.85 (kill); P2/P3 met: dip with frozen embedding in both families; resolution caveat 300->10k (FINDINGS 2026-12-13 05:26)",
+   "2026-12-13T05:26:16"
   ]
  ]
 }
