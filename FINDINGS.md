@@ -2260,3 +2260,23 @@ E = 1 means B uses the patched relation as fully as when it reads the relation a
 - **What a negative would mean:**
   - if the oracle passes and P1 fails → "the representation is mappable (H-033) but the mapped vector doesn't reach what the readout uses" (similarity ≠ function);
   - if the vision source beats the floors but stays < 0.70 → a partial functional effect.
+
+## 2026-12-13 18:35 UTC — Expectations: late-state diagnosis, does the map carry the rule-dependent *difference*? (investigative, Block A)
+- **Background:** at 75% depth the operator state did not stitch across Qwen models (0.04) despite whole-state map fidelity 0.95; at 50% it did (0.28 on the same query positions).
+  - A stitch transfers the rule only if the map carries dB = B(clean) − B(flipped), the rule-dependent difference at the query positions.
+  - The difference is small next to the whole state, so 0.95 whole-state fidelity says little about it.
+- **Measure** (`experiments/p2_late_diag.py`, `configs/p2_late_diag.yaml`, no patching; Qwen 0.5B/1.5B/3B, all 6 ordered pairs, operator val twins, tested rule held out of every fit):
+  - dfid = cos(M(a_clean) − M(a_flip), dB), flattened over query positions, median over twins;
+  - sfid = whole-state fidelity on the query positions only (the 15:10 caveat).
+- **Maps:**
+  - ridge (as stitched) and ridge_rand (floor);
+  - diff_out: linear, fit on train-twin differences of other rules;
+  - diff_in: also the tested rule's train twins, an upper bound;
+  - mlp: linear + 1-hidden-layer, f 0.75 only.
+- **Readings fixed in advance:**
+  - **D1 (the map misses the difference):** ridge dfid at f 0.75 ≤ 0.2 while at f 0.5 ≥ 0.35.
+  - **D2 (non-linear rescue):** mlp dfid at f 0.75 ≥ ridge + 0.2 → follow with a patching test using the MLP map.
+  - **D3 (linear, wrong fit data):** diff_out dfid at f 0.75 ≥ 0.4 → follow with a patching test using the diff map.
+  - **D4 (rule-specific late code):** diff_in ≥ 0.4 but diff_out < 0.2.
+  - **D5 (unshared under these maps):** every map ≤ 0.2 at f 0.75, including diff_in, while dfid_selfmean (B's own val difference vs its train-mean difference for the rule) is ≥ 0.5, i.e. the difference is stereotyped inside B but not predictable from A.
+  - If ridge dfid at 0.75 is already ≥ 0.35, the map isn't the problem; then the null lies downstream ("representation changed but behaviour didn't").
