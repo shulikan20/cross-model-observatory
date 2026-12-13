@@ -1,7 +1,7 @@
 {
  "worker": "cloud",
  "host": "vm",
- "started": "2026-12-13T14:05:03+00:00",
- "heartbeat": "2026-12-13T14:25:05+00:00",
+ "started": "2026-12-13T14:01:18+00:00",
+ "heartbeat": "2026-12-13T14:41:26+00:00",
  "cmd": "python3 -m experiments.p2_compete --config configs/p2_compete.yaml"
 }
