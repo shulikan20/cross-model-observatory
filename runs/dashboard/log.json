@@ -110,5 +110,9 @@
  {
   "at": "2026-12-13T17:55:00Z",
   "text": "Competition (Block B) wrapped up for now: a model's resistance to a conflicting rule looks like a switching threshold, not pushback. Its own conflicting direction, at the same size, flips it just as well; foreign states are a weaker, partly misaligned version. Relations across modalities, redesigned (G3b): once pixel layout no longer reveals the relation, vision models trained only on images still line up with language models on the kind of spatial relation (0.86 vs 0.54-0.65 for pixels and random networks) on the explore pairs; held-out confirm pairs are running now. Latent channel (C2): 3 of 4 recipients done."
+ },
+ {
+  "at": "2026-12-13T18:45:00Z",
+  "text": "Relations across modalities confirmed on held-out object pairs (H-033): vision models trained only on images line up with language models on the kind of spatial relation (84% vs 57-62% for pixels and random networks). Latent channel (C2) finished on validation: at shallow depth, any model's mapped states hand over the missing word as well as the receiver's own states, but only ~40% as well as text, and not at all from mid depth; held-out test running. New: G4 asks whether a language model actually uses vision-mapped relations to choose its words (running on the Mac); a diagnosis of why late-depth states never cross models is queued."
  }
 ]

@@ -28,17 +28,16 @@
   question: Is the 'deep donor to shallow recipient' offset general across tasks and pairs?
   could_show: Where functional correspondence lives, beyond geometric similarity
   level: functional
-  status: partly done
-  result: Mid depth works, late depth fails; operator information sits on label and rule tokens, not the query.
+  status: diagnosis queued
+  result: 'Mid depth works, late depth fails; operator information sits on label and rule tokens, not the query. Queued: does the map carry the rule-dependent difference at late depth (linear vs MLP)?'
 - order: 5
   block: G3. Relations across modalities
   experiment: 'Spatial relations: vision vs language models (H-032, then redesigned G3b / H-033)'
   question: Do vision encoders that never read text and language models encode relations like 'above', 'inside', 'bigger' in a mutually mappable way, for object pairs never seen?
   could_show: Whether relational structure, not just objects, is shared across modalities; pixels and untrained models as floors
   level: geometric, semantic, functional
-  status: running (confirm, Mac)
-  result: 'First scenes: trained vision = raw pixels, so untestable (H-032 dropped). Redesigned scenes: explore pairs meet all 4 predictions (0.86 vs floors 0.54-0.65); role binding (which object is where)
-    does not transfer. Held-out confirm running.'
+  status: done (confirmed on held-out)
+  result: 'First scenes untestable (pixels = models; H-032 dropped). Redesigned scenes: H-033 confirmed on held-out pairs, 0.84 vs floors 0.57-0.62, CLIP 0.92; role binding does not transfer.'
 - order: 6
   block: B. Competition and resistance
   experiment: 'Conflicting rules: B learned rule X, A''s states carry conflicting Y (v1)'
@@ -69,8 +68,9 @@
   question: Can A's half be passed as internal states instead of words, and from which depth?
   could_show: Whether latent integration matches text, and whether deep states are already too entangled with the reader's own context
   level: functional, causal
-  status: running (cloud)
-  result: '3 of 4 recipients: shallow states carry the missing fact across families about as well as the recipient''s own states (~0.4 of text), specific to the right object; fades with depth.'
+  status: done (val); held-out test running
+  result: Shallow states carry the missing word across families as well as the receiver's own (~0.4 of text), object-specific; nothing from mid depth. Pre-registered probe-position variant failed (map).
+    H-034 held-out running.
 - order: 10
   block: C. Integration between models
   experiment: 'C3: rounds, persistence and loss'
@@ -95,3 +95,11 @@
   level: geometric, semantic
   status: low priority
   result: ''
+- order: 5.5
+  block: G4. Relations across modalities (function)
+  experiment: Inject vision-mapped relation vectors into language models (H-035)
+  question: Does a language model's word choice follow a relation it only 'saw' through a vision model's mapped state, for relations held out of the map?
+  could_show: Whether the shared relational structure is used, not just mappable (similarity vs function)
+  level: functional, causal
+  status: running (Mac)
+  result: Pre-registered; the oracle check passed in the smoke test.
