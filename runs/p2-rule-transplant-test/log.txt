@@ -1,0 +1,13 @@
+04:06:42 [transplant] 150 pairs; recipients ['qwen1.5b', 'qwen3b', 'qwen0.5b', 'smollm1.7b', 'olmo1b']; donors ['qwen0.5b', 'qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b']
+04:07:12 [transplant] donor pass olmo1b done
+04:07:23 [transplant] donor pass qwen0.5b done
+04:07:51 [transplant] donor pass qwen1.5b done
+04:08:42 [transplant] donor pass qwen3b done
+04:09:20 [transplant] donor pass smollm1.7b done
+04:09:56 [transplant] qwen1.5b 0/150 operator/plusk gap 2.03
+04:12:26 [transplant] qwen1.5b 10/150 operator/plusk gap 4.73
+04:15:17 [transplant] qwen1.5b 20/150 classify1/fly gap 2.07
+04:18:45 [transplant] qwen1.5b 40/150 classify1/water gap 1.13
+04:20:13 [transplant] qwen1.5b 50/150 classify1/water gap 1.99
+04:21:37 [transplant] qwen1.5b 110/150 operator/plus2 gap 4.53
+04:24:06 [transplant] qwen1.5b 120/150 operator/plus2 gap 4.03

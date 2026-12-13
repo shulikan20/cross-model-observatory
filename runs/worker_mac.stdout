@@ -1,1 +1,4 @@
 2026-12-13T00:51:24+00:00 mac: running rule-transplant-op
+2026-12-13T02:00:03+00:00 mac: rule-transplant-op -> done
+2026-12-13T02:00:03+00:00 mac: nothing runnable (0 not done)
+2026-12-13T03:06:39+00:00 mac: running rule-transplant-test
