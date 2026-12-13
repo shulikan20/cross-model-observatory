@@ -2160,3 +2160,22 @@ Operator, cross-model, medians (E = 1 B keeps its rule, 0 B switched; damaged ce
   - A foreign model's mapped state is a *weaker and partly misaligned* version of the recipient's own: per unit norm it switches B less.
   - Nothing pushes back: no condition gives E > 1.
   - "Resistance" here = a switching threshold plus signal loss in translation, not opposition. (Hypothesis; confirming it on test rules would need new rules, since the 3 operator rules are all in val.)
+
+## 2026-12-13 17:44 UTC — G3b OBSERVATION (explore pairs) scored against the G3b expectations; confirm run next, one look, same code
+| measure (explore; image-only = dinov2s, vit-sup, CLS+mean) | image-only | CLIP | vit-rand | pixels / rgb | criterion |
+|---|---|---|---|---|---|
+| S layout-type 4-way | 0.71 | 0.81 | 0.40 | 0.29 / 0.38 | B1: ≥ 0.53 and ≥ 0.50 → **met** |
+| S contact vs gap | 0.92 | 0.96 | 0.50 | 0.49 / 0.57 | — |
+| F cross-type 2v2 vision→LM | **0.86** | 0.91 | 0.65 | 0.54 / 0.59 | B2: ≥ 0.75, ≥ 0.69, ≥ 0.75; rand-LM target 0.68 (+0.10 → 0.78) → **met** |
+| F contact 2v2 vision→LM | 0.84 | 0.94 | 0.48 | 0.48 / 0.53 | B3: ≥ 0.70 and ≥ 0.63 → **met** |
+| F antonym 2v2 (role binding) | 0.48 | 0.51 | 0.49 | 0.50 | B4: ≤ 0.60 everywhere → **met** (null as expected) |
+
+- LM→vision is weaker but ordered the same way (image-only 0.59–0.69, CLIP 0.73–0.77, floors 0.50–0.56).
+- **Observation:** once layout stops being a pixel feature, vision encoders trained only on images still carry the *kind* of spatial relation (gap above, resting on, side by side, bigger) linearly, for unseen objects. It is organised so that a map fit on 6 relations places the 2 held-out relations correctly in language-model space 86% of the time. Floors stay at 0.54–0.65.
+- CLIP, which saw text, is higher on every measure (0.91 vs 0.86 cross-type).
+- Role binding (which object is where) does not transfer for any source.
+- What H-033 does NOT show:
+  - that the vision models *use* this structure (no intervention);
+  - that the shared part is more than "kind of layout" (the cross-type pairs are layout kinds);
+  - anything about causal relations.
+- Confirm pairs: `python3 -m experiments.p2_relations analyse --v2 --split confirm`, same code, run once.
