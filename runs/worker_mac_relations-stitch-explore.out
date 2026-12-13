@@ -107,3 +107,54 @@
 21:13:42 [g4] smollm1.7b pair pencil|scissors done
 21:14:10 [g4] smollm1.7b pair scissors|cactus done
 21:14:38 [g4] smollm1.7b pair scissors|fish done
+21:15:06 [g4] smollm1.7b pair scissors|frog done
+21:15:35 [g4] smollm1.7b pair scissors|gift done
+21:16:03 [g4] smollm1.7b pair scissors|mushroom done
+21:16:31 [g4] smollm1.7b pair scissors|pencil done
+21:16:31 [g4] smollm1.7b done: oracle 0.98 text 1.00 dinov2s|mean@1 0.81 vit-sup|mean@1 0.79 clip-vis|mean@1 0.83 vit-rand|mean@1 0.62 pixels-rgb@1 0.57 randdir@1 0.51
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:03<11:51,  4.00s/it]Loading weights:  38%|███▊      | 68/179 [00:04<00:04, 23.31it/s]Loading weights:  59%|█████▉    | 106/179 [00:05<00:02, 25.67it/s]Loading weights:  72%|███████▏  | 128/179 [00:06<00:01, 27.04it/s]Loading weights:  80%|███████▉  | 143/179 [00:06<00:01, 28.64it/s]Loading weights:  86%|████████▌ | 154/179 [00:07<00:00, 25.30it/s]Loading weights:  91%|█████████ | 162/179 [00:07<00:00, 28.21it/s]Loading weights:  95%|█████████▍| 170/179 [00:07<00:00, 29.31it/s]Loading weights: 100%|██████████| 179/179 [00:07<00:00, 23.76it/s]
+21:17:30 [g4] olmo1b oracle fit f=0.25 (layer 4): {'all': 0.7258928571428571, 'cross': 0.73125, 'antonym': 0.69375, 'contact': 0.8375}
+21:18:08 [g4] olmo1b oracle fit f=0.5 (layer 8): {'all': 0.9866071428571429, 'cross': 0.996875, 'antonym': 0.925, 'contact': 1.0}
+21:18:46 [g4] olmo1b oracle fit f=0.75 (layer 12): {'all': 0.9339285714285714, 'cross': 0.9697916666666667, 'antonym': 0.71875, 'contact': 0.95}
+21:19:33 [g4] olmo1b pair backpack|cup done
+21:19:56 [g4] olmo1b pair backpack|fish done
+21:20:19 [g4] olmo1b pair backpack|leaf done
+21:20:42 [g4] olmo1b pair bread|cup done
+21:21:05 [g4] olmo1b pair bread|fish done
+21:21:28 [g4] olmo1b pair bread|gift done
+21:21:51 [g4] olmo1b pair bread|mushroom done
+21:22:13 [g4] olmo1b pair bread|scissors done
+21:22:38 [g4] olmo1b pair cactus|bread done
+21:23:03 [g4] olmo1b pair cactus|fish done
+21:23:27 [g4] olmo1b pair cactus|leaf done
+21:23:52 [g4] olmo1b pair cat|cactus done
+21:24:15 [g4] olmo1b pair cat|pencil done
+21:24:38 [g4] olmo1b pair cup|bread done
+21:25:03 [g4] olmo1b pair cup|cactus done
+21:25:25 [g4] olmo1b pair cup|cat done
+21:25:47 [g4] olmo1b pair cup|fish done
+21:26:10 [g4] olmo1b pair cup|gift done
+21:26:32 [g4] olmo1b pair cup|pencil done
+21:26:54 [g4] olmo1b pair fish|leaf done
+21:27:17 [g4] olmo1b pair frog|gift done
+21:27:39 [g4] olmo1b pair frog|pencil done
+21:28:01 [g4] olmo1b pair frog|scissors done
+21:28:24 [g4] olmo1b pair gift|backpack done
+21:28:46 [g4] olmo1b pair gift|fish done
+21:29:08 [g4] olmo1b pair gift|scissors done
+21:29:31 [g4] olmo1b pair leaf|frog done
+21:29:53 [g4] olmo1b pair leaf|gift done
+21:30:15 [g4] olmo1b pair leaf|mushroom done
+21:30:38 [g4] olmo1b pair leaf|pencil done
+21:31:00 [g4] olmo1b pair pencil|backpack done
+21:31:22 [g4] olmo1b pair pencil|frog done
+21:31:45 [g4] olmo1b pair pencil|gift done
+21:32:07 [g4] olmo1b pair pencil|scissors done
+21:32:31 [g4] olmo1b pair scissors|cactus done
+21:32:53 [g4] olmo1b pair scissors|fish done
+21:33:15 [g4] olmo1b pair scissors|frog done
+21:33:38 [g4] olmo1b pair scissors|gift done
+21:34:00 [g4] olmo1b pair scissors|mushroom done
+21:34:22 [g4] olmo1b pair scissors|pencil done
+21:34:22 [g4] olmo1b done: oracle 1.00 text 1.00 dinov2s|mean@1 0.85 vit-sup|mean@1 0.80 clip-vis|mean@1 0.88 vit-rand|mean@1 0.68 pixels-rgb@1 0.60 randdir@1 0.51
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 5077.62it/s]
