@@ -1,211 +1,208 @@
 H-001:
-  plain: If you take the internal 'this is about Paris' state from one model and rotate
-    it into another model's coordinates, the second model can use it to answer questions
-    about Paris.
-  evidence: 'Replicated in phase 1 across 12 model pairs: transfer works about as
-    well as the model using its own state, with controls near zero.'
+  plain: If you take the internal 'this is about Paris' state from one model and rotate it into
+    another model's coordinates, the second model can use it to answer questions about Paris.
+  evidence: 'Replicated in phase 1 across 12 model pairs: transfer works about as well as the
+    model using its own state, with controls near zero.'
 H-002:
-  plain: For small models (1-3B) this works almost as well as using the model's own
-    state, and needs only a small number of directions - more so than in the original
-    paper's larger models.
-  evidence: 'Transfer/self ratio ~0.95 and 128 dimensions keep 89%. Still open: the
-    ''because'' part is not yet tested.'
+  plain: For small models (1-3B) this works almost as well as using the model's own state, and
+    needs only a small number of directions - more so than in the original paper's larger models.
+  evidence: 'Transfer/self ratio ~0.95 and 128 dimensions keep 89%. Still open: the ''because''
+    part is not yet tested.'
 H-003:
-  plain: The part of model B's state that model A cannot predict is where B's own
-    mistakes come from.
-  evidence: 'Refuted: that leftover part predicts B''s errors worse than the shared
-    part in 12/12 pairs.'
+  plain: The part of model B's state that model A cannot predict is where B's own mistakes come
+    from.
+  evidence: 'Refuted: that leftover part predicts B''s errors worse than the shared part in
+    12/12 pairs.'
 H-004:
-  plain: Averaging several donor models' states gives a better 'second opinion' than
-    the single best donor.
+  plain: Averaging several donor models' states gives a better 'second opinion' than the single
+    best donor.
   evidence: 'Refuted: pooled states are not better than the best single donor.'
 H-005:
-  plain: To get a reliable answer from several models, letting them vote in plain
-    text works better than merging their internal states.
-  evidence: 'Supported: text voting 46% vs pooled states 40-43%; text disagreement
-    also flags errors better.'
+  plain: To get a reliable answer from several models, letting them vote in plain text works
+    better than merging their internal states.
+  evidence: 'Supported: text voting 46% vs pooled states 40-43%; text disagreement also flags
+    errors better.'
 H-006:
-  plain: A small 'what comes next' readout trained on one model still works on its
-    sibling model after a rotation.
+  plain: A small 'what comes next' readout trained on one model still works on its sibling model
+    after a rotation.
   evidence: 'Confirmed on held-out data: retention >= 0.70 within the Qwen family.'
 H-007:
-  plain: When a donor model's state is transplanted, it carries the donor's knowledge
-    about the subject - not just 'which subject this is'.
-  evidence: 'Confirmed on held-out test facts: on facts the recipient doesn''t know
-    at all, recall rises from 8% to 30% (9/12 pairs clearly above zero).'
+  plain: When a donor model's state is transplanted, it carries the donor's knowledge about
+    the subject - not just 'which subject this is'.
+  evidence: 'Confirmed on held-out test facts: on facts the recipient doesn''t know at all,
+    recall rises from 8% to 30% (9/12 pairs clearly above zero).'
 H-008:
-  plain: Where a transplant from another model beat the model's own state, the reason
-    is the depth the state came from, not the other model.
-  evidence: 'Supported: the recipient''s own deep state matches or beats the transplant
-    in all 4 such pairs.'
+  plain: Where a transplant from another model beat the model's own state, the reason is the
+    depth the state came from, not the other model.
+  evidence: 'Supported: the recipient''s own deep state matches or beats the transplant in all
+    4 such pairs.'
 H-009:
-  plain: A fact you tell the model in the prompt ('In this story, Paris is in Spain')
-    is not stored in the 'Paris' token's state.
-  evidence: 'Supported: such facts don''t transfer through that state (difference
-    ~0.01).'
+  plain: A fact you tell the model in the prompt ('In this story, Paris is in Spain') is not
+    stored in the 'Paris' token's state.
+  evidence: 'Supported: such facts don''t transfer through that state (difference ~0.01).'
 H-010:
   plain: To pass a discrete fact to another model, a short text hint beats any transplanted
     internal state.
-  evidence: 'Supported: 1-token hint 74-85% vs internal state at equal size 12-20%
-    (control level).'
+  evidence: 'Supported: 1-token hint 74-85% vs internal state at equal size 12-20% (control
+    level).'
 H-011:
-  plain: 'Puzzle: a linear map from model A''s states to B''s fits badly (R^2 ~ 0),
-    yet transfers work. Proposed answer: the recipient only reads a few directions,
-    and those few align well.'
-  evidence: 'Supported: about 128 of ~2,000 directions carry 70-75% of recall, and
-    the two models align well there (R2 0.5-0.7) though not overall. But these are
-    simply the directions where states vary most, not special ''readout'' directions.'
+  plain: 'Puzzle: a linear map from model A''s states to B''s fits badly (R^2 ~ 0), yet transfers
+    work. Proposed answer: the recipient only reads a few directions, and those few align well.'
+  evidence: 'Supported: about 128 of ~2,000 directions carry 70-75% of recall, and the two models
+    align well there (R2 0.5-0.7) though not overall. But these are simply the directions where
+    states vary most, not special ''readout'' directions.'
 H-012:
-  plain: Measures of 'how similar are these two layers' (CKA, RSA, neighbours) predict
-    which layer pairs transfer well - but don't pick the best pair.
-  evidence: Supported. Across 12 model pairs, layers that look alike also tend to
-    transfer well (rank correlation 0.55-0.62), but the most similar layer pair is
-    never the best one for transfer (12/12).
+  plain: Measures of 'how similar are these two layers' (CKA, RSA, neighbours) predict which
+    layer pairs transfer well - but don't pick the best pair.
+  evidence: Supported. Across 12 model pairs, layers that look alike also tend to transfer well
+    (rank correlation 0.55-0.62), but the most similar layer pair is never the best one for
+    transfer (12/12).
 H-013:
-  plain: Geometrically, layers match at the same relative depth; the 'deep donor into
-    shallow recipient' pattern seen in phase 1 is about function, not shape.
-  evidence: Confirmed on held-out. By geometry, layer k of one model matches the same
-    relative depth in another (offset 0.09). The 'deeper donor works better' effect
-    from phase 1 is about function, not geometry.
+  plain: Geometrically, layers match at the same relative depth; the 'deep donor into shallow
+    recipient' pattern seen in phase 1 is about function, not shape.
+  evidence: Confirmed on held-out. By geometry, layer k of one model matches the same relative
+    depth in another (offset 0.09). The 'deeper donor works better' effect from phase 1 is about
+    function, not geometry.
 H-014:
-  plain: Somewhere in the middle layers, a word sits closer to its translations (German,
-    French, Ukrainian, Russian) than to other words - in every real model.
-  evidence: Supported. All trained models >=1B find a word's German/French translation
-    among 116 concepts with 82-100% accuracy in middle layers; Ukrainian/Russian lower;
-    random models ~chance (one narrow miss from French cognates).
+  plain: Somewhere in the middle layers, a word sits closer to its translations (German, French,
+    Ukrainian, Russian) than to other words - in every real model.
+  evidence: Supported. All trained models >=1B find a word's German/French translation among
+    116 concepts with 82-100% accuracy in middle layers; Ukrainian/Russian lower; random models
+    ~chance (one narrow miss from French cognates).
 H-015:
-  plain: Middle layers separate the meanings of an ambiguous word ('bank' of a river
-    vs a money bank).
-  evidence: Supported. Trained models separate the senses of an ambiguous word strongly
-    (margin 0.43-0.65), but in late layers rather than middle ones. Random models
-    show nothing (slightly negative).
+  plain: Middle layers separate the meanings of an ambiguous word ('bank' of a river vs a money
+    bank).
+  evidence: Supported. Trained models separate the senses of an ambiguous word strongly (margin
+    0.43-0.65), but in late layers rather than middle ones. Random models show nothing (slightly
+    negative).
 H-016:
-  plain: Models agree more about 'truths by nature' (physics, animals) than about
-    'truths by convention' (capitals, laws) - or the reverse. Exploratory, no direction
-    assumed.
-  evidence: 'Dropped by its pre-registered rule: on 120 new words models again agreed
-    a bit more about nature words (+0.04, random networks 0), but with only 6 categories
-    per side the uncertainty interval just touched zero. The direction held twice;
-    the test couldn''t separate ''nature vs convention'' from ''which categories''.'
+  plain: Models agree more about 'truths by nature' (physics, animals) than about 'truths by
+    convention' (capitals, laws) - or the reverse. Exploratory, no direction assumed.
+  evidence: 'Dropped by its pre-registered rule: on 120 new words models again agreed a bit
+    more about nature words (+0.04, random networks 0), but with only 6 categories per side
+    the uncertainty interval just touched zero. The direction held twice; the test couldn''t
+    separate ''nature vs convention'' from ''which categories''.'
 H-017:
-  plain: When given a made-up rule like 'flying animals are called blick', the model
-    doesn't digest it into a summary; it looks the label up at answer time. A made-up
-    arithmetic rule is partly digested.
-  evidence: 'Supported in all 5 models: for classification rules the answer reads
-    the label words directly at the very end (~90% depth); nothing is stored on the
-    other rule words. A made-up arithmetic operator is the exception: Qwen partly
-    re-encodes it on the following words.'
+  plain: When given a made-up rule like 'flying animals are called blick', the model doesn't
+    digest it into a summary; it looks the label up at answer time. A made-up arithmetic rule
+    is partly digested.
+  evidence: 'Supported in all 5 models: for classification rules the answer reads the label
+    words directly at the very end (~90% depth); nothing is stored on the other rule words.
+    A made-up arithmetic operator is the exception: Qwen partly re-encodes it on the following
+    words.'
 H-018:
-  plain: When a prompt gives a rule ('everything that eats X glows') and an entity,
-    models mostly just link the entity with 'glows' whether or not the rule actually
-    applies to it. Bigger models do a bit more real rule application.
-  evidence: 'Train/val, 5 models: the ''rule doesn''t apply'' case still gets 76-86%
-    of the effect. The extra effect when the rule really applies grows with Qwen size
-    (0.64, 1.14, 1.84). Held-out test (10 unseen worlds, run once): all 4 predictions
-    met - H-018 confirmed on held-out. Caveat: few worlds; the size trend is from
-    3 Qwen sizes.'
+  plain: When a prompt gives a rule ('everything that eats X glows') and an entity, models mostly
+    just link the entity with 'glows' whether or not the rule actually applies to it. Bigger
+    models do a bit more real rule application.
+  evidence: 'Train/val, 5 models: the ''rule doesn''t apply'' case still gets 76-86% of the
+    effect. The extra effect when the rule really applies grows with Qwen size (0.64, 1.14,
+    1.84). Held-out test (10 unseen worlds, run once): all 4 predictions met - H-018 confirmed
+    on held-out. Caveat: few worlds; the size trend is from 3 Qwen sizes.'
 H-019:
-  plain: Language models from different teams start out unrelated and become more
-    alike as they train. We check this on saved training snapshots of Pythia.
-  evidence: Replicated on two independent training runs (Pythia and OLMo). Similarity
-    to other models goes from ~0.33 (same as random) to ~0.90; most of it is reached
-    in the first 1-6% of training. Translation keeps improving long after the geometry
-    stops changing. Both runs show an odd early dip below the random start.
+  plain: Language models from different teams start out unrelated and become more alike as they
+    train. We check this on saved training snapshots of Pythia.
+  evidence: Replicated on two independent training runs (Pythia and OLMo). Similarity to other
+    models goes from ~0.33 (same as random) to ~0.90; most of it is reached in the first 1-6%
+    of training. Translation keeps improving long after the geometry stops changing. Both runs
+    show an odd early dip below the random start.
 H-020:
-  plain: When we move a rule's internal state from one model into another, what arrives
-    is 'which label sits here' - not the model's digested understanding of the rule.
-  evidence: 'Confirmed on held-out items: the digested operator state (0.36 within
-    Qwen) transfers only 0.06 to other models - also with operator-family maps. Not
-    the map''s fault (H-020a). UPDATE: the ''does not cross'' part is now in doubt
-    - the maps used lacked arithmetic text (see H-029).'
+  plain: When we move a rule's internal state from one model into another, what arrives is 'which
+    label sits here' - not the model's digested understanding of the rule.
+  evidence: 'Confirmed on held-out items: the digested operator state (0.36 within Qwen) transfers
+    only 0.06 to other models - also with operator-family maps. Not the map''s fault (H-020a).
+    UPDATE: the ''does not cross'' part is now in doubt - the maps used lacked arithmetic text
+    (see H-029).'
 H-021:
-  plain: Do models 'know' how pleasant, how exciting and how powerful a word feels,
-    the way people rate it? And do different models organise such words alike?
-  evidence: 'Confirmed on held-out words: every trained model carries how pleasant
-    a word is (probe 0.69-0.77; random ~0), dominance too, arousal weakest (my predicted
-    order failed there). But models agree with each other about these words far more
-    (0.74-0.85) than the 3-D human affect space explains (0.13).'
+  plain: Do models 'know' how pleasant, how exciting and how powerful a word feels, the way
+    people rate it? And do different models organise such words alike?
+  evidence: 'Confirmed on held-out words: every trained model carries how pleasant a word is
+    (probe 0.69-0.77; random ~0), dominance too, arousal weakest (my predicted order failed
+    there). But models agree with each other about these words far more (0.74-0.85) than the
+    3-D human affect space explains (0.13).'
 H-022:
-  plain: When one model tells another something in words, what matters is what the
-    message says - not whether it came from the same model, the same family or a different
-    one.
-  evidence: 'Confirmed on unseen worlds: with a message that states the fact, B moves
-    ~0.44-0.52 of the way whether the sender is the same model, the same family or
-    another family; without it, almost nothing. Text channel only - a latent channel
-    is the next test.'
+  plain: When one model tells another something in words, what matters is what the message says
+    - not whether it came from the same model, the same family or a different one.
+  evidence: 'Confirmed on unseen worlds: with a message that states the fact, B moves ~0.44-0.52
+    of the way whether the sender is the same model, the same family or another family; without
+    it, almost nothing. Text channel only - a latent channel is the next test.'
 H-023:
-  plain: When one model's internal state (not its words) is translated into another
-    model, does it carry the message as well as the model's own state would? Text
-    didn't care who the sender was (H-022); this asks whether the latent channel does.
-  evidence: 'Confirmed on held-out, but only for generic maps: with maps fitted on
-    general sentences, another model''s state moved B ~0.10 vs its own 0.40. The diagnosis
-    (H-025) showed this was the map''s fault, not the models''.'
+  plain: When one model's internal state (not its words) is translated into another model, does
+    it carry the message as well as the model's own state would? Text didn't care who the sender
+    was (H-022); this asks whether the latent channel does.
+  evidence: 'Confirmed on held-out, but only for generic maps: with maps fitted on general sentences,
+    another model''s state moved B ~0.10 vs its own 0.40. The diagnosis (H-025) showed this
+    was the map''s fault, not the models''.'
 H-025:
-  plain: If we translate model A's internal state using a map learned from the same
-    kind of prompts (about other worlds), does B take it up as well as its own state
-    - even across model families?
-  evidence: 'Confirmed on held-out worlds: yes. Cross-family 0.41 vs B''s own state
-    0.40 (ratio 1.01). The same states with generic maps gave only 0.09. What crosses
-    is the answer itself; a digested rule did not cross even with better maps (H-020).'
+  plain: If we translate model A's internal state using a map learned from the same kind of
+    prompts (about other worlds), does B take it up as well as its own state - even across model
+    families?
+  evidence: 'Confirmed on held-out worlds: yes. Cross-family 0.41 vs B''s own state 0.40 (ratio
+    1.01). The same states with generic maps gave only 0.09. What crosses is the answer itself;
+    a digested rule did not cross even with better maps (H-020).'
 H-024:
-  plain: If a rule says which made-up label goes with which category, can we move
-    that 'which label sits here' information from one model's internal state into
-    a different model and change its answer?
-  evidence: 'Confirmed on held-out items: yes, 0.85 of the full effect across models
-    (0.84 even between different families). What crosses is the label identity; the
-    rest of the rule text carries ~0.'
+  plain: If a rule says which made-up label goes with which category, can we move that 'which
+    label sits here' information from one model's internal state into a different model and
+    change its answer?
+  evidence: 'Confirmed on held-out items: yes, 0.85 of the full effect across models (0.84 even
+    between different families). What crosses is the label identity; the rest of the rule text
+    carries ~0.'
 H-026:
-  plain: When models become alike during training, is that built by the internal layers
-    while the word-embedding layer still looks like random initialisation?
-  evidence: 'Refuted on OLMo (true in Pythia): by the time OLMo is mostly alike to
-    other models, its embedding has already changed (0.59 similarity to init). What
-    holds in both: the early dip happens while the embedding is untouched - the internal
-    layers scramble the inherited structure first.'
+  plain: When models become alike during training, is that built by the internal layers while
+    the word-embedding layer still looks like random initialisation?
+  evidence: 'Refuted on OLMo (true in Pythia): by the time OLMo is mostly alike to other models,
+    its embedding has already changed (0.59 similarity to init). What holds in both: the early
+    dip happens while the embedding is untouched - the internal layers scramble the inherited
+    structure first.'
 H-027:
-  plain: Do vision models that never saw any text (trained on images only) arrange
-    object classes - which animals, plants, vehicles are similar to which - the same
-    way language models arrange the words for them?
-  evidence: 'Confirmed on 40 held-out CIFAR-100 classes: yes, clearly (0.30-0.43 even
-    after removing what a random vision network gets from raw image statistics; random
-    language model ~0). CLIP, which did see text, is a bit higher. Only everyday objects
-    tested - no flags, banknotes or other institutional things yet.'
+  plain: Do vision models that never saw any text (trained on images only) arrange object classes
+    - which animals, plants, vehicles are similar to which - the same way language models arrange
+    the words for them?
+  evidence: 'Confirmed on 40 held-out CIFAR-100 classes: yes, clearly (0.30-0.43 even after
+    removing what a random vision network gets from raw image statistics; random language model
+    ~0). CLIP, which did see text, is a bit higher. Only everyday objects tested - no flags,
+    banknotes or other institutional things yet.'
 H-028:
-  plain: For things whose look is a human convention - country flags - do image-only
-    vision models still arrange them like language models arrange the country names?
-    Or only models that learned from text (CLIP)?
-  evidence: 'Confirmed on 114 held-out countries: image-only models barely (0.08,
-    vs 0.34 for everyday objects); CLIP, which saw flags next to their names, 0.21.
-    Objects are partly ''shared by nature''; flags need the convention. Different
-    stimulus sets, so this is suggestive, not a controlled test of nature vs convention.'
+  plain: For things whose look is a human convention - country flags - do image-only vision
+    models still arrange them like language models arrange the country names? Or only models
+    that learned from text (CLIP)?
+  evidence: 'Confirmed on 114 held-out countries: image-only models barely (0.08, vs 0.34 for
+    everyday objects); CLIP, which saw flags next to their names, 0.21. Objects are partly ''shared
+    by nature''; flags need the convention. Different stimulus sets, so this is suggestive,
+    not a controlled test of nature vs convention.'
 H-029:
-  plain: When one Qwen model has 'digested' a made-up arithmetic rule, can its internal
-    states be pasted into a different-size Qwen model and still work - if the translation
-    between the two models is good enough on arithmetic text?
-  evidence: 'Confirmed on held-out prompts: with a translation map that saw arithmetic
-    text (accuracy 0.95), pasting one Qwen model''s mid-depth states into another
-    works (0.50 of the full effect); the part of the rule the model had already processed
-    crosses at 0.25 (about half the within-model value). At 75% depth nothing pasted
-    wholesale works, for any rule type - and the operator''s late answer-forming state
-    does not cross (0.03) even though label-rule tokens still do (0.54). Only within
-    the Qwen family so far.'
+  plain: When one Qwen model has 'digested' a made-up arithmetic rule, can its internal states
+    be pasted into a different-size Qwen model and still work - if the translation between the
+    two models is good enough on arithmetic text?
+  evidence: 'Confirmed on held-out prompts: with a translation map that saw arithmetic text
+    (accuracy 0.95), pasting one Qwen model''s mid-depth states into another works (0.50 of
+    the full effect); the part of the rule the model had already processed crosses at 0.25 (about
+    half the within-model value). At 75% depth nothing pasted wholesale works, for any rule
+    type - and the operator''s late answer-forming state does not cross (0.03) even though label-rule
+    tokens still do (0.54). Only within the Qwen family so far.'
 H-030:
-  plain: The arithmetic-rule state crosses between Qwen models of different sizes
-    (H-029). Does it also cross into models from other families (SmolLM, OLMo), which
-    were trained by different people on different data?
-  evidence: 'Inconclusive. The transplant method (which patches one position per word)
-    failed its own sanity check: it did not reproduce the Qwen-to-Qwen transfer that
-    stitching showed (0.07 vs needed 0.15). So it can''t answer the family question.
-    Suspected cause: Qwen writes '' 1'' as a bare space token plus ''1'', and the
-    method never touches the space token.'
+  plain: The arithmetic-rule state crosses between Qwen models of different sizes (H-029). Does
+    it also cross into models from other families (SmolLM, OLMo), which were trained by different
+    people on different data?
+  evidence: 'Inconclusive. The transplant method (which patches one position per word) failed
+    its own sanity check: it did not reproduce the Qwen-to-Qwen transfer that stitching showed
+    (0.07 vs needed 0.15). So it can''t answer the family question. Suspected cause: Qwen writes
+    '' 1'' as a bare space token plus ''1'', and the method never touches the space token.'
 H-031:
-  plain: Second try at the family question. Instead of ADDING the other model's rule
-    signal on top of what the recipient already read (which the recipient resists),
-    REPLACE the recipient's states at the rule positions with the translated states.
-    Does the arithmetic rule then cross into SmolLM and OLMo?
-  evidence: 'Confirmed on held-out prompts: the part of the arithmetic rule a model
-    has already processed can be moved into a model from a different family (Qwen
-    <-> SmolLM <-> OLMo) and still works - about 60% as well as between Qwen models.
-    Models take it up just as readily from other families as from their own. It works
-    when the foreign states REPLACE the recipient''s; added on top of the recipient''s
-    own reading it barely moves it. (I loosened the success threshold after the first
-    look, and said so; the held-out data were new.)'
+  plain: Second try at the family question. Instead of ADDING the other model's rule signal
+    on top of what the recipient already read (which the recipient resists), REPLACE the recipient's
+    states at the rule positions with the translated states. Does the arithmetic rule then cross
+    into SmolLM and OLMo?
+  evidence: 'Confirmed on held-out prompts: the part of the arithmetic rule a model has already
+    processed can be moved into a model from a different family (Qwen <-> SmolLM <-> OLMo) and
+    still works - about 60% as well as between Qwen models. Models take it up just as readily
+    from other families as from their own. It works when the foreign states REPLACE the recipient''s;
+    added on top of the recipient''s own reading it barely moves it. (I loosened the success
+    threshold after the first look, and said so; the held-out data were new.)'
+H-032:
+  plain: Vision models that never read text and language models organise spatial relations (above,
+    inside, bigger) in a way that can be mapped from one to the other, for object pairs never
+    seen.
+  evidence: 'Dropped as untestable with the current scenes: trained vision encoders did no better
+    than raw pixels on every measure, and a random vision network came close. The scenes (two
+    icons on a blank canvas) make the relation a matter of pixel layout. Not refuted; needs
+    a redesign.'

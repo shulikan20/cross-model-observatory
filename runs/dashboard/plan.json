@@ -57,7 +57,7 @@
   "could_show": "Weak signal vs incompatible signal vs active opposition",
   "level": "causal",
   "status": "done (validation)",
-  "result": "Foreign states switch label rules easily; for operators they partly win. Pattern fits a weak or misaligned signal; no evidence yet of a model actively opposing."
+  "result": "Foreign states switch label rules completely and take over most of an operator rule (B keeps about a fifth). The remainder tracks misalignment; no evidence yet of a model actively opposing."
  },
  {
   "order": 7,
@@ -72,15 +72,35 @@
  {
   "order": 8,
   "block": "C. Integration between models",
-  "experiment": "Two models, split information, five channels (text, structured, latent, alternating, rounds)",
-  "question": "Does combining two models give something neither had, and what is lost?",
-  "could_show": "Emergence under strict criteria, compared fairly with plain text exchange",
+  "experiment": "C1: complementary halves through plain channels (text, text-first, structured record, A's own summary)",
+  "question": "When A holds a relation and B the rule, how well does each channel let B combine them?",
+  "could_show": "The fair baseline any latent channel must beat; where information is lost",
+  "level": "functional",
+  "status": "done (exploratory)",
+  "result": "Text relay works about as well as reading everything (0.65 to 1.6); a structured record carries much less (0.2 to 0.76); A's summaries lose content at the sender."
+ },
+ {
+  "order": 9,
+  "block": "C. Integration between models",
+  "experiment": "C2: the same halves through a latent channel, across depths",
+  "question": "Can A's half be passed as internal states instead of words, and from which depth?",
+  "could_show": "Whether latent integration matches text, and whether deep states are already too entangled with the reader's own context",
   "level": "functional, causal",
+  "status": "running (cloud)",
+  "result": "Smoke test: mid-depth states computed without the rule don't stand in even within a model; shallow depths added."
+ },
+ {
+  "order": 10,
+  "block": "C. Integration between models",
+  "experiment": "C3: rounds, persistence and loss",
+  "question": "Does B keep using A's information once the channel is removed, and does B's own rule survive?",
+  "could_show": "Emergence criteria 4 and 5; overwrite vs preservation",
+  "level": "causal",
   "status": "planned",
   "result": ""
  },
  {
-  "order": 9,
+  "order": 11,
   "block": "D. Convergence over training and scale",
   "experiment": "Pythia/OLMo checkpoints and model sizes",
   "question": "Does functional transfer appear as models become geometrically more alike?",
@@ -90,7 +110,7 @@
   "result": ""
  },
  {
-  "order": 10,
+  "order": 12,
   "block": "E. Experience words",
   "experiment": "Emotion-word geometry vs human ratings",
   "question": "Do models arrange emotion words like people rate them?",

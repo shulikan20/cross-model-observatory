@@ -125,6 +125,12 @@ def main():
                         u = rng.standard_normal(dA.shape); u *= (na / np.linalg.norm(u, axis=1))[:, None]
                         v = Bc.copy(); v[R] += u; rec(c, "rnd_a1", margin(p["ic"], lb, R, v, pr))
                         c["coef"] = float(np.median(coef))
+                        if cfg.get("v3"):  # dose / subspace follow-up (FINDINGS 2026-12-13, competition v3)
+                            v = Bc.copy(); v[R] += dB * (na / (nb + 1e-12))[:, None]; rec(c, "add_ownN", margin(p["ic"], lb, R, v, pr))
+                            for kx in (2, 4):
+                                v = Bc.copy(); v[R] += kx * coef[:, None] * dB; rec(c, f"add_proj_x{kx}", margin(p["ic"], lb, R, v, pr))
+                            v = Bc.copy(); v[R] += 0.5 * dA; rec(c, "add_conf_h", margin(p["ic"], lb, R, v, pr))
+                            v = Bc.copy(); v[R] += 2 * (dA - coef[:, None] * dB); rec(c, "add_orth_x2", margin(p["ic"], lb, R, v, pr))
                         row["cells"][f"{A}|{f}"] = c
                         continue
                     v = Bc.copy(); v[p["diff"]] = mAf[p["diff"]]
