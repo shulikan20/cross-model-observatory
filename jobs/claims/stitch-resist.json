@@ -2,6 +2,6 @@
  "worker": "cloud",
  "host": "vm",
  "started": "2026-12-13T13:25:07+00:00",
- "heartbeat": "2026-12-13T13:25:07+00:00",
+ "heartbeat": "2026-12-13T13:45:08+00:00",
  "cmd": "python3 -m experiments.p2_stitch --config configs/p2_stitch_resist.yaml"
 }
