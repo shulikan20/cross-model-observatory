@@ -1,0 +1,15 @@
+name: p2-mid-patch
+date: 2026-12-13
+mode: investigative      # generality of H-037 at mid depth (positions from the differing rule token); FINDINGS 2026-12-13
+seed: 0
+splits: [val]
+rules: [operator/plusk, operator/plus2, operator/times1]
+max_pairs_per_rule: 12
+fit_rules: [operator/plusk, operator/plus2, operator/times1, classify1/euro, classify1/eurocap, classify1/fly, classify1/metal, classify1/water]
+max_train_pairs_per_rule: 30
+fracs: [0.5]
+ridge: 0.1
+models: [qwen0.5b, qwen1.5b, qwen3b]
+min_gap: 1.0
+alphas: [1, 2]
+positions: from_diff

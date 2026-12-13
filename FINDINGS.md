@@ -2430,3 +2430,14 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **X1 (crosses families):** cross-family diff_out ×2 ≥ 0.5 and ≥ rand ×2 + 0.3, median over cross-family pairs.
 - **X2 (family advantage?):** pairs involving Qwen-1.5B ↔ others vs SmolLM ↔ OLMo, reported only.
 - **If X1 holds:** a held-out confirmation on test twins follows.
+
+## 2026-12-13 21:23 UTC — Expectations: is the "small, stereotyped, difference-mappable" picture general? Mid depth (investigative, val)
+- **Question:** H-037 showed that at 75% depth a difference-fitted map carries the rule while a whole-state map doesn't. Does the same hold at 50% depth?
+  - At mid depth the rule sits on the rule-text tokens: B's own clean states at the query positions alone did nothing (0.02).
+  - Whole-state stitching already works partly there (0.28–0.66).
+- **Run:** `configs/p2_mid_patch.yaml` = the val late-patch config with f 0.5 and `positions: from_diff` (every position from the first differing rule token to the end). Same conditions (own / diff_out / ridge / other / rand, α 1 and 2), Qwen 0.5B/1.5B/3B.
+- **Readings (medians):**
+  - **M0:** own ×1 ≥ 0.8. Otherwise uninterpretable.
+  - **M1 (general):** diff_out at its better α ≥ 0.4 and ≥ ridge ×1 + 0.2.
+  - **M2 (no advantage at mid depth):** |diff_out − ridge| ≤ 0.1 at the better α. The difference-map advantage would then be specific to the late, stereotyped state.
+- Runs on the cloud after the cross-family run.
