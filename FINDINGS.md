@@ -2036,3 +2036,26 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - Restricted to worlds where it does (n = 7–14), B integrates A's words almost as well as the verbatim sentence (msg/text ≈ 0.7–1.3).
   - **Diagnosis:** the loss sits in what A chooses to say, not in B's integration.
 - **Emergence:** not applicable. Verbatim text, a simple combination, already solves the task, so criterion 2 fails for every channel. This sets the baseline a latent channel (C2) must be judged against: about 0.65–1.6 of the oracle.
+
+## 2026-12-13 16:33 UTC — Expectations: Block C2, a latent channel for A's half (exploratory; val worlds; test held back)
+- **Design:** `experiments/p2_complement_latent.py`, `configs/p2_complement_latent.yaml`.
+  - B reads the relay with the WRONG object (E U SAY R_mis). At layer round(f·L_B), its states at the word-final tokens of R's object and period are replaced; `_suf` variants also replace the probe's units.
+  - Replacement source: A's states of the RIGHT relation, with A reading only its half (E R_match + probe), mapped by a ridge map fit on train-world texts.
+  - E = (M − M_mis) / (M_txt − M_mis): 1 = as good as the verbatim text relay.
+  - Controls:
+    - third: A's states of a third object (same entity and relation);
+    - rot_suf: random rotation of the mapped states;
+    - noise_suf: norm-matched noise.
+  - B's own ladder without any map: own_R and own_suf (B's own text-context states moved in), and own_all_check (unit test: replacing every position from the object on must reproduce the text run exactly).
+  - Depths f ∈ {0.08, 0.17, 0.25, 0.5}.
+- **What the smoke run showed (qwen0.5b/1.5b, 2 val worlds; seen before writing this, so the depth choice is informed by it):**
+  - own_all_check is exact (0.0).
+  - B's own text-context states at those positions carry 0.3–1.0.
+  - B's own states computed WITHOUT its rule in context (self lat) carry only about 0.2 at f 0.25 and go negative at f 0.5.
+  - Hypothesis: at mid depth, the relation's states in B already include their integration with B's rule, so a context-free state from a reader without the rule can't stand in. Shallower layers should hold more context-free (lexical) information. Hence the added depths.
+- **Predictions:**
+  - **Q1 (self, depth).** A = B lat_suf: E(0.08) ≥ 0.5 and E(0.5) ≤ 0.2, for ≥ 3 of 4 B.
+  - **Q2 (cross).** At the best f, mean over A ≠ B of lat_suf − third_suf ≥ 0.2, with lat_suf ≥ 0.3, for ≥ 3 of 4 B.
+  - **Q3.** Cross ≤ self at every f (the map loses information) for ≥ 3 of 4 B.
+  - Comparison with C1 channels (struct/text ≈ 0.26–0.54): reported, no prediction.
+  - **Kill for "A's half can be passed as latent states":** Q2 fails at every f. Then the diagnosis is via the ladder: own_suf (positions suffice?) vs self lat (context-free states suffice?) vs cross (the map).
