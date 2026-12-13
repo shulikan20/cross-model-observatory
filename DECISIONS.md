@@ -243,3 +243,20 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
 - H-040 tests that directly: 6 new operator contrasts chosen before measuring transfer, footprint and transfer logged per cell, and a rank correlation with a kill criterion, on test twins.
 - **Items are opt-in** (`contrast_items`, `footprint_items`), so the corpora and maps of every earlier run stay byte-identical.
 - **Reuse of test twins:** the 5 earlier rules' test twins were already seen once, and that is recorded in the expectations. The 6 new rules are fully unseen.
+
+## D-033 (2026-12-13) — New direction: meaning-first organisation (Block M), added without restructuring
+- **Request:** investigate whether meaning can be formed and organised without depending on sequence generation, with a Doer–Narrator decomposition and non-linguistic communication between components as *starting hypotheses*. Details in `docs/meaning_first.md`.
+- **How it fits:** as Block M, parallel and cheap. Existing priorities are unchanged: A (cross-family rule transfer) > G (cross-modal relations) > B > C > D/E.
+- **Reuse, not duplication:**
+  - M4 *is* Block C extended to graded content.
+  - M2 reuses the H-037 rule patch as its content intervention.
+  - M5 adds models to existing analyses.
+- **Starting position from our own evidence:**
+  - For discrete content, language ≥ structured > latent (phase 1, H-022/H-023/H-034, C1).
+  - The one place information was lost in communication was the *sender's choice of what to say* (C1).
+  - So the latent-protocol idea is tested where it could still win (graded content), and isn't assumed.
+- **Separability criterion:** "distinct function" requires a double dissociation beyond norm-matched random directions. Geometric separation alone does not count.
+- **Kept conceptual:**
+  - full architecture, trained narrator, persistent narrative, latent protocol design: until M2/M3/M4 say which functions separate and whether a narrator is grounded;
+  - training anything new needs cloud compute and goes on the ask-list.
+- **Order:** M1 (cheapest, uses existing patching) → M2 → M3 → M5; M4 after Block C controls. Each gets dated predictions and kill criteria before running.

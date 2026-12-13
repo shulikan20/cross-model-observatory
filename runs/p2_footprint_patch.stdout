@@ -16,3 +16,4 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
   return float(lp[pr[0]] - lp[pr[1]])
 23:57:14 [mem] footprint 6.6 GB (settled 6.6, RAM 16 GB)
 23:59:14 [mem] footprint 7.3 GB (settled 6.6, RAM 16 GB)
+23:59:20 [lpatch] B=qwen0.5b f=0.75 A=qwen1.5b done

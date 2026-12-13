@@ -9,3 +9,4 @@
 23:56:20 [lpatch] states qwen3b 320s
 23:57:14 [mem] footprint 6.6 GB (settled 6.6, RAM 16 GB)
 23:59:14 [mem] footprint 7.3 GB (settled 6.6, RAM 16 GB)
+23:59:20 [lpatch] B=qwen0.5b f=0.75 A=qwen1.5b done

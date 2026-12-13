@@ -2608,3 +2608,7 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **Caveats written now:**
   - The test twins of the 5 old rules were already used once (H-037/H-038/H-039 tests). Only the 6 new rules are fully unseen.
   - With ~11 rules, a Spearman of 0.5 is not strongly significant. This is a directional test, not a precise estimate.
+
+## 2026-12-13 23:59 UTC — Note: Block M (meaning-first) added (D-033, docs/meaning_first.md); no results
+- Proposed: H-041 (form-invariant content band, functional), H-042 (double dissociation of realisation vs task computation), H-043 (narrator grounding beyond self-confidence), H-044 (latent beats verbal only for graded content).
+- Exact predictions and kill criteria get their own dated entries before each run.

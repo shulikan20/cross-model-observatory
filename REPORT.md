@@ -43,6 +43,21 @@ For passing information, **text still beats latent states** at equal size (phase
 
 ---
 
+## New direction: meaning-first organisation (Block M, started 2026-12-13)
+Can meaning be formed and organised without depending on producing sentences? A "doer" and a "narrator" are a starting hypothesis about which functions can be told apart, not an architecture to build. Plan and reasoning: `docs/meaning_first.md`, D-033.
+- **What we already know:**
+  - Some meaning-like structure exists without language: image-only vision models share relation kinds with language models, and the language models act on them (H-035).
+  - It is incomplete: which object is on top is missing from the vision vectors.
+  - For discrete content, every comparison so far favours language over latent messages. The loss we did see in communication was the sender leaving things out.
+- **Next, cheap and local:**
+  - M1: is content the same inside the model whatever form expressed it, also when patched?
+  - M2: can output language or style be changed without touching the answer, and vice versa?
+  - M3: does a narrator that reads the doer's internal state know more than the doer's own confidence?
+- **Later:**
+  - M4: latent vs text for graded content, after Block C;
+  - M5: masked-LM encoders.
+- **Kept conceptual:** the architecture itself, a trained narrator, a latent protocol.
+
 ## Hypothesis board (30)
 
 | status | hypotheses |
