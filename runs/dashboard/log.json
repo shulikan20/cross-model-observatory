@@ -122,5 +122,9 @@
  {
   "at": "2026-12-13T21:27:00Z",
   "text": "Surprise in Block A (H-037, confirmed on held-out twins): the late, answer-forming state of a rule is not private to one model. Its rule part ('add vs subtract the constant') is small and stereotyped, and a map trained on rule differences carries it between Qwen models (0.84 of a full switch, random 0.14). The general-purpose map we used before misses it (0.10), which is why earlier late-depth transfers failed. G4 explore: vectors from image-only vision models, mapped into a language model, steer its choice of words toward the depicted relation (0.81 vs 0.52-0.65 for floors); the held-out confirm run is going."
+ },
+ {
+  "at": "2026-12-13T22:25:00Z",
+  "text": "The late rule component also crosses model families on validation: Qwen, SmolLM and OLMo all pass it to each other (0.99 of a full switch vs 0.12 for a random direction), with no family advantage. Held-out test running. Every run now logs its memory use and flags growth early (no automatic stopping). G4 confirm: 3 of 4 language models done."
  }
 ]
