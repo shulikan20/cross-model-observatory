@@ -1385,3 +1385,19 @@ Run `runs/p2-integration-latent-taskmap-test/`. 20 test twins, 4 models, f = 0.9
 - **Kill not hit.** H-025 → confirmed on held-out; not independently replicated.
 - **Observation.** Family with the task map is 0.35 [0.23, 0.47], not above cross-family. Bank maps reproduce H-023 (cross 0.09, family 0.12).
 - **Scope.** One task family (formation worlds), one position (final), one depth (0.9), linear maps fit on 80 same-template worlds. What transfers is the answer state (fact transfer).
+
+## 2026-12-13 05:07 UTC — H-016: exploratory confound checks on the bank, then pre-registration on new words
+**Exploratory (bank v1, the 95 items that produced the +0.07).**
+- Frequency is not the confound. Mean Zipf: nature 4.71, convention 4.74. Agreement against Zipf: ρ = −0.10.
+- OLS with frequency and category size as covariates: nature +0.073 [0.034, 0.113].
+- Mixed model with category as a random effect: +0.071 (p = 0.036).
+- Without emotion and sensation words (the highest-agreeing category, 0.83, with a debatable tag): +0.05.
+
+**Pre-registration (confirmatory, run once).**
+- Items: 120 new words (`lab/data/h016_words.py`). 6 nature and 6 convention categories, 10 words each. Disjoint from bank v1; no emotion words. Mean Zipf: nature 4.20, convention 4.47, hence the covariate.
+- Measure as before: per-item kNN overlap (k = 10, within the new pool), relative depth 0.5, mean over all pairs of the 8 trained models. Script: `experiments/p2_h016_confirm.py`.
+- **P1.** Mean nature − convention ≥ 0.03.
+- **P2.** 95% CI from a category-cluster bootstrap excludes 0.
+- **P3.** OLS with Zipf as a covariate: nature coefficient > 0 with p < 0.05.
+- **P4 (control).** The same difference in the random-init pair has |diff| < 0.03.
+- **Kill:** diff ≤ 0, or the P2 CI includes 0. Then H-016 is not supported on new items and is dropped as a bank-specific pattern.

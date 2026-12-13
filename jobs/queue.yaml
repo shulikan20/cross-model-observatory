@@ -119,3 +119,8 @@ jobs:
     deps: []
     done: runs/p2-integration-latent-taskmap-test/B_olmo1b.json
     cmd: python3 -m experiments.p2_integration_latent --config configs/p2_integration_latent_taskmap_test.yaml
+  - id: h016-confirm
+    where: cloud   # H-016 confirmatory, pre-registered FINDINGS 2026-12-13 05:07
+    deps: []
+    done: runs/p2-h016-confirm/result.json
+    cmd: python3 -m experiments.p2_h016_confirm
