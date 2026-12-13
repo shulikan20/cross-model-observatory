@@ -194,14 +194,14 @@
  {
   "id": "H-017",
   "plain": "When given a made-up rule like 'flying animals are called blick', the model doesn't digest it into a summary; it looks the label up at answer time. A made-up arithmetic rule is partly digested.",
-  "evidence": "Seen in qwen1.5b (localisation + transplant); now testing other models.",
+  "evidence": "Supported in all 5 models: for classification rules the answer reads the label words directly at the very end (~90% depth); nothing is stored on the other rule words. A made-up arithmetic operator is the exception: Qwen partly re-encodes it on the following words.",
   "statement": "In-context classification rules are not re-encoded at later rule positions: the label-property binding is read from the label tokens at answer time (late lookup), whereas an arithmetic operator is partly re-encoded on following tokens.",
   "mode": "investigative",
-  "status": "proposed",
+  "status": "supported",
   "prediction": "Other models show the same pattern (restw/rule_rest effect <0.15 for classify, >0.3 for operator at mid depth); transplant of restw states transfers nothing for classify.",
   "kill": "rule_rest/query positions carry >0.3 for classify in >=2 of 4 other models",
   "family": "D-intervention",
-  "updated": "2026-12-12T15:22:40"
+  "updated": "2026-12-13T00:40:50"
  },
  {
   "id": "H-018",
@@ -214,5 +214,29 @@
   "kill": "Qwen ordering fails, or association ratio <0.6 in >=2 models.",
   "family": "formation",
   "updated": "2026-12-12T19:19:05"
+ },
+ {
+  "id": "H-019",
+  "plain": "Language models from different teams start out unrelated and become more alike as they train. We check this on saved training snapshots of Pythia.",
+  "evidence": "Confirmed on held-out (Pythia snapshots). Alignment with Qwen/SmolLM/OLMo goes 0.33 at the start (same as a random network) to 0.87-0.90 at the end; most of it is reached after only ~6% of training. Translation ability keeps improving long after the geometry stops changing. Odd early dip: alignment first falls below the random start.",
+  "statement": "Models trained on different data by different teams grow more alike over training; the alignment is absent at initialisation.",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "prediction": "Pythia 160M/410M checkpoints: Spearman(step, cross-family CKA) >=0.8 and gain >=0.2; step0 ~ random floor; 160M-410M CKA rises; senses before translations; 410M > 160M at the end.",
+  "kill": "Spearman(step, xfam) <0.5 or gain <0.1 in either size.",
+  "family": "convergence",
+  "updated": "2026-12-13T00:39:07"
+ },
+ {
+  "id": "H-020",
+  "plain": "When we move a rule's internal state from one model into another, what arrives is 'which label sits here' - not the model's digested understanding of the rule.",
+  "evidence": "Exploratory (val, 5x5 models): single-token labels transfer ~0.9 of the effect even across families; the digested operator state (0.4 within Qwen) transfers <=0.06. Next: rule-specific maps and new query items.",
+  "statement": "Across models, transplanted rule states carry the label assignment at the label position, not the rule digested onto later tokens.",
+  "mode": "investigative",
+  "status": "proposed",
+  "prediction": "Test twins: cross-model restw transfer <=0.1 even with an operator-family-fitted map, while within-model restw in qwen1.5b/qwen3b >=0.3; a transplanted classify1 label generalises to new query items (>=0.5 of the within-source effect).",
+  "kill": "Cross-model restw >=0.3 with an operator-fitted map (then the earlier null was the map's fault).",
+  "family": "rules",
+  "updated": "2026-12-13T00:40:50"
  }
 ]
