@@ -113,3 +113,70 @@
 05:17:15 [bank] pythia160m@step1: L=12 d=768 target merged with next text: 0
 05:17:15 [bank] done
 05:17:24 [extract] pythia160m@step2 64/1196  recall so far 0.000  0s
+05:17:29 [extract] pythia160m@step2: recall 0.005, max|h| 5, 5s
+05:17:29 [bank] pythia160m@step2: L=12 d=768 target merged with next text: 0
+05:17:29 [bank] done
+05:17:38 [extract] pythia160m@step4 64/1196  recall so far 0.000  0s
+05:17:42 [extract] pythia160m@step4: recall 0.005, max|h| 5, 4s
+05:17:42 [bank] pythia160m@step4: L=12 d=768 target merged with next text: 0
+05:17:42 [bank] done
+05:17:51 [extract] pythia160m@step8 64/1196  recall so far 0.000  0s
+05:17:54 [extract] pythia160m@step8: recall 0.020, max|h| 5, 4s
+05:17:54 [bank] pythia160m@step8: L=12 d=768 target merged with next text: 0
+05:17:54 [bank] done
+05:18:04 [extract] pythia160m@step16 64/1196  recall so far 0.000  0s
+05:18:08 [extract] pythia160m@step16: recall 0.054, max|h| 4, 4s
+05:18:08 [bank] pythia160m@step16: L=12 d=768 target merged with next text: 0
+05:18:08 [bank] done
+05:18:17 [extract] pythia160m@step32 64/1196  recall so far 0.891  0s
+05:18:21 [extract] pythia160m@step32: recall 0.848, max|h| 4, 4s
+05:18:21 [bank] pythia160m@step32: L=12 d=768 target merged with next text: 0
+05:18:21 [bank] done
+05:18:33 [extract] pythia160m@step128 64/1196  recall so far 0.062  0s
+05:18:37 [extract] pythia160m@step128: recall 0.074, max|h| 4, 4s
+05:18:37 [bank] pythia160m@step128: L=12 d=768 target merged with next text: 0
+05:18:37 [bank] done
+05:18:48 [extract] pythia160m@step256 64/1196  recall so far 0.234  0s
+05:18:52 [extract] pythia160m@step256: recall 0.116, max|h| 4, 4s
+05:18:52 [bank] pythia160m@step256: L=12 d=768 target merged with next text: 0
+05:18:52 [bank] done
+05:19:02 [extract] pythia160m@step1000 64/1196  recall so far 0.172  0s
+05:19:06 [extract] pythia160m@step1000: recall 0.090, max|h| 5, 4s
+05:19:06 [bank] pythia160m@step1000: L=12 d=768 target merged with next text: 0
+05:19:06 [bank] done
+05:19:20 [extract] pythia410m@step1 64/1196  recall so far 0.000  0s
+05:19:29 [extract] pythia410m@step1: recall 0.000, max|h| 6, 9s
+05:19:29 [bank] pythia410m@step1: L=24 d=1024 target merged with next text: 0
+05:19:29 [bank] done
+05:19:41 [extract] pythia410m@step2 64/1196  recall so far 0.000  0s
+05:19:49 [extract] pythia410m@step2: recall 0.000, max|h| 6, 9s
+05:19:49 [bank] pythia410m@step2: L=24 d=1024 target merged with next text: 0
+05:19:49 [bank] done
+05:20:02 [extract] pythia410m@step4 64/1196  recall so far 0.000  0s
+05:20:11 [extract] pythia410m@step4: recall 0.000, max|h| 6, 9s
+05:20:11 [bank] pythia410m@step4: L=24 d=1024 target merged with next text: 0
+05:20:11 [bank] done
+05:20:23 [extract] pythia410m@step8 64/1196  recall so far 0.531  0s
+05:20:32 [extract] pythia410m@step8: recall 0.158, max|h| 5, 9s
+05:20:32 [bank] pythia410m@step8: L=24 d=1024 target merged with next text: 0
+05:20:32 [bank] done
+05:20:44 [extract] pythia410m@step16 64/1196  recall so far 0.875  0s
+05:20:53 [extract] pythia410m@step16: recall 0.712, max|h| 4, 9s
+05:20:53 [bank] pythia410m@step16: L=24 d=1024 target merged with next text: 0
+05:20:53 [bank] done
+05:21:06 [extract] pythia410m@step32 64/1196  recall so far 0.000  0s
+05:21:14 [extract] pythia410m@step32: recall 0.423, max|h| 4, 9s
+05:21:14 [bank] pythia410m@step32: L=24 d=1024 target merged with next text: 0
+05:21:14 [bank] done
+05:21:26 [extract] pythia410m@step128 64/1196  recall so far 0.547  0s
+05:21:35 [extract] pythia410m@step128: recall 0.221, max|h| 4, 9s
+05:21:35 [bank] pythia410m@step128: L=24 d=1024 target merged with next text: 0
+05:21:35 [bank] done
+05:21:47 [extract] pythia410m@step256 64/1196  recall so far 0.000  0s
+05:21:56 [extract] pythia410m@step256: recall 0.065, max|h| 4, 9s
+05:21:56 [bank] pythia410m@step256: L=24 d=1024 target merged with next text: 0
+05:21:56 [bank] done
+05:22:41 [extract] pythia410m@step1000 64/1196  recall so far 0.000  1s
+05:22:50 [extract] pythia410m@step1000: recall 0.073, max|h| 5, 10s
+05:22:50 [bank] pythia410m@step1000: L=24 d=1024 target merged with next text: 0
+05:22:50 [bank] done

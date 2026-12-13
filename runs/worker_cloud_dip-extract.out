@@ -18,3 +18,214 @@ Your IP address has downloaded a large amount without being logged in over the l
 /usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
   output = func(self, *args, **kwargs)
 05:17:24 [extract] pythia160m@step2 64/1196  recall so far 0.000  0s
+05:17:29 [extract] pythia160m@step2: recall 0.005, max|h| 5, 5s
+05:17:29 [bank] pythia160m@step2: L=12 d=768 target merged with next text: 0
+05:17:29 [bank] done
+[prune] EleutherAI/pythia-160m@step2: freeing 649.3M
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2359.01it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:17:38 [extract] pythia160m@step4 64/1196  recall so far 0.000  0s
+05:17:42 [extract] pythia160m@step4: recall 0.005, max|h| 5, 4s
+05:17:42 [bank] pythia160m@step4: L=12 d=768 target merged with next text: 0
+05:17:42 [bank] done
+[prune] EleutherAI/pythia-160m@step4: freeing 649.3M
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2836.06it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:17:51 [extract] pythia160m@step8 64/1196  recall so far 0.000  0s
+05:17:54 [extract] pythia160m@step8: recall 0.020, max|h| 5, 4s
+05:17:54 [bank] pythia160m@step8: L=12 d=768 target merged with next text: 0
+05:17:54 [bank] done
+[prune] EleutherAI/pythia-160m@step8: freeing 649.3M
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2255.44it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:18:04 [extract] pythia160m@step16 64/1196  recall so far 0.000  0s
+05:18:08 [extract] pythia160m@step16: recall 0.054, max|h| 4, 4s
+05:18:08 [bank] pythia160m@step16: L=12 d=768 target merged with next text: 0
+05:18:08 [bank] done
+[prune] EleutherAI/pythia-160m@step16: freeing 649.3M
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2098.37it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:18:17 [extract] pythia160m@step32 64/1196  recall so far 0.891  0s
+05:18:21 [extract] pythia160m@step32: recall 0.848, max|h| 4, 4s
+05:18:21 [bank] pythia160m@step32: L=12 d=768 target merged with next text: 0
+05:18:21 [bank] done
+[prune] EleutherAI/pythia-160m@step32: freeing 649.3M
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2254.77it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:18:33 [extract] pythia160m@step128 64/1196  recall so far 0.062  0s
+05:18:37 [extract] pythia160m@step128: recall 0.074, max|h| 4, 4s
+05:18:37 [bank] pythia160m@step128: L=12 d=768 target merged with next text: 0
+05:18:37 [bank] done
+[prune] EleutherAI/pythia-160m@step128: freeing 649.3M
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2303.07it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:18:48 [extract] pythia160m@step256 64/1196  recall so far 0.234  0s
+05:18:52 [extract] pythia160m@step256: recall 0.116, max|h| 4, 4s
+05:18:52 [bank] pythia160m@step256: L=12 d=768 target merged with next text: 0
+05:18:52 [bank] done
+[prune] EleutherAI/pythia-160m@step256: freeing 649.3M
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2427.27it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:19:02 [extract] pythia160m@step1000 64/1196  recall so far 0.172  0s
+05:19:06 [extract] pythia160m@step1000: recall 0.090, max|h| 5, 4s
+05:19:06 [bank] pythia160m@step1000: L=12 d=768 target merged with next text: 0
+05:19:06 [bank] done
+[prune] EleutherAI/pythia-160m@step1000: freeing 649.3M
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 156/292 [00:00<00:00, 1535.78it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1468.99it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:19:20 [extract] pythia410m@step1 64/1196  recall so far 0.000  0s
+05:19:29 [extract] pythia410m@step1: recall 0.000, max|h| 6, 9s
+05:19:29 [bank] pythia410m@step1: L=24 d=1024 target merged with next text: 0
+05:19:29 [bank] done
+[prune] EleutherAI/pythia-410m@step1: freeing 1.6G
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 180/292 [00:00<00:00, 1737.35it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1691.55it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:19:41 [extract] pythia410m@step2 64/1196  recall so far 0.000  0s
+05:19:49 [extract] pythia410m@step2: recall 0.000, max|h| 6, 9s
+05:19:49 [bank] pythia410m@step2: L=24 d=1024 target merged with next text: 0
+05:19:49 [bank] done
+[prune] EleutherAI/pythia-410m@step2: freeing 1.6G
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 153/292 [00:00<00:00, 1504.14it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1544.65it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:20:02 [extract] pythia410m@step4 64/1196  recall so far 0.000  0s
+05:20:11 [extract] pythia410m@step4: recall 0.000, max|h| 6, 9s
+05:20:11 [bank] pythia410m@step4: L=24 d=1024 target merged with next text: 0
+05:20:11 [bank] done
+[prune] EleutherAI/pythia-410m@step4: freeing 1.6G
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  60%|█████▉    | 174/292 [00:00<00:00, 1710.38it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1739.55it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:20:23 [extract] pythia410m@step8 64/1196  recall so far 0.531  0s
+05:20:32 [extract] pythia410m@step8: recall 0.158, max|h| 5, 9s
+05:20:32 [bank] pythia410m@step8: L=24 d=1024 target merged with next text: 0
+05:20:32 [bank] done
+[prune] EleutherAI/pythia-410m@step8: freeing 1.6G
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 182/292 [00:00<00:00, 1785.16it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1747.67it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:20:44 [extract] pythia410m@step16 64/1196  recall so far 0.875  0s
+05:20:53 [extract] pythia410m@step16: recall 0.712, max|h| 4, 9s
+05:20:53 [bank] pythia410m@step16: L=24 d=1024 target merged with next text: 0
+05:20:53 [bank] done
+[prune] EleutherAI/pythia-410m@step16: freeing 1.6G
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 180/292 [00:00<00:00, 1662.60it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1874.20it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:21:06 [extract] pythia410m@step32 64/1196  recall so far 0.000  0s
+05:21:14 [extract] pythia410m@step32: recall 0.423, max|h| 4, 9s
+05:21:14 [bank] pythia410m@step32: L=24 d=1024 target merged with next text: 0
+05:21:14 [bank] done
+[prune] EleutherAI/pythia-410m@step32: freeing 1.6G
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  60%|██████    | 176/292 [00:00<00:00, 1715.80it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1797.00it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:21:26 [extract] pythia410m@step128 64/1196  recall so far 0.547  0s
+05:21:35 [extract] pythia410m@step128: recall 0.221, max|h| 4, 9s
+05:21:35 [bank] pythia410m@step128: L=24 d=1024 target merged with next text: 0
+05:21:35 [bank] done
+[prune] EleutherAI/pythia-410m@step128: freeing 1.6G
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  60%|██████    | 176/292 [00:00<00:00, 1746.56it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1782.04it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:21:47 [extract] pythia410m@step256 64/1196  recall so far 0.000  0s
+05:21:56 [extract] pythia410m@step256: recall 0.065, max|h| 4, 9s
+05:21:56 [bank] pythia410m@step256: L=24 d=1024 target merged with next text: 0
+05:21:56 [bank] done
+[prune] EleutherAI/pythia-410m@step256: freeing 1.6G
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/EleutherAI/pythia-410m/tree/step1000/additional_chat_templates
+Rate limited. Waiting 31.0s before retry [Retry 1/5].
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 188/292 [00:00<00:00, 1859.80it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1768.16it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:22:41 [extract] pythia410m@step1000 64/1196  recall so far 0.000  1s
+05:22:50 [extract] pythia410m@step1000: recall 0.073, max|h| 5, 10s
+05:22:50 [bank] pythia410m@step1000: L=24 d=1024 target merged with next text: 0
+05:22:50 [bank] done
+[prune] EleutherAI/pythia-410m@step1000: freeing 1.6G
+05:22:55 [dip] missing []
+05:23:00 [dip] core rows 289
+05:23:00 [dip] pythia160m@step0: xfam=0.326 init=1.000 embed=0.752 emb0=1.000 aniso=0.469 erank=151.645
+05:23:00 [dip] pythia160m@step1: xfam=0.326 init=1.000 embed=0.752 emb0=1.000 aniso=0.469 erank=151.645
+05:23:00 [dip] pythia160m@step2: xfam=0.326 init=1.000 embed=0.752 emb0=1.000 aniso=0.469 erank=151.639
+05:23:00 [dip] pythia160m@step4: xfam=0.326 init=1.000 embed=0.752 emb0=1.000 aniso=0.469 erank=151.646
+05:23:00 [dip] pythia160m@step8: xfam=0.326 init=0.999 embed=0.752 emb0=1.000 aniso=0.481 erank=151.671
+05:23:01 [dip] pythia160m@step16: xfam=0.325 init=0.989 embed=0.756 emb0=1.000 aniso=0.641 erank=151.660
+05:23:01 [dip] pythia160m@step32: xfam=0.324 init=0.953 embed=0.759 emb0=1.000 aniso=0.825 erank=151.691
+05:23:01 [dip] pythia160m@step64: xfam=0.258 init=0.709 embed=0.594 emb0=1.000 aniso=0.603 erank=126.678
+05:23:01 [dip] pythia160m@step128: xfam=0.359 init=0.672 embed=0.616 emb0=0.999 aniso=0.620 erank=132.483
+05:23:01 [dip] pythia160m@step256: xfam=0.489 init=0.557 embed=0.558 emb0=0.996 aniso=0.661 erank=125.710
+05:23:02 [dip] pythia160m@step512: xfam=0.669 init=0.364 embed=0.481 emb0=0.980 aniso=0.498 erank=96.282
+05:23:02 [dip] pythia160m@step1000: xfam=0.761 init=0.303 embed=0.572 emb0=0.921 aniso=0.538 erank=81.763
+05:23:02 [dip] pythia160m@step2000: xfam=0.808 init=0.320 embed=0.794 emb0=0.763 aniso=0.412 erank=89.455
+05:23:02 [dip] pythia160m@step8000: xfam=0.850 init=0.329 embed=0.870 emb0=0.614 aniso=0.539 erank=99.093
+05:23:02 [dip] pythia160m@step143000: xfam=0.870 init=0.299 embed=0.795 emb0=0.631 aniso=0.716 erank=91.035
+05:23:03 [dip] pythia410m@step0: xfam=0.331 init=1.000 embed=0.763 emb0=1.000 aniso=0.532 erank=159.553
+05:23:03 [dip] pythia410m@step1: xfam=0.331 init=1.000 embed=0.763 emb0=1.000 aniso=0.532 erank=159.553
+05:23:03 [dip] pythia410m@step2: xfam=0.331 init=1.000 embed=0.763 emb0=1.000 aniso=0.532 erank=159.552
+05:23:03 [dip] pythia410m@step4: xfam=0.331 init=1.000 embed=0.763 emb0=1.000 aniso=0.535 erank=159.569
+05:23:04 [dip] pythia410m@step8: xfam=0.331 init=0.996 embed=0.764 emb0=1.000 aniso=0.591 erank=159.696
+05:23:04 [dip] pythia410m@step16: xfam=0.334 init=0.973 embed=0.773 emb0=1.000 aniso=0.804 erank=161.184
+05:23:04 [dip] pythia410m@step32: xfam=0.279 init=0.793 embed=0.648 emb0=1.000 aniso=0.778 erank=144.082
+05:23:04 [dip] pythia410m@step64: xfam=0.260 init=0.666 embed=0.568 emb0=1.000 aniso=0.628 erank=123.825
+05:23:05 [dip] pythia410m@step128: xfam=0.336 init=0.701 embed=0.642 emb0=1.000 aniso=0.614 erank=140.052
+05:23:05 [dip] pythia410m@step256: xfam=0.412 init=0.500 embed=0.507 emb0=0.999 aniso=0.702 erank=114.435
+05:23:05 [dip] pythia410m@step512: xfam=0.625 init=0.295 embed=0.378 emb0=0.994 aniso=0.645 erank=70.068
+05:23:05 [dip] pythia410m@step1000: xfam=0.727 init=0.277 embed=0.468 emb0=0.971 aniso=0.561 erank=68.462
+05:23:06 [dip] pythia410m@step2000: xfam=0.787 init=0.310 embed=0.670 emb0=0.896 aniso=0.358 erank=80.716
+05:23:06 [dip] pythia410m@step8000: xfam=0.861 init=0.320 embed=0.829 emb0=0.707 aniso=0.417 erank=96.537
+05:23:06 [dip] pythia410m@step143000: xfam=0.902 init=0.304 embed=0.792 emb0=0.678 aniso=0.619 erank=94.292

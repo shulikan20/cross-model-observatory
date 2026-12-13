@@ -1,0 +1,32 @@
+05:22:55 [dip] missing []
+05:23:00 [dip] core rows 289
+05:23:00 [dip] pythia160m@step0: xfam=0.326 init=1.000 embed=0.752 emb0=1.000 aniso=0.469 erank=151.645
+05:23:00 [dip] pythia160m@step1: xfam=0.326 init=1.000 embed=0.752 emb0=1.000 aniso=0.469 erank=151.645
+05:23:00 [dip] pythia160m@step2: xfam=0.326 init=1.000 embed=0.752 emb0=1.000 aniso=0.469 erank=151.639
+05:23:00 [dip] pythia160m@step4: xfam=0.326 init=1.000 embed=0.752 emb0=1.000 aniso=0.469 erank=151.646
+05:23:00 [dip] pythia160m@step8: xfam=0.326 init=0.999 embed=0.752 emb0=1.000 aniso=0.481 erank=151.671
+05:23:01 [dip] pythia160m@step16: xfam=0.325 init=0.989 embed=0.756 emb0=1.000 aniso=0.641 erank=151.660
+05:23:01 [dip] pythia160m@step32: xfam=0.324 init=0.953 embed=0.759 emb0=1.000 aniso=0.825 erank=151.691
+05:23:01 [dip] pythia160m@step64: xfam=0.258 init=0.709 embed=0.594 emb0=1.000 aniso=0.603 erank=126.678
+05:23:01 [dip] pythia160m@step128: xfam=0.359 init=0.672 embed=0.616 emb0=0.999 aniso=0.620 erank=132.483
+05:23:01 [dip] pythia160m@step256: xfam=0.489 init=0.557 embed=0.558 emb0=0.996 aniso=0.661 erank=125.710
+05:23:02 [dip] pythia160m@step512: xfam=0.669 init=0.364 embed=0.481 emb0=0.980 aniso=0.498 erank=96.282
+05:23:02 [dip] pythia160m@step1000: xfam=0.761 init=0.303 embed=0.572 emb0=0.921 aniso=0.538 erank=81.763
+05:23:02 [dip] pythia160m@step2000: xfam=0.808 init=0.320 embed=0.794 emb0=0.763 aniso=0.412 erank=89.455
+05:23:02 [dip] pythia160m@step8000: xfam=0.850 init=0.329 embed=0.870 emb0=0.614 aniso=0.539 erank=99.093
+05:23:02 [dip] pythia160m@step143000: xfam=0.870 init=0.299 embed=0.795 emb0=0.631 aniso=0.716 erank=91.035
+05:23:03 [dip] pythia410m@step0: xfam=0.331 init=1.000 embed=0.763 emb0=1.000 aniso=0.532 erank=159.553
+05:23:03 [dip] pythia410m@step1: xfam=0.331 init=1.000 embed=0.763 emb0=1.000 aniso=0.532 erank=159.553
+05:23:03 [dip] pythia410m@step2: xfam=0.331 init=1.000 embed=0.763 emb0=1.000 aniso=0.532 erank=159.552
+05:23:03 [dip] pythia410m@step4: xfam=0.331 init=1.000 embed=0.763 emb0=1.000 aniso=0.535 erank=159.569
+05:23:04 [dip] pythia410m@step8: xfam=0.331 init=0.996 embed=0.764 emb0=1.000 aniso=0.591 erank=159.696
+05:23:04 [dip] pythia410m@step16: xfam=0.334 init=0.973 embed=0.773 emb0=1.000 aniso=0.804 erank=161.184
+05:23:04 [dip] pythia410m@step32: xfam=0.279 init=0.793 embed=0.648 emb0=1.000 aniso=0.778 erank=144.082
+05:23:04 [dip] pythia410m@step64: xfam=0.260 init=0.666 embed=0.568 emb0=1.000 aniso=0.628 erank=123.825
+05:23:05 [dip] pythia410m@step128: xfam=0.336 init=0.701 embed=0.642 emb0=1.000 aniso=0.614 erank=140.052
+05:23:05 [dip] pythia410m@step256: xfam=0.412 init=0.500 embed=0.507 emb0=0.999 aniso=0.702 erank=114.435
+05:23:05 [dip] pythia410m@step512: xfam=0.625 init=0.295 embed=0.378 emb0=0.994 aniso=0.645 erank=70.068
+05:23:05 [dip] pythia410m@step1000: xfam=0.727 init=0.277 embed=0.468 emb0=0.971 aniso=0.561 erank=68.462
+05:23:06 [dip] pythia410m@step2000: xfam=0.787 init=0.310 embed=0.670 emb0=0.896 aniso=0.358 erank=80.716
+05:23:06 [dip] pythia410m@step8000: xfam=0.861 init=0.320 embed=0.829 emb0=0.707 aniso=0.417 erank=96.537
+05:23:06 [dip] pythia410m@step143000: xfam=0.902 init=0.304 embed=0.792 emb0=0.678 aniso=0.619 erank=94.292
