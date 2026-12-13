@@ -147,3 +147,24 @@
 21:34:00 [g4] olmo1b pair scissors|mushroom done
 21:34:22 [g4] olmo1b pair scissors|pencil done
 21:34:22 [g4] olmo1b done: oracle 1.00 text 1.00 dinov2s|mean@1 0.85 vit-sup|mean@1 0.80 clip-vis|mean@1 0.88 vit-rand|mean@1 0.68 pixels-rgb@1 0.60 randdir@1 0.51
+21:36:16 [g4] qwen3b oracle fit f=0.25 (layer 9): {'all': 0.5928571428571429, 'cross': 0.5854166666666667, 'antonym': 0.6375, 'contact': 0.6625}
+21:37:37 [g4] qwen3b oracle fit f=0.5 (layer 18): {'all': 0.9625, 'cross': 0.9770833333333333, 'antonym': 0.875, 'contact': 0.9375}
+21:38:58 [g4] qwen3b oracle fit f=0.75 (layer 27): {'all': 0.9544642857142858, 'cross': 0.9697916666666667, 'antonym': 0.8625, 'contact': 0.8875}
+21:40:43 [g4] qwen3b pair backpack|cup done
+21:41:31 [g4] qwen3b pair backpack|fish done
+21:42:19 [g4] qwen3b pair backpack|leaf done
+21:43:07 [g4] qwen3b pair bread|cup done
+21:43:54 [g4] qwen3b pair bread|fish done
+21:44:42 [g4] qwen3b pair bread|gift done
+21:45:29 [g4] qwen3b pair bread|mushroom done
+21:46:17 [g4] qwen3b pair bread|scissors done
+21:47:09 [g4] qwen3b pair cactus|bread done
+21:48:00 [g4] qwen3b pair cactus|fish done
+21:48:52 [g4] qwen3b pair cactus|leaf done
+21:49:56 [g4] qwen3b pair cat|cactus done
+21:50:47 [g4] qwen3b pair cat|pencil done
+21:51:34 [g4] qwen3b pair cup|bread done
+21:52:34 [g4] qwen3b pair cup|cactus done
+21:53:22 [g4] qwen3b pair cup|cat done
+21:54:10 [g4] qwen3b pair cup|fish done
+21:54:58 [g4] qwen3b pair cup|gift done
