@@ -275,3 +275,50 @@
 22:52:48 [g4] smollm1.7b pair pig|teddy bear done
 22:53:16 [g4] smollm1.7b pair snail|book done
 22:53:44 [g4] smollm1.7b pair sock|dog done
+22:54:14 [g4] smollm1.7b pair teddy bear|banana done
+22:54:45 [g4] smollm1.7b pair teddy bear|grapes done
+22:55:13 [g4] smollm1.7b pair tomato|hammer done
+22:55:41 [g4] smollm1.7b pair tomato|sock done
+22:55:41 [g4] smollm1.7b done: oracle 0.99 text 1.00 dinov2s|mean@1 0.81 vit-sup|mean@1 0.75 clip-vis|mean@1 0.83 vit-rand|mean@1 0.58 pixels-rgb@1 0.60 randdir@1 0.50
+22:56:41 [g4] olmo1b oracle fit f=0.25 (layer 4): {'all': 0.7258928571428571, 'cross': 0.73125, 'antonym': 0.69375, 'contact': 0.8375}
+22:57:19 [g4] olmo1b oracle fit f=0.5 (layer 8): {'all': 0.9866071428571429, 'cross': 0.996875, 'antonym': 0.925, 'contact': 1.0}
+22:57:58 [g4] olmo1b oracle fit f=0.75 (layer 12): {'all': 0.9339285714285714, 'cross': 0.9697916666666667, 'antonym': 0.71875, 'contact': 0.95}
+22:58:46 [g4] olmo1b pair banana|guitar done
+22:59:09 [g4] olmo1b pair banana|hammer done
+22:59:33 [g4] olmo1b pair banana|pig done
+22:59:59 [g4] olmo1b pair banana|teddy bear done
+23:00:22 [g4] olmo1b pair book|banana done
+23:00:45 [g4] olmo1b pair book|dog done
+23:01:08 [g4] olmo1b pair book|guitar done
+23:01:31 [g4] olmo1b pair book|hammer done
+23:01:54 [g4] olmo1b pair book|key done
+23:02:17 [g4] olmo1b pair book|pig done
+23:02:39 [g4] olmo1b pair dog|book done
+23:03:02 [g4] olmo1b pair dog|grapes done
+23:03:25 [g4] olmo1b pair dog|hammer done
+23:03:50 [g4] olmo1b pair dog|snail done
+23:04:13 [g4] olmo1b pair dog|tomato done
+23:04:36 [g4] olmo1b pair grapes|hammer done
+23:04:58 [g4] olmo1b pair grapes|pig done
+23:05:25 [g4] olmo1b pair grapes|teddy bear done
+23:05:48 [g4] olmo1b pair guitar|hammer done
+23:06:13 [g4] olmo1b pair guitar|snail done
+23:06:36 [g4] olmo1b pair guitar|tomato done
+23:06:58 [g4] olmo1b pair hammer|banana done
+23:07:21 [g4] olmo1b pair hammer|book done
+23:07:44 [g4] olmo1b pair hammer|pig done
+23:08:07 [g4] olmo1b pair hammer|sock done
+23:08:30 [g4] olmo1b pair hammer|tomato done
+23:08:53 [g4] olmo1b pair key|guitar done
+23:09:15 [g4] olmo1b pair key|hammer done
+23:09:38 [g4] olmo1b pair key|sock done
+23:10:05 [g4] olmo1b pair key|teddy bear done
+23:10:28 [g4] olmo1b pair pig|dog done
+23:10:50 [g4] olmo1b pair pig|key done
+23:11:15 [g4] olmo1b pair pig|snail done
+23:11:42 [g4] olmo1b pair pig|teddy bear done
+23:12:07 [g4] olmo1b pair snail|book done
+23:12:29 [g4] olmo1b pair sock|dog done
+23:12:56 [g4] olmo1b pair teddy bear|banana done
+23:13:23 [g4] olmo1b pair teddy bear|grapes done
+23:13:45 [g4] olmo1b pair tomato|hammer done
