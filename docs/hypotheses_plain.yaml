@@ -194,3 +194,9 @@ H-033:
     held-out relation kinds correctly 84% of the time, vs 57-62% for pixels and a random network; CLIP
     (saw text) 92%. Which object is where does not transfer. No intervention yet, so "the models use it"
     is not shown.
+H-034:
+  plain: One model can hand another model (of a different family) the missing word of a fact as internal
+    states instead of text, at shallow depth, and it works as well as the receiver's own states. Deeper
+    states don't work.
+  evidence: 'Validation: ~0.4 of the text effect from every donor, same as the receiver''s own states;
+    wrong word ~0.05; gone at mid depth. Held-out test running.'

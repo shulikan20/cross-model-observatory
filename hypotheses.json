@@ -395,6 +395,18 @@
    "findings_ref": "FINDINGS 2026-12-13 G3b expectations",
    "created": "2026-12-13T17:12:44",
    "updated": "2026-12-13T17:57:19"
+  },
+  {
+   "id": "H-034",
+   "statement": "At shallow depth a relation's object can be passed between model families as mapped internal states, as well as the recipient's own states, object-specifically; gone by mid depth",
+   "mode": "confirmatory",
+   "prediction": "P1 cross lat E(f0.08)>=0.25; P2 minus third >=0.20; P3 >=0.85x self and own_R; P4 cross lat E(f0.5)<=0.10; each >=3/4 recipients (test worlds)",
+   "kill_criterion": "P1 or P2 fails on test worlds",
+   "status": "running",
+   "family": "C. Integration",
+   "findings_ref": "FINDINGS 2026-12-13 C2 held-out expectations",
+   "created": "2026-12-13T18:01:40",
+   "updated": "2026-12-13T18:01:40"
   }
  ],
  "hypothesis_runs": [
@@ -937,6 +949,12 @@
    "confirmed_heldout",
    "Confirm pairs: B1-B4 all met (cross-type vision->LM 0.84 vs floors 0.57-0.62; CLIP 0.92; role binding null). FINDINGS 2026-12-13 G3b RESULT",
    "2026-12-13T17:57:19"
+  ],
+  [
+   "H-034",
+   "running",
+   "created",
+   "2026-12-13T18:01:40"
   ]
  ]
 }

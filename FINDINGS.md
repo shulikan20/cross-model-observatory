@@ -2200,3 +2200,41 @@ Scored by `experiments/p2_relations_v2_score.py confirm` (the explore scorer, un
   - The 4 layout kinds are coarse. The shared part may be "a gap vs contact vs side-by-side vs size" rather than relation meaning proper.
   - CLIP (text-trained) is higher everywhere, as on explore.
 - **Contrast with G2 (flags):** physical relations line up across modalities; conventional symbols mostly don't. Two experiments, different stimuli; this fits the nature/convention variable but doesn't isolate it.
+
+## 2026-12-13 18:01 UTC — C2 OBSERVATION (val, all 4 recipients) scored against the C2 expectations (Q1–Q3)
+E = 1 means B uses the patched relation as fully as when it reads the relation as text (C1 text channel); 0 = the mismatched baseline. Cross = mean over the 3 other models as donor A.
+
+| B | f | self lat_suf | cross lat_suf | cross third_suf | **cross lat (R-only)** | self lat | third (R-only) | own_R |
+|---|---|---|---|---|---|---|---|---|
+| qwen1.5b | 0.08 / 0.5 | 0.42 / −0.59 | 0.37 / −0.53 | 0.07 / −0.55 | **0.43 / −0.40** | 0.42 / −0.42 | 0.04 / −0.43 | 0.38 / 0.76 |
+| qwen3b | 0.08 / 0.5 | 0.40 / −0.17 | 0.24 / −0.04 | −0.11 / −0.02 | **0.41 / −0.07** | 0.42 / −0.11 | −0.03 / −0.06 | 0.43 / 0.57 |
+| smollm1.7b | 0.08 / 0.5 | 0.36 / −0.23 | 0.17 / −0.23 | −0.09 / −0.22 | **0.37 / −0.20** | 0.37 / −0.19 | 0.02 / −0.22 | 0.42 / 0.51 |
+| olmo1b | 0.08 / 0.5 | 0.42 / 0.18 | 0.00 / 0.07 | −0.27 / 0.13 | **0.42 / −0.09** | 0.40 / −0.17 | 0.10 / −0.05 | 0.42 / 0.64 |
+
+- **Pre-registered (suffix patch, lat_suf):**
+  - **Q1 not met (0/4).** Even B's own shallow states reach only ~0.4, not ≥ 0.5.
+  - **Q2 not met (1/4).**
+  - **Q3 not met (1/4).**
+- **Diagnosis for Q2/Q3 (intervention didn't reach the intended representation):** for SmolLM and OLMo, cross lat_suf is far below self lat_suf (0.00–0.17 vs 0.36–0.42), while the R-only patch from the same donors works fully. The maps fail at the probe-suffix positions, not at the relation's words. For Q1 the cause is a ceiling, below.
+- **Secondary (not pre-registered), R-only patch:**
+  - At f 0.08, every donor's mapped state gives 0.40–0.44, the same as B's own state from the same sentence (self lat 0.37–0.42) and as B's own states from the full text context (own_R 0.38–0.43).
+  - The wrong (third) object gives −0.03 to 0.10. Rotated states push below baseline (−0.2 to −1.2); norm-matched noise is ≈ 0.
+  - Per-donor spread ≤ 0.03: Qwen, SmolLM and OLMo are interchangeable as donors.
+- **Reading (Hypothesis):** at shallow depth, the latent channel carries *which word* sits in the relation, and any model can supply it through a linear map. Its ceiling (~0.4 of text) is set by the patch, not the donor: B's own perfect states hit the same ceiling. Likely cause: positions after the object already read the unpatched wrong object in layers below the patch.
+- **Depth:**
+  - At f 0.5, B's own full-context states still work (own_R 0.51–0.76).
+  - States computed *without B's rule in context* (self or cross) fail or push the wrong way (−0.4 to −0.1), and so does a wrong object.
+  - By mid depth, the relation word's state has integrated the reader's own rule context. A relation state from a context without the rule is not a usable substitute even within a model.
+- Relation to phase 1 / H-025: the same pattern as "identity crosses, in-context computation doesn't".
+
+## 2026-12-13 18:01 UTC — Expectations: C2 held-out (H-034, confirmatory; test worlds, one look)
+- **Definition choice made after seeing val:** the R-only patch (lat, third) was a secondary measure in C2. Choosing it as the primary measure here is post-hoc, so this held-out run decides it.
+- **Run:** `configs/p2_complement_latent_test.yaml`, same code; 40 test variants (20 worlds × 2 twins), fracs 0.08 and 0.5, 4 recipients, the 3 other models as donors.
+- **H-034:** "At shallow depth, a relation's object can be passed between models of different families as mapped internal states. It works as well as the recipient's own states, specific to the right object, and the effect is gone by mid depth."
+- **Predictions (per B; E as in C2):**
+  - **P1 (transfer):** cross lat E at f 0.08 ≥ 0.25 for ≥ 3/4 recipients.
+  - **P2 (specificity):** cross lat − cross third at f 0.08 ≥ 0.20 for ≥ 3/4.
+  - **P3 (donor doesn't matter):** cross lat at f 0.08 ≥ 0.85 × self lat and ≥ 0.85 × own_R for ≥ 3/4.
+  - **P4 (depth):** cross lat at f 0.5 ≤ 0.10 for ≥ 3/4.
+- **Kill:** P1 or P2 fails → H-034 refuted. P3 alone failing → "transfer exists but the donor matters" (H-034 partly refuted). P4 alone failing → depth claim refuted.
+- **Not tested here:** whether this beats text (it doesn't on val: ~0.4 vs 0.65–1.6), or whether anything new emerges.
