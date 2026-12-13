@@ -1,0 +1,6 @@
+
+=== 2026-12-13T09:14:36+00:00 cloud start: python3 -m experiments.p2_stitch --config configs/p2_stitch_arith_test.yaml
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 104/290 [00:00<00:00, 1036.73it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1555.06it/s]
+09:14:42 [stitch] 72 pairs: {'operator/plusk': 12, 'operator/plus2': 12, 'operator/times1': 12, 'classify1/fly': 12, 'classify1/water': 12, 'classify1/metal': 12}
+09:15:02 [stitch] states qwen0.5b 23s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 134/338 [00:00<00:00, 1333.10it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2187.14it/s]

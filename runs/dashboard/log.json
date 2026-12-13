@@ -70,5 +70,13 @@
  {
   "at": "2026-12-13T07:30:00Z",
   "text": "Stitching (paste one model's states into another): label rules carry over at shallow depth (0.79) but not late; arithmetic-operator rules never, even shallow. My pre-registered depth control therefore failed, so I can't yet say the digested rule is model-specific. Suspect the linear map (fit without any arithmetic text); a follow-up with fidelity checks is running."
+ },
+ {
+  "at": "2026-12-13T08:21:00Z",
+  "text": "Stitching diagnosis: the cross-model map was much less accurate on arithmetic prompts (0.67) than on label prompts (0.98). Adding a few arithmetic texts raised it to 0.86 and the first partial transfer of the worked-out operator appeared (0.21), but whole-prompt stitching still fails. Running a stronger fix (300 arithmetic texts)."
+ },
+ {
+  "at": "2026-12-13T09:16:00Z",
+  "text": "Reversal: with a translation map that had seen arithmetic text (accuracy 0.95), one Qwen model's states for a made-up operator rule DO work when pasted into another Qwen model (0.50-0.55, was 0.02). My earlier 'the digested rule stays model-specific' was a measurement artefact. Pre-registered as H-029; held-out test running."
  }
 ]

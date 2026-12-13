@@ -230,7 +230,7 @@
  {
   "id": "H-020",
   "plain": "When we move a rule's internal state from one model into another, what arrives is 'which label sits here' - not the model's digested understanding of the rule.",
-  "evidence": "Confirmed on held-out items: the digested operator state (0.36 within Qwen) transfers only 0.06 to other models - also with operator-family maps. Not the map's fault (H-020a).",
+  "evidence": "Confirmed on held-out items: the digested operator state (0.36 within Qwen) transfers only 0.06 to other models - also with operator-family maps. Not the map's fault (H-020a). UPDATE: the 'does not cross' part is now in doubt - the maps used lacked arithmetic text (see H-029).",
   "statement": "Across models, transplanted rule states carry the label assignment at the label position, not the rule digested onto later tokens.",
   "mode": "investigative",
   "status": "confirmed_heldout",
@@ -334,5 +334,17 @@
   "kill": "image-only mean partial >= 0.20, or CLIP condition fails",
   "family": "G",
   "updated": "2026-12-13T06:35:20"
+ },
+ {
+  "id": "H-029",
+  "plain": "When one Qwen model has 'digested' a made-up arithmetic rule, can its internal states be pasted into a different-size Qwen model and still work - if the translation between the two models is good enough on arithmetic text?",
+  "evidence": "On validation prompts: once the translation (a linear map) was fit with arithmetic examples, its accuracy on arithmetic prompts rose 0.67 -> 0.95 and pasting worked (0.02 -> 0.55 at mid-depth). This overturns my earlier reading that the digested rule is model-specific. Testing now on held-out prompts.",
+  "statement": "Within Qwen, the operator's processed state is linearly shareable across models once the map covers arithmetic text; earlier digested-part nulls (stitch S3, H-020a) were map coverage.",
+  "mode": "confirmatory",
+  "status": "running",
+  "prediction": "test twins: operator cross full f0.5 >=0.3 (CI lo >0.15); rest f0.5 >=0.12 (CI lo>0.05); fidelity >=0.93",
+  "kill": "fidelity >=0.93 and (C1 or C2 fails)",
+  "family": "D",
+  "updated": "2026-12-13T09:14:46"
  }
 ]

@@ -1,0 +1,2 @@
+09:14:42 [stitch] 72 pairs: {'operator/plusk': 12, 'operator/plus2': 12, 'operator/times1': 12, 'classify1/fly': 12, 'classify1/water': 12, 'classify1/metal': 12}
+09:15:02 [stitch] states qwen0.5b 23s

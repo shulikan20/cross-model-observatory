@@ -96,3 +96,9 @@
     it to 0.86 and the first partial transfer of the worked-out operator appeared
     (0.21), but whole-prompt stitching still fails. Running a stronger fix (300 arithmetic
     texts).'
+- at: '2026-12-13T09:16:00Z'
+  text: 'Reversal: with a translation map that had seen arithmetic text (accuracy
+    0.95), one Qwen model''s states for a made-up operator rule DO work when pasted
+    into another Qwen model (0.50-0.55, was 0.02). My earlier ''the digested rule
+    stays model-specific'' was a measurement artefact. Pre-registered as H-029; held-out
+    test running.'

@@ -335,6 +335,18 @@
    "findings_ref": "FINDINGS 2026-12-13 06:33",
    "created": "2026-12-13T06:33:33",
    "updated": "2026-12-13T06:35:20"
+  },
+  {
+   "id": "H-029",
+   "statement": "Within Qwen, the operator's processed state is linearly shareable across models once the map covers arithmetic text; earlier digested-part nulls (stitch S3, H-020a) were map coverage.",
+   "mode": "confirmatory",
+   "prediction": "test twins: operator cross full f0.5 >=0.3 (CI lo >0.15); rest f0.5 >=0.12 (CI lo>0.05); fidelity >=0.93",
+   "kill_criterion": "fidelity >=0.93 and (C1 or C2 fails)",
+   "status": "running",
+   "family": "D",
+   "findings_ref": "2026-12-13 stitching arith",
+   "created": "2026-12-13T09:14:46",
+   "updated": "2026-12-13T09:14:46"
   }
  ],
  "hypothesis_runs": [
@@ -441,6 +453,11 @@
   [
    "H-028",
    "p2-flags",
+   "evidence"
+  ],
+  [
+   "H-029",
+   "p2-stitch-arith",
    "evidence"
   ]
  ],
@@ -780,6 +797,12 @@
    "confirmed_heldout",
    "114 held-out countries: image-only partial mean 0.082 (<=0.15; objects 0.34), CLIP 0.211, random LM <=0.024 (FINDINGS 2026-12-13 06:35)",
    "2026-12-13T06:35:20"
+  ],
+  [
+   "H-029",
+   "running",
+   "created",
+   "2026-12-13T09:14:46"
   ]
  ]
 }

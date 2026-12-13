@@ -177,8 +177,14 @@ items:
 - step: 3 Rules (intervention)
   title: 'Stitching follow-up: maps with arithmetic text + map fidelity'
   why: Is the operator stitching failure caused by the map lacking arithmetic text?
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'Coverage was the cause: map accuracy 0.67->0.95, stitching 0.02->0.50 (val)'
+- step: 3 Rules (intervention)
+  title: 'H-029 held-out test: operator stitching with good maps'
+  why: Confirm on unseen prompts that the digested operator crosses Qwen models
   state: running
   machine: cloud
-  pct: 50
-  note: Map was much worse on arithmetic prompts (0.67 vs 0.98); 4 extra texts ->
-    0.86, still no full stitch; now fitting with 300 arithmetic texts
+  pct: 5
+  note: test twins, 3 depths; ~1.5 h

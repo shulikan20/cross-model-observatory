@@ -88,7 +88,16 @@ Predictions that failed, all logged:
   | operator, own model, query positions | 0.17 | 0.52 | 0.98 |
 
   - **Plain words:** within one model you can follow the operator's information as it moves: on the differing tokens at 25% depth, spread over the rule text at 50%, and on the question tokens by 75%. Across models, label rules stitch early but not late. The operator doesn't stitch at all, *even at 25% depth*.
-  - **Diagnosis:** the pre-registered depth control (S4) failed. So the operator null can't be read as "the digested rule is model-specific": the map breaks operator prompts at any depth, meaning the intervention didn't reach the representation. A follow-up with maps that include arithmetic text, plus a per-prompt map-fidelity check, is running.
+  - **Diagnosis:** the pre-registered depth control (S4) failed, so the operator null couldn't be read as "the digested rule is model-specific".
+  - **The cause was the map.** Two exploratory follow-ups on val traced the null to map coverage:
+
+    | map fit | accuracy on arithmetic prompts | full stitch at 25% / 50% depth | digested rule-text part at 50% |
+    |---|---|---|---|
+    | original (no arithmetic text) | 0.67 | 0.02 / 0.00 | 0.07 |
+    | + 4 sibling rule texts | 0.86 | 0.08 / −0.01 | 0.21 |
+    | + 300 generic arithmetic texts | 0.95 | 0.50 / 0.55 | 0.26 (own model 0.46) |
+
+  - **Revision:** with an adequate map, the digested operator *does* cross between Qwen models. This puts the "doesn't cross" part of H-020a in doubt, since its maps lacked the same text. It is pre-registered as **H-029**; the held-out test is running.
 
 ### Step 4 · Formation (6 models, synthetic worlds, all 6 piece orders)
 - **H-018, confirmed on 10 held-out worlds:** association 79–89% of the matched effect; application index 0.71 → 1.14 → 1.59 across Qwen sizes.
@@ -170,7 +179,7 @@ Predictions that failed, all logged:
 - In-context rules are consulted at the last moment, not compiled. Label assignments then transplant across families almost perfectly.
 
 ## What I'd explore next
-1. **Why operator prompts don't stitch even at shallow depth** (a map-coverage test is running). If the map is accurate on operator prompts and stitching still fails, the operator computation is fragile to small linear errors in a way label rules are not.
+1. **H-029 held-out test (running).** If it holds, redo the cross-family operator transplant (H-020) with arithmetic-covering maps: is the digested rule shared beyond one family?
 3. **Vision follow-ups:** a controlled nature/convention test inside one image domain, e.g. photos of animals vs photos of banknotes or buildings, with matched counts.
 4. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
 5. **Nature vs convention** (dropped as H-016): only worth retesting with about 20+ categories per side.
