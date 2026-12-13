@@ -223,3 +223,8 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
   - So the readout can see relation information at mid depth; it is not insensitive by construction.
 - **Cost:** about 9 min per pair per LM on the busy cloud CPU, so it runs on the Mac (where the v2 vision cache is). Doses are trimmed to α ∈ {1, 3}.
 - **Base vector:** the LM's own mean state over the pair's kept relations (from text). It carries object identity, not relation. Only the relation vector comes from vision.
+- **2026-12-13 ~19:30 fix (G4):** the first Mac run leaked memory and reached 17 GB, pushing the Mac into heavy swap at ~9 min per pair. It was stopped with the user's approval after 14 explore pairs of qwen1.5b. No results were written or looked at.
+  - Cause: full-vocabulary log-probs kept for every position of each batch (float32, ~1.4 GB per batch), plus MPS cache growth under varying shapes.
+  - Fix: left padding with explicit position ids; `logits_to_keep` = candidate span only; cache freed after each pair.
+  - Check: batched vs one-row scoring differ by ≤ 0.16 nats with or without a patch (bf16 batch-shape rounding), against patch effects of 2–7 nats. An own-state patch reproduces the unpatched scores within 0.1.
+  - Design and criteria are unchanged.

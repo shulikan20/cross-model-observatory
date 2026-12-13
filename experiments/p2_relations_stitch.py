@@ -95,16 +95,15 @@ def sent_states(model, tok, sents, layers, bs=64):
 
 @contextlib.contextmanager
 def replace_rows(model, layer, pos, V):
-    """Replace hidden_states[layer][b, pos] with V[b] (same pos for every row)."""
+    """Replace hidden_states[layer][b, pos[b]] with V[b] (one position per row; rows are left-padded)."""
     mod = models.hook_module(model, layer)
     Vt = torch.tensor(np.asarray(V), dtype=torch.float32)
+    P = torch.tensor(np.asarray(pos), dtype=torch.long)
 
     def hook(module, inputs, output):
         hs = output[0] if isinstance(output, tuple) else output
-        if hs.shape[1] <= pos:  # generation step with cache: nothing to do
-            return output
         hs = hs.clone()
-        hs[:, pos] = Vt.to(hs.dtype).to(hs.device)
+        hs[torch.arange(hs.shape[0], device=hs.device), P.to(hs.device)] = Vt.to(hs.dtype).to(hs.device)
         return (hs,) + tuple(output[1:]) if isinstance(output, tuple) else hs
     h = mod.register_forward_hook(hook)
     try:
@@ -114,13 +113,15 @@ def replace_rows(model, layer, pos, V):
 
 
 @torch.no_grad()
-def score(model, tok, prefix, cands, layer=None, pos=None, V=None, bs=96, rows=None):
-    """Sum logp of each candidate continuation after prefix; rows = (vector, candidate) product.
-    V: [nV, d] vectors injected at (layer, pos) or None (no patch). Returns [nV or 1, len(cands)]."""
+def score(model, tok, prefix, cands, layer=None, pos=None, V=None, bs=64, rows=None):
+    """Sum logp of each candidate continuation after prefix; rows = (vector, candidate) pairs, default the full
+    product. V: [nV, d] vectors injected at (layer, pos of the unpadded prefix) or None (no patch).
+    Left padding + logits_to_keep: only the candidate span's logits are materialised (2026-12-13 fix: the first
+    version kept full-vocabulary log-probs for every position and grew to 17 GB on MPS)."""
     dev = next(model.parameters()).device
     p_ids = models.encode(tok, prefix)
     c_ids = [models.encode(tok, prefix + c)[len(p_ids):] for c in cands]
-    for c, full in zip(cands, c_ids):
+    for c in cands:
         assert models.encode(tok, prefix + c)[:len(p_ids)] == p_ids, (prefix, c)
     nV = 1 if V is None else len(V)
     rows = rows if rows is not None else [(v, k) for v in range(nV) for k in range(len(cands))]
@@ -129,17 +130,29 @@ def score(model, tok, prefix, cands, layer=None, pos=None, V=None, bs=96, rows=N
     for i in range(0, len(rows), bs):
         chunk = rows[i:i + bs]
         seqs = [p_ids + c_ids[k] for _, k in chunk]
-        T = max(map(len, seqs))
-        ids = torch.tensor([s + [pad] * (T - len(s)) for s in seqs], device=dev)
-        mask = torch.tensor([[1] * len(s) + [0] * (T - len(s)) for s in seqs], device=dev)
-        ctx = replace_rows(model, layer, pos, V[[v for v, _ in chunk]]) if V is not None else contextlib.nullcontext()
+        T = max(map(len, seqs)); pads = [T - len(q) for q in seqs]
+        ids = torch.tensor([[pad] * pd + q for pd, q in zip(pads, seqs)], device=dev)
+        mask = torch.tensor([[0] * pd + [1] * len(q) for pd, q in zip(pads, seqs)], device=dev)
+        keep = max(len(c_ids[k]) for _, k in chunk) + 1
+        ctx = (replace_rows(model, layer, [pd + pos for pd in pads], V[[v for v, _ in chunk]])
+               if V is not None else contextlib.nullcontext())
         with ctx:
-            logits = model(input_ids=ids, attention_mask=mask).logits.float()
-        lp = torch.log_softmax(logits, -1)
+            posid = (mask.cumsum(1) - 1).clamp(min=0)  # positions as if unpadded
+            logits = model(input_ids=ids, attention_mask=mask, position_ids=posid, logits_to_keep=keep).logits
+        lp = torch.log_softmax(logits.float(), -1).cpu()
+        del logits
         for b, (v, k) in enumerate(chunk):
-            n0 = len(p_ids); tgt = c_ids[k]
-            out[v, k] = float(sum(lp[b, n0 - 1 + j, t] for j, t in enumerate(tgt)))
+            tgt = c_ids[k]; n = len(tgt)
+            out[v, k] = float(sum(lp[b, keep - n - 1 + j, t] for j, t in enumerate(tgt)))
+        del lp
     return out
+
+
+def free_cache():
+    import gc
+    gc.collect()
+    if torch.backends.mps.is_available():
+        torch.mps.empty_cache()
 
 
 def two_v_two(D):
@@ -280,6 +293,7 @@ def main():
                         delta[(src, al)].append(d1 - d2)
                         dmg[(src, al)].append(float(np.mean(base_lp[[r1, r2]]) - np.mean(sc[2 * j:2 * j + 2][:, [r1, r2]])))
                     acc[(src, al)].append(fold_acc)
+            free_cache()
             log(f"[g4] {name} pair {p} done")
         res["chosen_layer"] = l
         res["oracle_test"] = summarise(acc_or); res["text_test"] = summarise(acc_txt)
