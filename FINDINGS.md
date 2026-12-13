@@ -1564,3 +1564,13 @@ Script `experiments/p2_vision.py`, classes and split in `lab/data/vision.py` (D-
 - **H-027 → confirmed on held-out** (classes); not independently replicated (same image set, same models).
 - **Caveat on T4.** On the 12 artifact classes the *random* LM also reaches sub-RSA 0.28–0.38 against the vision models. With 66 pairs, the artifact sub-RDM is driven by something surface-level, plausibly multi-word names such as "pickup truck" and "lawn mower". T4 shouldn't be read as "natural kinds are more shared".
 - **Observation.** The ordering clip > vit-sup > dinov2s on CLS repeats in all 5 LMs. On explore it reversed for mean-patch, and mean-patch wasn't pre-registered, so it stays an observation.
+
+## 2026-12-13 06:06 UTC — G2 (flags ↔ country names): design and expectations (exploratory; 118 explore countries)
+Script `experiments/p2_flags.py`, data `lab/data/flags.py` (D-025). 232 flags: ISO entries, names of at most 3 words, identical flags deduplicated. Seeded split within continent (118 explore / 114 test). Same vision models and LMs as G1, CLS token primary.
+- **External structure (3), not a model state:** a same/different-continent RDM.
+
+**Expectations:**
+- **F1.** Image-only models (dinov2s, vit-sup) against the LMs, partial vs vit-rand: mean over the 10 cells ≤ 0.15. For objects (H-027) it was 0.30–0.43. A flag's appearance is conventional and doesn't follow from what the country is like.
+- **F2.** clip-vis > vit-sup by ≥ 0.10 (mean over LMs). CLIP saw flags next to their names in text.
+- **F3.** Every trained LM's name RDM correlates with continent: RSA ≥ 0.15.
+- **F4 (open).** Whether any image-only flag–name agreement survives partialling out continent. Regional flag families (Nordic crosses, pan-African and pan-Arab colours) exist, so some agreement could be historical rather than visual.

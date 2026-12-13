@@ -156,3 +156,10 @@ The user asked for a scope between minimal and full, on cloud + Mac, with a clou
 - **Class split.** Seeded, per superclass: 3 classes explore, 2 held out (60 / 40).
 - **Ambiguous class words renamed** for the language side: ray → stingray, plain → grassland.
 - **CLIP** saw text, so it is analysed separately from DINOv2 and the supervised ViT, as the brief asks.
+
+## D-025 — Flag stimuli for institutional symbols (2026-12-13)
+- **Source.** The flag-icons 7.8.0 npm package (MIT licence), copied to data/external/flags (git-ignored).
+- **Selection.** 232 flags: ISO entries, no Antarctica, names of at most 3 words without commas. Byte-identical flags are kept once (e.g. territories that use their sovereign's flag).
+- **Rendering.** 4:3 SVG rendered to 224 × 168 and white-padded to 224 × 224.
+- **Split.** Seeded 50/50 within continent.
+- **External structure.** The continent RDM is a description of the task (category 3), not a model state.
