@@ -2280,3 +2280,15 @@ E = 1 means B uses the patched relation as fully as when it reads the relation a
   - **D4 (rule-specific late code):** diff_in ≥ 0.4 but diff_out < 0.2.
   - **D5 (unshared under these maps):** every map ≤ 0.2 at f 0.75, including diff_in, while dfid_selfmean (B's own val difference vs its train-mean difference for the rule) is ≥ 0.5, i.e. the difference is stereotyped inside B but not predictable from A.
   - If ridge dfid at 0.75 is already ≥ 0.35, the map isn't the problem; then the null lies downstream ("representation changed but behaviour didn't").
+
+## 2026-12-13 18:44 UTC — Expectations: competition on held-out items (H-036, confirmatory; test split, one look)
+- **Run:** `configs/p2_compete_test.yaml` = the v3 config with `splits: [test]`: the same rules and conditions, new queries never used before. Scored by `experiments/p2_compete_v2_score.py runs/p2-compete-test`, unchanged.
+- These are held-out *items* of the same 3 operator rules, not new rules.
+- **H-036:** "A recipient's resistance to a conflicting rule state from another model is a strength threshold, not opposition. No condition pushes B back beyond its own rule, and B's own conflicting direction at the foreign state's norm switches B at least as fully as the foreign state."
+- **Predictions** (operator, cross-model, medians over non-damaged cells; E = 1 B keeps its rule, 0 switched):
+  - **T1 (no opposition):** no measured condition has median E > 1.05 at either f, including add_orth ×1/×2 and rep_comp.
+  - **T2 (threshold):** add_ownN ≤ add_conf (×1) at both f 0.25 and 0.5.
+  - **T3 (step):** at f 0.25, add_proj ×1 ≥ 0.6 and add_proj ×2 ≤ 0.4.
+  - **T4 (replacement takeover):** rep_conf ≤ 0.35 at both f.
+- **Kill:** T1 or T2 fails → H-036 refuted. T3/T4 are descriptive and can fail without refuting it.
+- **Runs:** on the cloud after the H-034 test.
