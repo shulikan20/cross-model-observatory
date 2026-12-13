@@ -1,0 +1,1 @@
+2026-12-13T11:55:36 e240c20eb52095eba1ca0ba801f9cf0abbaaf3c7-dirty argv=/home/user/cross-model-observatory/experiments/p2_stitch.py --config configs/p2_stitch_arith_split.yaml

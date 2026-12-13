@@ -37,3 +37,4 @@
 2026-12-13T09:14:34+00:00 cloud: running stitch-arith-test
 2026-12-13T10:42:09+00:00 cloud: stitch-arith-test -> done
 2026-12-13T10:42:09+00:00 cloud: nothing runnable (0 not done)
+2026-12-13T11:55:32+00:00 cloud: running stitch-arith-split

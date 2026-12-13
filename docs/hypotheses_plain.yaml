@@ -192,5 +192,8 @@ H-030:
   plain: The arithmetic-rule state crosses between Qwen models of different sizes
     (H-029). Does it also cross into models from other families (SmolLM, OLMo), which
     were trained by different people on different data?
-  evidence: Testing now (pre-registered; same setup as the earlier test, only the
-    translation map now sees arithmetic text).
+  evidence: 'Inconclusive. The transplant method (which patches one position per word)
+    failed its own sanity check: it did not reproduce the Qwen-to-Qwen transfer that
+    stitching showed (0.07 vs needed 0.15). So it can''t answer the family question.
+    Suspected cause: Qwen writes '' 1'' as a bare space token plus ''1'', and the
+    method never touches the space token.'

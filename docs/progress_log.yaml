@@ -107,3 +107,8 @@
     a made-up arithmetic rule work inside another Qwen model (0.50), including the
     part already ''digested'' (0.25, half of within-model). Late (75%) states don''t
     transfer for any rule type. Next: does it hold across model families?'
+- at: '2026-12-13T11:57:00Z'
+  text: 'H-030 (does the arithmetic-rule state cross model families?) is inconclusive:
+    the transplant method failed its own check (it didn''t reproduce the within-Qwen
+    transfer). Suspect a tokenisation detail - Qwen''s bare-space token before digits,
+    which that method never patches. Quick diagnosis run going.'
