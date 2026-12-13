@@ -1413,3 +1413,19 @@ Run `runs/p2-h016-confirm/` (8 trained + 2 random-init models, 120 new words).
   - The direction repeated on disjoint words: 4 of 6 nature categories sit above the convention mean, 0.696.
   - With 6 categories per side, the between-category spread (game 0.64 to role 0.77; plant 0.68 to animal and body 0.78) is as large as the effect.
 - **Observation, for the record:** the nature − convention gap is +0.04 to +0.07 across two disjoint word sets. Whether it belongs to basis or to particular categories can't be separated with this many categories. A new hypothesis would need about 20+ categories per side; it is not proposed now.
+
+## 2026-12-13 05:13 UTC — Early-training dip probe: expectations (exploratory)
+Script: `experiments/p2_dip.py`. Measures per checkpoint at mid depth: xfam, init, embed, emb0, aniso, erank (definitions in the docstring).
+
+**Observation (existing checkpoints 0 / 64 / 512 / 2000 / 8000 / 143000, both sizes; seen before writing this):**
+- At step 64, emb0 = 1.000: the input embedding has not changed.
+- The mid layer has moved: CKA to its own init is 0.67–0.71.
+- Its CKA to the embedding drops from 0.75–0.76 to 0.57–0.59.
+- Anisotropy rises from 0.47–0.53 to 0.60–0.63. Effective rank falls from 152–160 to 124–127.
+- By step 2000 the embedding has started to change (emb0 0.76–0.90) and embed recovers (0.67–0.79).
+
+**Expectations for the dense checkpoints** (1, 2, 4, 8, 16, 32, 128, 256, 1000; both sizes):
+- **E1.** xfam has a minimum in steps [32, 256], at least 0.05 below step 0.
+- **E2.** emb0 ≥ 0.99 at every step ≤ 256: the dip happens while the embedding is still fixed, so the blocks drive it.
+- **E3.** Among steps ≤ 512, aniso peaks within one checkpoint of the xfam minimum. Candidate mechanism: a common direction swamps the inherited token structure.
+- **E4.** erank decreases from step 0 to the xfam minimum.

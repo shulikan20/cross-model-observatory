@@ -124,3 +124,8 @@ jobs:
     deps: []
     done: runs/p2-h016-confirm/result.json
     cmd: python3 -m experiments.p2_h016_confirm
+  - id: dip-extract
+    where: cloud   # early-training dip probe, expectations FINDINGS 2026-12-13 05:13
+    deps: []
+    done: runs/p2-dip/results_dense.json
+    cmd: python3 scripts/extract_prune.py pythia160m@step1,pythia160m@step2,pythia160m@step4,pythia160m@step8,pythia160m@step16,pythia160m@step32,pythia160m@step128,pythia160m@step256,pythia160m@step1000,pythia410m@step1,pythia410m@step2,pythia410m@step4,pythia410m@step8,pythia410m@step16,pythia410m@step32,pythia410m@step128,pythia410m@step256,pythia410m@step1000 && python3 -m experiments.p2_dip && cp runs/p2-dip/results.json runs/p2-dip/results_dense.json
