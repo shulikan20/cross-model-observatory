@@ -174,3 +174,8 @@ jobs:
     deps: []
     done: runs/p2-stitch-arith-split/B_qwen3b.json
     cmd: python3 -m experiments.p2_stitch --config configs/p2_stitch_arith_split.yaml
+  - id: transplant-op-rep
+    where: mac   # H-031, pre-registered FINDINGS 2026-12-13
+    deps: []
+    done: runs/p2-rule-transplant-op-rep/olmo1b.json
+    cmd: python3 -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_op_rep.yaml

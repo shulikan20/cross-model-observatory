@@ -346,5 +346,29 @@
   "kill": "fidelity >=0.93 and (C1 or C2 fails)",
   "family": "D",
   "updated": "2026-12-13T10:42:32"
+ },
+ {
+  "id": "H-030",
+  "plain": "The arithmetic-rule state crosses between Qwen models of different sizes (H-029). Does it also cross into models from other families (SmolLM, OLMo), which were trained by different people on different data?",
+  "evidence": "Inconclusive. The transplant method (which patches one position per word) failed its own sanity check: it did not reproduce the Qwen-to-Qwen transfer that stitching showed (0.07 vs needed 0.15). So it can't answer the family question. Suspected cause: Qwen writes ' 1' as a bare space token plus '1', and the method never touches the space token.",
+  "statement": "With arithmetic-covering maps, the digested operator state (restw) transplants across model families (SmolLM/OLMo <-> Qwen), not only within Qwen.",
+  "mode": "investigative",
+  "status": "dropped",
+  "prediction": "M: qwen-qwen restw >=0.15; H: cross-fam restw >=0.15 and >=0.5x qwen-qwen",
+  "kill": "M holds and cross-fam restw <=0.08",
+  "family": "D",
+  "updated": "2026-12-13T11:55:29"
+ },
+ {
+  "id": "H-031",
+  "plain": "Second try at the family question. Instead of ADDING the other model's rule signal on top of what the recipient already read (which the recipient resists), REPLACE the recipient's states at the rule positions with the translated states. Does the arithmetic rule then cross into SmolLM and OLMo?",
+  "evidence": "Running (pre-registered).",
+  "statement": "Measured by replacement (carried information, not override), the digested operator state transplants across model families with arithmetic-covering maps.",
+  "mode": "investigative",
+  "status": "running",
+  "prediction": "M: qwen-qwen restw rep>=0.15; H: cross-fam >=0.15 and >=0.5x qwen-qwen; repsh<=0.05",
+  "kill": "M holds and cross-fam <=0.08",
+  "family": "D",
+  "updated": "2026-12-13T12:35:30"
  }
 ]

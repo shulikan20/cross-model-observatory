@@ -201,7 +201,15 @@ items:
   title: 'Diagnosis: which tokens carry the transferable arithmetic rule?'
   why: Stitching works but transplant doesn't; suspect Qwen's bare-space token before
     digits, which transplant never touches
-  state: running
+  state: done
   machine: cloud
+  pct: 100
+  note: 'Not the token: the patch TYPE. Replacing states transfers (0.26); adding
+    a difference on top of the recipient''s own reading doesn''t (0.06)'
+- step: 3 Rules (intervention)
+  title: 'H-031: cross-family operator transfer, measured by replacement'
+  why: Retry the family question with the patch type that works within Qwen
+  state: running
+  machine: mac
   pct: 5
-  note: ~20 min
+  note: 5x5 models; ~1.5 h

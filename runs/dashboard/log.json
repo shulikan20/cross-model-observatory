@@ -82,5 +82,13 @@
  {
   "at": "2026-12-13T10:45:00Z",
   "text": "H-029 confirmed on held-out prompts: one Qwen model's mid-depth states for a made-up arithmetic rule work inside another Qwen model (0.50), including the part already 'digested' (0.25, half of within-model). Late (75%) states don't transfer for any rule type. Next: does it hold across model families?"
+ },
+ {
+  "at": "2026-12-13T11:57:00Z",
+  "text": "H-030 (does the arithmetic-rule state cross model families?) is inconclusive: the transplant method failed its own check (it didn't reproduce the within-Qwen transfer). Suspect a tokenisation detail - Qwen's bare-space token before digits, which that method never patches. Quick diagnosis run going."
+ },
+ {
+  "at": "2026-12-13T12:40:00Z",
+  "text": "Diagnosis: the cross-model rule signal is there, but the recipient resists it. Replacing its states transfers the rule (0.26); adding the same signal on top of its own reading barely does (0.06). Earlier 'doesn't cross' transplant results measured override, not carried information. Re-running the family test (H-031) with replacement."
  }
 ]

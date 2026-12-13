@@ -1,1 +1,0 @@
-2026-12-13T12:32:23 e11704ad7391cd9a16ee7a95c292778f9d5fa768-dirty argv=/home/user/cross-model-observatory/experiments/p2_rule_transplant.py --config configs/p2_rule_transplant_op_rep.yaml --limit 2 --recipients qwen1.5b --donors qwen1.5b,qwen0.5b

@@ -112,3 +112,9 @@
     the transplant method failed its own check (it didn''t reproduce the within-Qwen
     transfer). Suspect a tokenisation detail - Qwen''s bare-space token before digits,
     which that method never patches. Quick diagnosis run going.'
+- at: '2026-12-13T12:40:00Z'
+  text: 'Diagnosis: the cross-model rule signal is there, but the recipient resists
+    it. Replacing its states transfers the rule (0.26); adding the same signal on
+    top of its own reading barely does (0.06). Earlier ''doesn''t cross'' transplant
+    results measured override, not carried information. Re-running the family test
+    (H-031) with replacement.'

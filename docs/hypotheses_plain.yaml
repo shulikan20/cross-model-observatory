@@ -197,3 +197,9 @@ H-030:
     stitching showed (0.07 vs needed 0.15). So it can''t answer the family question.
     Suspected cause: Qwen writes '' 1'' as a bare space token plus ''1'', and the
     method never touches the space token.'
+H-031:
+  plain: Second try at the family question. Instead of ADDING the other model's rule
+    signal on top of what the recipient already read (which the recipient resists),
+    REPLACE the recipient's states at the rule positions with the translated states.
+    Does the arithmetic rule then cross into SmolLM and OLMo?
+  evidence: Running (pre-registered).

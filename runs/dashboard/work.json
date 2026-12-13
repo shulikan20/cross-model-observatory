@@ -262,5 +262,38 @@
   "note": "Confirmed: mid-depth stitch 0.50, digested part 0.25; late stitch fails for all rules",
   "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
+ },
+ {
+  "step": "3 Rules (intervention)",
+  "title": "H-030: does the digested operator cross model FAMILIES with good maps?",
+  "why": "H-029 showed it crosses within Qwen; SmolLM/OLMo test whether it is family-specific",
+  "state": "done",
+  "machine": "mac",
+  "pct": 100,
+  "note": "Inconclusive: the transplant method itself failed its check (Qwen-Qwen 0.07); diagnosing why",
+  "updated": "2026-12-13T06:36:00Z",
+  "eta_finish": "Wed 16 - Thu 17 Dec 2026"
+ },
+ {
+  "step": "3 Rules (intervention)",
+  "title": "Diagnosis: which tokens carry the transferable arithmetic rule?",
+  "why": "Stitching works but transplant doesn't; suspect Qwen's bare-space token before digits, which transplant never touches",
+  "state": "done",
+  "machine": "cloud",
+  "pct": 100,
+  "note": "Not the token: the patch TYPE. Replacing states transfers (0.26); adding a difference on top of the recipient's own reading doesn't (0.06)",
+  "updated": "2026-12-13T06:36:00Z",
+  "eta_finish": "Wed 16 - Thu 17 Dec 2026"
+ },
+ {
+  "step": "3 Rules (intervention)",
+  "title": "H-031: cross-family operator transfer, measured by replacement",
+  "why": "Retry the family question with the patch type that works within Qwen",
+  "state": "running",
+  "machine": "mac",
+  "pct": 5,
+  "note": "5x5 models; ~1.5 h",
+  "updated": "2026-12-13T06:36:00Z",
+  "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  }
 ]

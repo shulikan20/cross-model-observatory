@@ -359,6 +359,18 @@
    "findings_ref": "2026-12-13 H-030 expectations",
    "created": "2026-12-13T10:43:44",
    "updated": "2026-12-13T11:55:29"
+  },
+  {
+   "id": "H-031",
+   "statement": "Measured by replacement (carried information, not override), the digested operator state transplants across model families with arithmetic-covering maps.",
+   "mode": "investigative",
+   "prediction": "M: qwen-qwen restw rep>=0.15; H: cross-fam >=0.15 and >=0.5x qwen-qwen; repsh<=0.05",
+   "kill_criterion": "M holds and cross-fam <=0.08",
+   "status": "running",
+   "family": "D",
+   "findings_ref": "2026-12-13 H-031 expectations",
+   "created": "2026-12-13T12:35:30",
+   "updated": "2026-12-13T12:35:30"
   }
  ],
  "hypothesis_runs": [
@@ -475,6 +487,11 @@
   [
    "H-030",
    "p2-rule-transplant-op-arith",
+   "evidence"
+  ],
+  [
+   "H-031",
+   "p2-rule-transplant-op-rep",
    "evidence"
   ]
  ],
@@ -844,6 +861,12 @@
    "dropped",
    "manipulation check failed: qwen-qwen restw 0.07 with arith maps (word-final transplant format); uninformative about families",
    "2026-12-13T11:55:29"
+  ],
+  [
+   "H-031",
+   "running",
+   "created",
+   "2026-12-13T12:35:30"
   ]
  ]
 }
