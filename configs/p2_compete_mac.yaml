@@ -1,0 +1,15 @@
+name: p2-compete-mac
+date: 2026-12-13
+mode: exploratory        # same as p2-compete; recipient qwen3b split off to the Mac for time
+seed: 0
+splits: [val]
+rules: [operator/plusk, operator/plus2, operator/times1, classify1/fly, classify1/water, classify1/metal]
+max_pairs_per_rule: 8
+min_gap: 1.0
+fracs: [0.25, 0.5]
+ridge: 0.1
+qs: [0.25, 0.5, 0.75, 1.0]
+alphas: [0.5, 1, 2, 4]
+rand_alphas: [1, 2, 4]
+models: [qwen0.5b, qwen1.5b, qwen3b]
+recipients: [qwen3b]

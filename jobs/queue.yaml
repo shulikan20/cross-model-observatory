@@ -199,3 +199,8 @@ jobs:
     deps: []
     done: runs/p2-stitch-late/B_qwen3b.json
     cmd: python3 -m experiments.p2_stitch --config configs/p2_stitch_late.yaml
+  - id: compete-mac
+    where: mac   # recipient qwen3b of the competition run (same config, split for time)
+    deps: []
+    done: runs/p2-compete-mac/B_qwen3b.json
+    cmd: python3 -m experiments.p2_compete --config configs/p2_compete_mac.yaml

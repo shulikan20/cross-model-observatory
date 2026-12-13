@@ -60,7 +60,7 @@ def main():
         del model
         log(f"[compete] states {m} {time.time() - t0:.0f}s")
     rng = np.random.default_rng(cfg["seed"])
-    for B in ms:
+    for B in cfg.get("recipients", ms):
         path = os.path.join(run, f"B_{B}.json")
         if os.path.exists(path):
             continue
