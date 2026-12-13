@@ -57,16 +57,19 @@
     <p>The work runs on five small, openly available models (Qwen2.5 0.5B, 1.5B and 3B; SmolLM2-1.7B; OLMo-2-1B), plus untrained copies as a baseline. It is split between a cloud machine and your Mac.</p>
     <h3>The main tool: transplanting internal states</h3>
     <p>We take an internal state from one place (another model, another layer, another prompt), insert it into a model while it runs, and see whether its answer changes. Similarity tells us where to look; transplanting tells us what actually matters for the answer. Every transplant is compared with controls that insert random or meaningless changes of the same size, so that we don't mistake damage for an effect.</p>
-    <h3>The steps</h3>
-    <ol>
-      <li><b>Phase-1 close-out</b> – finish the replication of "Plato's Key": a subject's internal state (e.g. for "Paris") from one model can be rotated into another model and used there.</li>
-      <li><b>Structure</b> – which parts of different models look alike (concepts, translations, word senses, relations), and does looking alike predict working alike?</li>
-      <li><b>Rules</b> – give a model a made-up rule in the prompt, find where it is held inside, and try to transplant it into another model that never saw it.</li>
-      <li><b>Formation and dynamics</b> – how internal states build up and reorganise as information arrives piece by piece, or when it is contradicted.</li>
-      <li><b>Integration</b> – when two models each hold part of the information, does combining them produce something neither had, and what is lost?</li>
-      <li><b>Convergence</b> – do models become more alike with more training and more size?</li>
-      <li><b>Experience words</b> – do models arrange emotion words the way people rate them?</li>
-    </ol>
+    <h3>How results are judged</h3>
+    <p>Four levels of evidence are kept apart, from weakest to strongest: <b>geometric</b> (two models' internal states look alike), <b>semantic</b> (the same content can be read out of both), <b>functional</b> (one model's states, mapped across, still work inside the other) and <b>causal</b> (changing the states changes what the model does). Looking alike is not taken as evidence of working alike. No outcome is treated as the expected destination: models may converge, keep useful differences, or share only some kinds of structure.</p>
+  </section>
+
+  <section class="card" id="bigpicture">
+    <h2>Big picture: blocks and experiments</h2>
+    <p class="muted">The research plan in order of priority. "Level" is the strongest kind of evidence each experiment can give.</p>
+    <div class="tw">
+      <table data-source="plan" data-row-key="experiment">
+        <thead><tr><th data-field="block">Block</th><th data-field="experiment">Experiment</th><th data-field="question">Question</th><th data-field="could_show">What it could show</th><th data-field="level">Level</th><th data-field="status">Status</th><th data-field="result">Result so far</th></tr></thead>
+        <tbody data-draw="plantable"></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="card" id="by-step" data-embeddable>
@@ -210,6 +213,20 @@
       fill.style.width = Math.max(0, Math.min(100, Number(r.pct || 0))) + '%'; fill.style.background = stateColor[r.state] || dash.colors[0]; bar.append(fill);
       const lab = document.createElement('span'); lab.textContent = `${r.pct}%`; p.append(lab, bar);
       td(r.note);
+      tb.append(tr);
+    }
+  });
+  dash.draw('plantable', (tb) => {
+    const d = dash.data('plan');
+    tb.replaceChildren();
+    if (d.status === 'error') { errRow(tb, 7, 'The plan could not load.'); return; }
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      const td = (v, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = v ?? ''; tr.append(c); return c; };
+      td(r.block); td(r.experiment); td(r.question, 'why'); td(r.could_show, 'why'); td(r.level);
+      const s = td(''); const pill = document.createElement('span'); pill.className = 'pill'; pill.textContent = r.status; s.append(pill);
+      td(r.result, 'why');
       tb.append(tr);
     }
   });

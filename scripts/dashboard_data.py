@@ -24,6 +24,8 @@ def main():
                 statement=h["statement"], mode=h["mode"], status=h["status"], prediction=h.get("prediction", ""),
                 kill=h.get("kill_criterion", ""), family=h.get("family", ""), updated=h["updated"]) for h in hyp]
     log = yaml.safe_load(open(os.path.join(ROOT, "docs", "progress_log.yaml")))
+    bigplan = sorted(yaml.safe_load(open(os.path.join(ROOT, "docs", "plan.yaml"))), key=lambda r: r["order"])
+    json.dump(bigplan, open(os.path.join(OUT, "plan.json"), "w"), indent=1)
     for name, rows in (("work", work), ("hypotheses", hyp), ("log", log)):
         json.dump(rows, open(os.path.join(OUT, f"{name}.json"), "w"), indent=1)
     print(f"work {len(work)} hypotheses {len(hyp)} log {len(log)}")
