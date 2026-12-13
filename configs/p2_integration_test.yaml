@@ -1,6 +1,6 @@
 name: p2-integration-test
 date: 2026-12-13
-mode: confirmatory       # H-022, pre-registered FINDINGS 2026-12-13 01:47 UTC; test worlds, run once
+mode: confirmatory       # H-022, pre-registered FINDINGS 2026-12-13 01:44 UTC; test worlds, run once
 seed: 0
 n_worlds: 40
 splits: [test]

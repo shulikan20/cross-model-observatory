@@ -1198,7 +1198,7 @@ The three middle columns are probe test Spearman.
 - **I4 (confident consensus).** E(agree) > 1 in all pairs: an agreeing message makes B more confident than its own evidence alone.
 - **Interpretation boundary:** this setup cannot produce "emergence" by the brief's criteria, because the simple concatenation (own_P) already solves the task. It measures competition, persistence and loss only.
 
-## 2026-12-13 01:47 UTC — Step 5 integration (text channel) OBSERVATION (exploratory; train+val worlds) scored against the 01:16 expectations; pre-registration of H-022 on test worlds
+## 2026-12-13 01:44 UTC — Step 5 integration (text channel) OBSERVATION (exploratory; train+val worlds) scored against the 01:16 expectations; pre-registration of H-022 on test worlds
 Run `runs/p2-integration/` (cloud, 01:18–01:43). 60 (wP, wQ) twin directions per B, kept if B's own gap own_P − own_Q is > 1 nat (60/60 kept).
 
 **A's messages.**

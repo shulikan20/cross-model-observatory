@@ -90,7 +90,7 @@ jobs:
     done: runs/p2-integration/B_olmo1b.json
     cmd: python3 -m experiments.p2_integration --config configs/p2_integration.yaml
   - id: integration-test
-    where: cloud   # H-022 confirmatory, pre-registered FINDINGS 2026-12-13 01:47
+    where: cloud   # H-022 confirmatory, pre-registered FINDINGS 2026-12-13 01:44
     deps: []
     done: runs/p2-integration-test/B_olmo1b.json
     cmd: python3 -m experiments.p2_integration --config configs/p2_integration_test.yaml

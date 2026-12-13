@@ -260,7 +260,7 @@
    "kill_criterion": "|self - cross| > 0.10 given a correct message.",
    "status": "proposed",
    "family": "integration",
-   "findings_ref": "FINDINGS 2026-12-13 01:47",
+   "findings_ref": "FINDINGS 2026-12-13 01:44",
    "created": "2026-12-13T01:44:16",
    "updated": "2026-12-13T01:44:16"
   }
