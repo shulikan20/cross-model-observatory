@@ -4,11 +4,10 @@ Started automatically by lab.runs.Logger (once per process). A daemon thread mea
 `every` seconds:
   macOS : `top -l 1 -pid PID -stats mem` (the footprint, which includes MPS/unified memory; plain RSS hid the leak)
   Linux : VmRSS from /proc/self/status
-It writes a "[mem]" line to the run log every `log_every` seconds, and when the footprint exceeds the limit it logs
-the reason and exits the process with code 86 (the worker marks the job failed; nothing is half-written because
-results go through lab.runs.dump). Growth is visible in any smoke run's log.
-
-Limit: env LAB_MEM_LIMIT_GB (default 11 on macOS, 12 on Linux). LAB_MEM_GUARD=0 disables it.
+It writes a "[mem]" line to the run log every `log_every` seconds. Growth beyond 1.5x + 2 GB of the footprint
+settled after start-up (10 min) logs a WARNING on every check (a leak shows within minutes; the job keeps running).
+Only past a machine-safety cap (80% of physical RAM, or LAB_MEM_LIMIT_GB) does it log and exit with code 86.
+LAB_MEM_GUARD=0 disables it.
 """
 from __future__ import annotations
 
@@ -41,23 +40,42 @@ def footprint_gb(pid: int | None = None) -> float | None:
     return None
 
 
-def start(log, limit_gb: float | None = None, every: int = 30, log_every: int = 120):
+def total_ram_gb() -> float:
+    try:
+        if sys.platform == "darwin":
+            return int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout) / 1e9
+        with open("/proc/meminfo") as f:
+            return int(f.readline().split()[1]) / 1e6
+    except Exception:
+        return 16.0
+
+
+def start(log, limit_gb: float | None = None, every: int = 30, log_every: int = 120, warmup: int = 600):
+    """Growth (the leak signature) only WARNS; the hard stop is a machine-safety cap, not a job-size rule:
+    LAB_MEM_LIMIT_GB if set, else 80% of physical RAM (2026-12-13, after the user's point that a fixed 10 GB cap
+    would kill legitimately large jobs)."""
     global _started
     if _started or os.environ.get("LAB_MEM_GUARD", "1") == "0":
         return
     _started = True
-    limit = limit_gb or float(os.environ.get("LAB_MEM_LIMIT_GB", 11 if sys.platform == "darwin" else 12))
+    limit = limit_gb or float(os.environ.get("LAB_MEM_LIMIT_GB", 0) or 0.8 * total_ram_gb())
+    t0 = time.time()
 
     def run():
-        last_log, first = 0.0, None
+        last_log, base = 0.0, None
         while True:
             gb = footprint_gb()
             if gb is not None:
-                first = first if first is not None else gb
-                if time.time() - last_log >= log_every:
-                    log(f"[mem] footprint {gb:.1f} GB (first {first:.1f}, limit {limit:.1f})"); last_log = time.time()
+                if base is None and time.time() - t0 >= warmup:
+                    base = gb  # footprint once start-up (model load, caches) has settled
+                grow = base is not None and gb > 1.5 * base + 2.0
+                if grow or time.time() - last_log >= log_every:
+                    log(f"[mem] footprint {gb:.1f} GB (settled {base if base is None else round(base, 1)}, "
+                        f"safety cap {limit:.1f})" + ("  WARNING: growing, possible leak" if grow else ""))
+                    last_log = time.time()
                 if gb > limit:
-                    log(f"[mem] ABORT: footprint {gb:.1f} GB > limit {limit:.1f} GB (set LAB_MEM_LIMIT_GB to change)")
+                    log(f"[mem] ABORT: footprint {gb:.1f} GB > safety cap {limit:.1f} GB "
+                        f"(80% of RAM unless LAB_MEM_LIMIT_GB is set)")
                     os._exit(86)
             time.sleep(every)
     threading.Thread(target=run, daemon=True, name="memguard").start()
