@@ -8,7 +8,9 @@ Embedding per image: CLS token of the last layer (pooler for CLIP), and mean pat
 Language models: class word in the bank carrier "Here is a word: {}", last token of the word, all layers.
 RDM: 1 - cosine of mean-centred class prototypes. RSA: Spearman over the upper triangle.
 Reported per (vision, LM): RSA at LM depth 0.5 (primary) and max over LM layers >= 1 (secondary, with a
-permutation null that also takes the max over layers); image split-half ceiling RSA(half A, half B).
+permutation null that also takes the max over layers); image split-half ceiling RSA(half A, half B);
+partial_mid = RSA at depth 0.5 controlling (Spearman partial) for the random-init ViT's RDM (low-level image
+statistics; added after the explore run showed vit-rand RSA 0.18-0.23).
 
     python3 -m experiments.p2_vision extract      # caches (vision: cache/vision_v1, words: cache/vision_words_v1)
     python3 -m experiments.p2_vision analyse --split explore
@@ -127,6 +129,8 @@ def analyse(sp, log, n_perm=1000, seed=0):
     rng = np.random.default_rng(seed)
     perms = [rng.permutation(len(cls_idx)) for _ in range(n_perm)]
     res = dict(split=sp, classes=[FINE[c] for c in cls_idx], n_natural=len(nat), n_artifact=len(art), per={})
+    zr = np.load(os.path.join(VCACHE, "vit-rand.npz"))
+    Drand = {tok: rdm(protos(zr[tok].astype(np.float64), labels, cls_idx)) for tok in ("cls", "mean")}
     for v in VISION:
         z = np.load(os.path.join(VCACHE, f"{v}.npz"))
         for tok in ("cls", "mean"):
@@ -149,7 +153,8 @@ def analyse(sp, log, n_perm=1000, seed=0):
                 for name, ks in (("natural", nat), ("artifact", art)):
                     if len(ks) >= 6:
                         sub[name] = float(spearmanr(tri(Dv[np.ix_(ks, ks)]), tri(Dl[mid][np.ix_(ks, ks)])).correlation)
-                res["per"][f"{v}|{tok}|{m}"] = dict(mid=float(per_layer[mid]), best=float(per_layer[best]), best_layer=best,
+                pr = partial_spearman(tri(Dv), tri(Dl[mid]), tri(Drand[tok])) if v != "vit-rand" else None
+                res["per"][f"{v}|{tok}|{m}"] = dict(mid=float(per_layer[mid]), partial_mid=pr, best=float(per_layer[best]), best_layer=best,
                                                    L=L, ceiling=float(ceil),
                                                    p_mid=float((np.sum(np.array(null_mid) >= per_layer[mid]) + 1) / (len(null_mid) + 1)),
                                                    null_max95=float(np.percentile(null_max, 95)), sub=sub,
@@ -157,6 +162,16 @@ def analyse(sp, log, n_perm=1000, seed=0):
                 log(f"[vision] {v}/{tok} vs {m}: mid {per_layer[mid]:+.3f} (p {res['per'][f'{v}|{tok}|{m}']['p_mid']:.3f}) "
                     f"best {per_layer[best]:+.3f}@{best}/{L} null95max {np.percentile(null_max, 95):+.3f} ceil {ceil:.2f} sub {sub}")
     return res
+
+
+def partial_spearman(x, y, z):
+    """Spearman partial correlation of x and y controlling for z (Pearson on ranks, residualised on rank(z))."""
+    from scipy.stats import rankdata
+    rx, ry, rz = rankdata(x), rankdata(y), rankdata(z)
+    A = np.c_[np.ones_like(rz), rz]
+    ex = rx - A @ np.linalg.lstsq(A, rx, rcond=None)[0]
+    ey = ry - A @ np.linalg.lstsq(A, ry, rcond=None)[0]
+    return float(np.corrcoef(ex, ey)[0, 1])
 
 
 def images_meta():

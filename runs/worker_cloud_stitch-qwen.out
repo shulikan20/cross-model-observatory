@@ -9,3 +9,7 @@
 05:37:32 [stitch] states qwen3b 139s
 Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3453.60it/s]
 05:43:37 [stitch] B=qwen0.5b 60/96
+05:45:40 [stitch] B=qwen0.5b 80/96
+05:46:36 [stitch] B=qwen0.5b done 544s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3749.32it/s]
+05:47:25 [stitch] B=qwen1.5b 0/96

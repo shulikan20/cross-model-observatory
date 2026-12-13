@@ -3,3 +3,6 @@
 05:35:12 [stitch] states qwen1.5b 42s
 05:37:32 [stitch] states qwen3b 139s
 05:43:37 [stitch] B=qwen0.5b 60/96
+05:45:40 [stitch] B=qwen0.5b 80/96
+05:46:36 [stitch] B=qwen0.5b done 544s
+05:47:25 [stitch] B=qwen1.5b 0/96
