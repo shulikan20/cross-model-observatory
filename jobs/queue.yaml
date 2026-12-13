@@ -99,3 +99,8 @@ jobs:
     deps: []
     done: runs/p2-integration-latent/B_olmo1b.json
     cmd: python3 -m experiments.p2_integration_latent --config configs/p2_integration_latent.yaml
+  - id: integration-latent-test
+    where: cloud   # H-023 confirmatory, pre-registered FINDINGS 2026-12-13 03:04
+    deps: []
+    done: runs/p2-integration-latent-test/B_olmo1b.json
+    cmd: python3 -m experiments.p2_integration_latent --config configs/p2_integration_latent_test.yaml

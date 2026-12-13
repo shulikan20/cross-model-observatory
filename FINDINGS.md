@@ -1275,3 +1275,27 @@ Run `runs/p2-rule-transplant-op/` (Mac, 5 × 5). Metric: best layer pair, α = 1
 - Cross-family restw medians: 0.06 for all three operator rules. diffw (answer-word part) does transfer: Qwen ↔ Qwen 0.32, cross-family 0.42; dose-monotone 100%.
 - **Observation (outside the predictions).** plus2 Qwen ↔ Qwen restw was 0.25 and 0.20 in 2 of 6 pairs. Worth a look if stitching is tried.
 - **Diagnosis of the original null:** not "the map lacked operator text". With a family-fitted linear map, the digested state still doesn't cross. Remaining possibilities: it is non-linear across models, or it is spread over positions/layers that a one-position patch doesn't capture.
+
+## 2026-12-13 03:04 UTC — Result: step 5b, latent channel (exploratory; train+val; expectations 02:01)
+Run `runs/p2-integration-latent/`. Scorer: `experiments/p2_integration_latent_score.py`, written before the results; it drops twins where |own_P − own_Q| < 0.5. T = E(α=1) − E(shuffled).
+
+| f | self T | same-family T | cross-family T | E(α=1) self / other | E(shuffled) | E(noise) | fidelity self / family / cross |
+|---|---|---|---|---|---|---|---|
+| 0.50 | −0.03 | −0.02 | −0.00 | 0.01 / 0.05–0.10 | 0.04–0.10 | ≈ 0.02 | 1 / 0.44 / 0.38 |
+| 0.75 | 0.19 | 0.03 | 0.04 | 0.29 / 0.33 | 0.10–0.30 | ≈ 0.02 | 1 / 0.41 / 0.36 |
+| 0.90 | **0.46** | **0.13** | **0.12** | 0.72 / 0.56–0.60 | 0.26 / 0.45–0.47 | ≈ 0.01 | 1 / 0.42 / 0.34 |
+
+- **L1 met.** Self T is 0.42–0.48 in every model at f = 0.9.
+- **L2 partly met.** Self ≫ other models: pooled cell means 0.46 [0.42, 0.49] against 0.12 [0.11, 0.13] (cell bootstrap, not clustered by world). Same family ≈ cross-family (0.13 against 0.12), so the family part of the ordering failed. qwen3b → qwen1.5b 0.18, but qwen1.5b → qwen3b 0.09.
+- **L3 not met.** Spearman(fidelity, T) over the 12 non-self pairs is +0.37 (p = 0.24).
+- **L4 met.** Noise ≈ 0.01. The α = 0.5 T values are below α = 1, but the comparison is weak: the shuffled control is an α = 1 replacement.
+- **Observation.** In the non-self pairs, most of the move comes from erasure. A mapped state from an unrelated world moves B 0.45 of the way; the source's own content adds 0.12. All 12 non-self pairs have T > 0 (0.09–0.18).
+- **Interpretation (hypothesis).** Text carries content independent of the source (H-022). A linearly mapped late state carries mostly "overwrite B's own reading" plus a small content signal that is the same for all non-self sources. This matches H-020: what crosses linearly is coarse; detail stays in each model's coordinates.
+
+## 2026-12-13 03:04 UTC — Pre-registration: H-023 (confirmatory, test worlds, run once)
+**H-023:** through a linearly mapped late (f = 0.9) final-position state, another model's content moves B much less than B's own state does. Unlike text, the latent channel is source-dependent.
+- Config: `configs/p2_integration_latent_test.yaml` (test worlds, f = 0.9). Same scorer and same T.
+- **P1.** Self T ≥ 0.30 (pooled over the 4 models).
+- **P2.** Pooled non-self T ≤ 0.5 × pooled self T.
+- **P3.** Pooled non-self T > 0.05: a small content signal does cross.
+- **Kill:** non-self T ≥ 0.75 × self T, i.e. the source doesn't matter, as with text. If P1 fails, the test is uninformative, not a kill.

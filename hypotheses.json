@@ -263,6 +263,18 @@
    "findings_ref": "FINDINGS 2026-12-13 01:44",
    "created": "2026-12-13T01:44:16",
    "updated": "2026-12-13T01:57:38"
+  },
+  {
+   "id": "H-023",
+   "statement": "Through a linearly mapped late final-position state, another model's content moves B much less than B's own state does (latent channel is source-dependent, unlike text).",
+   "mode": "confirmatory",
+   "prediction": "Test worlds, f=0.9: self T>=0.30; non-self T<=0.5*self; non-self T>0.05",
+   "kill_criterion": "non-self T >= 0.75*self T",
+   "status": "running",
+   "family": "E",
+   "findings_ref": "FINDINGS 2026-12-13 03:04",
+   "created": "2026-12-13T03:04:06",
+   "updated": "2026-12-13T03:04:06"
   }
  ],
  "hypothesis_runs": [
@@ -324,6 +336,16 @@
   [
    "H-018",
    "p2-formation",
+   "evidence"
+  ],
+  [
+   "H-023",
+   "p2-integration-latent",
+   "evidence"
+  ],
+  [
+   "H-023",
+   "p2-integration-latent-test",
    "evidence"
   ]
  ],
@@ -561,6 +583,12 @@
    "supported",
    "H-020a (FINDINGS 2026-12-13 02:02): with operator-sibling maps, plusk Qwen<->Qwen restw median 0.08 (<=0.10; kill 0.30 not hit); siblings informative within-model (plus2 qwen1.5b 0.36, qwen3b 0.56).",
    "2026-12-13T02:02:42"
+  ],
+  [
+   "H-023",
+   "running",
+   "created",
+   "2026-12-13T03:04:06"
   ]
  ]
 }
