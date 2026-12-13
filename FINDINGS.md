@@ -2441,3 +2441,35 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **M1 (general):** diff_out at its better α ≥ 0.4 and ≥ ridge ×1 + 0.2.
   - **M2 (no advantage at mid depth):** |diff_out − ridge| ≤ 0.1 at the better α. The difference-map advantage would then be specific to the late, stereotyped state.
 - Runs on the cloud after the cross-family run.
+
+## 2026-12-13 21:30 UTC — H-037 across families OBSERVATION (investigative, val), scored against X0–X2
+`runs/p2-late-patch-xf`, f 0.75, 97 used cells. Recipients follow the operator rule unevenly, so the used twins (gap ≥ 1 nat) are: Qwen-1.5B 53, SmolLM 28, OLMo 16.
+
+| B ← A | n | own ×1 | diff_out ×1 / ×2 | other ×1 / ×2 | rand ×1 / ×2 |
+|---|---|---|---|---|---|
+| qwen1.5b ← smollm | 35 | 0.98 | 0.59 / 0.82 | 0.67 / 0.70 | 0.11 / 0.26 |
+| qwen1.5b ← olmo | 18 | 1.00 | 0.71 / 0.94 | 0.77 / 0.83 | −0.00 / 0.03 |
+| smollm ← qwen1.5b | 18 | 0.96 | 0.73 / 1.13 | 0.48 / 0.96 | −0.00 / 0.01 |
+| smollm ← olmo | 10 | 0.96 | 0.58 / 1.13 | 0.58 / 1.01 | 0.04 / 0.13 |
+| olmo ← qwen1.5b | 8 | 0.96 | 0.87 / 1.91 | 0.80 / 1.37 | −0.11 / −0.10 |
+| olmo ← smollm | 8 | 0.96 | 0.84 / 1.52 | 0.66 / 1.29 | 0.12 / 0.33 |
+| **all** | 97 | 0.98 | **0.69 / 0.99** | 0.67 / 0.93 | 0.03 / 0.12 |
+
+- **X0** met (own 0.96–1.00 for each recipient; all ≥ 10 used twins).
+- **X1 met:** cross-family diff_out ×2 0.99 vs rand 0.12.
+- **X2:** no sign of a family advantage. Pairs without Qwen (SmolLM ↔ OLMo) are as high as pairs with it.
+- Values > 1 at ×2 for OLMo mean an overshoot (the clean answer is preferred more than with the clean prompt itself). Small n there.
+- **Reading (Hypothesis):**
+  - The late rule component (sign of the offset) is shared across three model families.
+  - A linear map fit only on *other* rules' twin differences carries it.
+  - It is not Qwen-specific. What earlier looked like "late = model-specific" was the map.
+- **Next:** held-out confirmation on test twins (H-038), after the mid-depth run.
+
+## 2026-12-13 21:30 UTC — Expectations: H-038, the late rule component across families on held-out twins (confirmatory, one look)
+- **Run:** `configs/p2_late_patch_xf_test.yaml` = the xf config with `splits: [test]`; same code. Scorer `experiments/p2_late_patch_h038.py`, written before the run.
+- **H-038:** "At 75% depth, the rule-dependent part of the query-token state transfers between model families (Qwen, SmolLM, OLMo) through a linear map fit on other rules' twin differences."
+- **Predictions (medians over used cross-family cells):**
+  - **R0:** own ×1 ≥ 0.8.
+  - **R1 (key):** diff_out ×2 ≥ 0.5 and ≥ rand ×2 + 0.3.
+  - **R2:** diff_out ×2 ≥ 0.4 for each recipient with ≥ 10 used twins.
+- **Kill:** R1 fails with R0 met.

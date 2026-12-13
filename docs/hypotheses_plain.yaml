@@ -218,3 +218,7 @@ H-037:
     map trained on rule differences. A general-purpose map misses it.'
   evidence: 'Confirmed on held-out twins (Qwen family): 0.84 of the full switch vs 0.14 random and 0.10
     with the general-purpose map. Cross-family not yet tested.'
+H-038:
+  plain: The same late rule part also passes between different model families (Qwen, SmolLM, OLMo), with
+    a map trained only on other rules' differences.
+  evidence: 'Validation: 0.99 of a full switch vs 0.12 random, in every family pair. Held-out test queued.'

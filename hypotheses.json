@@ -443,6 +443,18 @@
    "findings_ref": "FINDINGS 2026-12-13 H-037 expectations",
    "created": "2026-12-13T21:00:14",
    "updated": "2026-12-13T21:20:35"
+  },
+  {
+   "id": "H-038",
+   "statement": "At 75% depth the rule-dependent part of the query-token state transfers between model families (Qwen, SmolLM, OLMo) through a linear map fit on other rules' twin differences",
+   "mode": "confirmatory",
+   "prediction": "R1 cross-family diff_out x2 >= 0.5 and >= rand x2 + 0.3; R0 own >= 0.8; R2 each recipient (n>=10) >= 0.4 (test twins)",
+   "kill_criterion": "R1 fails with R0 met",
+   "status": "running",
+   "family": "A. Shared structure that works",
+   "findings_ref": "FINDINGS 2026-12-13 H-038 expectations",
+   "created": "2026-12-13T21:30:19",
+   "updated": "2026-12-13T21:30:19"
   }
  ],
  "hypothesis_runs": [
@@ -1042,6 +1054,12 @@
    "confirmed_heldout",
    "Test twins: own 0.95, diff_out x2 0.84 vs rand 0.14, ridge 0.10, each recipient >= 0.81. FINDINGS 2026-12-13 H-037 RESULT",
    "2026-12-13T21:20:35"
+  ],
+  [
+   "H-038",
+   "running",
+   "created",
+   "2026-12-13T21:30:19"
   ]
  ]
 }
