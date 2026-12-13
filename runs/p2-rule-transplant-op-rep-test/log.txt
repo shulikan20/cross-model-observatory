@@ -25,3 +25,5 @@
 15:40:40 [transplant] smollm1.7b 50/60 operator/times1 gap 5.76
 15:41:50 [transplant] recipient smollm1.7b done in 555s
 15:44:55 [transplant] olmo1b 20/60 operator/plus2 gap 1.13
+15:48:00 [transplant] olmo1b 50/60 operator/times1 gap 2.48
+15:48:46 [transplant] recipient olmo1b done in 416s

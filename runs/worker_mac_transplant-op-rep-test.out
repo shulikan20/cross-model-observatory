@@ -37,3 +37,5 @@
 15:41:50 [transplant] recipient smollm1.7b done in 555s
 Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:04<12:44,  4.30s/it]Loading weights:   1%|          | 2/179 [00:04<06:12,  2.10s/it]Loading weights:  45%|████▍     | 80/179 [00:05<00:03, 29.67it/s]Loading weights:  57%|█████▋    | 102/179 [00:05<00:02, 29.20it/s]Loading weights:  65%|██████▌   | 117/179 [00:06<00:02, 29.27it/s]Loading weights:  72%|███████▏  | 128/179 [00:06<00:01, 31.49it/s]Loading weights:  77%|███████▋  | 137/179 [00:07<00:01, 26.37it/s]Loading weights:  88%|████████▊ | 157/179 [00:07<00:00, 31.98it/s]Loading weights:  94%|█████████▍| 168/179 [00:07<00:00, 32.40it/s]Loading weights: 100%|██████████| 179/179 [00:07<00:00, 22.62it/s]
 15:44:55 [transplant] olmo1b 20/60 operator/plus2 gap 1.13
+15:48:00 [transplant] olmo1b 50/60 operator/times1 gap 2.48
+15:48:46 [transplant] recipient olmo1b done in 416s
