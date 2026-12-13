@@ -10,3 +10,5 @@
 09:55:47 [stitch] B=qwen3b 0/72
 10:20:06 [stitch] B=qwen3b 40/72
 10:33:09 [stitch] B=qwen3b 60/72
+10:42:04 [stitch] B=qwen3b done 2952s
+10:42:04 [stitch] done
