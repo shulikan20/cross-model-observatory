@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3079.65it/s]
+20:26:39 [lpatch] val twins 36, train twins 240
+20:27:28 [lpatch] states qwen0.5b 52s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  14%|█▎        | 46/338 [00:00<00:00, 435.75it/s]Loading weights:  39%|███▉      | 132/338 [00:00<00:00, 675.36it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1141.54it/s]
+20:29:48 [lpatch] states qwen1.5b 140s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  41%|████      | 178/434 [00:00<00:00, 1756.16it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 2851.70it/s]
+20:33:59 [lpatch] states qwen3b 251s
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3852.47it/s]
+/home/user/cross-model-observatory/experiments/p2_late_patch.py:87: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(lp[pr[0]] - lp[pr[1]])
+20:34:46 [lpatch] B=qwen0.5b f=0.5 A=qwen1.5b done
+20:35:39 [lpatch] B=qwen0.5b f=0.5 A=qwen3b done
+20:36:25 [lpatch] B=qwen0.5b f=0.75 A=qwen1.5b done
+20:37:13 [lpatch] B=qwen0.5b f=0.75 A=qwen3b done
+20:37:13 [lpatch] B=qwen0.5b 195s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3465.93it/s]
+20:39:17 [lpatch] B=qwen1.5b f=0.5 A=qwen0.5b done
+20:41:47 [lpatch] B=qwen1.5b f=0.5 A=qwen3b done
+20:43:45 [lpatch] B=qwen1.5b f=0.75 A=qwen0.5b done
+20:46:01 [lpatch] B=qwen1.5b f=0.75 A=qwen3b done
+20:46:01 [lpatch] B=qwen1.5b 527s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 73/434 [00:00<00:00, 722.28it/s]Loading weights:  34%|███▎      | 146/434 [00:00<00:00, 723.48it/s]Loading weights:  50%|█████     | 219/434 [00:00<00:00, 726.04it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 1133.09it/s]
+20:49:07 [lpatch] B=qwen3b f=0.5 A=qwen0.5b done
+20:52:31 [lpatch] B=qwen3b f=0.5 A=qwen1.5b done
+20:55:34 [lpatch] B=qwen3b f=0.75 A=qwen0.5b done
+20:58:59 [lpatch] B=qwen3b f=0.75 A=qwen1.5b done
+20:58:59 [lpatch] B=qwen3b 778s
+20:58:59 [lpatch] done

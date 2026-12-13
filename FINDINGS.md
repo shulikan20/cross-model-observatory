@@ -2364,3 +2364,34 @@ Scored by `experiments/p2_compete_v2_score.py runs/p2-compete-test` (unchanged).
   - **LP2:** ridge|1 ≤ 0.10, i.e. the earlier late null reproduced in additive form.
   - **LP3 (rule-specific vs generic):** other ≤ diff_out − 0.2 → the mapped difference is rule-specific. |other − diff_out| ≤ 0.1 → a generic "flip the answer" direction (fact-like, not rule transfer).
 - **Same readings at f 0.5** for comparison with the mid-depth stitch.
+
+## 2026-12-13 21:00 UTC — Late-state patching OBSERVATION (investigative, val), scored against LP0–LP3
+`runs/p2-late-patch`: 160 used cells per depth (6 ordered Qwen pairs × operator val twins with gap ≥ 1 nat). Medians; E = 1 means B answers as under the clean rule.
+
+| depth | own ×1 | **diff_out ×1 / ×2** | other ×1 / ×2 | ridge ×1 / ×2 | rand ×1 / ×2 |
+|---|---|---|---|---|---|
+| f 0.5 | 0.02 | 0.01 / 0.02 | 0.02 / 0.03 | 0.00 / 0.00 | 0.00 / 0.00 |
+| f 0.75 | **0.93** | **0.63 / 0.84** | 0.56 / 0.75 | 0.09 / 0.28 | 0.04 / 0.14 |
+
+Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 3B).
+- **LP0:** met at f 0.75 (0.93). At f 0.5, B's *own* clean states at the query positions do nothing (0.02): at mid depth the rule is not yet on the query tokens. So the mid-depth stitch worked through the rule-text positions, and nothing at f 0.5 below is interpretable for the query positions.
+- **LP1: met.** A's late difference, mapped by a map fit only on other rules' differences, flips B: 0.84 at ×2, against 0.14 for a norm-matched random direction.
+- **LP2: met** (ridge ×1 0.09): the earlier late null is reproduced.
+- **LP3: "generic" side** (other is 0.07–0.09 below diff_out). Diagnosis: all three operator rules' twins contrast "+ k" with "− k" (`a # b means a + b + 1` vs `… − 1`). A twin of another rule therefore carries the same rule component, the sign of the offset. B applies it to its own query numbers and produces the clean answer token (e.g. "11" rather than "9") for numbers the donor never saw in that twin.
+- **Reading (Hypothesis):**
+  - The late, answer-forming rule state is *not* model-specific. It holds a low-dimensional, stereotyped rule component (here, the sign of the offset) that maps across Qwen models when the map is fit on rule differences.
+  - A whole-state map misses it because it is a small part of the state's variance (dfid 0.17).
+  - What transfers is a rule component that B then computes with: more than the donor's answer, less than the donor's whole rule.
+- **Correction of an earlier picture:** the 15:10 Hypothesis ("once moved to the query tokens the state becomes model-specific") is contradicted. The late null was a map-fit artefact, a second instance of the map-coverage lesson of H-029.
+- Cross-family is untested; the tokenizers differ, so the query positions would need word alignment.
+
+## 2026-12-13 21:00 UTC — Expectations: H-037 late rule component on held-out twins (confirmatory; one look)
+- **Run:** `configs/p2_late_patch_test.yaml` = the val config with `splits: [test]` and f 0.75 only. Same code, maps refit the same way (train twins of other rules).
+- **H-037:** "At 75% depth, the rule-dependent part of the query-token state transfers between Qwen models once the map is fit on twin differences of other rules, though not with a whole-state map."
+- **Predictions (medians over used cells):**
+  - **Q0 (manipulation):** own ×1 ≥ 0.8.
+  - **Q1 (key):** diff_out ×2 ≥ 0.5 and ≥ rand ×2 + 0.3.
+  - **Q2:** ridge ×1 ≤ 0.15.
+  - **Q3:** diff_out ×2 ≥ 0.4 for each of the 3 recipients.
+- **Kill:** Q1 fails, with Q0 met. If Q0 fails, the run is uninterpretable.
+- Test twins contrast + k / − k like val, so the "rule component" reading (sign of the offset) carries over. Rule-specificity is not testable with these twins.

@@ -249,3 +249,8 @@ jobs:
     deps: [relations-v2]
     done: runs/p2-relations-stitch/explore_qwen3b.json
     cmd: python3 -m experiments.p2_relations_stitch --split explore
+  - id: relations-stitch-confirm
+    where: mac   # G4 (H-035) confirm pairs, one look, same code (FINDINGS 2026-12-13 G4 expectations)
+    deps: [relations-stitch-explore]
+    done: runs/p2-relations-stitch/confirm_qwen3b.json
+    cmd: python3 -m experiments.p2_relations_stitch --split confirm && python3 -m experiments.p2_relations_stitch_score confirm

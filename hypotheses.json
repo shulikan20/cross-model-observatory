@@ -431,6 +431,18 @@
    "findings_ref": "FINDINGS 2026-12-13 competition held-out expectations",
    "created": "2026-12-13T18:44:05",
    "updated": "2026-12-13T19:53:22"
+  },
+  {
+   "id": "H-037",
+   "statement": "At 75% depth the rule-dependent part of the query-token state transfers between Qwen models when the map is fit on twin differences of other rules (not with a whole-state map)",
+   "mode": "confirmatory",
+   "prediction": "Q1 diff_out x2 >= 0.5 and >= rand x2 + 0.3; Q0 own >= 0.8; Q2 ridge x1 <= 0.15; Q3 each recipient >= 0.4 (test twins)",
+   "kill_criterion": "Q1 fails with Q0 met",
+   "status": "running",
+   "family": "A. Shared structure that works",
+   "findings_ref": "FINDINGS 2026-12-13 H-037 expectations",
+   "created": "2026-12-13T21:00:14",
+   "updated": "2026-12-13T21:00:14"
   }
  ],
  "hypothesis_runs": [
@@ -1013,6 +1025,12 @@
    "confirmed_heldout",
    "Test items: T1-T4 met (max median 0.999; ownN 0.03/0.29 vs conf 0.34/0.58; proj x1 0.89 -> x2 0.04). FINDINGS 2026-12-13 H-036 RESULT",
    "2026-12-13T19:53:22"
+  ],
+  [
+   "H-037",
+   "running",
+   "created",
+   "2026-12-13T21:00:14"
   ]
  ]
 }
