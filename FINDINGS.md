@@ -2528,3 +2528,20 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **H-039:** "The late rule-dependent difference on the query tokens can be carried across models by a difference-fitted map for contrasts of kind (add vs multiply, which operand is doubled), not only for the sign of an offset."
   - **Kill:** N1 fails on val. Then the H-037/H-038 transfer is read as a sign component, and no test run follows.
 - **My prior (Speculation):** N1 likely holds weaker than for ±k (0.3–0.6); N3 holds.
+
+## 2026-12-13 23:04 UTC — Role binding: absent in the pooled vision vectors, not lost in the mapping (exploratory re-analysis of `runs/p2-relations/results_v2_confirm.json`; no new run)
+- **Question:** G3b (geometry) and G4 (function) both put antonyms (x above y vs x below y) at chance. Is that information missing from the vision vectors, or present and not aligned?
+- **Data already recorded:** within-modality probes fit on fit-object pairs and tested on unseen-object pairs. Values are 8-way accuracy (chance 0.125) / 4-way layout-type accuracy with antonyms merged (chance 0.25) / their ratio.
+
+| source | 8-way | 4-way type | ratio |
+|---|---|---|---|
+| dinov2s mean | 0.34 | 0.78 | 0.43 |
+| vit-sup mean | 0.28 | 0.66 | 0.42 |
+| CLIP mean | 0.42 | 0.85 | 0.49 |
+| random ViT | 0.18 | 0.33 | 0.55 |
+| Qwen-1.5B | 1.00 | 1.00 | 1.00 |
+
+- **How to read the ratio:** if type and antonym were both decoded, the ratio would be near 1. If the antonym were a coin flip given the right type, it would be about 0.5.
+- **Observation:** image-only encoders know the kind of relation but not which object is where. Given the right type, they decode the antonym at or below chance (ratio 0.42–0.49). The LMs decode both perfectly.
+- **Diagnosis for the G3b/G4 antonym null:** no detectable structure in the representation used (CLS / mean-pooled), not a failure of the map. This is a caveat on the measurement: pooling over patches discards where each object is. Patch-level features might keep role, and that is untested.
+- **Approximate:** the two probes are separate fits, so the ratio is only indicative.
