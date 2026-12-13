@@ -467,6 +467,18 @@
    "findings_ref": "",
    "created": "2026-12-13T23:03:11",
    "updated": "2026-12-13T23:43:29"
+  },
+  {
+   "id": "H-040",
+   "statement": "The larger a rule's late rule-dependent difference relative to the state, the better an ordinary whole-state map carries it across models.",
+   "mode": "confirmatory",
+   "prediction": "F1: Spearman(footprint, ridge x1) >= 0.5 over >=7 rules (test twins)",
+   "kill_criterion": "Spearman < 0.2",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-13T23:47:06",
+   "updated": "2026-12-13T23:47:06"
   }
  ],
  "hypothesis_runs": [
@@ -1122,6 +1134,12 @@
    "refuted",
    "Held-out test: diff_out x2 0.45 < 0.5 (N1 fails; rand 0.12, ridge 0.70). Kind contrasts cross late via whole-state maps; difference maps generalise only partly. FINDINGS 2026-12-13 H-039 RESULT",
    "2026-12-13T23:43:29"
+  ],
+  [
+   "H-040",
+   "proposed",
+   "created",
+   "2026-12-13T23:47:06"
   ]
  ]
 }

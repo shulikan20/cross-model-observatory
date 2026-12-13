@@ -2590,3 +2590,21 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - With 5 rules this is weak evidence. The footprint reading of H-039 stays a **Hypothesis**.
   - A confirmatory test would need many rules spanning footprint sizes, chosen before measuring transfer.
 - **Timestamp correction:** the previous progress-log entry and dashboard stamp said 2026-12-14T00:05; the true time was ~23:40 UTC on 13 Dec. Corrected in docs/ (FINDINGS headers were correct).
+
+## 2026-12-13 23:47 UTC — Expectations: H-040, does a rule's late footprint predict whether ordinary maps carry it across models? (confirmatory-style; test twins, one look)
+- **Origin:** post hoc, from H-039 and the footprint measurement above (5 rules).
+- **New rules** (`operator_footprint_items`, opt-in), chosen before any transfer was measured:
+  - pk5 (+5 vs −5); off10 (+10 vs +20); maxmin (larger vs smaller of a, b);
+  - sqswap (a·a+b vs a+b·b); tens (10a+b vs 10b+a); abab (ab+a vs ab+b).
+  - Together with the 5 earlier operator rules: 11 rules.
+- **Run:** `configs/p2_footprint_patch.yaml`: test twins (14 per rule), Qwen 0.5B/1.5B/3B, all ordered pairs, f 0.75, query positions. Leave-tested-rule-out ridge and difference maps; α 1 and 2.
+  - Footprint per twin: rel = ‖own delta‖ / ‖B_flip‖ at the query positions, logged in each row.
+- **Readings** (per rule: medians over used cells, gap ≥ 1 nat; a rule is included if it has ≥ 8 used cells and own ×1 ≥ 0.8):
+  - **F0:** ≥ 7 rules included. Otherwise uninterpretable.
+  - **F1 (key):** Spearman(rel, ridge ×1) across included rules ≥ 0.5. **Kill:** < 0.2. In between: inconclusive.
+  - **F2:** Spearman(rel, diff_out ×2 − ridge ×2) ≤ −0.3 (the difference-map advantage shrinks as the footprint grows). Reported.
+  - The same correlation over the 6 new rules only is reported.
+- **H-040:** "The larger a rule's late rule-dependent difference relative to the state, the better an ordinary whole-state map carries the rule across models."
+- **Caveats written now:**
+  - The test twins of the 5 old rules were already used once (H-037/H-038/H-039 tests). Only the 6 new rules are fully unseen.
+  - With ~11 rules, a Spearman of 0.5 is not strongly significant. This is a directional test, not a precise estimate.

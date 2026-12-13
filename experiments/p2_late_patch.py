@@ -131,6 +131,7 @@ def main():
                         delta = {"own": (S[B]["clean"][k][lb] - S[B]["flip"][k][lb])[Q].astype(np.float64),
                                  "diff_out": D(dAk),
                                  "ridge": R(S[A]["clean"][k][la][Q]) - R(S[A]["flip"][k][la][Q])}
+                        row["rel"] = float(np.linalg.norm(delta["own"]) / np.linalg.norm(base))  # 2026-12-13 (H-040): footprint
                         if Ds is not None:
                             delta["diff_sign"] = Ds(dAk)
                         oth = [j for j in others if len(qpos(pairs[j])) == len(Q)]

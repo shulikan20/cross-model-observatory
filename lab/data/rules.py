@@ -137,22 +137,29 @@ def operator_sibling_items(seed=0):
     return out
 
 
-def operator_contrast_items(seed=0):
-    """Operators whose twins differ in KIND, not in the sign of an offset (added 2026-12-13 for H-039).
-    opswap: a | b := a + b (clean) vs a * b (flipped). ordswap: a ! b := 2 * a + b (clean) vs a + 2 * b (flipped).
-    Opt-in only (all_items(contrast=True)) so that earlier runs' corpora and maps are unchanged."""
+CONTRAST_SPECS = (
+    ("opswap", "|", 7, lambda a, b: a + b, lambda a, b: a * b, "a + b", "a * b"),
+    ("ordswap", "!", 8, lambda a, b: 2 * a + b, lambda a, b: a + 2 * b, "2 * a + b", "a + 2 * b"))
+FOOTPRINT_SPECS = (  # added 2026-12-13 for the footprint test (H-040); symbols unused elsewhere
+    ("pk5", "§", 9, lambda a, b: a + b + 5, lambda a, b: a + b - 5, "a + b + 5", "a + b - 5"),
+    ("off10", "°", 10, lambda a, b: a + b + 10, lambda a, b: a + b + 20, "a + b + 10", "a + b + 20"),
+    ("maxmin", "¶", 11, lambda a, b: max(a, b), lambda a, b: min(a, b), "the larger of a and b", "the smaller of a and b"),
+    ("sqswap", "†", 12, lambda a, b: a * a + b, lambda a, b: a + b * b, "a * a + b", "a + b * b"),
+    ("tens", "‡", 13, lambda a, b: 10 * a + b, lambda a, b: 10 * b + a, "10 * a + b", "10 * b + a"),
+    ("abab", "¤", 14, lambda a, b: a * b + a, lambda a, b: a * b + b, "a * b + a", "a * b + b"))
+
+
+def _contrast(specs, seed):
     pairs = [(a, b) for a in range(1, 10) for b in range(1, 10)]
     out = []
-    for rid, sym, off, fc, ff, wc, wf in (
-            ("opswap", "|", 7, lambda a, b: a + b, lambda a, b: a * b, "a + b", "a * b"),
-            ("ordswap", "!", 8, lambda a, b: 2 * a + b, lambda a, b: a + 2 * b, "2 * a + b", "a + 2 * b")):
+    for rid, sym, off, fc, ff, wc, wf in specs:
         sp = _split(pairs, seed + off)
         for flipped in (False, True):
             rule = f"In Zeta arithmetic, a {sym} b means {wf if flipped else wc}."
             for split in ("train", "val", "test"):
                 for a, b in sp[split]:
                     c, f = fc(a, b), ff(a, b)
-                    if c == f:
+                    if c == f or c < 0 or f < 0:
                         continue
                     ans, alt = (f, c) if flipped else (c, f)
                     out.append(dict(family="operator", rule=rid, basis="convention", labels=0, flipped=flipped,
@@ -161,7 +168,20 @@ def operator_contrast_items(seed=0):
     return out
 
 
-def all_items(seed=0, contrast=False):
+def operator_contrast_items(seed=0):
+    """Operators whose twins differ in KIND, not in the sign of an offset (added 2026-12-13 for H-039).
+    opswap: a | b := a + b (clean) vs a * b (flipped). ordswap: a ! b := 2 * a + b (clean) vs a + 2 * b (flipped).
+    Opt-in only (all_items(contrast=True)) so that earlier runs' corpora and maps are unchanged."""
+    return _contrast(CONTRAST_SPECS, seed)
+
+
+def operator_footprint_items(seed=0):
+    """Six more operator contrasts of varied size (H-040), opt-in via all_items(footprint=True)."""
+    return _contrast(FOOTPRINT_SPECS, seed)
+
+
+def all_items(seed=0, contrast=False, footprint=False):
     return (classify_items(seed) + law_items(seed) + operator_items(seed)
             + classify_items(seed, LABELS_1TOK, "classify1") + operator_sibling_items(seed)
-            + (operator_contrast_items(seed) if contrast else []))
+            + (operator_contrast_items(seed) if contrast else [])
+            + (operator_footprint_items(seed) if footprint else []))
