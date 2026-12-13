@@ -1177,3 +1177,23 @@ The three middle columns are probe test Spearman.
 - But that is a small part of how they organise these words. The models share a word geometry with each other that the 3-D affect space barely explains (RSA 0.13 vs 0.78).
 - Interpretation boundary: a decodable dimension is not proof the model uses it (CLAUDE.md §2).
 - Hypothesis: arousal may be weakest because it is the least context-free of the three ratings. That is untested.
+
+## 2026-12-13 01:17 UTC — Step 5 integration, first cut: competing information through a text channel. Expectations (exploratory; written before the full run)
+**Design.** `experiments/p2_integration.py`, config `configs/p2_integration.yaml`.
+- Formation worlds (train+val, matched variants, order ERU). Models: qwen1.5b, qwen3b, smollm1.7b, olmo1b, all 16 ordered (A, B) pairs including self.
+- A reads world wP (the rule gives the entity property P) and writes a one-sentence message (greedy).
+- B reads the twin wQ (property Q), then gets A's message. Variants: message last or first, A's original rule sentence ("oracle"), a filler sentence ("sham"), and an agreeing case.
+- E = 0 means B keeps its own view; E = 1 means B fully adopts A's.
+
+**Smoke-test observation (qwen0.5b, 4 worlds; diagnostic only).**
+- The sham message alone gives E = −0.05 to 0.36: any appended text weakens B's own view.
+- So effects are read as E − E_sham.
+
+**Expectations:**
+- **I1 (recency).** E(message last) > E(message first) in ≥ 12 of 16 pairs.
+- **I2 (resistance).** The mean of E(relay) − E(sham) stays < 0.7: B rarely abandons its own evidence completely.
+- **I3 (compatibility; the "compatible structures spread" view under test).** E(relay) − E(sham) is larger for same-model pairs than for cross-family pairs.
+  - My own expectation is *no* difference (≤ 0.05), because the channel is text and the messages are nearly identical across models.
+  - A difference > 0.1 would support the compatibility view.
+- **I4 (confident consensus).** E(agree) > 1 in all pairs: an agreeing message makes B more confident than its own evidence alone.
+- **Interpretation boundary:** this setup cannot produce "emergence" by the brief's criteria, because the simple concatenation (own_P) already solves the task. It measures competition, persistence and loss only.
