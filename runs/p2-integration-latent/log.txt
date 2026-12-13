@@ -6,3 +6,5 @@
 02:17:05 [latent] B=qwen1.5b done in 736s
 02:38:54 [latent] B=qwen3b done in 1309s
 02:52:47 [latent] B=smollm1.7b done in 832s
+03:03:09 [latent] B=olmo1b done in 623s
+03:03:10 [latent] done
