@@ -29,7 +29,7 @@
 7. **Models link more than they reason.** Told "everything that eats X glows", models mostly attach "glows" to an entity whether or not it eats X: 76–89% of the effect remains when the rule doesn't apply. Bigger models apply the rule more. Confirmed on held-out worlds.
 8. **Rules in a prompt are mostly looked up, not compiled.** Classification rules stay on the label words until about 90% depth; then the answer reads them directly. A made-up arithmetic operator is partly digested onto later words in Qwen.
 9. **What transplants between models is "which label sits here", not the digested rule.** One-token label assignments transfer across model families as well as within a model (about 0.9). The digested operator state does not (≤ 0.06). A check on whether this null is the mapping's fault is running.
-10. **Between models talking in text, content matters, not source.** Model B updates toward model A's claim by about 0.45 when A's message states the fact, and about 0.06 when it doesn't, whatever model A is. Information is lost when A summarises, not when B listens. A held-out test is running.
+10. **Between models talking in text, content matters, not source.** Model B updates toward model A's claim by about 0.45 when A's message states the fact, and about 0.06 when it doesn't, whatever model A is. Information is lost when A summarises, not when B listens. Confirmed on held-out worlds (H-022).
 
 For passing information, **text still beats latent states** at equal size (phase 1).
 
@@ -40,11 +40,11 @@ For passing information, **text still beats latent states** at equal size (phase
 | status | hypotheses |
 |---|---|
 | **replicated** | H-001 Plato's Key at 1–3B · **H-019 models grow alike early in training (Pythia + OLMo)** |
-| **confirmed on held-out** | H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
+| **confirmed on held-out** | **H-022 text channel: content, not source** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
 | **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
 | **alive** | H-002 · H-016 nature > convention agreement (frequency confound open) |
 | **refuted** | H-003 · H-004 |
-| **testing now** | H-020 digested rule state is model-specific (Mac) · H-022 content not source (cloud, held-out) |
+| **testing now** | H-020 digested rule state is model-specific (Mac) |
 
 Predictions that failed, all logged:
 - the arousal > dominance order (H-021);

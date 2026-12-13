@@ -1235,3 +1235,19 @@ Run `runs/p2-integration/` (cloud, 01:18–01:43). 60 (wP, wQ) twin directions p
 - **P2.** Mean(correct) − mean(not correct) ≥ 0.25, pooled over all pairs.
 - **P3.** Last > first in ≥ 14/16 pairs.
 - **Kill:** P1 fails, i.e. the source model matters beyond message content.
+
+## 2026-12-13 01:58 UTC — H-022 RESULT (confirmatory; 10 test worlds, 20 twin directions per B; run once) scored against the 01:44 pre-registration
+Run `runs/p2-integration-test/` (cloud, 01:48–01:57). The value is E(relay) − E(sham), conditional on A's message stating A's property.
+
+| source of message | same model | same family | cross-family |
+|---|---|---|---|
+| correct message | 0.44 (n = 29) | 0.49 (n = 19) | 0.52 (n = 68) |
+
+- **P1 met:** |self − cross| = 0.08 ≤ 0.10. If anything, cross-family is slightly higher.
+- **P2 met:** correct − incorrect = +0.41 (n = 116 vs 204).
+- **P3 met:** last > first in 16/16 pairs.
+- **Kill not met. H-022 → confirmed on held-out** (same 4 models).
+
+**Caveats:**
+- The self-pair n is small (29).
+- Text channel only. The result says nothing about latent channels, where the source's geometry could matter.

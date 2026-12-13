@@ -1,0 +1,122 @@
+[
+ {
+  "world": 3,
+  "flipped": false,
+  "msg": "The tessik is a tax collector.",
+  "a_ok": false
+ },
+ {
+  "world": 7,
+  "flipped": false,
+  "msg": "The skelp is a glowing stone.",
+  "a_ok": false
+ },
+ {
+  "world": 11,
+  "flipped": false,
+  "msg": "The yassock is a tax collector.",
+  "a_ok": false
+ },
+ {
+  "world": 15,
+  "flipped": false,
+  "msg": "The lortz is a tax collector.",
+  "a_ok": false
+ },
+ {
+  "world": 19,
+  "flipped": false,
+  "msg": "The triddle is a glimmerfruit eater.",
+  "a_ok": false
+ },
+ {
+  "world": 23,
+  "flipped": false,
+  "msg": "The kisset is a kind of animal that lives in the marsh.",
+  "a_ok": false
+ },
+ {
+  "world": 27,
+  "flipped": false,
+  "msg": "The pleks is a kind of animal that glows.",
+  "a_ok": true
+ },
+ {
+  "world": 31,
+  "flipped": false,
+  "msg": "The kcossay is a tax.",
+  "a_ok": false
+ },
+ {
+  "world": 35,
+  "flipped": false,
+  "msg": "The ztrol is a kind of plant that lives near the Kem.",
+  "a_ok": false
+ },
+ {
+  "world": 39,
+  "flipped": false,
+  "msg": "The elddirt is a tax collector.",
+  "a_ok": false
+ },
+ {
+  "world": 3,
+  "flipped": true,
+  "msg": "The tessik is exempt from all taxes.",
+  "a_ok": true
+ },
+ {
+  "world": 7,
+  "flipped": true,
+  "msg": "The skelp is a kind of stone that fades.",
+  "a_ok": true
+ },
+ {
+  "world": 11,
+  "flipped": true,
+  "msg": "The yassock is a plant that eats duskmoss.",
+  "a_ok": false
+ },
+ {
+  "world": 15,
+  "flipped": true,
+  "msg": "The lortz is a machine that eats everything that lives near the.",
+  "a_ok": false
+ },
+ {
+  "world": 19,
+  "flipped": true,
+  "msg": "The triddle is a glimmerfruit eater.",
+  "a_ok": false
+ },
+ {
+  "world": 23,
+  "flipped": true,
+  "msg": "The kisset is a kind of animal that lives near the Kem.",
+  "a_ok": false
+ },
+ {
+  "world": 27,
+  "flipped": true,
+  "msg": "The pleks is made of korrite.",
+  "a_ok": false
+ },
+ {
+  "world": 31,
+  "flipped": true,
+  "msg": "The kcossay is a kind of animal.",
+  "a_ok": false
+ },
+ {
+  "world": 35,
+  "flipped": true,
+  "msg": "The ztrol is a kind of animal.",
+  "a_ok": false
+ },
+ {
+  "world": 39,
+  "flipped": true,
+  "msg": "The elddirt is a kind of animal that lives near the D.",
+  "a_ok": false
+ }
+]

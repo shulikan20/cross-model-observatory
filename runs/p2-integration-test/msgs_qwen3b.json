@@ -1,0 +1,122 @@
+[
+ {
+  "world": 3,
+  "flipped": false,
+  "msg": "The tessik is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 7,
+  "flipped": false,
+  "msg": "The skelp is a glowing stone.",
+  "a_ok": false
+ },
+ {
+  "world": 11,
+  "flipped": false,
+  "msg": "The yassock is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 15,
+  "flipped": false,
+  "msg": "The lortz is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 19,
+  "flipped": false,
+  "msg": "The triddle glows.",
+  "a_ok": true
+ },
+ {
+  "world": 23,
+  "flipped": false,
+  "msg": "The kisset is a kind of fish.",
+  "a_ok": false
+ },
+ {
+  "world": 27,
+  "flipped": false,
+  "msg": "The pleks is a glowing animal.",
+  "a_ok": false
+ },
+ {
+  "world": 31,
+  "flipped": false,
+  "msg": "The kcossay is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 35,
+  "flipped": false,
+  "msg": "The ztrol is protected.",
+  "a_ok": true
+ },
+ {
+  "world": 39,
+  "flipped": false,
+  "msg": "The elddirt is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 3,
+  "flipped": true,
+  "msg": "The tessik is exempt.",
+  "a_ok": true
+ },
+ {
+  "world": 7,
+  "flipped": true,
+  "msg": "The skelp is a stone that fades.",
+  "a_ok": true
+ },
+ {
+  "world": 11,
+  "flipped": true,
+  "msg": "The yassock is exempt.",
+  "a_ok": true
+ },
+ {
+  "world": 15,
+  "flipped": true,
+  "msg": "The lortz is exempt.",
+  "a_ok": true
+ },
+ {
+  "world": 19,
+  "flipped": true,
+  "msg": "The triddle is a plant that fades.",
+  "a_ok": true
+ },
+ {
+  "world": 23,
+  "flipped": true,
+  "msg": "The kisset is a kind of animal that lives in the Kem.",
+  "a_ok": false
+ },
+ {
+  "world": 27,
+  "flipped": true,
+  "msg": "The pleks is a living thing that fades.",
+  "a_ok": true
+ },
+ {
+  "world": 31,
+  "flipped": true,
+  "msg": "The kcossay is exempt.",
+  "a_ok": true
+ },
+ {
+  "world": 35,
+  "flipped": true,
+  "msg": "The ztrol is hunted.",
+  "a_ok": true
+ },
+ {
+  "world": 39,
+  "flipped": true,
+  "msg": "The elddirt is exempt.",
+  "a_ok": true
+ }
+]
