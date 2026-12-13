@@ -116,6 +116,27 @@ def operator_items(seed=0):
     return out
 
 
+def operator_sibling_items(seed=0):
+    """Sibling operators (added 2026-12-13 for H-020): give the leave-one-rule-out ridge maps operator-family
+    fitting texts. plus2: a & b := a + b +/- 2; times1: a % b := a * b +/- 1. Same twin logic as plusk."""
+    pairs = [(a, b) for a in range(1, 10) for b in range(1, 10)]
+    out = []
+    for rid, sym, op, k0, off in (("plus2", "&", "+", 2, 5), ("times1", "%", "*", 1, 6)):
+        sp = _split(pairs, seed + off)
+        for flipped in (False, True):
+            k = -k0 if flipped else k0
+            sign = f"+ {k0}" if k > 0 else f"- {k0}"
+            word = "a + b" if op == "+" else "a times b"
+            rule = f"In Zeta arithmetic, a {sym} b means {word} {sign}."
+            for split in ("train", "val", "test"):
+                for a, b in sp[split]:
+                    base = a + b if op == "+" else a * b
+                    out.append(dict(family="operator", rule=rid, basis="convention", labels=0, flipped=flipped,
+                                    split=split, entity=f"{a}{sym}{b}", positive=True, rule_text=rule,
+                                    query=f" So {a} {sym} {b} =", answer=str(base + k), alt=str(base - k)))
+    return out
+
+
 def all_items(seed=0):
     return (classify_items(seed) + law_items(seed) + operator_items(seed)
-            + classify_items(seed, LABELS_1TOK, "classify1"))
+            + classify_items(seed, LABELS_1TOK, "classify1") + operator_sibling_items(seed))

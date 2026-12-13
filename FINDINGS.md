@@ -1095,3 +1095,18 @@ Runs: `runs/p2-rule-locus/` and `runs/p2-rule-transplant/` (Mac; finished during
 - **Kill for the replication:** R1 fails.
   - If R1 holds, H-019 → replicated (a second checkpoint series from another lab and dataset).
   - R2–R4 are scored separately; each can fail without killing H-019.
+
+## 2026-12-13 00:52 UTC — Pre-registration: H-020a, does the digested operator state transfer with an operator-family map? (investigative; val twins)
+**Why.**
+- In the 5 × 5 run, the ridge maps were fit on bank sentences plus the *other* rule families' texts. With only one operator rule, no operator-family text was in the fit.
+- So the null for operator restw transfer (≤ 0.06) could be "the intervention didn't reach the representation".
+
+**Change.**
+- Two sibling operator rules were added to `lab/data/rules.py`: plus2 ("a & b means a + b ± 2") and times1 ("a % b means a times b ± 1"). They are appended at the end of `all_items()`, so earlier items are unchanged.
+- The leave-one-rule-out fit now includes the siblings' rule texts when fitting the map for plusk, and vice versa. Each rule's own text is excluded, as before.
+- Config: `configs/p2_rule_transplant_op.yaml`, 5 × 5 models, val. Job: rule-transplant-op (Mac).
+
+**Predictions.** Same metric as the aggregate table of 00:40: best layer pair, α = 1 effect minus max control.
+- **P1 (H-020 holds).** Cross-model Qwen ↔ Qwen restw for plusk has median ≤ 0.10.
+- **P2 (sanity: the siblings are informative).** Within-model restw ≥ 0.25 for plus2 or times1 in qwen1.5b or qwen3b. If that fails, the siblings have no digested state and the test is uninformative.
+- **Kill for H-020:** cross-model Qwen ↔ Qwen restw for plusk ≥ 0.30 with these maps. That would mean the earlier null was the map's fault.

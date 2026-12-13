@@ -1,0 +1,14 @@
+name: p2-rule-transplant-op
+date: 2026-12-13
+mode: investigative        # H-020a, pre-registered FINDINGS 2026-12-13 00:52 UTC; val twins
+seed: 0
+splits: [val]
+rules: [operator/plusk, operator/plus2, operator/times1]
+max_pairs_per_rule: 20
+min_gap: 1.0
+layer_fracs: [0.25, 0.4, 0.55, 0.7]
+alphas: [0.5, 1.0, 2.0, 4.0]
+n_random: 3
+ridge: 0.1
+donors: [qwen0.5b, qwen1.5b, qwen3b, smollm1.7b, olmo1b]
+recipients: [qwen1.5b, qwen3b, qwen0.5b, smollm1.7b, olmo1b]
