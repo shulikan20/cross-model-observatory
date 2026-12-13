@@ -1,7 +1,7 @@
 {
- "state": "failed",
+ "state": "done",
  "worker": "cloud",
- "exit": 1,
- "finished": "2026-12-13T03:11:55+00:00",
- "minutes": 7.7
+ "exit": 0,
+ "finished": "2026-12-13T04:23:57+00:00",
+ "minutes": 8.5
 }

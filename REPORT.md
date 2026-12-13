@@ -40,11 +40,11 @@ For passing information, **text still beats latent states** at equal size (phase
 | status | hypotheses |
 |---|---|
 | **replicated** | H-001 Plato's Key at 1–3B · **H-019 models grow alike early in training (Pythia + OLMo)** |
-| **confirmed on held-out** | **H-022 text channel: content, not source** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
+| **confirmed on held-out** | **H-022 text channel: content, not source** · **H-023 latent channel: source matters (own 0.40 vs others 0.10)** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
 | **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** · **H-020 the digested operator state is model-specific** |
 | **alive** | H-002 · H-016 nature > convention agreement (frequency confound open) |
 | **refuted** | H-003 · H-004 |
-| **testing now** | H-023 latent channel is source-dependent, unlike text (held-out, cloud) |
+| **testing now** | H-020 / H-024 rule transplant on test twins (Mac) |
 
 Predictions that failed, all logged:
 - the arousal > dominance order (H-021);
@@ -92,7 +92,7 @@ Predictions that failed, all logged:
   - Content, not source: there is no same-model or same-family advantage once content is controlled.
 - **Limit:** this design can't show emergence, because simple concatenation already solves the task. The next design needs complementary information and a latent channel.
 
-### Step 5b · Integration through a latent channel (exploratory; H-023 held-out test running)
+### Step 5b · Integration through a latent channel (H-023 confirmed on held-out)
 - **Design:** the same competition, but A's message is its internal state. A's final-position state at 90% depth is mapped linearly into B and replaces B's own state there.
 - **Plain words:** unlike text, the latent channel cares who the sender is.
   - B's *own* state for the other world moves it 0.46 of the way.
@@ -102,6 +102,7 @@ Predictions that failed, all logged:
   - same family > cross-family (they are equal);
   - map fidelity predicting transfer (ρ = 0.37, n.s.).
 - **Controls:** norm-matched noise ≈ 0. At 50% depth nothing moves even for self: the answer isn't at the final position yet.
+- **Held-out test (20 unseen twins):** own state 0.40, other models 0.10 (ratio 0.24 [0.17, 0.31]). All three predictions are met.
 - **Fits with H-020:** what crosses models through linear maps is coarse; the detailed state stays in each model's own coordinates.
 
 ### Step 6 · Convergence over training (H-019, replicated)

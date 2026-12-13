@@ -1,8 +1,10 @@
-03:04:14 [latent] 20 pairs, models ['qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b'], fracs [0.9]
-03:04:29 [latent] states qwen1.5b 16s
-03:04:52 [latent] states qwen3b 22s
-03:05:07 [latent] states smollm1.7b 16s
-03:05:22 [latent] states olmo1b 15s
-03:07:06 [latent] B=qwen1.5b done in 104s
-03:09:57 [latent] B=qwen3b done in 170s
-03:11:46 [latent] B=smollm1.7b done in 109s
+04:15:28 [latent] 20 pairs, models ['qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b'], fracs [0.9]
+04:15:44 [latent] states qwen1.5b 16s
+04:16:03 [latent] states qwen3b 20s
+04:16:23 [latent] states smollm1.7b 19s
+04:16:35 [latent] states olmo1b 12s
+04:18:11 [latent] B=qwen1.5b done in 96s
+04:20:57 [latent] B=qwen3b done in 166s
+04:22:35 [latent] B=smollm1.7b done in 97s
+04:23:55 [latent] B=olmo1b done in 81s
+04:23:56 [latent] done
