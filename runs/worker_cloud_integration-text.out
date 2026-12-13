@@ -1,0 +1,4 @@
+
+=== 2026-12-13T01:18:18+00:00 cloud start: python3 -m experiments.p2_integration --config configs/p2_integration.yaml
+01:18:21 [integ] 60 (wP, wQ) pairs
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 67/338 [00:00<00:00, 652.31it/s]Loading weights:  39%|███▉      | 133/338 [00:00<00:00, 631.90it/s]Loading weights:  58%|█████▊    | 197/338 [00:00<00:00, 589.91it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 990.32it/s]
