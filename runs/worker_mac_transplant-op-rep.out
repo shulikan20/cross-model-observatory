@@ -21,3 +21,8 @@
 13:51:51 [transplant] recipient qwen1.5b done in 957s
 Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 5998.79it/s]
 13:53:43 [transplant] qwen3b 0/60 operator/plusk gap 8.54
+13:57:40 [transplant] qwen3b 10/60 operator/plusk gap 3.87
+14:02:17 [transplant] qwen3b 20/60 operator/plus2 gap 5.08
+14:06:15 [transplant] qwen3b 30/60 operator/plus2 gap 5.47
+14:11:14 [transplant] qwen3b 40/60 operator/times1 gap 5.52
+14:15:27 [transplant] qwen3b 50/60 operator/times1 gap 7.97
