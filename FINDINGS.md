@@ -1837,3 +1837,15 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - The low cross-family absolute values partly reflect low ceilings: OLMo's own restw is 0.10.
 - **Observation:** by rule, plus2 transfers most (Qwen ↔ Qwen 0.30, cross-family 0.15), echoing the H-020a hint.
 - **Reading so far (Hypothesis).** The digested operator information is carried across families at roughly half to three-quarters of the within-Qwen level. Whether it can *override* the recipient's own reading is a separate and weaker effect (additive 0.06).
+
+## 2026-12-13 13:44 UTC — Expectations: H-031 confirmatory on test twins (layers fixed on val)
+- **Definition change, flagged.** After the val result I changed the support criterion: from an absolute 0.15 to "reliably above zero, and at least half of within-Qwen". That change was prompted by the low recipient ceilings (OLMo self 0.10). The test twins are new data, so the test stays confirmatory under the new criterion.
+- **Scoring:**
+  - The layer pair is chosen on val per (rule, donor, recipient, group); the test value is read there (no best-over-layers on test).
+  - The scorer is `experiments/p2_rule_transplant_rep_confirm.py`, written now. It was run once on val against itself as a plumbing check only.
+  - Cell = (rule, donor, recipient), with a bootstrap over cells. One look.
+- **Predictions:**
+  - **C1:** cross-family restw median ≥ 0.08, and the CI lower bound > 0.03.
+  - **C2:** cross-family / Qwen ↔ Qwen ratio ≥ 0.5.
+  - **C3 (no family advantage):** for Qwen-1.5B and Qwen-3B as recipients, the from-Qwen minus from-non-Qwen restw difference (median over rules) has |·| ≤ 0.05.
+- **Kill:** H-031 is refuted if C1 fails. C3 failing means a family advantage exists; that is informative, not a kill.

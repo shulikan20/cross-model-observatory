@@ -184,3 +184,8 @@ jobs:
     deps: []
     done: runs/p2-stitch-resist/B_qwen3b.json
     cmd: python3 -m experiments.p2_stitch --config configs/p2_stitch_resist.yaml
+  - id: transplant-op-rep-test
+    where: mac   # H-031 confirmatory, pre-registered FINDINGS 2026-12-13
+    deps: []
+    done: runs/p2-rule-transplant-op-rep-test/olmo1b.json
+    cmd: python3 -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_op_rep_test.yaml

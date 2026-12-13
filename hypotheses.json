@@ -370,7 +370,7 @@
    "family": "D",
    "findings_ref": "2026-12-13 H-031 expectations",
    "created": "2026-12-13T12:35:30",
-   "updated": "2026-12-13T12:35:30"
+   "updated": "2026-12-13T13:44:01"
   }
  ],
  "hypothesis_runs": [
@@ -867,6 +867,12 @@
    "running",
    "created",
    "2026-12-13T12:35:30"
+  ],
+  [
+   "H-031",
+   "running",
+   "val: qwen-qwen 0.167, cross-fam 0.122 (inconclusive band, ratio 0.73); confirmatory on test queued with criterion C1 >=0.08 & CI lo>0.03, C2 ratio>=0.5",
+   "2026-12-13T13:44:01"
   ]
  ]
 }
