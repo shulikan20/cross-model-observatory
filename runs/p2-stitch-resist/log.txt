@@ -1,0 +1,6 @@
+13:25:17 [stitch] 36 pairs: {'operator/plusk': 12, 'operator/plus2': 12, 'operator/times1': 12}
+13:25:45 [stitch] states qwen0.5b 33s
+13:27:08 [stitch] states qwen1.5b 82s
+13:30:23 [stitch] states qwen3b 195s
+13:31:25 [stitch] B=qwen0.5b 20/36
+13:31:53 [stitch] B=qwen0.5b done 90s

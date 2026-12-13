@@ -1798,3 +1798,15 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - **H-031 refuted (family-specific):** M holds and cross-family ≤ 0.08.
   - **Control:** repsh |median| ≤ 0.05.
   - **Self sanity:** rep equals a1 within 0.02 (identity map).
+
+## 2026-12-13 13:25 UTC — Expectations: resistance diagnosis, shrinkage vs misalignment (exploratory)
+- **Question.** Why does an additive mapped difference fail across models (0.06) while replacement works (0.26)?
+- **Setup:** `configs/p2_stitch_resist.yaml`. Operator, val, f = 0.5, H-029 maps, cross pairs. On the rest positions:
+  - norm ratio ‖M(A_c) − M(A_f)‖ / ‖B_c − B_f‖;
+  - cos(mapped difference, B's own difference);
+  - additive dose ×1, 2, 4, 8;
+  - norm-matched additive (each position rescaled to B's own difference norm);
+  - B's own difference added (ceiling, = within-model additive).
+- **Shrinkage reading:** the norm ratio is ≤ 0.6, and norm-matched additive reaches ≥ 0.5 × the own-difference ceiling.
+- **Misalignment reading:** cos ≤ 0.3, and norm-matched additive stays ≤ 0.25 × the ceiling even though the norm is restored.
+- Both or neither is possible. The dose curve shows whether larger α keeps helping or saturates.
