@@ -1376,3 +1376,12 @@ Run `runs/p2-integration-latent-taskmap/`. 20 val twins × 4 models, f = 0.9. Bo
 - **P2.** Pooled cross-family T (task map) ≥ 0.75 × pooled self T.
 - **P3.** Within the same run, task-map cross T − bank-map cross T ≥ 0.15.
 - **Kill:** cross-family task T < 0.5 × self T.
+
+## 2026-12-13 05:03 UTC — Result: H-025 confirmed on held-out (test worlds, run once)
+Run `runs/p2-integration-latent-taskmap-test/`. 20 test twins, 4 models, f = 0.9. Maps fit on train worlds. Scorer `experiments/p2_h025_score.py` (written before results). CIs are bootstraps by twin.
+- **P1 met.** Self T = 0.40 [0.31, 0.48].
+- **P2 met.** Cross-family T with the task map = 0.41 [0.32, 0.48]. Ratio to self 1.01 [0.95, 1.08], ≥ 0.75.
+- **P3 met.** Task − bank cross T = 0.31 [0.26, 0.37], ≥ 0.15.
+- **Kill not hit.** H-025 → confirmed on held-out; not independently replicated.
+- **Observation.** Family with the task map is 0.35 [0.23, 0.47], not above cross-family. Bank maps reproduce H-023 (cross 0.09, family 0.12).
+- **Scope.** One task family (formation worlds), one position (final), one depth (0.9), linear maps fit on 80 same-template worlds. What transfers is the answer state (fact transfer).
