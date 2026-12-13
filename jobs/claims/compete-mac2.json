@@ -1,0 +1,7 @@
+{
+ "worker": "mac",
+ "host": "Nazars-MacBook-Pro.local",
+ "started": "2026-12-13T15:25:42+00:00",
+ "heartbeat": "2026-12-13T15:25:42+00:00",
+ "cmd": "python3 -m experiments.p2_compete --config configs/p2_compete_mac2.yaml"
+}
