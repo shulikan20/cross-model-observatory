@@ -42,8 +42,11 @@ def make_run_dir(cfg: dict, run_dir: str | None = None) -> str:
 
 
 class Logger:
-    def __init__(self, path):
+    def __init__(self, path, memguard=True):
         self.path = path
+        if memguard:  # 2026-12-13: every experiment logs its memory footprint and aborts past a limit
+            from lab import memguard as _mg
+            _mg.start(self)
 
     def __call__(self, *msg):
         line = f"{datetime.datetime.now().strftime('%H:%M:%S')} " + " ".join(str(m) for m in msg)

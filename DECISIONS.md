@@ -228,3 +228,11 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
   - Fix: left padding with explicit position ids; `logits_to_keep` = candidate span only; cache freed after each pair.
   - Check: batched vs one-row scoring differ by ≤ 0.16 nats with or without a patch (bf16 batch-shape rounding), against patch effects of 2–7 nats. An own-state patch reproduces the unpatched scores within 0.1.
   - Design and criteria are unchanged.
+
+## D-031 (2026-12-13) — Memory guard on every run, and a smoke-run memory check
+- **Why:** the G4 leak (D-030 fix) went unnoticed for ~45 min and pushed the user's Mac into swap. On macOS, plain RSS hid it: it read 186 MB while the footprint was 17 GB of unified/MPS memory.
+- **What:** `lab/memguard.py`, started by every `lab.runs.Logger`.
+  - It logs the process footprint every 2 min ("[mem]" lines): `top`'s footprint on macOS, VmRSS on Linux.
+  - It exits with code 86 when the footprint passes LAB_MEM_LIMIT_GB (default 11 on the Mac with its 18 GB, 12 on the cloud with its 15 GB).
+  - Tested: it aborts at the limit with exit 86 and a log line.
+- **Standing rule:** before queuing a new script on the Mac, its smoke run must show the [mem] footprint flat across at least 3 iterations of its main loop. When checking a long run, read its [mem] lines first.
