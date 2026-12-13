@@ -2404,3 +2404,20 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **H-037 confirmed on held-out twins** (same 3 Qwen models and rules; not replicated, not cross-family).
 - **Plain words:** the late, answer-forming part of an in-context rule is shared between Qwen models. It is a small, stereotyped component (here "add vs subtract the constant"), and only a map trained on rule differences finds it. The phase-2 picture "rule information is shared early and becomes model-specific late" is wrong for this case. The late null was a map artefact.
 - **Next:** cross-family (SmolLM, OLMo). Query positions there need word alignment.
+
+## 2026-12-13 21:20 UTC — G4 OBSERVATION (explore pairs) scored against P0–P4; confirm run queued (one look, same code)
+`experiments/p2_relations_stitch_score.py explore`. Chosen layer: f 0.5 for all 4 LMs (by the fit-pair oracle rule).
+
+| measure (mean over 4 LMs; each source at its best α) | image-only (dinov2s, vit-sup) | CLIP | vit-rand | pixels-rgb | randdir |
+|---|---|---|---|---|---|
+| oracle (LM's own state) | 0.93–1.00 per LM | | | | |
+| **cross-type functional 2v2** | **0.81** | 0.86 | 0.65 | 0.58 | 0.52 |
+| contact pairs | 0.72 | | | | |
+| antonym pairs (role binding) | 0.47 | | | | |
+
+- **P0** met (oracle ≥ 0.93 in all 4).
+- **P1** met: 0.81 ≥ 0.70 and ≥ 0.65 + 0.10. The margin over the random ViT is 0.16.
+- **P2** met (0.72).
+- **P3** met (0.47, null as expected).
+- **P4** met: no damage; candidate log-probs rise slightly, by 0.1–0.2 nats.
+- **Observation:** a vector computed from an image by a vision model that never saw text, mapped into a language model's mid-depth state, moves the LM's *choice of words* toward the depicted kind of relation. It does so for relations the map never saw, and for new objects. The random-ViT floor is high (0.65), so part of the effect rides on low-level image structure. Role binding stays at chance, as in G3b.

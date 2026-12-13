@@ -1,0 +1,26 @@
+{
+ "split": "explore",
+ "P0": true,
+ "image_cross": 0.81015625,
+ "floors": {
+  "vit-rand|mean": 0.6536458333333334,
+  "pixels-rgb": 0.5838541666666667,
+  "randdir": 0.5223958333333334
+ },
+ "clip_cross": 0.85546875,
+ "P1": true,
+ "image_contact": 0.7171874999999999,
+ "P2": true,
+ "image_antonym": 0.46953124999999996,
+ "P3": true,
+ "P4": true,
+ "damage_max": -0.09993571043014526,
+ "alpha": {
+  "dinov2s|mean": "3.0",
+  "vit-sup|mean": "3.0",
+  "vit-rand|mean": "3.0",
+  "pixels-rgb": "1.0",
+  "randdir": "1.0",
+  "clip-vis|mean": "3.0"
+ }
+}
