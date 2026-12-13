@@ -1,7 +1,0 @@
-{
- "worker": "cloud",
- "host": "vm",
- "started": "2026-12-13T04:49:23+00:00",
- "heartbeat": "2026-12-13T04:49:23+00:00",
- "cmd": "python3 -m experiments.p2_integration_latent --config configs/p2_integration_latent_taskmap_test.yaml"
-}
