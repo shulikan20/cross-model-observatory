@@ -179,3 +179,27 @@
 21:53:22 [g4] qwen3b pair cup|cat done
 21:54:10 [g4] qwen3b pair cup|fish done
 21:54:58 [g4] qwen3b pair cup|gift done
+21:55:46 [g4] qwen3b pair cup|pencil done
+21:56:34 [g4] qwen3b pair fish|leaf done
+21:57:21 [g4] qwen3b pair frog|gift done
+21:58:10 [g4] qwen3b pair frog|pencil done
+21:58:58 [g4] qwen3b pair frog|scissors done
+21:59:45 [g4] qwen3b pair gift|backpack done
+22:00:36 [g4] qwen3b pair gift|fish done
+22:01:24 [g4] qwen3b pair gift|scissors done
+22:02:12 [g4] qwen3b pair leaf|frog done
+22:02:59 [g4] qwen3b pair leaf|gift done
+22:03:47 [g4] qwen3b pair leaf|mushroom done
+22:04:34 [g4] qwen3b pair leaf|pencil done
+22:05:22 [g4] qwen3b pair pencil|backpack done
+22:06:10 [g4] qwen3b pair pencil|frog done
+22:06:57 [g4] qwen3b pair pencil|gift done
+22:07:45 [g4] qwen3b pair pencil|scissors done
+22:08:53 [g4] qwen3b pair scissors|cactus done
+22:09:42 [g4] qwen3b pair scissors|fish done
+22:10:29 [g4] qwen3b pair scissors|frog done
+22:11:17 [g4] qwen3b pair scissors|gift done
+22:12:33 [g4] qwen3b pair scissors|mushroom done
+22:13:28 [g4] qwen3b pair scissors|pencil done
+22:13:28 [g4] qwen3b done: oracle 0.93 text 0.98 dinov2s|mean@1 0.81 vit-sup|mean@1 0.78 clip-vis|mean@1 0.84 vit-rand|mean@1 0.62 pixels-rgb@1 0.59 randdir@1 0.52
+22:13:28 [g4] done
