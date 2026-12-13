@@ -20,3 +20,6 @@
 14:45:56 [compete] states qwen3b 1071s
 Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 163/290 [00:00<00:00, 1617.68it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2032.04it/s]
 14:51:19 [compete] B=qwen0.5b 30/48
+14:58:43 [compete] B=qwen0.5b 10/48
+15:01:29 [compete] B=qwen0.5b done 3423s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 53/338 [00:00<00:00, 525.73it/s]Loading weights:  31%|███▏      | 106/338 [00:00<00:00, 246.17it/s]Loading weights:  44%|████▍     | 150/338 [00:00<00:00, 296.32it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 604.40it/s]
