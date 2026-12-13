@@ -16,3 +16,6 @@
 12:12:32 [stitch] B=qwen1.5b done 626s
 Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  41%|████      | 179/434 [00:00<00:00, 1787.30it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 2991.68it/s]
 12:13:37 [stitch] B=qwen3b 0/36
+12:22:52 [stitch] B=qwen3b 20/36
+12:29:39 [stitch] B=qwen3b done 1027s
+12:29:39 [stitch] done
