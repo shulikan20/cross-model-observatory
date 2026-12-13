@@ -2015,3 +2015,24 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - **C1c.** |E(struct) − E(text)| ≤ 0.2 for ≥ 3 of 4.
   - **C1d.** Model-written summaries lose information: E(text) − mean E(msg) ≥ 0.2 for ≥ 3 of 4. If not, A's own words carry its half as well as the verbatim sentence.
   - **Diagnosis rule:** a B whose oracle AI CI includes 0 is excluded (it can't integrate what it can't apply).
+
+## 2026-12-13 16:24 UTC — Block C1 OBSERVATION (exploratory; 30 train+val worlds) scored against the 15:41 expectations
+- **Correction to the expectations entry:** train+val is 30 worlds (120 variants), not 20.
+- **Design flaw found (my mistake, before reading the numbers):** a_alone and sham are exactly 0 *by construction*. Without the rule, the twins' contexts are identical and their margins cancel exactly; without R, matched and mismatched contexts are identical. So C1b had no power, and the sham carries no information. The working control is the matched − mismatched contrast inside AI itself, which only a correctly relayed R can move.
+
+| B | oracle AI | text | text1st | struct | msg (mean of 4 A) |
+|---|---|---|---|---|---|
+| qwen1.5b | 0.83 | 1.42 [1.14, 1.76] | 1.31 | 0.76 | 0.43 |
+| qwen3b | 1.92 | 0.65 [0.51, 0.81] | 0.66 | 0.23 | 0.18 |
+| smollm1.7b | 0.89 | 1.63 [1.18, 2.21] | 0.61 | 0.73 | 0.65 |
+| olmo1b | 0.82 | 0.78 [0.65, 0.93] | 0.87 | 0.20 | 0.31 |
+
+(E relative to the oracle reader; CIs bootstrap over worlds.)
+
+- **C1a met (3/4).** Text relayed by a colleague works about as well as reading everything, and better for two models. qwen3b misses (0.65). Hearing R *after* U beats the natural order for qwen1.5b and smollm. smollm is strongly order-dependent (1.63 vs 0.61 text-first).
+- **C1c not met (0/4).** The structured record carries far less than prose: struct − text = −0.66, −0.42, −0.91, −0.58. Observation: these models integrate a relation stated as a sentence much better than the same triple as a record.
+- **C1d met (4/4).** Model-written summaries lose a lot: text − msg = +1.00, +0.47, +0.98, +0.47.
+  - Post-hoc split (flagged, investigative): A's summary mentions the relation's object in only 37–62% of variants. The probe "In short, the X" mostly elicits the class.
+  - Restricted to worlds where it does (n = 7–14), B integrates A's words almost as well as the verbatim sentence (msg/text ≈ 0.7–1.3).
+  - **Diagnosis:** the loss sits in what A chooses to say, not in B's integration.
+- **Emergence:** not applicable. Verbatim text, a simple combination, already solves the task, so criterion 2 fails for every channel. This sets the baseline a latent channel (C2) must be judged against: about 0.65–1.6 of the oracle.

@@ -1,0 +1,10 @@
+15:41:58 [compl] 120 world variants
+15:44:39 [compl] qwen1.5b summaries: has_obj 0.62; e.g. 'The zorbel is a kind of stone.'
+15:49:56 [compl] qwen3b summaries: has_obj 0.52; e.g. 'The zorbel is a kind of stone that is very similar to the stone.'
+15:54:47 [compl] smollm1.7b summaries: has_obj 0.37; e.g. 'The zorbel is a kind of stone.'
+16:00:08 [compl] olmo1b summaries: has_obj 0.38; e.g. 'The zorbel is a kind of stone.'
+16:05:12 [compl] B=qwen1.5b done in 304s
+16:14:33 [compl] B=qwen3b done in 561s
+16:20:09 [compl] B=smollm1.7b done in 336s
+16:23:57 [compl] B=olmo1b done in 228s
+16:23:57 [compl] done

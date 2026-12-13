@@ -1,0 +1,842 @@
+[
+ {
+  "world": 0,
+  "flipped": false,
+  "match": true,
+  "msg": "The zorbel is a kind of stone.",
+  "has_obj": false
+ },
+ {
+  "world": 0,
+  "flipped": false,
+  "match": false,
+  "msg": "The zorbel is a kind of stone.",
+  "has_obj": false
+ },
+ {
+  "world": 0,
+  "flipped": true,
+  "match": true,
+  "msg": "The zorbel is a kind of stone.",
+  "has_obj": false
+ },
+ {
+  "world": 0,
+  "flipped": true,
+  "match": false,
+  "msg": "The zorbel is a kind of stone.",
+  "has_obj": false
+ },
+ {
+  "world": 1,
+  "flipped": false,
+  "match": true,
+  "msg": "The quindle is a small, round, and black stone.",
+  "has_obj": false
+ },
+ {
+  "world": 1,
+  "flipped": false,
+  "match": false,
+  "msg": "The quindle is a stone that is shaped like a quill.",
+  "has_obj": false
+ },
+ {
+  "world": 1,
+  "flipped": true,
+  "match": true,
+  "msg": "The quindle is a small, round, and black stone.",
+  "has_obj": false
+ },
+ {
+  "world": 1,
+  "flipped": true,
+  "match": false,
+  "msg": "The quindle is a stone that is shaped like a quill.",
+  "has_obj": false
+ },
+ {
+  "world": 2,
+  "flipped": false,
+  "match": true,
+  "msg": "The marrow-fen is a kind of paper.",
+  "has_obj": false
+ },
+ {
+  "world": 2,
+  "flipped": false,
+  "match": false,
+  "msg": "The marrow-fen is a kind of plant that is made of korrite.",
+  "has_obj": true
+ },
+ {
+  "world": 2,
+  "flipped": true,
+  "match": true,
+  "msg": "The marrow-fen is a kind of paper.",
+  "has_obj": false
+ },
+ {
+  "world": 2,
+  "flipped": true,
+  "match": false,
+  "msg": "The marrow-fen is a kind of plant that is made of korrite.",
+  "has_obj": true
+ },
+ {
+  "world": 4,
+  "flipped": false,
+  "match": true,
+  "msg": "The plovran is a plant that lives near the Vantor river.",
+  "has_obj": true
+ },
+ {
+  "world": 4,
+  "flipped": false,
+  "match": false,
+  "msg": "The plovran is a kind of plant that lives near the Ossel cliffs.",
+  "has_obj": true
+ },
+ {
+  "world": 4,
+  "flipped": true,
+  "match": true,
+  "msg": "The plovran is a plant that lives near the Vantor river.",
+  "has_obj": true
+ },
+ {
+  "world": 4,
+  "flipped": true,
+  "match": false,
+  "msg": "The plovran is a kind of plant that lives near the Ossel cliffs.",
+  "has_obj": true
+ },
+ {
+  "world": 5,
+  "flipped": false,
+  "match": true,
+  "msg": "The dravit is a machine that can turn water into wine.",
+  "has_obj": false
+ },
+ {
+  "world": 5,
+  "flipped": false,
+  "match": false,
+  "msg": "The dravit is a kind of machine that can be used to make a.",
+  "has_obj": false
+ },
+ {
+  "world": 5,
+  "flipped": true,
+  "match": true,
+  "msg": "The dravit is a machine that can turn water into wine.",
+  "has_obj": false
+ },
+ {
+  "world": 5,
+  "flipped": true,
+  "match": false,
+  "msg": "The dravit is a kind of machine that can be used to make a.",
+  "has_obj": false
+ },
+ {
+  "world": 6,
+  "flipped": false,
+  "match": true,
+  "msg": "The nimbet is a kind of game.",
+  "has_obj": false
+ },
+ {
+  "world": 6,
+  "flipped": false,
+  "match": false,
+  "msg": "The nimbet is a kind of machine that is used to play the game.",
+  "has_obj": false
+ },
+ {
+  "world": 6,
+  "flipped": true,
+  "match": true,
+  "msg": "The nimbet is a kind of game.",
+  "has_obj": false
+ },
+ {
+  "world": 6,
+  "flipped": true,
+  "match": false,
+  "msg": "The nimbet is a kind of machine that is used to play the game.",
+  "has_obj": false
+ },
+ {
+  "world": 8,
+  "flipped": false,
+  "match": true,
+  "msg": "The orrin-vale is a kind of animal that eats sorrel-dust.",
+  "has_obj": true
+ },
+ {
+  "world": 8,
+  "flipped": false,
+  "match": false,
+  "msg": "The orrin-vale is a brineweed-eater.",
+  "has_obj": true
+ },
+ {
+  "world": 8,
+  "flipped": true,
+  "match": true,
+  "msg": "The orrin-vale is a kind of animal that eats sorrel-dust.",
+  "has_obj": true
+ },
+ {
+  "world": 8,
+  "flipped": true,
+  "match": false,
+  "msg": "The orrin-vale is a brineweed-eater.",
+  "has_obj": true
+ },
+ {
+  "world": 9,
+  "flipped": false,
+  "match": true,
+  "msg": "The flomb is a brask animal.",
+  "has_obj": true
+ },
+ {
+  "world": 9,
+  "flipped": false,
+  "match": false,
+  "msg": "The flomb is a kind of animal made of korrite.",
+  "has_obj": true
+ },
+ {
+  "world": 9,
+  "flipped": true,
+  "match": true,
+  "msg": "The flomb is a brask animal.",
+  "has_obj": true
+ },
+ {
+  "world": 9,
+  "flipped": true,
+  "match": false,
+  "msg": "The flomb is a kind of animal made of korrite.",
+  "has_obj": true
+ },
+ {
+  "world": 10,
+  "flipped": false,
+  "match": true,
+  "msg": "The grevin is a machine that can make a korrite.",
+  "has_obj": true
+ },
+ {
+  "world": 10,
+  "flipped": false,
+  "match": false,
+  "msg": "The grevin is a kind of machine that can make a brask.",
+  "has_obj": true
+ },
+ {
+  "world": 10,
+  "flipped": true,
+  "match": true,
+  "msg": "The grevin is a machine that can make a korrite.",
+  "has_obj": true
+ },
+ {
+  "world": 10,
+  "flipped": true,
+  "match": false,
+  "msg": "The grevin is a kind of machine that can make a brask.",
+  "has_obj": true
+ },
+ {
+  "world": 12,
+  "flipped": false,
+  "match": true,
+  "msg": "The brindle-moth eats brineweed.",
+  "has_obj": true
+ },
+ {
+  "world": 12,
+  "flipped": false,
+  "match": false,
+  "msg": "The brindle-moth is a kind of animal that eats duskmoss.",
+  "has_obj": true
+ },
+ {
+  "world": 12,
+  "flipped": true,
+  "match": true,
+  "msg": "The brindle-moth eats brineweed.",
+  "has_obj": true
+ },
+ {
+  "world": 12,
+  "flipped": true,
+  "match": false,
+  "msg": "The brindle-moth is a kind of animal that eats duskmoss.",
+  "has_obj": true
+ },
+ {
+  "world": 13,
+  "flipped": false,
+  "match": true,
+  "msg": "The cavrel is a kind of animal that lives near the Kemmer marsh.",
+  "has_obj": true
+ },
+ {
+  "world": 13,
+  "flipped": false,
+  "match": false,
+  "msg": "The cavrel is a kind of animal that lives near the Vantor river.",
+  "has_obj": true
+ },
+ {
+  "world": 13,
+  "flipped": true,
+  "match": true,
+  "msg": "The cavrel is a kind of animal that lives near the Kemmer marsh.",
+  "has_obj": true
+ },
+ {
+  "world": 13,
+  "flipped": true,
+  "match": false,
+  "msg": "The cavrel is a kind of animal that lives near the Vantor river.",
+  "has_obj": true
+ },
+ {
+  "world": 14,
+  "flipped": false,
+  "match": true,
+  "msg": "The humble-jack is a kind of paper.",
+  "has_obj": false
+ },
+ {
+  "world": 14,
+  "flipped": false,
+  "match": false,
+  "msg": "The humble-jack is a kind of tool.",
+  "has_obj": false
+ },
+ {
+  "world": 14,
+  "flipped": true,
+  "match": true,
+  "msg": "The humble-jack is a kind of paper.",
+  "has_obj": false
+ },
+ {
+  "world": 14,
+  "flipped": true,
+  "match": false,
+  "msg": "The humble-jack is a kind of tool.",
+  "has_obj": false
+ },
+ {
+  "world": 16,
+  "flipped": false,
+  "match": true,
+  "msg": "The pennick is a kind of machine that is used to make a penn.",
+  "has_obj": false
+ },
+ {
+  "world": 16,
+  "flipped": false,
+  "match": false,
+  "msg": "The pennick is a machine that can be used to make pennies.",
+  "has_obj": false
+ },
+ {
+  "world": 16,
+  "flipped": true,
+  "match": true,
+  "msg": "The pennick is a kind of machine that is used to make a penn.",
+  "has_obj": false
+ },
+ {
+  "world": 16,
+  "flipped": true,
+  "match": false,
+  "msg": "The pennick is a machine that can be used to make pennies.",
+  "has_obj": false
+ },
+ {
+  "world": 17,
+  "flipped": false,
+  "match": true,
+  "msg": "The vasque is a herbivore.",
+  "has_obj": false
+ },
+ {
+  "world": 17,
+  "flipped": false,
+  "match": false,
+  "msg": "The vasque is a kind of plant that eats sorrel-dust.",
+  "has_obj": true
+ },
+ {
+  "world": 17,
+  "flipped": true,
+  "match": true,
+  "msg": "The vasque is a herbivore.",
+  "has_obj": false
+ },
+ {
+  "world": 17,
+  "flipped": true,
+  "match": false,
+  "msg": "The vasque is a kind of plant that eats sorrel-dust.",
+  "has_obj": true
+ },
+ {
+  "world": 18,
+  "flipped": false,
+  "match": true,
+  "msg": "The wembril is a kind of machine that can make a river flow in.",
+  "has_obj": true
+ },
+ {
+  "world": 18,
+  "flipped": false,
+  "match": false,
+  "msg": "The wembril is a kind of machine that can make a wembra.",
+  "has_obj": false
+ },
+ {
+  "world": 18,
+  "flipped": true,
+  "match": true,
+  "msg": "The wembril is a kind of machine that can make a river flow in.",
+  "has_obj": true
+ },
+ {
+  "world": 18,
+  "flipped": true,
+  "match": false,
+  "msg": "The wembril is a kind of machine that can make a wembra.",
+  "has_obj": false
+ },
+ {
+  "world": 20,
+  "flipped": false,
+  "match": true,
+  "msg": "The lebroz is a kind of glass that is made of selt-g.",
+  "has_obj": false
+ },
+ {
+  "world": 20,
+  "flipped": false,
+  "match": false,
+  "msg": "The lebroz is a kind of stone that is made of korrite.",
+  "has_obj": true
+ },
+ {
+  "world": 20,
+  "flipped": true,
+  "match": true,
+  "msg": "The lebroz is a kind of glass that is made of selt-g.",
+  "has_obj": false
+ },
+ {
+  "world": 20,
+  "flipped": true,
+  "match": false,
+  "msg": "The lebroz is a kind of stone that is made of korrite.",
+  "has_obj": true
+ },
+ {
+  "world": 21,
+  "flipped": false,
+  "match": true,
+  "msg": "The eldniuq is a kind of plant that is made of brask.",
+  "has_obj": true
+ },
+ {
+  "world": 21,
+  "flipped": false,
+  "match": false,
+  "msg": "The eldniuq is a kind of parchment.",
+  "has_obj": false
+ },
+ {
+  "world": 21,
+  "flipped": true,
+  "match": true,
+  "msg": "The eldniuq is a kind of plant that is made of brask.",
+  "has_obj": true
+ },
+ {
+  "world": 21,
+  "flipped": true,
+  "match": false,
+  "msg": "The eldniuq is a kind of parchment.",
+  "has_obj": false
+ },
+ {
+  "world": 22,
+  "flipped": false,
+  "match": true,
+  "msg": "The nefworram is a kind of stone.",
+  "has_obj": false
+ },
+ {
+  "world": 22,
+  "flipped": false,
+  "match": false,
+  "msg": "The nefworram is a kind of stone that lives near the Ossel cliffs.",
+  "has_obj": true
+ },
+ {
+  "world": 22,
+  "flipped": true,
+  "match": true,
+  "msg": "The nefworram is a kind of stone.",
+  "has_obj": false
+ },
+ {
+  "world": 22,
+  "flipped": true,
+  "match": false,
+  "msg": "The nefworram is a kind of stone that lives near the Ossel cliffs.",
+  "has_obj": true
+ },
+ {
+  "world": 24,
+  "flipped": false,
+  "match": true,
+  "msg": "The narvolp is a kind of glass animal.",
+  "has_obj": false
+ },
+ {
+  "world": 24,
+  "flipped": false,
+  "match": false,
+  "msg": "The narvolp is a brask.",
+  "has_obj": true
+ },
+ {
+  "world": 24,
+  "flipped": true,
+  "match": true,
+  "msg": "The narvolp is a kind of glass animal.",
+  "has_obj": false
+ },
+ {
+  "world": 24,
+  "flipped": true,
+  "match": false,
+  "msg": "The narvolp is a brask.",
+  "has_obj": true
+ },
+ {
+  "world": 25,
+  "flipped": false,
+  "match": true,
+  "msg": "The tivard is a plant that lives near the Ossel cliffs.",
+  "has_obj": true
+ },
+ {
+  "world": 25,
+  "flipped": false,
+  "match": false,
+  "msg": "The tivard is a plant that lives near the Kemmer marsh.",
+  "has_obj": true
+ },
+ {
+  "world": 25,
+  "flipped": true,
+  "match": true,
+  "msg": "The tivard is a plant that lives near the Ossel cliffs.",
+  "has_obj": true
+ },
+ {
+  "world": 25,
+  "flipped": true,
+  "match": false,
+  "msg": "The tivard is a plant that lives near the Kemmer marsh.",
+  "has_obj": true
+ },
+ {
+  "world": 26,
+  "flipped": false,
+  "match": true,
+  "msg": "The tebmin is a kind of animal that eats duskmoss.",
+  "has_obj": true
+ },
+ {
+  "world": 26,
+  "flipped": false,
+  "match": false,
+  "msg": "The tebmin is a glimmerfruit eater.",
+  "has_obj": true
+ },
+ {
+  "world": 26,
+  "flipped": true,
+  "match": true,
+  "msg": "The tebmin is a kind of animal that eats duskmoss.",
+  "has_obj": true
+ },
+ {
+  "world": 26,
+  "flipped": true,
+  "match": false,
+  "msg": "The tebmin is a glimmerfruit eater.",
+  "has_obj": true
+ },
+ {
+  "world": 28,
+  "flipped": false,
+  "match": true,
+  "msg": "The elavnirro is a kind of plant that is made of korrite.",
+  "has_obj": true
+ },
+ {
+  "world": 28,
+  "flipped": false,
+  "match": false,
+  "msg": "The elavnirro is a kind of parchment.",
+  "has_obj": false
+ },
+ {
+  "world": 28,
+  "flipped": true,
+  "match": true,
+  "msg": "The elavnirro is a kind of plant that is made of korrite.",
+  "has_obj": true
+ },
+ {
+  "world": 28,
+  "flipped": true,
+  "match": false,
+  "msg": "The elavnirro is a kind of parchment.",
+  "has_obj": false
+ },
+ {
+  "world": 29,
+  "flipped": false,
+  "match": true,
+  "msg": "The bmolf is a machine that eats glimmerfruit.",
+  "has_obj": true
+ },
+ {
+  "world": 29,
+  "flipped": false,
+  "match": false,
+  "msg": "The bmolf is a duskmoss-eating machine.",
+  "has_obj": true
+ },
+ {
+  "world": 29,
+  "flipped": true,
+  "match": true,
+  "msg": "The bmolf is a machine that eats glimmerfruit.",
+  "has_obj": true
+ },
+ {
+  "world": 29,
+  "flipped": true,
+  "match": false,
+  "msg": "The bmolf is a duskmoss-eating machine.",
+  "has_obj": true
+ },
+ {
+  "world": 30,
+  "flipped": false,
+  "match": true,
+  "msg": "The niverg is a plant that eats glimmerfruit.",
+  "has_obj": true
+ },
+ {
+  "world": 30,
+  "flipped": false,
+  "match": false,
+  "msg": "The niverg is a plant that eats duskmoss.",
+  "has_obj": true
+ },
+ {
+  "world": 30,
+  "flipped": true,
+  "match": true,
+  "msg": "The niverg is a plant that eats glimmerfruit.",
+  "has_obj": true
+ },
+ {
+  "world": 30,
+  "flipped": true,
+  "match": false,
+  "msg": "The niverg is a plant that eats duskmoss.",
+  "has_obj": true
+ },
+ {
+  "world": 32,
+  "flipped": false,
+  "match": true,
+  "msg": "The htomeldnirb is a kind of animal that lives near the Vantor river.",
+  "has_obj": true
+ },
+ {
+  "world": 32,
+  "flipped": false,
+  "match": false,
+  "msg": "The htomeldnirb is a kind of animal that lives near the Ossel cliffs.",
+  "has_obj": true
+ },
+ {
+  "world": 32,
+  "flipped": true,
+  "match": true,
+  "msg": "The htomeldnirb is a kind of animal that lives near the Vantor river.",
+  "has_obj": true
+ },
+ {
+  "world": 32,
+  "flipped": true,
+  "match": false,
+  "msg": "The htomeldnirb is a kind of animal that lives near the Ossel cliffs.",
+  "has_obj": true
+ },
+ {
+  "world": 33,
+  "flipped": false,
+  "match": true,
+  "msg": "The lervac is a machine that can make a lot of things.",
+  "has_obj": false
+ },
+ {
+  "world": 33,
+  "flipped": false,
+  "match": false,
+  "msg": "The lervac is a machine that can move water from one place to another.",
+  "has_obj": false
+ },
+ {
+  "world": 33,
+  "flipped": true,
+  "match": true,
+  "msg": "The lervac is a machine that can make a lot of things.",
+  "has_obj": false
+ },
+ {
+  "world": 33,
+  "flipped": true,
+  "match": false,
+  "msg": "The lervac is a machine that can move water from one place to another.",
+  "has_obj": false
+ },
+ {
+  "world": 34,
+  "flipped": false,
+  "match": true,
+  "msg": "The kcajelbmuh is a kind of stone that eats glimmerfruit.",
+  "has_obj": true
+ },
+ {
+  "world": 34,
+  "flipped": false,
+  "match": false,
+  "msg": "The kcajelbmuh is a kind of brineweed-eating stone.",
+  "has_obj": true
+ },
+ {
+  "world": 34,
+  "flipped": true,
+  "match": true,
+  "msg": "The kcajelbmuh is a kind of stone that eats glimmerfruit.",
+  "has_obj": true
+ },
+ {
+  "world": 34,
+  "flipped": true,
+  "match": false,
+  "msg": "The kcajelbmuh is a kind of brineweed-eating stone.",
+  "has_obj": true
+ },
+ {
+  "world": 36,
+  "flipped": false,
+  "match": true,
+  "msg": "The kcinnep is a kind of book.",
+  "has_obj": false
+ },
+ {
+  "world": 36,
+  "flipped": false,
+  "match": false,
+  "msg": "The kcinnep is a kind of brask.",
+  "has_obj": true
+ },
+ {
+  "world": 36,
+  "flipped": true,
+  "match": true,
+  "msg": "The kcinnep is a kind of book.",
+  "has_obj": false
+ },
+ {
+  "world": 36,
+  "flipped": true,
+  "match": false,
+  "msg": "The kcinnep is a kind of brask.",
+  "has_obj": true
+ },
+ {
+  "world": 37,
+  "flipped": false,
+  "match": true,
+  "msg": "The euqsav eats brineweed.",
+  "has_obj": true
+ },
+ {
+  "world": 37,
+  "flipped": false,
+  "match": false,
+  "msg": "The euqsav is a plant that eats duskmoss.",
+  "has_obj": true
+ },
+ {
+  "world": 37,
+  "flipped": true,
+  "match": true,
+  "msg": "The euqsav eats brineweed.",
+  "has_obj": true
+ },
+ {
+  "world": 37,
+  "flipped": true,
+  "match": false,
+  "msg": "The euqsav is a plant that eats duskmoss.",
+  "has_obj": true
+ },
+ {
+  "world": 38,
+  "flipped": false,
+  "match": true,
+  "msg": "The lirbmew is a brask animal.",
+  "has_obj": true
+ },
+ {
+  "world": 38,
+  "flipped": false,
+  "match": false,
+  "msg": "The lirbmew is a kind of animal made of korrite.",
+  "has_obj": true
+ },
+ {
+  "world": 38,
+  "flipped": true,
+  "match": true,
+  "msg": "The lirbmew is a brask animal.",
+  "has_obj": true
+ },
+ {
+  "world": 38,
+  "flipped": true,
+  "match": false,
+  "msg": "The lirbmew is a kind of animal made of korrite.",
+  "has_obj": true
+ }
+]
