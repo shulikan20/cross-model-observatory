@@ -1026,3 +1026,55 @@ Random-init floor (rand:pythia410m): xfam 0.33.
   - Translation retrieval in 410M keeps rising to the end (0.22 → 0.63).
   - Hypothesis: geometric similarity saturates on coarse semantic structure, while finer functional abilities (cross-lingual identity) keep forming without changing the CKA picture.
 - **Caveat on CKA.** The init / random floor is already 0.33, because linear CKA on 289 rows sees token-identity structure. Gains should be read relative to that floor.
+
+## 2026-12-13 01:05 UTC — Step 3 rules: localisation in 5 models (train) and cross-model transplant 5 × 5 (val). OBSERVATION (exploratory), scored against E1–E4 and T1–T4
+Runs: `runs/p2-rule-locus/` and `runs/p2-rule-transplant/` (Mac; finished during the night). Reports: `p2_rule_locus_report`, `p2_rule_transplant_report`, and `p2_rule_transplant_agg` (new aggregate).
+
+**Localisation (5 models).** Median over rules with ≥ 6 usable twin pairs.
+
+| model | classify: depth where 'last' overtakes the label tokens | classify: max effect at other rule tokens | operator: max effect at later rule tokens |
+|---|---|---|---|
+| qwen0.5b | 0.91 | 0.04 | 0.27 |
+| qwen1.5b | 0.89 | 0.02 | 0.52 |
+| qwen3b | 1.00 | 0.03 | 0.29 |
+| smollm1.7b | 0.91 | 0.03 (classify1: 0.20) | not enough pairs |
+| olmo1b | 0.93 | 0.04 | not enough pairs |
+
+- **E1 met** (trivially).
+- **E2 not met** for classify: there is no migration through rule_rest or query. The effect stays on the label tokens until ≈ 90% depth, then jumps to 'last'.
+- **E3 met** for the operator in Qwen.
+- **E4 met** (random directions at label tokens are disruptive, up to 0.9 for single-token labels).
+- **H-017** ("classification rules are looked up late, not digested") **→ supported**: now seen in 5 of 5 models, exploratory, train data.
+
+**Cross-model transplant (5 × 5, ridge maps, val).**
+- The table shows the best layer pair of (α = 1 effect − max(random rotation, noise, shuffled fit)), median over rule × donor.
+- Best-over-layers is an optimistic selection.
+
+| family | pairing | label / sign tokens (diffw) | later rule tokens (restw) | both |
+|---|---|---|---|---|
+| classify (multi-token labels) | self | 0.26 | 0.05 | 0.27 |
+| | Qwen ↔ Qwen | 0.29 | 0.01 | 0.30 |
+| | cross-family | 0.23 | 0.02 | 0.25 |
+| classify1 (one-token labels) | self | 0.91 | 0.03 | 0.93 |
+| | Qwen ↔ Qwen | 0.91 | 0.00 | 0.96 |
+| | cross-family | 0.92 | 0.01 | 0.93 |
+| operator | self | 0.63 | 0.15 (Qwen 1.5B/3B: 0.39 / 0.44) | 0.85 |
+| | Qwen ↔ Qwen | 0.17 | 0.04 | 0.24 |
+| | cross-family | 0.13 | 0.06 | 0.21 |
+
+**Scoring:**
+- **T1 partly met:**
+  - classify1 diffw ≥ 0.7 within model; classify (multi-token) 0.26, a known cause (D: sub-token).
+  - restw ≈ 0 for classify.
+  - Operator restw is 0.39–0.44 in the Qwen models that follow the operator, but only 0.10–0.15 elsewhere.
+- **T2 met for labels:** Qwen ↔ Qwen diffw 0.29 (classify) and 0.91 (classify1); cross-family above control (0.23 / 0.92).
+- **T3 not met for classify1:** the dose response is monotone up to α = 2 in only 42% of cells (classify 68–95%, operator 100%). α = 1 is usually best and α = 2 overshoots, which looks like moving *to* a target label state rather than along a direction.
+- **T4 met on median** (classify 0.89, classify1 1.23), but recipient-specific: classify1 in qwen1.5b reaches 2.2–4.9.
+
+**Result in plain words (exploratory):**
+- What moves between models is **which label sits at the label position**. For one-token labels that transfers about as well across families as within a model.
+- The part a model has *digested* onto later tokens (operator restw, 0.4 within Qwen) does **not** transfer across models (≤ 0.06).
+- In the brief's terms, this is "fact transfer" of the label assignment, close to text-level transfer. It is **not** evidence of rule transfer.
+- **Diagnosis for the missing restw transfer:** undecided between (a) the ridge map, fit on bank sentences plus other rule families, doesn't reach the digested subspace ("intervention didn't reach the representation"), and (b) the digested state is model-specific.
+  - Test: fit a map on operator-family states of other operators, then check transfer. Planned as H-020.
+- **Not yet tested:** whether a transplanted label assignment generalises to *new query items*, which would be rule transfer. Since classification is a late lookup from the label tokens, it should — that is a prediction to test, H-020b.

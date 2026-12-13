@@ -198,11 +198,11 @@
    "mode": "investigative",
    "prediction": "Other models show the same pattern (restw/rule_rest effect <0.15 for classify, >0.3 for operator at mid depth); transplant of restw states transfers nothing for classify.",
    "kill_criterion": "rule_rest/query positions carry >0.3 for classify in >=2 of 4 other models",
-   "status": "proposed",
+   "status": "supported",
    "family": "D-intervention",
    "findings_ref": "FINDINGS 2026-12-12 15:25",
    "created": "2026-12-12T15:22:40",
-   "updated": "2026-12-12T15:22:40"
+   "updated": "2026-12-13T00:40:50"
   },
   {
    "id": "H-018",
@@ -227,6 +227,18 @@
    "findings_ref": "FINDINGS 2026-12-12 20:00",
    "created": "2026-12-12T19:59:44",
    "updated": "2026-12-13T00:39:07"
+  },
+  {
+   "id": "H-020",
+   "statement": "Across models, transplanted rule states carry the label assignment at the label position, not the rule digested onto later tokens.",
+   "mode": "investigative",
+   "prediction": "Test twins: cross-model restw transfer <=0.1 even with an operator-family-fitted map, while within-model restw in qwen1.5b/qwen3b >=0.3; a transplanted classify1 label generalises to new query items (>=0.5 of the within-source effect).",
+   "kill_criterion": "Cross-model restw >=0.3 with an operator-fitted map (then the earlier null was the map's fault).",
+   "status": "proposed",
+   "family": "rules",
+   "findings_ref": "FINDINGS 2026-12-13 01:05",
+   "created": "2026-12-13T00:40:50",
+   "updated": "2026-12-13T00:40:50"
   }
  ],
  "hypothesis_runs": [
@@ -477,6 +489,18 @@
    "confirmed_heldout",
    "FINDINGS 2026-12-13 00:45: C1-C5 met (Pythia only)",
    "2026-12-13T00:39:07"
+  ],
+  [
+   "H-017",
+   "supported",
+   "FINDINGS 2026-12-13 01:05: late lookup in 5/5 models (train, exploratory)",
+   "2026-12-13T00:40:50"
+  ],
+  [
+   "H-020",
+   "proposed",
+   "created",
+   "2026-12-13T00:40:50"
   ]
  ]
 }
