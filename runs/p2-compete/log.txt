@@ -1,1 +1,7 @@
 14:01:24 [compete] 48 pairs
+14:01:44 [compete] states qwen0.5b 23s
+14:02:40 [compete] states qwen1.5b 55s
+14:04:25 [compete] states qwen3b 106s
+14:05:11 [compete] 48 pairs
+14:15:25 [compete] states qwen0.5b 617s
+14:15:42 [compete] B=qwen0.5b 10/48
