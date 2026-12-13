@@ -1,0 +1,23 @@
+
+=== 2026-12-13T10:45:01+00:00 mac start: python3 -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_op_arith.yaml
+11:45:03 [transplant] 60 pairs; recipients ['qwen1.5b', 'qwen3b', 'qwen0.5b', 'smollm1.7b', 'olmo1b']; donors ['qwen0.5b', 'qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b']
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:02<06:34,  2.22s/it]Loading weights:  39%|███▊      | 69/179 [00:02<00:02, 38.25it/s]Loading weights:  48%|████▊     | 86/179 [00:02<00:02, 45.84it/s]Loading weights:  56%|█████▌    | 100/179 [00:02<00:01, 50.92it/s]Loading weights:  63%|██████▎   | 112/179 [00:03<00:01, 45.74it/s]Loading weights:  68%|██████▊   | 121/179 [00:03<00:01, 40.97it/s]Loading weights:  72%|███████▏  | 128/179 [00:03<00:01, 36.03it/s]Loading weights:  75%|███████▌  | 135/179 [00:04<00:01, 32.87it/s]Loading weights:  82%|████████▏ | 146/179 [00:04<00:00, 33.71it/s]Loading weights:  88%|████████▊ | 157/179 [00:04<00:00, 32.72it/s]Loading weights:  94%|█████████▍| 168/179 [00:05<00:00, 33.87it/s]Loading weights: 100%|██████████| 179/179 [00:05<00:00, 35.39it/s]
+11:45:30 [transplant] donor pass olmo1b done
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6853.86it/s]
+11:45:40 [transplant] donor pass qwen0.5b done
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4569.42it/s]
+11:46:04 [transplant] donor pass qwen1.5b done
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6327.11it/s]
+11:46:50 [transplant] donor pass qwen3b done
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5488.87it/s]
+11:47:24 [transplant] donor pass smollm1.7b done
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5664.97it/s]
+11:48:09 [transplant] qwen1.5b 0/60 operator/plusk gap 3.91
+11:50:28 [transplant] qwen1.5b 10/60 operator/plusk gap 4.48
+11:53:21 [transplant] qwen1.5b 20/60 operator/plus2 gap 2.72
+11:55:44 [transplant] qwen1.5b 30/60 operator/plus2 gap 3.53
+11:58:36 [transplant] qwen1.5b 40/60 operator/times1 gap 3.87
+12:00:45 [transplant] qwen1.5b 50/60 operator/times1 gap 6.72
+12:02:10 [transplant] recipient qwen1.5b done in 1027s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6077.42it/s]
+12:03:31 [transplant] qwen3b 0/60 operator/plusk gap 8.54
