@@ -1,21 +1,122 @@
-# Hand-maintained work plan for the progress dashboard (scripts/dashboard_data.py). Updated about hourly.
-updated: "2026-12-13T01:50:00Z"
-eta_finish: "Wed 16 - Thu 17 Dec 2026"
+updated: '2026-12-13T02:05:00Z'
+eta_finish: Wed 16 - Thu 17 Dec 2026
 items:
-  - {step: "1 Phase-1 close-out", title: "B1-B4 (shared vs remainder, pooling, in-context facts, latent vs text)", why: "Close-out tests of what transplanted states do and don't carry", state: done, machine: cloud, pct: 100, note: "All four logged in FINDINGS"}
-  - {step: "1 Phase-1 close-out", title: "M1-X: donor knowledge, dark split, cross-layer self-swap", why: "Does a transplant carry the donor's knowledge, or just 'which subject'?", state: done, machine: cloud, pct: 100, note: "Donor knowledge transfers (H-007 confirmed on held-out); transfer>self is a layer effect (H-008 supported)"}
-  - {step: "1 Phase-1 close-out", title: "R1: readout subspace (why R2~0 yet transfer ~ self-swap)", why: "Why transfer works although a linear fit between models looks poor", state: done, machine: cloud, pct: 100, note: "Recall rides on ~128 high-variance directions where models align well (R2 0.47-0.73 vs -0.06 overall); H-011 supported"}
-  - {step: "1 Phase-1 close-out", title: "REPORT.md rewrite for phase 1", why: "Plain-language summary of phase 1", state: done, machine: cloud, pct: 100, note: "REPORT.md rewritten: phase 1 closed"}
-  - {step: "2 Structure", title: "Stimulus bank v1 (1,196 rows, nature/convention tagged)", why: "Shared test material: concepts, translations, senses, relations, statements", state: done, machine: cloud, pct: 100, note: "Pre-registration written (H-012..H-016)"}
-  - {step: "2 Structure", title: "Bank activation extraction (10 models incl. random-init)", why: "Record every model's internal states on the bank", state: done, machine: cloud, pct: 100, note: "10 models recorded"}
-  - {step: "2 Structure", title: "Layer x layer maps, translation band, senses, nature vs convention", why: "Which parts of different models look alike, and does that predict function?", state: done, machine: cloud, pct: 100, note: "Geometry ranks layers but misses the best one (H-012); offset is functional (H-013 confirmed); translation band and senses found (H-014/15 supported)"}
-  - {step: "3 Rules (intervention)", title: "Rule behaviour screen (which invented rules models follow)", why: "Which made-up rules do models actually follow from the prompt?", state: done, machine: mac, pct: 100, note: "All models use invented-label rules (AUROC 0.74-1.0); operator mainly in Qwen; real-word labels fight label priors"}
-  - {step: "3 Rules (intervention)", title: "Rule localisation: layer x position patching with controls", why: "Where inside the model does a rule given in the prompt live?", state: done, machine: mac, pct: 100, note: "All 5 models: classification rules are read from the label words at ~90% depth (H-017 supported)"}
-  - {step: "3 Rules (intervention)", title: "Rule transplantation within one model", why: "Can we move that rule state and change the answer?", state: done, machine: mac, pct: 100, note: "Operator 0.9 of full effect; classify needed single-token labels"}
-  - {step: "3 Rules (intervention)", title: "Rule transplantation across models (5 x 5)", why: "Can a rule learned by model A be installed in model B?", state: done, machine: mac, pct: 100, note: "Label identity transfers across models (~0.9 for one-token labels); the digested operator state does not (<=0.06). H-020 next"}
-  - {step: "4 Formation & dynamics", title: "Piece-by-piece information, order permutations (train+val)", why: "How internal states build up and reorganise as information arrives", state: done, machine: cloud, pct: 100, note: "Models link the rule property to the entity mostly by association (76-86% even when the rule does not apply); bigger Qwen applies the rule more. H-018 pre-registered"}
-  - {step: "4 Formation & dynamics", title: "H-018 confirmatory test on held-out worlds", why: "Does association-first, application-grows-with-scale hold on unseen worlds?", state: done, machine: cloud, pct: 100, note: "All 4 predictions met on 10 unseen worlds: confirmed on held-out"}
-  - {step: "5 Integration", title: "Two models with split information; what is preserved or lost", why: "Does interaction create new capability; what gets overwritten?", state: running, machine: cloud, pct: 40, note: "Text channel: what spreads is content, not source (H-022). Held-out test running"}
-  - {step: "6 Convergence", title: "Pythia checkpoints and scale ladders", why: "Do models grow more alike with training and size?", state: done, machine: cloud, pct: 100, note: "H-019 replicated on Pythia and OLMo: models become alike early in training (0.33 -> 0.90)"}
-  - {step: "7 Experience words", title: "Emotion-word geometry vs NRC VAD ratings", why: "Do models organise experience words like humans rate them?", state: done, machine: cloud, pct: 100, note: "H-021 confirmed: pleasantness is in every model; models agree with each other far beyond the human 3-D ratings"}
-  - {step: "3 Rules (intervention)", title: "H-020a: digested operator state with operator-family maps", why: "Was the failed transfer of the digested rule the map's fault?", state: running, machine: mac, pct: 40, note: "recipient 2-3 of 5"}
+- step: 1 Phase-1 close-out
+  title: B1-B4 (shared vs remainder, pooling, in-context facts, latent vs text)
+  why: Close-out tests of what transplanted states do and don't carry
+  state: done
+  machine: cloud
+  pct: 100
+  note: All four logged in FINDINGS
+- step: 1 Phase-1 close-out
+  title: 'M1-X: donor knowledge, dark split, cross-layer self-swap'
+  why: Does a transplant carry the donor's knowledge, or just 'which subject'?
+  state: done
+  machine: cloud
+  pct: 100
+  note: Donor knowledge transfers (H-007 confirmed on held-out); transfer>self is a layer effect (H-008 supported)
+- step: 1 Phase-1 close-out
+  title: 'R1: readout subspace (why R2~0 yet transfer ~ self-swap)'
+  why: Why transfer works although a linear fit between models looks poor
+  state: done
+  machine: cloud
+  pct: 100
+  note: Recall rides on ~128 high-variance directions where models align well (R2 0.47-0.73 vs -0.06 overall); H-011 supported
+- step: 1 Phase-1 close-out
+  title: REPORT.md rewrite for phase 1
+  why: Plain-language summary of phase 1
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'REPORT.md rewritten: phase 1 closed'
+- step: 2 Structure
+  title: Stimulus bank v1 (1,196 rows, nature/convention tagged)
+  why: 'Shared test material: concepts, translations, senses, relations, statements'
+  state: done
+  machine: cloud
+  pct: 100
+  note: Pre-registration written (H-012..H-016)
+- step: 2 Structure
+  title: Bank activation extraction (10 models incl. random-init)
+  why: Record every model's internal states on the bank
+  state: done
+  machine: cloud
+  pct: 100
+  note: 10 models recorded
+- step: 2 Structure
+  title: Layer x layer maps, translation band, senses, nature vs convention
+  why: Which parts of different models look alike, and does that predict function?
+  state: done
+  machine: cloud
+  pct: 100
+  note: Geometry ranks layers but misses the best one (H-012); offset is functional (H-013 confirmed); translation band and senses found (H-014/15 supported)
+- step: 3 Rules (intervention)
+  title: Rule behaviour screen (which invented rules models follow)
+  why: Which made-up rules do models actually follow from the prompt?
+  state: done
+  machine: mac
+  pct: 100
+  note: All models use invented-label rules (AUROC 0.74-1.0); operator mainly in Qwen; real-word labels fight label priors
+- step: 3 Rules (intervention)
+  title: 'Rule localisation: layer x position patching with controls'
+  why: Where inside the model does a rule given in the prompt live?
+  state: done
+  machine: mac
+  pct: 100
+  note: 'All 5 models: classification rules are read from the label words at ~90% depth (H-017 supported)'
+- step: 3 Rules (intervention)
+  title: Rule transplantation within one model
+  why: Can we move that rule state and change the answer?
+  state: done
+  machine: mac
+  pct: 100
+  note: Operator 0.9 of full effect; classify needed single-token labels
+- step: 3 Rules (intervention)
+  title: Rule transplantation across models (5 x 5)
+  why: Can a rule learned by model A be installed in model B?
+  state: done
+  machine: mac
+  pct: 100
+  note: Label identity transfers across models (~0.9 for one-token labels); the digested operator state does not (<=0.06). H-020 next
+- step: 4 Formation & dynamics
+  title: Piece-by-piece information, order permutations (train+val)
+  why: How internal states build up and reorganise as information arrives
+  state: done
+  machine: cloud
+  pct: 100
+  note: Models link the rule property to the entity mostly by association (76-86% even when the rule does not apply); bigger Qwen applies the rule more. H-018 pre-registered
+- step: 4 Formation & dynamics
+  title: H-018 confirmatory test on held-out worlds
+  why: Does association-first, application-grows-with-scale hold on unseen worlds?
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'All 4 predictions met on 10 unseen worlds: confirmed on held-out'
+- step: 5 Integration
+  title: Two models with split information; what is preserved or lost
+  why: Does interaction create new capability; what gets overwritten?
+  state: running
+  machine: cloud
+  pct: 60
+  note: 'Text channel: content, not source (H-022 confirmed on held-out). Latent channel running: does source compatibility matter there?'
+- step: 6 Convergence
+  title: Pythia checkpoints and scale ladders
+  why: Do models grow more alike with training and size?
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'H-019 replicated on Pythia and OLMo: models become alike early in training (0.33 -> 0.90)'
+- step: 7 Experience words
+  title: Emotion-word geometry vs NRC VAD ratings
+  why: Do models organise experience words like humans rate them?
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'H-021 confirmed: pleasantness is in every model; models agree with each other far beyond the human 3-D ratings'
+- step: 3 Rules (intervention)
+  title: 'H-020a: digested operator state with operator-family maps'
+  why: Was the failed transfer of the digested rule the map's fault?
+  state: done
+  machine: mac
+  pct: 100
+  note: 'Not the map: digested operator state still does not cross models (<=0.08 vs 0.36-0.56 within). H-020 supported'

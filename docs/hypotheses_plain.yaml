@@ -57,7 +57,7 @@ H-019:
   evidence: Replicated on two independent training runs (Pythia and OLMo). Similarity to other models goes from ~0.33 (same as random) to ~0.90; most of it is reached in the first 1-6% of training. Translation keeps improving long after the geometry stops changing. Both runs show an odd early dip below the random start.
 H-020:
   plain: When we move a rule's internal state from one model into another, what arrives is 'which label sits here' - not the model's digested understanding of the rule.
-  evidence: 'Exploratory (val, 5x5 models): single-token labels transfer ~0.9 of the effect even across families; the digested operator state (0.4 within Qwen) transfers <=0.06. Next: rule-specific maps and new query items.'
+  evidence: 'Supported (val, 5x5 models): single-token labels transfer ~0.9 even across families; the digested operator state (0.36-0.56 within Qwen) transfers <=0.08 to other models, even with maps fitted on sibling operator rules (H-020a). So it was not the map''s fault, at least for linear maps.'
 H-021:
   plain: Do models 'know' how pleasant, how exciting and how powerful a word feels, the way people rate it? And do different models organise such words alike?
   evidence: 'Confirmed on held-out words: every trained model carries how pleasant a word is (probe 0.69-0.77; random ~0), dominance too, arousal weakest (my predicted order failed there). But models agree with each other about these words far more (0.74-0.85) than the 3-D human affect space explains (0.13).'

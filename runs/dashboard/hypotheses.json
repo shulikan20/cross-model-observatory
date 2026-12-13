@@ -230,7 +230,7 @@
  {
   "id": "H-020",
   "plain": "When we move a rule's internal state from one model into another, what arrives is 'which label sits here' - not the model's digested understanding of the rule.",
-  "evidence": "Exploratory (val, 5x5 models): single-token labels transfer ~0.9 of the effect even across families; the digested operator state (0.4 within Qwen) transfers <=0.06. Next: rule-specific maps and new query items.",
+  "evidence": "Supported (val, 5x5 models): single-token labels transfer ~0.9 even across families; the digested operator state (0.36-0.56 within Qwen) transfers <=0.08 to other models, even with maps fitted on sibling operator rules (H-020a). So it was not the map's fault, at least for linear maps.",
   "statement": "Across models, transplanted rule states carry the label assignment at the label position, not the rule digested onto later tokens.",
   "mode": "investigative",
   "status": "supported",
