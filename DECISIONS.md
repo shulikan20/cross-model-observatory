@@ -235,3 +235,7 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
   - It logs the process footprint every 2 min ("[mem]" lines): `top`'s footprint on macOS, VmRSS on Linux.
   - **Revised twice the same evening, by the user's decision: observe only.** No automatic stop: a job may use the memory it needs. Growth (footprint > 1.5 × the value settled after 10 min + 2 GB) logs a WARNING on every check, and I decide on a restart from the log. A hard stop exists only for a job that sets LAB_MEM_LIMIT_GB explicitly (tested: exit 86 with a log line).
 - **Standing rule:** before queuing a new script on the Mac, its smoke run must show the [mem] footprint flat across at least 3 iterations of its main loop. When checking a long run, read its [mem] lines first.
+- **Restart decisions are mine (user, 2026-12-13); the user is not in this loop.** My rule:
+  - steady memory → let it run, whatever its size;
+  - growth WARNING → weigh the progress a restart would lose (results are saved per model or recipient, so usually only the current unit) against the slowdown and strain on the machine;
+  - restart only for real growth that is slowing the job or straining the machine, and fix the cause first.
