@@ -229,3 +229,8 @@ jobs:
     deps: [relations-lm]
     done: runs/p2-relations/results_2v2_explore.json
     cmd: python3 -m experiments.p2_relations_2v2 --split explore
+  - id: compete-v3
+    where: mac   # Block B v3: dose / subspace follow-up (FINDINGS 2026-12-13 competition v3)
+    deps: [compete-v2]
+    done: runs/p2-compete-v3/B_qwen3b.json
+    cmd: python3 -m experiments.p2_compete --config configs/p2_compete_v3.yaml

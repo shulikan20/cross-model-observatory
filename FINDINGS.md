@@ -2099,3 +2099,15 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - A dose–response on add_proj (scale ×2, ×4 with damage tracking) would separate (a) from (b).
 - **classify1 (labels):** rep_conf −0.10/−0.15 (complete switch), rep_comp 0.89/1.01, add_conf ≈ add_proj (paired difference −0.05 [−0.25, 0.07] and +0.01), add_orth inert. For one-token labels, the foreign signal acts exactly like its aligned component.
 - **Overall (D-026 terms):** across both rule types, no measured condition shows a recipient *actively opposing* a conflicting foreign state. Incomplete takeover is explained by weaker or misaligned signals, plus mild interference from foreign states at mid depth. "Resistance" in the sense of the user's theory is not supported by any experiment so far. That is a negative for this operationalisation, not a refutation of the idea.
+
+## 2026-12-13 17:02 UTC — Expectations: competition v3, why the foreign conflicting signal is super-additive (investigative, same val cells as v2)
+- **Design:** `configs/p2_compete_v3.yaml` adds, per cell:
+  - **add_ownN:** B's own conflicting direction at the *foreign* difference's norm;
+  - **add_proj ×2, ×4**;
+  - **add_conf ×0.5**;
+  - **add_orth ×2**.
+- **Readings (operator, cross):**
+  - **(a) Subspace.** add_ownN − add_conf ≥ 0.15: at equal strength, B's own single direction switches B *less* than the foreign signal does. The foreign signal then uses rule-relevant directions beyond B's own difference vector.
+  - **(b) Threshold / strength.** add_ownN ≤ add_conf + 0.05, with the add_proj dose curve falling steeply between ×1 and ×4: the projection alone was simply too weak.
+  - **add_orth ×2:** if it moves E below 0.85, the "inert" remainder carries rule information once it's strong enough. Opposition would be E ≥ 1.1.
+- Same val cells as v2, so this explains v2 rather than testing anything held-out.
