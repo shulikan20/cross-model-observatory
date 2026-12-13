@@ -1,0 +1,9 @@
+name: p2-complement-latent
+date: 2026-12-13
+mode: exploratory          # Block C2; expectations in FINDINGS 2026-12-13 (C2); val worlds, test held back
+seed: 0
+n_worlds: 40
+splits: [val]
+fracs: [0.08, 0.17, 0.25, 0.5]
+ridge: 0.1
+models: [qwen1.5b, smollm1.7b, olmo1b, qwen3b]
