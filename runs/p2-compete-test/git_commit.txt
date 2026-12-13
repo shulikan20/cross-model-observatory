@@ -1,0 +1,1 @@
+2026-12-13T19:18:58 b173cf3c86f6b81e834b3806bf2f906a896efa8e-dirty argv=/home/user/cross-model-observatory/experiments/p2_compete.py --config configs/p2_compete_test.yaml

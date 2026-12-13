@@ -426,11 +426,11 @@
    "mode": "confirmatory",
    "prediction": "T1 no median E > 1.05; T2 add_ownN <= add_conf at f 0.25 and 0.5 (test items, operator, cross)",
    "kill_criterion": "T1 or T2 fails",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "B. Competition",
    "findings_ref": "FINDINGS 2026-12-13 competition held-out expectations",
    "created": "2026-12-13T18:44:05",
-   "updated": "2026-12-13T18:44:05"
+   "updated": "2026-12-13T19:53:22"
   }
  ],
  "hypothesis_runs": [
@@ -567,6 +567,11 @@
   [
    "H-034",
    "runs/p2-complement-latent-test",
+   "evidence"
+  ],
+  [
+   "H-036",
+   "runs/p2-compete-test",
    "evidence"
   ]
  ],
@@ -1002,6 +1007,12 @@
    "confirmed_heldout",
    "Test worlds: P1 4/4, P2 3/4 (qwen3b wrong-object 0.30), P3 3/4 (smollm 0.85 ratio, missed by 0.001), P4 4/4. FINDINGS 2026-12-13 H-034 RESULT",
    "2026-12-13T19:19:14"
+  ],
+  [
+   "H-036",
+   "confirmed_heldout",
+   "Test items: T1-T4 met (max median 0.999; ownN 0.03/0.29 vs conf 0.34/0.58; proj x1 0.89 -> x2 0.04). FINDINGS 2026-12-13 H-036 RESULT",
+   "2026-12-13T19:53:22"
   ]
  ]
 }
