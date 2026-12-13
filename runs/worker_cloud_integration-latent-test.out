@@ -12,3 +12,22 @@
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  14%|█▎        | 46/338 [00:00<00:00, 446.40it/s]Loading weights:  30%|██▉       | 100/338 [00:00<00:00, 491.60it/s]Loading weights:  47%|████▋     | 158/338 [00:00<00:00, 524.94it/s]Loading weights:  88%|████████▊ | 296/338 [00:00<00:00, 856.52it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 823.57it/s]
 03:07:06 [latent] B=qwen1.5b done in 104s
 Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 55/434 [00:00<00:00, 532.41it/s]Loading weights:  25%|██▌       | 109/434 [00:00<00:00, 471.89it/s]Loading weights:  38%|███▊      | 166/434 [00:00<00:00, 508.44it/s]Loading weights:  55%|█████▍    | 237/434 [00:00<00:00, 583.41it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 909.20it/s]
+03:09:57 [latent] B=qwen3b done in 170s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 48/218 [00:00<00:00, 455.31it/s]Loading weights:  43%|████▎     | 94/218 [00:00<00:00, 404.70it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 730.08it/s]
+03:11:46 [latent] B=smollm1.7b done in 109s
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:01<05:37,  1.90s/it]Loading weights:   1%|          | 2/179 [00:02<03:09,  1.07s/it]Loading weights:  39%|███▊      | 69/179 [00:02<00:02, 45.51it/s]Loading weights:  46%|████▋     | 83/179 [00:02<00:01, 51.89it/s]Loading weights:  54%|█████▎    | 96/179 [00:02<00:01, 58.20it/s]Loading weights:  60%|██████    | 108/179 [00:03<00:01, 63.48it/s]Loading weights:  66%|██████▋   | 119/179 [00:03<00:00, 64.64it/s]Loading weights:  72%|███████▏  | 129/179 [00:03<00:00, 56.50it/s]Loading weights:  77%|███████▋  | 137/179 [00:03<00:00, 51.25it/s]Loading weights:  82%|████████▏ | 146/179 [00:03<00:00, 53.56it/s]Loading weights:  88%|████████▊ | 157/179 [00:03<00:00, 59.25it/s]Loading weights:  94%|█████████▍| 168/179 [00:04<00:00, 64.87it/s]Loading weights: 100%|██████████| 179/179 [00:04<00:00, 43.85it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/cross-model-observatory/experiments/p2_integration_latent.py", line 149, in <module>
+    main()
+    ~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+  File "/home/user/cross-model-observatory/experiments/p2_integration_latent.py", line 124, in main
+    row = dict(world=wP["world"], flipped=wP["flipped"], own_Q=run_m(),
+                                                               ~~~~~^^
+  File "/home/user/cross-model-observatory/experiments/p2_integration_latent.py", line 123, in run_m
+    return float(lp[ta] - lp[tb])
+                 ~~^^^^
+IndexError: index 72515 is out of bounds for dimension 0 with size 49152
