@@ -370,5 +370,17 @@
   "kill": "M holds and cross-fam <=0.08",
   "family": "D",
   "updated": "2026-12-13T14:51:05"
+ },
+ {
+  "id": "H-032",
+  "plain": "",
+  "evidence": "",
+  "statement": "Image-only vision models and LMs organise relations (spatial, support/contact, size) alike, such that a vision->LM mapping fit on some relations generalises to a held-out relation on unseen objects.",
+  "mode": "exploratory",
+  "status": "running",
+  "prediction": "R3: LORO v2l acc (image-only x trained LMs) >=0.25, > pixels +0.05, > rand-LM +0.1; R1 contact beyond pixels; R2 proto RSA >=0.3, partial>=0.2",
+  "kill": "R3 fails on confirm pairs",
+  "family": "G",
+  "updated": "2026-12-13T15:32:11"
  }
 ]

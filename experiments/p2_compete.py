@@ -115,6 +115,18 @@ def main():
                     dA, dB = (mAf - mAc)[R], (Bf - Bc)[R]
                     na, nb = np.linalg.norm(dA, axis=1), np.linalg.norm(dB, axis=1)
                     c = dict(cos=float(np.median((dA * dB).sum(1) / (na * nb + 1e-12))), ratio=float(np.median(na / (nb + 1e-12))))
+                    if cfg.get("v2"):  # D-026: separate strength / compatibility / interference / opposition
+                        v = Bc.copy(); v[R] = mAf[R]; rec(c, "rep_conf", margin(p["ic"], lb, R, v, pr))
+                        v = Bc.copy(); v[R] = mAc[R]; rec(c, "rep_comp", margin(p["ic"], lb, R, v, pr))
+                        v = Bc.copy(); v[R] += (mAf - mAc)[R]; rec(c, "add_conf", margin(p["ic"], lb, R, v, pr))
+                        coef = (dA * dB).sum(1) / (nb ** 2 + 1e-12)  # per-position projection of dA onto B's own dB
+                        v = Bc.copy(); v[R] += coef[:, None] * dB; rec(c, "add_proj", margin(p["ic"], lb, R, v, pr))
+                        v = Bc.copy(); v[R] += dA - coef[:, None] * dB; rec(c, "add_orth", margin(p["ic"], lb, R, v, pr))
+                        u = rng.standard_normal(dA.shape); u *= (na / np.linalg.norm(u, axis=1))[:, None]
+                        v = Bc.copy(); v[R] += u; rec(c, "rnd_a1", margin(p["ic"], lb, R, v, pr))
+                        c["coef"] = float(np.median(coef))
+                        row["cells"][f"{A}|{f}"] = c
+                        continue
                     v = Bc.copy(); v[p["diff"]] = mAf[p["diff"]]
                     rec(c, "rep_diff", margin(p["ic"], lb, p["diff"], v, pr))
                     for q in cfg["qs"]:
