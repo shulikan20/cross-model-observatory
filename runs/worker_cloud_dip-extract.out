@@ -2,3 +2,19 @@
 === 2026-12-13T05:16:56+00:00 cloud start: python3 scripts/extract_prune.py pythia160m@step1,pythia160m@step2,pythia160m@step4,pythia160m@step8,pythia160m@step16,pythia160m@step32,pythia160m@step128,pythia160m@step256,pythia160m@step1000,pythia410m@step1,pythia410m@step2,pythia410m@step4,pythia410m@step8,pythia410m@step16,pythia410m@step32,pythia410m@step128,pythia410m@step256,pythia410m@step1000 && python3 -m experiments.p2_dip && cp runs/p2-dip/results.json runs/p2-dip/results_dense.json
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2030.45it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:17:11 [extract] pythia160m@step1 64/1196  recall so far 0.000  0s
+05:17:15 [extract] pythia160m@step1: recall 0.005, max|h| 5, 4s
+05:17:15 [bank] pythia160m@step1: L=12 d=768 target merged with next text: 0
+05:17:15 [bank] done
+[prune] EleutherAI/pythia-160m@step1: freeing 649.3M
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2574.91it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPTNeoXForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+05:17:24 [extract] pythia160m@step2 64/1196  recall so far 0.000  0s
