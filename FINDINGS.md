@@ -1438,3 +1438,29 @@ Run `runs/p2-rule-transplant-test/` (Mac, 5 × 5). Scorer `experiments/p2_rule_t
 - **C2 met. H-020 → confirmed on held-out.** Operator restw cross-model median **0.06** (≤ 0.10; kill 0.25 not hit). Qwen ↔ Qwen 0.06, cross-family 0.06.
 - **C3 met.** Operator restw self in qwen1.5b and qwen3b: 0.36 (≥ 0.20).
 - **Observation.** The operator test medians reproduce val to within 0.01 in every row (both, diffw, restw × self, Qwen ↔ Qwen, cross-family). Self classify1 shrinks more, from 0.92–0.93 to 0.75–0.76. That is the expected optimism of val-chosen layers, and it is larger for self.
+
+## 2026-12-13 05:25 UTC — Result: early-training dip probe (exploratory; expectations 05:15)
+Run `runs/p2-dip/results_dense.json`: 15 checkpoints × 2 sizes, 289 core rows.
+
+| step | 0 | 8 | 16 | 32 | **64** | 128 | 256 | 512 | 1000 | 2000 | 143k |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| xfam 160m | 0.33 | 0.33 | 0.33 | 0.32 | **0.26** | 0.36 | 0.49 | 0.67 | 0.76 | 0.81 | 0.87 |
+| xfam 410m | 0.33 | 0.33 | 0.33 | 0.28 | **0.26** | 0.34 | 0.41 | 0.63 | 0.73 | 0.79 | 0.90 |
+| init 410m | 1.00 | 1.00 | 0.97 | 0.79 | 0.67 | 0.70 | 0.50 | 0.30 | 0.28 | 0.31 | 0.30 |
+| emb0 410m | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.99 | 0.97 | 0.90 | 0.68 |
+| aniso 160m / 410m | 0.47 / 0.53 | 0.48 / 0.59 | 0.64 / **0.80** | **0.83** / 0.78 | 0.60 / 0.63 | 0.62 / 0.61 | 0.66 / 0.70 | 0.50 / 0.65 | 0.54 / 0.56 | 0.41 / 0.36 | 0.72 / 0.62 |
+| erank 410m | 160 | 160 | 161 | 144 | 124 | 140 | 114 | 70 | 68 | 81 | 94 |
+
+- **E1 met.** The minimum is at step 64 in both sizes, 0.068–0.071 below init.
+- **E2 met.** emb0 ≥ 0.996 at every step ≤ 256. The dip happens with the input embedding unchanged.
+- **E3 partly met.** The anisotropy peak is one checkpoint before the minimum in 160m (step 32) but two before in 410m (step 16). At the minimum itself, anisotropy is already falling.
+- **E4 partly met.** erank falls from step 0 to the minimum overall (152 → 127 and 160 → 124), but not monotonically: it rises slightly at steps 8–16.
+
+**Observation: the sequence has three stages.**
+1. Steps 8–32: a common direction grows (anisotropy up) while the inherited geometry is intact (init ≥ 0.95).
+2. Steps 32–64: the inherited geometry breaks (init 0.67–0.79; erank down; less embedding-driven), and xfam reaches its minimum.
+3. Steps 128–1000: shared structure builds fast (xfam 0.26 → 0.73–0.76) while the embedding is still at CKA 0.92–0.97 to its random init.
+
+**Interpretation (hypothesis).** Most of the early convergence towards other model families is built by the transformer blocks on top of an almost random embedding. The embedding's own reorganisation comes later (emb0 0.90 → 0.68 between 2k and 143k), when xfam only gains a further 0.11–0.16.
+- Caveat: CKA on 289 bank words. Layer 0 is the embedding of the target token only.
+- Possible confirmatory follow-up: OLMo's step-300 dip (H-019 R4) predicts emb0 ≈ 1 there too. But OLMo has no dense early checkpoints in this set.

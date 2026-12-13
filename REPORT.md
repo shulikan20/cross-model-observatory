@@ -45,7 +45,7 @@ For passing information, **text still beats latent states** at equal size (phase
 | **alive** | H-002 |
 | **dropped** | H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
 | **refuted** | H-003 · H-004 |
-| **testing now** | H-020 / H-024 rule transplant on test twins (Mac)  |
+| **testing now** | — |
 
 Predictions that failed, all logged:
 - the arousal > dominance order (H-021);
