@@ -109,3 +109,13 @@ jobs:
     deps: []
     done: runs/p2-rule-transplant-test/olmo1b.json
     cmd: python3 -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_test.yaml
+  - id: integration-latent-taskmap
+    where: cloud   # H-023 diagnosis, expectations FINDINGS 2026-12-13 04:28
+    deps: []
+    done: runs/p2-integration-latent-taskmap/B_olmo1b.json
+    cmd: python3 -m experiments.p2_integration_latent --config configs/p2_integration_latent_taskmap.yaml
+  - id: integration-latent-taskmap-test
+    where: cloud   # H-025 confirmatory, pre-registered FINDINGS 2026-12-13 04:45
+    deps: []
+    done: runs/p2-integration-latent-taskmap-test/B_olmo1b.json
+    cmd: python3 -m experiments.p2_integration_latent --config configs/p2_integration_latent_taskmap_test.yaml

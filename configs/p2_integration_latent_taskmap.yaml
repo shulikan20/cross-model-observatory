@@ -1,0 +1,13 @@
+name: p2-integration-latent-taskmap
+date: 2026-12-13
+mode: investigative      # H-023 diagnosis, expectations FINDINGS 2026-12-13 04:28 UTC; maps fit on train worlds, evaluated on val
+seed: 0
+n_worlds: 40
+splits: [val]
+models: [qwen1.5b, qwen3b, smollm1.7b, olmo1b]
+fracs: [0.9]
+alphas: [0.5, 1.0]
+maps: [bank, task]
+map_cache: cache/p2-formation
+map_worlds: runs/p2-formation/worlds.json
+map_splits: [train]

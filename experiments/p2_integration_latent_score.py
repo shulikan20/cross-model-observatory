@@ -7,6 +7,7 @@ import numpy as np
 
 Q = {"qwen0.5b", "qwen1.5b", "qwen3b"}
 run = sys.argv[1] if len(sys.argv) > 1 else "runs/p2-integration-latent"
+MAP = sys.argv[2] if len(sys.argv) > 2 else "bank"
 rows = []
 for p in sorted(glob.glob(f"{run}/B_*.json")):
     R = json.load(open(p)); B = R["B"]
@@ -15,11 +16,14 @@ for p in sorted(glob.glob(f"{run}/B_*.json")):
         if abs(d) < 0.5:  # B barely distinguishes the twins: E undefined
             continue
         for key, c in r["cells"].items():
-            A, fi = key.split("|"); f = R["fracs"][int(fi)]
+            parts = key.split("|"); A, fi = parts[0], parts[1]; f = R["fracs"][int(fi)]
+            mk = parts[2] if len(parts) > 2 else "bank"
+            if mk != MAP and A != B:
+                continue
             E = {k: (v - r["own_Q"]) / d for k, v in c.items() if k != "fidelity"}
             kind = "self" if A == B else ("family" if A in Q and B in Q else "cross")
             rows.append(dict(A=A, B=B, f=f, kind=kind, fid=c["fidelity"], T=E["a1.0"] - E["shuffled"],
-                             Th=E["a0.5"] - E["shuffled"], E1=E["a1.0"], Esh=E["shuffled"], En=E["noise"]))
+                             Th=E.get("a0.5", np.nan) - E["shuffled"], E1=E["a1.0"], Esh=E["shuffled"], En=E["noise"]))
 print(f"n cells {len(rows)}")
 pairs = {}
 for x in rows:

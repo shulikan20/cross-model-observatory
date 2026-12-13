@@ -274,7 +274,7 @@
    "family": "E",
    "findings_ref": "FINDINGS 2026-12-13 03:04",
    "created": "2026-12-13T03:04:06",
-   "updated": "2026-12-13T04:24:40"
+   "updated": "2026-12-13T04:45:08"
   },
   {
    "id": "H-024",
@@ -287,6 +287,18 @@
    "findings_ref": "FINDINGS 2026-12-13 03:05",
    "created": "2026-12-13T03:05:52",
    "updated": "2026-12-13T03:05:52"
+  },
+  {
+   "id": "H-025",
+   "statement": "With a linear map fit on same-format prompts from other worlds, a late final-position state moves another model (incl. cross-family) nearly as much as its own state does: the H-023 deficit is a map limit.",
+   "mode": "confirmatory",
+   "prediction": "Test twins: self T>=0.30; cross-family task-map T >= 0.75*self; task - bank cross T >= 0.15",
+   "kill_criterion": "cross-family task T < 0.5*self T",
+   "status": "running",
+   "family": "E",
+   "findings_ref": "FINDINGS 2026-12-13 04:45",
+   "created": "2026-12-13T04:45:08",
+   "updated": "2026-12-13T04:45:08"
   }
  ],
  "hypothesis_runs": [
@@ -368,6 +380,16 @@
   [
    "H-024",
    "p2-rule-transplant-test",
+   "evidence"
+  ],
+  [
+   "H-025",
+   "p2-integration-latent-taskmap",
+   "evidence"
+  ],
+  [
+   "H-025",
+   "p2-integration-latent-taskmap-test",
    "evidence"
   ]
  ],
@@ -629,6 +651,18 @@
    "confirmed_heldout",
    "test worlds: self T 0.40 [0.31,0.48], non-self 0.098 [0.058,0.138], ratio 0.24 [0.17,0.31]; P1-P3 met, kill not hit (FINDINGS 2026-12-13 04:24)",
    "2026-12-13T04:24:40"
+  ],
+  [
+   "H-023",
+   "confirmed_heldout",
+   "diagnosis (FINDINGS 2026-12-13 04:45): deficit disappears with task-fitted maps (cross 0.45 vs self 0.47 on val) - holds for bank maps only; model-specific reading withdrawn; see H-025",
+   "2026-12-13T04:45:08"
+  ],
+  [
+   "H-025",
+   "running",
+   "created",
+   "2026-12-13T04:45:08"
   ]
  ]
 }

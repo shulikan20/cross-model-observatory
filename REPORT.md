@@ -40,11 +40,11 @@ For passing information, **text still beats latent states** at equal size (phase
 | status | hypotheses |
 |---|---|
 | **replicated** | H-001 Plato's Key at 1–3B · **H-019 models grow alike early in training (Pythia + OLMo)** |
-| **confirmed on held-out** | **H-022 text channel: content, not source** · **H-023 latent channel: source matters (own 0.40 vs others 0.10)** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
+| **confirmed on held-out** | **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit, see H-025** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
 | **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** · **H-020 the digested operator state is model-specific** |
 | **alive** | H-002 · H-016 nature > convention agreement (frequency confound open) |
 | **refuted** | H-003 · H-004 |
-| **testing now** | H-020 / H-024 rule transplant on test twins (Mac) |
+| **testing now** | H-020 / H-024 rule transplant on test twins (Mac) · H-025 task-fitted latent maps cross families (cloud) |
 
 Predictions that failed, all logged:
 - the arousal > dominance order (H-021);
@@ -103,7 +103,8 @@ Predictions that failed, all logged:
   - map fidelity predicting transfer (ρ = 0.37, n.s.).
 - **Controls:** norm-matched noise ≈ 0. At 50% depth nothing moves even for self: the answer isn't at the final position yet.
 - **Held-out test (20 unseen twins):** own state 0.40, other models 0.10 (ratio 0.24 [0.17, 0.31]). All three predictions are met.
-- **Fits with H-020:** what crosses models through linear maps is coarse; the detailed state stays in each model's own coordinates.
+- **Diagnosis, which reverses the reading:** the map was the limit. Refit the map on same-format prompts from *other* worlds (train) instead of bank sentences, and cross-family transfer is 0.45 against self 0.47 (val). Fidelity rises from 0.35 to 0.85 and now predicts transfer (ρ = 0.83). So H-023 holds only for generic bank maps. What crosses is the answer's identity (fact transfer), which is shared across families once the map is fit on matching inputs. **H-025** tests this on held-out worlds.
+- **Contrast with H-020:** for the digested operator state, a better-fitted map did *not* help. The answer state is shared; the intermediate computation isn't.
 
 ### Step 6 · Convergence over training (H-019, replicated)
 
