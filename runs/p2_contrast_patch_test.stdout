@@ -16,3 +16,27 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
   return float(lp[pr[0]] - lp[pr[1]])
 23:32:10 [lpatch] B=qwen0.5b f=0.75 A=qwen1.5b done
 23:33:11 [mem] footprint 5.1 GB (settled 5.1, RAM 16 GB)
+23:33:23 [lpatch] B=qwen0.5b f=0.75 A=qwen3b done
+23:33:23 [lpatch] B=qwen0.5b 138s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 80/338 [00:00<00:00, 799.06it/s]Loading weights:  47%|████▋     | 160/338 [00:00<00:00, 788.57it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1395.83it/s]
+23:35:08 [lpatch] B=qwen1.5b f=0.75 A=qwen0.5b done
+23:35:11 [mem] footprint 8.2 GB (settled 5.1, RAM 16 GB)
+23:36:56 [lpatch] B=qwen1.5b f=0.75 A=qwen3b done
+23:36:56 [lpatch] B=qwen1.5b 214s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 119/434 [00:00<00:00, 1177.74it/s]Loading weights:  55%|█████▍    | 237/434 [00:00<00:00, 1168.16it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 1662.36it/s]
+23:37:11 [mem] footprint 10.7 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:37:41 [mem] footprint 10.7 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:38:11 [mem] footprint 10.7 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:38:41 [mem] footprint 10.2 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:39:11 [mem] footprint 10.2 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:39:41 [mem] footprint 10.2 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:39:55 [lpatch] B=qwen3b f=0.75 A=qwen0.5b done
+23:40:11 [mem] footprint 10.4 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:40:41 [mem] footprint 10.4 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:41:11 [mem] footprint 10.4 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:41:41 [mem] footprint 12.7 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:42:11 [mem] footprint 10.4 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:42:41 [mem] footprint 10.4 GB (settled 5.1, RAM 16 GB)  WARNING: growing, possible leak
+23:43:07 [lpatch] B=qwen3b f=0.75 A=qwen1.5b done
+23:43:07 [lpatch] B=qwen3b 371s
+23:43:07 [lpatch] done

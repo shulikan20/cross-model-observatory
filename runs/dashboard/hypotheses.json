@@ -454,5 +454,17 @@
   "kill": "R1 fails with R0 met",
   "family": "A. Shared structure that works",
   "updated": "2026-12-13T22:34:11"
+ },
+ {
+  "id": "H-039",
+  "plain": "Late transfer of a rule between models works for rules that differ in kind (add vs multiply), not only for \"+k vs -k\", using a map trained on rule differences.",
+  "evidence": "Refuted on held-out twins: the difference map reached 0.45 of a full switch (threshold 0.5; random 0.12). An ordinary whole-state map did better (0.70). Large rule changes are caught by ordinary maps; small ones (+k vs -k) need difference maps.",
+  "statement": "The late rule-dependent difference on query tokens transfers across models via a difference-fitted map for contrasts of kind (add vs multiply, operand order), not only offset sign.",
+  "mode": "investigative",
+  "status": "refuted",
+  "prediction": "N1: diff_out best alpha >=0.5 and >= rand+0.3 (val)",
+  "kill": "N1 fails on val",
+  "family": "",
+  "updated": "2026-12-13T23:43:29"
  }
 ]

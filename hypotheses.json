@@ -462,11 +462,11 @@
    "mode": "investigative",
    "prediction": "N1: diff_out best alpha >=0.5 and >= rand+0.3 (val)",
    "kill_criterion": "N1 fails on val",
-   "status": "supported",
+   "status": "refuted",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-13T23:03:11",
-   "updated": "2026-12-13T23:23:02"
+   "updated": "2026-12-13T23:43:29"
   }
  ],
  "hypothesis_runs": [
@@ -628,6 +628,11 @@
   [
    "H-039",
    "runs/p2-contrast-patch",
+   "evidence"
+  ],
+  [
+   "H-039",
+   "runs/p2-contrast-patch-test",
    "evidence"
   ]
  ],
@@ -1111,6 +1116,12 @@
    "supported",
    "Val: diff_out x2 0.56 vs rand 0.22 (N1 narrowly met), driven by add-vs-multiply; specific (other from +/-k 0.03). Test run follows.",
    "2026-12-13T23:23:02"
+  ],
+  [
+   "H-039",
+   "refuted",
+   "Held-out test: diff_out x2 0.45 < 0.5 (N1 fails; rand 0.12, ridge 0.70). Kind contrasts cross late via whole-state maps; difference maps generalise only partly. FINDINGS 2026-12-13 H-039 RESULT",
+   "2026-12-13T23:43:29"
   ]
  ]
 }

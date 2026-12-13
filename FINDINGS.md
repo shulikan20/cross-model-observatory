@@ -2560,3 +2560,20 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **New:** for add vs multiply, the ordinary whole-state map works about as well as the difference map (0.66 vs 0.56). For ±k it failed (0.10 vs 0.84). This fits the H-037 diagnosis: whole-state maps miss *small* rule components. The ±k contrast is small (a one-off shift); add vs multiply changes the answer a lot and is carried by a larger part of the state.
   - rand ×2 is 0.27 for opswap: random perturbations of that size already move B partly. The margin over damage is therefore smaller than for ±k.
 - **Per the pre-registration,** N1 holding means a held-out test run follows: same config, test twins, same scorer. The thin margin is noted before the test.
+
+## 2026-12-13 23:43 UTC — H-039 RESULT (held-out test twins, one look): refuted on held-out (N1 not met)
+`runs/p2-contrast-patch-test`, same config and scorer. 184 used cells (opswap 120, ordswap 64).
+- **Medians:** own ×1 0.99; diff_out ×1 / ×2 0.19 / **0.45**; diff_sign 0.10 / 0.25; ridge 0.39 / **0.70**; rand 0.04 / 0.12; other from ±k ×1 0.06.
+- **N0 met. N1 not met:** 0.45 < 0.5, although it is above rand + 0.3 = 0.42. **N3 met.**
+- **Per rule (diff_out ×2):** opswap 0.51 (rand 0.15); ordswap 0.28 (rand −0.01).
+- **Per recipient:** 0.60 / 0.54 / 0.28 (0.5B / 1.5B / 3B).
+- **H-039 refuted on held-out** as stated. Definitions are kept as registered; nothing is re-scored.
+- **What the numbers do show (Observation, not a rescue):**
+  - Contrasts of kind do cross late. The ordinary whole-state map carries add vs multiply at 0.70 (val 0.66), well above random.
+  - The difference-fitted map, which was needed for ±k, carries less (0.45).
+  - The difference map is specific (a ±k difference does nothing, 0.06).
+- **Revised picture (Hypothesis, exploratory):** whether a late rule state crosses with an ordinary map depends on how large the rule's footprint is.
+  - A small offset (±k) is missed by whole-state maps and needs a map fit on differences.
+  - A large change (add vs multiply) is caught by whole-state maps, and difference maps fit mostly on ±k/label twins generalise to it only partly.
+  - So no single map type carries "rules" in general. H-037/H-038 stand as findings about the ±k component, which is still possibly one shared sign direction.
+- **Qwen-3B** is the weakest recipient in every condition here (own on ordswap ≈ 0.5 on val), so part of the miss is weaker rule following, not transfer.

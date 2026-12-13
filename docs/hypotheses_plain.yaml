@@ -226,3 +226,9 @@ H-038:
   evidence: 'Confirmed on held-out twins: 0.86 of a full switch across families vs 0.13 for random directions
     (Qwen 0.87, SmolLM 0.53, OLMo 1.13). All tested rules share the add/subtract contrast, so rule-specific
     transfer is still untested.'
+H-039:
+  plain: Late transfer of a rule between models works for rules that differ in kind (add vs multiply),
+    not only for "+k vs -k", using a map trained on rule differences.
+  evidence: 'Refuted on held-out twins: the difference map reached 0.45 of a full switch (threshold 0.5;
+    random 0.12). An ordinary whole-state map did better (0.70). Large rule changes are caught by ordinary
+    maps; small ones (+k vs -k) need difference maps.'

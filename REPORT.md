@@ -28,7 +28,7 @@
    - Models share the geometry of affect-rated words with each other (0.74–0.85) much more than human pleasantness/arousal/dominance ratings explain (0.13), although pleasantness itself is clearly decodable in all of them.
 7. **Models link more than they reason.** Told "everything that eats X glows", models mostly attach "glows" to an entity whether or not it eats X: 76–89% of the effect remains when the rule doesn't apply. Bigger models apply the rule more. Confirmed on held-out worlds.
 8. **Rules in a prompt are mostly looked up, not compiled.** Classification rules stay on the label words until about 90% depth; then the answer reads them directly. A made-up arithmetic operator is partly digested onto later words in Qwen.
-9. **Rules transfer between models when the map is fit on the part that matters.** One-token label assignments transfer across families as well as within a model (about 0.9). The digested arithmetic rule first looked model-specific (≤ 0.06). It turned out to transfer once maps covered arithmetic (mid depth, H-029/H-031), and at late depth once the map was fit on rule *differences*: 0.84 within Qwen and 0.86 across families on held-out twins (H-037, H-038). At mid depth ordinary maps already work, so this is a late-depth issue.
+9. **Rules transfer between models when the map is fit on the part that matters.** Small rule changes need a map fit on rule differences; large ones (add vs multiply) cross with ordinary maps (H-039). One-token label assignments transfer across families as well as within a model (about 0.9). The digested arithmetic rule first looked model-specific (≤ 0.06). It turned out to transfer once maps covered arithmetic (mid depth, H-029/H-031), and at late depth once the map was fit on rule *differences*: 0.84 within Qwen and 0.86 across families on held-out twins (H-037, H-038). At mid depth ordinary maps already work, so this is a late-depth issue.
 10. **Between models talking in text, content matters, not source.** Model B updates toward model A's claim by about 0.45 when A's message states the fact, and about 0.06 when it doesn't, whatever model A is. Information is lost when A summarises, not when B listens. Confirmed on held-out worlds (H-022).
 
 11. **A model's "resistance" to a conflicting rule is a switching threshold, not pushback** (Block B, validation rules only). When another model's conflicting rule state replaces B's, label rules switch completely and an invented operator mostly switches. With strength held equal, nothing ever pushes B back toward its own rule. B's *own* conflicting direction, scaled to the same size, flips B at least as well as the foreign state, and the dose curve is a step. What looked like resistance is a foreign signal that is weaker per unit size and partly mis-aimed, so it sometimes stays below threshold. **Confirmed on held-out items (H-036).**
@@ -43,7 +43,7 @@ For passing information, **text still beats latent states** at equal size (phase
 
 ---
 
-## Hypothesis board (29)
+## Hypothesis board (30)
 
 | status | hypotheses |
 |---|---|
@@ -52,7 +52,7 @@ For passing information, **text still beats latent states** at equal size (phase
 | **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
 | **alive** | H-002 |
 | **dropped** | H-032 relations with the first scenes: untestable, since pixels did as well as any model · H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
-| **refuted** | H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
+| **refuted** | **H-039 difference maps carry rules that differ in kind (held-out 0.45 < 0.5; ordinary maps do better here)** · H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
 | **testing now** | — |
 
 Predictions that failed, all logged:
@@ -125,7 +125,8 @@ Predictions that failed, all logged:
     - Across Qwen, SmolLM and OLMo: 0.86 on held-out twins (H-038; random 0.13), with no family advantage. Recipients: Qwen 0.87, OLMo 1.13 (n 16, overshoot), SmolLM 0.53.
   - B applies the transferred component ("add, don't subtract") to its own numbers. So this is a rule component, not the donor's answer.
   - **Mid depth (val):** over the rule-text span at 50% depth, ordinary whole-state maps do as well as difference maps (0.97 vs 0.98; random 0.13). The difference-map advantage is specific to the late, compressed state. (The two depths also differ in how many positions are patched.)
-  - **Limit:** every tested twin contrasts "+ k" with "− k". A shared sign component and rule-specific transfer can't yet be told apart.
+  - **Rules that differ in kind (H-039, refuted on held-out).** "Add vs multiply" also crosses late, but through ordinary whole-state maps (0.70 on held-out twins). The difference map reached only 0.45, below the 0.5 threshold I set; random 0.12. The transfer is specific: a "+ k vs − k" difference does nothing to add vs multiply.
+  - **So which map works depends on how big the rule's footprint is.** A small offset is missed by ordinary maps and needs a difference map; a large change is caught by ordinary maps. The ±k result may still be one shared "sign" direction.
   - **Lesson:** a general-purpose map can be accurate on average and still miss the small part of a state that does the work. This is the second time map coverage, not the models, explained a null (after H-029).
 - **H-031 confirmed on held-out test twins** (layers fixed on val; success threshold loosened after val, flagged). Measured by replacement, the digested operator part transplants across families:
   - cross-family 0.11 [0.07, 0.13], within Qwen 0.18, own model 0.20;
@@ -237,7 +238,7 @@ Predictions that failed, all logged:
 - In-context rules are consulted at the last moment, not compiled. Label assignments then transplant across families almost perfectly.
 
 ## What I'd explore next
-1. **Is the late transferred rule component rule-specific?** (H-039, running.) Every twin so far contrasts "+ k" with "− k". New twins contrast kind ("add vs multiply", "which operand is doubled"). If difference maps carry those too, late transfer is about rules, not one shared sign direction.
+1. **Which part of a state a map has to get right.** Late transfer worked for a small rule offset only with difference maps, and for a large rule change with ordinary maps (H-037–H-039). A map fit on a mix of differences *and* whole states could cover both; test on held-out rule types.
 2. **C3, persistence and loss:** does B keep using A's information once the channel is gone, and does B's own rule survive the integration?
 3. **Role binding across modalities:** neither geometry (G3b) nor function (G4) carries which object is on top. Is that information absent from the vision vectors, or present but not linear? Probe within each vision model first.
 4. **Coverage maps (Block A):** which positions and layers of A drive B, now that "the part that matters" can be fitted directly.
