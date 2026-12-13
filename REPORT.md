@@ -107,6 +107,8 @@ Predictions that failed, all logged:
 - **Replacement vs override (diagnosis, exploratory).** Adding the translated difference on top of the recipient's own states barely moves it across models (0.06). Replacing the states transfers (0.26). Within a model the two are identical.
   - The translated difference is about 40% too short and only about 30% aligned with the recipient's own coding direction.
   - So earlier "doesn't cross" transplant results (H-020a, H-030) measured *override*, not *carried information*.
+- **Late depth (exploratory, val).** With maps fitted on same-format prompts (accuracy 0.95 at 75% depth), the operator's answer-forming state on the question tokens still doesn't cross Qwen models: 0.04, against 0.98 within-model. The same maps give 0.66 at mid-depth.
+  - **Picture so far (Hypothesis):** rule information is shared while it sits on the rule tokens. It becomes model-specific once moved to the question tokens to form the answer.
 - **H-031 confirmed on held-out test twins** (layers fixed on val; success threshold loosened after val, flagged). Measured by replacement, the digested operator part transplants across families:
   - cross-family 0.11 [0.07, 0.13], within Qwen 0.18, own model 0.20;
   - recipients take it up equally from other families and their own (difference −0.01).
@@ -192,7 +194,7 @@ Predictions that failed, all logged:
 
 ## What I'd explore next
 1. **Competition (running):** when a recipient holds one rule and a foreign model's conflicting state is injected, which positions decide, how complete is the takeover, and does alignment predict it?
-2. **Late depth:** is the answer-forming state near the output truly unshared, or just badly mapped?
+2. **Non-linear maps for the late, answer-forming state** (linear maps fail even at 0.95 accuracy).
 3. **Vision follow-ups:** a controlled nature/convention test inside one image domain, e.g. photos of animals vs photos of banknotes or buildings, with matched counts.
 4. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
 5. **Nature vs convention** (dropped as H-016): only worth retesting with about 20+ categories per side.

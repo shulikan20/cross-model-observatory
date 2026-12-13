@@ -130,3 +130,9 @@
     transfers into models of OTHER families at about 60% of the within-family level,
     with no same-family advantage - when the foreign states replace the recipient''s
     own. Competition experiment running.'
+- at: '2026-12-13T15:20:00Z'
+  text: 'Late-depth question answered (validation): near the output, where the model
+    forms the answer, the arithmetic-rule state does NOT transfer between Qwen models
+    (0.04) even with an accurate map (0.95) - while mid-depth transfers (0.66). Shared
+    while the rule sits on the rule''s own words; model-specific once it is turned
+    into an answer. Competition experiment still running (split across cloud and Mac).'

@@ -221,4 +221,11 @@ items:
   title: 'Competition: B holds a rule, A''s conflicting state is injected'
   why: Which positions decide, does a foreign state win less, does alignment predict
     takeover
-  note: ~1 h
+  note: 'cloud: recipients 0.5B/1.5B; Mac: 3B; ~1.5 h'
+- step: 3 Rules (intervention)
+  title: 'Late depth: is the answer-forming state shared?'
+  why: Rule info crosses at mid depth; what about near the output?
+  state: done
+  machine: mac
+  pct: 100
+  note: No (0.04) even with map accuracy 0.95; mid depth 0.66
