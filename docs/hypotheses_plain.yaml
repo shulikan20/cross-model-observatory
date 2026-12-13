@@ -188,3 +188,9 @@ H-029:
     wholesale works, for any rule type - and the operator''s late answer-forming state
     does not cross (0.03) even though label-rule tokens still do (0.54). Only within
     the Qwen family so far.'
+H-030:
+  plain: The arithmetic-rule state crosses between Qwen models of different sizes
+    (H-029). Does it also cross into models from other families (SmolLM, OLMo), which
+    were trained by different people on different data?
+  evidence: Testing now (pre-registered; same setup as the earlier test, only the
+    translation map now sees arithmetic text).

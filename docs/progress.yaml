@@ -189,3 +189,10 @@ items:
   pct: 100
   note: 'Confirmed: mid-depth stitch 0.50, digested part 0.25; late stitch fails for
     all rules'
+- step: 3 Rules (intervention)
+  title: 'H-030: does the digested operator cross model FAMILIES with good maps?'
+  why: H-029 showed it crosses within Qwen; SmolLM/OLMo test whether it is family-specific
+  state: running
+  machine: mac
+  pct: 5
+  note: 5x5 models, val; ~1.5 h
