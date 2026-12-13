@@ -2421,3 +2421,12 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **P3** met (0.47, null as expected).
 - **P4** met: no damage; candidate log-probs rise slightly, by 0.1–0.2 nats.
 - **Observation:** a vector computed from an image by a vision model that never saw text, mapped into a language model's mid-depth state, moves the LM's *choice of words* toward the depicted kind of relation. It does so for relations the map never saw, and for new objects. The random-ViT floor is high (0.65), so part of the effect rides on low-level image structure. Role binding stays at chance, as in G3b.
+
+## 2026-12-13 21:22 UTC — Expectations: H-037 across families (investigative, val)
+- **Run:** `experiments/p2_late_patch_xf.py`, `configs/p2_late_patch_xf.yaml`. Qwen-1.5B, SmolLM2-1.7B, OLMo-2-1B, all ordered pairs, f 0.75.
+  - Items are matched by text, and the query positions are aligned from the end. The query tokens are identical in the three tokenizers.
+  - Same conditions as the within-Qwen run, minus the whole-state map.
+- **X0:** own ×1 ≥ 0.8 per recipient. Recipients with < 10 usable twins (weak rule-followers) are reported but not scored.
+- **X1 (crosses families):** cross-family diff_out ×2 ≥ 0.5 and ≥ rand ×2 + 0.3, median over cross-family pairs.
+- **X2 (family advantage?):** pairs involving Qwen-1.5B ↔ others vs SmolLM ↔ OLMo, reported only.
+- **If X1 holds:** a held-out confirmation on test twins follows.

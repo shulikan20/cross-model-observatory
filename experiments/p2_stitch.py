@@ -92,6 +92,7 @@ def build_pairs(cfg, tok):
         rest = [t for t in range(dif[0] + 1, nr) if t not in dif]
         after = rest + list(range(nr, len(ic)))
         d = dict(key=key, ic=ic, if_=if_, a_c=a_c, a_f=a_f, rest=rest, after=after, diff=dif, fam=c["family"])
+        d["item"] = c["rule_text"] + "||" + c["query"]  # 2026-12-13: identity for cross-tokenizer matching
         if cfg.get("split_rest"):  # 2026-12-13: bare-space tokens (Qwen writes ' 1' as ' ' + '1') vs the rest
             d["rest_sp"] = [t for t in rest if tok.decode([ic[t]]) == " "]
             d["rest_nosp"] = [t for t in rest if tok.decode([ic[t]]) != " "]
