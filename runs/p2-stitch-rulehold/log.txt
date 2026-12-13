@@ -1,3 +1,8 @@
 07:29:54 [stitch] 60 pairs: {'operator/plusk': 12, 'operator/plus2': 12, 'operator/times1': 12, 'classify1/fly': 12, 'classify1/water': 12}
 07:30:09 [stitch] states qwen0.5b 19s
 07:30:47 [stitch] states qwen1.5b 37s
+07:32:00 [stitch] states qwen3b 74s
+07:35:57 [stitch] B=qwen0.5b done 237s
+07:36:59 [stitch] B=qwen1.5b 0/60
+07:42:33 [stitch] B=qwen1.5b 20/60
+07:46:01 [stitch] B=qwen1.5b 40/60
