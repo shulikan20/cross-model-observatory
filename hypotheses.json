@@ -222,11 +222,11 @@
    "mode": "confirmatory",
    "prediction": "Pythia 160M/410M checkpoints: Spearman(step, cross-family CKA) >=0.8 and gain >=0.2; step0 ~ random floor; 160M-410M CKA rises; senses before translations; 410M > 160M at the end.",
    "kill_criterion": "Spearman(step, xfam) <0.5 or gain <0.1 in either size.",
-   "status": "confirmed_heldout",
+   "status": "replicated",
    "family": "convergence",
    "findings_ref": "FINDINGS 2026-12-12 20:00",
    "created": "2026-12-12T19:59:44",
-   "updated": "2026-12-13T00:39:07"
+   "updated": "2026-12-13T00:57:18"
   },
   {
    "id": "H-020",
@@ -501,6 +501,12 @@
    "proposed",
    "created",
    "2026-12-13T00:40:50"
+  ],
+  [
+   "H-019",
+   "replicated",
+   "FINDINGS 2026-12-13 00:57: OLMo checkpoints R1-R4 met",
+   "2026-12-13T00:57:18"
   ]
  ]
 }
