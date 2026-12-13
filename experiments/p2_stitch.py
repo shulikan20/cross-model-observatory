@@ -138,8 +138,9 @@ def main():
         for A in ms:
             for f in cfg["fracs"]:
                 la, lb = layer_for(Ls[A], f), layer_for(Ls[B], f)
-                for fam in sorted({p["fam"] for p in pairs}):
-                    keep = [i for i, cf in enumerate(corpus_fam) if fam_of(cf) != fam]
+                hold = cfg.get("holdout", "family")  # family: drop the whole rule family; rule: drop only the tested rule
+                for fam in sorted({p["fam" if hold == "family" else "key"] for p in pairs}):
+                    keep = [i for i, cf in enumerate(corpus_fam) if (fam_of(cf) if hold == "family" else cf) != fam]
                     XA = np.concatenate([S[A]["corpus"][i][la][1:] for i in keep])
                     XB = np.concatenate([S[B]["corpus"][i][lb][1:] for i in keep])
                     na, nb = np.linalg.norm(XA, axis=1), np.linalg.norm(XB, axis=1)
@@ -150,6 +151,14 @@ def main():
                     else:
                         maps[(A, f, fam)] = {"map": fit_map(XA, XB, cfg["ridge"])}
                     maps[(A, f, fam)]["rand"] = fit_map(XA, XB, cfg["ridge"], perm=rng.permutation(len(XA)))
+                if hold == "rule" and A != B:  # family-holdout maps too, for the fidelity comparison only
+                    for fam in sorted({p["fam"] for p in pairs}):
+                        keep = [i for i, cf in enumerate(corpus_fam) if fam_of(cf) != fam]
+                        XA = np.concatenate([S[A]["corpus"][i][la][1:] for i in keep])
+                        XB = np.concatenate([S[B]["corpus"][i][lb][1:] for i in keep])
+                        na, nb = np.linalg.norm(XA, axis=1), np.linalg.norm(XB, axis=1)
+                        ok = (na < 5 * np.median(na)) & (nb < 5 * np.median(nb))
+                        maps[(A, f, "FAM:" + fam)] = {"map": fit_map(XA[ok], XB[ok], cfg["ridge"])}
 
         def margin(ids, layer=None, pos=None, vecs=None, pr=None):
             x = torch.tensor([ids], device=dev)
@@ -175,7 +184,7 @@ def main():
                     la, lb = layer_for(Ls[A], f), layer_for(Ls[B], f)
                     c = {}
                     for mk in ("map", "rand"):
-                        M = maps[(A, f, p["fam"])][mk]
+                        M = maps[(A, f, p["fam" if cfg.get("holdout", "family") == "family" else "key"])][mk]
                         if A == B and mk == "map":
                             vc, vf = S[A]["clean"][k][la], S[A]["flip"][k][la]
                         else:
@@ -188,6 +197,15 @@ def main():
                                 mc_ = margin(p["if_"], lb, p[g], vc, pr); mf_ = margin(p["if_"], lb, p[g], vf, pr)
                                 c[f"{mk}_{g}"] = (mc_ - mf_) / (Mc - Mf)
                                 c[f"{mk}_{g}_raw"] = (mc_ - Mf) / (Mc - Mf)
+                    if A != B:  # map fidelity on this prompt: cosine(mapped A state, B's own state), positions >= 1
+                        Mv, Bv = maps[(A, f, p["fam" if cfg.get("holdout", "family") == "family" else "key"])]["map"](S[A]["clean"][k][la][1:]), S[B]["clean"][k][lb][1:].astype(np.float64)
+                        cs = (Mv * Bv).sum(1) / (np.linalg.norm(Mv, axis=1) * np.linalg.norm(Bv, axis=1) + 1e-12)
+                        c["fid_cos"] = float(np.median(cs))
+                        c["fid_r2"] = float(1 - ((Mv - Bv) ** 2).sum() / ((Bv - Bv.mean(0)) ** 2).sum())
+                        if (A, f, "FAM:" + p["fam"]) in maps:
+                            Mv = maps[(A, f, "FAM:" + p["fam"])]["map"](S[A]["clean"][k][la][1:])
+                            cs = (Mv * Bv).sum(1) / (np.linalg.norm(Mv, axis=1) * np.linalg.norm(Bv, axis=1) + 1e-12)
+                            c["fid_cos_fam"] = float(np.median(cs))
                     row["cells"][f"{A}|{f}"] = c
             rows.append(row)
             if k % 20 == 0:

@@ -1624,3 +1624,15 @@ Script `experiments/p2_flags.py`, data `lab/data/flags.py` (D-025). 232 flags: I
 - **Observation (self, information flow).** For the operator, the clean/flipped difference sits on the differing tokens at 25% depth (0.76), spreads to the rest of the rule at 50% (rest 0.46, diff 0.54), and has moved entirely to the query positions by 75% (after 0.98, rest 0.04). classify1 stays on the label tokens through 75% (0.84), as in H-017.
 - **Observation.** Even for classify1, whole-sequence stitching fails at depth: 0.79 → 0.57 → 0.03. Yet patching only the label tokens still crosses at 0.75 (0.41). Mapping every position at late layers breaks B's computation, while a sparse patch does not.
 - **Next (exploratory, a definition change):** refit the maps leaving out only the tested *rule*, so sibling operator texts are in the fit, as in H-020a. Then rerun the operator stitch.
+
+## 2026-12-13 07:28 UTC — Expectations: stitching with rule-holdout maps (exploratory: definition change after S4 failed)
+Question: is the operator stitching null at f = 0.25 caused by map coverage (no arithmetic text in the fit)? This could come out negative.
+
+Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the tested rule, so the 4 sibling operator texts enter the fit. That is only 4 short texts, which makes this a weak manipulation. Operator × 3 and classify1 fly/water as reference; f = 0.25 and 0.5; val twins. Map fidelity (median cosine and R² of mapped vs B's own states on each prompt) is logged for both rule-holdout and family-holdout maps.
+
+- **R1 (coverage explains it).** Operator cross full at f = 0.25 is ≥ 0.5 with rule-holdout maps.
+- **R2 (diagnostic).** Under family-holdout maps, operator-prompt fidelity is lower than classify1-prompt fidelity, by ≥ 0.05 in median cosine.
+- **Reading the outcomes:**
+  - R2 fails and R1 fails: fidelity is equal yet operators don't stitch. Operator processing then needs something the ridge map loses even when it is accurate on average, and coverage is not the cause.
+  - R2 holds and R1 fails: coverage is plausible but 4 texts are too few (insufficient manipulation).
+- **Control.** rand |median| ≤ 0.1.

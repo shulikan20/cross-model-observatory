@@ -149,3 +149,8 @@ jobs:
     deps: []
     done: runs/p2-vision/results_test.json
     cmd: python3 -m experiments.p2_vision analyse --split test
+  - id: stitch-rulehold
+    where: cloud   # exploratory follow-up to S4 failure, expectations FINDINGS 2026-12-13
+    deps: []
+    done: runs/p2-stitch-rulehold/B_qwen3b.json
+    cmd: python3 -m experiments.p2_stitch --config configs/p2_stitch_rulehold.yaml
