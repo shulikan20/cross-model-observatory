@@ -46,3 +46,10 @@
 17:38:19 [extract] rand:qwen1.5b: recall 0.003, max|h| 21, 93s
 17:38:20 [relations] lm extract done
 17:46:09 [relations] analysed explore: 40 unseen-object pairs
+18:17:27 [relations] rendered 8160 scenes
+18:19:38 [relations] dinov2s: 8160 scenes
+18:24:18 [relations] vit-sup: 8160 scenes
+18:25:36 [relations] clip-vis: 8160 scenes
+18:30:17 [relations] vit-rand: 8160 scenes
+18:30:17 [relations] vision extract done
+18:36:35 [relations] analysed explore: 40 unseen-object pairs
