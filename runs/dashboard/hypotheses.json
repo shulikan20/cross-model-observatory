@@ -442,5 +442,17 @@
   "kill": "Q1 fails with Q0 met",
   "family": "A. Shared structure that works",
   "updated": "2026-12-13T21:20:35"
+ },
+ {
+  "id": "H-038",
+  "plain": "The same late rule part also passes between different model families (Qwen, SmolLM, OLMo), with a map trained only on other rules' differences.",
+  "evidence": "Validation: 0.99 of a full switch vs 0.12 random, in every family pair. Held-out test queued.",
+  "statement": "At 75% depth the rule-dependent part of the query-token state transfers between model families (Qwen, SmolLM, OLMo) through a linear map fit on other rules' twin differences",
+  "mode": "confirmatory",
+  "status": "running",
+  "prediction": "R1 cross-family diff_out x2 >= 0.5 and >= rand x2 + 0.3; R0 own >= 0.8; R2 each recipient (n>=10) >= 0.4 (test twins)",
+  "kill": "R1 fails with R0 met",
+  "family": "A. Shared structure that works",
+  "updated": "2026-12-13T21:30:19"
  }
 ]

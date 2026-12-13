@@ -1,0 +1,16 @@
+21:29:00 [mem] footprint 0.3 GB (first 0.3, limit 12)
+21:29:03 [lpatch] val twins 36, train twins 240
+21:29:55 [lpatch] states qwen0.5b 55s
+21:34:00 [mem] footprint 4.1 GB (first 0.3, limit 12)
+21:39:00 [mem] footprint 4.3 GB (first 0.3, limit 12)
+21:44:00 [mem] footprint 4.3 GB (first 0.3, limit 12)
+21:46:52 [lpatch] states qwen1.5b 1017s
+21:49:00 [mem] footprint 7.2 GB (first 0.3, limit 12)
+21:54:00 [mem] footprint 7.2 GB (first 0.3, limit 12)
+21:59:00 [mem] footprint 7.4 GB (first 0.3, limit 12)
+22:04:00 [mem] footprint 7.8 GB (first 0.3, limit 12)
+22:09:00 [mem] footprint 7.8 GB (first 0.3, limit 12)
+22:14:00 [mem] footprint 7.8 GB (first 0.3, limit 12)
+22:19:00 [mem] footprint 7.9 GB (first 0.3, limit 12)
+22:21:23 [lpatch] states qwen3b 2072s
+22:24:00 [mem] footprint 4.4 GB (first 0.3, limit 12)
