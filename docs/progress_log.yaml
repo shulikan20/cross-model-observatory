@@ -102,3 +102,8 @@
     into another Qwen model (0.50-0.55, was 0.02). My earlier ''the digested rule
     stays model-specific'' was a measurement artefact. Pre-registered as H-029; held-out
     test running.'
+- at: '2026-12-13T10:45:00Z'
+  text: 'H-029 confirmed on held-out prompts: one Qwen model''s mid-depth states for
+    a made-up arithmetic rule work inside another Qwen model (0.50), including the
+    part already ''digested'' (0.25, half of within-model). Late (75%) states don''t
+    transfer for any rule type. Next: does it hold across model families?'

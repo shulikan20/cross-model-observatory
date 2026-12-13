@@ -238,7 +238,7 @@
    "family": "rules",
    "findings_ref": "FINDINGS 2026-12-13 00:40",
    "created": "2026-12-13T00:40:50",
-   "updated": "2026-12-13T05:24:43"
+   "updated": "2026-12-13T10:42:46"
   },
   {
    "id": "H-021",
@@ -342,11 +342,11 @@
    "mode": "confirmatory",
    "prediction": "test twins: operator cross full f0.5 >=0.3 (CI lo >0.15); rest f0.5 >=0.12 (CI lo>0.05); fidelity >=0.93",
    "kill_criterion": "fidelity >=0.93 and (C1 or C2 fails)",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "D",
    "findings_ref": "2026-12-13 stitching arith",
    "created": "2026-12-13T09:14:46",
-   "updated": "2026-12-13T09:14:46"
+   "updated": "2026-12-13T10:42:32"
   }
  ],
  "hypothesis_runs": [
@@ -803,6 +803,18 @@
    "running",
    "created",
    "2026-12-13T09:14:46"
+  ],
+  [
+   "H-029",
+   "confirmed_heldout",
+   "test twins: full f0.5 0.50 [0.42,0.61], rest 0.245 [0.19,0.28], fidelity 0.951; C4 both late <=0.2",
+   "2026-12-13T10:42:32"
+  ],
+  [
+   "H-020",
+   "confirmed_heldout",
+   "interpretation superseded within Qwen by H-029: null was map coverage (no arithmetic text in the fit)",
+   "2026-12-13T10:42:46"
   ]
  ]
 }

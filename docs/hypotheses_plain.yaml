@@ -181,7 +181,10 @@ H-029:
   plain: When one Qwen model has 'digested' a made-up arithmetic rule, can its internal
     states be pasted into a different-size Qwen model and still work - if the translation
     between the two models is good enough on arithmetic text?
-  evidence: 'On validation prompts: once the translation (a linear map) was fit with
-    arithmetic examples, its accuracy on arithmetic prompts rose 0.67 -> 0.95 and
-    pasting worked (0.02 -> 0.55 at mid-depth). This overturns my earlier reading
-    that the digested rule is model-specific. Testing now on held-out prompts.'
+  evidence: 'Confirmed on held-out prompts: with a translation map that saw arithmetic
+    text (accuracy 0.95), pasting one Qwen model''s mid-depth states into another
+    works (0.50 of the full effect); the part of the rule the model had already processed
+    crosses at 0.25 (about half the within-model value). At 75% depth nothing pasted
+    wholesale works, for any rule type - and the operator''s late answer-forming state
+    does not cross (0.03) even though label-rule tokens still do (0.54). Only within
+    the Qwen family so far.'

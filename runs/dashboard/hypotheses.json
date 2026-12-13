@@ -237,7 +237,7 @@
   "prediction": "Test twins: cross-model restw transfer <=0.1 even with an operator-family-fitted map, while within-model restw in qwen1.5b/qwen3b >=0.3; a transplanted classify1 label generalises to new query items (>=0.5 of the within-source effect).",
   "kill": "Cross-model restw >=0.3 with an operator-fitted map (then the earlier null was the map's fault).",
   "family": "rules",
-  "updated": "2026-12-13T05:24:43"
+  "updated": "2026-12-13T10:42:46"
  },
  {
   "id": "H-021",
@@ -338,13 +338,13 @@
  {
   "id": "H-029",
   "plain": "When one Qwen model has 'digested' a made-up arithmetic rule, can its internal states be pasted into a different-size Qwen model and still work - if the translation between the two models is good enough on arithmetic text?",
-  "evidence": "On validation prompts: once the translation (a linear map) was fit with arithmetic examples, its accuracy on arithmetic prompts rose 0.67 -> 0.95 and pasting worked (0.02 -> 0.55 at mid-depth). This overturns my earlier reading that the digested rule is model-specific. Testing now on held-out prompts.",
+  "evidence": "Confirmed on held-out prompts: with a translation map that saw arithmetic text (accuracy 0.95), pasting one Qwen model's mid-depth states into another works (0.50 of the full effect); the part of the rule the model had already processed crosses at 0.25 (about half the within-model value). At 75% depth nothing pasted wholesale works, for any rule type - and the operator's late answer-forming state does not cross (0.03) even though label-rule tokens still do (0.54). Only within the Qwen family so far.",
   "statement": "Within Qwen, the operator's processed state is linearly shareable across models once the map covers arithmetic text; earlier digested-part nulls (stitch S3, H-020a) were map coverage.",
   "mode": "confirmatory",
-  "status": "running",
+  "status": "confirmed_heldout",
   "prediction": "test twins: operator cross full f0.5 >=0.3 (CI lo >0.15); rest f0.5 >=0.12 (CI lo>0.05); fidelity >=0.93",
   "kill": "fidelity >=0.93 and (C1 or C2 fails)",
   "family": "D",
-  "updated": "2026-12-13T09:14:46"
+  "updated": "2026-12-13T10:42:32"
  }
 ]

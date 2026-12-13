@@ -256,10 +256,10 @@
   "step": "3 Rules (intervention)",
   "title": "H-029 held-out test: operator stitching with good maps",
   "why": "Confirm on unseen prompts that the digested operator crosses Qwen models",
-  "state": "running",
+  "state": "done",
   "machine": "cloud",
-  "pct": 5,
-  "note": "test twins, 3 depths; ~1.5 h",
+  "pct": 100,
+  "note": "Confirmed: mid-depth stitch 0.50, digested part 0.25; late stitch fails for all rules",
   "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  }

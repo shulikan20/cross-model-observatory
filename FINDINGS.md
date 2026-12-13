@@ -1700,3 +1700,25 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - **C3:** operator-prompt fidelity cos ≥ 0.93 at f = 0.5 (manipulation check; if it fails, C1/C2 are uninterpretable).
   - **C4, descriptive, two-sided:** at f = 0.75, operator full vs classify1 full. If both are ≤ 0.2, late whole-sequence stitching fails generically (it is not operator-specific). If operator ≤ 0.2 and classify1 ≥ 0.5, that is operator-specific late divergence.
 - **Kill:** H-029 is refuted if C3 holds and C1 or C2 fails.
+
+## 2026-12-13 10:42 UTC — Result: H-029 confirmatory stitching on test twins → confirmed on held-out
+`runs/p2-stitch-arith-test/summary.json`. Test twins, one look. Operator: 36 twin clusters, 154 cross cells. classify1: 29 clusters, 90 cells. Medians are cross-model; bracketed values are 95% twin-cluster bootstrap CIs.
+
+| | f 0.25 | f 0.5 | f 0.75 |
+|---|---|---|---|
+| operator fidelity cos | 0.954 | **0.951** | 0.909 |
+| operator full | 0.59 [0.45, 0.66] | **0.50 [0.42, 0.61]** | 0.04 [0.02, 0.05] |
+| operator rest | 0.10 | **0.245 [0.19, 0.28]** | 0.01 |
+| operator after (self) | 0.12 (0.15) | 0.25 (0.49) | **0.03 (0.99)** |
+| classify1 full | 0.99 | 0.53 | 0.16 [−0.04, 0.30] |
+| classify1 diff (self) | 0.98 (1.01) | 1.13 (1.07) | **0.54 (0.84)** |
+| rand full | ≤ 0.02 everywhere | | |
+
+- **C3 met** (fidelity 0.951 ≥ 0.93).
+- **C1 met** (0.50; CI lower bound 0.42 > 0.15).
+- **C2 met** (0.245; CI lower bound 0.19 > 0.05).
+- **H-029 confirmed on held-out** (test twins, the same 3 Qwen models; not independently replicated). Within Qwen, the operator's digested rule-text state crosses models at mid-depth: 0.25, about half of the within-model value. The earlier nulls (stitch S3; H-020a's "digested part doesn't cross") are attributed to map coverage.
+- **C4: both ≤ 0.2** (operator 0.04, classify1 0.16). Late whole-sequence stitching fails generically, not specifically for the operator.
+- **Observation (not predicted):** at 75% depth the operator information sits on the query positions (self after 0.99), yet the cross-model after-patch gives 0.03. Meanwhile classify1's label-token patch still crosses at 0.75 (0.54).
+  - Map fidelity at 0.75 is lower (0.91), so this may again be map quality.
+  - Hypothesis (untested): the late, answer-forming state on the query tokens is less linearly shared than the rule-text state.
