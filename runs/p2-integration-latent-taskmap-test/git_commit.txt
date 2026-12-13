@@ -1,0 +1,1 @@
+2026-12-13T04:49:28 81e4bf2af89e34d64459ce2d63838620b5d4ff5d-dirty argv=/home/user/cross-model-observatory/experiments/p2_integration_latent.py --config configs/p2_integration_latent_taskmap_test.yaml

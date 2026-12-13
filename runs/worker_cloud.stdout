@@ -18,3 +18,5 @@
 2026-12-13T04:24:00+00:00 cloud: integration-latent-test -> done
 2026-12-13T04:29:00+00:00 cloud: running integration-latent-taskmap
 2026-12-13T04:44:22+00:00 cloud: integration-latent-taskmap -> done
+2026-12-13T04:49:23+00:00 cloud: running integration-latent-taskmap-test
+2026-12-13T05:03:18+00:00 cloud: integration-latent-taskmap-test -> done

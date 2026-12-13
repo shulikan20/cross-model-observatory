@@ -294,11 +294,11 @@
    "mode": "confirmatory",
    "prediction": "Test twins: self T>=0.30; cross-family task-map T >= 0.75*self; task - bank cross T >= 0.15",
    "kill_criterion": "cross-family task T < 0.5*self T",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "E",
    "findings_ref": "FINDINGS 2026-12-13 04:45",
    "created": "2026-12-13T04:45:08",
-   "updated": "2026-12-13T04:45:08"
+   "updated": "2026-12-13T05:03:40"
   }
  ],
  "hypothesis_runs": [
@@ -663,6 +663,12 @@
    "running",
    "created",
    "2026-12-13T04:45:08"
+  ],
+  [
+   "H-025",
+   "confirmed_heldout",
+   "test worlds: cross-family task-map T 0.41 vs self 0.40 (ratio 1.01 [0.95,1.08]); task-bank 0.31 [0.26,0.37]; P1-P3 met (FINDINGS 2026-12-13 05:03)",
+   "2026-12-13T05:03:40"
   ]
  ]
 }

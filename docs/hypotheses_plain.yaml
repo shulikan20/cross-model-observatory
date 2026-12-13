@@ -66,4 +66,7 @@ H-022:
   evidence: 'Confirmed on unseen worlds: with a message that states the fact, B moves ~0.44-0.52 of the way whether the sender is the same model, the same family or another family; without it, almost nothing. Text channel only - a latent channel is the next test.'
 H-023:
   plain: When one model's internal state (not its words) is translated into another model, does it carry the message as well as the model's own state would? Text didn't care who the sender was (H-022); this asks whether the latent channel does.
-  evidence: 'Confirmed on held-out worlds: a model''s own late state moves it 0.40 of the way; another model''s mapped state only ~0.10 beyond what any overwrite does (0.24 of self), same family or not. Words don''t care who sent them (H-022); translated internal states do.'
+  evidence: 'Confirmed on held-out, but only for generic maps: with maps fitted on general sentences, another model''s state moved B ~0.10 vs its own 0.40. The diagnosis (H-025) showed this was the map''s fault, not the models''.'
+H-025:
+  plain: If we translate model A's internal state using a map learned from the same kind of prompts (about other worlds), does B take it up as well as its own state - even across model families?
+  evidence: 'Confirmed on held-out worlds: yes. Cross-family 0.41 vs B''s own state 0.40 (ratio 1.01). The same states with generic maps gave only 0.09. What crosses is the answer itself; a digested rule did not cross even with better maps (H-020).'

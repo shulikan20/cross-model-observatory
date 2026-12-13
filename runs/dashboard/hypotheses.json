@@ -233,11 +233,11 @@
   "evidence": "Supported (val, 5x5 models): single-token labels transfer ~0.9 even across families; the digested operator state (0.36-0.56 within Qwen) transfers <=0.08 to other models, even with maps fitted on sibling operator rules (H-020a). So it was not the map's fault, at least for linear maps.",
   "statement": "Across models, transplanted rule states carry the label assignment at the label position, not the rule digested onto later tokens.",
   "mode": "investigative",
-  "status": "supported",
+  "status": "running",
   "prediction": "Test twins: cross-model restw transfer <=0.1 even with an operator-family-fitted map, while within-model restw in qwen1.5b/qwen3b >=0.3; a transplanted classify1 label generalises to new query items (>=0.5 of the within-source effect).",
   "kill": "Cross-model restw >=0.3 with an operator-fitted map (then the earlier null was the map's fault).",
   "family": "rules",
-  "updated": "2026-12-13T02:02:42"
+  "updated": "2026-12-13T03:05:52"
  },
  {
   "id": "H-021",
@@ -266,13 +266,37 @@
  {
   "id": "H-023",
   "plain": "When one model's internal state (not its words) is translated into another model, does it carry the message as well as the model's own state would? Text didn't care who the sender was (H-022); this asks whether the latent channel does.",
-  "evidence": "Exploratory (train+val): a model's own late state moves it 0.46 of the way; another model's mapped state only 0.12 beyond what any overwrite does (same family and other families alike). Held-out test running.",
+  "evidence": "Confirmed on held-out, but only for generic maps: with maps fitted on general sentences, another model's state moved B ~0.10 vs its own 0.40. The diagnosis (H-025) showed this was the map's fault, not the models'.",
   "statement": "Through a linearly mapped late final-position state, another model's content moves B much less than B's own state does (latent channel is source-dependent, unlike text).",
   "mode": "confirmatory",
-  "status": "running",
+  "status": "confirmed_heldout",
   "prediction": "Test worlds, f=0.9: self T>=0.30; non-self T<=0.5*self; non-self T>0.05",
   "kill": "non-self T >= 0.75*self T",
   "family": "E",
-  "updated": "2026-12-13T03:04:06"
+  "updated": "2026-12-13T04:45:08"
+ },
+ {
+  "id": "H-024",
+  "plain": "",
+  "evidence": "",
+  "statement": "A rule whose label is a single token: its in-context state transplanted at the label positions changes another model's answer (label identity transfers across models).",
+  "mode": "confirmatory",
+  "status": "running",
+  "prediction": "Test twins, val-chosen layers: classify1 diffw cross-model median >= 0.60",
+  "kill": "median < 0.30",
+  "family": "D",
+  "updated": "2026-12-13T03:05:52"
+ },
+ {
+  "id": "H-025",
+  "plain": "If we translate model A's internal state using a map learned from the same kind of prompts (about other worlds), does B take it up as well as its own state - even across model families?",
+  "evidence": "Confirmed on held-out worlds: yes. Cross-family 0.41 vs B's own state 0.40 (ratio 1.01). The same states with generic maps gave only 0.09. What crosses is the answer itself; a digested rule did not cross even with better maps (H-020).",
+  "statement": "With a linear map fit on same-format prompts from other worlds, a late final-position state moves another model (incl. cross-family) nearly as much as its own state does: the H-023 deficit is a map limit.",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "prediction": "Test twins: self T>=0.30; cross-family task-map T >= 0.75*self; task - bank cross T >= 0.15",
+  "kill": "cross-family task T < 0.5*self T",
+  "family": "E",
+  "updated": "2026-12-13T05:03:40"
  }
 ]

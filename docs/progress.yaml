@@ -1,4 +1,4 @@
-updated: '2026-12-13T03:06:00Z'
+updated: '2026-12-13T05:05:00Z'
 eta_finish: Wed 16 - Thu 17 Dec 2026
 items:
 - step: 1 Phase-1 close-out
@@ -97,8 +97,8 @@ items:
   why: Does interaction create new capability; what gets overwritten?
   state: running
   machine: cloud
-  pct: 75
-  note: 'Text channel: content, not source (H-022 confirmed). Latent channel: source matters - own state 0.46 vs other models 0.12 (H-023, held-out test running)'
+  pct: 85
+  note: 'Text: content, not source (H-022). Latent: generic maps lose the content (H-023), but maps fitted on same-format prompts carry it across families as well as the model''s own state (H-025 confirmed). Next: complementary information / emergence design'
 - step: 6 Convergence
   title: Pythia checkpoints and scale ladders
   why: Do models grow more alike with training and size?
@@ -120,3 +120,10 @@ items:
   machine: mac
   pct: 100
   note: 'Not the map: digested operator state still does not cross models (<=0.08 vs 0.36-0.56 within). H-020 supported'
+- step: 3 Rules (intervention)
+  title: Confirmatory rule transplant on test twins (H-020, H-024)
+  why: Do label-transfer and no-digested-transfer hold on unseen items?
+  state: running
+  machine: mac
+  pct: 70
+  note: recipient 4 of 5; audit for the cache bug before scoring
