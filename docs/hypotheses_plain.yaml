@@ -216,5 +216,5 @@ H-037:
   plain: 'The late, answer-forming part of a rule is not private to one model after all: its rule-relevant
     part (here, ''add'' vs ''subtract'' the constant) can be handed to another model, but only with a
     map trained on rule differences. A general-purpose map misses it.'
-  evidence: 'Validation: 0.84 of the full switch vs 0.14 for random and 0.09 with the general map. Held-out
-    twins running.'
+  evidence: 'Confirmed on held-out twins (Qwen family): 0.84 of the full switch vs 0.14 random and 0.10
+    with the general-purpose map. Cross-family not yet tested.'

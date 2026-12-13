@@ -2395,3 +2395,12 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **Q3:** diff_out ×2 ≥ 0.4 for each of the 3 recipients.
 - **Kill:** Q1 fails, with Q0 met. If Q0 fails, the run is uninterpretable.
 - Test twins contrast + k / − k like val, so the "rule component" reading (sign of the offset) carries over. Rule-specificity is not testable with these twins.
+
+## 2026-12-13 21:20 UTC — H-037 RESULT (held-out test twins, one look): confirmed on held-out
+`experiments/p2_late_patch_h037.py` (committed before results), `runs/p2-late-patch-test`, f 0.75, 154 used cells.
+- own ×1 **0.95** (Q0 met).
+- diff_out ×1 / ×2 **0.60 / 0.84** vs rand 0.04 / 0.14 (Q1 met). Per recipient ×2: 0.81 / 0.82 / 0.84 (Q3 met).
+- ridge ×1 0.10 (Q2 met). other ×1 / ×2 0.65 / 0.77.
+- **H-037 confirmed on held-out twins** (same 3 Qwen models and rules; not replicated, not cross-family).
+- **Plain words:** the late, answer-forming part of an in-context rule is shared between Qwen models. It is a small, stereotyped component (here "add vs subtract the constant"), and only a map trained on rule differences finds it. The phase-2 picture "rule information is shared early and becomes model-specific late" is wrong for this case. The late null was a map artefact.
+- **Next:** cross-family (SmolLM, OLMo). Query positions there need word alignment.
