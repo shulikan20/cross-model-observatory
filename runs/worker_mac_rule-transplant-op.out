@@ -1,0 +1,8 @@
+
+=== 2026-12-13T00:50:23+00:00 mac start: python3 -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_op.yaml
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rule_transplant.py", line 36, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
