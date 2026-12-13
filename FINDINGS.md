@@ -2143,3 +2143,20 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - **B3 (contact, F):** contact pairs 2v2 vision→LM ≥ 0.70 and ≥ best pixel floor + 0.10.
   - **B4 (role binding):** antonym 2v2 ≤ 0.60 for every source (expected null; a positive would be the surprise).
 - **H-033:** "image-only vision encoders and language models share relational organisation (layout types: vertical-gap, contact, horizontal, size) beyond what pixel layout gives, generalising to unseen objects". **Kill:** B2 fails on the confirm pairs.
+
+## 2026-12-13 17:18 UTC — Competition v3 OBSERVATION (investigative, same val cells as v2), scored against the 17:0x expectations
+Operator, cross-model, medians (E = 1 B keeps its rule, 0 B switched; damaged cells excluded, 0–24%):
+
+| | add_proj ×1 / ×2 / ×4 | add_ownN | add_conf ×0.5 / ×1 | add_orth ×1 / ×2 |
+|---|---|---|---|---|
+| f 0.25 | 0.88 / 0.03 / −0.01 | **0.03** | 0.97 / 0.30 | 0.98 / 0.87 |
+| f 0.5 | 0.87 / 0.29 / −0.02 | **0.30** | 0.91 / 0.60 | 0.92 / 0.77 |
+
+- **(b) strength/threshold: supported; (a) subspace: not supported.** B's own conflicting direction, at the foreign difference's norm, switches B at least as completely as the foreign signal (0.03 vs 0.30; 0.30 vs 0.60). The dose curve is a step: ×1 → ×2 of the projection takes B from almost unaffected to fully switched.
+- So v2's "super-additivity" is a threshold effect. The aligned component alone sits just below threshold; adding the remainder pushes it over.
+- **The remainder is not purely inert:** doubled, it moves B to 0.87 / 0.77. There is some rule-relevant signal outside B's own direction, but it is weak.
+- **Overall reading of Block B (operator rule, Qwen 0.5B–3B, val):**
+  - A recipient's response to a conflicting rule state is threshold-like in strength.
+  - A foreign model's mapped state is a *weaker and partly misaligned* version of the recipient's own: per unit norm it switches B less.
+  - Nothing pushes back: no condition gives E > 1.
+  - "Resistance" here = a switching threshold plus signal loss in translation, not opposition. (Hypothesis; confirming it on test rules would need new rules, since the 3 operator rules are all in val.)
