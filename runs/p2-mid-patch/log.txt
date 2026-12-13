@@ -24,3 +24,4 @@
 22:35:37 [lpatch] B=qwen1.5b 269s
 22:37:00 [mem] ABORT: footprint 12.5 GB > limit 12 GB (set LAB_MEM_LIMIT_GB to change)
 22:37:25 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+22:37:28 [lpatch] val twins 36, train twins 240
