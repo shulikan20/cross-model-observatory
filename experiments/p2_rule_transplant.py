@@ -125,6 +125,9 @@ def donor_pass(name, pairs, cfg, log):
     L = models.n_layers(model)
     layers = layers_for(L, cfg["layer_fracs"])
     ct = corpus_texts()
+    if cfg.get("extra_corpus") == "arith":  # 2026-12-13 (H-029 follow-up): generic arithmetic text, family None
+        from experiments.p2_stitch import arith_texts
+        ct = ct + arith_texts(cfg["seed"])
     corpus = dict(states=states_at(model, tok, [t for t, _ in ct], sorted(set(layers))), fam=[f for _, f in ct])
     diffs = []
     for c, f in pairs:

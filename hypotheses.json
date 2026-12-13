@@ -347,6 +347,18 @@
    "findings_ref": "2026-12-13 stitching arith",
    "created": "2026-12-13T09:14:46",
    "updated": "2026-12-13T10:42:32"
+  },
+  {
+   "id": "H-030",
+   "statement": "With arithmetic-covering maps, the digested operator state (restw) transplants across model families (SmolLM/OLMo <-> Qwen), not only within Qwen.",
+   "mode": "investigative",
+   "prediction": "M: qwen-qwen restw >=0.15; H: cross-fam restw >=0.15 and >=0.5x qwen-qwen",
+   "kill_criterion": "M holds and cross-fam restw <=0.08",
+   "status": "running",
+   "family": "D",
+   "findings_ref": "2026-12-13 H-030 expectations",
+   "created": "2026-12-13T10:43:44",
+   "updated": "2026-12-13T10:43:44"
   }
  ],
  "hypothesis_runs": [
@@ -458,6 +470,11 @@
   [
    "H-029",
    "p2-stitch-arith",
+   "evidence"
+  ],
+  [
+   "H-030",
+   "p2-rule-transplant-op-arith",
    "evidence"
   ]
  ],
@@ -815,6 +832,12 @@
    "confirmed_heldout",
    "interpretation superseded within Qwen by H-029: null was map coverage (no arithmetic text in the fit)",
    "2026-12-13T10:42:46"
+  ],
+  [
+   "H-030",
+   "running",
+   "created",
+   "2026-12-13T10:43:44"
   ]
  ]
 }

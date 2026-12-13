@@ -3,7 +3,9 @@ import json,glob,numpy as np
 from collections import defaultdict
 Q={"qwen0.5b","qwen1.5b","qwen3b"}
 agg=defaultdict(list); dose=defaultdict(list); struct=defaultdict(list)
-for p in sorted(glob.glob('runs/p2-rule-transplant/*.json')):
+import sys
+RUN=sys.argv[1] if len(sys.argv)>1 else 'runs/p2-rule-transplant'
+for p in sorted(glob.glob(RUN+'/*.json')):
     R=json.load(open(p)); B=R['recipient']; S=R['summary']
     cells=defaultdict(dict)
     for k,v in S.items():

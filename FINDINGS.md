@@ -1722,3 +1722,21 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
 - **Observation (not predicted):** at 75% depth the operator information sits on the query positions (self after 0.99), yet the cross-model after-patch gives 0.03. Meanwhile classify1's label-token patch still crosses at 0.75 (0.54).
   - Map fidelity at 0.75 is lower (0.91), so this may again be map quality.
   - Hypothesis (untested): the late, answer-forming state on the query tokens is less linearly shared than the rule-text state.
+
+## 2026-12-13 10:43 UTC — Expectations: H-030 cross-family operator transplant with arithmetic-covering maps (investigative, val)
+- **Question.** Within Qwen, H-029 showed the digested operator state crosses once the map covers arithmetic. Does it cross *families* (SmolLM, OLMo ↔ Qwen) as well? This could come out either way.
+  - The unification reading predicts a shared state.
+  - The "same function, different geometry" reading predicts it stays family-specific.
+- **Setup:** `configs/p2_rule_transplant_op_arith.yaml`.
+  - Identical to the H-020a run (`runs/p2-rule-transplant-op`): same val pairs, 5 × 5 models, 4 depths, the same controls.
+  - The only change: the word-final ridge maps are additionally fit on the 300 generic arithmetic texts.
+  - α 0.5 / 1 / 2.
+  - Scorer: `experiments/p2_rule_transplant_agg.py <run>`. Best layer pair, α = 1 minus max control. This is optimistic in the same way for both runs.
+- **H-020a baseline:** restw medians are Qwen ↔ Qwen 0.06, cross-family 0.06, self 0.21.
+- **Predictions:**
+  - **M (manipulation reaches this format):** Qwen ↔ Qwen restw median ≥ 0.15.
+    - If M fails, the coverage fix does not carry over to word-final difference transplants. Diagnosis: the intervention doesn't reach the representation in this format, and nothing is concluded about families.
+  - **H-030 (cross-family shared):** cross-family restw median ≥ 0.15 **and** ≥ 0.5 × Qwen ↔ Qwen restw.
+  - **Refuted (family-specific)** if M holds and cross-family restw ≤ 0.08.
+  - Between 0.08 and 0.15: inconclusive.
+  - diffw (answer-word part) is predicted to stay ≥ 0.3 in both pairings (no change expected).
