@@ -201,3 +201,8 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
   - Icons are flat clip-art, not photos.
   - Contact is a 2-px overlap of cropped icon boxes.
   - "under" vs "below" are near-synonyms in English while the images differ by contact. That is part of what is tested.
+
+## D-028 (2026-12-13) — Block C starts with complementary halves and plain channels
+- Task: formation worlds split so A holds the relation and B holds the rule. Only the combination determines the property, and each half alone is at chance by construction (b_alone exactly; a_alone via twin cancellation).
+- Order: C1 plain channels (text, text-first, structured, A-written summary) → C2 latent channel (A's R-sentence states mapped into B in place of a placeholder R, replacement patch as in H-031) → C3 rounds / persistence (does B keep using A's information once the channel text is removed) and loss (does B's own rule survive).
+- Reason: the user asked for a fair comparison with text and structured channels before any claim about latent integration. Emergence requires beating simple combination, which text already is.

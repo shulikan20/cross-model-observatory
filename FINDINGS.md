@@ -2001,3 +2001,17 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
     - add_conf < add_proj − 0.15 = the orthogonal part also carries the conflicting rule (a shared but differently aligned code).
     - "Ineffective" = add_conf, add_proj and rnd all ≥ 0.85.
 - **classify1:** reported, but projection over R is dominated by uninformative rest positions (noted earlier). The read-out there is rep_conf and rep_comp.
+
+## 2026-12-13 15:41 UTC — Expectations: Block C1, integrating complementary information through plain channels (exploratory; train+val worlds, test held back)
+- **Design:** `experiments/p2_complement.py`, `configs/p2_complement.yaml`, D-028. Formation worlds.
+  - A holds E + R (the entity and its relation); B holds E + U (the entity and the rule). Only both together fix the property.
+  - Read-out: application index AI = margin(matched) − margin(mismatched), averaged over twins. E_c = AI_c / AI_oracle per B, where the oracle reads E R U.
+  - Channels into B: text (A's R sentence appended), text1st (prepended), struct ("Record: ent | rel | obj"), msg_A (A's own greedy summary of its half). Controls: a_alone, b_alone (AI = 0 by construction), sham.
+  - B and A ∈ {qwen1.5b, qwen3b, smollm1.7b, olmo1b}; 20 train+val worlds × 4 variants.
+- **Why this comes first:** a latent channel (C2) is only interesting against a fair text/structured baseline on the same task. Emergence criterion 2 ("a simple combination doesn't solve it") is expected to FAIL here, because text concatenation is a simple combination. That is the baseline, not a negative result.
+- **Expectations:**
+  - **C1a.** text E ≥ 0.7 for ≥ 3 of 4 B models.
+  - **C1b.** |E(a_alone)| ≤ 0.1 (b_alone is 0 by construction: a unit check).
+  - **C1c.** |E(struct) − E(text)| ≤ 0.2 for ≥ 3 of 4.
+  - **C1d.** Model-written summaries lose information: E(text) − mean E(msg) ≥ 0.2 for ≥ 3 of 4. If not, A's own words carry its half as well as the verbatim sentence.
+  - **Diagnosis rule:** a B whose oracle AI CI includes 0 is excluded (it can't integrate what it can't apply).

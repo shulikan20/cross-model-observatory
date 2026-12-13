@@ -1,0 +1,7 @@
+name: p2-complement
+date: 2026-12-13
+mode: exploratory          # Block C1; expectations in FINDINGS 2026-12-13 (Block C1); test worlds held back
+seed: 0
+n_worlds: 40
+splits: [train, val]
+models: [qwen1.5b, qwen3b, smollm1.7b, olmo1b]
