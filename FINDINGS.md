@@ -2111,3 +2111,14 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - **(b) Threshold / strength.** add_ownN ≤ add_conf + 0.05, with the add_proj dose curve falling steeply between ×1 and ×4: the projection alone was simply too weak.
   - **add_orth ×2:** if it moves E below 0.85, the "inert" remainder carries rule information once it's strong enough. Opposition would be E ≥ 1.1.
 - Same val cells as v2, so this explains v2 rather than testing anything held-out.
+
+## 2026-12-13 17:08 UTC — G3 diagnosis, continued: layout type vs role binding (exploratory, explore pairs)
+- **Split of the 2v2 test** (kept-relation centring) into its 28 relation pairs. Vision→LM, mean over the 4 trained LMs:
+  - **Cross-type pairs** (e.g. above vs on, left vs bigger): trained encoders 0.94–1.00, **pixels 0.94–0.99**, random ViT 0.84–0.86. Random-LM target 0.83–0.88.
+  - **Antonym pairs** (above/below, left/right, on/under, bigger/smaller, i.e. *which* object is where): **every source 0.41–0.58, pixels included.**
+  - **Contact vs gap** (above vs on, below vs under): pixels 1.00, trained encoders 0.90–1.00, random ViT 0.57–0.72. The 34-px gap is a pixel feature.
+- **Diagnosis:**
+  - What lines up across modalities here is the *layout type* (vertical with gap / vertical with contact / horizontal / size contrast). Raw pixels capture it fully.
+  - *Role binding* — that "the cat is above the dog" differs from "the dog is above the cat" — does not transfer for any encoder. The LMs encode it trivially (the relation word differs).
+  - Note: a within-vision antonym probe on unseen objects is ill-posed: the two images differ only by which unseen icon is on top, and nothing tells a linear probe which icon is "X". So that null says nothing about vision. The cross-modal antonym 2v2 is well-posed: it asks whether "object-at-top" and "sentence subject" are linearly bound in compatible ways. It is ~0.5 everywhere.
+- **Consequence for the redesign (G3b):** to test anything beyond pixels, the layout type itself must stop being pixel-linear. Use random absolute position, scale and background, and a distractor object. The criteria must require beating pixels *and* a random encoder at the functional level. Role binding should be kept as a separate test.
