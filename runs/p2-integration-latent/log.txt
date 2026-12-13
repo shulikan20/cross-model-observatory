@@ -1,0 +1,2 @@
+02:02:07 [latent] 60 pairs, models ['qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b'], fracs [0.5, 0.75, 0.9]
+02:02:45 [latent] states qwen1.5b 37s

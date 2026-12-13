@@ -233,11 +233,11 @@
   "evidence": "Exploratory (val, 5x5 models): single-token labels transfer ~0.9 of the effect even across families; the digested operator state (0.4 within Qwen) transfers <=0.06. Next: rule-specific maps and new query items.",
   "statement": "Across models, transplanted rule states carry the label assignment at the label position, not the rule digested onto later tokens.",
   "mode": "investigative",
-  "status": "proposed",
+  "status": "supported",
   "prediction": "Test twins: cross-model restw transfer <=0.1 even with an operator-family-fitted map, while within-model restw in qwen1.5b/qwen3b >=0.3; a transplanted classify1 label generalises to new query items (>=0.5 of the within-source effect).",
   "kill": "Cross-model restw >=0.3 with an operator-fitted map (then the earlier null was the map's fault).",
   "family": "rules",
-  "updated": "2026-12-13T00:40:50"
+  "updated": "2026-12-13T02:02:42"
  },
  {
   "id": "H-021",
@@ -254,13 +254,13 @@
  {
   "id": "H-022",
   "plain": "When one model tells another something in words, what matters is what the message says - not whether it came from the same model, the same family or a different one.",
-  "evidence": "Exploratory (30 worlds, 16 model pairs): with a message that states the fact, B moves ~0.45 of the way whatever the source; without it, ~0.06. The 'better' source (Qwen-3B) only wrote correct messages more often. Pre-registered test on unseen worlds queued.",
+  "evidence": "Confirmed on unseen worlds: with a message that states the fact, B moves ~0.44-0.52 of the way whether the sender is the same model, the same family or another family; without it, almost nothing. Text channel only - a latent channel is the next test.",
   "statement": "Through a text channel, how much model B updates toward model A's information depends on what A's message says, not on which model sent it (no compatibility effect).",
   "mode": "confirmatory",
-  "status": "proposed",
+  "status": "confirmed_heldout",
   "prediction": "Test worlds: given a correct message, |self - cross| <=0.10; correct - incorrect >=0.25; last > first in >=14/16 pairs.",
   "kill": "|self - cross| > 0.10 given a correct message.",
   "family": "integration",
-  "updated": "2026-12-13T01:44:16"
+  "updated": "2026-12-13T01:57:38"
  }
 ]

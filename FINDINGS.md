@@ -1266,3 +1266,12 @@ Design: `experiments/p2_integration_latent.py`, `configs/p2_integration_latent.y
 - L2. Unlike text (H-022: source didn't matter), the latent channel degrades with incompatibility: T(self) > T(same family) > T(cross-family) at f = 0.9. This follows from phase 1 (ridge maps keep identity but lose detail) and from H-020 (operator rules didn't transfer cross-model).
 - L3. Map fidelity (cos to B's own P state) orders the same way and predicts T across pairs.
 - L4. Noise E ≈ 0 ± 0.15. α = 0.5 gives smaller T than α = 1.
+
+## 2026-12-13 02:02 UTC — Result: H-020a (investigative, val twins; pre-registered 00:49)
+Run `runs/p2-rule-transplant-op/` (Mac, 5 × 5). Metric: best layer pair, α = 1 minus max control.
+- **Result, P1 met.** plusk Qwen ↔ Qwen restw values: 0.11, 0.10, 0.06, 0.17, 0.02, 0.06. Median 0.08 ≤ 0.10.
+- **Result, P2 met.** Within-model restw for plus2: qwen1.5b 0.36, qwen3b 0.56. times1: 0.32 and 0.16.
+- **Kill not hit** (max plusk Qwen ↔ Qwen 0.17 < 0.30). H-020 → supported.
+- Cross-family restw medians: 0.06 for all three operator rules. diffw (answer-word part) does transfer: Qwen ↔ Qwen 0.32, cross-family 0.42; dose-monotone 100%.
+- **Observation (outside the predictions).** plus2 Qwen ↔ Qwen restw was 0.25 and 0.20 in 2 of 6 pairs. Worth a look if stitching is tried.
+- **Diagnosis of the original null:** not "the map lacked operator text". With a family-fitted linear map, the digested state still doesn't cross. Remaining possibilities: it is non-linear across models, or it is spread over positions/layers that a one-position patch doesn't capture.

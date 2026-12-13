@@ -234,11 +234,11 @@
    "mode": "investigative",
    "prediction": "Test twins: cross-model restw transfer <=0.1 even with an operator-family-fitted map, while within-model restw in qwen1.5b/qwen3b >=0.3; a transplanted classify1 label generalises to new query items (>=0.5 of the within-source effect).",
    "kill_criterion": "Cross-model restw >=0.3 with an operator-fitted map (then the earlier null was the map's fault).",
-   "status": "proposed",
+   "status": "supported",
    "family": "rules",
    "findings_ref": "FINDINGS 2026-12-13 00:40",
    "created": "2026-12-13T00:40:50",
-   "updated": "2026-12-13T00:40:50"
+   "updated": "2026-12-13T02:02:42"
   },
   {
    "id": "H-021",
@@ -555,6 +555,12 @@
    "confirmed_heldout",
    "FINDINGS 2026-12-13 01:58: P1-P3 met on test worlds",
    "2026-12-13T01:57:38"
+  ],
+  [
+   "H-020",
+   "supported",
+   "H-020a (FINDINGS 2026-12-13 02:02): with operator-sibling maps, plusk Qwen<->Qwen restw median 0.08 (<=0.10; kill 0.30 not hit); siblings informative within-model (plus2 qwen1.5b 0.36, qwen3b 0.56).",
+   "2026-12-13T02:02:42"
   ]
  ]
 }

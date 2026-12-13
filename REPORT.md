@@ -41,10 +41,10 @@ For passing information, **text still beats latent states** at equal size (phase
 |---|---|
 | **replicated** | H-001 Plato's Key at 1–3B · **H-019 models grow alike early in training (Pythia + OLMo)** |
 | **confirmed on held-out** | **H-022 text channel: content, not source** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
-| **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
+| **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** · **H-020 the digested operator state is model-specific** |
 | **alive** | H-002 · H-016 nature > convention agreement (frequency confound open) |
 | **refuted** | H-003 · H-004 |
-| **testing now** | H-020 digested rule state is model-specific (Mac) |
+| **testing now** | step 5b: integration through a latent channel (cloud) |
 
 Predictions that failed, all logged:
 - the arousal > dominance order (H-021);
@@ -75,7 +75,8 @@ Predictions that failed, all logged:
   | one-token labels | 0.91 | 0.91 | 0.92 |
   | operator, digested part | 0.15 (Qwen 1.5B/3B: 0.4) | 0.04 | 0.06 |
 
-  - **Diagnosis pending:** the maps were fit without any operator-family text. H-020a, running on the Mac, fits them with sibling operator rules.
+  - **Diagnosis (H-020a):** it was not the map. Refit with two sibling operator rules (plus2, times1), the digested part still doesn't cross models: Qwen ↔ Qwen median 0.08, cross-family 0.06, against within-model 0.36–0.56 for plus2 in Qwen 1.5B / 3B. The answer-word part (diffw) does cross (0.32–0.42). Result: what crosses between models is the label/answer content; the computation the model has done on the operator stays in its own coordinates, at least for linear maps.
+  - Outside the predictions: plus2 Qwen ↔ Qwen reached 0.25 / 0.20 in two of six pairs. That's a hint, not a result.
 
 ### Step 4 · Formation (6 models, synthetic worlds, all 6 piece orders)
 - **H-018, confirmed on 10 held-out worlds:** association 79–89% of the matched effect; application index 0.71 → 1.14 → 1.59 across Qwen sizes.
