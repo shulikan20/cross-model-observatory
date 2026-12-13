@@ -2473,3 +2473,13 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **R1 (key):** diff_out ×2 ≥ 0.5 and ≥ rand ×2 + 0.3.
   - **R2:** diff_out ×2 ≥ 0.4 for each recipient with ≥ 10 used twins.
 - **Kill:** R1 fails with R0 met.
+
+## 2026-12-13 22:34 UTC — H-038 RESULT (held-out test twins, one look): confirmed on held-out
+`experiments/p2_late_patch_h038.py` (committed before results), `runs/p2-late-patch-xf-test`, f 0.75, 89 used cross-family cells (Qwen-1.5B 49, SmolLM 24, OLMo 16).
+- own ×1 **0.98** (R0 met).
+- diff_out ×1 / ×2 **0.60 / 0.86** vs rand 0.04 / 0.13 (R1 met).
+- Per recipient ×2: Qwen 0.87, SmolLM 0.53, OLMo 1.13 (R2 met; SmolLM is the weakest).
+- other ×1 / ×2 0.74 / 0.95.
+- **H-038 confirmed on held-out twins** (same 3 models and rules; not replicated).
+- **Plain words:** the late rule component passes between three model families through a linear map trained only on other rules' differences, at 60–86% of a full switch. Random directions of the same size do almost nothing.
+- **Caveat (unchanged):** all three operator rules share the + k / − k contrast. So "a rule component shared across rules" and "a rule-specific state" cannot be separated with these stimuli. Rule-specific transfer would need twins that differ in other ways (e.g. + vs ×).
