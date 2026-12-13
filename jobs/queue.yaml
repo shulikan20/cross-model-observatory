@@ -134,3 +134,8 @@ jobs:
     deps: []
     done: runs/p2-stitch/B_qwen3b.json
     cmd: python3 -m experiments.p2_stitch --config configs/p2_stitch.yaml
+  - id: vision-g1
+    where: mac   # G1 exploratory, expectations FINDINGS 2026-12-13 05:37
+    deps: []
+    done: runs/p2-vision/results_explore.json
+    cmd: python3 -m experiments.p2_vision extract && python3 -m experiments.p2_vision analyse --split explore

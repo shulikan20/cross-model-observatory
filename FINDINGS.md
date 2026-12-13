@@ -1505,3 +1505,16 @@ Script `experiments/p2_stitch.py`, config `configs/p2_stitch.yaml`. Qwen 0.5B, 1
 - **S3 (H-020 extension).** Operator cross-model full stitch median ≤ 0.2 at f = 0.5 and 0.75. That would mean the digested operator state is not linearly mappable even when the whole sequence moves together. If it is ≥ 0.5, H-020's failure was about locality instead.
 - **S4 (depth control).** Operator cross-model full stitch at f = 0.25 ≥ 0.5. The map works where states are still token-like and B recomputes the operator itself. If this fails, S3 says nothing about digestion.
 - **S5.** Operator self rest ≥ 0.3 at f = 0.5 (as in H-020); cross rest ≤ 0.1.
+
+## 2026-12-13 05:37 UTC — G1 (vision ↔ language): design and expectations (exploratory; 60 explore classes)
+Script `experiments/p2_vision.py`, classes and split in `lab/data/vision.py` (D-024). CIFAR-100 test images, 50 per class.
+- Vision models: dinov2s and vit-sup have no text exposure; clip-vis was trained against text and is analysed separately; vit-rand is the floor.
+- LMs: qwen0.5b, qwen1.5b, qwen3b, smollm1.7b, olmo1b, and rand:qwen1.5b.
+- **Measure.** RSA of class RDMs. Primary: LM depth 0.5, with a 1000-permutation null. Secondary: max over LM layers, against a max-over-layers null.
+- **Scope.** CIFAR has no institutional concepts, so this covers only the "physical objects" half of the brief's G question. Natural versus artifact is tracked, but it is *not* the nature/convention variable.
+
+**Expectations:**
+- **V1.** dinov2s and vit-sup: mid-depth RSA with every trained LM > 0 at p < 0.01, and above vit-rand.
+- **V2.** clip-vis > dinov2s for ≥ 4 of 5 trained LMs.
+- **V3.** rand:qwen1.5b against every vision model: |RSA| < 0.1.
+- **V4 (open, no direction).** Natural versus artifact sub-RDM RSA.

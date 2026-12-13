@@ -1,0 +1,10 @@
+
+=== 2026-12-13T05:34:10+00:00 cloud start: python3 -m experiments.p2_stitch --config configs/p2_stitch.yaml
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3291.17it/s]
+05:34:15 [stitch] 96 pairs: {'operator/plusk': 12, 'operator/plus2': 12, 'operator/times1': 12, 'classify1/fly': 12, 'classify1/water': 12, 'classify1/metal': 12, 'classify1/eurocap': 12, 'classify1/euro': 12}
+05:34:31 [stitch] states qwen0.5b 18s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3564.85it/s]
+05:35:12 [stitch] states qwen1.5b 42s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 53/434 [00:00<00:00, 520.98it/s]Loading weights:  25%|██▌       | 110/434 [00:00<00:00, 545.65it/s]Loading weights:  38%|███▊      | 165/434 [00:00<00:00, 524.52it/s]Loading weights:  85%|████████▍ | 367/434 [00:00<00:00, 1096.77it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 1046.43it/s]
+05:37:32 [stitch] states qwen3b 139s
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3453.60it/s]

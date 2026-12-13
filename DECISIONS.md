@@ -148,3 +148,11 @@ The user asked for a scope between minimal and full, on cloud + Mac, with a clou
 - New words in balanced categories (6 × 10 per basis), chosen by category before any states were computed.
 - Emotion words are excluded: they were the highest-agreeing group in the bank, and their nature tag is debatable (H-021 studies them separately).
 - Frequency could not be fully matched with whole categories (Zipf 4.20 against 4.47). It enters as a pre-specified covariate rather than by trimming items after the fact.
+
+## D-024 — Vision stimuli (2026-12-13)
+- **Images.** CIFAR-100 (HF uoft-cs/cifar100), downloaded to data/external (git-ignored, not redistributed). The first 50 test images per class are used.
+- **Why CIFAR.** It is ungated and small, and its 100 nameable classes have superclasses. ImageNet needs an account.
+- **Limits.** 32 × 32 images are upscaled to 224. There are no institutional concepts (flags, banknotes); the brief's institutional part needs other stimuli.
+- **Class split.** Seeded, per superclass: 3 classes explore, 2 held out (60 / 40).
+- **Ambiguous class words renamed** for the language side: ray → stingray, plain → grassland.
+- **CLIP** saw text, so it is analysed separately from DINOv2 and the supervised ViT, as the brief asks.
