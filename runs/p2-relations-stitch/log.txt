@@ -361,3 +361,11 @@
 23:51:37 [g4] qwen3b pair pig|key done
 23:52:44 [g4] qwen3b pair pig|snail done
 23:53:54 [g4] qwen3b pair pig|teddy bear done
+23:54:52 [g4] qwen3b pair snail|book done
+23:55:49 [g4] qwen3b pair sock|dog done
+23:56:48 [g4] qwen3b pair teddy bear|banana done
+23:57:47 [g4] qwen3b pair teddy bear|grapes done
+23:58:44 [g4] qwen3b pair tomato|hammer done
+23:59:33 [g4] qwen3b pair tomato|sock done
+23:59:33 [g4] qwen3b done: oracle 0.98 text 0.99 dinov2s|mean@1 0.85 vit-sup|mean@1 0.78 clip-vis|mean@1 0.85 vit-rand|mean@1 0.62 pixels-rgb@1 0.59 randdir@1 0.51
+23:59:33 [g4] done
