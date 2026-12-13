@@ -19,3 +19,9 @@
 04:20:13 [transplant] qwen1.5b 50/150 classify1/water gap 1.99
 04:21:37 [transplant] qwen1.5b 110/150 operator/plus2 gap 4.53
 04:24:06 [transplant] qwen1.5b 120/150 operator/plus2 gap 4.03
+04:28:20 [transplant] qwen1.5b 140/150 operator/times1 gap 4.73
+04:30:05 [transplant] recipient qwen1.5b done in 1403s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 5923.31it/s]
+04:31:03 [transplant] qwen3b 0/150 operator/plusk gap 6.29
+04:35:54 [transplant] qwen3b 10/150 operator/plusk gap 10.46
+04:41:25 [transplant] qwen3b 20/150 classify1/fly gap 2.65
