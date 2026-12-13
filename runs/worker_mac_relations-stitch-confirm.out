@@ -153,3 +153,85 @@
 23:31:43 [g4] qwen3b pair dog|grapes done
 23:32:33 [g4] qwen3b pair dog|hammer done
 23:33:42 [g4] qwen3b pair dog|snail done
+23:34:53 [g4] qwen3b pair dog|tomato done
+23:35:56 [g4] qwen3b pair grapes|hammer done
+23:36:56 [g4] qwen3b pair grapes|pig done
+23:38:11 [g4] qwen3b pair grapes|teddy bear done
+23:39:08 [g4] qwen3b pair guitar|hammer done
+23:40:19 [g4] qwen3b pair guitar|snail done
+23:41:11 [g4] qwen3b pair guitar|tomato done
+23:42:00 [g4] qwen3b pair hammer|banana done
+23:42:49 [g4] qwen3b pair hammer|book done
+23:43:38 [g4] qwen3b pair hammer|pig done
+23:44:28 [g4] qwen3b pair hammer|sock done
+23:45:33 [g4] qwen3b pair hammer|tomato done
+23:46:28 [g4] qwen3b pair key|guitar done
+23:47:30 [g4] qwen3b pair key|hammer done
+23:48:35 [g4] qwen3b pair key|sock done
+23:49:48 [g4] qwen3b pair key|teddy bear done
+23:50:44 [g4] qwen3b pair pig|dog done
+23:51:37 [g4] qwen3b pair pig|key done
+23:52:44 [g4] qwen3b pair pig|snail done
+23:53:54 [g4] qwen3b pair pig|teddy bear done
+23:54:52 [g4] qwen3b pair snail|book done
+23:55:49 [g4] qwen3b pair sock|dog done
+23:56:48 [g4] qwen3b pair teddy bear|banana done
+23:57:47 [g4] qwen3b pair teddy bear|grapes done
+23:58:44 [g4] qwen3b pair tomato|hammer done
+23:59:33 [g4] qwen3b pair tomato|sock done
+23:59:33 [g4] qwen3b done: oracle 0.98 text 0.99 dinov2s|mean@1 0.85 vit-sup|mean@1 0.78 clip-vis|mean@1 0.85 vit-rand|mean@1 0.62 pixels-rgb@1 0.59 randdir@1 0.51
+23:59:33 [g4] done
+qwen1.5b    layer 14 (f 0.5) oracle-fit 0.93 oracle-test 0.94 text 1.00
+    dinov2s|mean   a1: cross 0.84 ant 0.50 cont 0.76 dmg -0.14  a3: cross 0.86 ant 0.51 cont 0.79 dmg -0.15
+    vit-sup|mean   a1: cross 0.77 ant 0.49 cont 0.70 dmg -0.13  a3: cross 0.77 ant 0.54 cont 0.68 dmg -0.11
+    clip-vis|mean  a1: cross 0.84 ant 0.57 cont 0.76 dmg -0.15  a3: cross 0.85 ant 0.52 cont 0.84 dmg -0.15
+    vit-rand|mean  a1: cross 0.61 ant 0.42 cont 0.53 dmg -0.12  a3: cross 0.61 ant 0.53 cont 0.49 dmg -0.12
+    pixels-rgb     a1: cross 0.60 ant 0.47 cont 0.49 dmg -0.11  a3: cross 0.61 ant 0.46 cont 0.46 dmg -0.03
+    randdir        a1: cross 0.50 ant 0.53 cont 0.46 dmg -0.11  a3: cross 0.53 ant 0.52 cont 0.44 dmg -0.07
+smollm1.7b  layer 12 (f 0.5) oracle-fit 0.99 oracle-test 0.99 text 1.00
+    dinov2s|mean   a1: cross 0.81 ant 0.53 cont 0.78 dmg -0.19  a3: cross 0.84 ant 0.52 cont 0.89 dmg -0.19
+    vit-sup|mean   a1: cross 0.75 ant 0.50 cont 0.75 dmg -0.18  a3: cross 0.77 ant 0.51 cont 0.71 dmg -0.14
+    clip-vis|mean  a1: cross 0.83 ant 0.47 cont 0.81 dmg -0.19  a3: cross 0.86 ant 0.44 cont 0.86 dmg -0.18
+    vit-rand|mean  a1: cross 0.58 ant 0.52 cont 0.45 dmg -0.16  a3: cross 0.60 ant 0.53 cont 0.57 dmg -0.14
+    pixels-rgb     a1: cross 0.60 ant 0.59 cont 0.57 dmg -0.15  a3: cross 0.58 ant 0.56 cont 0.57 dmg -0.07
+    randdir        a1: cross 0.50 ant 0.49 cont 0.54 dmg -0.15  a3: cross 0.52 ant 0.44 cont 0.59 dmg -0.11
+olmo1b      layer 8 (f 0.5) oracle-fit 1.00 oracle-test 0.99 text 1.00
+    dinov2s|mean   a1: cross 0.85 ant 0.55 cont 0.79 dmg -0.19  a3: cross 0.84 ant 0.56 cont 0.76 dmg -0.20
+    vit-sup|mean   a1: cross 0.81 ant 0.42 cont 0.82 dmg -0.18  a3: cross 0.78 ant 0.42 cont 0.76 dmg -0.15
+    clip-vis|mean  a1: cross 0.90 ant 0.48 cont 0.95 dmg -0.20  a3: cross 0.88 ant 0.46 cont 0.89 dmg -0.21
+    vit-rand|mean  a1: cross 0.62 ant 0.49 cont 0.45 dmg -0.14  a3: cross 0.63 ant 0.42 cont 0.44 dmg -0.12
+    pixels-rgb     a1: cross 0.58 ant 0.47 cont 0.44 dmg -0.14  a3: cross 0.57 ant 0.43 cont 0.42 dmg -0.06
+    randdir        a1: cross 0.48 ant 0.54 cont 0.49 dmg -0.14  a3: cross 0.48 ant 0.49 cont 0.46 dmg -0.06
+qwen3b      layer 18 (f 0.5) oracle-fit 0.98 oracle-test 0.98 text 0.99
+    dinov2s|mean   a1: cross 0.85 ant 0.54 cont 0.79 dmg -0.18  a3: cross 0.85 ant 0.49 cont 0.75 dmg -0.20
+    vit-sup|mean   a1: cross 0.78 ant 0.51 cont 0.66 dmg -0.16  a3: cross 0.79 ant 0.50 cont 0.62 dmg -0.16
+    clip-vis|mean  a1: cross 0.85 ant 0.44 cont 0.75 dmg -0.18  a3: cross 0.88 ant 0.49 cont 0.81 dmg -0.20
+    vit-rand|mean  a1: cross 0.62 ant 0.55 cont 0.49 dmg -0.14  a3: cross 0.65 ant 0.49 cont 0.55 dmg -0.14
+    pixels-rgb     a1: cross 0.59 ant 0.45 cont 0.55 dmg -0.14  a3: cross 0.61 ant 0.49 cont 0.56 dmg -0.10
+    randdir        a1: cross 0.51 ant 0.47 cont 0.53 dmg -0.13  a3: cross 0.53 ant 0.52 cont 0.56 dmg -0.10
+{
+ "split": "confirm",
+ "P0": true,
+ "image_cross": 0.8123697916666667,
+ "floors": {
+  "vit-rand|mean": 0.6229166666666667,
+  "pixels-rgb": 0.59296875,
+  "randdir": 0.51484375
+ },
+ "clip_cross": 0.8669270833333333,
+ "P1": true,
+ "image_contact": 0.7453125,
+ "P2": true,
+ "image_antonym": 0.5054687499999999,
+ "P3": true,
+ "P4": true,
+ "damage_max": -0.10856872797012329,
+ "alpha": {
+  "dinov2s|mean": "3.0",
+  "vit-sup|mean": "3.0",
+  "vit-rand|mean": "3.0",
+  "pixels-rgb": "1.0",
+  "randdir": "3.0",
+  "clip-vis|mean": "3.0"
+ }
+}
