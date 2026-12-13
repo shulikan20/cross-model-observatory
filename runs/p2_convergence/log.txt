@@ -1,0 +1,21 @@
+20:04:43 [conv] models 18; missing []
+00:37:20 [conv] models 18; missing []
+00:38:00 [conv] core rows 289 (dropped 0)
+00:38:02 [conv] pythia160m@step0: xfam=0.326 xfam_best=0.362 lang=0.039 sense=-0.002
+00:38:03 [conv] pythia160m@step64: xfam=0.258 xfam_best=0.363 lang=0.043 sense=-0.003
+00:38:05 [conv] pythia160m@step512: xfam=0.669 xfam_best=0.669 lang=0.052 sense=0.145
+00:38:07 [conv] pythia160m@step2000: xfam=0.808 xfam_best=0.818 lang=0.134 sense=0.248
+00:38:08 [conv] pythia160m@step8000: xfam=0.850 xfam_best=0.852 lang=0.220 sense=0.368
+00:38:10 [conv] pythia160m@step32000: xfam=0.868 xfam_best=0.870 lang=0.276 sense=0.426
+00:38:12 [conv] pythia160m@step143000: xfam=0.870 xfam_best=0.878 lang=0.341 sense=0.409
+00:38:16 [conv] pythia410m@step0: xfam=0.331 xfam_best=0.379 lang=0.060 sense=-0.002
+00:38:20 [conv] pythia410m@step64: xfam=0.260 xfam_best=0.379 lang=0.043 sense=-0.002
+00:38:24 [conv] pythia410m@step512: xfam=0.625 xfam_best=0.630 lang=0.060 sense=0.097
+00:38:28 [conv] pythia410m@step2000: xfam=0.787 xfam_best=0.815 lang=0.099 sense=0.272
+00:38:31 [conv] pythia410m@step8000: xfam=0.861 xfam_best=0.861 lang=0.224 sense=0.390
+00:38:35 [conv] pythia410m@step32000: xfam=0.887 xfam_best=0.890 lang=0.487 sense=0.437
+00:38:39 [conv] pythia410m@step143000: xfam=0.902 xfam_best=0.905 lang=0.625 sense=0.502
+00:38:43 [conv] rand:pythia410m: xfam=0.329 xfam_best=0.384 lang=0.052 sense=-0.003
+00:38:43 [conv] xsize: {'0': 0.534617867457091, '64': 0.31873445762868313, '512': 0.7533600685826436, '2000': 0.9007097506549618, '8000': 0.9271458775202438, '32000': 0.9257776187724114, '143000': 0.9179780994554073}
+00:38:43 [conv] trends: {"pythia160m|xfam": 0.9642857142857145, "pythia160m|xfam_best": 1.0, "pythia160m|lang": 1.0, "pythia160m|sense": 0.9285714285714288, "pythia410m|xfam": 0.9642857142857145, "pythia410m|xfam_best": 1.0, "pythia410m|lang": 0.9369749612033814, "pythia410m|sense": 0.9642857142857145, "xsize": 0.8214285714285715}
+00:38:43 [conv] done

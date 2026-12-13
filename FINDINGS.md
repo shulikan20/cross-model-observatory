@@ -995,3 +995,34 @@ Scorer `experiments/p2_structure_score.py` → `score.json`. It applies the pre-
 - **C5** (within-family "Anna Karenina" at the end of training): xfam(410M final) > xfam(160M final).
 - **Kill:** Spearman(step, xfam) < 0.5 in either size, or xfam(143k) − xfam(0) < 0.1 in either size.
 - **Exploratory:** whether alignment rises monotonically or peaks before the end of training, and whether that happens at different times for the geometric (xfam) and functional-ish (lang, sense) measures.
+
+## 2026-12-13 00:45 UTC — H-019 RESULT (confirmatory; run once) scored against the 2026-12-12 20:00 pre-registration
+Run `runs/p2_convergence/`.
+- The extraction ran 20:01–20:04 UTC. The cloud worker then died while the analysis was claimed (container restart; no error in the log). I re-ran the analysis by hand at 00:37 with the code unchanged.
+
+| step | 0 | 64 | 512 | 2k | 8k | 32k | 143k |
+|---|---|---|---|---|---|---|---|
+| 160M xfam | 0.33 | 0.26 | 0.67 | 0.81 | 0.85 | 0.87 | 0.87 |
+| 410M xfam | 0.33 | 0.26 | 0.63 | 0.79 | 0.86 | 0.89 | 0.90 |
+| 160M vs 410M (xsize) | 0.53 | 0.32 | 0.75 | 0.90 | 0.93 | 0.93 | 0.92 |
+| 410M translation (de/fr) | 0.06 | 0.04 | 0.06 | 0.10 | 0.22 | 0.49 | 0.63 |
+| 410M sense margin | 0.00 | 0.00 | 0.10 | 0.27 | 0.39 | 0.44 | 0.50 |
+
+Random-init floor (rand:pythia410m): xfam 0.33.
+
+- **C1 met:** Spearman(step, xfam) = 0.96 in both sizes; gain +0.54 (160M) and +0.57 (410M).
+- **C2 met:** step 0 is 0.326 / 0.331 vs the floor's 0.329.
+- **C3 met, narrowly:** Spearman 0.82 against the 0.8 threshold.
+- **C4 met:** sense reaches half its final value at step 2k in both sizes; translation only at 8k (160M) and 32k (410M).
+- **C5 met:** 0.902 > 0.870.
+- **Kill not met. H-019 → confirmed on held-out.**
+  - Scope: one model family (Pythia, one dataset), compared against three other families. Not replicated on another checkpoint series (OLMo would be the next one).
+
+**Unpredicted observations:**
+- **Early dip.** At step 64, alignment falls *below* initialisation (0.26 vs 0.33; xsize 0.32 vs 0.53). Early training first destroys the structure the random network inherits from token identity, then builds shared structure.
+- **Geometry converges early; function keeps developing.**
+  - Cross-family CKA is at 95% of its final value by step 8k, about 6% of training.
+  - Same-size cross-model alignment even dips slightly after 8k (0.93 → 0.92).
+  - Translation retrieval in 410M keeps rising to the end (0.22 → 0.63).
+  - Hypothesis: geometric similarity saturates on coarse semantic structure, while finer functional abilities (cross-lingual identity) keep forming without changing the CKA picture.
+- **Caveat on CKA.** The init / random floor is already 0.33, because linear CKA on 289 rows sees token-identity structure. Gains should be read relative to that floor.
