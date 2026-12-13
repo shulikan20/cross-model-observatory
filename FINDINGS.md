@@ -1980,3 +1980,24 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - **R3 (F, the key test):** LORO v2l mean accuracy, image-only × trained LMs, ≥ 0.25. That is above pixels by ≥ 0.05 and above the rand-LM target by ≥ 0.1.
   - **Kill for H-032** ("image-only vision and LMs share relational organisation that generalises to unseen combinations"): R3 fails on the confirm pairs.
   - **Two-sided:** CLIP vs image-only; which relation kinds (spatial / support / size) transfer.
+
+## 2026-12-13 15:35 UTC — Expectations: competition v2, separating signal strength, compatibility, interference and opposition (exploratory, val)
+- **Design:** `configs/p2_compete_v2.yaml` (D-026). B reads the clean rule. On all rule positions R:
+  - **rep_conf:** B's states replaced by A's *conflicting* state.
+  - **rep_comp:** B's states replaced by A's *agreeing* (compatible) state.
+  - **add_conf:** B_c plus A's mapped conflicting difference.
+  - **add_proj:** B_c plus *B's own* conflicting difference, scaled per position to the foreign difference's projection on it (the matched on-direction signal).
+  - **add_orth:** B_c plus the foreign difference with that projection removed.
+  - **rnd:** B_c plus a random direction of the foreign difference's norm.
+  - Damage index dm for each.
+- **On "held-out cases."** The injected rule-position states precede the query, so they don't depend on it. Each injection is scored on the 8 different queries (operands) of its rule. Rule transfer is therefore measured on instances the state was never computed with.
+  - The effective n is rules × donors × recipients, not pairs; summaries cluster by rule.
+- **Predictions (operator, cross-model):**
+  - **V1 (compatibility).** rep_comp E ≥ 0.85: an agreeing foreign state barely disturbs B. If it fails, foreign states interfere just by being foreign.
+  - **V2 (strength, not opposition).** |add_conf − add_proj| ≤ 0.15: the foreign signal acts like its aligned component.
+  - **V3.** add_orth |E − 1| ≤ 0.15: the orthogonal part is inert.
+  - **Reading the outcomes:**
+    - **Opposition** = add_conf − add_proj ≥ 0.15 *and* add_orth ≥ 1.1 (the orthogonal part pushes B toward its own rule).
+    - add_conf < add_proj − 0.15 = the orthogonal part also carries the conflicting rule (a shared but differently aligned code).
+    - "Ineffective" = add_conf, add_proj and rnd all ≥ 0.85.
+- **classify1:** reported, but projection over R is dominated by uninformative rest positions (noted earlier). The read-out there is rep_conf and rep_comp.

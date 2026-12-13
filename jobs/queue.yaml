@@ -219,3 +219,8 @@ jobs:
     deps: [relations-vision]
     done: runs/p2-relations/lm_done.txt
     cmd: python3 -m experiments.p2_relations extract-lm && date > runs/p2-relations/lm_done.txt
+  - id: compete-v2
+    where: mac   # Block B v2 (D-026 controls), expectations FINDINGS 2026-12-13
+    deps: [relations-lm]
+    done: runs/p2-compete-v2/B_qwen3b.json
+    cmd: python3 -m experiments.p2_compete --config configs/p2_compete_v2.yaml
