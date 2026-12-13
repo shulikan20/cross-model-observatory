@@ -16,3 +16,4 @@
 04:31:03 [transplant] qwen3b 0/150 operator/plusk gap 6.29
 04:35:54 [transplant] qwen3b 10/150 operator/plusk gap 10.46
 04:41:25 [transplant] qwen3b 20/150 classify1/fly gap 2.65
+04:56:01 [transplant] qwen3b 60/150 classify1/metal gap 1.34
