@@ -2075,3 +2075,27 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - What remains is an Observation about the LMs, not the vision side: trained LMs' spatial-word geometry lines up with actual image layout better than a random LM's (pixels→LM 2v2 0.87–0.92 vs 0.83; LM→pixels LORO 0.35–0.43 vs 0.18).
 - **Decision:** H-032 → **dropped** as untestable with these stimuli. It is NOT refuted, and the kill test on the confirm pairs is not run: with this design it could only "kill" via a known measurement artefact. The confirm objects stay unused for a redesign.
   - Redesign needed: relations whose pixel layout varies within relation, e.g. large position/scale/background jitter so a pixel probe fails; support and containment in photos; physical or causal configurations. The criterion must include beating pixels and a random encoder at the *functional* level.
+
+## 2026-12-13 17:01 UTC — Competition v2 OBSERVATION (exploratory, val; 3 Qwen recipients) scored against the 15:35 expectations
+`python3 experiments/p2_compete_v2_score.py runs/p2-compete-v2`. Medians; CIs bootstrap over rule-pair clusters; additive cells with damage dm > 1 nat excluded (0–17%). E = 1: B keeps its own rule; 0: B fully switched.
+
+| operator, cross | rep_conf | rep_comp | add_conf | add_proj | add_orth | rnd | conf − proj (paired) |
+|---|---|---|---|---|---|---|---|
+| f 0.25 | 0.16 | 0.98 | 0.30 | 0.89 | 0.98 | 0.99 | −0.56 [−0.64, −0.24] |
+| f 0.5 | 0.25 | 0.85 | 0.60 | 0.87 | 0.92 | 0.96 | −0.25 [−0.30, −0.22] |
+
+- **V1 (compatibility)**
+  - **f 0.25: met** (0.98). An agreeing foreign state barely disturbs B: foreignness alone doesn't interfere.
+  - **f 0.5: missed by 0.001** (0.849). There is mild interference at mid depth.
+- **V2 not met, in the "more effective" direction.** The foreign conflicting difference moves B much more than B's *own* conflicting direction scaled to the foreign signal's projection on it (0.30 vs 0.89 at f 0.25).
+- **V3 met.** The orthogonal remainder alone is inert (0.98, 0.92). It does *not* push B back toward its own rule.
+- **Pre-registered readings:**
+  - Opposition: **no** at either depth.
+  - Ineffective: **no**.
+  - "Orthogonal part carries the rule": flagged by the rule (conf < proj − 0.15). But since the orthogonal part *alone* does nothing, the honest description is that the effect is **super-additive**: projection alone changes B by 0.11, the remainder alone by 0.02, both together by 0.70.
+  - Hypotheses for that, untested:
+    - (a) B's rule code is not a single direction per position, so its own difference vector underestimates the relevant subspace;
+    - (b) a threshold nonlinearity: the projection alone is too small to cross it.
+  - A dose–response on add_proj (scale ×2, ×4 with damage tracking) would separate (a) from (b).
+- **classify1 (labels):** rep_conf −0.10/−0.15 (complete switch), rep_comp 0.89/1.01, add_conf ≈ add_proj (paired difference −0.05 [−0.25, 0.07] and +0.01), add_orth inert. For one-token labels, the foreign signal acts exactly like its aligned component.
+- **Overall (D-026 terms):** across both rule types, no measured condition shows a recipient *actively opposing* a conflicting foreign state. Incomplete takeover is explained by weaker or misaligned signals, plus mild interference from foreign states at mid depth. "Resistance" in the sense of the user's theory is not supported by any experiment so far. That is a negative for this operationalisation, not a refutation of the idea.
