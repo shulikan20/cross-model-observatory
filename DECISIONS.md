@@ -206,3 +206,9 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
 - Task: formation worlds split so A holds the relation and B holds the rule. Only the combination determines the property, and each half alone is at chance by construction (b_alone exactly; a_alone via twin cancellation).
 - Order: C1 plain channels (text, text-first, structured, A-written summary) → C2 latent channel (A's R-sentence states mapped into B in place of a placeholder R, replacement patch as in H-031) → C3 rounds / persistence (does B keep using A's information once the channel text is removed) and loss (does B's own rule survive).
 - Reason: the user asked for a fair comparison with text and structured channels before any claim about latent integration. Emergence requires beating simple combination, which text already is.
+
+## D-029 (2026-12-13) — G3b: redesigned relational scenes
+- G3's scenes put two icons on a blank canvas at fixed places, so the relation's layout type was a linear pixel feature (pixels decoded it at 0.49 of 8, matched trained encoders at every level). Role binding transferred for no encoder.
+- G3b keeps objects, pairs, splits and sentences, and randomises scale, absolute position, gap and background, adding a distractor. A pixel check before any model confirmed that pixels lose the layout type (0.18 / 0.40 vs chance 0.125 / 0.25).
+- Primary functional measure: leave-two-relations-out 2v2, chance exactly 0.5, centred per fold on the kept relations. LORO retrieval is retired: its chance level is not 1/8 under a linear map.
+- The confirm pairs were never analysed in G3, so they remain valid held-out material for H-033.

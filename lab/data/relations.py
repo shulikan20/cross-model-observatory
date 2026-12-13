@@ -143,3 +143,80 @@ def render(s, seed=0, W=224):
         cy = 150 + jy
         paste(a, cx - 52, cy); paste(b, cx + 52, cy)
     return bg.convert("RGB")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# G3b (FINDINGS 2026-12-13 G3 diagnosis): scenes where the LAYOUT TYPE is not pixel-linear. Same objects, pairs,
+# relations and sentences as v1 (stimuli()), but each render draws a random global scale, a random absolute
+# position for the pair, a random relation geometry within a range, a smooth random-colour background, and one
+# distractor icon (another object of the same split, not in the pair) placed away from the pair.
+# ---------------------------------------------------------------------------------------------------------------
+def _background(rng, W):
+    from PIL import Image
+    g = rng.normal(size=(4, 4, 3))                      # low-frequency colour field, upsampled
+    im = Image.fromarray(((g - g.min()) / (np.ptp(g) + 1e-9) * 90 + 140).astype(np.uint8), "RGB")
+    return im.resize((W, W), Image.BICUBIC).convert("RGBA")
+
+
+def render_v2(s, seed=0, W=224, distractors=None):
+    """Render one G3b scene, deterministic in (s['id'], seed). distractors: names usable as the distractor."""
+    from PIL import ImageDraw
+    rng = np.random.default_rng(seed * 100019 + s["id"] + 7)
+    bg = _background(rng, W)
+    sc = float(rng.uniform(0.55, 1.0))                  # global scale
+    r = s["rel"]
+    boxes = []
+
+    def paste(im, x0, y0):
+        bg.paste(im, (int(x0), int(y0)), im); boxes.append((x0, y0, x0 + im.width, y0 + im.height))
+    if r in ("inside", "beside"):
+        X = _icon(s["x"], max(16, int(56 * sc)))
+        jw, jh = int(92 * sc), int(104 * sc)
+        gapb = int(rng.uniform(8, 20) * sc)
+        totw = jw + (0 if r == "inside" else X.width + gapb)
+        ox = float(rng.uniform(4, W - totw - 4)); jb = float(rng.uniform(jh + 4, W - 4))
+        side = 1 if rng.random() < 0.5 else -1
+        jx0 = ox if (r == "inside" or side < 0) else ox + X.width + gapb
+        if r == "inside":
+            paste(X, jx0 + (jw - X.width) / 2 + rng.uniform(-0.1, 0.1) * jw, jb - 6 * sc - X.height)
+        else:
+            xx = jx0 + jw + gapb if side < 0 else ox
+            paste(X, xx, jb - X.height)
+        d = ImageDraw.Draw(bg); col = tuple(int(c) for c in rng.integers(40, 120, 3)) + (255,)
+        lw = max(2, int(4 * sc))
+        d.line([(jx0, jb - jh), (jx0, jb), (jx0 + jw, jb), (jx0 + jw, jb - jh)], fill=col, width=lw)
+        boxes.append((jx0, jb - jh, jx0 + jw, jb))
+    elif r in ("bigger", "smaller"):
+        big, small = (s["x"], s["y"]) if r == "bigger" else (s["y"], s["x"])
+        B = _icon(big, max(24, int(104 * sc))); Sm = _icon(small, max(12, int(104 * sc / rng.uniform(2.0, 2.6))))
+        gap = rng.uniform(6, 30) * sc
+        tw = B.width + gap + Sm.width
+        ox = float(rng.uniform(4, W - tw - 4)); gy = float(rng.uniform(B.height + 4, W - 4))
+        first, second = (B, Sm) if rng.random() < 0.5 else (Sm, B)
+        paste(first, ox, gy - first.height); paste(second, ox + first.width + gap, gy - second.height)
+    else:
+        X, Y = _icon(s["x"], max(16, int(64 * sc))), _icon(s["y"], max(16, int(64 * sc)))
+        if r in ("above", "below", "on", "under"):
+            top, bot = (X, Y) if r in ("above", "on") else (Y, X)
+            gap = rng.uniform(18, 50) * sc if r in ("above", "below") else -2
+            th = top.height + gap + bot.height
+            ox = float(rng.uniform(4 + 16, W - max(top.width, bot.width) - 4 - 16)); oy = float(rng.uniform(4, W - th - 4))
+            dx = rng.uniform(-14, 14) * sc if r in ("above", "below") else (bot.width - top.width) / 2 * 0 + rng.uniform(-4, 4) * sc
+            paste(bot, ox, oy + top.height + gap)
+            paste(top, ox + (bot.width - top.width) / 2 + dx, oy)
+        else:
+            a, b = (X, Y) if r == "left" else (Y, X)
+            gap = rng.uniform(18, 50) * sc
+            tw = a.width + gap + b.width
+            ox = float(rng.uniform(4, W - tw - 4)); oy = float(rng.uniform(4 + 10, W - max(a.height, b.height) - 4 - 10))
+            dy = rng.uniform(-10, 10) * sc
+            paste(a, ox, oy); paste(b, ox + a.width + gap, oy + dy)
+    if distractors:
+        names = [n for n in distractors if n not in (s["x"], s["y"])]
+        D = _icon(names[int(rng.integers(len(names)))], max(16, int(56 * float(rng.uniform(0.55, 1.0)))))
+        x0 = min(b[0] for b in boxes); y0 = min(b[1] for b in boxes); x1 = max(b[2] for b in boxes); y1 = max(b[3] for b in boxes)
+        for _ in range(200):                             # place away from the pair (>= 10 px), else skip
+            px, py = float(rng.uniform(0, W - D.width)), float(rng.uniform(0, W - D.height))
+            if px + D.width + 10 < x0 or px > x1 + 10 or py + D.height + 10 < y0 or py > y1 + 10:
+                bg.paste(D, (int(px), int(py)), D); break
+    return bg.convert("RGB")

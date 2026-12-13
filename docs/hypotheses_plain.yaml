@@ -206,3 +206,10 @@ H-032:
     than raw pixels on every measure, and a random vision network came close. The scenes (two
     icons on a blank canvas) make the relation a matter of pixel layout. Not refuted; needs
     a redesign.'
+H-033:
+  plain: With scenes where object positions, sizes and backgrounds vary (so raw pixels no longer
+    give the answer), vision models that never read text still organise kinds of spatial relation
+    (a gap above, resting on top, side by side, bigger) the way language models do, for unseen
+    objects.
+  evidence: Pre-registered; running on the Mac. A pixel check confirmed the new scenes defeat
+    a pixel-level reader.

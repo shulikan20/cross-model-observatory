@@ -2122,3 +2122,24 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - *Role binding* — that "the cat is above the dog" differs from "the dog is above the cat" — does not transfer for any encoder. The LMs encode it trivially (the relation word differs).
   - Note: a within-vision antonym probe on unseen objects is ill-posed: the two images differ only by which unseen icon is on top, and nothing tells a linear probe which icon is "X". So that null says nothing about vision. The cross-modal antonym 2v2 is well-posed: it asks whether "object-at-top" and "sentence subject" are linearly bound in compatible ways. It is ~0.5 everywhere.
 - **Consequence for the redesign (G3b):** to test anything beyond pixels, the layout type itself must stop being pixel-linear. Use random absolute position, scale and background, and a distractor object. The criteria must require beating pixels *and* a random encoder at the functional level. Role binding should be kept as a separate test.
+
+## 2026-12-13 17:12 UTC — Expectations: G3b, relations whose layout type is not pixel-linear (H-033; explore pairs, then confirm pairs with one look)
+- **Stimuli** (`relations.render_v2`, D-029):
+  - same objects, pairs, relations and sentences as G3;
+  - each scene: random global scale (0.55–1.0), random absolute position, random gap/offset within each relation's range, a smooth random-colour background, one distractor icon from the same split;
+  - 4 jitters.
+- **Stimulus check before any model** (explore pairs, logistic probes on unseen objects):
+  - pixels 8-way 0.15 per scene / 0.18 pair-centred (G3 was 0.49);
+  - layout type 4-way 0.29 / 0.40 (chance 0.25).
+  - Pixels no longer carry the layout type linearly, so they are now a meaningful floor.
+- **Measures** (`--v2`):
+  - **S:** layout-type 4-way probe; contact-vs-gap probe (above vs on, below vs under).
+  - **F:** leave-two-relations-out 2v2 (chance 0.5, kept-relation centring), split into cross-type pairs, antonym pairs (role binding) and contact pairs.
+  - The G and LORO measures are kept for continuity only (LORO is known to be biased).
+- **Floors:** pixels (grayscale and RGB 32×32), vit-rand, and rand:qwen1.5b as the LM target. CLIP is reported separately.
+- **Predictions (image-only = dinov2s, vit-sup; mean over CLS/mean tokens and the 4 trained LMs):**
+  - **B1 (S):** layout-type probe ≥ max(pixels, pixels-rgb) + 0.15, and ≥ vit-rand + 0.1.
+  - **B2 (F, key):** cross-type 2v2 vision→LM ≥ 0.75, ≥ best pixel floor + 0.10, ≥ vit-rand + 0.10. Trained-LM targets ≥ rand-LM target + 0.10.
+  - **B3 (contact, F):** contact pairs 2v2 vision→LM ≥ 0.70 and ≥ best pixel floor + 0.10.
+  - **B4 (role binding):** antonym 2v2 ≤ 0.60 for every source (expected null; a positive would be the surprise).
+- **H-033:** "image-only vision encoders and language models share relational organisation (layout types: vertical-gap, contact, horizontal, size) beyond what pixel layout gives, generalising to unseen objects". **Kill:** B2 fails on the confirm pairs.

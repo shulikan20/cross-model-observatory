@@ -21,6 +21,12 @@ Levels (D-026)
     python3 -m experiments.p2_relations extract-vision   # Mac
     python3 -m experiments.p2_relations extract-lm
     python3 -m experiments.p2_relations analyse --split explore
+
+G3b (--v2; FINDINGS 2026-12-13 G3b expectations): scenes from relations.render_v2 (random position, scale,
+background, one distractor), 4 jitters, cache/relations_v2. LM features are re-used from the v1 cache (same
+sentences; looked up by pair, relation and jitter mod 2). Adds the leave-two-relations-out 2v2 test (kept-relation
+centring, chance 0.5) split into cross-type and antonym relation pairs, a layout-type probe (4-way) and a
+contact-vs-gap probe (above/on, below/under) on unseen-object pairs.
 """
 from __future__ import annotations
 
@@ -31,7 +37,9 @@ import numpy as np
 import torch
 from scipy.stats import rankdata, spearmanr
 
-from lab.data.relations import JAR_RELS, PAIR_RELS, render, stimuli
+import itertools
+
+from lab.data.relations import JAR_RELS, PAIR_RELS, object_split, render, render_v2, stimuli
 from lab.extract import extract, load_cache
 from lab.runs import Logger, dump
 
@@ -41,6 +49,7 @@ WCACHE = os.path.join(ROOT, "cache", "relations_words_v1")
 VISION = {"dinov2s": "facebook/dinov2-small", "vit-sup": "google/vit-base-patch16-224",
           "clip-vis": "openai/clip-vit-base-patch32", "vit-rand": "google/vit-base-patch16-224"}
 LMS = ["qwen1.5b", "qwen3b", "smollm1.7b", "olmo1b", "rand:qwen1.5b"]
+V2 = False
 
 
 @torch.no_grad()
@@ -125,15 +134,41 @@ def load_feats(S, log):
         for tok in ("cls", "mean"):
             F[f"{v}|{tok}"] = z[tok].astype(np.float64)
     F["pixels"] = np.load(os.path.join(VCACHE, "pixels.npz"))["x"].astype(np.float64)
+    if os.path.exists(os.path.join(VCACHE, "pixels_rgb.npz")):
+        F["pixels-rgb"] = np.load(os.path.join(VCACHE, "pixels_rgb.npz"))["x"].astype(np.float64)
+    S1 = stimuli()  # the LM cache follows v1's scene order (2 jitters); v2 scenes map onto it by jitter mod 2
+    idx1 = {(s["split"], s["pair"], s["rel"], s["jitter"]): k for k, s in enumerate(S1)}
+    sel = np.array([idx1[(s["split"], s["pair"], s["rel"], s["jitter"] % 2)] for s in S])
     for m in LMS:
         X, meta = load_cache(os.path.join(WCACHE, m.replace(":", "_")), "subj")
         L = X.shape[0] - 1; h = X[int(round(0.5 * L))].astype(np.float64)  # [n_facts, d], facts = scene x template
-        F[m] = h.reshape(len(S), 2, -1).mean(1)
+        F[m] = h.reshape(len(S1), 2, -1).mean(1)[sel]
     return F
 
 
+ANTONYM = [(0, 1), (2, 3), (4, 5), (6, 7)]  # indices in PAIR_RELS
+
+
+def raw_vectors(T, pairs):
+    return np.stack([np.stack([T[p][r] for r in PAIR_RELS]) for p in pairs]).astype(np.float64)
+
+
+def two_v_two_pairs(a_s, b_s, a_d, b_d):
+    """Leave-two-relations-out 2v2 per relation pair (r1, r2); vectors centred per fold on the kept relations."""
+    nR = a_s.shape[1]; out = {}
+    cos = lambda x, y: np.sum(x * y, 1) / (np.linalg.norm(x, axis=1) * np.linalg.norm(y, axis=1) + 1e-12)
+    for r1, r2 in itertools.combinations(range(nR), 2):
+        keep = [q for q in range(nR) if q not in (r1, r2)]
+        c = lambda A: A - A[:, keep].mean(1, keepdims=True)
+        As, Bs, Ad, Bd = c(a_s), c(b_s), c(a_d), c(b_d)
+        M = ridge(As[:, keep].reshape(-1, As.shape[-1]), Ad[:, keep].reshape(-1, Ad.shape[-1]))
+        p1, p2 = M(Bs[:, r1]), M(Bs[:, r2]); t1, t2 = Bd[:, r1], Bd[:, r2]
+        out[(r1, r2)] = float(np.mean(cos(p1, t1) + cos(p2, t2) > cos(p1, t2) + cos(p2, t1)))
+    return out
+
+
 def analyse(sp, log, n_perm=1000, seed=0):
-    S = stimuli()
+    S = stimuli(n_jitter=4) if V2 else stimuli()
     F = load_feats(S, log)
     pairs_fit = sorted({s["pair"] for s in S if s["split"] == "fit" and s["y"] != "jar"})
     pairs_te = sorted({s["pair"] for s in S if s["split"] == sp and s["y"] != "jar"})
@@ -192,6 +227,30 @@ def analyse(sp, log, n_perm=1000, seed=0):
                     hits[PAIR_RELS[r]] = float(np.mean(ok))
                 res["F"][f"{v}~{m}|{direction}"] = float(np.mean(list(hits.values())))
                 res["F_rel"][f"{v}~{m}|{direction}"] = hits
+    if V2:
+        from sklearn.linear_model import LogisticRegression
+        res["F2"], res["S2"] = {}, {}
+        RAW = {k: (raw_vectors(scene_table(S, X), pairs_fit), raw_vectors(scene_table(S, X), pairs_te)) for k, X in F.items()}
+        for v in srcs:
+            for m in LMS:
+                for direction, (src, dst) in (("v2l", (v, m)), ("l2v", (m, v))):
+                    pp = two_v_two_pairs(RAW[src][0], RAW[src][1], RAW[dst][0], RAW[dst][1])
+                    ant = [x for k, x in pp.items() if k in ANTONYM]; crs = [x for k, x in pp.items() if k not in ANTONYM]
+                    contact = [pp[(0, 4)], pp[(1, 5)]]  # above/on, below/under
+                    res["F2"][f"{v}~{m}|{direction}"] = dict(all=float(np.mean(list(pp.values()))), cross=float(np.mean(crs)),
+                                                             antonym=float(np.mean(ant)), contact=float(np.mean(contact)),
+                                                             pairs={f"{PAIR_RELS[a]}/{PAIR_RELS[b]}": x for (a, b), x in pp.items()})
+        for k in F:
+            a, b = R[k][0], R[k][1]
+            y_fit, y_te = np.tile(np.arange(nR), len(pairs_fit)) // 2, np.tile(np.arange(nR), len(pairs_te)) // 2
+            clf = LogisticRegression(C=1.0, max_iter=3000).fit(a.reshape(-1, a.shape[-1]), y_fit)
+            acc4 = float((clf.predict(b.reshape(-1, b.shape[-1])) == y_te).mean())
+            cg = []
+            for r1, r2 in ((0, 4), (1, 5)):   # gap vs contact, same vertical order
+                Xa = np.concatenate([a[:, r1], a[:, r2]]); Xb = np.concatenate([b[:, r1], b[:, r2]])
+                ya, yb = np.r_[np.zeros(len(a)), np.ones(len(a))], np.r_[np.zeros(len(b)), np.ones(len(b))]
+                cg.append(float((LogisticRegression(C=1.0, max_iter=3000).fit(Xa, ya).predict(Xb) == yb).mean()))
+            res["S2"][k] = dict(layout4=acc4, contact=float(np.mean(cg)))
     log(f"[relations] analysed {sp}: {len(pairs_te)} unseen-object pairs")
     return res
 
@@ -200,16 +259,27 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=["extract-vision", "extract-lm", "analyse", "sheet"])
     ap.add_argument("--split", default="explore")
+    ap.add_argument("--v2", action="store_true", help="G3b scenes (render_v2), cache/relations_v2")
     a = ap.parse_args()
+    global V2, VCACHE
+    if a.v2:
+        V2, VCACHE = True, os.path.join(ROOT, "cache", "relations_v2")
     run = os.path.join(ROOT, "runs", "p2-relations"); os.makedirs(run, exist_ok=True)
     log = Logger(os.path.join(run, "log.txt"))
-    S = stimuli()
+    S = stimuli(n_jitter=4) if V2 else stimuli()
     if a.what == "extract-vision":
-        imgs = [render(s) for s in S]
+        if V2:
+            spl = object_split(); pool = {k: sorted(n for n, v in spl.items() if v == k) for k in ("fit", "explore", "confirm")}
+            imgs = [render_v2(s, distractors=pool[s["split"]]) for s in S]
+        else:
+            imgs = [render(s) for s in S]
         log(f"[relations] rendered {len(imgs)} scenes")
         os.makedirs(VCACHE, exist_ok=True)
         px = np.stack([np.asarray(im.convert("L").resize((32, 32)), dtype=np.float32).ravel() / 255 for im in imgs])
         np.savez(os.path.join(VCACHE, "pixels.npz"), x=px)
+        if V2:
+            np.savez(os.path.join(VCACHE, "pixels_rgb.npz"),
+                     x=np.stack([np.asarray(im.resize((32, 32)), dtype=np.float32).ravel() / 255 for im in imgs]))
         for v in VISION:
             extract_vision(v, imgs, log)
         log("[relations] vision extract done")
@@ -221,11 +291,12 @@ def main():
         from PIL import Image
         pick = [s for s in S if s["jitter"] == 0][:80:8]
         sheet = Image.new("RGB", (224 * 5, 224 * 2), "white")
+        spl = object_split(); pool = {k: sorted(n for n, v in spl.items() if v == k) for k in ("fit", "explore", "confirm")}
         for i, s in enumerate(pick[:10]):
-            sheet.paste(render(s), (224 * (i % 5), 224 * (i // 5)))
-        sheet.save(os.path.join(run, "contact_sheet.png"))
+            sheet.paste(render_v2(s, distractors=pool[s["split"]]) if V2 else render(s), (224 * (i % 5), 224 * (i // 5)))
+        sheet.save(os.path.join(run, f"contact_sheet{'_v2' if V2 else ''}.png"))
     else:
-        dump(analyse(a.split, log), os.path.join(run, f"results_{a.split}.json"))
+        dump(analyse(a.split, log), os.path.join(run, f"results_{'v2_' if V2 else ''}{a.split}.json"))
 
 
 if __name__ == "__main__":
