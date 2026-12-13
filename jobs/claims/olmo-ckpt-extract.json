@@ -1,0 +1,7 @@
+{
+ "worker": "cloud",
+ "host": "vm",
+ "started": "2026-12-13T00:44:57+00:00",
+ "heartbeat": "2026-12-13T00:44:57+00:00",
+ "cmd": "python3 scripts/extract_prune.py olmo1b@step0,olmo1b@step300,olmo1b@step10000,olmo1b@step30000,olmo1b@step100000,olmo1b@step300000,olmo1b@step1000000,olmo1b@step1907359"
+}
