@@ -262,5 +262,17 @@
   "kill": "|self - cross| > 0.10 given a correct message.",
   "family": "integration",
   "updated": "2026-12-13T01:57:38"
+ },
+ {
+  "id": "H-023",
+  "plain": "When one model's internal state (not its words) is translated into another model, does it carry the message as well as the model's own state would? Text didn't care who the sender was (H-022); this asks whether the latent channel does.",
+  "evidence": "Exploratory (train+val): a model's own late state moves it 0.46 of the way; another model's mapped state only 0.12 beyond what any overwrite does (same family and other families alike). Held-out test running.",
+  "statement": "Through a linearly mapped late final-position state, another model's content moves B much less than B's own state does (latent channel is source-dependent, unlike text).",
+  "mode": "confirmatory",
+  "status": "running",
+  "prediction": "Test worlds, f=0.9: self T>=0.30; non-self T<=0.5*self; non-self T>0.05",
+  "kill": "non-self T >= 0.75*self T",
+  "family": "E",
+  "updated": "2026-12-13T03:04:06"
  }
 ]

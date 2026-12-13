@@ -1,13 +1,26 @@
-# Dated progress notes for the dashboard; newest last. Never edited retroactively.
-- {at: "2026-12-12T14:50:00Z", text: "Structure pre-registration and H-012..H-016 on the board. Rule-localisation experiment built; smoke test fixed three measurement problems."}
-- {at: "2026-12-12T15:25:00Z", text: "qwen1.5b rule map: classification rules stay on the label words until ~75% depth, then the answer reads them directly; the operator is half re-encoded on later tokens (H-017)."}
-- {at: "2026-12-12T15:45:00Z", text: "Within-model transplant: operator 0.9 of the full effect; classify failed at first because multi-token labels carry the rule on their first sub-token - added single-token labels (now ~1.0)."}
-- {at: "2026-12-12T16:20:00Z", text: "Core models downloaded to the Mac. M1-X 9/12 pairs done on the cloud."}
-- {at: "2026-12-12T16:45:00Z", text: "M1-X done. On facts the recipient does not know at all, a deep donor state lifts recall from 8% to 30%: the donor delivers knowledge (H-007 confirmed on held-out). The recipient's own deep state matches or beats transfer where transfer beat self-swap: a layer effect (H-008 supported). R1 started."}
-- {at: "2026-12-12T17:05:00Z", text: "Rule screen on 4 models: all follow invented classification rules; the made-up operator mainly in Qwen. Formation experiment (step 4) built: smoke test suggests models attach a rule's property to a nearby entity even when the rule does not apply to it."}
-- {at: "2026-12-12T17:30:00Z", text: "R1 done: recall uses ~128 high-variance directions, and inside them the two models line up well (H-011 supported). Phase 1 closed; REPORT.md rewritten. Formation running on the cloud; rule localisation on model 2 of 5 on the Mac."}
-- {at: "2026-12-12T18:20:00Z", text: "Formation (6 models): a rule's property gets attached to an entity mostly by association, even when the rule does not apply (76-86% of the effect); larger Qwen models apply the rule more (0.64 -> 1.14 -> 1.84). Planned cross-model measure failed its random-init control (diagnosed: it tracked the text); a stricter post-hoc version separates trained from random. H-018 pre-registered and running on held-out worlds."}
-- {at: "2026-12-12T19:20:00Z", text: "H-018 confirmed on held-out: on 10 unseen worlds, association still carries ~80-89% of the effect in all 5 models, and rule application grows with Qwen size (0.71 -> 1.14 -> 1.59). Structure maps started on the cloud."}
-- {at: "2026-12-12T20:00:00Z", text: "Structure maps scored (10 models). Layers that look alike across models tend to transfer well, but the most similar pair is never the most useful one. The phase-1 deep-to-shallow offset is functional, not geometric (H-013 confirmed on held-out). Strong translation band in mid layers and late sense separation; models agree more on nature than convention concepts (+0.07, exploratory)."}
-- {at: "2026-12-13T00:45:00Z", text: "Overnight: the cloud worker died after the snapshot extraction; restarted. H-019 confirmed on held-out: Pythia grows alike to Qwen/SmolLM/OLMo during training (0.33 -> 0.90). Rules on 5 models: label identity transplants across models; the digested rule state does not (H-020)."}
-- {at: "2026-12-13T01:50:00Z", text: "H-019 replicated on OLMo checkpoints. H-021 confirmed: all models carry how pleasant a word is, but share far more word geometry with each other than the human affect ratings explain. Integration step 1 (text channel): what changes model B is what model A's message says, not which model sent it (H-022, held-out test running)."}
+- at: '2026-12-12T14:50:00Z'
+  text: Structure pre-registration and H-012..H-016 on the board. Rule-localisation experiment built; smoke test fixed three measurement problems.
+- at: '2026-12-12T15:25:00Z'
+  text: 'qwen1.5b rule map: classification rules stay on the label words until ~75% depth, then the answer reads them directly; the operator is half re-encoded on later tokens (H-017).'
+- at: '2026-12-12T15:45:00Z'
+  text: 'Within-model transplant: operator 0.9 of the full effect; classify failed at first because multi-token labels carry the rule on their first sub-token - added single-token labels (now ~1.0).'
+- at: '2026-12-12T16:20:00Z'
+  text: Core models downloaded to the Mac. M1-X 9/12 pairs done on the cloud.
+- at: '2026-12-12T16:45:00Z'
+  text: 'M1-X done. On facts the recipient does not know at all, a deep donor state lifts recall from 8% to 30%: the donor delivers knowledge (H-007 confirmed on held-out). The recipient''s own deep state matches or beats transfer where transfer beat self-swap: a layer effect (H-008 supported). R1 started.'
+- at: '2026-12-12T17:05:00Z'
+  text: 'Rule screen on 4 models: all follow invented classification rules; the made-up operator mainly in Qwen. Formation experiment (step 4) built: smoke test suggests models attach a rule''s property to a nearby entity even when the rule does not apply to it.'
+- at: '2026-12-12T17:30:00Z'
+  text: 'R1 done: recall uses ~128 high-variance directions, and inside them the two models line up well (H-011 supported). Phase 1 closed; REPORT.md rewritten. Formation running on the cloud; rule localisation on model 2 of 5 on the Mac.'
+- at: '2026-12-12T18:20:00Z'
+  text: 'Formation (6 models): a rule''s property gets attached to an entity mostly by association, even when the rule does not apply (76-86% of the effect); larger Qwen models apply the rule more (0.64 -> 1.14 -> 1.84). Planned cross-model measure failed its random-init control (diagnosed: it tracked the text); a stricter post-hoc version separates trained from random. H-018 pre-registered and running on held-out worlds.'
+- at: '2026-12-12T19:20:00Z'
+  text: 'H-018 confirmed on held-out: on 10 unseen worlds, association still carries ~80-89% of the effect in all 5 models, and rule application grows with Qwen size (0.71 -> 1.14 -> 1.59). Structure maps started on the cloud.'
+- at: '2026-12-12T20:00:00Z'
+  text: Structure maps scored (10 models). Layers that look alike across models tend to transfer well, but the most similar pair is never the most useful one. The phase-1 deep-to-shallow offset is functional, not geometric (H-013 confirmed on held-out). Strong translation band in mid layers and late sense separation; models agree more on nature than convention concepts (+0.07, exploratory).
+- at: '2026-12-13T00:45:00Z'
+  text: 'Overnight: the cloud worker died after the snapshot extraction; restarted. H-019 confirmed on held-out: Pythia grows alike to Qwen/SmolLM/OLMo during training (0.33 -> 0.90). Rules on 5 models: label identity transplants across models; the digested rule state does not (H-020).'
+- at: '2026-12-13T01:50:00Z'
+  text: 'H-019 replicated on OLMo checkpoints. H-021 confirmed: all models carry how pleasant a word is, but share far more word geometry with each other than the human affect ratings explain. Integration step 1 (text channel): what changes model B is what model A''s message says, not which model sent it (H-022, held-out test running).'
+- at: '2026-12-13T03:06:00Z'
+  text: 'H-020 supported: even with maps fitted on sibling operator rules, the model''s digested rule state does not cross to other models (<=0.08 vs 0.36-0.56 within). Integration through a latent channel: unlike text, the source matters - a model''s own late state moves it 0.46 of the way, another model''s mapped state only ~0.12 (same family or not). H-023 pre-registered, held-out test running.'

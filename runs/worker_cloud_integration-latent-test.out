@@ -1,0 +1,8 @@
+
+=== 2026-12-13T03:04:11+00:00 cloud start: python3 -m experiments.p2_integration_latent --config configs/p2_integration_latent_test.yaml
+03:04:14 [latent] 20 pairs, models ['qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b'], fracs [0.9]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 62/338 [00:00<00:00, 619.83it/s]Loading weights:  42%|████▏     | 141/338 [00:00<00:00, 719.07it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1222.79it/s]
+03:04:29 [latent] states qwen1.5b 16s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 74/434 [00:00<00:00, 722.68it/s]Loading weights:  35%|███▍      | 150/434 [00:00<00:00, 725.22it/s]Loading weights:  51%|█████▏    | 223/434 [00:00<00:00, 721.75it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 1228.29it/s]
+03:04:52 [latent] states qwen3b 22s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 60/218 [00:00<00:00, 595.86it/s]Loading weights:  61%|██████    | 133/218 [00:00<00:00, 670.20it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 1025.65it/s]

@@ -64,3 +64,6 @@ H-021:
 H-022:
   plain: When one model tells another something in words, what matters is what the message says - not whether it came from the same model, the same family or a different one.
   evidence: 'Confirmed on unseen worlds: with a message that states the fact, B moves ~0.44-0.52 of the way whether the sender is the same model, the same family or another family; without it, almost nothing. Text channel only - a latent channel is the next test.'
+H-023:
+  plain: When one model's internal state (not its words) is translated into another model, does it carry the message as well as the model's own state would? Text didn't care who the sender was (H-022); this asks whether the latent channel does.
+  evidence: 'Exploratory (train+val): a model''s own late state moves it 0.46 of the way; another model''s mapped state only 0.12 beyond what any overwrite does (same family and other families alike). Held-out test running.'

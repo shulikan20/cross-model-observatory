@@ -44,7 +44,7 @@ For passing information, **text still beats latent states** at equal size (phase
 | **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** · **H-020 the digested operator state is model-specific** |
 | **alive** | H-002 · H-016 nature > convention agreement (frequency confound open) |
 | **refuted** | H-003 · H-004 |
-| **testing now** | step 5b: integration through a latent channel (cloud) |
+| **testing now** | H-023 latent channel is source-dependent, unlike text (held-out, cloud) |
 
 Predictions that failed, all logged:
 - the arousal > dominance order (H-021);
@@ -91,6 +91,18 @@ Predictions that failed, all logged:
   - Agreement: an agreeing message makes B more confident than its own evidence (12/16).
   - Content, not source: there is no same-model or same-family advantage once content is controlled.
 - **Limit:** this design can't show emergence, because simple concatenation already solves the task. The next design needs complementary information and a latent channel.
+
+### Step 5b · Integration through a latent channel (exploratory; H-023 held-out test running)
+- **Design:** the same competition, but A's message is its internal state. A's final-position state at 90% depth is mapped linearly into B and replaces B's own state there.
+- **Plain words:** unlike text, the latent channel cares who the sender is.
+  - B's *own* state for the other world moves it 0.46 of the way.
+  - Another model's mapped state adds only about 0.12 beyond what any overwrite does. It is the same for the same family (0.13) and other families (0.12).
+- **Most of what a foreign state does is erase.** Replacing B's state with a mapped state from an unrelated world already moves B 0.45 of the way. The source's specific content is a small extra.
+- **Failed expectations:**
+  - same family > cross-family (they are equal);
+  - map fidelity predicting transfer (ρ = 0.37, n.s.).
+- **Controls:** norm-matched noise ≈ 0. At 50% depth nothing moves even for self: the answer isn't at the final position yet.
+- **Fits with H-020:** what crosses models through linear maps is coarse; the detailed state stays in each model's own coordinates.
 
 ### Step 6 · Convergence over training (H-019, replicated)
 
