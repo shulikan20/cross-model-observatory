@@ -131,3 +131,9 @@ The user asked for a scope between minimal and full, on cloud + Mac, with a clou
 - Random-init floor: `rand:<base>` gives the same architecture and tokenizer with seeded config-only weights.
 - Pythia checkpoints: `<name>@step<N>`.
 - Gated models: none.
+
+## D-021 — Checkpoint series and disk budget (2026-12-13)
+- OLMo-2-1B checkpoints are named branches. `olmo1b@step<N>` maps to the stage-1 branch through `OLMO_BRANCHES` in lab/models.py.
+- Checkpoint weights are deleted from the HF cache after extraction (`scripts/extract_prune.py`). Only non-pinned revisions are deleted. The activation caches are kept.
+- Phase-1 caches (cache/b3, b5, m1x) were deleted at 19:58 UTC on 12 Dec. They are regenerable from their run configs.
+- The disk had 14 GB free before that.

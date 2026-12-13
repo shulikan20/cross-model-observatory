@@ -28,6 +28,13 @@ MODELS = {
 RANDOM_SEED = 1234
 
 
+# OLMo-2 checkpoints: "olmo1b@step<N>" -> stage-1 branch (D-021).
+OLMO_BRANCHES = {"olmo1b": {0: "stage1-step0-tokens0B", 300: "stage1-step300-tokens1B", 10000: "stage1-step10000-tokens21B",
+                            30000: "stage1-step30000-tokens63B", 100000: "stage1-step100000-tokens210B",
+                            300000: "stage1-step300000-tokens630B", 1000000: "stage1-step1000000-tokens2098B",
+                            1907359: "stage1-step1907359-tokens4001B"}}
+
+
 def default_device() -> str:
     if torch.backends.mps.is_available():
         return "mps"
@@ -47,6 +54,8 @@ def resolve(name: str):
         return hf_id, rev, True
     if "@step" in name:
         base, step = name.split("@")
+        if base in OLMO_BRANCHES:  # OLMo checkpoints live on named branches
+            return MODELS[base][0], OLMO_BRANCHES[base][int(step[4:])], False
         return MODELS[base][0], step, False
     hf_id, rev = MODELS[name]
     return hf_id, rev, False

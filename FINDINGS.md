@@ -1078,3 +1078,20 @@ Runs: `runs/p2-rule-locus/` and `runs/p2-rule-transplant/` (Mac; finished during
 - **Diagnosis for the missing restw transfer:** undecided between (a) the ridge map, fit on bank sentences plus other rule families, doesn't reach the digested subspace ("intervention didn't reach the representation"), and (b) the digested state is model-specific.
   - Test: fit a map on operator-family states of other operators, then check transfer. Planned as H-020.
 - **Not yet tested:** whether a transplanted label assignment generalises to *new query items*, which would be rule transfer. Since classification is a late lookup from the label tokens, it should — that is a prediction to test, H-020b.
+
+## 2026-12-13 00:47 UTC — Pre-registration: H-019 replication on OLMo-2-1B checkpoints (confirmatory; a second, independent checkpoint series)
+**Design.**
+- Checkpoints: olmo1b stage-1 steps 0, 300, 10k, 30k, 100k, 300k, 1M and 1,907,359 (end of stage 1); branch names in `lab/models.py`, D-021.
+- References: qwen1.5b, smollm1.7b and pythia1.4b (OLMo itself excluded).
+- Code: `experiments/p2_convergence.py` with the same definitions; generalised by CLI only. Verified to reproduce the Pythia result bit-for-bit.
+- Downloads are deleted after each extraction (`scripts/extract_prune.py`).
+- Jobs: olmo-ckpt-extract, then olmo-convergence (cloud).
+
+**Predictions.**
+- **R1.** Spearman(step, xfam) ≥ 0.8 over the 8 steps; xfam(final) − xfam(0) ≥ 0.2.
+- **R2.** Sense reaches 50% of its final value at an earlier or equal step than translation (de/fr) does.
+- **R3** (early convergence, Pythia: 95% by 6% of training). By step 100k (≈ 5% of stage-1 tokens), xfam ≥ xfam(0) + 0.8 · (xfam(final) − xfam(0)).
+- **R4** (early dip, unpredicted in Pythia; now predicted). xfam(step 300) < xfam(step 0).
+- **Kill for the replication:** R1 fails.
+  - If R1 holds, H-019 → replicated (a second checkpoint series from another lab and dataset).
+  - R2–R4 are scored separately; each can fail without killing H-019.

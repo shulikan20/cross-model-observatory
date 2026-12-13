@@ -64,3 +64,13 @@ jobs:
     deps: [convergence-extract]
     done: runs/p2_convergence/results.json
     cmd: python3 -m experiments.p2_convergence
+  - id: olmo-ckpt-extract
+    where: cloud   # H-019 replication, pre-registered FINDINGS 2026-12-13 00:47
+    deps: []
+    done: cache/bank_v1_829b4d0eeb/olmo1b@step1907359/meta.json
+    cmd: python3 scripts/extract_prune.py olmo1b@step0,olmo1b@step300,olmo1b@step10000,olmo1b@step30000,olmo1b@step100000,olmo1b@step300000,olmo1b@step1000000,olmo1b@step1907359
+  - id: olmo-convergence
+    where: cloud
+    deps: [olmo-ckpt-extract]
+    done: runs/p2_convergence_olmo/results.json
+    cmd: python3 -m experiments.p2_convergence --sizes olmo1b --steps 0,300,10000,30000,100000,300000,1000000,1907359 --refs qwen1.5b,smollm1.7b,pythia1.4b --out p2_convergence_olmo

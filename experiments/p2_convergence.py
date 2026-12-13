@@ -40,15 +40,29 @@ def mid(H):
 
 
 def main():
-    out_dir = os.path.join(ROOT, "runs", "p2_convergence")
+    import argparse
+    global STEPS, SIZES, REFS
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sizes", default=",".join(SIZES))
+    ap.add_argument("--steps", default=",".join(map(str, STEPS)))
+    ap.add_argument("--refs", default=",".join(REFS))
+    ap.add_argument("--final", default="", help="name whose cache stands for the last step (e.g. olmo1b = main)")
+    ap.add_argument("--out", default="p2_convergence")
+    a = ap.parse_args()
+    SIZES, STEPS, REFS = a.sizes.split(","), [int(x) for x in a.steps.split(",")], a.refs.split(",")
+    out_dir = os.path.join(ROOT, "runs", a.out)
     os.makedirs(out_dir, exist_ok=True)
     log = Logger(os.path.join(out_dir, "log.txt"))
     rows = [json.loads(line) for line in open(os.path.join(ROOT, "data", "stimuli", "bank_v1.jsonl"))]
     ckpts = [f"{s}@step{t}" for s in SIZES for t in STEPS]
     ms = [m for m in ckpts + REFS + [FLOOR] if os.path.exists(os.path.join(cache_dir(m), "meta.json"))]
+    ms = [m for m in ms if not (a.final and m == f"{SIZES[0]}@step{STEPS[-1]}")]
     missing = [m for m in ckpts + REFS + [FLOOR] if m not in ms]
     log(f"[conv] models {len(ms)}; missing {missing}")
     H = {m: load(m)[0] for m in ms}
+    if a.final:  # alias: the final released model stands for the last listed step
+        H[f"{SIZES[0]}@step{STEPS[-1]}"] = load(a.final)[0]
+        ms.append(f"{SIZES[0]}@step{STEPS[-1]}")
     core = [i for i, r in enumerate(rows) if r["type"] == "concept" and r["category"] != "invented"]
     core += [i for i, r in enumerate(rows) if r["type"] in ("relation", "relation_tail")]
     keep = np.ones(len(core), bool)
@@ -117,7 +131,7 @@ def main():
         for k in ("xfam", "xfam_best", "lang", "sense"):
             view["series"][f"{s} {k}"] = [[t, res["per"][f"{s}@step{t}"][k]] for t in STEPS if f"{s}@step{t}" in res["per"]]
     view["series"]["160m vs 410m CKA"] = [[int(t), v] for t, v in res["xsize"].items()]
-    json.dump(view, open(os.path.join(ROOT, "runs", "views", "convergence.json"), "w"), indent=1)
+    json.dump(view, open(os.path.join(ROOT, "runs", "views", ("convergence.json" if a.out == "p2_convergence" else a.out + ".json")), "w"), indent=1)
     log("[conv] done")
 
 
