@@ -22,3 +22,5 @@
 22:34:00 [mem] footprint 7.4 GB (first 0.3, limit 12)
 22:35:37 [lpatch] B=qwen1.5b f=0.5 A=qwen3b done
 22:35:37 [lpatch] B=qwen1.5b 269s
+22:37:00 [mem] ABORT: footprint 12.5 GB > limit 12 GB (set LAB_MEM_LIMIT_GB to change)
+22:37:25 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
