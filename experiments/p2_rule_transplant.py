@@ -129,13 +129,15 @@ def donor_pass(name, pairs, cfg, log):
         from experiments.p2_stitch import arith_texts
         ct = ct + arith_texts(cfg["seed"])
     corpus = dict(states=states_at(model, tok, [t for t, _ in ct], sorted(set(layers))), fam=[f for _, f in ct])
-    diffs = []
+    diffs, states = [], []
     for c, f in pairs:
         S = states_at(model, tok, [c["rule_text"] + c["query"], f["rule_text"] + f["query"]], sorted(set(layers)), bs=2)
         (sc, wc), (sf, wf) = S
         assert wc == wf
         diffs.append({l: sc[l] - sf[l] for l in layers})
-    out = dict(model=name, L=L, layers=layers, corpus=corpus, diffs=diffs)
+        if cfg.get("replace"):
+            states.append({l: (sc[l], sf[l]) for l in layers})
+    out = dict(model=name, L=L, layers=layers, corpus=corpus, diffs=diffs, states=states)
     del model
     return out
 
@@ -147,7 +149,7 @@ def run_recipient(name, donors, pairs, cfg, log, rng):
     L = models.n_layers(model)
     layers = layers_for(L, cfg["layer_fracs"])
     own = donors[name]["corpus"]
-    maps = {}
+    maps, means = {}, {}
 
     def fit(dname, fam, la, lb):
         key = (dname, fam, la, lb)
@@ -163,6 +165,7 @@ def run_recipient(name, donors, pairs, cfg, log, rng):
             XA, XB = XA[ok], XB[ok]
             W = None if (dname == name and la == lb) else ridge(XA, XB, cfg["ridge"])
             maps[key] = (W, ridge(XA[rng.permutation(len(XA))], XB, cfg["ridge"]))
+            means[key] = (XA.mean(0), XB.mean(0))
         return maps[key]
     results = []
     for pi, (c, f) in enumerate(pairs):
@@ -207,6 +210,9 @@ def run_recipient(name, donors, pairs, cfg, log, rng):
             for la, lb in zip(D["layers"], layers):  # same relative depth
                 W, Wsh = fit(dname, fam, la, lb)
                 rows, tags = [], []
+                with torch.no_grad():
+                    hs = model.base_model(input_ids=ids[1:], output_hidden_states=True).hidden_states[lb][0]
+                hs64 = hs.float().cpu().numpy().astype(np.float64)
                 for g, widx in groups.items():
                     dA = dif_all[la][widx]
                     dB = dA @ W if W is not None else dA
@@ -220,14 +226,19 @@ def run_recipient(name, donors, pairs, cfg, log, rng):
                         z = rng.standard_normal(dB.shape)
                         variants[f"noise{ri}"] = z / np.linalg.norm(z, axis=1, keepdims=True) * nrm.mean()
                     variants["shuffit"] = dBs
+                    if cfg.get("replace"):  # 2026-12-13: replacement contrast (stitch-style): B's positions := M(A_clean) vs M(A_flip)
+                        sAc, sAf = D["states"][k][la]
+                        mxa, myb = means[(dname, fam, la, lb)]
+                        for tag, Wm in (("rep", W), ("repsh", Wsh)):
+                            for side, sA in (("c", sAc[widx]), ("f", sAf[widx])):
+                                mapped = sA if (Wm is None) else (sA - mxa) @ Wm + myb
+                                variants[f"{tag}_{side}"] = mapped - hs64[pos]
                     for vn, add in variants.items():
                         mask = torch.zeros(T, dtype=torch.bool, device=dev)
                         mask[pos] = True
                         rows.append((mask, pos, add)); tags.append(f"{la}->{lb}|{g}|{vn}")
                 rows.append((torch.zeros(T, dtype=torch.bool, device=dev), [], None)); tags.append("ref")
                 B = len(rows)
-                with torch.no_grad():
-                    hs = model.base_model(input_ids=ids[1:], output_hidden_states=True).hidden_states[lb][0]
                 new = hs.expand(B, T, -1).clone()
                 for r, (mask, pos, add) in enumerate(rows):
                     if add is not None:

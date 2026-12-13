@@ -1,0 +1,28 @@
+name: p2-rule-transplant-op-rep
+date: 2026-12-13
+mode: investigative
+seed: 0
+splits:
+- val
+rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+max_pairs_per_rule: 20
+min_gap: 1.0
+layer_fracs:
+- 0.25
+- 0.4
+- 0.55
+- 0.7
+alphas:
+- 1.0
+n_random: 1
+ridge: 0.1
+extra_corpus: arith
+replace: true
+donors:
+- qwen1.5b
+- qwen0.5b
+recipients:
+- qwen1.5b

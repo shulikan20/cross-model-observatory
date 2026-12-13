@@ -1766,3 +1766,35 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
 - **D1 (position explains it):** cross rest_sp ≥ 0.15 and rest_nosp ≤ 0.08.
 - **D2 (patch type doesn't matter):** |additive − replacement| ≤ 0.05 for cross rest.
 - **If rest_nosp cross ≥ 0.15:** positions are not the cause; the word-final map fit is.
+
+## 2026-12-13 12:34 UTC — Result: diagnosis run, bare-space token and patch type (exploratory)
+`runs/p2-stitch-arith-split/summary.json`. Operator, val, f = 0.5, H-029 token maps (fidelity 0.951). Cross n = 160, self n = 80. All values are medians.
+
+| rest group | cross, replacement | cross, additive | self, replacement | self, additive |
+|---|---|---|---|---|
+| all rest | **0.256** | **0.059** | 0.457 | 0.463 |
+| rest_nosp (= transplant restw positions) | 0.147 | 0.032 | 0.311 | 0.312 |
+| rest_sp (bare ' ' tokens) | 0.019 | 0.013 | 0.026 | 0.022 |
+| rand map | ≤ 0.004 | ≤ 0.004 | ≤ 0.01 | ≤ 0.01 |
+
+- **D1 failed.** The bare-space tokens carry almost nothing (0.02). Positions are not the main cause.
+- **D2 failed.** Across models, additive is 0.06 vs replacement 0.26. Within a model the two are identical (0.46 vs 0.46), as they must be when the map is the identity.
+- **Diagnosis of the H-030 manipulation failure: the patch type.**
+  - For a linear map, the transferred difference is the same in both cases: M(A_c) − M(A_f) = W(A_c − A_f).
+  - What differs is the base it sits on: the mapped donor state M(A_f), or B's own flipped state B_f. The same mapped difference works on top of mapped states but not on top of B's own states.
+  - **Hypothesis (untested):** B's own flipped reading at those positions dominates. The ridge-mapped difference is shrunk or partly misaligned, and can't override B's own reading, but it is decisive once B's own content there has been replaced. In the theory's terms that is *resistance*. It is an interpretation, not shown.
+  - Supporting observation from the H-030 run: doubling α raises Qwen ↔ Qwen additive restw from 0.07 to 0.20 (self 0.22 → 0.48), so the additive signal is weak, not absent.
+- **Consequence.** H-020a, H-030 and the original transplant runs all used the additive format, so their "doesn't cross" restw results measure *override*, not *carried information*. H-029 (replacement) measures carried information.
+
+## 2026-12-13 12:34 UTC — Expectations: H-031 cross-family operator transplant, replacement contrast (investigative, val)
+- **Setup:** `configs/p2_rule_transplant_op_rep.yaml`.
+  - The same pairs, models, depths and arithmetic-covering maps as H-030.
+  - New variant: B's restw (and diffw, both) positions are set to M(A_clean) vs M(A_flip). Score = E(rep_c) − E(rep_f).
+  - Control: the same with the shuffled-row map (repsh).
+  - Scorer: best layer pair of (rep − repsh), as in H-030's agg. The scorer is `experiments/p2_rule_transplant_rep_score.py`, written before results.
+- **Predictions:**
+  - **M:** Qwen ↔ Qwen restw rep ≥ 0.15. This replicates H-029 in the word-level format. If it fails, the format doesn't reach the representation, and there is no family conclusion.
+  - **H-031 supported:** cross-family restw rep ≥ 0.15 and ≥ 0.5 × Qwen ↔ Qwen.
+  - **H-031 refuted (family-specific):** M holds and cross-family ≤ 0.08.
+  - **Control:** repsh |median| ≤ 0.05.
+  - **Self sanity:** rep equals a1 within 0.02 (identity map).
