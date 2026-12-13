@@ -1810,3 +1810,30 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
 - **Shrinkage reading:** the norm ratio is ≤ 0.6, and norm-matched additive reaches ≥ 0.5 × the own-difference ceiling.
 - **Misalignment reading:** cos ≤ 0.3, and norm-matched additive stays ≤ 0.25 × the ceiling even though the norm is restored.
 - Both or neither is possible. The dose curve shows whether larger α keeps helping or saturates.
+
+## 2026-12-13 13:43 UTC — Result: H-031 cross-family operator transplant, replacement contrast (investigative, val) → inconclusive band, not refuted
+`runs/p2-rule-transplant-op-rep/`; scorer `experiments/p2_rule_transplant_rep_score.py` (written before the results). Metric: best layer pair of rep − repsh (optimistic, as in H-020a). Self sanity: |rep − a1| median 0.005.
+
+| restw | replacement (rep − repsh) | additive a1, same run | repsh control |
+|---|---|---|---|
+| self | 0.234 | 0.22 | −0.002 |
+| Qwen ↔ Qwen | **0.167** | 0.08 | −0.006 |
+| cross-family | **0.122** | 0.06 | −0.005 |
+| both, Qwen ↔ Qwen / cross-family | 0.83 / 0.76 | | |
+
+- **M met** (0.167 ≥ 0.15). The replacement format reproduces H-029 at word level.
+- **Cross-family 0.122:** above the 0.08 refutation line and below the 0.15 support line. The ratio criterion is met (0.73 ≥ 0.5). **By the pre-registered rule: inconclusive. Not refuted.**
+- **Exploratory, not pre-registered:** per recipient, against its own within-model restw ceiling.
+
+  | recipient | self | from Qwen | from non-Qwen |
+  |---|---|---|---|
+  | OLMo-1B | 0.10 | 0.08 | 0.08 |
+  | SmolLM-1.7B | 0.28 | 0.12 | 0.12 |
+  | Qwen-0.5B | 0.22 | 0.17 | 0.09 |
+  | Qwen-1.5B | 0.36 | 0.20 | 0.23 |
+  | Qwen-3B | 0.43 | 0.19 | 0.16 |
+
+  - **Observation:** there is no consistent same-family advantage. Qwen-1.5B receives as much from OLMo / SmolLM as from other Qwens.
+  - The low cross-family absolute values partly reflect low ceilings: OLMo's own restw is 0.10.
+- **Observation:** by rule, plus2 transfers most (Qwen ↔ Qwen 0.30, cross-family 0.15), echoing the H-020a hint.
+- **Reading so far (Hypothesis).** The digested operator information is carried across families at roughly half to three-quarters of the within-Qwen level. Whether it can *override* the recipient's own reading is a separate and weaker effect (additive 0.06).
