@@ -192,7 +192,7 @@ jobs:
   - id: compete
     where: cloud   # Block B competition, expectations FINDINGS 2026-12-13
     deps: []
-    done: runs/p2-compete/B_qwen1.5b.json   # qwen3b recipient split to compete-mac
+    done: runs/p2-compete/B_qwen0.5b.json   # 1.5b moved to compete-mac2, 3b to compete-mac (cloud stopped, too slow)
     cmd: python3 -m experiments.p2_compete --config configs/p2_compete.yaml
   - id: stitch-late
     where: mac   # late-depth question, expectations FINDINGS 2026-12-13
@@ -204,3 +204,8 @@ jobs:
     deps: []
     done: runs/p2-compete-mac/B_qwen3b.json
     cmd: python3 -m experiments.p2_compete --config configs/p2_compete_mac.yaml
+  - id: compete-mac2
+    where: mac   # recipient qwen1.5b of the competition run (moved from cloud for time)
+    deps: []
+    done: runs/p2-compete-mac2/B_qwen1.5b.json
+    cmd: python3 -m experiments.p2_compete --config configs/p2_compete_mac2.yaml

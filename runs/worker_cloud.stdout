@@ -44,3 +44,21 @@
 2026-12-13T13:55:01+00:00 cloud: stitch-resist -> done
 2026-12-13T14:01:18+00:00 cloud: running compete
 2026-12-13T14:05:03+00:00 cloud: running compete
+Traceback (most recent call last):
+  File "/home/user/cross-model-observatory/scripts/worker.py", line 201, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/cross-model-observatory/scripts/worker.py", line 194, in main
+    st = run_job(job, a.name, a.sync_min)
+  File "/home/user/cross-model-observatory/scripts/worker.py", line 156, in run_job
+    commit_push(paths, f"{job['id']}: {st} on {me}")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cross-model-observatory/scripts/worker.py", line 66, in commit_push
+    sh("git", "commit", "-q", "-m", msg + TRAILER)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cross-model-observatory/scripts/worker.py", line 44, in sh
+    raise RuntimeError(f"{' '.join(cmd)}: {r.stderr.strip()[:500]}")
+RuntimeError: git commit -q -m compete: failed on cloud
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01MfGdgCbcE28cD21eoDV4wU: fatal: cannot lock ref 'HEAD': is at fa5ea76302ac15f4e895b93d3aeb5860f941fb58 but expected ab4e628422d61d178dd9ec71fede2a5112bbdba0
