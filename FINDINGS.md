@@ -1595,3 +1595,12 @@ Script `experiments/p2_flags.py`, data `lab/data/flags.py` (D-025). 232 flags: I
 - **K3.** Random LM: |RSA| < 0.05 against all vision models.
 - **Kill:** image-only mean partial ≥ 0.20 (flags as shared as objects), or K2 fails (then the low image-only value could just mean flag images are uninformative).
 - **Confounds named in advance:** flags are synthetic renders, one image per item, a different image domain and a different number of items. The contrast with H-027 is between stimulus sets, not a controlled manipulation.
+
+## 2026-12-13 06:35 UTC — Result: H-028 confirmed on held-out countries (114, run once)
+`runs/p2-flags/results_test.json`.
+- **K1 met.** Image-only partial vs vit-rand: 0.070–0.095, mean **0.082**. Significant (p ≤ 0.002), but a quarter of the object value (H-027 test mean 0.34).
+- **K2 met.** CLIP partial: 0.19–0.22, mean **0.211**, i.e. image-only + 0.13.
+- **K3 met.** Random LM |RSA| ≤ 0.024. Kill not hit.
+- **H-028 → confirmed on held-out**; not independently replicated. The stimulus-set confounds named in the pre-registration apply.
+- **Observation.** LM name RDMs track continent at 0.26–0.35. CLIP flags track continent at 0.30, image-only at 0.08–0.15, and even vit-rand at 0.12 (regional colour schemes).
+- **Reading (hypothesis).** For objects, the similarity structure is partly in the world, and vision models without text recover it (H-027). For a conventional symbol, the image-only models recover little of how the referents relate. A model trained with text learns more of the convention (CLIP 0.21). This fits the brief's nature/convention contrast, but on different stimulus sets. It is not a controlled test of that variable.

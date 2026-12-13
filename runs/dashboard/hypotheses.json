@@ -322,5 +322,17 @@
   "kill": "partial RSA < 0.1 in >= 5 of 10 cells",
   "family": "G",
   "updated": "2026-12-13T06:04:23"
+ },
+ {
+  "id": "H-028",
+  "plain": "For things whose look is a human convention - country flags - do image-only vision models still arrange them like language models arrange the country names? Or only models that learned from text (CLIP)?",
+  "evidence": "Confirmed on 114 held-out countries: image-only models barely (0.08, vs 0.34 for everyday objects); CLIP, which saw flags next to their names, 0.21. Objects are partly 'shared by nature'; flags need the convention. Different stimulus sets, so this is suggestive, not a controlled test of nature vs convention.",
+  "statement": "For conventional symbols (flags), image-only vision models share little geometry with LMs (far less than for objects); a text-trained vision model (CLIP) recovers more.",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "prediction": "114 held-out countries, CLS, depth 0.5: image-only partial mean <=0.15; CLIP >=0.10 and >= image-only+0.05; random LM |RSA|<0.05",
+  "kill": "image-only mean partial >= 0.20, or CLIP condition fails",
+  "family": "G",
+  "updated": "2026-12-13T06:35:20"
  }
 ]

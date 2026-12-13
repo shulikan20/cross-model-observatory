@@ -79,3 +79,6 @@ H-026:
 H-027:
   plain: Do vision models that never saw any text (trained on images only) arrange object classes - which animals, plants, vehicles are similar to which - the same way language models arrange the words for them?
   evidence: 'Confirmed on 40 held-out CIFAR-100 classes: yes, clearly (0.30-0.43 even after removing what a random vision network gets from raw image statistics; random language model ~0). CLIP, which did see text, is a bit higher. Only everyday objects tested - no flags, banknotes or other institutional things yet.'
+H-028:
+  plain: For things whose look is a human convention - country flags - do image-only vision models still arrange them like language models arrange the country names? Or only models that learned from text (CLIP)?
+  evidence: 'Confirmed on 114 held-out countries: image-only models barely (0.08, vs 0.34 for everyday objects); CLIP, which saw flags next to their names, 0.21. Objects are partly ''shared by nature''; flags need the convention. Different stimulus sets, so this is suggestive, not a controlled test of nature vs convention.'

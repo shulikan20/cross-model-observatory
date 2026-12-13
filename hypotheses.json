@@ -330,11 +330,11 @@
    "mode": "confirmatory",
    "prediction": "114 held-out countries, CLS, depth 0.5: image-only partial mean <=0.15; CLIP >=0.10 and >= image-only+0.05; random LM |RSA|<0.05",
    "kill_criterion": "image-only mean partial >= 0.20, or CLIP condition fails",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "G",
    "findings_ref": "FINDINGS 2026-12-13 06:33",
    "created": "2026-12-13T06:33:33",
-   "updated": "2026-12-13T06:33:33"
+   "updated": "2026-12-13T06:35:20"
   }
  ],
  "hypothesis_runs": [
@@ -774,6 +774,12 @@
    "running",
    "created",
    "2026-12-13T06:33:33"
+  ],
+  [
+   "H-028",
+   "confirmed_heldout",
+   "114 held-out countries: image-only partial mean 0.082 (<=0.15; objects 0.34), CLIP 0.211, random LM <=0.024 (FINDINGS 2026-12-13 06:35)",
+   "2026-12-13T06:35:20"
   ]
  ]
 }

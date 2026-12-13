@@ -141,3 +141,10 @@ items:
   machine: mac
   pct: 100
   note: H-027 confirmed on held-out classes (0.30-0.43 beyond low-level image statistics). Institutional concepts not yet tested
+- step: 8 Vision (G)
+  title: 'G2: country flags (conventional symbols) vs country names'
+  why: Do image-only models organise institutional symbols like LMs do?
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'H-028 confirmed: image-only 0.08 (objects 0.34), CLIP 0.21'

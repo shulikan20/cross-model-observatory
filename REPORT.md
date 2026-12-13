@@ -40,7 +40,7 @@ For passing information, **text still beats latent states** at equal size (phase
 | status | hypotheses |
 |---|---|
 | **replicated** | H-001 Plato's Key at 1–3B · **H-019 models grow alike early in training (Pythia + OLMo)** |
-| **confirmed on held-out** | **H-027 image-only vision models share object-class geometry with LMs (0.30–0.43 beyond pixel statistics)** · **H-020 the digested operator state is model-specific (0.06 across models)** · **H-024 single-token label rule states cross models (0.85)** · **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit** · **H-025 with same-format maps, the answer state crosses families as well as self** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
+| **confirmed on held-out** | **H-028 flags (conventional symbols): image-only 0.08 vs objects 0.34; CLIP 0.21** · **H-027 image-only vision models share object-class geometry with LMs (0.30–0.43 beyond pixel statistics)** · **H-020 the digested operator state is model-specific (0.06 across models)** · **H-024 single-token label rule states cross models (0.85)** · **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit** · **H-025 with same-format maps, the answer state crosses families as well as self** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
 | **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
 | **alive** | H-002 |
 | **dropped** | H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
@@ -116,6 +116,10 @@ Predictions that failed, all logged:
   - objects only, no institutional concepts;
   - the natural-vs-artifact comparison is unreliable (12 artifact classes; even a random LM correlates there).
 
+### Step 8b · Flags, a conventional symbol (G2, H-028 confirmed on held-out countries)
+- **Plain words:** for country flags, image-only vision models barely arrange them like LMs arrange the country names: 0.08 on 114 unseen countries, against 0.34 for objects. CLIP, which saw flags next to text, gets 0.21. The LMs' country geometry follows continents (0.26–0.35).
+- **Caveat:** flags and CIFAR photos differ in many ways (synthetic renders, one image each). This fits the nature/convention contrast but doesn't isolate it.
+
 ### Step 6b · The early dip (dense checkpoints)
 - **Plain words:** in the first ~64 training steps, the internal layers scramble the structure the random network had, before the word embeddings change at all. That's why models first get *less* alike. This holds in Pythia (2 sizes) and OLMo.
 - **Stages in Pythia:**
@@ -156,7 +160,7 @@ Predictions that failed, all logged:
 
 ## What I'd explore next
 1. **Model stitching at the digested-operator layers (H-020).** A better linear map didn't help, and the answer state transfers (H-025) while the rule computation doesn't. Is the digested state non-linear across models, or spread across positions?
-3. **Vision, institutional half:** G1 covered objects only. Flags, banknotes and buildings need matched image/text stimuli, which CIFAR lacks.
+3. **Vision follow-ups:** a controlled nature/convention test inside one image domain, e.g. photos of animals vs photos of banknotes or buildings, with matched counts.
 4. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
 5. **Nature vs convention** (dropped as H-016): only worth retesting with about 20+ categories per side.
 
