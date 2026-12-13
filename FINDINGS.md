@@ -1352,3 +1352,27 @@ Run `runs/p2-integration-latent-test/`. 20 test twins; 4 models; f = 0.9. Scorer
 - **Interpretation rule, fixed now:**
   - If D2 fails while D1 holds: family matters for the latent channel once the map is good.
   - If both hold: the map was the limit. H-023 stays confirmed as stated (it is about linear bank maps) but loses its "model-specific" reading.
+
+## 2026-12-13 04:45 UTC — Result: H-023 diagnosis (investigative, val; expectations 04:28)
+Run `runs/p2-integration-latent-taskmap/`. 20 val twins × 4 models, f = 0.9. Both maps were run in the same run on the same twins.
+
+| map | self T | family T | cross T | fidelity family / cross | E(shuffled) non-self |
+|---|---|---|---|---|---|
+| bank | 0.47 | 0.14 | 0.12 | 0.43 / 0.35 | 0.43–0.45 |
+| task (train worlds) | 0.47 | **0.42** | **0.45** | 0.82 / 0.85 | 0.15–0.24 |
+
+- **D1 met.** Family 0.42 ≥ 0.7 × 0.47.
+- **D2 met.** Cross-family 0.45 ≥ 0.5 × self. Every cross pair is 0.38–0.53. The best, olmo → smollm at 0.53, is above smollm's own self-swap (0.50).
+- **D3 met.** Spearman(fidelity, T) over the 24 non-self pair × map cells is 0.83 (p < 1e-6).
+- **Result, by the interpretation rule fixed at 04:28.** The map was the limit. H-023 stays "confirmed on held-out" as stated (linear maps fit on bank sentences), but its "model-specific content" reading is withdrawn. With a same-format map, the late final-position content crosses families as well as it moves within a model.
+- **Observation.** Most of the "erasure" under bank maps was the foreign state being off-distribution. With task maps, a shuffled foreign state erases about as much as a shuffled own state (0.15–0.24 against self 0.23).
+- **Caveat (interpretation).** Property words recur across worlds, so the task map can learn "B's state for property X" from train worlds. What crosses is then the identity of the answer: fact transfer in the brief's terms, not rule or computational transfer. H-020's operator result is about a different state (the digested rule, not the answer) and is untouched.
+- **Contrast to H-020a.** There, family-fitted maps did *not* rescue transfer. Here, task-fitted maps do. The difference: here the patched state already encodes the answer, which is low-dimensional and shared; there it encoded an intermediate computation.
+
+## 2026-12-13 04:45 UTC — Pre-registration: H-025 (confirmatory, test worlds, run once)
+**H-025:** with a linear map fit on same-format prompts from other worlds, a late (f = 0.9) final-position state moves another model, including across families, nearly as much as the model's own state does.
+- Config: `configs/p2_integration_latent_taskmap_test.yaml`. Test twins; maps fit on the 80 train worlds; scorer `p2_integration_latent_score.py ... task`. Clustered bootstrap by twin, as in H-023.
+- **P1.** Pooled self T ≥ 0.30 (positive control).
+- **P2.** Pooled cross-family T (task map) ≥ 0.75 × pooled self T.
+- **P3.** Within the same run, task-map cross T − bank-map cross T ≥ 0.15.
+- **Kill:** cross-family task T < 0.5 × self T.
