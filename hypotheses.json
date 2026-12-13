@@ -234,11 +234,11 @@
    "mode": "investigative",
    "prediction": "Test twins: cross-model restw transfer <=0.1 even with an operator-family-fitted map, while within-model restw in qwen1.5b/qwen3b >=0.3; a transplanted classify1 label generalises to new query items (>=0.5 of the within-source effect).",
    "kill_criterion": "Cross-model restw >=0.3 with an operator-fitted map (then the earlier null was the map's fault).",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "rules",
    "findings_ref": "FINDINGS 2026-12-13 00:40",
    "created": "2026-12-13T00:40:50",
-   "updated": "2026-12-13T03:05:52"
+   "updated": "2026-12-13T05:24:43"
   },
   {
    "id": "H-021",
@@ -282,11 +282,11 @@
    "mode": "confirmatory",
    "prediction": "Test twins, val-chosen layers: classify1 diffw cross-model median >= 0.60",
    "kill_criterion": "median < 0.30",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "D",
    "findings_ref": "FINDINGS 2026-12-13 03:05",
    "created": "2026-12-13T03:05:52",
-   "updated": "2026-12-13T03:05:52"
+   "updated": "2026-12-13T05:24:43"
   },
   {
    "id": "H-025",
@@ -681,6 +681,18 @@
    "dropped",
    "confirmatory on 120 new words: diff +0.042 (P1 met) but category-cluster CI [-0.002,0.082] includes 0 -> kill rule; diagnosis: insufficient sensitivity at category level (6 clusters/side); random-init +0.007 (FINDINGS 2026-12-13 05:12)",
    "2026-12-13T05:12:32"
+  ],
+  [
+   "H-020",
+   "confirmed_heldout",
+   "test twins, val-chosen layers: operator restw cross-model median 0.06 (<=0.10, kill 0.25 not hit); self Qwen 0.36 (FINDINGS 2026-12-13 05:24)",
+   "2026-12-13T05:24:43"
+  ],
+  [
+   "H-024",
+   "confirmed_heldout",
+   "test twins, val-chosen layers: classify1 diffw cross-model median 0.85 (>=0.60) (FINDINGS 2026-12-13 05:24)",
+   "2026-12-13T05:24:43"
   ]
  ]
 }

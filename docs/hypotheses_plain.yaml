@@ -57,7 +57,7 @@ H-019:
   evidence: Replicated on two independent training runs (Pythia and OLMo). Similarity to other models goes from ~0.33 (same as random) to ~0.90; most of it is reached in the first 1-6% of training. Translation keeps improving long after the geometry stops changing. Both runs show an odd early dip below the random start.
 H-020:
   plain: When we move a rule's internal state from one model into another, what arrives is 'which label sits here' - not the model's digested understanding of the rule.
-  evidence: 'Supported (val, 5x5 models): single-token labels transfer ~0.9 even across families; the digested operator state (0.36-0.56 within Qwen) transfers <=0.08 to other models, even with maps fitted on sibling operator rules (H-020a). So it was not the map''s fault, at least for linear maps.'
+  evidence: 'Confirmed on held-out items: the digested operator state (0.36 within Qwen) transfers only 0.06 to other models - also with operator-family maps. Not the map''s fault (H-020a).'
 H-021:
   plain: Do models 'know' how pleasant, how exciting and how powerful a word feels, the way people rate it? And do different models organise such words alike?
   evidence: 'Confirmed on held-out words: every trained model carries how pleasant a word is (probe 0.69-0.77; random ~0), dominance too, arousal weakest (my predicted order failed there). But models agree with each other about these words far more (0.74-0.85) than the 3-D human affect space explains (0.13).'
@@ -70,3 +70,6 @@ H-023:
 H-025:
   plain: If we translate model A's internal state using a map learned from the same kind of prompts (about other worlds), does B take it up as well as its own state - even across model families?
   evidence: 'Confirmed on held-out worlds: yes. Cross-family 0.41 vs B''s own state 0.40 (ratio 1.01). The same states with generic maps gave only 0.09. What crosses is the answer itself; a digested rule did not cross even with better maps (H-020).'
+H-024:
+  plain: If a rule says which made-up label goes with which category, can we move that 'which label sits here' information from one model's internal state into a different model and change its answer?
+  evidence: 'Confirmed on held-out items: yes, 0.85 of the full effect across models (0.84 even between different families). What crosses is the label identity; the rest of the rule text carries ~0.'

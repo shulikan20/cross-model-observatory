@@ -1429,3 +1429,12 @@ Script: `experiments/p2_dip.py`. Measures per checkpoint at mid depth: xfam, ini
 - **E2.** emb0 ≥ 0.99 at every step ≤ 256: the dip happens while the embedding is still fixed, so the blocks drive it.
 - **E3.** Among steps ≤ 512, aniso peaks within one checkpoint of the xfam minimum. Candidate mechanism: a common direction swamps the inherited token structure.
 - **E4.** erank decreases from step 0 to the xfam minimum.
+
+## 2026-12-13 05:24 UTC — Result: rule transplant on test twins (confirmatory, run once; pre-registered 03:05)
+Run `runs/p2-rule-transplant-test/` (Mac, 5 × 5). Scorer `experiments/p2_rule_transplant_confirm.py`: layer pairs chosen on val, read on test.
+- **Bug audit** (`verify_w32.py`, the run predates the fix): all five recipients match fresh recomputation within 0.06–0.18 nats. That is the Mac/CPU floor: the first recipient, qwen1.5b, can't be stale and shows 0.15. No stale unembedding.
+- Test items are disjoint from val (0 shared operator items in qwen3b and olmo1b).
+- **C1 met. H-024 → confirmed on held-out.** classify1 diffw cross-model median **0.85** (≥ 0.60). Qwen ↔ Qwen 0.89, cross-family 0.84; val 0.91–0.92.
+- **C2 met. H-020 → confirmed on held-out.** Operator restw cross-model median **0.06** (≤ 0.10; kill 0.25 not hit). Qwen ↔ Qwen 0.06, cross-family 0.06.
+- **C3 met.** Operator restw self in qwen1.5b and qwen3b: 0.36 (≥ 0.20).
+- **Observation.** The operator test medians reproduce val to within 0.01 in every row (both, diffw, restw × self, Qwen ↔ Qwen, cross-family). Self classify1 shrinks more, from 0.92–0.93 to 0.75–0.76. That is the expected optimism of val-chosen layers, and it is larger for self.
