@@ -246,11 +246,11 @@
    "mode": "confirmatory",
    "prediction": "Held-out words: valence probe Spearman >=0.6 in all trained models, <=0.3 random; V>A>D in >=4/6; cross-model RSA > human RSA for every pair; partial RSA >=0.3.",
    "kill_criterion": "Valence probe <0.6 in >=2 trained models.",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "experience",
    "findings_ref": "FINDINGS 2026-12-13 00:59",
    "created": "2026-12-13T00:59:47",
-   "updated": "2026-12-13T00:59:47"
+   "updated": "2026-12-13T01:14:10"
   }
  ],
  "hypothesis_runs": [
@@ -525,6 +525,12 @@
    "proposed",
    "created",
    "2026-12-13T00:59:47"
+  ],
+  [
+   "H-021",
+   "confirmed_heldout",
+   "FINDINGS 2026-12-13 01:15: E1,E3,E4 met; E2 (A>D) refuted",
+   "2026-12-13T01:14:10"
   ]
  ]
 }
