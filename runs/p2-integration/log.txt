@@ -5,3 +5,6 @@
 01:24:26 [integ] olmo1b messages: a_ok 0.38; e.g. 'The zorbel is a heavy stone.'
 01:28:24 [integ] B=qwen1.5b done in 238s
 01:35:40 [integ] B=qwen3b done in 436s
+01:39:59 [integ] B=smollm1.7b done in 259s
+01:43:25 [integ] B=olmo1b done in 206s
+01:43:25 [integ] done
