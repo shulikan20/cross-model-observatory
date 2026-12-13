@@ -1849,3 +1849,45 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - **C2:** cross-family / Qwen ↔ Qwen ratio ≥ 0.5.
   - **C3 (no family advantage):** for Qwen-1.5B and Qwen-3B as recipients, the from-Qwen minus from-non-Qwen restw difference (median over rules) has |·| ≤ 0.05.
 - **Kill:** H-031 is refuted if C1 fails. C3 failing means a family advantage exists; that is informative, not a kill.
+
+## 2026-12-13 13:55 UTC — Result: resistance diagnosis (exploratory)
+`runs/p2-stitch-resist/summary.json`. Operator, val, f = 0.5, cross-model within Qwen, n = 160 cells. All values are medians on the rest positions.
+
+| measure | value |
+|---|---|
+| norm ratio ‖mapped Δ‖ / ‖B's own Δ‖ | **0.58** |
+| cos(mapped Δ, B's own Δ) | **0.31** |
+| additive ×1 / ×2 / ×4 / ×8 | 0.06 / 0.22 / **0.48** / 0.45 |
+| norm-matched additive | 0.15 |
+| B's own Δ added (ceiling) | 0.46 |
+| replacement (for reference) | 0.26 |
+
+- **Neither pre-registered reading is met.**
+  - Shrinkage needed a norm ratio ≤ 0.6 (met, 0.58) *and* norm-matched ≥ 0.5 × ceiling: 0.15 / 0.46 = 0.32, not met.
+  - Misalignment needed cos ≤ 0.3 (0.31, borderline not met) *and* norm-matched ≤ 0.25 × ceiling: 0.32, not met.
+  - **Diagnosis: both contribute.** The mapped difference is about 40% too short, and only about 30% aligned with B's own difference. Its component along B's own direction is about 0.58 × 0.31 ≈ 0.18 of B's own difference.
+- **Observation.** Scaled ×4, the mapped difference reaches B's own-difference ceiling (0.48 vs 0.46), and it saturates at ×8. B appears insensitive to the large orthogonal part. This fits the effect being carried by the component along B's own coding direction.
+  - **Missing control (flagged): a norm-matched random direction at ×4.** Until it is run, the ×4 result is not established as specific. Earlier random-map additive controls were ≈ 0, but at ×1.
+- **What "resistance" means here (interpretation).** It is not that B actively rejects foreign states. The foreign signal mostly lies off B's coding direction, and the on-direction part is small. Replacement works better because it also removes B's own competing content at those positions.
+
+## 2026-12-13 14:01 UTC — Observation from a smoke test, and expectations: competition between conflicting rule states (exploratory)
+- **Smoke-test lesson (2 pairs, plumbing only; numbers not used).** Additive pushes of α ≥ 2–4 and random-direction pushes of the same size swing E to −3…+7. The probability on the two candidate answers drops by 3–9 nats there: that is damage, not a switch.
+  - **Consequence for the 13:55 resistance result.** "×4 reaches the ceiling" is **not interpretable** until damage is checked. It is withdrawn as evidence. The p2-stitch-resist run did not record a damage index.
+  - New rule: every condition records dm = drop in log(p(a_c) + p(a_f)) vs the clean run. Conditions with median dm > 1 nat are labelled damage and excluded from switch claims.
+- **Design:** `experiments/p2_compete.py`, `configs/p2_compete.yaml`.
+  - B reads the CLEAN rule. The conflicting (flipped) state from A is injected at f = 0.25 / 0.5 (H-029 maps for A ≠ B).
+  - Conditions:
+    - replace the differing tokens only (rep_diff);
+    - replace a nested random fraction q of the rest positions (rep_rest_q);
+    - replace all rule positions (rep_all);
+    - additive α 0.5 / 1 / 2 / 4;
+    - random-direction α 1 / 2 / 4.
+  - E = 1 means B keeps its rule; E = 0 means it switched. Operator × 3 and classify1 × 3, 8 val pairs each, Qwen 0.5B / 1.5B / 3B.
+- **Predictions:**
+  - **P1 (territory; extends the rule-locus result).**
+    - classify1: rep_diff ≤ 0.2 and rep_rest_q1 ≥ 0.8 (the label tokens decide), for self and cross at f = 0.25.
+    - Operator, self: rep_diff ≥ 0.3 and rep_rest_q1 ≤ 0.8 (both parts matter), and rep_all ≤ 0.2.
+  - **P2 (foreign states are a weaker competitor).** Operator: cross rep_all ≥ self rep_all + 0.15. classify1: cross rep_all ≤ 0.3.
+  - **P3 (alignment predicts takeover).** Across cross-model cells, Spearman(rep_all, cos) ≤ −0.3: better-aligned foreign states switch B more completely.
+  - **P4 (control).** Random-direction α = 1 with dm ≤ 1: |E − 1| median ≤ 0.2.
+  - **Descriptive:** the shape of the rest-territory curve (gradual vs threshold), and the dose curve below the damage limit.

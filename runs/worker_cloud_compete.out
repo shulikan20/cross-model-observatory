@@ -1,0 +1,4 @@
+
+=== 2026-12-13T14:01:19+00:00 cloud start: python3 -m experiments.p2_compete --config configs/p2_compete.yaml
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3417.93it/s]
+14:01:24 [compete] 48 pairs
