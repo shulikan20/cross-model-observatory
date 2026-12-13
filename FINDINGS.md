@@ -2483,3 +2483,13 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **H-038 confirmed on held-out twins** (same 3 models and rules; not replicated).
 - **Plain words:** the late rule component passes between three model families through a linear map trained only on other rules' differences, at 60–86% of a full switch. Random directions of the same size do almost nothing.
 - **Caveat (unchanged):** all three operator rules share the + k / − k contrast. So "a rule component shared across rules" and "a rule-specific state" cannot be separated with these stimuli. Rule-specific transfer would need twins that differ in other ways (e.g. + vs ×).
+
+## 2026-12-13 22:50 UTC — Mid-depth patch OBSERVATION (investigative, val), scored against M0–M2
+`runs/p2-mid-patch`, f 0.5, positions from the first differing rule token to the end; 160 used cells across Qwen 0.5B/1.5B/3B. Scorer `experiments/p2_mid_patch_score.py` (committed before results).
+- **Run note:** the first process still had the old hard 12 GB memory stop. It aborted while loading Qwen-3B (12.5 GB). The Qwen-3B recipient was resumed under the observe-only guard (settled 12.3 GB). Its random-direction draws come from a fresh RNG state, not from the sequence a single run would have used.
+- **Medians:** own ×1 1.00; diff_out ×1 / ×2 0.97 / 0.98; ridge ×1 / ×2 0.88 / 0.97; other ×1 0.95; rand ×1 / ×2 0.01 / 0.13.
+- **Per recipient, ×2 (diff_out / ridge):** 0.5B 1.13 / 1.16; 1.5B 0.95 / 0.94; 3B 0.97 / 0.99.
+- **M0 met. M1 not met. M2 met** (|0.98 − 0.97| ≤ 0.1).
+- **Observation:** at mid depth, over the rule-text span, an ordinary whole-state map carries the rule about as well as the difference-fitted map. The difference map's advantage (H-037/H-038: 0.84 vs 0.10) is specific to the late query-position state.
+- **Interpretation (Hypothesis):** at 50% depth the rule is still carried by the rule-text tokens, in a form that whole-state maps fit well (consistent with H-029). By 75% it has been compressed onto the query tokens as a small "+k vs −k" component. Ordinary maps fit that component poorly because it is a small part of the variance, not because it is absent from the shared space.
+- **Caveat:** the mid-depth patch covers many more positions (the whole rule text and everything after), so the two depths differ in coverage as well as depth.
