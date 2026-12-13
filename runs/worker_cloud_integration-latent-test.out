@@ -37,3 +37,5 @@ IndexError: index 72515 is out of bounds for dimension 0 with size 49152
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 66/338 [00:00<00:00, 628.96it/s]Loading weights:  43%|████▎     | 144/338 [00:00<00:00, 714.10it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1238.24it/s]
 04:15:44 [latent] states qwen1.5b 16s
 Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  46%|████▋     | 201/434 [00:00<00:00, 2009.38it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 3327.39it/s]
+04:16:03 [latent] states qwen3b 20s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  21%|██        | 45/218 [00:00<00:00, 445.82it/s]Loading weights:  43%|████▎     | 93/218 [00:00<00:00, 464.09it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 790.25it/s]
