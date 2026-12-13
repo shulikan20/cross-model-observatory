@@ -371,6 +371,18 @@
    "findings_ref": "2026-12-13 H-031 expectations",
    "created": "2026-12-13T12:35:30",
    "updated": "2026-12-13T14:51:05"
+  },
+  {
+   "id": "H-032",
+   "statement": "Image-only vision models and LMs organise relations (spatial, support/contact, size) alike, such that a vision->LM mapping fit on some relations generalises to a held-out relation on unseen objects.",
+   "mode": "exploratory",
+   "prediction": "R3: LORO v2l acc (image-only x trained LMs) >=0.25, > pixels +0.05, > rand-LM +0.1; R1 contact beyond pixels; R2 proto RSA >=0.3, partial>=0.2",
+   "kill_criterion": "R3 fails on confirm pairs",
+   "status": "running",
+   "family": "G",
+   "findings_ref": "2026-12-13 G3 expectations",
+   "created": "2026-12-13T15:32:11",
+   "updated": "2026-12-13T15:32:11"
   }
  ],
  "hypothesis_runs": [
@@ -492,6 +504,11 @@
   [
    "H-031",
    "p2-rule-transplant-op-rep",
+   "evidence"
+  ],
+  [
+   "H-032",
+   "p2-relations",
    "evidence"
   ]
  ],
@@ -879,6 +896,12 @@
    "confirmed_heldout",
    "test: cross-fam restw 0.113 [0.066,0.128], ratio 0.64, no family advantage (C3 met); criterion changed after val (flagged)",
    "2026-12-13T14:51:05"
+  ],
+  [
+   "H-032",
+   "running",
+   "created",
+   "2026-12-13T15:32:11"
   ]
  ]
 }

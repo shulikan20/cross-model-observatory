@@ -1968,3 +1968,15 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - a matched on-direction control (B's own difference scaled to the foreign signal's aligned component);
   - behaviour on held-out queries.
   These are the v2 design.
+
+## 2026-12-13 15:32 UTC — Expectations: G3 cross-modal relations (H-032; exploratory on explore pairs, then confirm pairs with one look)
+- **Design:** `experiments/p2_relations.py`, stimuli per D-027. Relation vectors are centred within each object pair. Levels per D-026:
+  - **S:** within-modality probe on unseen-object pairs.
+  - **G:** prototype RDM RSA, partial vs pixels.
+  - **F:** leave-one-relation-out mapping vision → LM, retrieving the held-out relation for unseen-object pairs (chance 1/8). F can only succeed if the relations are organised alike; a consistent code alone is not enough.
+- **Predictions (image-only = dinov2s, vit-sup; CLIP reported separately; controls = pixels, vit-rand, rand:qwen1.5b):**
+  - **R1 (S, contact beyond layout):** image-only models decode on/under on unseen objects ≥ the pixel baseline + 0.15.
+  - **R2 (G):** prototype RSA image-only ~ trained LMs ≥ 0.3 in at least half of the cells. The partial vs pixels stays ≥ 0.2. rand:qwen1.5b is ≥ 0.2 lower.
+  - **R3 (F, the key test):** LORO v2l mean accuracy, image-only × trained LMs, ≥ 0.25. That is above pixels by ≥ 0.05 and above the rand-LM target by ≥ 0.1.
+  - **Kill for H-032** ("image-only vision and LMs share relational organisation that generalises to unseen combinations"): R3 fails on the confirm pairs.
+  - **Two-sided:** CLIP vs image-only; which relation kinds (spatial / support / size) transfer.

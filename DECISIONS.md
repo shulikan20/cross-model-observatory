@@ -188,3 +188,16 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
 - **Block C** waits for A and B. When run, latent exchange is compared fairly against text and structured exchange; emergence needs all five criteria plus "exceeds the best conventional channel".
 - **Block D** runs only in parallel and only if cheap; one question: does functional transfer emerge together with geometric convergence over training?
 - **Block E** waits for a construct-matched design.
+
+## D-027 — G3 relational stimuli (15:32 UTC, 2026-12-13)
+- **Source.** Twemoji 15.0 SVGs (@twemoji/svg 15.0.0 on npm; graphics CC-BY 4.0), git-ignored under data/external/twemoji.
+- **Objects.** 60 single-object icons, 30 natural and 30 artifact. Split 18 / 6 / 6 per group into fit / explore / confirm objects.
+- **Relations.**
+  - 8 pair relations: above / below / left / right with a gap; on / under with contact, differing from above / below only by contact; bigger / smaller.
+  - A jar block: inside / beside a drawn open-top jar.
+- **Scenes.** 160 fit pairs, 40 explore pairs and 40 confirm pairs (both objects unseen), 2 position jitters each. 4,080 scenes and the matching sentences (2 templates).
+- **Causal relations are not rendered.** A still image cannot show causation defensibly. That is a stated limitation, not a finding.
+- **Known simplifications.**
+  - Icons are flat clip-art, not photos.
+  - Contact is a 2-px overlap of cropped icon boxes.
+  - "under" vs "below" are near-synonyms in English while the images differ by contact. That is part of what is tested.

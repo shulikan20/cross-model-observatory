@@ -209,3 +209,13 @@ jobs:
     deps: []
     done: runs/p2-compete-mac2/B_qwen1.5b.json
     cmd: python3 -m experiments.p2_compete --config configs/p2_compete_mac2.yaml
+  - id: relations-vision
+    where: mac   # G3 vision extraction (+ pixels), expectations FINDINGS 2026-12-13
+    deps: []
+    done: cache/relations_v1/vit-rand.npz
+    cmd: python3 -m experiments.p2_relations extract-vision && python3 -m experiments.p2_relations sheet
+  - id: relations-lm
+    where: cloud   # G3 LM extraction
+    deps: []
+    done: runs/p2-relations/lm_done.txt
+    cmd: python3 -m experiments.p2_relations extract-lm && date > runs/p2-relations/lm_done.txt
