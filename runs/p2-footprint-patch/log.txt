@@ -1,0 +1,2 @@
+23:47:14 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+23:47:17 [lpatch] val twins 154, train twins 480

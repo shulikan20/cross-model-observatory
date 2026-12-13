@@ -236,3 +236,10 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
   - **Revised twice the same evening, by the user's decision: observe only.** No automatic stop: a job may use the memory it needs. Growth (footprint > 1.5 × the value settled after 10 min + 2 GB) logs a WARNING on every check, and I decide on a restart from the log. A hard stop exists only for a job that sets LAB_MEM_LIMIT_GB explicitly (tested: exit 86 with a log line).
 - **Standing rule:** before queuing a new script on the Mac, its smoke run must show the [mem] footprint flat across at least 3 iterations of its main loop. When checking a long run, read its [mem] lines first.
 - **Restart decisions are mine (user, 2026-12-13); the user is not in this loop.** A restart is a last resort: only when a problem cannot be solved without one (e.g. a leak that will exhaust memory, or a bug that corrupts results). Growth alone, slowness or size are not reasons. Fix the cause first, then restart; results saved per unit limit the loss.
+## D-032 (2026-12-13) — After H-039: test the footprint explanation instead of building a better map
+- H-039 (difference maps carry rules that differ in kind) was refuted on held-out twins: 0.45 vs a 0.5 threshold. Ordinary maps did better (0.70).
+- I could keep improving the map (mixed whole-state + difference fits, non-linear maps) until "rules transfer" holds. I chose not to: that would be tuning toward a number.
+- The scientific question is *why* map type matters. The candidate cause is the size of the rule's late footprint, which is measurable without any map.
+- H-040 tests that directly: 6 new operator contrasts chosen before measuring transfer, footprint and transfer logged per cell, and a rank correlation with a kill criterion, on test twins.
+- **Items are opt-in** (`contrast_items`, `footprint_items`), so the corpora and maps of every earlier run stay byte-identical.
+- **Reuse of test twins:** the 5 earlier rules' test twins were already seen once, and that is recorded in the expectations. The 6 new rules are fully unseen.

@@ -1,0 +1,3 @@
+23:47:14 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 227/290 [00:00<00:00, 2269.81it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2835.71it/s]
+23:47:17 [lpatch] val twins 154, train twins 480

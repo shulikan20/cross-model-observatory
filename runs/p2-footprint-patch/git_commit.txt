@@ -1,0 +1,1 @@
+2026-12-13T23:47:13 8a0591c33dd865dddcf2ce57050853a69daf2c88 argv=/home/user/cross-model-observatory/experiments/p2_late_patch.py --config configs/p2_footprint_patch.yaml

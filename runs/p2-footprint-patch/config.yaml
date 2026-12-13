@@ -1,0 +1,63 @@
+name: p2-footprint-patch
+date: 2026-12-13
+mode: confirmatory
+seed: 0
+splits:
+- test
+contrast_items: true
+footprint_items: true
+rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+- operator/opswap
+- operator/ordswap
+- operator/pk5
+- operator/off10
+- operator/maxmin
+- operator/sqswap
+- operator/tens
+- operator/abab
+patch_rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+- operator/opswap
+- operator/ordswap
+- operator/pk5
+- operator/off10
+- operator/maxmin
+- operator/sqswap
+- operator/tens
+- operator/abab
+max_pairs_per_rule: 14
+fit_rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+- operator/opswap
+- operator/ordswap
+- operator/pk5
+- operator/off10
+- operator/maxmin
+- operator/sqswap
+- operator/tens
+- operator/abab
+- classify1/euro
+- classify1/eurocap
+- classify1/fly
+- classify1/metal
+- classify1/water
+max_train_pairs_per_rule: 30
+fracs:
+- 0.75
+ridge: 0.1
+models:
+- qwen0.5b
+- qwen1.5b
+- qwen3b
+min_gap: 1.0
+alphas:
+- 1
+- 2
+positions: query
