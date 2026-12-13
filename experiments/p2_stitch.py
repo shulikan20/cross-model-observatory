@@ -97,6 +97,26 @@ def build_pairs(cfg, tok):
     return pairs
 
 
+def arith_texts(seed=0, n=300):
+    """Generic arithmetic text for the map fit (added 2026-12-13 after S4 failed): true sums/products written with
+    real operators and with OTHER invented symbols (@ $ ^ ~, never # & %), in the same 'So a ? b =' query frame.
+    Carries no tested rule and no rule offset; family None, so it is never held out."""
+    rng = np.random.default_rng(seed + 99)
+    out = []
+    for i in range(n):
+        a, b = int(rng.integers(1, 10)), int(rng.integers(1, 10))
+        kind = i % 4
+        if kind == 0:
+            t = f"We know that {a} + {b} = {a + b}. So {a} + {b} = {a + b}"
+        elif kind == 1:
+            t = f"In ordinary arithmetic, {a} times {b} is {a * b}. So {a} * {b} = {a * b}"
+        else:
+            sym = "@$^~"[int(rng.integers(0, 4))]
+            t = f"In Omega notation, a {sym} b means a + b. So {a} {sym} {b} = {a + b}"
+        out.append((t, None))
+    return out
+
+
 @torch.no_grad()
 def main():
     ap = argparse.ArgumentParser()
@@ -114,7 +134,7 @@ def main():
         L = models.n_layers(model); Ls[m] = L
         if pairs is None:
             pairs = build_pairs(cfg, tok)
-            ct = corpus_texts()
+            ct = corpus_texts() + (arith_texts(cfg["seed"]) if cfg.get("extra_corpus") == "arith" else [])
             corpus_ids = [models.encode(tok, t) for t, _ in ct]; corpus_fam = [f for _, f in ct]
             ref_tok = tok
             log(f"[stitch] {len(pairs)} pairs: {dict((k, sum(p['key'] == k for p in pairs)) for k in cfg['rules'])}")

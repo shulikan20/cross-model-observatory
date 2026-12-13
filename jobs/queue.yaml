@@ -154,3 +154,8 @@ jobs:
     deps: []
     done: runs/p2-stitch-rulehold/B_qwen3b.json
     cmd: python3 -m experiments.p2_stitch --config configs/p2_stitch_rulehold.yaml
+  - id: stitch-arith
+    where: cloud   # exploratory 2nd follow-up to S4, expectations FINDINGS 2026-12-13
+    deps: []
+    done: runs/p2-stitch-arith/B_qwen3b.json
+    cmd: python3 -m experiments.p2_stitch --config configs/p2_stitch_arith.yaml

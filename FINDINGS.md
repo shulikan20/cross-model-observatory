@@ -1636,3 +1636,36 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - R2 fails and R1 fails: fidelity is equal yet operators don't stitch. Operator processing then needs something the ridge map loses even when it is accurate on average, and coverage is not the cause.
   - R2 holds and R1 fails: coverage is plausible but 4 texts are too few (insufficient manipulation).
 - **Control.** rand |median| ≤ 0.1.
+
+## 2026-12-13 08:20 UTC — Result: stitching with rule-holdout maps (exploratory)
+`runs/p2-stitch-rulehold/summary.json`. Val; cross-model medians; operator n = 160, classify1 (fly, water) n = 64.
+
+| | f | fidelity cos, family-holdout | fidelity cos, rule-holdout | fid R² | full | rest | diff | rand full |
+|---|---|---|---|---|---|---|---|---|
+| operator | 0.25 | 0.666 | 0.862 | 0.47 | **0.08** | 0.09 | 0.61 | 0.01 |
+| operator | 0.5 | 0.709 | 0.894 | 0.49 | −0.01 | **0.21** | 0.27 | 0.00 |
+| classify1 | 0.25 | 0.979 | 0.982 | 0.86 | 0.96 | −0.01 | 0.96 | −0.02 |
+| classify1 | 0.5 | 0.980 | 0.982 | 0.83 | 0.91 | −0.01 | 1.30 | 0.02 |
+
+- **R2 met, strongly.** Under the original family-holdout maps, fidelity on operator prompts is 0.67–0.71 against 0.98 on classify1 prompts. The original map was much worse on operator prompts.
+- **R1 failed.** Full stitching at f = 0.25 is 0.08 (it was 0.02).
+- **Reading, per the pre-registered rule:** coverage is plausible, but 4 texts are an insufficient manipulation. Fidelity rose to 0.86 but stays well below classify1's 0.98.
+- **Control met.** rand |median| ≤ 0.02.
+- **Observation, outside the predictions:** with the better map, the sparse patches gain.
+  - diff at f = 0.25: 0.38 → 0.61.
+  - Operator *rest* at f = 0.5: 0.07 → 0.21 (self 0.46).
+  - That is the first non-trivial cross-model transfer of the digested operator part. It is exploratory, at one depth, on val. H-020a used word-final sibling maps; this uses token-level maps.
+- **Observation.** classify1 cross full is 0.96 / 0.91 here vs 0.79 / 0.57 before. The rule subset (fly, water) and the maps are different, so the two are not comparable.
+
+## 2026-12-13 08:20 UTC — Expectations: stitching with + 300 generic arithmetic texts (exploratory)
+- **Setup:** `configs/p2_stitch_arith.yaml`, the same as rulehold plus 300 generic arithmetic texts in the fit:
+  - true + and × facts;
+  - invented symbols @ $ ^ ~ defined as plain +, never # & %;
+  - the same "So a ? b =" query frame;
+  - no offsets, so no tested rule.
+- **M (manipulation check).** Operator-prompt fidelity cos ≥ 0.95 at f = 0.25.
+- **If M is met:**
+  - **A1:** operator cross full at f = 0.25 ≥ 0.5 → coverage was the cause, and S3's digestion reading can be re-tested at f = 0.5.
+  - **A2:** full ≤ 0.2 → operator computation is fragile to residual map error that label rules tolerate.
+- **If M fails:** insufficient manipulation again. Stop this line and record it as an unresolved map limitation.
+- **Also recorded:** operator rest at f = 0.5, predicted ≥ 0.21 (no worse than rulehold).

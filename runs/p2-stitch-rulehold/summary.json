@@ -1,0 +1,306 @@
+{
+ "classify1|cross|0.25|fid_cos": {
+  "median": 0.9821580382831626,
+  "n": 64
+ },
+ "classify1|cross|0.25|fid_cos_fam": {
+  "median": 0.9789779457248314,
+  "n": 64
+ },
+ "classify1|cross|0.25|fid_r2": {
+  "median": 0.8602477406476483,
+  "n": 64
+ },
+ "classify1|cross|0.25|map_after": {
+  "median": -0.01540209299224644,
+  "n": 64
+ },
+ "classify1|cross|0.25|map_diff": {
+  "median": 0.9576088837844251,
+  "n": 64
+ },
+ "classify1|cross|0.25|map_full": {
+  "median": 0.9618156619304041,
+  "n": 64
+ },
+ "classify1|cross|0.25|map_rest": {
+  "median": -0.011059666410789514,
+  "n": 64
+ },
+ "classify1|cross|0.25|rand_after": {
+  "median": -0.011518773354818896,
+  "n": 64
+ },
+ "classify1|cross|0.25|rand_diff": {
+  "median": -0.16140639922762673,
+  "n": 64
+ },
+ "classify1|cross|0.25|rand_full": {
+  "median": -0.018723701292067154,
+  "n": 64
+ },
+ "classify1|cross|0.25|rand_rest": {
+  "median": -0.019144258321236163,
+  "n": 64
+ },
+ "classify1|cross|0.5|fid_cos": {
+  "median": 0.9817404502218406,
+  "n": 64
+ },
+ "classify1|cross|0.5|fid_cos_fam": {
+  "median": 0.9802216353170893,
+  "n": 64
+ },
+ "classify1|cross|0.5|fid_r2": {
+  "median": 0.8312264240428779,
+  "n": 64
+ },
+ "classify1|cross|0.5|map_after": {
+  "median": -0.008344608461564158,
+  "n": 64
+ },
+ "classify1|cross|0.5|map_diff": {
+  "median": 1.2946124042618465,
+  "n": 64
+ },
+ "classify1|cross|0.5|map_full": {
+  "median": 0.9118177195985484,
+  "n": 64
+ },
+ "classify1|cross|0.5|map_rest": {
+  "median": -0.010357268517211263,
+  "n": 64
+ },
+ "classify1|cross|0.5|rand_after": {
+  "median": 0.0414830928598897,
+  "n": 64
+ },
+ "classify1|cross|0.5|rand_diff": {
+  "median": 0.047036997308401315,
+  "n": 64
+ },
+ "classify1|cross|0.5|rand_full": {
+  "median": 0.01666263194432146,
+  "n": 64
+ },
+ "classify1|cross|0.5|rand_rest": {
+  "median": 0.002945032669998056,
+  "n": 64
+ },
+ "classify1|self|0.25|map_after": {
+  "median": -0.0014570384513273237,
+  "n": 32
+ },
+ "classify1|self|0.25|map_diff": {
+  "median": 1.00803738120642,
+  "n": 32
+ },
+ "classify1|self|0.25|map_full": {
+  "median": 1.0207628924153171,
+  "n": 32
+ },
+ "classify1|self|0.25|map_rest": {
+  "median": 0.029105409826160895,
+  "n": 32
+ },
+ "classify1|self|0.25|rand_after": {
+  "median": 0.1888149212599244,
+  "n": 32
+ },
+ "classify1|self|0.25|rand_diff": {
+  "median": 0.13685561616900088,
+  "n": 32
+ },
+ "classify1|self|0.25|rand_full": {
+  "median": -0.040348558838821325,
+  "n": 32
+ },
+ "classify1|self|0.25|rand_rest": {
+  "median": 0.006086796032835466,
+  "n": 32
+ },
+ "classify1|self|0.5|map_after": {
+  "median": -0.001145469196385347,
+  "n": 32
+ },
+ "classify1|self|0.5|map_diff": {
+  "median": 1.0082962394474533,
+  "n": 32
+ },
+ "classify1|self|0.5|map_full": {
+  "median": 1.017419323234305,
+  "n": 32
+ },
+ "classify1|self|0.5|map_rest": {
+  "median": 0.002064099552424271,
+  "n": 32
+ },
+ "classify1|self|0.5|rand_after": {
+  "median": -0.04282129127830504,
+  "n": 32
+ },
+ "classify1|self|0.5|rand_diff": {
+  "median": -0.0573425685288219,
+  "n": 32
+ },
+ "classify1|self|0.5|rand_full": {
+  "median": -0.011057723228077436,
+  "n": 32
+ },
+ "classify1|self|0.5|rand_rest": {
+  "median": -0.029031556823619607,
+  "n": 32
+ },
+ "operator|cross|0.25|fid_cos": {
+  "median": 0.8622947931000967,
+  "n": 160
+ },
+ "operator|cross|0.25|fid_cos_fam": {
+  "median": 0.6660462998086807,
+  "n": 160
+ },
+ "operator|cross|0.25|fid_r2": {
+  "median": 0.4645359440411328,
+  "n": 160
+ },
+ "operator|cross|0.25|map_after": {
+  "median": 0.0034943470419389246,
+  "n": 160
+ },
+ "operator|cross|0.25|map_diff": {
+  "median": 0.6074686293676935,
+  "n": 160
+ },
+ "operator|cross|0.25|map_full": {
+  "median": 0.07914246258494224,
+  "n": 160
+ },
+ "operator|cross|0.25|map_rest": {
+  "median": 0.08821512107549705,
+  "n": 160
+ },
+ "operator|cross|0.25|rand_after": {
+  "median": -0.0057724504273415946,
+  "n": 160
+ },
+ "operator|cross|0.25|rand_diff": {
+  "median": -0.03867286830754312,
+  "n": 160
+ },
+ "operator|cross|0.25|rand_full": {
+  "median": 0.00588456791321583,
+  "n": 160
+ },
+ "operator|cross|0.25|rand_rest": {
+  "median": -0.006539810580328671,
+  "n": 160
+ },
+ "operator|cross|0.5|fid_cos": {
+  "median": 0.8942709866230282,
+  "n": 160
+ },
+ "operator|cross|0.5|fid_cos_fam": {
+  "median": 0.7089537770129202,
+  "n": 160
+ },
+ "operator|cross|0.5|fid_r2": {
+  "median": 0.48694851940310424,
+  "n": 160
+ },
+ "operator|cross|0.5|map_after": {
+  "median": -0.004149869354647565,
+  "n": 160
+ },
+ "operator|cross|0.5|map_diff": {
+  "median": 0.2700095657323797,
+  "n": 160
+ },
+ "operator|cross|0.5|map_full": {
+  "median": -0.010418305429123635,
+  "n": 160
+ },
+ "operator|cross|0.5|map_rest": {
+  "median": 0.209459027699389,
+  "n": 160
+ },
+ "operator|cross|0.5|rand_after": {
+  "median": 0.0018406362307101679,
+  "n": 160
+ },
+ "operator|cross|0.5|rand_diff": {
+  "median": -0.004300334630237154,
+  "n": 160
+ },
+ "operator|cross|0.5|rand_full": {
+  "median": 0.0003116739162365767,
+  "n": 160
+ },
+ "operator|cross|0.5|rand_rest": {
+  "median": -0.002145729604988156,
+  "n": 160
+ },
+ "operator|self|0.25|map_after": {
+  "median": 0.16828422271766685,
+  "n": 80
+ },
+ "operator|self|0.25|map_diff": {
+  "median": 0.7649341539941819,
+  "n": 80
+ },
+ "operator|self|0.25|map_full": {
+  "median": 1.0019745921371719,
+  "n": 80
+ },
+ "operator|self|0.25|map_rest": {
+  "median": 0.17018812134577238,
+  "n": 80
+ },
+ "operator|self|0.25|rand_after": {
+  "median": 0.003584499907401198,
+  "n": 80
+ },
+ "operator|self|0.25|rand_diff": {
+  "median": -0.04928594936550753,
+  "n": 80
+ },
+ "operator|self|0.25|rand_full": {
+  "median": 0.002529770087049481,
+  "n": 80
+ },
+ "operator|self|0.25|rand_rest": {
+  "median": -0.0008657181805623302,
+  "n": 80
+ },
+ "operator|self|0.5|map_after": {
+  "median": 0.518646019137214,
+  "n": 80
+ },
+ "operator|self|0.5|map_diff": {
+  "median": 0.5452938066351167,
+  "n": 80
+ },
+ "operator|self|0.5|map_full": {
+  "median": 1.001207867793294,
+  "n": 80
+ },
+ "operator|self|0.5|map_rest": {
+  "median": 0.4556552903194523,
+  "n": 80
+ },
+ "operator|self|0.5|rand_after": {
+  "median": 0.00096307584194094,
+  "n": 80
+ },
+ "operator|self|0.5|rand_diff": {
+  "median": -0.005776693541830838,
+  "n": 80
+ },
+ "operator|self|0.5|rand_full": {
+  "median": -0.0007012695857222434,
+  "n": 80
+ },
+ "operator|self|0.5|rand_rest": {
+  "median": 0.0008556405772853624,
+  "n": 80
+ }
+}
