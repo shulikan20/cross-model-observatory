@@ -1,0 +1,1 @@
+2026-12-13T01:48:35 4f2601312b5758559084d96f1c9b5633f9bf7511-dirty argv=/home/user/cross-model-observatory/experiments/p2_integration.py --config configs/p2_integration_test.yaml

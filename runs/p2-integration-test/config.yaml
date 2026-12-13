@@ -1,0 +1,12 @@
+name: p2-integration-test
+date: 2026-12-13
+mode: confirmatory
+seed: 0
+n_worlds: 40
+splits:
+- test
+models:
+- qwen1.5b
+- qwen3b
+- smollm1.7b
+- olmo1b
