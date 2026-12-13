@@ -1,3 +1,32 @@
 23:03:16 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 23:03:21 [lpatch] val twins 98, train twins 300
 23:04:23 [lpatch] states qwen0.5b 67s
+23:05:16 [mem] footprint 4.0 GB (settled None, RAM 16 GB)
+23:06:56 [lpatch] states qwen1.5b 153s
+23:07:16 [mem] footprint 5.5 GB (settled None, RAM 16 GB)
+23:09:16 [mem] footprint 8.1 GB (settled None, RAM 16 GB)
+23:11:16 [mem] footprint 8.2 GB (settled None, RAM 16 GB)
+23:11:45 [lpatch] states qwen3b 289s
+23:12:39 [lpatch] B=qwen0.5b f=0.75 A=qwen1.5b done
+23:13:16 [mem] footprint 5.0 GB (settled 5.0, RAM 16 GB)
+23:13:38 [lpatch] B=qwen0.5b f=0.75 A=qwen3b done
+23:13:38 [lpatch] B=qwen0.5b 113s
+23:15:09 [lpatch] B=qwen1.5b f=0.75 A=qwen0.5b done
+23:15:16 [mem] footprint 9.9 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:16:49 [lpatch] B=qwen1.5b f=0.75 A=qwen3b done
+23:16:49 [lpatch] B=qwen1.5b 191s
+23:17:16 [mem] footprint 10.8 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:17:46 [mem] footprint 10.8 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:18:16 [mem] footprint 10.8 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:18:46 [mem] footprint 10.7 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:19:16 [mem] footprint 10.7 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:19:36 [lpatch] B=qwen3b f=0.75 A=qwen0.5b done
+23:19:46 [mem] footprint 13.5 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:20:16 [mem] footprint 10.5 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:20:46 [mem] footprint 10.5 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:21:16 [mem] footprint 10.6 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:21:46 [mem] footprint 10.5 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:22:16 [mem] footprint 10.5 GB (settled 5.0, RAM 16 GB)  WARNING: growing, possible leak
+23:22:33 [lpatch] B=qwen3b f=0.75 A=qwen1.5b done
+23:22:33 [lpatch] B=qwen3b 344s
+23:22:33 [lpatch] done

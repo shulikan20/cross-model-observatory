@@ -2545,3 +2545,18 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **Observation:** image-only encoders know the kind of relation but not which object is where. Given the right type, they decode the antonym at or below chance (ratio 0.42–0.49). The LMs decode both perfectly.
 - **Diagnosis for the G3b/G4 antonym null:** no detectable structure in the representation used (CLS / mean-pooled), not a failure of the map. This is a caveat on the measurement: pooling over patches discards where each object is. Patch-level features might keep role, and that is untested.
 - **Approximate:** the two probes are separate fits, so the ratio is only indicative.
+
+## 2026-12-13 23:23 UTC — H-039 OBSERVATION (val), scored against N0–N3
+`runs/p2-contrast-patch`, `experiments/p2_contrast_patch_h039.py` (committed before results). 174 used cells: opswap 120, ordswap 54. Ordswap is often not followed: gap ≥ 1 nat in 10/36, 16/36 and 28/36 cells for 0.5B / 1.5B / 3B.
+- **Medians:** own ×1 0.98; diff_out ×1 / ×2 0.23 / **0.56**; diff_sign ×1 / ×2 0.12 / 0.36; ridge ×1 / ×2 0.39 / 0.66; rand ×1 / ×2 0.06 / 0.22; other ×1 0.03 (from ±k rules: 0.03, n 144).
+- **N0 met. N1 met, narrowly:** 0.56 ≥ 0.5 and ≥ rand 0.22 + 0.3 = 0.52. **N3 met:** a ±k difference does not switch add→multiply (0.03). **N2:** diff_sign best 0.36.
+- **Per rule (×2):**
+  - **opswap:** own 1.00, diff_out 0.65, diff_sign 0.40, ridge 0.6–0.83 by recipient, rand 0.27.
+  - **ordswap:** own 0.85 (Qwen-3B 0.47), diff_out 0.21, diff_sign 0.05, rand −0.03.
+- **Per recipient (diff_out ×2):** 0.5B 0.70, 1.5B 0.77, 3B 0.31.
+- **Observations:**
+  - The pooled pass is carried by add vs multiply. "Which operand is doubled" is weakly followed by the models, and weakly carried by the query tokens in Qwen-3B (own 0.47). So that rule tests the setup more than transfer.
+  - The transferred difference is specific: a ±k difference does nothing to add vs multiply.
+  - **New:** for add vs multiply, the ordinary whole-state map works about as well as the difference map (0.66 vs 0.56). For ±k it failed (0.10 vs 0.84). This fits the H-037 diagnosis: whole-state maps miss *small* rule components. The ±k contrast is small (a one-off shift); add vs multiply changes the answer a lot and is carried by a larger part of the state.
+  - rand ×2 is 0.27 for opswap: random perturbations of that size already move B partly. The margin over damage is therefore smaller than for ±k.
+- **Per the pre-registration,** N1 holding means a held-out test run follows: same config, test twins, same scorer. The thin margin is noted before the test.

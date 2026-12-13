@@ -462,11 +462,11 @@
    "mode": "investigative",
    "prediction": "N1: diff_out best alpha >=0.5 and >= rand+0.3 (val)",
    "kill_criterion": "N1 fails on val",
-   "status": "proposed",
+   "status": "supported",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-13T23:03:11",
-   "updated": "2026-12-13T23:03:11"
+   "updated": "2026-12-13T23:23:02"
   }
  ],
  "hypothesis_runs": [
@@ -623,6 +623,11 @@
   [
    "H-038",
    "runs/p2-late-patch-xf-test",
+   "evidence"
+  ],
+  [
+   "H-039",
+   "runs/p2-contrast-patch",
    "evidence"
   ]
  ],
@@ -1100,6 +1105,12 @@
    "proposed",
    "created",
    "2026-12-13T23:03:11"
+  ],
+  [
+   "H-039",
+   "supported",
+   "Val: diff_out x2 0.56 vs rand 0.22 (N1 narrowly met), driven by add-vs-multiply; specific (other from +/-k 0.03). Test run follows.",
+   "2026-12-13T23:23:02"
   ]
  ]
 }
