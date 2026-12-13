@@ -479,6 +479,54 @@
    "findings_ref": "",
    "created": "2026-12-13T23:47:06",
    "updated": "2026-12-13T23:47:06"
+  },
+  {
+   "id": "H-041",
+   "statement": "A layer band exists where content is invariant across forms of expression geometrically and functionally (cross-form patch >= 0.8 of same-form).",
+   "mode": "exploratory",
+   "prediction": "prediction set before the M1 run",
+   "kill_criterion": "no band where cross-form patch >= 0.5 of same-form",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-13T23:59:14",
+   "updated": "2026-12-13T23:59:14"
+  },
+  {
+   "id": "H-042",
+   "statement": "Output language/register steering and task computation are doubly dissociable in 1-3B Transformers.",
+   "mode": "exploratory",
+   "prediction": "prediction set before the M2 run",
+   "kill_criterion": "accuracy drops at every dose where style shifts beyond random",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-13T23:59:14",
+   "updated": "2026-12-13T23:59:14"
+  },
+  {
+   "id": "H-043",
+   "statement": "A narrator with access to the doer's internal state predicts the doer's correctness better than the doer's own confidence and better than a text-only narrator.",
+   "mode": "exploratory",
+   "prediction": "prediction set before the M3 run",
+   "kill_criterion": "state-access narrator <= doer self-confidence",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-13T23:59:14",
+   "updated": "2026-12-13T23:59:14"
+  },
+  {
+   "id": "H-044",
+   "statement": "Latent communication beats verbal reports only for graded content, not for discrete facts.",
+   "mode": "exploratory",
+   "prediction": "prediction set before the M4 run",
+   "kill_criterion": "no content type where latent > verbal",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-13T23:59:14",
+   "updated": "2026-12-13T23:59:14"
   }
  ],
  "hypothesis_runs": [
@@ -1140,6 +1188,30 @@
    "proposed",
    "created",
    "2026-12-13T23:47:06"
+  ],
+  [
+   "H-041",
+   "proposed",
+   "created",
+   "2026-12-13T23:59:14"
+  ],
+  [
+   "H-042",
+   "proposed",
+   "created",
+   "2026-12-13T23:59:14"
+  ],
+  [
+   "H-043",
+   "proposed",
+   "created",
+   "2026-12-13T23:59:14"
+  ],
+  [
+   "H-044",
+   "proposed",
+   "created",
+   "2026-12-13T23:59:14"
   ]
  ]
 }

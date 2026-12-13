@@ -1,2 +1,11 @@
 23:47:14 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 23:47:17 [lpatch] val twins 154, train twins 480
+23:48:19 [lpatch] states qwen0.5b 66s
+23:49:14 [mem] footprint 4.2 GB (settled None, RAM 16 GB)
+23:51:00 [lpatch] states qwen1.5b 161s
+23:51:14 [mem] footprint 7.4 GB (settled None, RAM 16 GB)
+23:53:14 [mem] footprint 8.2 GB (settled None, RAM 16 GB)
+23:55:14 [mem] footprint 8.3 GB (settled None, RAM 16 GB)
+23:56:20 [lpatch] states qwen3b 320s
+23:57:14 [mem] footprint 6.6 GB (settled 6.6, RAM 16 GB)
+23:59:14 [mem] footprint 7.3 GB (settled 6.6, RAM 16 GB)
