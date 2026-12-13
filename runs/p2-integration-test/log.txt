@@ -1,1 +1,10 @@
 01:48:36 [integ] 20 (wP, wQ) pairs
+01:49:06 [integ] qwen1.5b messages: a_ok 0.15; e.g. 'The tessik is a kind of tax.'
+01:49:51 [integ] qwen3b messages: a_ok 0.80; e.g. 'The tessik is taxed.'
+01:50:21 [integ] smollm1.7b messages: a_ok 0.35; e.g. 'The tessik is a tax-gatherer.'
+01:50:45 [integ] olmo1b messages: a_ok 0.15; e.g. 'The tessik is a tax collector.'
+01:52:04 [integ] B=qwen1.5b done in 79s
+01:54:25 [integ] B=qwen3b done in 141s
+01:55:52 [integ] B=smollm1.7b done in 87s
+01:56:54 [integ] B=olmo1b done in 62s
+01:56:55 [integ] done

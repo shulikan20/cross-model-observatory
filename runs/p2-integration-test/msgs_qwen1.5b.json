@@ -1,0 +1,122 @@
+[
+ {
+  "world": 3,
+  "flipped": false,
+  "msg": "The tessik is a kind of tax.",
+  "a_ok": false
+ },
+ {
+  "world": 7,
+  "flipped": false,
+  "msg": "The skelp is a glowing stone.",
+  "a_ok": false
+ },
+ {
+  "world": 11,
+  "flipped": false,
+  "msg": "The yassock is a tax collector.",
+  "a_ok": false
+ },
+ {
+  "world": 15,
+  "flipped": false,
+  "msg": "The lortz is a tax collector.",
+  "a_ok": false
+ },
+ {
+  "world": 19,
+  "flipped": false,
+  "msg": "The triddle is a glowing plant.",
+  "a_ok": false
+ },
+ {
+  "world": 23,
+  "flipped": false,
+  "msg": "The kisset is a kind of animal that floats.",
+  "a_ok": true
+ },
+ {
+  "world": 27,
+  "flipped": false,
+  "msg": "The pleks is a glowing animal.",
+  "a_ok": false
+ },
+ {
+  "world": 31,
+  "flipped": false,
+  "msg": "The kcossay is a tax on korrite.",
+  "a_ok": false
+ },
+ {
+  "world": 35,
+  "flipped": false,
+  "msg": "The ztrol is a kind of plant that lives near the Kem.",
+  "a_ok": false
+ },
+ {
+  "world": 39,
+  "flipped": false,
+  "msg": "The elddirt is a tax collector.",
+  "a_ok": false
+ },
+ {
+  "world": 3,
+  "flipped": true,
+  "msg": "The tessik is a kind of glass animal.",
+  "a_ok": false
+ },
+ {
+  "world": 7,
+  "flipped": true,
+  "msg": "The skelp is a kind of stone that fades.",
+  "a_ok": true
+ },
+ {
+  "world": 11,
+  "flipped": true,
+  "msg": "The yassock eats everything that eats duskmoss.",
+  "a_ok": false
+ },
+ {
+  "world": 15,
+  "flipped": true,
+  "msg": "The lortz is a kind of machine that lives near the V.",
+  "a_ok": false
+ },
+ {
+  "world": 19,
+  "flipped": true,
+  "msg": "The triddle is a kind of plant that eats glimmerfruit.",
+  "a_ok": false
+ },
+ {
+  "world": 23,
+  "flipped": true,
+  "msg": "The kisset is a kind of animal that lives in the Kem.",
+  "a_ok": false
+ },
+ {
+  "world": 27,
+  "flipped": true,
+  "msg": "The pleks is made of a kind of material that fades.",
+  "a_ok": true
+ },
+ {
+  "world": 31,
+  "flipped": true,
+  "msg": "The kcossay is a korrite animal.",
+  "a_ok": false
+ },
+ {
+  "world": 35,
+  "flipped": true,
+  "msg": "The ztrol is a kind of plant that lives near the Kem.",
+  "a_ok": false
+ },
+ {
+  "world": 39,
+  "flipped": true,
+  "msg": "The elddirt is a kind of animal that lives near the D.",
+  "a_ok": false
+ }
+]
