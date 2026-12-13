@@ -139,3 +139,8 @@ jobs:
     deps: []
     done: runs/p2-vision/results_explore.json
     cmd: python3 -m experiments.p2_vision extract && python3 -m experiments.p2_vision analyse --split explore
+  - id: vision-g1-partial
+    where: mac   # G1 explore re-analysis with the partial RSA (no new forward passes)
+    deps: []
+    done: runs/p2-vision/results_explore_v2.json
+    cmd: python3 -m experiments.p2_vision analyse --split explore && cp runs/p2-vision/results_explore.json runs/p2-vision/results_explore_v2.json
