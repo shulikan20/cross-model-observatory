@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Rewritten 2026-12-13 01:46 UTC.*
+*Rewritten 2026-12-13 01:46 UTC; sections on competition (Block B) and complementary integration (Block C1) added 2026-12-13 ~16:40 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in all planned families except vision (G).
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
@@ -31,7 +31,12 @@
 9. **What transplants between models is "which label sits here", not the digested rule.** One-token label assignments transfer across model families as well as within a model (about 0.9). The digested operator state does not (≤ 0.06). A check on whether this null is the mapping's fault is running.
 10. **Between models talking in text, content matters, not source.** Model B updates toward model A's claim by about 0.45 when A's message states the fact, and about 0.06 when it doesn't, whatever model A is. Information is lost when A summarises, not when B listens. Confirmed on held-out worlds (H-022).
 
+11. **Foreign states win easily where the rule is a label, and only partly where it is computed** (Block B, exploratory). When B holds one rule and another model's conflicting state replaces B's, label rules switch completely. For an invented operator the takeover is mostly but not fully complete: B keeps about a fifth of its own rule, where its own re-inserted state leaves nothing. The remainder tracks how well the foreign state is aligned with B's own coding. So far that fits a weak or misaligned signal; there is no evidence yet of B actively pushing back. A matched-strength follow-up that separates the two is queued.
+12. **When two models each hold half of what's needed, plain text relay is enough, and the format matters** (Block C1, exploratory). B combines its own rule with a relation that "a colleague says" about as well as when it reads everything itself (0.65–1.6 of that). The same relation as a structured record carries much less (0.2–0.76). Summaries written by A lose most of the loss at A: A often doesn't mention the relation at all. When it does, B uses A's words about as well as the original sentence.
+
 For passing information, **text still beats latent states** at equal size (phase 1).
+
+**Four levels of evidence (D-026).** Results are now tagged by the strongest level they reach: *geometric* (states look alike), *semantic* (the same content is decodable), *functional* (one model's states, mapped across, still work in another), *causal* (changing them changes behaviour). Items 1–3, 9 and 11 are functional/causal; 4–6 are mostly geometric/semantic; 7, 8, 10 and 12 are behavioural or causal within a model. Convergence is not assumed to be the destination.
 
 ---
 
@@ -113,6 +118,21 @@ Predictions that failed, all logged:
   - cross-family 0.11 [0.07, 0.13], within Qwen 0.18, own model 0.20;
   - recipients take it up equally from other families and their own (difference −0.01).
 
+### Block B · Competition between conflicting rules (exploratory, val)
+- **Design:** B reads its own rule; at depth f, B's states at rule positions are replaced (or added to) with states from A, which read a conflicting rule. Three recipients (Qwen 0.5B/1.5B/3B), cross-model maps fit on same-format prompts. A damage index (drop in answer probability > 1 nat) filters out additive pushes that only break the model.
+- **Which positions decide:** for label rules, the label tokens alone (replacing the rest does nothing). For the operator, both the differing token and the rest of the rule text carry it at 50% depth.
+- **Takeover:** foreign label states switch B fully. Foreign operator states take over most of the way: B retains 0.16–0.23 of its own rule (E = 1 would mean B unchanged), against 0.00 when B's own conflicting state is inserted (the reference for a complete switch). At 25% depth, cells with better alignment are taken over more (ρ = −0.75 between alignment and B's retention).
+- **Withdrawn:** an earlier "×4 dose reaches ceiling" reading measured damage, not takeover.
+- **Reading (D-026):** "B resists" is not yet supported. Every effect so far is consistent with a foreign signal that is weaker and partly mis-aimed. The queued v2 run holds strength equal (B's own direction scaled to the foreign signal's projection) and tests compatible vs conflicting donors, replace vs add, and the orthogonal remainder; opposition would show up as the orthogonal part pushing B back toward its own rule.
+
+### Block C1 · Complementary halves through plain channels (exploratory, 30 worlds)
+- **Design:** A holds the entity's relation ("the zorbel lives near the Vantor river"), B holds the rule ("everything that lives near the Vantor river is heavy"). Neither alone determines the property; the score is the matched-minus-mismatched effect relative to one model reading both.
+- **Text relay:** 1.42, 0.65, 1.63, 0.78 of the single-reader effect (Qwen 1.5B, Qwen 3B, SmolLM 1.7B, OLMo 1B). Hearing the relation last helps two models.
+- **Structured record ("zorbel | lives near | the Vantor river"):** 0.76, 0.23, 0.73, 0.20: consistently weaker than the sentence.
+- **A's own summary:** 0.18–0.65 on average. A mentions the relation's object in only 37–62% of summaries; where it does, B uses it almost as well as the verbatim sentence. Diagnosis: loss at the sender.
+- **Design flaw (logged):** two controls (A alone, sham) are zero by construction and carry no information; the matched-minus-mismatched contrast is the real control.
+- **Emergence:** not applicable; plain text already solves it. C2 (running) asks whether A's half can be passed as internal states, and from which depth.
+
 ### Step 4 · Formation (6 models, synthetic worlds, all 6 piece orders)
 - **H-018, confirmed on 10 held-out worlds:** association 79–89% of the matched effect; application index 0.71 → 1.14 → 1.59 across Qwen sizes.
 - **Order:** states diverge most at about 75% depth and re-converge near the output. Random models never re-converge.
@@ -193,7 +213,9 @@ Predictions that failed, all logged:
 - In-context rules are consulted at the last moment, not compiled. Label assignments then transplant across families almost perfectly.
 
 ## What I'd explore next
-1. **Competition (running):** when a recipient holds one rule and a foreign model's conflicting state is injected, which positions decide, how complete is the takeover, and does alignment predict it?
+1. **Competition v2 (queued, Mac):** with signal strength matched, does a recipient merely fail to take up a conflicting foreign rule, or actively oppose it?
+1b. **Latent channel for complementary halves (C2, running):** can A's half be passed as states, and from which depth? A smoke test suggests mid-depth states of a relation already contain its integration with the reader's own rule, so only shallow, more lexical states may transfer.
+1c. **Relations across modalities (G3, running on the Mac):** do vision models and language models encode spatial relations in a mutually mappable way for unseen object pairs?
 2. **Non-linear maps for the late, answer-forming state** (linear maps fail even at 0.95 accuracy).
 3. **Vision follow-ups:** a controlled nature/convention test inside one image domain, e.g. photos of animals vs photos of banknotes or buildings, with matched counts.
 4. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
