@@ -1251,3 +1251,18 @@ Run `runs/p2-integration-test/` (cloud, 01:48–01:57). The value is E(relay) �
 **Caveats:**
 - The self-pair n is small (29).
 - Text channel only. The result says nothing about latent channels, where the source's geometry could matter.
+
+## 2026-12-13 02:01 UTC — Step 5b expectations: competition through a latent channel (exploratory)
+
+Design: `experiments/p2_integration_latent.py`, `configs/p2_integration_latent.yaml`. B reads world wQ; at B's final position (the one predicting the property) and relative depth f ∈ {0.5, 0.75, 0.9}, its residual state is replaced by h_B(Q) + α(M(h_A(P)) − h_B(Q)), α ∈ {0.5, 1}. M is a ridge A→B map fit on the bank 'last' states; for self, M is the identity. Controls: shuffled (A's mapped state from a world whose property is neither P nor Q) and norm-matched noise. E is defined as in step 5. Models: qwen1.5b, qwen3b, smollm1.7b, olmo1b; all ordered pairs; train+val worlds.
+
+**Observation (smoke test, qwen0.5b, 4 train worlds; seen before writing this; it shaped the design).**
+- At f = 0.5, the self-swap gives E ≈ 0. At f = 0.75–0.9, E ≈ 0.4–1.0. The answer is not yet at the final position at mid-depth.
+- The shuffled control gives E ≈ 0.3–0.7 at late depth. Overwriting the final state erases part of B's own Q-reading, whatever replaces it.
+- **Definition, fixed now:** transfer T = E(α=1) − E(shuffled), the part of the effect specific to A's content.
+
+**Expectations (exploratory; no kill criterion, since the design was just changed after the smoke test):**
+- L1. Self T ≥ 0.3 at f = 0.9. This is the positive control. If it fails, the channel is uninformative and nothing else is read.
+- L2. Unlike text (H-022: source didn't matter), the latent channel degrades with incompatibility: T(self) > T(same family) > T(cross-family) at f = 0.9. This follows from phase 1 (ridge maps keep identity but lose detail) and from H-020 (operator rules didn't transfer cross-model).
+- L3. Map fidelity (cos to B's own P state) orders the same way and predicts T across pairs.
+- L4. Noise E ≈ 0 ± 0.15. α = 0.5 gives smaller T than α = 1.

@@ -94,3 +94,8 @@ jobs:
     deps: []
     done: runs/p2-integration-test/B_olmo1b.json
     cmd: python3 -m experiments.p2_integration --config configs/p2_integration_test.yaml
+  - id: integration-latent
+    where: cloud
+    deps: []
+    done: runs/p2-integration-latent/B_olmo1b.json
+    cmd: python3 -m experiments.p2_integration_latent --config configs/p2_integration_latent.yaml
