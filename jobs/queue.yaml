@@ -215,7 +215,7 @@ jobs:
     done: cache/relations_v1/vit-rand.npz
     cmd: python3 -m experiments.p2_relations extract-vision && python3 -m experiments.p2_relations sheet
   - id: relations-lm
-    where: cloud   # G3 LM extraction
-    deps: []
+    where: mac   # G3 LM extraction (on the Mac: the analysis needs both caches in one place)
+    deps: [relations-vision]
     done: runs/p2-relations/lm_done.txt
     cmd: python3 -m experiments.p2_relations extract-lm && date > runs/p2-relations/lm_done.txt
