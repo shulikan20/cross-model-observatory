@@ -1,0 +1,7 @@
+{
+ "worker": "cloud",
+ "host": "vm",
+ "started": "2026-12-13T00:55:32+00:00",
+ "heartbeat": "2026-12-13T00:55:32+00:00",
+ "cmd": "python3 -m experiments.p2_convergence --sizes olmo1b --steps 0,300,10000,30000,100000,300000,1000000,1907359 --refs qwen1.5b,smollm1.7b,pythia1.4b --out p2_convergence_olmo"
+}
