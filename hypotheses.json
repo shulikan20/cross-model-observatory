@@ -258,11 +258,11 @@
    "mode": "confirmatory",
    "prediction": "Test worlds: given a correct message, |self - cross| <=0.10; correct - incorrect >=0.25; last > first in >=14/16 pairs.",
    "kill_criterion": "|self - cross| > 0.10 given a correct message.",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "integration",
    "findings_ref": "FINDINGS 2026-12-13 01:44",
    "created": "2026-12-13T01:44:16",
-   "updated": "2026-12-13T01:44:16"
+   "updated": "2026-12-13T01:57:38"
   }
  ],
  "hypothesis_runs": [
@@ -549,6 +549,12 @@
    "proposed",
    "created",
    "2026-12-13T01:44:16"
+  ],
+  [
+   "H-022",
+   "confirmed_heldout",
+   "FINDINGS 2026-12-13 01:58: P1-P3 met on test worlds",
+   "2026-12-13T01:57:38"
   ]
  ]
 }
