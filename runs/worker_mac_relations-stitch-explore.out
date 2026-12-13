@@ -68,3 +68,42 @@
 20:54:47 [g4] qwen1.5b pair scissors|pencil done
 20:54:47 [g4] qwen1.5b done: oracle 0.93 text 1.00 dinov2s|mean@1 0.79 vit-sup|mean@1 0.76 clip-vis|mean@1 0.80 vit-rand|mean@1 0.62 pixels-rgb@1 0.57 randdir@1 0.55
 Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5618.11it/s]
+20:55:53 [g4] smollm1.7b oracle fit f=0.25 (layer 6): {'all': 0.70625, 'cross': 0.728125, 'antonym': 0.575, 'contact': 0.6375}
+20:56:40 [g4] smollm1.7b oracle fit f=0.5 (layer 12): {'all': 0.9705357142857143, 'cross': 0.990625, 'antonym': 0.85, 'contact': 0.975}
+20:57:27 [g4] smollm1.7b oracle fit f=0.75 (layer 18): {'all': 0.9196428571428571, 'cross': 0.95625, 'antonym': 0.7, 'contact': 0.95}
+20:58:14 [g4] smollm1.7b pair backpack|cup done
+20:58:43 [g4] smollm1.7b pair backpack|fish done
+20:59:11 [g4] smollm1.7b pair backpack|leaf done
+20:59:39 [g4] smollm1.7b pair bread|cup done
+21:00:07 [g4] smollm1.7b pair bread|fish done
+21:00:35 [g4] smollm1.7b pair bread|gift done
+21:01:03 [g4] smollm1.7b pair bread|mushroom done
+21:01:31 [g4] smollm1.7b pair bread|scissors done
+21:02:00 [g4] smollm1.7b pair cactus|bread done
+21:02:28 [g4] smollm1.7b pair cactus|fish done
+21:02:56 [g4] smollm1.7b pair cactus|leaf done
+21:03:24 [g4] smollm1.7b pair cat|cactus done
+21:03:52 [g4] smollm1.7b pair cat|pencil done
+21:04:20 [g4] smollm1.7b pair cup|bread done
+21:04:48 [g4] smollm1.7b pair cup|cactus done
+21:05:16 [g4] smollm1.7b pair cup|cat done
+21:05:44 [g4] smollm1.7b pair cup|fish done
+21:06:13 [g4] smollm1.7b pair cup|gift done
+21:06:41 [g4] smollm1.7b pair cup|pencil done
+21:07:09 [g4] smollm1.7b pair fish|leaf done
+21:07:37 [g4] smollm1.7b pair frog|gift done
+21:08:05 [g4] smollm1.7b pair frog|pencil done
+21:08:33 [g4] smollm1.7b pair frog|scissors done
+21:09:01 [g4] smollm1.7b pair gift|backpack done
+21:09:29 [g4] smollm1.7b pair gift|fish done
+21:09:57 [g4] smollm1.7b pair gift|scissors done
+21:10:25 [g4] smollm1.7b pair leaf|frog done
+21:10:53 [g4] smollm1.7b pair leaf|gift done
+21:11:22 [g4] smollm1.7b pair leaf|mushroom done
+21:11:50 [g4] smollm1.7b pair leaf|pencil done
+21:12:18 [g4] smollm1.7b pair pencil|backpack done
+21:12:46 [g4] smollm1.7b pair pencil|frog done
+21:13:14 [g4] smollm1.7b pair pencil|gift done
+21:13:42 [g4] smollm1.7b pair pencil|scissors done
+21:14:10 [g4] smollm1.7b pair scissors|cactus done
+21:14:38 [g4] smollm1.7b pair scissors|fish done
