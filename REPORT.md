@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Rewritten 2026-12-13 02:00 UTC.*
+*Rewritten 2026-12-13 01:46 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in all planned families except vision (G).
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
