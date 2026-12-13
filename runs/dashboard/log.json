@@ -106,5 +106,9 @@
  {
   "at": "2026-12-13T17:03:00Z",
   "text": "Big-picture plan added to the dashboard. Cross-modal relations (G3): trained vision encoders did no better than raw pixels on any measure, so these scenes can't test learned relational structure; the hypothesis is dropped pending a redesign. Integration (C1): when two models each hold half the facts, a plain text relay works about as well as one model reading everything; a structured record carries much less. Latent channel (C2) running: first results show shallow internal states pass the missing fact across model families about 40% as well as text; deeper ones don't."
+ },
+ {
+  "at": "2026-12-13T17:55:00Z",
+  "text": "Competition (Block B) wrapped up for now: a model's resistance to a conflicting rule looks like a switching threshold, not pushback. Its own conflicting direction, at the same size, flips it just as well; foreign states are a weaker, partly misaligned version. Relations across modalities, redesigned (G3b): once pixel layout no longer reveals the relation, vision models trained only on images still line up with language models on the kind of spatial relation (0.86 vs 0.54-0.65 for pixels and random networks) on the explore pairs; held-out confirm pairs are running now. Latent channel (C2): 3 of 4 recipients done."
  }
 ]

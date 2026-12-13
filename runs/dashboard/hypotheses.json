@@ -382,5 +382,17 @@
   "kill": "R3 fails on confirm pairs",
   "family": "G",
   "updated": "2026-12-13T16:59:45"
+ },
+ {
+  "id": "H-033",
+  "plain": "With scenes where object positions, sizes and backgrounds vary (so raw pixels no longer give the answer), vision models that never read text still organise kinds of spatial relation (a gap above, resting on top, side by side, bigger) the way language models do, for unseen objects.",
+  "evidence": "Explore pairs: all 4 predictions met. A map from vision to language space places held-out relation kinds correctly 86% of the time, vs 54-65% for pixels and a random network; CLIP (saw text) 91%. Which object is where does not transfer. Held-out confirm pairs running (one look).",
+  "statement": "Image-only vision encoders and language models share relational organisation (layout types: vertical-gap, contact, horizontal, size) beyond what pixel layout gives, generalising to unseen objects.",
+  "mode": "confirmatory",
+  "status": "running",
+  "prediction": "B2: cross-type 2v2 vision->LM >= 0.75, >= pixel floor + 0.10, >= vit-rand + 0.10; trained LMs >= rand LM + 0.10 (FINDINGS 2026-12-13 G3b).",
+  "kill": "B2 fails on the confirm pairs.",
+  "family": "G3 vision-language relations",
+  "updated": "2026-12-13T17:12:44"
  }
 ]

@@ -42,12 +42,12 @@
  {
   "order": 5,
   "block": "G3. Relations across modalities",
-  "experiment": "Spatial relations: vision models vs language models (H-032)",
+  "experiment": "Spatial relations: vision vs language models (H-032, then redesigned G3b / H-033)",
   "question": "Do vision encoders that never read text and language models encode relations like 'above', 'inside', 'bigger' in a mutually mappable way, for object pairs never seen?",
   "could_show": "Whether relational structure, not just objects, is shared across modalities; pixels and untrained models as floors",
   "level": "geometric, semantic, functional",
-  "status": "running (Mac)",
-  "result": "Pre-registered; feature extraction running."
+  "status": "running (confirm, Mac)",
+  "result": "First scenes: trained vision = raw pixels, so untestable (H-032 dropped). Redesigned scenes: explore pairs meet all 4 predictions (0.86 vs floors 0.54-0.65); role binding (which object is where) does not transfer. Held-out confirm running."
  },
  {
   "order": 6,
@@ -62,12 +62,12 @@
  {
   "order": 7,
   "block": "B. Competition and resistance",
-  "experiment": "Competition v2: matched-strength, compatible vs conflicting, replace vs add",
+  "experiment": "Competition v2/v3: matched strength, compatible vs conflicting, replace vs add, dose",
   "question": "Is a failed takeover because the signal is weak, or because the model pushes back?",
   "could_show": "'Ineffective' vs 'actively opposed', with strength held equal",
   "level": "causal",
-  "status": "queued (Mac)",
-  "result": "Pre-registered; smoke test passed its sanity checks."
+  "status": "done (validation)",
+  "result": "No active opposition anywhere. Resistance is a threshold: B's own conflicting direction at the same size flips it as well; the foreign signal is weaker per unit size and partly misaligned."
  },
  {
   "order": 8,
@@ -87,7 +87,7 @@
   "could_show": "Whether latent integration matches text, and whether deep states are already too entangled with the reader's own context",
   "level": "functional, causal",
   "status": "running (cloud)",
-  "result": "Smoke test: mid-depth states computed without the rule don't stand in even within a model; shallow depths added."
+  "result": "3 of 4 recipients: shallow states carry the missing fact across families about as well as the recipient's own states (~0.4 of text), specific to the right object; fades with depth."
  },
  {
   "order": 10,
