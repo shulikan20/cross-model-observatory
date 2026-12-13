@@ -90,5 +90,9 @@
  {
   "at": "2026-12-13T12:40:00Z",
   "text": "Diagnosis: the cross-model rule signal is there, but the recipient resists it. Replacing its states transfers the rule (0.26); adding the same signal on top of its own reading barely does (0.06). Earlier 'doesn't cross' transplant results measured override, not carried information. Re-running the family test (H-031) with replacement."
+ },
+ {
+  "at": "2026-12-13T13:58:00Z",
+  "text": "H-031 (val): the processed arithmetic rule crosses into other model families at 0.12 vs 0.17 within Qwen, with no consistent same-family advantage - inconclusive by my pre-set thresholds, so a held-out test is running. Resistance test: the translated signal is both too small (0.58x) and mostly misaligned (cos 0.31) with the recipient's own coding; amplified 4x it matches the recipient's own signal (control still pending)."
  }
 ]

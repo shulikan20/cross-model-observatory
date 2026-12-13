@@ -291,8 +291,8 @@
   "why": "Retry the family question with the patch type that works within Qwen",
   "state": "running",
   "machine": "mac",
-  "pct": 5,
-  "note": "5x5 models; ~1.5 h",
+  "pct": 60,
+  "note": "val: crosses families at 0.12 (Qwen-Qwen 0.17), no same-family advantage; held-out test running on Mac",
   "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  }

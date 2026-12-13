@@ -362,13 +362,13 @@
  {
   "id": "H-031",
   "plain": "Second try at the family question. Instead of ADDING the other model's rule signal on top of what the recipient already read (which the recipient resists), REPLACE the recipient's states at the rule positions with the translated states. Does the arithmetic rule then cross into SmolLM and OLMo?",
-  "evidence": "Running (pre-registered).",
+  "evidence": "Validation: yes, partly - the rule crosses into SmolLM/OLMo at 0.12 vs 0.17 between Qwen models (a model's own: 0.23), and Qwen-1.5B takes as much from other families as from its own. That falls between my pre-set lines (inconclusive), so a held-out test with fixed layers is running.",
   "statement": "Measured by replacement (carried information, not override), the digested operator state transplants across model families with arithmetic-covering maps.",
   "mode": "investigative",
   "status": "running",
   "prediction": "M: qwen-qwen restw rep>=0.15; H: cross-fam >=0.15 and >=0.5x qwen-qwen; repsh<=0.05",
   "kill": "M holds and cross-fam <=0.08",
   "family": "D",
-  "updated": "2026-12-13T12:35:30"
+  "updated": "2026-12-13T13:44:01"
  }
 ]
