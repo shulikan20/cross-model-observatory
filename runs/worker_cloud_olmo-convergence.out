@@ -1,0 +1,25 @@
+
+=== 2026-12-13T00:55:34+00:00 cloud start: python3 -m experiments.p2_convergence --sizes olmo1b --steps 0,300,10000,30000,100000,300000,1000000,1907359 --refs qwen1.5b,smollm1.7b,pythia1.4b --out p2_convergence_olmo
+00:55:37 [conv] models 12; missing []
+00:55:47 [conv] core rows 289 (dropped 0)
+00:55:52 [conv] olmo1b@step0: xfam=0.350 xfam_best=0.355 lang=0.047 sense=-0.018
+00:55:57 [conv] olmo1b@step300: xfam=0.309 xfam_best=0.315 lang=0.034 sense=-0.027
+00:56:01 [conv] olmo1b@step10000: xfam=0.892 xfam_best=0.901 lang=0.310 sense=0.453
+00:56:06 [conv] olmo1b@step30000: xfam=0.896 xfam_best=0.908 lang=0.534 sense=0.464
+00:56:11 [conv] olmo1b@step100000: xfam=0.910 xfam_best=0.917 lang=0.728 sense=0.475
+00:56:15 [conv] olmo1b@step300000: xfam=0.915 xfam_best=0.924 lang=0.784 sense=0.471
+00:56:20 [conv] olmo1b@step1000000: xfam=0.918 xfam_best=0.925 lang=0.832 sense=0.479
+00:56:25 [conv] olmo1b@step1907359: xfam=0.922 xfam_best=0.929 lang=0.836 sense=0.484
+00:56:29 [conv] rand:pythia410m: xfam=0.335 xfam_best=0.391 lang=0.052 sense=-0.003
+00:56:29 [conv] xsize: {}
+00:56:29 [conv] trends: {"olmo1b|xfam": 0.9761904761904763, "olmo1b|xfam_best": 0.9761904761904763, "olmo1b|lang": 0.9761904761904763, "olmo1b|sense": 0.9523809523809524, "xsize": null}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/cross-model-observatory/experiments/p2_convergence.py", line 139, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/cross-model-observatory/experiments/p2_convergence.py", line 134, in main
+    json.dump(view, open(os.path.join(ROOT, "runs", "views", ("convergence.json" if a.out == "p2_convergence" else a.out + ".json")), "w"), indent=1)
+                                                                                    ^^^^^
+AttributeError: 'str' object has no attribute 'out'
