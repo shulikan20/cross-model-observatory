@@ -1,0 +1,1 @@
+2026-12-13T08:20:17 0238d625d344e3f67d30b3760c89cfbcc0c087f6-dirty argv=/home/user/cross-model-observatory/experiments/p2_stitch.py --config configs/p2_stitch_arith.yaml

@@ -179,5 +179,6 @@ items:
   why: Is the operator stitching failure caused by the map lacking arithmetic text?
   state: running
   machine: cloud
-  pct: 10
-  note: exploratory; ~30 min
+  pct: 50
+  note: Map was much worse on arithmetic prompts (0.67 vs 0.98); 4 extra texts ->
+    0.86, still no full stitch; now fitting with 300 arithmetic texts

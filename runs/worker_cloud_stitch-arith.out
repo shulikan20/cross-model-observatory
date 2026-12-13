@@ -1,0 +1,4 @@
+
+=== 2026-12-13T08:20:15+00:00 cloud start: python3 -m experiments.p2_stitch --config configs/p2_stitch_arith.yaml
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3300.37it/s]
+08:20:20 [stitch] 60 pairs: {'operator/plusk': 12, 'operator/plus2': 12, 'operator/times1': 12, 'classify1/fly': 12, 'classify1/water': 12}
