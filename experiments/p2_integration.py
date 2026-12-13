@@ -1,6 +1,6 @@
 """Phase 2, step 5 (first cut): competition between two models' information through a text channel.
 
-Exploratory; expectations in FINDINGS 2026-12-13 01:17 UTC. Formation worlds (lab/data/worlds.py), matched
+Exploratory; expectations in FINDINGS 2026-12-13 01:16 UTC. Formation worlds (lab/data/worlds.py), matched
 variants, order ERU, splits from the config. For world w with twins wP (rule gives property P) and wQ (gives the
 alternative Q):
   A reads wP and writes a message: greedy continuation of "<wP> In short, the <ent>" (<= 10 tokens, cut at the first

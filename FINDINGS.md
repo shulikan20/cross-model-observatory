@@ -1178,7 +1178,7 @@ The three middle columns are probe test Spearman.
 - Interpretation boundary: a decodable dimension is not proof the model uses it (CLAUDE.md §2).
 - Hypothesis: arousal may be weakest because it is the least context-free of the three ratings. That is untested.
 
-## 2026-12-13 01:17 UTC — Step 5 integration, first cut: competing information through a text channel. Expectations (exploratory; written before the full run)
+## 2026-12-13 01:16 UTC — Step 5 integration, first cut: competing information through a text channel. Expectations (exploratory; written before the full run)
 **Design.** `experiments/p2_integration.py`, config `configs/p2_integration.yaml`.
 - Formation worlds (train+val, matched variants, order ERU). Models: qwen1.5b, qwen3b, smollm1.7b, olmo1b, all 16 ordered (A, B) pairs including self.
 - A reads world wP (the rule gives the entity property P) and writes a one-sentence message (greedy).
