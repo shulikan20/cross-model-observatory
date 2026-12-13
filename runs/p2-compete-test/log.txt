@@ -1,0 +1,14 @@
+19:19:04 [compete] 48 pairs
+19:19:37 [compete] states qwen0.5b 38s
+19:20:55 [compete] states qwen1.5b 77s
+19:24:49 [compete] states qwen3b 235s
+19:26:08 [compete] B=qwen0.5b 10/48
+19:27:33 [compete] B=qwen0.5b 30/48
+19:28:12 [compete] B=qwen0.5b done 203s
+19:29:10 [compete] B=qwen1.5b 0/48
+19:36:12 [compete] B=qwen1.5b done 480s
+19:37:13 [compete] B=qwen3b 0/48
+19:44:05 [compete] B=qwen3b 20/48
+19:49:50 [compete] B=qwen3b 40/48
+19:52:45 [compete] B=qwen3b done 993s
+19:52:45 [compete] done

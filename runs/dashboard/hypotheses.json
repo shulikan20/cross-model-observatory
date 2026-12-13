@@ -398,14 +398,14 @@
  {
   "id": "H-034",
   "plain": "One model can hand another model (of a different family) the missing word of a fact as internal states instead of text, at shallow depth, and it works as well as the receiver's own states. Deeper states don't work.",
-  "evidence": "Validation: ~0.4 of the text effect from every donor, same as the receiver's own states; wrong word ~0.05; gone at mid depth. Held-out test running.",
+  "evidence": "Confirmed on held-out worlds: every donor gives ~0.37 of the text effect, the same as the receiver's own states; wrong word 0.04-0.11 for 3 of 4 receivers (0.30 for Qwen-3B: there, part of the effect is removing the wrong word). Nothing from mid depth.",
   "statement": "At shallow depth a relation's object can be passed between model families as mapped internal states, as well as the recipient's own states, object-specifically; gone by mid depth",
   "mode": "confirmatory",
-  "status": "running",
+  "status": "confirmed_heldout",
   "prediction": "P1 cross lat E(f0.08)>=0.25; P2 minus third >=0.20; P3 >=0.85x self and own_R; P4 cross lat E(f0.5)<=0.10; each >=3/4 recipients (test worlds)",
   "kill": "P1 or P2 fails on test worlds",
   "family": "C. Integration",
-  "updated": "2026-12-13T18:01:40"
+  "updated": "2026-12-13T19:19:14"
  },
  {
   "id": "H-035",
@@ -418,5 +418,17 @@
   "kill": "P1 fails on confirm pairs",
   "family": "G. Modalities",
   "updated": "2026-12-13T18:25:30"
+ },
+ {
+  "id": "H-036",
+  "plain": "When another model's conflicting rule is injected, a model doesn't fight back: it switches once the signal is strong enough, and its own conflicting signal of the same size works at least as well as the foreign one.",
+  "evidence": "Confirmed on held-out items (same rules and models): nothing ever pushes a model back past its own rule; its own conflicting signal at the same size flips it more completely (0.03 vs 0.34); the effect of strength is a step.",
+  "statement": "A recipient's resistance to a conflicting foreign rule state is a strength threshold, not opposition: nothing pushes B back past its own rule, and B's own conflicting direction at the foreign norm switches B at least as fully",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "prediction": "T1 no median E > 1.05; T2 add_ownN <= add_conf at f 0.25 and 0.5 (test items, operator, cross)",
+  "kill": "T1 or T2 fails",
+  "family": "B. Competition",
+  "updated": "2026-12-13T19:53:22"
  }
 ]

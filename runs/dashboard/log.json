@@ -114,5 +114,9 @@
  {
   "at": "2026-12-13T18:45:00Z",
   "text": "Relations across modalities confirmed on held-out object pairs (H-033): vision models trained only on images line up with language models on the kind of spatial relation (84% vs 57-62% for pixels and random networks). Latent channel (C2) finished on validation: at shallow depth, any model's mapped states hand over the missing word as well as the receiver's own states, but only ~40% as well as text, and not at all from mid depth; held-out test running. New: G4 asks whether a language model actually uses vision-mapped relations to choose its words (running on the Mac); a diagnosis of why late-depth states never cross models is queued."
+ },
+ {
+  "at": "2026-12-13T19:56:00Z",
+  "text": "Two held-out confirmations. (1) Latent channel (H-034): at shallow depth, a model of another family can hand over the missing word of a fact as internal states about as well as the receiver's own states, ~37% as well as text; nothing works from mid depth (with one caveat for Qwen-3B). (2) Competition (H-036): a model never pushes back against a conflicting rule state; it switches once the signal is strong enough, and foreign signals are just weaker per unit size. G4 (do language models use vision-mapped relations?) was restarted after I fixed a memory leak in my scoring code that had slowed the Mac; it now runs with flat memory."
  }
 ]

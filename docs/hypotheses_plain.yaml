@@ -209,5 +209,6 @@ H-036:
   plain: 'When another model''s conflicting rule is injected, a model doesn''t fight back: it switches
     once the signal is strong enough, and its own conflicting signal of the same size works at least as
     well as the foreign one.'
-  evidence: 'Validation rules: supported (no opposition anywhere; own direction switches more fully).
-    Held-out items pre-registered.'
+  evidence: 'Confirmed on held-out items (same rules and models): nothing ever pushes a model back past
+    its own rule; its own conflicting signal at the same size flips it more completely (0.03 vs 0.34);
+    the effect of strength is a step.'

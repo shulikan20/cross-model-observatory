@@ -2312,3 +2312,18 @@ Scored by `experiments/p2_complement_latent_h034.py` (committed before the resul
   - On val this did not happen (third −0.03). With 10 worlds, it may be world sampling.
   - The other three recipients are specific (third 0.04–0.11).
 - **Result in plain words:** at shallow depth, one model can hand another model of a different family the missing word of a fact as internal states. It works about as well as the receiver's own states would, but only ~40% as well as saying it in text. From mid depth on, states produced without the receiver's own context do not work, and push the answer the wrong way.
+
+## 2026-12-13 19:53 UTC — H-036 RESULT (competition, held-out test items, one look): confirmed on held-out items
+Scored by `experiments/p2_compete_v2_score.py runs/p2-compete-test` (unchanged). Operator, cross-model, medians (rule-cluster 95% CI); E = 1 B keeps its rule, 0 switched.
+
+| | rep_conf | rep_comp | add_conf ×0.5 / ×1 | add_proj ×1 / ×2 / ×4 | **add_ownN** | add_orth ×1 / ×2 | rnd |
+|---|---|---|---|---|---|---|---|
+| f 0.25 | 0.16 | 0.97 | 0.98 / 0.34 | 0.89 / 0.04 / −0.00 | **0.03** | 1.00 / 0.92 | 1.00 |
+| f 0.5 | 0.24 | 0.86 | 0.91 / 0.58 | 0.85 / 0.32 / 0.00 | **0.29** | 0.91 / 0.77 | 0.96 |
+
+- **T1 (no opposition):** the highest median is 0.999 (add_orth f 0.25) ≤ 1.05 → **met**.
+- **T2 (threshold):** add_ownN ≤ add_conf, 0.03 ≤ 0.34 and 0.29 ≤ 0.58 → **met**.
+- **T3 (step):** proj ×1 0.89 ≥ 0.6 and ×2 0.04 ≤ 0.4 → **met**.
+- **T4:** rep_conf 0.16 / 0.24 ≤ 0.35 → **met**.
+- **H-036: confirmed on held-out items** (same 3 rules and same 3 Qwen models; not new rules, not replicated). Every number is within ~0.05 of val.
+- **Plain words:** when another model's conflicting version of an invented operator is written into a model, the model never pushes back toward its own rule. It switches once the signal is strong enough, and the switch is a step. A foreign state does less than the model's own conflicting signal of the same size, which reads as signal lost in translation, not resistance. "Resistance" in this setup = a threshold plus translation loss.
