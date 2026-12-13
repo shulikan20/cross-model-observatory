@@ -1079,7 +1079,7 @@ Runs: `runs/p2-rule-locus/` and `runs/p2-rule-transplant/` (Mac; finished during
   - Test: fit a map on operator-family states of other operators, then check transfer. Planned as H-020.
 - **Not yet tested:** whether a transplanted label assignment generalises to *new query items*, which would be rule transfer. Since classification is a late lookup from the label tokens, it should — that is a prediction to test, H-020b.
 
-## 2026-12-13 00:47 UTC — Pre-registration: H-019 replication on OLMo-2-1B checkpoints (confirmatory; a second, independent checkpoint series)
+## 2026-12-13 00:44 UTC — Pre-registration: H-019 replication on OLMo-2-1B checkpoints (confirmatory; a second, independent checkpoint series)
 **Design.**
 - Checkpoints: olmo1b stage-1 steps 0, 300, 10k, 30k, 100k, 300k, 1M and 1,907,359 (end of stage 1); branch names in `lab/models.py`, D-021.
 - References: qwen1.5b, smollm1.7b and pythia1.4b (OLMo itself excluded).
