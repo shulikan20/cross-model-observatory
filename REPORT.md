@@ -1,7 +1,7 @@
 # Cross-Model Representation Lab — Report
 
-*Rewritten 2026-12-13 01:46 UTC; sections on competition (Block B) and complementary integration (Block C1) added 2026-12-13 ~16:40 UTC.*
-- **Status:** phase 1 is closed. Phase 2 has results in all planned families except vision (G).
+*Rewritten 2026-12-13 01:46 UTC; sections on competition (Block B) and complementary integration (Block C1) added ~16:40 UTC; competition v2/v3 and relations across modalities (G3/G3b) added ~18:05 UTC.*
+- **Status:** phase 1 is closed. Phase 2 has results in every planned family.
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
 
@@ -14,7 +14,7 @@
 
 ---
 
-## In plain words: the ten things learned so far
+## In plain words: what has been learned so far
 
 1. **Small unrelated models can exchange internal states.** After a rotation, one model's "this is about Paris" state works in another model about as well as its own (phase 1).
 2. **Those states carry knowledge.** On facts the receiver doesn't know, the donor's state lifts recall from 8% to 30%.
@@ -31,8 +31,9 @@
 9. **What transplants between models is "which label sits here", not the digested rule.** One-token label assignments transfer across model families as well as within a model (about 0.9). The digested operator state does not (≤ 0.06). A check on whether this null is the mapping's fault is running.
 10. **Between models talking in text, content matters, not source.** Model B updates toward model A's claim by about 0.45 when A's message states the fact, and about 0.06 when it doesn't, whatever model A is. Information is lost when A summarises, not when B listens. Confirmed on held-out worlds (H-022).
 
-11. **Foreign states win easily where the rule is a label, and only partly where it is computed** (Block B, exploratory). When B holds one rule and another model's conflicting state replaces B's, label rules switch completely. For an invented operator the takeover is mostly but not fully complete: B keeps about a fifth of its own rule, where its own re-inserted state leaves nothing. The remainder tracks how well the foreign state is aligned with B's own coding. So far that fits a weak or misaligned signal; there is no evidence yet of B actively pushing back. A matched-strength follow-up that separates the two is queued.
+11. **A model's "resistance" to a conflicting rule is a switching threshold, not pushback** (Block B, validation rules only). When another model's conflicting rule state replaces B's, label rules switch completely and an invented operator mostly switches. With strength held equal, nothing ever pushes B back toward its own rule. B's *own* conflicting direction, scaled to the same size, flips B at least as well as the foreign state, and the dose curve is a step. What looked like resistance is a foreign signal that is weaker per unit size and partly mis-aimed, so it sometimes stays below threshold.
 12. **When two models each hold half of what's needed, plain text relay is enough, and the format matters** (Block C1, exploratory). B combines its own rule with a relation that "a colleague says" about as well as when it reads everything itself (0.65–1.6 of that). The same relation as a structured record carries much less (0.2–0.76). Summaries written by A lose most of the loss at A: A often doesn't mention the relation at all. When it does, B uses A's words about as well as the original sentence.
+13. **Vision models that never read text line up with language models on *kinds* of spatial relation, not just on objects** (G3b, H-033 confirmed on held-out object pairs). With scenes where position, size and background vary, a map fit on six relations places two held-out relations correctly in language-model space 84% of the time (pixels and a random network: 57–62%; CLIP, which saw text: 92%). *Which* object is on top does not line up at all. A first version of the scenes was useless (raw pixels did as well as any model) and was dropped, not reinterpreted.
 
 For passing information, **text still beats latent states** at equal size (phase 1).
 
@@ -40,17 +41,17 @@ For passing information, **text still beats latent states** at equal size (phase
 
 ---
 
-## Hypothesis board (22)
+## Hypothesis board (24)
 
 | status | hypotheses |
 |---|---|
 | **replicated** | H-001 Plato's Key at 1–3B · **H-019 models grow alike early in training (Pythia + OLMo)** |
-| **confirmed on held-out** | **H-028 flags (conventional symbols): image-only 0.08 vs objects 0.34; CLIP 0.21** · **H-027 image-only vision models share object-class geometry with LMs (0.30–0.43 beyond pixel statistics)** · **H-029 with maps that cover arithmetic, the digested operator state crosses Qwen models (stitch 0.50; digested part 0.25)** · **H-031 measured by replacement, it also crosses families (0.11, 60% of within-Qwen; no same-family advantage)** · H-020 the digested operator state doesn't cross with bank/sibling maps (0.06), *a map-coverage artefact within Qwen (H-029); cross-family untested* · **H-024 single-token label rule states cross models (0.85)** · **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit** · **H-025 with same-format maps, the answer state crosses families as well as self** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
+| **confirmed on held-out** | **H-033 image-only vision models line up with LMs on kinds of spatial relation (0.84 vs floors 0.57–0.62; role binding null)** · **H-028 flags (conventional symbols): image-only 0.08 vs objects 0.34; CLIP 0.21** · **H-027 image-only vision models share object-class geometry with LMs (0.30–0.43 beyond pixel statistics)** · **H-029 with maps that cover arithmetic, the digested operator state crosses Qwen models (stitch 0.50; digested part 0.25)** · **H-031 measured by replacement, it also crosses families (0.11, 60% of within-Qwen; no same-family advantage)** · H-020 the digested operator state doesn't cross with bank/sibling maps (0.06), *a map-coverage artefact within Qwen (H-029); cross-family untested* · **H-024 single-token label rule states cross models (0.85)** · **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit** · **H-025 with same-format maps, the answer state crosses families as well as self** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
 | **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
 | **alive** | H-002 |
-| **dropped** | H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
+| **dropped** | H-032 relations with the first scenes: untestable, since pixels did as well as any model · H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
 | **refuted** | H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
-| **testing now** | — |
+| **testing now** | Block C2 latent channel (exploratory; confirmation being pre-registered) |
 
 Predictions that failed, all logged:
 - the arousal > dominance order (H-021);
@@ -123,7 +124,9 @@ Predictions that failed, all logged:
 - **Which positions decide:** for label rules, the label tokens alone (replacing the rest does nothing). For the operator, both the differing token and the rest of the rule text carry it at 50% depth.
 - **Takeover:** foreign label states switch B fully. Foreign operator states take over most of the way: B retains 0.16–0.23 of its own rule (E = 1 would mean B unchanged), against 0.00 when B's own conflicting state is inserted (the reference for a complete switch). At 25% depth, cells with better alignment are taken over more (ρ = −0.75 between alignment and B's retention).
 - **Withdrawn:** an earlier "×4 dose reaches ceiling" reading measured damage, not takeover.
-- **Reading (D-026):** "B resists" is not yet supported. Every effect so far is consistent with a foreign signal that is weaker and partly mis-aimed. The queued v2 run holds strength equal (B's own direction scaled to the foreign signal's projection) and tests compatible vs conflicting donors, replace vs add, and the orthogonal remainder; opposition would show up as the orthogonal part pushing B back toward its own rule.
+- **v2 (matched strength, val):** at 25% depth, replacing B's rule states with a compatible or a conflicting foreign state, or adding the conflicting difference, never gives E > 1 (pushing B back toward its own rule). Adding the part of the foreign difference that lies along B's own rule direction alone leaves B almost unchanged (0.89); adding the whole difference switches it (0.30). The remainder alone does nothing (0.98).
+- **v3 (dose, val):** B's own conflicting direction scaled to the foreign norm switches B *more* completely than the foreign state (0.03 vs 0.30 at 25% depth). Doubling the aligned part takes B from 0.88 to 0.03, a step. The orthogonal remainder, doubled, moves B a little (0.87).
+- **Reading:** B's response to a conflicting rule state is threshold-like in strength. Foreign states are a weaker and partly misaligned version of B's own and sometimes fall short of the threshold. No measurement shows active opposition. All 3 operator rules are in val; a held-out confirmation needs new rules (not done).
 
 ### Block C1 · Complementary halves through plain channels (exploratory, 30 worlds)
 - **Design:** A holds the entity's relation ("the zorbel lives near the Vantor river"), B holds the rule ("everything that lives near the Vantor river is heavy"). Neither alone determines the property; the score is the matched-minus-mismatched effect relative to one model reading both.
@@ -197,7 +200,16 @@ Predictions that failed, all logged:
 
 ---
 
+
+### Step 8c · Spatial relations across vision and language (G3 dropped; G3b / H-033 confirmed on held-out pairs)
+- **G3 (first scenes, H-032 dropped):** fixed-layout drawings of object pairs in 8 relations. Trained vision encoders did no better than raw pixels on any measure, because the layout itself was a pixel feature. A retrieval measure (leave-one-relation-out) turned out biased below chance by design and was retired. Diagnosis: insufficient discriminating power of the stimuli, not absence of structure.
+- **G3b (redesigned):** random scale, absolute position, background colour and a distractor icon; pixels then carry the layout kind at chance (0.29–0.34 on 4 kinds).
+  - Image-only encoders (DINOv2, supervised ViT) decode the layout kind at 0.71 and contact vs gap at ~0.9.
+  - **Functional (leave-two-relations-out 2v2, chance 0.5):** a ridge map from vision to each LM's sentence states, fit on 6 relations, ranks the 2 held-out ones correctly 0.84 of the time on unseen object pairs, vs 0.57–0.60 for pixels, 0.62 for a random ViT, and 0.68 when the target is a random-init LM. CLIP 0.92. LM→vision is weaker (0.55–0.70) but ordered the same way.
+  - **Role binding** (above vs below, on vs under: same layout kind, swapped roles) is at chance for every source.
+- **Limits:** 4 coarse layout kinds; no intervention, so "the vision model uses this" is not shown; same models as explore.
 ## Diagnoses of failures this phase
+- **G3 relation scenes:** pixel layout made every encoder look alike (insufficient discriminating power), and the retrieval measure was biased below chance. Both fixed in G3b, with the definitions changed openly before any G3b data.
 - **Rule screen at exactly 50%:** a label-preference bias. Fixed with calibrated AUROC (definition change, logged).
 - **Transplant of multi-token labels:** the rule rides on the first sub-token.
 - **Formation RDM vs random init:** the measure tracked input text, not structure (insufficient sensitivity).
@@ -213,9 +225,9 @@ Predictions that failed, all logged:
 - In-context rules are consulted at the last moment, not compiled. Label assignments then transplant across families almost perfectly.
 
 ## What I'd explore next
-1. **Competition v2 (queued, Mac):** with signal strength matched, does a recipient merely fail to take up a conflicting foreign rule, or actively oppose it?
-1b. **Latent channel for complementary halves (C2, running):** can A's half be passed as states, and from which depth? A smoke test suggests mid-depth states of a relation already contain its integration with the reader's own rule, so only shallow, more lexical states may transfer.
-1c. **Relations across modalities (G3, running on the Mac):** do vision models and language models encode spatial relations in a mutually mappable way for unseen object pairs?
+1. **Latent channel for complementary halves (C2):** validation shows shallow states of A's relation sentence (only on the relation's words) pass it to B across families at ~0.4 of text, specifically (wrong object ~0.05), and the effect fades with depth. A held-out confirmation on test worlds is next.
+1b. **C3, persistence and loss:** does B keep using A's information once the channel is gone, and does B's own rule survive the integration?
+1c. **Relations across modalities, causal side:** does steering a vision encoder's relation direction change a downstream relation readout? And is role binding absent, or just not linear?
 2. **Non-linear maps for the late, answer-forming state** (linear maps fail even at 0.95 accuracy).
 3. **Vision follow-ups:** a controlled nature/convention test inside one image domain, e.g. photos of animals vs photos of banknotes or buildings, with matched counts.
 4. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
