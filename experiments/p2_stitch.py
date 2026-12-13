@@ -137,7 +137,14 @@ def main():
         L = models.n_layers(model); Ls[m] = L
         if pairs is None:
             pairs = build_pairs(cfg, tok)
-            ct = corpus_texts() + (arith_texts(cfg["seed"]) if cfg.get("extra_corpus") == "arith" else [])
+            ct = corpus_texts() + (arith_texts(cfg["seed"]) if cfg.get("extra_corpus") in ("arith", "arith+prompts") else [])
+            if cfg.get("extra_corpus") == "arith+prompts":  # 2026-12-13: same-format fit text = train-split prompts
+                # (rule + query) of every rule, tagged with their rule key so the rule holdout removes the tested rule
+                seen = set()
+                for i in all_items(cfg["seed"]):
+                    t = i["rule_text"] + i["query"]
+                    if i["split"] == "train" and t not in seen:
+                        seen.add(t); ct.append((t, f"{i['family']}/{i['rule']}"))
             corpus_ids = [models.encode(tok, t) for t, _ in ct]; corpus_fam = [f for _, f in ct]
             ref_tok = tok
             log(f"[stitch] {len(pairs)} pairs: {dict((k, sum(p['key'] == k for p in pairs)) for k in cfg['rules'])}")

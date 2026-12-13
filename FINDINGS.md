@@ -1910,3 +1910,12 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - Recipients do not take it up more readily from their own family.
 - The both-group (answer word + digested part) crosses at 0.72 between families and 0.82 within Qwen.
 - **Scope:** fact-level rule transfer for the source instance's rule text, read on new queries. It is replacement, not override (override stays weak, additive ≈ 0.06). Linear maps; 5 small models.
+
+## 2026-12-13 14:51 UTC — Expectations: late-depth operator state with same-format maps (exploratory)
+- **Question.** At 75% depth the operator information sits on the query tokens (self after 0.99), but crossed Qwen models at only 0.03 (H-029 test), with map fidelity 0.91. Is the late state unshared, or badly mapped?
+- **Setup:** `configs/p2_stitch_late.yaml`. The H-029 maps plus about 240 train-split operator prompts (rule + query) of the *sibling* rules; the tested rule is held out. This is the same-format fit that solved the latent channel (H-025). Operator × 3, val, f = 0.5 / 0.75.
+- **L0 (manipulation):** fidelity at f = 0.75 is ≥ 0.95 (was 0.91).
+- **L1 (late state shareable):** cross after at f = 0.75 is ≥ 0.3.
+- **L2 (late state unshared):** L0 holds and cross after is ≤ 0.1.
+- If L0 fails, the result is uninterpretable (map limit).
+- Reference: cross full at f = 0.5 should stay ≥ 0.4.

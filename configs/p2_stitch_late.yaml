@@ -1,0 +1,13 @@
+name: p2-stitch-late
+date: 2026-12-13
+mode: exploratory        # late-depth question: same-format (prompt) maps; expectations FINDINGS 2026-12-13
+seed: 0
+splits: [val]
+rules: [operator/plusk, operator/plus2, operator/times1]
+max_pairs_per_rule: 12
+min_gap: 1.0
+fracs: [0.5, 0.75]
+ridge: 0.1
+holdout: rule
+extra_corpus: arith+prompts
+models: [qwen0.5b, qwen1.5b, qwen3b]

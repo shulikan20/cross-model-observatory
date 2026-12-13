@@ -7,3 +7,4 @@
 14:15:42 [compete] B=qwen0.5b 10/48
 14:28:05 [compete] states qwen1.5b 760s
 14:45:56 [compete] states qwen3b 1071s
+14:51:19 [compete] B=qwen0.5b 30/48
