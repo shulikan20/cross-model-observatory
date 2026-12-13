@@ -6,3 +6,6 @@
 08:28:26 [stitch] B=qwen1.5b 0/60
 08:34:40 [stitch] B=qwen1.5b 20/60
 08:38:22 [stitch] B=qwen1.5b 40/60
+08:44:36 [stitch] B=qwen1.5b done 1053s
+08:46:29 [stitch] B=qwen3b 0/60
+08:55:58 [stitch] B=qwen3b 20/60
