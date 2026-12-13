@@ -1518,3 +1518,31 @@ Script `experiments/p2_vision.py`, classes and split in `lab/data/vision.py` (D-
 - **V2.** clip-vis > dinov2s for ≥ 4 of 5 trained LMs.
 - **V3.** rand:qwen1.5b against every vision model: |RSA| < 0.1.
 - **V4 (open, no direction).** Natural versus artifact sub-RDM RSA.
+
+## 2026-12-13 05:58 UTC — G1 result on the 60 explore classes (exploratory; expectations 05:3x)
+`runs/p2-vision/results_explore_v2.json`. Values are RSA at LM depth 0.5, CLS token. Permutation p = 0.001 (the floor) for every trained cell; the null 95th percentile is about 0.05.
+
+| vision model | qwen0.5b | qwen1.5b | qwen3b | smollm1.7b | olmo1b | rand LM | image ceiling |
+|---|---|---|---|---|---|---|---|
+| dinov2s | 0.45 | 0.42 | 0.44 | 0.48 | 0.48 | −0.02 | 0.93 |
+| vit-sup | 0.49 | 0.43 | 0.48 | 0.53 | 0.51 | −0.03 | 0.96 |
+| clip-vis | 0.54 | 0.47 | 0.51 | 0.55 | 0.55 | −0.03 | 0.94 |
+| vit-rand | 0.22 | 0.18 | 0.20 | 0.23 | 0.23 | −0.02 | 0.66 |
+
+- **V1 met.** dinov2s and vit-sup sit far above the null and above vit-rand.
+- **V3 met.** The random LM is about 0 against every vision model.
+- **V2 met for CLS (5/5), reversed for mean-patch.** dinov2s 0.47–0.56 beats CLIP 0.39–0.45 there. The CLIP advantage depends on the token; the expectation didn't fix the token. **Not a result.**
+- **Observation (unexpected).** A random-init ViT reaches 0.18–0.23 (p = 0.001). Low-level image statistics alone carry part of the LMs' class geometry.
+  - Added analysis: partial RSA controlling for the vit-rand RDM. dinov2s 0.39–0.44 (mean-patch 0.45–0.53); vit-sup 0.40–0.49; clip 0.44–0.52. Almost unchanged: the shared structure goes beyond what a random ViT captures.
+- **Observation.** Natural classes have higher sub-RSA than artifacts for every trained vision model (natural 0.45–0.55, artifact 0.17–0.41). The random ViT shows the reverse (artifact 0.19–0.31 > natural 0.10–0.16).
+- **Observation.** The best LM layer is early-to-mid (relative depth 0.17–0.43) in every LM.
+
+## 2026-12-13 05:58 UTC — Pre-registration: H-027 (confirmatory, 40 held-out classes, run once)
+**H-027:** vision encoders trained without text (DINOv2-small, supervised ViT) share class-level similarity structure with language models beyond low-level image statistics.
+- Test classes: the 40 'test' classes (`lab/data/vision.py`, 2 per superclass). CLS token, LM depth 0.5. The same script and the same partial against vit-rand.
+- **T1.** Partial RSA ≥ 0.25 in all 10 cells (dinov2s and vit-sup × 5 trained LMs).
+- **T2.** Plain mid RSA permutation p < 0.01 in all 10 cells.
+- **T3.** Random LM: |RSA| < 0.1 against every vision model.
+- **T4 (secondary).** Natural sub-RSA > artifact sub-RSA in ≥ 8 of the 10 cells.
+- **Kill:** partial RSA < 0.1 in ≥ 5 of the 10 cells.
+- CLIP is reported, with no prediction.

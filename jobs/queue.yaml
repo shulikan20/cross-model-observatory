@@ -144,3 +144,8 @@ jobs:
     deps: []
     done: runs/p2-vision/results_explore_v2.json
     cmd: python3 -m experiments.p2_vision analyse --split explore && cp runs/p2-vision/results_explore.json runs/p2-vision/results_explore_v2.json
+  - id: vision-g1-test
+    where: mac   # H-027 confirmatory, pre-registered FINDINGS 2026-12-13 05:58
+    deps: []
+    done: runs/p2-vision/results_test.json
+    cmd: python3 -m experiments.p2_vision analyse --split test
