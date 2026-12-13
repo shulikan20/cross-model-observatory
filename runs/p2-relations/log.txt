@@ -4,3 +4,44 @@
 16:39:18 [relations] clip-vis: 4080 scenes
 16:41:41 [relations] vit-rand: 4080 scenes
 16:41:41 [relations] vision extract done
+17:27:08 [extract] qwen1.5b 64/8160  recall so far 0.625  1s
+17:27:18 [extract] qwen1.5b 1344/8160  recall so far 0.723  12s
+17:27:30 [extract] qwen1.5b 2624/8160  recall so far 0.725  24s
+17:27:43 [extract] qwen1.5b 3904/8160  recall so far 0.753  37s
+17:27:58 [extract] qwen1.5b 5184/8160  recall so far 0.777  52s
+17:28:13 [extract] qwen1.5b 6464/8160  recall so far 0.799  67s
+17:28:31 [extract] qwen1.5b 7744/8160  recall so far 0.807  84s
+17:28:37 [extract] qwen1.5b: recall 0.813, max|h| 191, 91s
+17:28:47 [extract] qwen3b 64/8160  recall so far 0.562  1s
+17:29:07 [extract] qwen3b 1344/8160  recall so far 0.756  21s
+17:29:29 [extract] qwen3b 2624/8160  recall so far 0.790  43s
+17:29:54 [extract] qwen3b 3904/8160  recall so far 0.811  68s
+17:30:21 [extract] qwen3b 5184/8160  recall so far 0.838  95s
+17:30:51 [extract] qwen3b 6464/8160  recall so far 0.856  125s
+17:31:24 [extract] qwen3b 7744/8160  recall so far 0.868  158s
+17:31:52 [extract] qwen3b: recall 0.873, max|h| 302, 186s
+17:32:25 [extract] smollm1.7b 64/8160  recall so far 0.031  2s
+17:32:36 [extract] smollm1.7b 1344/8160  recall so far 0.202  13s
+17:32:54 [extract] smollm1.7b 2624/8160  recall so far 0.276  31s
+17:33:08 [extract] smollm1.7b 3904/8160  recall so far 0.414  45s
+17:33:24 [extract] smollm1.7b 5184/8160  recall so far 0.507  61s
+17:33:41 [extract] smollm1.7b 6464/8160  recall so far 0.583  78s
+17:34:00 [extract] smollm1.7b 7744/8160  recall so far 0.630  97s
+17:34:11 [extract] smollm1.7b: recall 0.647, max|h| 1344, 108s
+17:34:40 [extract] olmo1b 64/8160  recall so far 0.000  7s
+17:34:49 [extract] olmo1b 1344/8160  recall so far 0.049  16s
+17:35:00 [extract] olmo1b 2624/8160  recall so far 0.038  26s
+17:35:11 [extract] olmo1b 3904/8160  recall so far 0.102  38s
+17:35:24 [extract] olmo1b 5184/8160  recall so far 0.110  51s
+17:35:38 [extract] olmo1b 6464/8160  recall so far 0.100  64s
+17:35:53 [extract] olmo1b 7744/8160  recall so far 0.142  80s
+17:35:59 [extract] olmo1b: recall 0.162, max|h| 55, 86s
+17:36:48 [extract] rand:qwen1.5b 64/8160  recall so far 0.000  2s
+17:36:59 [extract] rand:qwen1.5b 1344/8160  recall so far 0.003  13s
+17:37:11 [extract] rand:qwen1.5b 2624/8160  recall so far 0.005  25s
+17:37:24 [extract] rand:qwen1.5b 3904/8160  recall so far 0.004  38s
+17:37:39 [extract] rand:qwen1.5b 5184/8160  recall so far 0.003  53s
+17:37:55 [extract] rand:qwen1.5b 6464/8160  recall so far 0.003  69s
+17:38:12 [extract] rand:qwen1.5b 7744/8160  recall so far 0.003  86s
+17:38:19 [extract] rand:qwen1.5b: recall 0.003, max|h| 21, 93s
+17:38:20 [relations] lm extract done
