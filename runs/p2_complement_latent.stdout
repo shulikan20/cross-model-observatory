@@ -13,3 +13,6 @@
 16:53:48 [c2] B=qwen1.5b f=0.25 done (615s)
 16:56:59 [c2] B=qwen1.5b f=0.5 done (807s)
 Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 47/218 [00:00<00:00, 463.35it/s]Loading weights:  45%|████▌     | 99/218 [00:00<00:00, 488.32it/s]Loading weights:  68%|██████▊   | 148/218 [00:00<00:00, 378.65it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 585.21it/s]
+17:01:58 [c2] B=smollm1.7b f=0.08 done (298s)
+17:06:27 [c2] B=smollm1.7b f=0.17 done (568s)
+17:12:55 [c2] B=smollm1.7b f=0.25 done (956s)

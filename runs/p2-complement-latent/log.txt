@@ -7,3 +7,6 @@
 16:50:30 [c2] B=qwen1.5b f=0.17 done (417s)
 16:53:48 [c2] B=qwen1.5b f=0.25 done (615s)
 16:56:59 [c2] B=qwen1.5b f=0.5 done (807s)
+17:01:58 [c2] B=smollm1.7b f=0.08 done (298s)
+17:06:27 [c2] B=smollm1.7b f=0.17 done (568s)
+17:12:55 [c2] B=smollm1.7b f=0.25 done (956s)
