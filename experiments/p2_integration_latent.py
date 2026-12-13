@@ -8,11 +8,14 @@ M_{A->B}: ridge map (centred; lambda = 0.1 * trace(X^T X) / d_A) fit on the stim
 (1,196 rows; rows with norm > 5x median in either model dropped). For A = B the map is the identity ("self").
 Controls: shuffled (A's state from another world whose property is neither P nor Q, same map), noise (h_B(Q) + norm-matched Gaussian noise, the norm
 of the alpha=1 change). E = (M - M_ownQ) / (M_ownP - M_ownQ) as in p2_integration.
+Option maps: [bank, task]: 'task' maps are fit on the formation run's final-position states (all stages/orders) of the
+worlds in map_splits (train); evaluate on other splits only. Self is always the identity.
 Fidelity: cos(M_{A->B}(h_A(P)) - mean, h_B(P) - mean) — how well the mapped state matches B's own state for P.
 
     python3 -m experiments.p2_integration_latent --config configs/p2_integration_latent.yaml
 """
 import argparse
+import json
 import os
 import time
 
@@ -61,9 +64,26 @@ def final_states(name, pairs, fracs):
     return out
 
 
-def fit_map(A, B, la, lb):
-    XA, _ = load_cache(cache_dir(A), "last"); XB, _ = load_cache(cache_dir(B), "last")
-    X, Y = XA[la].astype(np.float64), XB[lb].astype(np.float64)
+_TASK = {}
+
+
+def task_states(m, cfg):
+    """Final-position states of the formation run (all stages and orders) for worlds in cfg['map_splits']."""
+    if m not in _TASK:
+        _TASK.clear() if len(_TASK) > 2 else None
+        W = json.load(open(os.path.join(ROOT, cfg["map_worlds"])))["worlds"]
+        z = np.load(os.path.join(ROOT, cfg["map_cache"], f"{m}.npz"))
+        keep = np.array([W[j]["split"] in cfg["map_splits"] for j in z["jobs"][:, 0]])
+        _TASK[m] = z["H_last"][keep]
+    return _TASK[m]
+
+
+def fit_map(A, B, la, lb, kind="bank", cfg=None):
+    if kind == "bank":
+        XA, _ = load_cache(cache_dir(A), "last"); XB, _ = load_cache(cache_dir(B), "last")
+        X, Y = XA[la].astype(np.float64), XB[lb].astype(np.float64)
+    else:  # task: same-format prompts from the fit worlds
+        X, Y = task_states(A, cfg)[:, la].astype(np.float64), task_states(B, cfg)[:, lb].astype(np.float64)
     na, nb = np.linalg.norm(X, axis=1), np.linalg.norm(Y, axis=1)
     ok = (na < 5 * np.median(na)) & (nb < 5 * np.median(nb))
     X, Y = X[ok], Y[ok]
@@ -105,7 +125,10 @@ def main():
         for A in ms:
             for fi in range(len(fracs)):
                 la, lb = S[A]["layers"][fi], S[B]["layers"][fi]
-                maps[(A, fi)] = (lambda h: h, S[B]["P"][:, fi].mean(0)) if A == B else fit_map(A, B, la, lb)
+                for kind in cfg.get("maps", ["bank"]):
+                    if A == B and kind != "bank":
+                        continue  # identity: map kind irrelevant
+                    maps[(A, fi, kind)] = (lambda h: h, S[B]["P"][:, fi].mean(0)) if A == B else fit_map(A, B, la, lb, kind, cfg)
         for k, (wP, wQ) in enumerate(pairs):
             idsQ, ta, tb = prompt_ids(tok, wP, wQ)
             idsP, _, _ = prompt_ids(tok, wP, wP)
@@ -127,8 +150,9 @@ def main():
             for fi in range(len(fracs)):
                 lb = S[B]["layers"][fi]
                 hQ = S[B]["Q"][k, fi]; hPB = S[B]["P"][k, fi]
-                for A in ms:
-                    M, mu = maps[(A, fi)]
+                for (A, fj, kind), (M, mu) in maps.items():
+                    if fj != fi:
+                        continue
                     tgt = M(S[A]["P"][k, fi]); tgt_sh = M(S[A]["P"][shuf[k], fi])
                     fid = float(np.dot(tgt - mu, hPB - mu) / (np.linalg.norm(tgt - mu) * np.linalg.norm(hPB - mu) + 1e-9))
                     c = {"fidelity": fid}
@@ -137,7 +161,7 @@ def main():
                     c["shuffled"] = run_m(lb, hQ + (tgt_sh - hQ))
                     d = tgt - hQ
                     c["noise"] = run_m(lb, hQ + rng.standard_normal(len(d)) * np.linalg.norm(d) / np.sqrt(len(d)))
-                    row["cells"][f"{A}|{fi}"] = c
+                    row["cells"][f"{A}|{fi}" + ("" if kind == "bank" else f"|{kind}")] = c
             res["rows"].append(row)
         dump(res, p)
         log(f"[latent] B={B} done in {time.time() - t0:.0f}s")

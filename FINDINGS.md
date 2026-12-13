@@ -1334,3 +1334,21 @@ Run `runs/p2-integration-latent-test/`. 20 test twins; 4 models; f = 0.9. Scorer
   - fidelity does not predict T (ρ = 0.38, p = 0.22);
   - erasure dominates in non-self pairs (E(shuffled) 0.44 against E(α=1) 0.53–0.56);
   - noise ≤ 0.06.
+
+## 2026-12-13 04:28 UTC — H-023 diagnosis: is the cross-model deficit the map's fault? (investigative; val)
+**Design.** Same as step 5b at f = 0.9, with two maps side by side.
+- **bank:** as before, fit on stimulus-bank sentences.
+- **task:** a ridge fit on the formation run's final-position states (all stages and orders) of the 80 **train** worlds, the same template. Evaluated only on val worlds, so fit and evaluation worlds are disjoint. Property words do recur across worlds.
+- Config: `configs/p2_integration_latent_taskmap.yaml`.
+
+**Observation (smoke test, qwen0.5b ↔ qwen1.5b, val; seen before writing this).**
+- Family T: bank 0.16 → task 0.45 (self 0.49).
+- Fidelity: 0.42 → 0.83.
+
+**Predictions (written before the 4-model run):**
+- **D1.** With task maps, same-family T ≥ 0.7 × self T. Follows from the smoke test.
+- **D2 (the open question).** With task maps, cross-family T ≥ 0.5 × self T. If this holds, H-023's "source dependence" is mostly a map limit, not model-specific content.
+- **D3.** Fidelity predicts T across the 24 (pair × map) non-self cells: Spearman ≥ 0.5.
+- **Interpretation rule, fixed now:**
+  - If D2 fails while D1 holds: family matters for the latent channel once the map is good.
+  - If both hold: the map was the limit. H-023 stays confirmed as stated (it is about linear bank maps) but loses its "model-specific" reading.
