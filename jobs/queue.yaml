@@ -239,3 +239,8 @@ jobs:
     deps: [relations-lm]
     done: runs/p2-relations/results_v2_explore.json
     cmd: python3 -m experiments.p2_relations extract-vision --v2 && python3 -m experiments.p2_relations sheet --v2 && python3 -m experiments.p2_relations analyse --v2 --split explore
+  - id: relations-v2-confirm-score
+    where: mac   # G3b confirm pairs (H-033): analysis already run once at 18:50 local; this scores it and commits the results
+    deps: [relations-v2]
+    done: runs/p2-relations/score_v2_confirm.json
+    cmd: python3 -m experiments.p2_relations_v2_score confirm
