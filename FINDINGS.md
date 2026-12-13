@@ -1148,7 +1148,7 @@ Run `runs/p2_convergence_olmo/`. References: qwen1.5b, smollm1.7b, pythia1.4b.
 - **Kill:** E1 fails in ≥ 2 trained models (affect not linearly present at this scale).
 - E2–E4 are scored separately.
 
-## 2026-12-13 01:15 UTC — H-021 RESULT (run once; 180 held-out test words) scored against the 00:59 pre-registration
+## 2026-12-13 01:14 UTC — H-021 RESULT (run once; 180 held-out test words) scored against the 00:59 pre-registration
 Run `runs/p2_emotion/` (cloud, 01:01–01:13).
 
 | model | valence | arousal | dominance | RSA with human VAD space |
