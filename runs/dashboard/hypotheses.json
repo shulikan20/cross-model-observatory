@@ -430,5 +430,17 @@
   "kill": "T1 or T2 fails",
   "family": "B. Competition",
   "updated": "2026-12-13T19:53:22"
+ },
+ {
+  "id": "H-037",
+  "plain": "The late, answer-forming part of a rule is not private to one model after all: its rule-relevant part (here, 'add' vs 'subtract' the constant) can be handed to another model, but only with a map trained on rule differences. A general-purpose map misses it.",
+  "evidence": "Confirmed on held-out twins (Qwen family): 0.84 of the full switch vs 0.14 random and 0.10 with the general-purpose map. Cross-family not yet tested.",
+  "statement": "At 75% depth the rule-dependent part of the query-token state transfers between Qwen models when the map is fit on twin differences of other rules (not with a whole-state map)",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "prediction": "Q1 diff_out x2 >= 0.5 and >= rand x2 + 0.3; Q0 own >= 0.8; Q2 ridge x1 <= 0.15; Q3 each recipient >= 0.4 (test twins)",
+  "kill": "Q1 fails with Q0 met",
+  "family": "A. Shared structure that works",
+  "updated": "2026-12-13T21:20:35"
  }
 ]

@@ -1,0 +1,14 @@
+21:00:24 [lpatch] val twins 36, train twins 240
+21:01:21 [lpatch] states qwen0.5b 62s
+21:04:09 [lpatch] states qwen1.5b 168s
+21:08:50 [lpatch] states qwen3b 281s
+21:09:40 [lpatch] B=qwen0.5b f=0.75 A=qwen1.5b done
+21:10:30 [lpatch] B=qwen0.5b f=0.75 A=qwen3b done
+21:10:30 [lpatch] B=qwen0.5b 100s
+21:12:11 [lpatch] B=qwen1.5b f=0.75 A=qwen0.5b done
+21:14:06 [lpatch] B=qwen1.5b f=0.75 A=qwen3b done
+21:14:06 [lpatch] B=qwen1.5b 216s
+21:17:16 [lpatch] B=qwen3b f=0.75 A=qwen0.5b done
+21:20:09 [lpatch] B=qwen3b f=0.75 A=qwen1.5b done
+21:20:09 [lpatch] B=qwen3b 363s
+21:20:09 [lpatch] done

@@ -2395,3 +2395,81 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **Q3:** diff_out ×2 ≥ 0.4 for each of the 3 recipients.
 - **Kill:** Q1 fails, with Q0 met. If Q0 fails, the run is uninterpretable.
 - Test twins contrast + k / − k like val, so the "rule component" reading (sign of the offset) carries over. Rule-specificity is not testable with these twins.
+
+## 2026-12-13 21:20 UTC — H-037 RESULT (held-out test twins, one look): confirmed on held-out
+`experiments/p2_late_patch_h037.py` (committed before results), `runs/p2-late-patch-test`, f 0.75, 154 used cells.
+- own ×1 **0.95** (Q0 met).
+- diff_out ×1 / ×2 **0.60 / 0.84** vs rand 0.04 / 0.14 (Q1 met). Per recipient ×2: 0.81 / 0.82 / 0.84 (Q3 met).
+- ridge ×1 0.10 (Q2 met). other ×1 / ×2 0.65 / 0.77.
+- **H-037 confirmed on held-out twins** (same 3 Qwen models and rules; not replicated, not cross-family).
+- **Plain words:** the late, answer-forming part of an in-context rule is shared between Qwen models. It is a small, stereotyped component (here "add vs subtract the constant"), and only a map trained on rule differences finds it. The phase-2 picture "rule information is shared early and becomes model-specific late" is wrong for this case. The late null was a map artefact.
+- **Next:** cross-family (SmolLM, OLMo). Query positions there need word alignment.
+
+## 2026-12-13 21:20 UTC — G4 OBSERVATION (explore pairs) scored against P0–P4; confirm run queued (one look, same code)
+`experiments/p2_relations_stitch_score.py explore`. Chosen layer: f 0.5 for all 4 LMs (by the fit-pair oracle rule).
+
+| measure (mean over 4 LMs; each source at its best α) | image-only (dinov2s, vit-sup) | CLIP | vit-rand | pixels-rgb | randdir |
+|---|---|---|---|---|---|
+| oracle (LM's own state) | 0.93–1.00 per LM | | | | |
+| **cross-type functional 2v2** | **0.81** | 0.86 | 0.65 | 0.58 | 0.52 |
+| contact pairs | 0.72 | | | | |
+| antonym pairs (role binding) | 0.47 | | | | |
+
+- **P0** met (oracle ≥ 0.93 in all 4).
+- **P1** met: 0.81 ≥ 0.70 and ≥ 0.65 + 0.10. The margin over the random ViT is 0.16.
+- **P2** met (0.72).
+- **P3** met (0.47, null as expected).
+- **P4** met: no damage; candidate log-probs rise slightly, by 0.1–0.2 nats.
+- **Observation:** a vector computed from an image by a vision model that never saw text, mapped into a language model's mid-depth state, moves the LM's *choice of words* toward the depicted kind of relation. It does so for relations the map never saw, and for new objects. The random-ViT floor is high (0.65), so part of the effect rides on low-level image structure. Role binding stays at chance, as in G3b.
+
+## 2026-12-13 21:22 UTC — Expectations: H-037 across families (investigative, val)
+- **Run:** `experiments/p2_late_patch_xf.py`, `configs/p2_late_patch_xf.yaml`. Qwen-1.5B, SmolLM2-1.7B, OLMo-2-1B, all ordered pairs, f 0.75.
+  - Items are matched by text, and the query positions are aligned from the end. The query tokens are identical in the three tokenizers.
+  - Same conditions as the within-Qwen run, minus the whole-state map.
+- **X0:** own ×1 ≥ 0.8 per recipient. Recipients with < 10 usable twins (weak rule-followers) are reported but not scored.
+- **X1 (crosses families):** cross-family diff_out ×2 ≥ 0.5 and ≥ rand ×2 + 0.3, median over cross-family pairs.
+- **X2 (family advantage?):** pairs involving Qwen-1.5B ↔ others vs SmolLM ↔ OLMo, reported only.
+- **If X1 holds:** a held-out confirmation on test twins follows.
+
+## 2026-12-13 21:23 UTC — Expectations: is the "small, stereotyped, difference-mappable" picture general? Mid depth (investigative, val)
+- **Question:** H-037 showed that at 75% depth a difference-fitted map carries the rule while a whole-state map doesn't. Does the same hold at 50% depth?
+  - At mid depth the rule sits on the rule-text tokens: B's own clean states at the query positions alone did nothing (0.02).
+  - Whole-state stitching already works partly there (0.28–0.66).
+- **Run:** `configs/p2_mid_patch.yaml` = the val late-patch config with f 0.5 and `positions: from_diff` (every position from the first differing rule token to the end). Same conditions (own / diff_out / ridge / other / rand, α 1 and 2), Qwen 0.5B/1.5B/3B.
+- **Readings (medians):**
+  - **M0:** own ×1 ≥ 0.8. Otherwise uninterpretable.
+  - **M1 (general):** diff_out at its better α ≥ 0.4 and ≥ ridge ×1 + 0.2.
+  - **M2 (no advantage at mid depth):** |diff_out − ridge| ≤ 0.1 at the better α. The difference-map advantage would then be specific to the late, stereotyped state.
+- Runs on the cloud after the cross-family run.
+
+## 2026-12-13 21:30 UTC — H-037 across families OBSERVATION (investigative, val), scored against X0–X2
+`runs/p2-late-patch-xf`, f 0.75, 97 used cells. Recipients follow the operator rule unevenly, so the used twins (gap ≥ 1 nat) are: Qwen-1.5B 53, SmolLM 28, OLMo 16.
+
+| B ← A | n | own ×1 | diff_out ×1 / ×2 | other ×1 / ×2 | rand ×1 / ×2 |
+|---|---|---|---|---|---|
+| qwen1.5b ← smollm | 35 | 0.98 | 0.59 / 0.82 | 0.67 / 0.70 | 0.11 / 0.26 |
+| qwen1.5b ← olmo | 18 | 1.00 | 0.71 / 0.94 | 0.77 / 0.83 | −0.00 / 0.03 |
+| smollm ← qwen1.5b | 18 | 0.96 | 0.73 / 1.13 | 0.48 / 0.96 | −0.00 / 0.01 |
+| smollm ← olmo | 10 | 0.96 | 0.58 / 1.13 | 0.58 / 1.01 | 0.04 / 0.13 |
+| olmo ← qwen1.5b | 8 | 0.96 | 0.87 / 1.91 | 0.80 / 1.37 | −0.11 / −0.10 |
+| olmo ← smollm | 8 | 0.96 | 0.84 / 1.52 | 0.66 / 1.29 | 0.12 / 0.33 |
+| **all** | 97 | 0.98 | **0.69 / 0.99** | 0.67 / 0.93 | 0.03 / 0.12 |
+
+- **X0** met (own 0.96–1.00 for each recipient; all ≥ 10 used twins).
+- **X1 met:** cross-family diff_out ×2 0.99 vs rand 0.12.
+- **X2:** no sign of a family advantage. Pairs without Qwen (SmolLM ↔ OLMo) are as high as pairs with it.
+- Values > 1 at ×2 for OLMo mean an overshoot (the clean answer is preferred more than with the clean prompt itself). Small n there.
+- **Reading (Hypothesis):**
+  - The late rule component (sign of the offset) is shared across three model families.
+  - A linear map fit only on *other* rules' twin differences carries it.
+  - It is not Qwen-specific. What earlier looked like "late = model-specific" was the map.
+- **Next:** held-out confirmation on test twins (H-038), after the mid-depth run.
+
+## 2026-12-13 21:30 UTC — Expectations: H-038, the late rule component across families on held-out twins (confirmatory, one look)
+- **Run:** `configs/p2_late_patch_xf_test.yaml` = the xf config with `splits: [test]`; same code. Scorer `experiments/p2_late_patch_h038.py`, written before the run.
+- **H-038:** "At 75% depth, the rule-dependent part of the query-token state transfers between model families (Qwen, SmolLM, OLMo) through a linear map fit on other rules' twin differences."
+- **Predictions (medians over used cross-family cells):**
+  - **R0:** own ×1 ≥ 0.8.
+  - **R1 (key):** diff_out ×2 ≥ 0.5 and ≥ rand ×2 + 0.3.
+  - **R2:** diff_out ×2 ≥ 0.4 for each recipient with ≥ 10 used twins.
+- **Kill:** R1 fails with R0 met.

@@ -65,7 +65,11 @@ def main():
                     tflip=all_states(model, tok, [p["if_"] for p in tpairs], layers))
         del model
         log(f"[lpatch] states {m} {time.time() - t0:.0f}s")
-    qpos = lambda p: list(range(len(p["ic"]) - len(p["after"]) + len(p["rest"]), len(p["ic"])))
+    POS = cfg.get("positions", "query")  # 2026-12-13: "from_diff" = first differing rule token .. end (mid-depth test)
+    if POS == "query":
+        qpos = lambda p: list(range(len(p["ic"]) - len(p["after"]) + len(p["rest"]), len(p["ic"])))
+    else:
+        qpos = lambda p: list(range(p["diff"][0], len(p["ic"])))
     keys = sorted({p["key"] for p in pairs})
     rng = np.random.default_rng(cfg["seed"])
     for B in ms:

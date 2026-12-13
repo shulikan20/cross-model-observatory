@@ -1,0 +1,10 @@
+21:23:06 [xf] qwen1.5b: val twins 36, train twins 240, 48s
+21:23:50 [xf] smollm1.7b: val twins 36, train twins 240, 43s
+21:24:27 [xf] olmo1b: val twins 36, train twins 240, 37s
+21:25:41 [xf] B=qwen1.5b f=0.75 A=smollm1.7b done (35 used)
+21:26:20 [xf] B=qwen1.5b f=0.75 A=olmo1b done (18 used)
+21:27:10 [xf] B=smollm1.7b f=0.75 A=qwen1.5b done (18 used)
+21:27:35 [xf] B=smollm1.7b f=0.75 A=olmo1b done (10 used)
+21:28:06 [xf] B=olmo1b f=0.75 A=qwen1.5b done (8 used)
+21:28:26 [xf] B=olmo1b f=0.75 A=smollm1.7b done (8 used)
+21:28:26 [xf] done
