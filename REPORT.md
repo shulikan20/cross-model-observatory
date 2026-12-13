@@ -138,11 +138,11 @@ Predictions that failed, all logged:
 - In-context rules are consulted at the last moment, not compiled. Label assignments then transplant across families almost perfectly.
 
 ## What I'd explore next
-1. **Integration with complementary information and a latent channel.** A holds the rule, B holds the entity's relation; the message is a mapped state, not text. This is the only place a compatibility effect could appear, and the only design that could meet the brief's emergence criteria.
-2. **H-020 follow-up** depending on the Mac result. If digested states don't transfer even with family-fitted maps, test model stitching at those layers.
-3. **The early training dip:** what is destroyed first? Probe token-identity structure across the first 1,000 steps (Pythia has dense early checkpoints).
-4. **H-016 with frequency-matched items.**
-5. **Vision (step 7 of the brief, G):** not started. It needs care and new stimuli.
+1. **Model stitching at the digested-operator layers (H-020).** A better linear map didn't help, and the answer state transfers (H-025) while the rule computation doesn't. Is the digested state non-linear across models, or spread across positions?
+2. **The early training dip:** what is destroyed first? Probe token-identity structure across the first 1,000 steps (Pythia has dense early checkpoints).
+3. **Vision (G):** not started. It needs care and new stimuli.
+4. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
+5. **Nature vs convention** (dropped as H-016): only worth retesting with about 20+ categories per side.
 
 ## Ask-list
 - **B6 (consensus-space training)** still needs cloud GPU budget (≈ $70–120 pilot, docs/b6_proposal.md). Nothing is spent.
