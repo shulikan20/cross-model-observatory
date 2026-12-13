@@ -1322,3 +1322,15 @@ Config: `configs/p2_rule_transplant_test.yaml`. Test twins; rules operator × 3 
 - Integration text (train+val and test) and the latent train+val run: own_P > own_Q in 100% of twins, with gaps of 10–15 nats. A stale matrix gives random signs. **Clean.**
 - **Conclusion.** No reported number was affected. The partial H-023 test output, never scored, was deleted, and the test is re-run in full with the fixed code.
 - The Mac job rule-transplant-test started before the fix. It will be audited with `verify_w32.py` before scoring.
+
+## 2026-12-13 04:24 UTC — Result: H-023 confirmed on held-out (test worlds, run once with the fixed w32)
+Run `runs/p2-integration-latent-test/`. 20 test twins; 4 models; f = 0.9. Scorer as pre-registered (03:04). CIs are bootstraps clustered by twin.
+- **P1 met.** Pooled self T = 0.40 [0.31, 0.48]. Per model: smollm 0.52, olmo 0.39, qwen3b 0.38, qwen1.5b 0.32.
+- **P2 met.** Pooled non-self T = 0.098. Ratio to self 0.24 [0.17, 0.31], ≤ 0.5.
+- **P3 met.** Non-self T 0.098 [0.058, 0.138] > 0.05. A small content signal does cross.
+- **Kill not hit** (ratio < 0.75). **H-023 → confirmed on held-out**; not independently replicated.
+- **Same as on val:**
+  - same family (0.12) ≈ cross-family (0.09);
+  - fidelity does not predict T (ρ = 0.38, p = 0.22);
+  - erasure dominates in non-self pairs (E(shuffled) 0.44 against E(α=1) 0.53–0.56);
+  - noise ≤ 0.06.
