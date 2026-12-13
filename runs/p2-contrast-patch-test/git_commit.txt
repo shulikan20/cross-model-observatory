@@ -1,0 +1,1 @@
+2026-12-13T23:23:11 96318e4764f1b88d3ab99522e4c8512b19a7b755 argv=/home/user/cross-model-observatory/experiments/p2_late_patch.py --config configs/p2_contrast_patch_test.yaml

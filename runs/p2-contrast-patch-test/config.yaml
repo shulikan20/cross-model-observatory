@@ -1,0 +1,50 @@
+name: p2-contrast-patch-test
+date: 2026-12-13
+mode: investigative
+seed: 0
+splits:
+- test
+contrast_items: true
+rules:
+- operator/opswap
+- operator/ordswap
+- operator/plusk
+- operator/plus2
+- operator/times1
+patch_rules:
+- operator/opswap
+- operator/ordswap
+max_pairs_per_rule: 20
+fit_rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+- operator/opswap
+- operator/ordswap
+- classify1/euro
+- classify1/eurocap
+- classify1/fly
+- classify1/metal
+- classify1/water
+sign_fit_rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+- classify1/euro
+- classify1/eurocap
+- classify1/fly
+- classify1/metal
+- classify1/water
+max_train_pairs_per_rule: 30
+fracs:
+- 0.75
+ridge: 0.1
+models:
+- qwen0.5b
+- qwen1.5b
+- qwen3b
+min_gap: 1.0
+alphas:
+- 1
+- 2
+positions: query
