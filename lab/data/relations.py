@@ -85,12 +85,13 @@ def stimuli(seed=0, n_fit_pairs=160, n_test_pairs=40, n_jitter=2):
     return out
 
 
+ICONS = os.path.join(ROOT, "data", "stimuli", "relations_icons")  # 256-px PNGs rasterised once from the SVGs
+
+
 def _icon(name, size):
-    import cairosvg
     from PIL import Image
     code = {**NATURAL, **ARTIFACT}[name]
-    png = cairosvg.svg2png(url=os.path.join(DIR, f"{code}.svg"), output_width=size, output_height=size)
-    im = Image.open(io.BytesIO(png)).convert("RGBA")
+    im = Image.open(os.path.join(ICONS, f"{code}.png")).convert("RGBA").resize((size, size), Image.LANCZOS)
     bb = im.getbbox()  # crop the transparent margin so contact means contact
     return im.crop(bb) if bb else im
 
