@@ -60,4 +60,4 @@ H-020:
   evidence: 'Exploratory (val, 5x5 models): single-token labels transfer ~0.9 of the effect even across families; the digested operator state (0.4 within Qwen) transfers <=0.06. Next: rule-specific maps and new query items.'
 H-021:
   plain: Do models 'know' how pleasant, how exciting and how powerful a word feels, the way people rate it? And do different models organise such words alike?
-  evidence: Pre-registered; running on the cloud with human ratings from the NRC VAD lexicon.
+  evidence: 'Confirmed on held-out words: every trained model carries how pleasant a word is (probe 0.69-0.77; random ~0), dominance too, arousal weakest (my predicted order failed there). But models agree with each other about these words far more (0.74-0.85) than the 3-D human affect space explains (0.13).'

@@ -1147,3 +1147,53 @@ Run `runs/p2_convergence_olmo/`. References: qwen1.5b, smollm1.7b, pythia1.4b.
 - **E4.** Shared structure beyond affect: median partial RSA (VAD partialled out) over trained pairs is ≥ 0.3.
 - **Kill:** E1 fails in ≥ 2 trained models (affect not linearly present at this scale).
 - E2–E4 are scored separately.
+
+## 2026-12-13 01:14 UTC — H-021 RESULT (run once; 180 held-out test words) scored against the 00:59 pre-registration
+Run `runs/p2_emotion/` (cloud, 01:01–01:13).
+
+| model | valence | arousal | dominance | RSA with human VAD space |
+|---|---|---|---|---|
+| qwen0.5b | 0.70 | 0.50 | 0.63 | 0.14 |
+| qwen1.5b | 0.71 | 0.61 | 0.66 | 0.14 |
+| qwen3b | 0.77 | 0.62 | 0.62 | 0.13 |
+| smollm1.7b | 0.71 | 0.64 | 0.67 | 0.14 |
+| olmo1b | 0.69 | 0.54 | 0.66 | 0.12 |
+| pythia1.4b | 0.76 | 0.58 | 0.67 | 0.12 |
+| random-init | −0.01 | 0.04 | −0.06 | 0.00 |
+
+The three middle columns are probe test Spearman.
+
+- Cross-model RSA, trained pairs: 0.74–0.85. Partial, with VAD partialled out: 0.73–0.85. Random vs trained: 0.00.
+
+**Scoring:**
+- **E1 met:** valence 0.69–0.77 in all 6 trained models; random −0.01.
+- **E2 not met:** valence is highest in 6/6, but arousal is the *lowest* in 6/6. The order is V > D > A, not V > A > D.
+- **E3 met:** every trained pair agrees with each other (0.74–0.85) far more than with the human 3-D space (0.12–0.14).
+- **E4 met:** median partial RSA ≈ 0.78.
+- **Kill not met. H-021 → confirmed on held-out** for E1, E3 and E4; the predicted arousal-over-dominance order is refuted.
+
+**Plain words.**
+- All trained models carry human-rated pleasantness linearly in their word states (and dominance; arousal less so).
+- But that is a small part of how they organise these words. The models share a word geometry with each other that the 3-D affect space barely explains (RSA 0.13 vs 0.78).
+- Interpretation boundary: a decodable dimension is not proof the model uses it (CLAUDE.md §2).
+- Hypothesis: arousal may be weakest because it is the least context-free of the three ratings. That is untested.
+
+## 2026-12-13 01:16 UTC — Step 5 integration, first cut: competing information through a text channel. Expectations (exploratory; written before the full run)
+**Design.** `experiments/p2_integration.py`, config `configs/p2_integration.yaml`.
+- Formation worlds (train+val, matched variants, order ERU). Models: qwen1.5b, qwen3b, smollm1.7b, olmo1b, all 16 ordered (A, B) pairs including self.
+- A reads world wP (the rule gives the entity property P) and writes a one-sentence message (greedy).
+- B reads the twin wQ (property Q), then gets A's message. Variants: message last or first, A's original rule sentence ("oracle"), a filler sentence ("sham"), and an agreeing case.
+- E = 0 means B keeps its own view; E = 1 means B fully adopts A's.
+
+**Smoke-test observation (qwen0.5b, 4 worlds; diagnostic only).**
+- The sham message alone gives E = −0.05 to 0.36: any appended text weakens B's own view.
+- So effects are read as E − E_sham.
+
+**Expectations:**
+- **I1 (recency).** E(message last) > E(message first) in ≥ 12 of 16 pairs.
+- **I2 (resistance).** The mean of E(relay) − E(sham) stays < 0.7: B rarely abandons its own evidence completely.
+- **I3 (compatibility; the "compatible structures spread" view under test).** E(relay) − E(sham) is larger for same-model pairs than for cross-family pairs.
+  - My own expectation is *no* difference (≤ 0.05), because the channel is text and the messages are nearly identical across models.
+  - A difference > 0.1 would support the compatibility view.
+- **I4 (confident consensus).** E(agree) > 1 in all pairs: an agreeing message makes B more confident than its own evidence alone.
+- **Interpretation boundary:** this setup cannot produce "emergence" by the brief's criteria, because the simple concatenation (own_P) already solves the task. It measures competition, persistence and loss only.

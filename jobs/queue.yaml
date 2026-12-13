@@ -84,3 +84,8 @@ jobs:
     deps: []
     done: runs/p2_emotion/results.json
     cmd: python3 -m experiments.p2_emotion extract && python3 -m experiments.p2_emotion analyse
+  - id: integration-text
+    where: cloud   # step 5 first cut, expectations FINDINGS 2026-12-13 01:16
+    deps: []
+    done: runs/p2-integration/B_olmo1b.json
+    cmd: python3 -m experiments.p2_integration --config configs/p2_integration.yaml
