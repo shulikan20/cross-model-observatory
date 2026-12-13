@@ -1,1 +1,7 @@
 01:18:21 [integ] 60 (wP, wQ) pairs
+01:19:41 [integ] qwen1.5b messages: a_ok 0.30; e.g. 'The zorbel is a heavy stone.'
+01:21:58 [integ] qwen3b messages: a_ok 0.78; e.g. 'The zorbel is heavy.'
+01:23:20 [integ] smollm1.7b messages: a_ok 0.43; e.g. 'The zorbel is heavy.'
+01:24:26 [integ] olmo1b messages: a_ok 0.38; e.g. 'The zorbel is a heavy stone.'
+01:28:24 [integ] B=qwen1.5b done in 238s
+01:35:40 [integ] B=qwen3b done in 436s
