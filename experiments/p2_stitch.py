@@ -220,6 +220,21 @@ def main():
                                 mc_ = margin(p["if_"], lb, p[g], vc, pr); mf_ = margin(p["if_"], lb, p[g], vf, pr)
                                 c[f"{mk}_{g}"] = (mc_ - mf_) / (Mc - Mf)
                                 c[f"{mk}_{g}_raw"] = (mc_ - Mf) / (Mc - Mf)
+                                if cfg.get("resist") and g == "rest" and mk == "map" and A != B:
+                                    # 2026-12-13 resistance diagnosis: mapped donor difference vs B's own difference
+                                    P = p[g]
+                                    dA = (vc - vf)[P]; dB = (S[B]["clean"][k][lb] - S[B]["flip"][k][lb]).astype(np.float64)[P]
+                                    na, nb = np.linalg.norm(dA, axis=1), np.linalg.norm(dB, axis=1)
+                                    c["res_norm_ratio"] = float(np.median(na / (nb + 1e-12)))
+                                    c["res_cos"] = float(np.median((dA * dB).sum(1) / (na * nb + 1e-12)))
+                                    base = S[B]["flip"][k][lb].astype(np.float64)
+                                    for a_ in cfg["resist"]:  # additive dose
+                                        vb = base.copy(); vb[P] += a_ * dA
+                                        c[f"res_add{a_:g}"] = (margin(p["if_"], lb, P, vb, pr) - Mf) / (Mc - Mf)
+                                    vb = base.copy(); vb[P] += dA * (nb / (na + 1e-12))[:, None]  # norm-matched per position
+                                    c["res_addnorm"] = (margin(p["if_"], lb, P, vb, pr) - Mf) / (Mc - Mf)
+                                    vb = base.copy(); vb[P] += dB
+                                    c["res_addown"] = (margin(p["if_"], lb, P, vb, pr) - Mf) / (Mc - Mf)
                                 if cfg.get("additive") and g in ("rest", "rest_sp", "rest_nosp"):
                                     # additive (transplant-style): B's own flipped state + mapped donor difference
                                     vb = S[B]["flip"][k][lb].astype(np.float64) + (vc - vf)

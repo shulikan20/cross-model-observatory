@@ -1,0 +1,15 @@
+name: p2-stitch-resist
+date: 2026-12-13
+mode: exploratory        # resistance diagnosis (shrinkage vs misalignment); expectations FINDINGS 2026-12-13
+seed: 0
+splits: [val]
+rules: [operator/plusk, operator/plus2, operator/times1]
+max_pairs_per_rule: 12
+min_gap: 1.0
+fracs: [0.5]
+ridge: 0.1
+holdout: rule
+extra_corpus: arith
+additive: true
+resist: [1, 2, 4, 8]
+models: [qwen0.5b, qwen1.5b, qwen3b]
