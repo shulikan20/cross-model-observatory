@@ -98,3 +98,73 @@
 21:13:42 [g4] smollm1.7b pair pencil|scissors done
 21:14:10 [g4] smollm1.7b pair scissors|cactus done
 21:14:38 [g4] smollm1.7b pair scissors|fish done
+21:15:06 [g4] smollm1.7b pair scissors|frog done
+21:15:35 [g4] smollm1.7b pair scissors|gift done
+21:16:03 [g4] smollm1.7b pair scissors|mushroom done
+21:16:31 [g4] smollm1.7b pair scissors|pencil done
+21:16:31 [g4] smollm1.7b done: oracle 0.98 text 1.00 dinov2s|mean@1 0.81 vit-sup|mean@1 0.79 clip-vis|mean@1 0.83 vit-rand|mean@1 0.62 pixels-rgb@1 0.57 randdir@1 0.51
+21:17:30 [g4] olmo1b oracle fit f=0.25 (layer 4): {'all': 0.7258928571428571, 'cross': 0.73125, 'antonym': 0.69375, 'contact': 0.8375}
+21:18:08 [g4] olmo1b oracle fit f=0.5 (layer 8): {'all': 0.9866071428571429, 'cross': 0.996875, 'antonym': 0.925, 'contact': 1.0}
+21:18:46 [g4] olmo1b oracle fit f=0.75 (layer 12): {'all': 0.9339285714285714, 'cross': 0.9697916666666667, 'antonym': 0.71875, 'contact': 0.95}
+21:19:33 [g4] olmo1b pair backpack|cup done
+21:19:56 [g4] olmo1b pair backpack|fish done
+21:20:19 [g4] olmo1b pair backpack|leaf done
+21:20:42 [g4] olmo1b pair bread|cup done
+21:21:05 [g4] olmo1b pair bread|fish done
+21:21:28 [g4] olmo1b pair bread|gift done
+21:21:51 [g4] olmo1b pair bread|mushroom done
+21:22:13 [g4] olmo1b pair bread|scissors done
+21:22:38 [g4] olmo1b pair cactus|bread done
+21:23:03 [g4] olmo1b pair cactus|fish done
+21:23:27 [g4] olmo1b pair cactus|leaf done
+21:23:52 [g4] olmo1b pair cat|cactus done
+21:24:15 [g4] olmo1b pair cat|pencil done
+21:24:38 [g4] olmo1b pair cup|bread done
+21:25:03 [g4] olmo1b pair cup|cactus done
+21:25:25 [g4] olmo1b pair cup|cat done
+21:25:47 [g4] olmo1b pair cup|fish done
+21:26:10 [g4] olmo1b pair cup|gift done
+21:26:32 [g4] olmo1b pair cup|pencil done
+21:26:54 [g4] olmo1b pair fish|leaf done
+21:27:17 [g4] olmo1b pair frog|gift done
+21:27:39 [g4] olmo1b pair frog|pencil done
+21:28:01 [g4] olmo1b pair frog|scissors done
+21:28:24 [g4] olmo1b pair gift|backpack done
+21:28:46 [g4] olmo1b pair gift|fish done
+21:29:08 [g4] olmo1b pair gift|scissors done
+21:29:31 [g4] olmo1b pair leaf|frog done
+21:29:53 [g4] olmo1b pair leaf|gift done
+21:30:15 [g4] olmo1b pair leaf|mushroom done
+21:30:38 [g4] olmo1b pair leaf|pencil done
+21:31:00 [g4] olmo1b pair pencil|backpack done
+21:31:22 [g4] olmo1b pair pencil|frog done
+21:31:45 [g4] olmo1b pair pencil|gift done
+21:32:07 [g4] olmo1b pair pencil|scissors done
+21:32:31 [g4] olmo1b pair scissors|cactus done
+21:32:53 [g4] olmo1b pair scissors|fish done
+21:33:15 [g4] olmo1b pair scissors|frog done
+21:33:38 [g4] olmo1b pair scissors|gift done
+21:34:00 [g4] olmo1b pair scissors|mushroom done
+21:34:22 [g4] olmo1b pair scissors|pencil done
+21:34:22 [g4] olmo1b done: oracle 1.00 text 1.00 dinov2s|mean@1 0.85 vit-sup|mean@1 0.80 clip-vis|mean@1 0.88 vit-rand|mean@1 0.68 pixels-rgb@1 0.60 randdir@1 0.51
+21:36:16 [g4] qwen3b oracle fit f=0.25 (layer 9): {'all': 0.5928571428571429, 'cross': 0.5854166666666667, 'antonym': 0.6375, 'contact': 0.6625}
+21:37:37 [g4] qwen3b oracle fit f=0.5 (layer 18): {'all': 0.9625, 'cross': 0.9770833333333333, 'antonym': 0.875, 'contact': 0.9375}
+21:38:58 [g4] qwen3b oracle fit f=0.75 (layer 27): {'all': 0.9544642857142858, 'cross': 0.9697916666666667, 'antonym': 0.8625, 'contact': 0.8875}
+21:40:43 [g4] qwen3b pair backpack|cup done
+21:41:31 [g4] qwen3b pair backpack|fish done
+21:42:19 [g4] qwen3b pair backpack|leaf done
+21:43:07 [g4] qwen3b pair bread|cup done
+21:43:54 [g4] qwen3b pair bread|fish done
+21:44:42 [g4] qwen3b pair bread|gift done
+21:45:29 [g4] qwen3b pair bread|mushroom done
+21:46:17 [g4] qwen3b pair bread|scissors done
+21:47:09 [g4] qwen3b pair cactus|bread done
+21:48:00 [g4] qwen3b pair cactus|fish done
+21:48:52 [g4] qwen3b pair cactus|leaf done
+21:49:56 [g4] qwen3b pair cat|cactus done
+21:50:47 [g4] qwen3b pair cat|pencil done
+21:51:34 [g4] qwen3b pair cup|bread done
+21:52:34 [g4] qwen3b pair cup|cactus done
+21:53:22 [g4] qwen3b pair cup|cat done
+21:54:10 [g4] qwen3b pair cup|fish done
+21:54:58 [g4] qwen3b pair cup|gift done
