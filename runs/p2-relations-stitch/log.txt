@@ -234,3 +234,44 @@
 22:32:25 [g4] qwen1.5b pair teddy bear|banana done
 22:32:55 [g4] qwen1.5b pair teddy bear|grapes done
 22:33:20 [g4] qwen1.5b pair tomato|hammer done
+22:33:46 [g4] qwen1.5b pair tomato|sock done
+22:33:46 [g4] qwen1.5b done: oracle 0.94 text 1.00 dinov2s|mean@1 0.84 vit-sup|mean@1 0.77 clip-vis|mean@1 0.84 vit-rand|mean@1 0.61 pixels-rgb@1 0.60 randdir@1 0.50
+22:34:51 [g4] smollm1.7b oracle fit f=0.25 (layer 6): {'all': 0.70625, 'cross': 0.728125, 'antonym': 0.575, 'contact': 0.6375}
+22:35:37 [g4] smollm1.7b oracle fit f=0.5 (layer 12): {'all': 0.9705357142857143, 'cross': 0.990625, 'antonym': 0.85, 'contact': 0.975}
+22:36:22 [g4] smollm1.7b oracle fit f=0.75 (layer 18): {'all': 0.9196428571428571, 'cross': 0.95625, 'antonym': 0.7, 'contact': 0.95}
+22:37:11 [g4] smollm1.7b pair banana|guitar done
+22:37:38 [g4] smollm1.7b pair banana|hammer done
+22:38:06 [g4] smollm1.7b pair banana|pig done
+22:38:36 [g4] smollm1.7b pair banana|teddy bear done
+22:39:04 [g4] smollm1.7b pair book|banana done
+22:39:32 [g4] smollm1.7b pair book|dog done
+22:40:01 [g4] smollm1.7b pair book|guitar done
+22:40:29 [g4] smollm1.7b pair book|hammer done
+22:40:57 [g4] smollm1.7b pair book|key done
+22:41:25 [g4] smollm1.7b pair book|pig done
+22:41:53 [g4] smollm1.7b pair dog|book done
+22:42:21 [g4] smollm1.7b pair dog|grapes done
+22:42:49 [g4] smollm1.7b pair dog|hammer done
+22:43:18 [g4] smollm1.7b pair dog|snail done
+22:43:46 [g4] smollm1.7b pair dog|tomato done
+22:44:14 [g4] smollm1.7b pair grapes|hammer done
+22:44:42 [g4] smollm1.7b pair grapes|pig done
+22:45:13 [g4] smollm1.7b pair grapes|teddy bear done
+22:45:41 [g4] smollm1.7b pair guitar|hammer done
+22:46:09 [g4] smollm1.7b pair guitar|snail done
+22:46:37 [g4] smollm1.7b pair guitar|tomato done
+22:47:05 [g4] smollm1.7b pair hammer|banana done
+22:47:33 [g4] smollm1.7b pair hammer|book done
+22:48:02 [g4] smollm1.7b pair hammer|pig done
+22:48:30 [g4] smollm1.7b pair hammer|sock done
+22:48:58 [g4] smollm1.7b pair hammer|tomato done
+22:49:26 [g4] smollm1.7b pair key|guitar done
+22:49:54 [g4] smollm1.7b pair key|hammer done
+22:50:22 [g4] smollm1.7b pair key|sock done
+22:50:53 [g4] smollm1.7b pair key|teddy bear done
+22:51:21 [g4] smollm1.7b pair pig|dog done
+22:51:49 [g4] smollm1.7b pair pig|key done
+22:52:17 [g4] smollm1.7b pair pig|snail done
+22:52:48 [g4] smollm1.7b pair pig|teddy bear done
+22:53:16 [g4] smollm1.7b pair snail|book done
+22:53:44 [g4] smollm1.7b pair sock|dog done
