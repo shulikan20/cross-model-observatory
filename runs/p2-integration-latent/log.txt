@@ -4,3 +4,4 @@
 02:04:24 [latent] states smollm1.7b 32s
 02:04:50 [latent] states olmo1b 26s
 02:17:05 [latent] B=qwen1.5b done in 736s
+02:38:54 [latent] B=qwen3b done in 1309s
