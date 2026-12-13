@@ -163,3 +163,28 @@ The user asked for a scope between minimal and full, on cloud + Mac, with a clou
 - **Rendering.** 4:3 SVG rendered to 224 × 168 and white-padded to 224 × 224.
 - **Split.** Seeded 50/50 within continent.
 - **External structure.** The continent RDM is a description of the task (category 3), not a model state.
+
+## D-026 — Course adjustments after the user's review (15:27 UTC, 2026-12-13)
+The user reviewed the big-picture plan and asked for adjustments; the plan is not restructured.
+- **Four levels of evidence, tagged throughout:** (G) geometric similarity, (S) shared semantics / decodability, (F) shared functionality (a transferred state works in the other model), (C) causal effect of interventions.
+  - Evidence at one level is not read as evidence for the next.
+  - The REPORT board gets a level tag per hypothesis.
+- **No expected destination.** Convergence, partial overlap, complementarity, incompatibility and reorganisation are equally open. Predictions are no longer phrased as "the unification view predicts…".
+- **Block A (finish, don't overinvest).** H-031 is done. Its scope is stated:
+  - a formal, artificial domain, so it bears on shared *computation*, not on representations of the external world;
+  - the maps cover the task format;
+  - transfer is functional (behaviour on new queries) with self / family / cross / random controls;
+  - the answer cannot leak, because restw positions precede the query.
+  - The late-depth result is documented as exploratory and not pursued further unless it changes the picture.
+- **Block B (keep, reinterpret).** The add-vs-replace difference is *not* evidence of resistance by itself; it is a phenomenon to explain. Competition runs now separate:
+  - **signal strength:** matched-norm random controls and a dose curve;
+  - **compatibility:** an *agreeing* (compatible) donor state vs a *conflicting* one, at the same positions and strength;
+  - **interference / damage:** the answer-mass drop dm;
+  - **competition:** conflicting donor vs B's own rule, scored by behaviour.
+  - "Ineffective" (conflicting ≈ compatible ≈ noise) is distinguished from "opposed" (conflicting moves B less than its matched-strength signal predicts).
+  - Persistence is scored as *use* of the old rule on held-out queries, never as decodability.
+- **New, high priority: G3 cross-modal relations.** Do image-only vision models and LMs organise *relations* (spatial, physical contact/support, containment, structural) alike, and does a mapping generalise to unseen object–relation combinations?
+  - Causal relations are only attempted if a defensible image format exists (static images can't show causation well). Otherwise they are text-only and stated as a limitation.
+- **Block C** waits for A and B. When run, latent exchange is compared fairly against text and structured exchange; emergence needs all five criteria plus "exceeds the best conventional channel".
+- **Block D** runs only in parallel and only if cheap; one question: does functional transfer emerge together with geometric convergence over training?
+- **Block E** waits for a construct-matched design.
