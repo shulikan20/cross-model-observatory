@@ -5,3 +5,5 @@
 2026-12-13T05:23:01+00:00 mac: rule-transplant-test -> done
 2026-12-13T05:28:02+00:00 mac: nothing runnable (0 not done)
 2026-12-13T05:38:07+00:00 mac: running vision-g1
+2026-12-13T05:51:55+00:00 mac: vision-g1 -> done
+2026-12-13T05:56:56+00:00 mac: running vision-g1-partial
