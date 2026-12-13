@@ -2059,3 +2059,19 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - **Q3.** Cross ≤ self at every f (the map loses information) for ≥ 3 of 4 B.
   - Comparison with C1 channels (struct/text ≈ 0.26–0.54): reported, no prediction.
   - **Kill for "A's half can be passed as latent states":** Q2 fails at every f. Then the diagnosis is via the ladder: own_suf (positions suffice?) vs self lat (context-free states suffice?) vs cross (the map).
+
+## 2026-12-13 16:59 UTC — G3 cross-modal relations OBSERVATION (explore pairs) scored against the 15:32 expectations
+- **Data:** 40 unseen-object pairs × 8 relations (explore split); 160 fit pairs. The vision models plus pixels and a random ViT, against 4 trained LMs and a random LM.
+- **R1 not met.** Within vision, trained encoders decode the 8 relations on unseen objects *no better than raw pixels*: acc 0.46–0.53 vs pixels 0.49, random ViT 0.31. Contact relations (on/under): 0.50–0.54 vs pixels 0.50.
+- **R2 met by its letter, but uninformative.** Prototype RSA image-only ~ LMs is 0.56–0.83 (partial vs pixels 0.09–0.57), and the random LM is ≥ 0.2 lower.
+  - However, the **random ViT matches the LMs as well as the trained encoders or better**: 0.67–0.83, partial vs pixels 0.62–0.81.
+  - So the RSA agreement is carried by image layout that any spatially organised encoder preserves, not by anything learned.
+- **R3 not met, and the metric is biased (diagnosis).** LORO vision→LM retrieval is 0.01–0.04 for *every* source, pixels included. That is *below* chance 1/8. With one relation held out, the linear map has only ever produced the 7 fitted targets, so the held-out relation's prediction lands near a fitted one (above → on, etc.). "Chance = 1/8" was the wrong chance for this design (lesson: define chance per design). LM→vision gives 0.24–0.45, with pixels 0.35–0.43 as high as any trained encoder.
+- **Diagnostic with a design whose chance is exactly 0.5** (defined *after* seeing the above, exploratory): leave-two-relations-out "2 vs 2", `experiments/p2_relations_2v2.py`.
+  - Vision→LM: trained encoders 0.87–0.93; **pixels 0.87–0.92**; random ViT 0.78–0.81.
+  - Random LM as target: 0.79–0.83 (why a random LM scores this high is not understood; length/token-count effects are a candidate).
+  - A first version centred each pair's vectors on all 8 relations, which leaks the held-out pair's sum into the fit. Centring on the kept relations only changed nothing (±0.01).
+- **Diagnosis for G3 (applies to all four measures):** no detectable structure beyond the floor. The relations in these scenes are fully determined by pixel layout (two icons on a blank canvas). Every measure gives trained vision encoders ≈ pixels, and a random encoder comes close. The design can't separate learned relational organisation from layout, whatever the metric.
+  - What remains is an Observation about the LMs, not the vision side: trained LMs' spatial-word geometry lines up with actual image layout better than a random LM's (pixels→LM 2v2 0.87–0.92 vs 0.83; LM→pixels LORO 0.35–0.43 vs 0.18).
+- **Decision:** H-032 → **dropped** as untestable with these stimuli. It is NOT refuted, and the kill test on the confirm pairs is not run: with this design it could only "kill" via a known measurement artefact. The confirm objects stay unused for a redesign.
+  - Redesign needed: relations whose pixel layout varies within relation, e.g. large position/scale/background jitter so a pixel probe fails; support and containment in photos; physical or causal configurations. The criterion must include beating pixels and a random encoder at the *functional* level.

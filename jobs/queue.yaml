@@ -224,3 +224,8 @@ jobs:
     deps: [relations-lm]
     done: runs/p2-compete-v2/B_qwen3b.json
     cmd: python3 -m experiments.p2_compete --config configs/p2_compete_v2.yaml
+  - id: relations-2v2
+    where: mac   # G3 diagnostic (exploratory, defined after explore results): leave-two-relations-out 2v2, chance 0.5
+    deps: [relations-lm]
+    done: runs/p2-relations/results_2v2_explore.json
+    cmd: python3 -m experiments.p2_relations_2v2 --split explore

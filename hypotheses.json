@@ -378,11 +378,11 @@
    "mode": "exploratory",
    "prediction": "R3: LORO v2l acc (image-only x trained LMs) >=0.25, > pixels +0.05, > rand-LM +0.1; R1 contact beyond pixels; R2 proto RSA >=0.3, partial>=0.2",
    "kill_criterion": "R3 fails on confirm pairs",
-   "status": "running",
+   "status": "dropped",
    "family": "G",
    "findings_ref": "2026-12-13 G3 expectations",
    "created": "2026-12-13T15:32:11",
-   "updated": "2026-12-13T15:32:11"
+   "updated": "2026-12-13T16:59:45"
   }
  ],
  "hypothesis_runs": [
@@ -902,6 +902,12 @@
    "running",
    "created",
    "2026-12-13T15:32:11"
+  ],
+  [
+   "H-032",
+   "dropped",
+   "G3 explore: trained vision = pixels at every level (S, G, F, 2v2); random ViT close. Stimuli are layout-determined; LORO retrieval biased below chance. Untestable with this design; not refuted; confirm pairs unused (FINDINGS 2026-12-13 G3 observation).",
+   "2026-12-13T16:59:45"
   ]
  ]
 }
