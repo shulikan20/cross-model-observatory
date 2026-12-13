@@ -23,3 +23,4 @@
 14:58:43 [compete] B=qwen0.5b 10/48
 15:01:29 [compete] B=qwen0.5b done 3423s
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 53/338 [00:00<00:00, 525.73it/s]Loading weights:  31%|███▏      | 106/338 [00:00<00:00, 246.17it/s]Loading weights:  44%|████▍     | 150/338 [00:00<00:00, 296.32it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 604.40it/s]
+15:09:52 [compete] B=qwen1.5b 0/48

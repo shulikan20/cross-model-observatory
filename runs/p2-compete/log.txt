@@ -10,3 +10,4 @@
 14:51:19 [compete] B=qwen0.5b 30/48
 14:58:43 [compete] B=qwen0.5b 10/48
 15:01:29 [compete] B=qwen0.5b done 3423s
+15:09:52 [compete] B=qwen1.5b 0/48

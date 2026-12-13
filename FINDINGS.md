@@ -1919,3 +1919,19 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
 - **L2 (late state unshared):** L0 holds and cross after is ≤ 0.1.
 - If L0 fails, the result is uninterpretable (map limit).
 - Reference: cross full at f = 0.5 should stay ≥ 0.4.
+
+## 2026-12-13 15:10 UTC — Result: late-depth operator state with same-format maps (exploratory)
+`runs/p2-stitch-late/summary.json` (Mac). Operator, val, cross n = 160 cells, self n = 80. All values are medians.
+
+| | fidelity | full | rest | after (query tokens) | rand full |
+|---|---|---|---|---|---|
+| cross, f = 0.5 | 0.969 | **0.66** | 0.32 | 0.28 | 0.00 |
+| cross, f = 0.75 | **0.950** | 0.05 | 0.01 | **0.04** | 0.00 |
+| self, f = 0.75 | — | 1.00 | 0.04 | 0.98 | 0.00 |
+
+- **L0 met** (0.950 ≥ 0.95). **L2 met** (cross after 0.04 ≤ 0.1). **L1 not met.**
+- **Result (exploratory, val):** at 75% depth the operator's answer-forming state on the query tokens does not cross Qwen models under a linear map. That holds even though the map is as accurate overall as at 50% depth, where stitching works. The late null is therefore not explained by average map quality.
+  - Caveat: fidelity is averaged over all positions ≥ 1; fidelity on the query tokens alone was not measured.
+  - Non-linear maps were not tried.
+- **Observation.** Same-format prompts in the fit raise the mid-depth stitch from 0.50–0.55 to 0.66, and rest from 0.26 to 0.32.
+- **Hypothesis (picture so far).** Rule information is shared across models while it sits on the rule tokens: early and mid depth, and across families (H-031). Once a model has moved it to the query tokens and is forming the answer, the state becomes model-specific. Label rules, whose label tokens are copied late, are the exception (0.54 at f = 0.75).
