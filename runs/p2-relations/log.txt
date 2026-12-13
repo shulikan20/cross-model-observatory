@@ -45,3 +45,4 @@
 17:38:12 [extract] rand:qwen1.5b 7744/8160  recall so far 0.003  86s
 17:38:19 [extract] rand:qwen1.5b: recall 0.003, max|h| 21, 93s
 17:38:20 [relations] lm extract done
+17:46:09 [relations] analysed explore: 40 unseen-object pairs
