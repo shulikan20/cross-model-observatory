@@ -40,3 +40,11 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
 22:20:25 [mem] footprint 5.0 GB (first 0.3, limit 12.0)
 22:22:25 [mem] footprint 5.0 GB (first 0.3, limit 12.0)
 22:24:25 [mem] footprint 5.1 GB (first 0.3, limit 12.0)
+22:26:25 [mem] footprint 5.1 GB (first 0.3, limit 12.0)
+22:27:10 [xf] B=smollm1.7b f=0.75 A=olmo1b done (9 used)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:03<11:41,  3.94s/it]Loading weights:   1%|          | 2/179 [00:04<05:30,  1.87s/it]Loading weights:  39%|███▊      | 69/179 [00:04<00:03, 28.87it/s]Loading weights:  51%|█████▏    | 92/179 [00:04<00:02, 34.21it/s]Loading weights:  60%|██████    | 108/179 [00:05<00:01, 39.43it/s]Loading weights:  68%|██████▊   | 121/179 [00:05<00:01, 35.36it/s]Loading weights:  73%|███████▎  | 131/179 [00:05<00:01, 37.45it/s]Loading weights:  78%|███████▊  | 139/179 [00:06<00:01, 29.35it/s]Loading weights:  82%|████████▏ | 146/179 [00:06<00:01, 31.42it/s]Loading weights:  88%|████████▊ | 157/179 [00:06<00:00, 34.90it/s]Loading weights:  94%|█████████▍| 168/179 [00:06<00:00, 40.86it/s]Loading weights: 100%|██████████| 179/179 [00:06<00:00, 25.82it/s]
+22:28:25 [mem] footprint 5.1 GB (first 0.3, limit 12.0)
+22:30:25 [mem] footprint 5.1 GB (first 0.3, limit 12.0)
+22:31:30 [xf] B=olmo1b f=0.75 A=qwen1.5b done (8 used)
+22:31:50 [xf] B=olmo1b f=0.75 A=smollm1.7b done (8 used)
+22:31:50 [xf] done

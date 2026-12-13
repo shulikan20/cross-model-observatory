@@ -5,40 +5,50 @@
   could_show: Whether cross-model transfer of a concept is real or a layer artefact
   level: functional, causal
   status: done
-  result: Replicated. Transfer works about as well as patching the model's own deep state, so the gain is mostly a depth effect, not something special about the donor.
+  result: Replicated. Transfer works about as well as patching the model's own deep state, so the gain
+    is mostly a depth effect, not something special about the donor.
 - order: 2
   block: A. Shared structure that works
   experiment: 'Stitching: map one model''s states into another mid-computation (H-029)'
-  question: When a model's state is mapped into another model, does the second model still compute the right answer?
-  could_show: Whether shared structure is usable, and whether that depends on what the map was fitted on
+  question: When a model's state is mapped into another model, does the second model still compute the
+    right answer?
+  could_show: Whether shared structure is usable, and whether that depends on what the map was fitted
+    on
   level: functional, causal
   status: done
-  result: 'Confirmed on held-out problems: maps fitted on arithmetic text carry about half the effect across families at mid depth; the effect fails at late depth.'
+  result: 'Confirmed on held-out problems: maps fitted on arithmetic text carry about half the effect
+    across families at mid depth; the effect fails at late depth.'
 - order: 3
   block: A. Shared structure that works
   experiment: Rule transplant by replacement (H-031)
-  question: Can an invented operator learned in context by one model be transplanted into a different-family model?
+  question: Can an invented operator learned in context by one model be transplanted into a different-family
+    model?
   could_show: Rule transfer (works on new problems) vs fact transfer
   level: causal
   status: done
-  result: 'Confirmed on held-out problems but small: cross-family about 0.11 of the full effect, 64% of within-family. Adding states instead of replacing them did nothing.'
+  result: 'Confirmed on held-out problems but small: cross-family about 0.11 of the full effect, 64% of
+    within-family. Adding states instead of replacing them did nothing.'
 - order: 4
   block: A. Shared structure that works
   experiment: 'Coverage maps: which layers and positions of A drive B'
   question: Is the 'deep donor to shallow recipient' offset general across tasks and pairs?
   could_show: Where functional correspondence lives, beyond geometric similarity
   level: functional
-  status: late depth resolved (H-037); cross-family next
-  result: Mid depth works through the rule tokens; late depth also works once the map is trained on rule differences (H-037 confirmed, 0.84 vs 0.14 random). General-purpose maps miss the small rule part
-    of the state.
+  status: late depth resolved within and across families (H-037, H-038)
+  result: 'Mid depth: general maps work through the rule tokens. Late depth: only a map trained on rule
+    differences carries the small rule part (0.84 within Qwen, 0.86 across families, held-out; random
+    0.13). At 50% depth both maps work equally (0.97 vs 0.98).'
 - order: 5
   block: G3. Relations across modalities
   experiment: 'Spatial relations: vision vs language models (H-032, then redesigned G3b / H-033)'
-  question: Do vision encoders that never read text and language models encode relations like 'above', 'inside', 'bigger' in a mutually mappable way, for object pairs never seen?
-  could_show: Whether relational structure, not just objects, is shared across modalities; pixels and untrained models as floors
+  question: Do vision encoders that never read text and language models encode relations like 'above',
+    'inside', 'bigger' in a mutually mappable way, for object pairs never seen?
+  could_show: Whether relational structure, not just objects, is shared across modalities; pixels and
+    untrained models as floors
   level: geometric, semantic, functional
   status: done (confirmed on held-out)
-  result: 'First scenes untestable (pixels = models; H-032 dropped). Redesigned scenes: H-033 confirmed on held-out pairs, 0.84 vs floors 0.57-0.62, CLIP 0.92; role binding does not transfer.'
+  result: 'First scenes untestable (pixels = models; H-032 dropped). Redesigned scenes: H-033 confirmed
+    on held-out pairs, 0.84 vs floors 0.57-0.62, CLIP 0.92; role binding does not transfer.'
 - order: 6
   block: B. Competition and resistance
   experiment: 'Conflicting rules: B learned rule X, A''s states carry conflicting Y (v1)'
@@ -46,7 +56,8 @@
   could_show: Weak signal vs incompatible signal vs active opposition
   level: causal
   status: done (validation)
-  result: Foreign states switch label rules completely and take over most of an operator rule (B keeps about a fifth). The remainder tracks misalignment; no evidence yet of a model actively opposing.
+  result: Foreign states switch label rules completely and take over most of an operator rule (B keeps
+    about a fifth). The remainder tracks misalignment; no evidence yet of a model actively opposing.
 - order: 7
   block: B. Competition and resistance
   experiment: 'Competition v2/v3: matched strength, compatible vs conflicting, replace vs add, dose'
@@ -54,23 +65,28 @@
   could_show: '''Ineffective'' vs ''actively opposed'', with strength held equal'
   level: causal
   status: done (confirmed on held-out items)
-  result: 'H-036 confirmed: no active opposition anywhere; resistance is a switching threshold plus translation loss (own conflicting direction at the same size flips B more fully: 0.03 vs 0.34).'
+  result: 'H-036 confirmed: no active opposition anywhere; resistance is a switching threshold plus translation
+    loss (own conflicting direction at the same size flips B more fully: 0.03 vs 0.34).'
 - order: 8
   block: C. Integration between models
-  experiment: 'C1: complementary halves through plain channels (text, text-first, structured record, A''s own summary)'
+  experiment: 'C1: complementary halves through plain channels (text, text-first, structured record, A''s
+    own summary)'
   question: When A holds a relation and B the rule, how well does each channel let B combine them?
   could_show: The fair baseline any latent channel must beat; where information is lost
   level: functional
   status: done (exploratory)
-  result: Text relay works about as well as reading everything (0.65 to 1.6); a structured record carries much less (0.2 to 0.76); A's summaries lose content at the sender.
+  result: Text relay works about as well as reading everything (0.65 to 1.6); a structured record carries
+    much less (0.2 to 0.76); A's summaries lose content at the sender.
 - order: 9
   block: C. Integration between models
   experiment: 'C2: the same halves through a latent channel, across depths'
   question: Can A's half be passed as internal states instead of words, and from which depth?
-  could_show: Whether latent integration matches text, and whether deep states are already too entangled with the reader's own context
+  could_show: Whether latent integration matches text, and whether deep states are already too entangled
+    with the reader's own context
   level: functional, causal
   status: done (confirmed on held-out)
-  result: 'H-034 confirmed on test worlds: shallow states carry the missing word across families as well as the receiver''s own (~0.37 of text), object-specific for 3 of 4 receivers; nothing from mid depth.'
+  result: 'H-034 confirmed on test worlds: shallow states carry the missing word across families as well
+    as the receiver''s own (~0.37 of text), object-specific for 3 of 4 receivers; nothing from mid depth.'
 - order: 10
   block: C. Integration between models
   experiment: 'C3: rounds, persistence and loss'
@@ -98,7 +114,8 @@
 - order: 5.5
   block: G4. Relations across modalities (function)
   experiment: Inject vision-mapped relation vectors into language models (H-035)
-  question: Does a language model's word choice follow a relation it only 'saw' through a vision model's mapped state, for relations held out of the map?
+  question: Does a language model's word choice follow a relation it only 'saw' through a vision model's
+    mapped state, for relations held out of the map?
   could_show: Whether the shared relational structure is used, not just mappable (similarity vs function)
   level: functional, causal
   status: explore met; confirm running (Mac)

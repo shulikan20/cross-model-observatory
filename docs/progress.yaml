@@ -1,4 +1,4 @@
-updated: '2026-12-13T22:25:00Z'
+updated: '2026-12-13T23:05:00Z'
 eta_finish: Wed 16 - Thu 17 Dec 2026
 items:
 - step: 1 Phase-1 close-out
@@ -313,17 +313,19 @@ items:
 - step: 3 Rules (intervention)
   title: Late rule component across families (SmolLM, OLMo)
   why: Does H-037 hold beyond one model family?
-  state: running
+  state: done
   machine: cloud
-  pct: 60
-  note: 'Validation: crosses all family pairs (0.99 vs 0.12 random). Held-out test (H-038) running'
+  pct: 100
+  note: 'Confirmed on held-out twins (H-038): 0.86 of a full switch vs 0.13 random; Qwen 0.87, OLMo 1.13,
+    SmolLM 0.53'
 - step: 3 Rules (intervention)
   title: 'Mid-depth check: do difference-trained maps also beat general maps at 50% depth?'
   why: Is "the part that matters is small and stereotyped" general, or specific to late states?
-  state: running
+  state: done
   machine: cloud
-  pct: 40
-  note: Pre-registered; running
+  pct: 100
+  note: 'No: at 50% depth general maps work as well (0.97 vs 0.98; random 0.13). The difference-map advantage
+    is specific to the late, compressed state'
 - step: 0 Infrastructure
   title: Memory guard on every run
   why: The G4 leak went unnoticed for ~45 min

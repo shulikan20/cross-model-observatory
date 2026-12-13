@@ -14,3 +14,27 @@
 22:19:00 [mem] footprint 7.9 GB (first 0.3, limit 12)
 22:21:23 [lpatch] states qwen3b 2072s
 22:24:00 [mem] footprint 4.4 GB (first 0.3, limit 12)
+22:26:45 [lpatch] B=qwen0.5b f=0.5 A=qwen1.5b done
+22:29:00 [mem] footprint 4.5 GB (first 0.3, limit 12)
+22:31:08 [lpatch] B=qwen0.5b f=0.5 A=qwen3b done
+22:31:08 [lpatch] B=qwen0.5b 585s
+22:33:32 [lpatch] B=qwen1.5b f=0.5 A=qwen0.5b done
+22:34:00 [mem] footprint 7.4 GB (first 0.3, limit 12)
+22:35:37 [lpatch] B=qwen1.5b f=0.5 A=qwen3b done
+22:35:37 [lpatch] B=qwen1.5b 269s
+22:37:00 [mem] ABORT: footprint 12.5 GB > limit 12 GB (set LAB_MEM_LIMIT_GB to change)
+22:37:25 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+22:37:28 [lpatch] val twins 36, train twins 240
+22:38:17 [lpatch] states qwen0.5b 52s
+22:39:25 [mem] footprint 4.2 GB (settled None, RAM 16 GB)
+22:40:26 [lpatch] states qwen1.5b 128s
+22:41:25 [mem] footprint 7.6 GB (settled None, RAM 16 GB)
+22:43:25 [mem] footprint 8.2 GB (settled None, RAM 16 GB)
+22:44:30 [lpatch] states qwen3b 244s
+22:45:25 [mem] footprint 10.6 GB (settled None, RAM 16 GB)
+22:47:17 [lpatch] B=qwen3b f=0.5 A=qwen0.5b done
+22:47:25 [mem] footprint 12.3 GB (settled 12.3, RAM 16 GB)
+22:49:25 [mem] footprint 10.9 GB (settled 12.3, RAM 16 GB)
+22:50:33 [lpatch] B=qwen3b f=0.5 A=qwen1.5b done
+22:50:33 [lpatch] B=qwen3b 363s
+22:50:33 [lpatch] done

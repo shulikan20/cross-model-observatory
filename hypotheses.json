@@ -450,11 +450,11 @@
    "mode": "confirmatory",
    "prediction": "R1 cross-family diff_out x2 >= 0.5 and >= rand x2 + 0.3; R0 own >= 0.8; R2 each recipient (n>=10) >= 0.4 (test twins)",
    "kill_criterion": "R1 fails with R0 met",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "A. Shared structure that works",
    "findings_ref": "FINDINGS 2026-12-13 H-038 expectations",
    "created": "2026-12-13T21:30:19",
-   "updated": "2026-12-13T21:30:19"
+   "updated": "2026-12-13T22:34:11"
   }
  ],
  "hypothesis_runs": [
@@ -601,6 +601,11 @@
   [
    "H-037",
    "runs/p2-late-patch-test",
+   "evidence"
+  ],
+  [
+   "H-038",
+   "runs/p2-late-patch-xf-test",
    "evidence"
   ]
  ],
@@ -1060,6 +1065,12 @@
    "running",
    "created",
    "2026-12-13T21:30:19"
+  ],
+  [
+   "H-038",
+   "confirmed_heldout",
+   "Test twins: own 0.98, diff_out x2 0.86 vs rand 0.13; per recipient 0.87/0.53/1.13. FINDINGS 2026-12-13 H-038 RESULT",
+   "2026-12-13T22:34:11"
   ]
  ]
 }

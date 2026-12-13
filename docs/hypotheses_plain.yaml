@@ -221,4 +221,6 @@ H-037:
 H-038:
   plain: The same late rule part also passes between different model families (Qwen, SmolLM, OLMo), with
     a map trained only on other rules' differences.
-  evidence: 'Validation: 0.99 of a full switch vs 0.12 random, in every family pair. Held-out test queued.'
+  evidence: 'Confirmed on held-out twins: 0.86 of a full switch across families vs 0.13 for random directions
+    (Qwen 0.87, SmolLM 0.53, OLMo 1.13). All tested rules share the add/subtract contrast, so rule-specific
+    transfer is still untested.'
