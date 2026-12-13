@@ -1,7 +1,0 @@
-{
- "worker": "mac",
- "host": "Nazars-MacBook-Pro.local",
- "started": "2026-12-13T15:35:00+00:00",
- "heartbeat": "2026-12-13T15:35:00+00:00",
- "cmd": "python3 -m experiments.p2_relations extract-vision && python3 -m experiments.p2_relations sheet"
-}
