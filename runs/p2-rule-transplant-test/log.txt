@@ -38,3 +38,9 @@
 06:01:32 [transplant] smollm1.7b 140/150 operator/times1 gap 5.76
 06:03:01 [transplant] recipient smollm1.7b done in 1593s
 06:05:28 [transplant] olmo1b 20/150 classify1/fly gap 3.11
+06:09:02 [transplant] olmo1b 40/150 classify1/water gap 1.05
+06:13:26 [transplant] olmo1b 80/150 classify1/eurocap gap 4.65
+06:17:28 [transplant] olmo1b 100/150 classify1/euro gap 1.00
+06:18:39 [transplant] olmo1b 110/150 operator/plus2 gap 1.13
+06:21:52 [transplant] olmo1b 140/150 operator/times1 gap 2.48
+06:22:47 [transplant] recipient olmo1b done in 1186s
