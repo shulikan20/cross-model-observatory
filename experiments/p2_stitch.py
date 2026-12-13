@@ -91,8 +91,11 @@ def build_pairs(cfg, tok):
         nr = len(rc)
         rest = [t for t in range(dif[0] + 1, nr) if t not in dif]
         after = rest + list(range(nr, len(ic)))
-        pairs.append(dict(key=key, ic=ic, if_=if_, a_c=a_c, a_f=a_f, rest=rest, after=after, diff=dif,
-                          fam=c["family"]))
+        d = dict(key=key, ic=ic, if_=if_, a_c=a_c, a_f=a_f, rest=rest, after=after, diff=dif, fam=c["family"])
+        if cfg.get("split_rest"):  # 2026-12-13: bare-space tokens (Qwen writes ' 1' as ' ' + '1') vs the rest
+            d["rest_sp"] = [t for t in rest if tok.decode([ic[t]]) == " "]
+            d["rest_nosp"] = [t for t in rest if tok.decode([ic[t]]) != " "]
+        pairs.append(d)
         k[key] += 1
     return pairs
 
@@ -212,11 +215,16 @@ def main():
                         sc = margin(p["ic"], lb, allpos, vc, pr); sf = margin(p["if_"], lb, allpos, vf, pr)
                         c[f"{mk}_full"] = (sc - sf) / (Mc - Mf)
                         c[f"{mk}_full_c"] = (sc - Mf) / (Mc - Mf)
-                        for g in ("rest", "after", "diff"):
-                            if p[g]:  # contrast: same positions, source clean vs source flipped (cancels damage)
+                        for g in ("rest", "after", "diff", "rest_sp", "rest_nosp"):
+                            if p.get(g):  # contrast: same positions, source clean vs source flipped (cancels damage)
                                 mc_ = margin(p["if_"], lb, p[g], vc, pr); mf_ = margin(p["if_"], lb, p[g], vf, pr)
                                 c[f"{mk}_{g}"] = (mc_ - mf_) / (Mc - Mf)
                                 c[f"{mk}_{g}_raw"] = (mc_ - Mf) / (Mc - Mf)
+                                if cfg.get("additive") and g in ("rest", "rest_sp", "rest_nosp"):
+                                    # additive (transplant-style): B's own flipped state + mapped donor difference
+                                    vb = S[B]["flip"][k][lb].astype(np.float64) + (vc - vf)
+                                    ma_ = margin(p["if_"], lb, p[g], vb, pr)
+                                    c[f"{mk}_{g}_add"] = (ma_ - Mf) / (Mc - Mf)
                     if A != B:  # map fidelity on this prompt: cosine(mapped A state, B's own state), positions >= 1
                         Mv, Bv = maps[(A, f, p["fam" if cfg.get("holdout", "family") == "family" else "key"])]["map"](S[A]["clean"][k][la][1:]), S[B]["clean"][k][lb][1:].astype(np.float64)
                         cs = (Mv * Bv).sum(1) / (np.linalg.norm(Mv, axis=1) * np.linalg.norm(Bv, axis=1) + 1e-12)

@@ -1740,3 +1740,29 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - **Refuted (family-specific)** if M holds and cross-family restw ≤ 0.08.
   - Between 0.08 and 0.15: inconclusive.
   - diffw (answer-word part) is predicted to stay ≥ 0.3 in both pairings (no change expected).
+
+## 2026-12-13 11:55 UTC — Result: H-030 (investigative, val) → manipulation check failed; inconclusive about families
+`runs/p2-rule-transplant-op-arith/`, scored with `experiments/p2_rule_transplant_agg.py`.
+
+| restw (digested part) | H-020a maps | + arith corpus |
+|---|---|---|
+| self | 0.21 | 0.22 |
+| Qwen ↔ Qwen | 0.06 | **0.07** |
+| cross-family | 0.06 | 0.06 |
+| diffw Qwen ↔ Qwen / cross-family | 0.32 / 0.42 | 0.35 / 0.40 |
+
+- **M failed** (Qwen ↔ Qwen 0.07 < 0.15). By the pre-registered rule, nothing is concluded about families. H-030 → dropped as uninformative; it is not refuted.
+- **Diagnosis: the intervention doesn't reach the representation in this format.** It is the same three Qwen models, and the same data in the map fit, as H-029, where stitching worked. Differences between the two formats:
+  1. Word-final positions. In the fit and the patch, Qwen's bare-space token before a digit (' ' in ' ', '1') is never included. The stitch "rest" positions for an operator rule are [' ', '1', '.'], and transplant restw are ['1', '.'].
+  2. The patch is additive (B_flip + Δ) rather than a replacement.
+  3. The map is fit on word-final tokens only.
+  - Within-model, transplant restw (0.22) is also about half of stitch rest (0.46). That fits (1).
+- **diffw unchanged (≥ 0.3), as predicted.**
+
+## 2026-12-13 11:55 UTC — Expectations: diagnosis run, bare-space token vs other rest tokens, replacement vs additive (exploratory)
+- **Setup:** `configs/p2_stitch_arith_split.yaml`. Operator × 3, val, f = 0.5, the H-029 token maps.
+  - Rest is split into rest_sp (bare ' ' tokens) and rest_nosp (= transplant restw positions).
+  - Each is patched by replacement (contrast) and additively (B_flip + M(A_c) − M(A_f)).
+- **D1 (position explains it):** cross rest_sp ≥ 0.15 and rest_nosp ≤ 0.08.
+- **D2 (patch type doesn't matter):** |additive − replacement| ≤ 0.05 for cross rest.
+- **If rest_nosp cross ≥ 0.15:** positions are not the cause; the word-final map fit is.

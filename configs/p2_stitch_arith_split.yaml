@@ -1,0 +1,15 @@
+name: p2-stitch-arith-split
+date: 2026-12-13
+mode: exploratory        # diagnosis of H-030 manipulation failure; expectations FINDINGS 2026-12-13
+seed: 0
+splits: [val]
+rules: [operator/plusk, operator/plus2, operator/times1]
+max_pairs_per_rule: 12
+min_gap: 1.0
+fracs: [0.5]
+ridge: 0.1
+holdout: rule
+extra_corpus: arith
+split_rest: true
+additive: true
+models: [qwen0.5b, qwen1.5b, qwen3b]
