@@ -402,11 +402,11 @@
    "mode": "confirmatory",
    "prediction": "P1 cross lat E(f0.08)>=0.25; P2 minus third >=0.20; P3 >=0.85x self and own_R; P4 cross lat E(f0.5)<=0.10; each >=3/4 recipients (test worlds)",
    "kill_criterion": "P1 or P2 fails on test worlds",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "C. Integration",
    "findings_ref": "FINDINGS 2026-12-13 C2 held-out expectations",
    "created": "2026-12-13T18:01:40",
-   "updated": "2026-12-13T18:01:40"
+   "updated": "2026-12-13T19:19:14"
   },
   {
    "id": "H-035",
@@ -562,6 +562,11 @@
   [
    "H-033",
    "runs/p2-relations/results_v2_confirm.json",
+   "evidence"
+  ],
+  [
+   "H-034",
+   "runs/p2-complement-latent-test",
    "evidence"
   ]
  ],
@@ -991,6 +996,12 @@
    "proposed",
    "created",
    "2026-12-13T18:44:05"
+  ],
+  [
+   "H-034",
+   "confirmed_heldout",
+   "Test worlds: P1 4/4, P2 3/4 (qwen3b wrong-object 0.30), P3 3/4 (smollm 0.85 ratio, missed by 0.001), P4 4/4. FINDINGS 2026-12-13 H-034 RESULT",
+   "2026-12-13T19:19:14"
   ]
  ]
 }
