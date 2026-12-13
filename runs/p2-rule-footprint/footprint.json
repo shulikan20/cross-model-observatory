@@ -1,0 +1,122 @@
+{
+ "qwen0.5b|0.5|operator/plusk": {
+  "rel": 0.046119416212459116,
+  "n": 20
+ },
+ "qwen0.5b|0.5|operator/plus2": {
+  "rel": 0.05897933107916357,
+  "n": 20
+ },
+ "qwen0.5b|0.5|operator/times1": {
+  "rel": 0.05647737097640351,
+  "n": 20
+ },
+ "qwen0.5b|0.5|operator/opswap": {
+  "rel": 0.08119534755670263,
+  "n": 20
+ },
+ "qwen0.5b|0.5|operator/ordswap": {
+  "rel": 0.09710542683444713,
+  "n": 18
+ },
+ "qwen0.5b|0.75|operator/plusk": {
+  "rel": 0.11222510918097403,
+  "n": 20
+ },
+ "qwen0.5b|0.75|operator/plus2": {
+  "rel": 0.16212152107210706,
+  "n": 20
+ },
+ "qwen0.5b|0.75|operator/times1": {
+  "rel": 0.13898434929092757,
+  "n": 20
+ },
+ "qwen0.5b|0.75|operator/opswap": {
+  "rel": 0.3203663339250239,
+  "n": 20
+ },
+ "qwen0.5b|0.75|operator/ordswap": {
+  "rel": 0.2282362089777339,
+  "n": 18
+ },
+ "qwen1.5b|0.5|operator/plusk": {
+  "rel": 0.06703647839583517,
+  "n": 20
+ },
+ "qwen1.5b|0.5|operator/plus2": {
+  "rel": 0.06248472647724654,
+  "n": 20
+ },
+ "qwen1.5b|0.5|operator/times1": {
+  "rel": 0.06302117134437671,
+  "n": 20
+ },
+ "qwen1.5b|0.5|operator/opswap": {
+  "rel": 0.10452255804254193,
+  "n": 20
+ },
+ "qwen1.5b|0.5|operator/ordswap": {
+  "rel": 0.10103928173955591,
+  "n": 18
+ },
+ "qwen1.5b|0.75|operator/plusk": {
+  "rel": 0.16761167747737515,
+  "n": 20
+ },
+ "qwen1.5b|0.75|operator/plus2": {
+  "rel": 0.19843181775358015,
+  "n": 20
+ },
+ "qwen1.5b|0.75|operator/times1": {
+  "rel": 0.16775191299781333,
+  "n": 20
+ },
+ "qwen1.5b|0.75|operator/opswap": {
+  "rel": 0.28832370382374684,
+  "n": 20
+ },
+ "qwen1.5b|0.75|operator/ordswap": {
+  "rel": 0.25955981174576115,
+  "n": 18
+ },
+ "qwen3b|0.5|operator/plusk": {
+  "rel": 0.0630157262059203,
+  "n": 20
+ },
+ "qwen3b|0.5|operator/plus2": {
+  "rel": 0.06479225070638996,
+  "n": 20
+ },
+ "qwen3b|0.5|operator/times1": {
+  "rel": 0.061147448843854715,
+  "n": 20
+ },
+ "qwen3b|0.5|operator/opswap": {
+  "rel": 0.11944712774878108,
+  "n": 20
+ },
+ "qwen3b|0.5|operator/ordswap": {
+  "rel": 0.09877983467392709,
+  "n": 18
+ },
+ "qwen3b|0.75|operator/plusk": {
+  "rel": 0.1546477347975605,
+  "n": 20
+ },
+ "qwen3b|0.75|operator/plus2": {
+  "rel": 0.19043564032538424,
+  "n": 20
+ },
+ "qwen3b|0.75|operator/times1": {
+  "rel": 0.14152722088203581,
+  "n": 20
+ },
+ "qwen3b|0.75|operator/opswap": {
+  "rel": 0.3054583286734257,
+  "n": 20
+ },
+ "qwen3b|0.75|operator/ordswap": {
+  "rel": 0.2474306989185303,
+  "n": 18
+ }
+}

@@ -2577,3 +2577,16 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - A large change (add vs multiply) is caught by whole-state maps, and difference maps fit mostly on ±k/label twins generalise to it only partly.
   - So no single map type carries "rules" in general. H-037/H-038 stand as findings about the ±k component, which is still possibly one shared sign direction.
 - **Qwen-3B** is the weakest recipient in every condition here (own on ordswap ≈ 0.5 on val), so part of the miss is weaker rule following, not transfer.
+
+## 2026-12-13 23:45 UTC — Rule footprint vs whole-state-map transfer (exploratory, post hoc after H-039)
+`experiments/p2_rule_footprint.py`, `runs/p2-rule-footprint`. rel = ‖B_clean − B_flip‖ / ‖B_flip‖ on the query tokens, median over val twins (n 18–20 per rule), Qwen 0.5B / 1.5B / 3B.
+- **At 75% depth:**
+  - plusk 0.11 / 0.17 / 0.16; plus2 0.16 / 0.20 / 0.19; times1 0.14 / 0.17 / 0.14;
+  - **opswap 0.32 / 0.29 / 0.31**; ordswap 0.23 / 0.26 / 0.25.
+- **At 50%:** 0.05–0.07 for ±k vs 0.08–0.12 for the kind contrasts.
+- **Whole-state-map transfer ×1** (earlier val runs, 75%): ±k 0.07–0.11; opswap 0.46; ordswap 0.19.
+- **Observation:** add vs multiply has about twice the late footprint of the ±k rules and is the one rule that ordinary maps carry.
+  - Ordswap has nearly as large a footprint but transfers poorly. It is also often not followed (gap ≥ 1 nat in 10–28 of 36 twins), so its footprint may not be the operative one.
+  - With 5 rules this is weak evidence. The footprint reading of H-039 stays a **Hypothesis**.
+  - A confirmatory test would need many rules spanning footprint sizes, chosen before measuring transfer.
+- **Timestamp correction:** the previous progress-log entry and dashboard stamp said 2026-12-14T00:05; the true time was ~23:40 UTC on 13 Dec. Corrected in docs/ (FINDINGS headers were correct).

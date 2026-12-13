@@ -1,0 +1,21 @@
+name: p2-rule-footprint
+date: '2026-12-13'
+mode: exploratory
+seed: 0
+splits:
+- val
+contrast_items: true
+rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+- operator/opswap
+- operator/ordswap
+max_pairs_per_rule: 20
+fracs:
+- 0.5
+- 0.75
+models:
+- qwen0.5b
+- qwen1.5b
+- qwen3b
