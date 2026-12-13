@@ -17,3 +17,6 @@
 19:57:29 [g4] qwen1.5b pair cactus|leaf done
 20:02:30 [g4] qwen1.5b pair cat|cactus done
 20:09:48 [g4] qwen1.5b pair cat|pencil done
+20:18:59 [g4] qwen1.5b pair cup|bread done
+/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-nlp8pkh5'}
+  warnings.warn(
