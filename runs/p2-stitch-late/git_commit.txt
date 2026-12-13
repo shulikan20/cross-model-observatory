@@ -1,0 +1,1 @@
+2026-12-13T15:53:57 ed23a73d6dabefed701da6162bb03b626514f17e-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_stitch.py --config configs/p2_stitch_late.yaml

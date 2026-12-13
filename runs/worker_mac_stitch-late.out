@@ -1,0 +1,21 @@
+
+=== 2026-12-13T14:53:55+00:00 mac start: python3 -m experiments.p2_stitch --config configs/p2_stitch_late.yaml
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7728.14it/s]
+15:54:00 [stitch] 36 pairs: {'operator/plusk': 12, 'operator/plus2': 12, 'operator/times1': 12}
+15:54:16 [stitch] states qwen0.5b 19s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5151.98it/s]
+15:55:04 [stitch] states qwen1.5b 48s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6445.56it/s]
+15:56:39 [stitch] states qwen3b 96s
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7376.86it/s]
+15:57:41 [stitch] B=qwen0.5b 20/36
+15:57:55 [stitch] B=qwen0.5b done 76s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5005.77it/s]
+15:59:27 [stitch] B=qwen1.5b 0/36
+16:01:14 [stitch] B=qwen1.5b 20/36
+16:02:29 [stitch] B=qwen1.5b done 274s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  65%|██████▌   | 283/434 [00:00<00:00, 2762.33it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 2824.42it/s]
+16:04:11 [stitch] B=qwen3b 0/36
+16:07:09 [stitch] B=qwen3b 20/36
+16:09:24 [stitch] B=qwen3b done 415s
+16:09:24 [stitch] done
