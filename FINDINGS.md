@@ -2348,3 +2348,19 @@ Scored by `experiments/p2_compete_v2_score.py runs/p2-compete-test` (unchanged).
   - Mid-depth stitching may still work because downstream layers amplify a small aligned component (cf. the threshold behaviour in H-036), while at 75% depth too few layers remain.
 - **Next (investigative, val):** patch B's flipped-prompt query states by adding the mapped difference (diff_out, also ridge) and by replacing with B_flip + mapped difference.
   - Controls: B's own dB (ceiling), a norm-matched random direction, sham, and α dose.
+
+## 2026-12-13 20:26 UTC — Expectations: late-state patching with the difference map (investigative, val)
+- **Run:** `experiments/p2_late_patch.py`, `configs/p2_late_patch.yaml`. Qwen 0.5B/1.5B/3B, A ≠ B, operator val twins (gap ≥ 1 nat), f 0.5 and 0.75.
+- **Patch:** B's flipped-prompt query states := B_flip + α·delta, α ∈ {1, 2}. E = 1 means B answers as under the clean rule.
+- **delta per condition:**
+  - own: B's own difference (ceiling);
+  - diff_out: A's difference mapped by the other-rules difference map;
+  - ridge: the whole-state map's difference;
+  - other: A's difference from a twin of a *different* operator rule, same map;
+  - rand: a norm-matched random direction.
+- **Readings fixed in advance (medians, f 0.75):**
+  - **LP0 (manipulation):** own|1 ≥ 0.8. Otherwise the query positions don't carry the rule at that depth and the rest is uninterpretable.
+  - **LP1 (late state shared once mapped on the right data):** diff_out at its better α ≥ 0.30 and ≥ rand + 0.25.
+  - **LP2:** ridge|1 ≤ 0.10, i.e. the earlier late null reproduced in additive form.
+  - **LP3 (rule-specific vs generic):** other ≤ diff_out − 0.2 → the mapped difference is rule-specific. |other − diff_out| ≤ 0.1 → a generic "flip the answer" direction (fact-like, not rule transfer).
+- **Same readings at f 0.5** for comparison with the mid-depth stitch.
