@@ -1,0 +1,6 @@
+
+=== 2026-12-13T07:29:48+00:00 cloud start: python3 -m experiments.p2_stitch --config configs/p2_stitch_rulehold.yaml
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 68/290 [00:00<00:00, 675.21it/s]Loading weights:  51%|█████▏    | 149/290 [00:00<00:00, 749.97it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1226.24it/s]
+07:29:54 [stitch] 60 pairs: {'operator/plusk': 12, 'operator/plus2': 12, 'operator/times1': 12, 'classify1/fly': 12, 'classify1/water': 12}
+07:30:09 [stitch] states qwen0.5b 19s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  51%|█████▏    | 174/338 [00:00<00:00, 1739.20it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2743.97it/s]

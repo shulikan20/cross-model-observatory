@@ -66,5 +66,9 @@
  {
   "at": "2026-12-13T06:36:00Z",
   "text": "Vision G2: for country flags (a human convention), image-only vision models barely arrange them like language models arrange the country names (0.08, vs 0.34 for everyday objects); CLIP, trained with text, 0.21 - H-028 confirmed on 114 held-out countries. Qwen model stitching on recipient 2 of 3."
+ },
+ {
+  "at": "2026-12-13T07:30:00Z",
+  "text": "Stitching (paste one model's states into another): label rules carry over at shallow depth (0.79) but not late; arithmetic-operator rules never, even shallow. My pre-registered depth control therefore failed, so I can't yet say the digested rule is model-specific. Suspect the linear map (fit without any arithmetic text); a follow-up with fidelity checks is running."
  }
 ]

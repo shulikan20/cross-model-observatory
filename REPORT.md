@@ -78,6 +78,17 @@ Predictions that failed, all logged:
 
   - **Diagnosis (H-020a):** it was not the map. Refit with two sibling operator rules (plus2, times1), the digested part still doesn't cross models: Qwen ↔ Qwen median 0.08, cross-family 0.06, against within-model 0.36–0.56 for plus2 in Qwen 1.5B / 3B. The answer-word part (diffw) does cross (0.32–0.42). Result: what crosses between models is the label/answer content; the computation the model has done on the operator stays in its own coordinates, at least for linear maps.
   - Outside the predictions: plus2 Qwen ↔ Qwen reached 0.25 / 0.20 in two of six pairs. That's a hint, not a result.
+- **Stitching within Qwen (investigative, val).** B's states at *every* position at one depth are replaced by A's states, mapped linearly; the score is a clean-vs-flipped contrast, so generic damage cancels.
+
+  | measure | depth 25% | 50% | 75% |
+  |---|---|---|---|
+  | one-token labels, cross-model, full | 0.79 | 0.57 | 0.03 |
+  | operator, cross-model, full | 0.02 | 0.00 | 0.00 |
+  | operator, own model, rest of rule | 0.17 | 0.46 | 0.04 |
+  | operator, own model, query positions | 0.17 | 0.52 | 0.98 |
+
+  - **Plain words:** within one model you can follow the operator's information as it moves: on the differing tokens at 25% depth, spread over the rule text at 50%, and on the question tokens by 75%. Across models, label rules stitch early but not late. The operator doesn't stitch at all, *even at 25% depth*.
+  - **Diagnosis:** the pre-registered depth control (S4) failed. So the operator null can't be read as "the digested rule is model-specific": the map breaks operator prompts at any depth, meaning the intervention didn't reach the representation. A follow-up with maps that include arithmetic text, plus a per-prompt map-fidelity check, is running.
 
 ### Step 4 · Formation (6 models, synthetic worlds, all 6 piece orders)
 - **H-018, confirmed on 10 held-out worlds:** association 79–89% of the matched effect; application index 0.71 → 1.14 → 1.59 across Qwen sizes.
@@ -159,7 +170,7 @@ Predictions that failed, all logged:
 - In-context rules are consulted at the last moment, not compiled. Label assignments then transplant across families almost perfectly.
 
 ## What I'd explore next
-1. **Model stitching at the digested-operator layers (H-020).** A better linear map didn't help, and the answer state transfers (H-025) while the rule computation doesn't. Is the digested state non-linear across models, or spread across positions?
+1. **Why operator prompts don't stitch even at shallow depth** (a map-coverage test is running). If the map is accurate on operator prompts and stitching still fails, the operator computation is fragile to small linear errors in a way label rules are not.
 3. **Vision follow-ups:** a controlled nature/convention test inside one image domain, e.g. photos of animals vs photos of banknotes or buildings, with matched counts.
 4. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
 5. **Nature vs convention** (dropped as H-016): only worth retesting with about 20+ categories per side.

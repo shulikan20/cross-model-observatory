@@ -234,10 +234,21 @@
   "step": "3 Rules (intervention)",
   "title": "Model stitching within Qwen (digested operator: non-linear or spread out?)",
   "why": "Why does the digested rule not cross models even with better maps?",
+  "state": "done",
+  "machine": "cloud",
+  "pct": 100,
+  "note": "Labels stitch early (0.79), not late; operator never, even at 25% depth -> depth control failed, map suspected",
+  "updated": "2026-12-13T06:36:00Z",
+  "eta_finish": "Wed 16 - Thu 17 Dec 2026"
+ },
+ {
+  "step": "3 Rules (intervention)",
+  "title": "Stitching follow-up: maps with arithmetic text + map fidelity",
+  "why": "Is the operator stitching failure caused by the map lacking arithmetic text?",
   "state": "running",
   "machine": "cloud",
-  "pct": 60,
-  "note": "recipient 2 of 3",
+  "pct": 10,
+  "note": "exploratory; ~30 min",
   "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  }
