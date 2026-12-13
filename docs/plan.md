@@ -15,3 +15,11 @@ Status: 1 largely done, 2 in progress, 3 starting.
 Possible end-state claims (each can come out negative): a shared core and where it lives; processing more model-specific
 than content (or a measurement limit); resistance that does/doesn't depend on structural similarity; interaction outcome
 = unification / preserved difference / something new.
+
+## Revision 2026-12-13 afternoon (D-026, after the user's review)
+- Evidence levels tagged throughout: geometric / semantic (decodable) / functional (works when moved) / causal (intervention).
+- No outcome is the expected destination: convergence, partial overlap, complementarity, incompatibility, reorganisation.
+- Priority now: (1) finish Block A (H-031 done; late depth documented, exploratory) -> (2) G3 cross-modal RELATIONS
+  (spatial, contact/support, containment, part-whole; unseen object-relation combinations; pixel and random-init controls)
+  -> (3) Block B with the strength / compatibility / interference / competition separation -> later C (fair channel
+  comparison), D (only cheap, in parallel), E (only with a construct-matched design).
