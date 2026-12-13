@@ -1310,3 +1310,15 @@ Config: `configs/p2_rule_transplant_test.yaml`. Test twins; rules operator × 3 
   - **C2.** Operator restw, all cross-model pairs: median ≤ 0.10.
   - **Kill:** ≥ 0.25.
   - **C3 (sanity).** Operator restw self in qwen1.5b / qwen3b: median ≥ 0.20. If C3 fails, C2 is uninformative.
+
+## 2026-12-13 04:14 UTC — Bug: stale fp32 unembedding across models (w32 cache keyed by id(model)); audit
+**Observation.** The H-023 test run crashed at recipient olmo1b with an IndexError: token 72515 was out of range for a 49,152-row matrix, i.e. smollm's unembedding.
+- **Cause.** `w32()` in `experiments/p2_rule_locus.py` cached the fp32 unembedding under `id(model)`. After `del model`, the next model can get the same id and silently reuse the previous model's matrix.
+- **Fix.** The cache is now keyed by a weak reference to the model. Unit test `tests/test_w32_cache.py`: the old code fails it, the new code passes.
+- **When it can do damage silently.** Only when consecutive models in one process share a hidden size (qwen3b, smollm1.7b, olmo1b are all 2048) and the answer token ids fit the stale vocabulary. Otherwise it crashes.
+
+**Audit.** Stored baseline margins were recomputed in fresh one-model processes (`scripts/verify_w32.py`; formation via a scratch script).
+- Rule-transplant val, transplant-op, rule-locus, formation train+val and test (smollm, olmo, qwen3b, qwen0.5b): max |diff| 0.03–0.18 nats against margins of several nats. This is bf16 drift between machines; a stale matrix would give wrong tokens and differences of several nats. **All clean.**
+- Integration text (train+val and test) and the latent train+val run: own_P > own_Q in 100% of twins, with gaps of 10–15 nats. A stale matrix gives random signs. **Clean.**
+- **Conclusion.** No reported number was affected. The partial H-023 test output, never scored, was deleted, and the test is re-run in full with the fixed code.
+- The Mac job rule-transplant-test started before the fix. It will be audited with `verify_w32.py` before scoring.

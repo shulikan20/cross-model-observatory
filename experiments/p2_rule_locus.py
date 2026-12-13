@@ -21,6 +21,7 @@ the group, added at every group position), and dose-response alpha in {0.25, 0.5
 from __future__ import annotations
 
 import argparse
+import weakref
 import contextlib
 import os
 import time
@@ -67,10 +68,15 @@ _W32 = {}
 
 
 def w32(model):
-    if id(model) not in _W32:
+    """fp32 copy of the unembedding, cached for the current model. Keyed by a weak reference, not id(model):
+    after `del model` a newly loaded model can get the same id and would silently reuse the old matrix (bug found
+    2026-12-13 04:08, see FINDINGS)."""
+    ref = _W32.get("ref")
+    if ref is None or ref() is not model:
         _W32.clear()
-        _W32[id(model)] = model.get_output_embeddings().weight.float()
-    return _W32[id(model)]
+        _W32["ref"] = weakref.ref(model)
+        _W32["w"] = model.get_output_embeddings().weight.float()
+    return _W32["w"]
 
 
 def pair_items(items):

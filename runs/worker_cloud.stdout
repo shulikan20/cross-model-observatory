@@ -13,3 +13,4 @@
 2026-12-13T03:03:13+00:00 cloud: integration-latent -> done
 2026-12-13T03:03:14+00:00 cloud: nothing runnable (0 not done)
 2026-12-13T03:04:09+00:00 cloud: running integration-latent-test
+2026-12-13T03:11:57+00:00 cloud: integration-latent-test -> failed
