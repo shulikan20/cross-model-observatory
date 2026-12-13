@@ -1,7 +1,0 @@
-{
- "worker": "cloud",
- "host": "vm",
- "started": "2026-12-13T15:32:14+00:00",
- "heartbeat": "2026-12-13T15:32:14+00:00",
- "cmd": "python3 -m experiments.p2_relations extract-lm && date > runs/p2-relations/lm_done.txt"
-}
