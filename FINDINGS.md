@@ -1401,3 +1401,15 @@ Run `runs/p2-integration-latent-taskmap-test/`. 20 test twins, 4 models, f = 0.9
 - **P3.** OLS with Zipf as a covariate: nature coefficient > 0 with p < 0.05.
 - **P4 (control).** The same difference in the random-init pair has |diff| < 0.03.
 - **Kill:** diff ≤ 0, or the P2 CI includes 0. Then H-016 is not supported on new items and is dropped as a bank-specific pattern.
+
+## 2026-12-13 05:12 UTC — Result: H-016 confirmatory on new words: kill triggered (narrowly); dropped
+Run `runs/p2-h016-confirm/` (8 trained + 2 random-init models, 120 new words).
+- **P1 met.** Nature 0.739, convention 0.696: diff **+0.042**.
+- **P2 not met.** Category-cluster bootstrap 95% CI [−0.002, +0.082] includes 0.
+- **P3 met.** OLS with Zipf: nature +0.052, p = 0.0005. This is per-item and ignores clustering, so it is weaker evidence than P2. Zipf +0.036 per unit.
+- **P4 met.** Random-init diff +0.007 [−0.022, +0.037].
+- **By the pre-registered kill rule** (the P2 CI includes 0), **H-016 → dropped**.
+- **Diagnosis: insufficient measurement sensitivity at the category level**, not absence of a pattern.
+  - The direction repeated on disjoint words: 4 of 6 nature categories sit above the convention mean, 0.696.
+  - With 6 categories per side, the between-category spread (game 0.64 to role 0.77; plant 0.68 to animal and body 0.78) is as large as the effect.
+- **Observation, for the record:** the nature − convention gap is +0.04 to +0.07 across two disjoint word sets. Whether it belongs to basis or to particular categories can't be separated with this many categories. A new hypothesis would need about 20+ categories per side; it is not proposed now.

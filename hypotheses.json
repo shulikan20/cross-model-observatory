@@ -186,11 +186,11 @@
    "mode": "exploratory",
    "prediction": "two-sided; report difference with CI",
    "kill_criterion": "n/a (exploratory)",
-   "status": "running",
+   "status": "dropped",
    "family": "A-structure",
    "findings_ref": "FINDINGS 2026-12-12 15:00",
    "created": "2026-12-12T14:35:34",
-   "updated": "2026-12-13T05:07:15"
+   "updated": "2026-12-13T05:12:32"
   },
   {
    "id": "H-017",
@@ -675,6 +675,12 @@
    "running",
    "confound checks on bank: frequency/category-size/random-category controls leave +0.05-0.07; confirmatory on 120 new words pre-registered (FINDINGS 2026-12-13 05:07)",
    "2026-12-13T05:07:15"
+  ],
+  [
+   "H-016",
+   "dropped",
+   "confirmatory on 120 new words: diff +0.042 (P1 met) but category-cluster CI [-0.002,0.082] includes 0 -> kill rule; diagnosis: insufficient sensitivity at category level (6 clusters/side); random-init +0.007 (FINDINGS 2026-12-13 05:12)",
+   "2026-12-13T05:12:32"
   ]
  ]
 }
