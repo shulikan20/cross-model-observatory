@@ -65,3 +65,23 @@
 06:32:54 [flags] explore vit-rand/mean vs olmo1b: +0.037 (p 0.008) partial_rand None partial_cont +0.031
 06:32:56 [flags] explore vit-rand/mean vs rand:qwen1.5b: +0.029 (p 0.014) partial_rand None partial_cont +0.029
 06:32:56 [flags] continent RSA: {'qwen0.5b': 0.269995604975348, 'qwen1.5b': 0.26898147198593425, 'qwen3b': 0.28710966341483635, 'smollm1.7b': 0.22149044412504246, 'olmo1b': 0.25147676921799406, 'rand:qwen1.5b': -0.007752700634946753, 'dinov2s|cls': 0.057365472300617754, 'dinov2s|mean': 0.04423891979908613, 'vit-sup|cls': 0.054279062540277645, 'vit-sup|mean': 0.05617529570828844, 'clip-vis|cls': 0.18156545248715492, 'clip-vis|mean': 0.08857526607051555, 'vit-rand|cls': 0.028153946514161095, 'vit-rand|mean': 0.029254408642867064}
+06:33:40 [flags] test dinov2s/cls vs qwen0.5b: +0.089 (p 0.001) partial_rand 0.08053918244025511 partial_cont +0.066
+06:33:42 [flags] test dinov2s/cls vs qwen1.5b: +0.086 (p 0.001) partial_rand 0.0769291012116639 partial_cont +0.063
+06:33:43 [flags] test dinov2s/cls vs qwen3b: +0.084 (p 0.001) partial_rand 0.07442736956979024 partial_cont +0.059
+06:33:45 [flags] test dinov2s/cls vs smollm1.7b: +0.081 (p 0.001) partial_rand 0.07183441996524355 partial_cont +0.061
+06:33:47 [flags] test dinov2s/cls vs olmo1b: +0.080 (p 0.002) partial_rand 0.07040460603399806 partial_cont +0.056
+06:33:49 [flags] test dinov2s/cls vs rand:qwen1.5b: +0.014 (p 0.133) partial_rand 0.013366423244242547 partial_cont +0.013
+06:33:51 [flags] test dinov2s/mean vs qwen0.5b: +0.111 (p 0.001) partial_rand 0.09627324492251714 partial_cont +0.082
+06:33:52 [flags] test dinov2s/mean vs qwen1.5b: +0.110 (p 0.001) partial_rand 0.09496046537678321 partial_cont +0.081
+06:33:54 [flags] test dinov2s/mean vs qwen3b: +0.105 (p 0.001) partial_rand 0.08771763410696946 partial_cont +0.074
+06:33:56 [flags] test dinov2s/mean vs smollm1.7b: +0.103 (p 0.001) partial_rand 0.08881181392176328 partial_cont +0.079
+06:33:58 [flags] test dinov2s/mean vs olmo1b: +0.104 (p 0.001) partial_rand 0.08827920773725738 partial_cont +0.075
+06:34:00 [flags] test dinov2s/mean vs rand:qwen1.5b: +0.008 (p 0.255) partial_rand 0.0070753868205206665 partial_cont +0.007
+06:34:02 [flags] test vit-sup/cls vs qwen0.5b: +0.117 (p 0.001) partial_rand 0.0946756599944919 partial_cont +0.074
+06:34:03 [flags] test vit-sup/cls vs qwen1.5b: +0.112 (p 0.001) partial_rand 0.08933402969367597 partial_cont +0.070
+06:34:05 [flags] test vit-sup/cls vs qwen3b: +0.116 (p 0.001) partial_rand 0.09028594401780807 partial_cont +0.071
+06:34:07 [flags] test vit-sup/cls vs smollm1.7b: +0.100 (p 0.001) partial_rand 0.07722750768837931 partial_cont +0.064
+06:34:09 [flags] test vit-sup/cls vs olmo1b: +0.114 (p 0.001) partial_rand 0.08953885910654732 partial_cont +0.071
+06:34:10 [flags] test vit-sup/cls vs rand:qwen1.5b: +0.022 (p 0.044) partial_rand 0.020437282177826824 partial_cont +0.021
+06:34:12 [flags] test vit-sup/mean vs qwen0.5b: +0.113 (p 0.001) partial_rand 0.09240496680892425 partial_cont +0.073
+06:34:14 [flags] test vit-sup/mean vs qwen1.5b: +0.107 (p 0.001) partial_rand 0.08684566576997083 partial_cont +0.067
