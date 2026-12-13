@@ -111,9 +111,9 @@ def main():
         log(f"[conv] {m}: " + " ".join(f"{k}={v:.3f}" for k, v in res["per"][m].items()))
     res["xsize"] = {}
     for t in STEPS:
-        a, b = f"pythia160m@step{t}", f"pythia410m@step{t}"
-        if a in H and b in H:
-            res["xsize"][str(t)] = float(linear_cka(mid(H[a])[core], mid(H[b])[core]))
+        m1, m2 = f"pythia160m@step{t}", f"pythia410m@step{t}"
+        if m1 in H and m2 in H:
+            res["xsize"][str(t)] = float(linear_cka(mid(H[m1])[core], mid(H[m2])[core]))
     log(f"[conv] xsize: {res['xsize']}")
     trend = {}
     for s in SIZES:
