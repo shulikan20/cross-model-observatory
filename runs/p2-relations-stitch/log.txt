@@ -322,3 +322,22 @@
 23:12:56 [g4] olmo1b pair teddy bear|banana done
 23:13:23 [g4] olmo1b pair teddy bear|grapes done
 23:13:45 [g4] olmo1b pair tomato|hammer done
+23:14:08 [g4] olmo1b pair tomato|sock done
+23:14:08 [g4] olmo1b done: oracle 0.99 text 1.00 dinov2s|mean@1 0.85 vit-sup|mean@1 0.81 clip-vis|mean@1 0.90 vit-rand|mean@1 0.62 pixels-rgb@1 0.58 randdir@1 0.48
+23:16:06 [g4] qwen3b oracle fit f=0.25 (layer 9): {'all': 0.5928571428571429, 'cross': 0.5854166666666667, 'antonym': 0.6375, 'contact': 0.6625}
+23:17:29 [g4] qwen3b oracle fit f=0.5 (layer 18): {'all': 0.9625, 'cross': 0.9770833333333333, 'antonym': 0.875, 'contact': 0.9375}
+23:18:52 [g4] qwen3b oracle fit f=0.75 (layer 27): {'all': 0.9544642857142858, 'cross': 0.9697916666666667, 'antonym': 0.8625, 'contact': 0.8875}
+23:20:54 [g4] qwen3b pair banana|guitar done
+23:22:02 [g4] qwen3b pair banana|hammer done
+23:23:05 [g4] qwen3b pair banana|pig done
+23:24:23 [g4] qwen3b pair banana|teddy bear done
+23:25:20 [g4] qwen3b pair book|banana done
+23:26:15 [g4] qwen3b pair book|dog done
+23:27:21 [g4] qwen3b pair book|guitar done
+23:28:22 [g4] qwen3b pair book|hammer done
+23:29:13 [g4] qwen3b pair book|key done
+23:30:02 [g4] qwen3b pair book|pig done
+23:30:53 [g4] qwen3b pair dog|book done
+23:31:43 [g4] qwen3b pair dog|grapes done
+23:32:33 [g4] qwen3b pair dog|hammer done
+23:33:42 [g4] qwen3b pair dog|snail done
