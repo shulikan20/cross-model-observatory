@@ -12,3 +12,7 @@
 02:07:18 [transplant] qwen1.5b 50/60 operator/times1 gap 6.72
 02:08:51 [transplant] recipient qwen1.5b done in 1044s
 02:09:55 [transplant] qwen3b 0/60 operator/plusk gap 8.54
+02:14:55 [transplant] qwen3b 10/60 operator/plusk gap 3.87
+02:20:25 [transplant] qwen3b 20/60 operator/plus2 gap 5.08
+02:25:25 [transplant] qwen3b 30/60 operator/plus2 gap 5.47
+02:30:51 [transplant] qwen3b 40/60 operator/times1 gap 5.52
