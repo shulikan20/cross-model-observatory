@@ -1,4 +1,4 @@
-updated: '2026-12-13T19:56:00Z'
+updated: '2026-12-13T21:27:00Z'
 eta_finish: Wed 16 - Thu 17 Dec 2026
 items:
 - step: 1 Phase-1 close-out
@@ -283,16 +283,17 @@ items:
   why: H-033 is geometric; this injects vision-mapped vectors into an LM and reads its verbal choice
   state: running
   machine: mac
-  pct: 25
-  note: Restarted 19:35 after fixing a memory leak in my scoring code (it had pushed the Mac into heavy
-    swap; stopped with your OK). Now ~30 s per pair, memory flat
+  pct: 55
+  note: 'Explore pairs: all predictions met. Vision-mapped vectors steer the LM''s word choice toward
+    the depicted relation (0.81 vs 0.52-0.65 floors). Confirm pairs running (~1.5 h)'
 - step: 3 Rules (intervention)
   title: 'Late-state diagnosis: does the map carry the rule-dependent difference?'
   why: Why the answer-forming state does not stitch across models even with an accurate map
-  state: running
+  state: done
   machine: cloud
-  pct: 5
-  note: Started on the cloud 19:52
+  pct: 100
+  note: General-purpose maps miss the small rule part of the state at both depths; a map trained on rule
+    differences carries it
 - step: 3 Rules (intervention)
   title: 'H-036: competition on held-out items'
   why: Confirm that 'resistance' is a threshold, not pushback, on unseen items
@@ -301,3 +302,18 @@ items:
   pct: 100
   note: 'Confirmed: nothing pushes back; own conflicting signal of the same size flips the model more
     fully (0.03 vs 0.34); strength acts as a step'
+- step: 3 Rules (intervention)
+  title: 'H-037: late rule component across Qwen models (held-out twins)'
+  why: Is the answer-forming rule state really model-specific?
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'Confirmed: with a difference-trained map it transfers (0.84 vs 0.14 random; general map 0.10).
+    Overturns ''late = model-specific'''
+- step: 3 Rules (intervention)
+  title: Late rule component across families (SmolLM, OLMo)
+  why: Does H-037 hold beyond one model family?
+  state: queued
+  machine: cloud
+  pct: 0
+  note: Needs word-aligned query positions; coding now

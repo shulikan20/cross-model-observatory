@@ -28,8 +28,9 @@
   question: Is the 'deep donor to shallow recipient' offset general across tasks and pairs?
   could_show: Where functional correspondence lives, beyond geometric similarity
   level: functional
-  status: diagnosis queued
-  result: 'Mid depth works, late depth fails; operator information sits on label and rule tokens, not the query. Queued: does the map carry the rule-dependent difference at late depth (linear vs MLP)?'
+  status: late depth resolved (H-037); cross-family next
+  result: Mid depth works through the rule tokens; late depth also works once the map is trained on rule differences (H-037 confirmed, 0.84 vs 0.14 random). General-purpose maps miss the small rule part
+    of the state.
 - order: 5
   block: G3. Relations across modalities
   experiment: 'Spatial relations: vision vs language models (H-032, then redesigned G3b / H-033)'
@@ -100,5 +101,5 @@
   question: Does a language model's word choice follow a relation it only 'saw' through a vision model's mapped state, for relations held out of the map?
   could_show: Whether the shared relational structure is used, not just mappable (similarity vs function)
   level: functional, causal
-  status: running (Mac)
-  result: Pre-registered; the oracle check passed in the smoke test.
+  status: explore met; confirm running (Mac)
+  result: 'Explore: all predictions met, 0.81 vs floors 0.52-0.65 (CLIP 0.86); role binding at chance.'

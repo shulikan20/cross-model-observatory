@@ -118,5 +118,9 @@
  {
   "at": "2026-12-13T19:56:00Z",
   "text": "Two held-out confirmations. (1) Latent channel (H-034): at shallow depth, a model of another family can hand over the missing word of a fact as internal states about as well as the receiver's own states, ~37% as well as text; nothing works from mid depth (with one caveat for Qwen-3B). (2) Competition (H-036): a model never pushes back against a conflicting rule state; it switches once the signal is strong enough, and foreign signals are just weaker per unit size. G4 (do language models use vision-mapped relations?) was restarted after I fixed a memory leak in my scoring code that had slowed the Mac; it now runs with flat memory."
+ },
+ {
+  "at": "2026-12-13T21:27:00Z",
+  "text": "Surprise in Block A (H-037, confirmed on held-out twins): the late, answer-forming state of a rule is not private to one model. Its rule part ('add vs subtract the constant') is small and stereotyped, and a map trained on rule differences carries it between Qwen models (0.84 of a full switch, random 0.14). The general-purpose map we used before misses it (0.10), which is why earlier late-depth transfers failed. G4 explore: vectors from image-only vision models, mapped into a language model, steer its choice of words toward the depicted relation (0.81 vs 0.52-0.65 for floors); the held-out confirm run is going."
  }
 ]

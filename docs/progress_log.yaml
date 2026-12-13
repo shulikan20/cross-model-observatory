@@ -148,3 +148,11 @@
     the signal is strong enough, and foreign signals are just weaker per unit size. G4 (do language models
     use vision-mapped relations?) was restarted after I fixed a memory leak in my scoring code that had
     slowed the Mac; it now runs with flat memory.'
+- at: '2026-12-13T21:27:00Z'
+  text: 'Surprise in Block A (H-037, confirmed on held-out twins): the late, answer-forming state of a
+    rule is not private to one model. Its rule part (''add vs subtract the constant'') is small and stereotyped,
+    and a map trained on rule differences carries it between Qwen models (0.84 of a full switch, random
+    0.14). The general-purpose map we used before misses it (0.10), which is why earlier late-depth transfers
+    failed. G4 explore: vectors from image-only vision models, mapped into a language model, steer its
+    choice of words toward the depicted relation (0.81 vs 0.52-0.65 for floors); the held-out confirm
+    run is going.'
