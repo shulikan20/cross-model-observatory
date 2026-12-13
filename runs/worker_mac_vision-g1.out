@@ -1,0 +1,122 @@
+
+=== 2026-12-13T05:38:09+00:00 mac start: python3 -m experiments.p2_vision extract && python3 -m experiments.p2_vision analyse --split explore
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 22864.23it/s]
+06:40:10 [vision] dinov2s: 5000 images, d=384
+[transformers] `ViTImageProcessor` requires torchvision (not installed); falling back to `ViTImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `ViTImageProcessorPil` directly to silence this warning.
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 22301.74it/s]
+[transformers] [1mViTModel LOAD REPORT[0m from: google/vit-base-patch16-224
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.weight | UNEXPECTED |  | 
+classifier.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+06:44:25 [vision] vit-sup: 5000 images, d=768
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 51285.19it/s]
+[transformers] [1mCLIPVisionModel LOAD REPORT[0m from: openai/clip-vit-base-patch32
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_projection.weight                                       | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+visual_projection.weight                                     | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+06:47:12 [vision] clip-vis: 5000 images, d=768
+06:49:57 [vision] vit-rand: 5000 images, d=768
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7049.29it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+06:49:59 [extract] qwen0.5b 64/100  recall so far 0.000  1s
+06:50:00 [extract] qwen0.5b: recall 0.000, max|h| 192, 1s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5149.21it/s]
+06:50:03 [extract] qwen1.5b 64/100  recall so far 0.000  1s
+06:50:04 [extract] qwen1.5b: recall 0.010, max|h| 189, 1s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6030.29it/s]
+06:50:13 [extract] qwen3b 64/100  recall so far 1.000  1s
+06:50:13 [extract] qwen3b: recall 0.990, max|h| 288, 2s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 4809.48it/s]
+/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+06:50:20 [extract] smollm1.7b 64/100  recall so far 0.984  1s
+06:50:21 [extract] smollm1.7b: recall 0.990, max|h| 1256, 1s
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:03<11:48,  3.98s/it]Loading weights:  39%|███▊      | 69/179 [00:04<00:05, 20.63it/s]Loading weights:  44%|████▍     | 79/179 [00:04<00:04, 23.44it/s]Loading weights:  49%|████▊     | 87/179 [00:05<00:03, 23.56it/s]Loading weights:  52%|█████▏    | 93/179 [00:05<00:03, 22.41it/s]Loading weights:  57%|█████▋    | 102/179 [00:05<00:03, 23.44it/s]Loading weights:  59%|█████▉    | 106/179 [00:06<00:03, 20.45it/s]Loading weights:  69%|██████▉   | 124/179 [00:06<00:01, 28.34it/s]Loading weights:  72%|███████▏  | 128/179 [00:06<00:02, 23.25it/s]Loading weights:  82%|████████▏ | 146/179 [00:07<00:01, 31.66it/s]Loading weights:  84%|████████▍ | 150/179 [00:07<00:01, 23.33it/s]Loading weights:  94%|█████████▍| 168/179 [00:07<00:00, 34.83it/s]Loading weights: 100%|██████████| 179/179 [00:07<00:00, 22.87it/s]
+/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Olmo2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+06:50:36 [extract] olmo1b 64/100  recall so far 1.000  2s
+06:50:36 [extract] olmo1b: recall 1.000, max|h| 74, 2s
+06:50:58 [extract] rand:qwen1.5b 64/100  recall so far 0.000  1s
+06:50:58 [extract] rand:qwen1.5b: recall 0.000, max|h| 20, 1s
+06:50:59 [vision] extract done
+06:51:02 [vision] split explore: 60 classes (42 natural, 18 artifact)
+06:51:03 [vision] dinov2s/cls vs qwen0.5b: mid +0.445 (p 0.001) best +0.515@6/24 null95max +0.054 ceil 0.93 sub {'natural': 0.45294031495941606, 'artifact': 0.3692855132483615}
+06:51:04 [vision] dinov2s/cls vs qwen1.5b: mid +0.419 (p 0.001) best +0.531@9/28 null95max +0.050 ceil 0.93 sub {'natural': 0.4500928657065436, 'artifact': 0.26108050875852734}
+06:51:05 [vision] dinov2s/cls vs qwen3b: mid +0.441 (p 0.001) best +0.529@12/36 null95max +0.051 ceil 0.93 sub {'natural': 0.46891393090881683, 'artifact': 0.27719365258064943}
+06:51:06 [vision] dinov2s/cls vs smollm1.7b: mid +0.482 (p 0.001) best +0.578@4/24 null95max +0.050 ceil 0.93 sub {'natural': 0.5226821127620362, 'artifact': 0.21787758165467142}
+06:51:07 [vision] dinov2s/cls vs olmo1b: mid +0.476 (p 0.001) best +0.531@7/16 null95max +0.050 ceil 0.93 sub {'natural': 0.4947231334782612, 'artifact': 0.1694175277766609}
+06:51:08 [vision] dinov2s/cls vs rand:qwen1.5b: mid -0.023 (p 0.816) best +0.032@2/28 null95max +0.059 ceil 0.93 sub {'natural': -0.0240533178315881, 'artifact': -0.10907281572916246}
+06:51:09 [vision] dinov2s/mean vs qwen0.5b: mid +0.526 (p 0.001) best +0.613@6/24 null95max +0.063 ceil 0.96 sub {'natural': 0.5029479950163294, 'artifact': 0.3623128677308244}
+06:51:10 [vision] dinov2s/mean vs qwen1.5b: mid +0.474 (p 0.001) best +0.611@9/28 null95max +0.054 ceil 0.96 sub {'natural': 0.47535141665559, 'artifact': 0.25525377615160894}
+06:51:11 [vision] dinov2s/mean vs qwen3b: mid +0.496 (p 0.001) best +0.607@12/36 null95max +0.055 ceil 0.96 sub {'natural': 0.49514406075912054, 'artifact': 0.2753072520874378}
+06:51:12 [vision] dinov2s/mean vs smollm1.7b: mid +0.560 (p 0.001) best +0.656@4/24 null95max +0.061 ceil 0.96 sub {'natural': 0.5498776737079409, 'artifact': 0.2141751437417072}
+06:51:13 [vision] dinov2s/mean vs olmo1b: mid +0.557 (p 0.001) best +0.624@7/16 null95max +0.053 ceil 0.96 sub {'natural': 0.5339464719773808, 'artifact': 0.1607494672510152}
+06:51:14 [vision] dinov2s/mean vs rand:qwen1.5b: mid -0.026 (p 0.855) best +0.010@3/28 null95max +0.050 ceil 0.96 sub {'natural': -0.020201651785655535, 'artifact': -0.12364467318027689}
+06:51:15 [vision] vit-sup/cls vs qwen0.5b: mid +0.492 (p 0.001) best +0.580@6/24 null95max +0.060 ceil 0.96 sub {'natural': 0.505723061847865, 'artifact': 0.39430126117432623}
+06:51:16 [vision] vit-sup/cls vs qwen1.5b: mid +0.433 (p 0.001) best +0.558@9/28 null95max +0.058 ceil 0.96 sub {'natural': 0.46572743111402565, 'artifact': 0.2459356948521035}
+06:51:17 [vision] vit-sup/cls vs qwen3b: mid +0.477 (p 0.001) best +0.593@12/36 null95max +0.057 ceil 0.96 sub {'natural': 0.492403399078506, 'artifact': 0.3297816734349242}
+06:51:18 [vision] vit-sup/cls vs smollm1.7b: mid +0.525 (p 0.001) best +0.615@4/24 null95max +0.056 ceil 0.96 sub {'natural': 0.5437724514760467, 'artifact': 0.20866001903153605}
+06:51:18 [vision] vit-sup/cls vs olmo1b: mid +0.511 (p 0.001) best +0.577@5/16 null95max +0.054 ceil 0.96 sub {'natural': 0.5055219703209511, 'artifact': 0.17062375189310172}
+06:51:19 [vision] vit-sup/cls vs rand:qwen1.5b: mid -0.031 (p 0.893) best +0.015@2/28 null95max +0.057 ceil 0.96 sub {'natural': -0.01132805574612082, 'artifact': -0.15505675954592363}
+06:51:20 [vision] vit-sup/mean vs qwen0.5b: mid +0.445 (p 0.001) best +0.517@6/24 null95max +0.059 ceil 0.92 sub {'natural': 0.43383415702022066, 'artifact': 0.41104097141248847}
+06:51:21 [vision] vit-sup/mean vs qwen1.5b: mid +0.399 (p 0.001) best +0.514@9/28 null95max +0.057 ceil 0.92 sub {'natural': 0.4154574070811817, 'artifact': 0.2556223446316326}
+06:51:22 [vision] vit-sup/mean vs qwen3b: mid +0.440 (p 0.001) best +0.546@12/36 null95max +0.059 ceil 0.92 sub {'natural': 0.4416452731176764, 'artifact': 0.3413480224625735}
+06:51:23 [vision] vit-sup/mean vs smollm1.7b: mid +0.495 (p 0.001) best +0.576@4/24 null95max +0.058 ceil 0.92 sub {'natural': 0.5027220866592429, 'artifact': 0.23207081875812524}
+06:51:24 [vision] vit-sup/mean vs olmo1b: mid +0.469 (p 0.001) best +0.531@7/16 null95max +0.053 ceil 0.92 sub {'natural': 0.4462019815486868, 'artifact': 0.1989968236098267}
+06:51:25 [vision] vit-sup/mean vs rand:qwen1.5b: mid -0.045 (p 0.973) best +0.001@2/28 null95max +0.059 ceil 0.92 sub {'natural': -0.026805711104647873, 'artifact': -0.16277994451369063}
+06:51:26 [vision] clip-vis/cls vs qwen0.5b: mid +0.535 (p 0.001) best +0.622@6/24 null95max +0.059 ceil 0.94 sub {'natural': 0.5378962021037528, 'artifact': 0.4142575690563306}
+06:51:27 [vision] clip-vis/cls vs qwen1.5b: mid +0.471 (p 0.001) best +0.609@8/28 null95max +0.056 ceil 0.94 sub {'natural': 0.4894126138307579, 'artifact': 0.30971814563145833}
+06:51:28 [vision] clip-vis/cls vs qwen3b: mid +0.513 (p 0.001) best +0.623@12/36 null95max +0.056 ceil 0.94 sub {'natural': 0.527215621216961, 'artifact': 0.3360473375953252}
+06:51:29 [vision] clip-vis/cls vs smollm1.7b: mid +0.552 (p 0.001) best +0.631@4/24 null95max +0.063 ceil 0.94 sub {'natural': 0.5497047079218895, 'artifact': 0.2805308726361358}
+06:51:30 [vision] clip-vis/cls vs olmo1b: mid +0.551 (p 0.001) best +0.621@5/16 null95max +0.057 ceil 0.94 sub {'natural': 0.546898150036915, 'artifact': 0.24433074665272808}
+06:51:31 [vision] clip-vis/cls vs rand:qwen1.5b: mid -0.029 (p 0.872) best +0.015@2/28 null95max +0.053 ceil 0.94 sub {'natural': -0.020311710667345245, 'artifact': -0.14129240212831543}
+06:51:32 [vision] clip-vis/mean vs qwen0.5b: mid +0.454 (p 0.001) best +0.523@6/24 null95max +0.055 ceil 0.91 sub {'natural': 0.4721271087960435, 'artifact': 0.46617546540147153}
+06:51:33 [vision] clip-vis/mean vs qwen1.5b: mid +0.390 (p 0.001) best +0.515@7/28 null95max +0.054 ceil 0.91 sub {'natural': 0.4273481844514663, 'artifact': 0.3138126063822658}
+06:51:34 [vision] clip-vis/mean vs qwen3b: mid +0.417 (p 0.001) best +0.517@12/36 null95max +0.055 ceil 0.91 sub {'natural': 0.4419157765665578, 'artifact': 0.33137656976666263}
+06:51:35 [vision] clip-vis/mean vs smollm1.7b: mid +0.449 (p 0.001) best +0.526@4/24 null95max +0.056 ceil 0.91 sub {'natural': 0.489475671140151, 'artifact': 0.23927465723131353}
+06:51:36 [vision] clip-vis/mean vs olmo1b: mid +0.453 (p 0.001) best +0.515@5/16 null95max +0.054 ceil 0.91 sub {'natural': 0.4834509720019155, 'artifact': 0.22529250934823689}
+06:51:37 [vision] clip-vis/mean vs rand:qwen1.5b: mid -0.014 (p 0.722) best +0.028@2/28 null95max +0.055 ceil 0.91 sub {'natural': -0.015394199366757217, 'artifact': -0.15223888598501598}
+06:51:37 [vision] vit-rand/cls vs qwen0.5b: mid +0.224 (p 0.001) best +0.276@6/24 null95max +0.054 ceil 0.66 sub {'natural': 0.13346355902297646, 'artifact': 0.3092490584750646}
+06:51:38 [vision] vit-rand/cls vs qwen1.5b: mid +0.177 (p 0.001) best +0.215@9/28 null95max +0.049 ceil 0.66 sub {'natural': 0.09703081667487942, 'artifact': 0.253400881883854}
+06:51:40 [vision] vit-rand/cls vs qwen3b: mid +0.198 (p 0.001) best +0.235@12/36 null95max +0.051 ceil 0.66 sub {'natural': 0.13368083789138915, 'artifact': 0.19074424027984394}
+06:51:41 [vision] vit-rand/cls vs smollm1.7b: mid +0.225 (p 0.001) best +0.236@9/24 null95max +0.061 ceil 0.66 sub {'natural': 0.15504459415176355, 'artifact': 0.19306957232653824}
+06:51:41 [vision] vit-rand/cls vs olmo1b: mid +0.231 (p 0.001) best +0.252@11/16 null95max +0.055 ceil 0.66 sub {'natural': 0.11737469521830445, 'artifact': 0.23695602642971061}
+06:51:42 [vision] vit-rand/cls vs rand:qwen1.5b: mid -0.017 (p 0.756) best +0.037@3/28 null95max +0.047 ceil 0.66 sub {'natural': -0.025282596953433288, 'artifact': -0.03759063433986034}
+06:51:43 [vision] vit-rand/mean vs qwen0.5b: mid +0.203 (p 0.001) best +0.251@6/24 null95max +0.055 ceil 0.65 sub {'natural': 0.11977649436328947, 'artifact': 0.2832046694275796}
+06:51:44 [vision] vit-rand/mean vs qwen1.5b: mid +0.163 (p 0.001) best +0.193@9/28 null95max +0.049 ceil 0.65 sub {'natural': 0.08561558241246287, 'artifact': 0.24884738584428984}
+06:51:45 [vision] vit-rand/mean vs qwen3b: mid +0.178 (p 0.001) best +0.213@12/36 null95max +0.051 ceil 0.65 sub {'natural': 0.1226042029557973, 'artifact': 0.17939568171766312}
+06:51:46 [vision] vit-rand/mean vs smollm1.7b: mid +0.200 (p 0.001) best +0.208@9/24 null95max +0.057 ceil 0.65 sub {'natural': 0.13889011615216554, 'artifact': 0.17633321271092167}
+06:51:47 [vision] vit-rand/mean vs olmo1b: mid +0.215 (p 0.001) best +0.230@11/16 null95max +0.055 ceil 0.65 sub {'natural': 0.10983927154331168, 'artifact': 0.2292864514226743}
+06:51:48 [vision] vit-rand/mean vs rand:qwen1.5b: mid -0.012 (p 0.666) best +0.040@3/28 null95max +0.047 ceil 0.65 sub {'natural': -0.02590675903290317, 'artifact': -0.014310508892552235}
