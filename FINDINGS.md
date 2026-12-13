@@ -2292,3 +2292,23 @@ E = 1 means B uses the patched relation as fully as when it reads the relation a
   - **T4 (replacement takeover):** rep_conf ≤ 0.35 at both f.
 - **Kill:** T1 or T2 fails → H-036 refuted. T3/T4 are descriptive and can fail without refuting it.
 - **Runs:** on the cloud after the H-034 test.
+
+## 2026-12-13 19:19 UTC — H-034 RESULT (test worlds, one look): confirmed on held-out, with a specificity caveat for Qwen-3B
+Scored by `experiments/p2_complement_latent_h034.py` (committed before the results) on `runs/p2-complement-latent-test/summary.json`.
+- **Correction:** the run has 10 test worlds × 2 twins = 20 items per recipient and depth, not "40 variants (20 worlds)" as the expectations said. The val run had the same size.
+
+| B | cross lat f 0.08 | third (wrong object) | self lat | own_R | cross lat f 0.5 |
+|---|---|---|---|---|---|
+| qwen1.5b | 0.38 | 0.06 | 0.38 | 0.37 | −0.42 |
+| qwen3b | 0.37 | **0.30** | 0.38 | 0.40 | −0.34 |
+| smollm1.7b | 0.39 | 0.04 | 0.37 | 0.46 | −0.15 |
+| olmo1b | 0.36 | 0.11 | 0.36 | 0.35 | −0.06 |
+
+- **P1** 4/4 met, **P2** 3/4 met, **P3** 3/4 met, **P4** 4/4 met. **H-034: confirmed on held-out worlds** (same models; not replicated).
+- **P3 miss:** SmolLM's ratio to own_R is 0.39 / 0.46 = 0.85, under the threshold by 0.001. It is reported as missed.
+- **Specificity caveat (Qwen-3B, P2 miss):**
+  - A *wrong* third object gives 0.30, against 0.37 for the right one. This is spread over most of the 10 worlds, not one outlier.
+  - So for Qwen-3B most of the effect comes from *removing* the mismatched object from B's context, not from inserting the right one.
+  - On val this did not happen (third −0.03). With 10 worlds, it may be world sampling.
+  - The other three recipients are specific (third 0.04–0.11).
+- **Result in plain words:** at shallow depth, one model can hand another model of a different family the missing word of a fact as internal states. It works about as well as the receiver's own states would, but only ~40% as well as saying it in text. From mid depth on, states produced without the receiver's own context do not work, and push the answer the wrong way.
