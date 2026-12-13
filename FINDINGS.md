@@ -996,7 +996,7 @@ Scorer `experiments/p2_structure_score.py` → `score.json`. It applies the pre-
 - **Kill:** Spearman(step, xfam) < 0.5 in either size, or xfam(143k) − xfam(0) < 0.1 in either size.
 - **Exploratory:** whether alignment rises monotonically or peaks before the end of training, and whether that happens at different times for the geometric (xfam) and functional-ish (lang, sense) measures.
 
-## 2026-12-13 00:45 UTC — H-019 RESULT (confirmatory; run once) scored against the 2026-12-12 20:00 pre-registration
+## 2026-12-13 00:39 UTC — H-019 RESULT (confirmatory; run once) scored against the 2026-12-12 20:00 pre-registration
 Run `runs/p2_convergence/`.
 - The extraction ran 20:01–20:04 UTC. The cloud worker then died while the analysis was claimed (container restart; no error in the log). I re-ran the analysis by hand at 00:37 with the code unchanged.
 
@@ -1027,7 +1027,7 @@ Random-init floor (rand:pythia410m): xfam 0.33.
   - Hypothesis: geometric similarity saturates on coarse semantic structure, while finer functional abilities (cross-lingual identity) keep forming without changing the CKA picture.
 - **Caveat on CKA.** The init / random floor is already 0.33, because linear CKA on 289 rows sees token-identity structure. Gains should be read relative to that floor.
 
-## 2026-12-13 01:05 UTC — Step 3 rules: localisation in 5 models (train) and cross-model transplant 5 × 5 (val). OBSERVATION (exploratory), scored against E1–E4 and T1–T4
+## 2026-12-13 00:40 UTC — Step 3 rules: localisation in 5 models (train) and cross-model transplant 5 × 5 (val). OBSERVATION (exploratory), scored against E1–E4 and T1–T4
 Runs: `runs/p2-rule-locus/` and `runs/p2-rule-transplant/` (Mac; finished during the night). Reports: `p2_rule_locus_report`, `p2_rule_transplant_report`, and `p2_rule_transplant_agg` (new aggregate).
 
 **Localisation (5 models).** Median over rules with ≥ 6 usable twin pairs.
