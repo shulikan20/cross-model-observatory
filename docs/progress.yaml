@@ -1,4 +1,4 @@
-updated: '2026-12-13T17:55:00Z'
+updated: '2026-12-13T18:45:00Z'
 eta_finish: Wed 16 - Thu 17 Dec 2026
 items:
 - step: 1 Phase-1 close-out
@@ -256,17 +256,38 @@ items:
 - step: 5 Integration
   title: 'C2: the same halves through a latent channel, across depths'
   why: Can A pass its half as internal states, and from which depth?
-  state: running
+  state: done
   machine: cloud
-  pct: 75
-  note: '3 of 4 recipients done: shallow states pass the missing fact across families (~0.4, same as the
-    recipient''s own states); wrong-object control ~0.05; fades with depth. Pre-registered probe-position
-    variant mostly fails'
+  pct: 100
+  note: 'All 4 recipients (val): shallow states pass the missing word across families as well as the receiver''s
+    own states (~0.4 of text); wrong word ~0.05; gone by mid depth. Pre-registered probe-position variant
+    failed (map at probe positions); H-034 held-out test running'
 - step: 8 Vision (G)
   title: 'G3b: relations with non-pixel layouts (H-033)'
   why: Redesigned scenes where pixels no longer give away the relation type
+  state: done
+  machine: mac
+  pct: 100
+  note: 'H-033 confirmed on held-out pairs: vision→LM relation kinds 0.84 vs 0.57-0.62 for pixels / random
+    network; which object is where does not transfer'
+- step: 5 Integration
+  title: 'H-034: latent channel held-out test (test worlds)'
+  why: Confirm the shallow cross-family latent channel on unseen worlds
+  state: running
+  machine: cloud
+  pct: 20
+  note: Pre-registered; donors being extracted
+- step: 8 Vision (G)
+  title: 'G4: do language models USE vision-mapped relations? (H-035)'
+  why: H-033 is geometric; this injects vision-mapped vectors into an LM and reads its verbal choice
   state: running
   machine: mac
-  pct: 80
-  note: 'Explore pairs: all 4 predictions met (vision→LM 0.86 vs floors 0.54-0.65); confirm pairs running,
-    one look'
+  pct: 5
+  note: 'Pre-registered; smoke: the LM reads relations from its own injected mid-depth state (oracle 1.0)'
+- step: 3 Rules (intervention)
+  title: 'Late-state diagnosis: does the map carry the rule-dependent difference?'
+  why: Why the answer-forming state does not stitch across models even with an accurate map
+  state: queued
+  machine: cloud
+  pct: 0
+  note: Linear, difference-fitted and non-linear (MLP) maps; starts after H-034

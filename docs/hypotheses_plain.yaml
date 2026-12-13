@@ -200,3 +200,13 @@ H-034:
     states don't work.
   evidence: 'Validation: ~0.4 of the text effect from every donor, same as the receiver''s own states;
     wrong word ~0.05; gone at mid depth. Held-out test running.'
+H-035:
+  plain: A language model's choice of words follows a spatial relation that it only received as a mapped
+    state from a vision model that never read text, including relations the map was not trained on.
+  evidence: Pre-registered; running on the Mac.
+H-036:
+  plain: 'When another model''s conflicting rule is injected, a model doesn''t fight back: it switches
+    once the signal is strong enough, and its own conflicting signal of the same size works at least as
+    well as the foreign one.'
+  evidence: 'Validation rules: supported (no opposition anywhere; own direction switches more fully).
+    Held-out items pre-registered.'

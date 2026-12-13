@@ -386,13 +386,37 @@
  {
   "id": "H-033",
   "plain": "With scenes where object positions, sizes and backgrounds vary (so raw pixels no longer give the answer), vision models that never read text still organise kinds of spatial relation (a gap above, resting on top, side by side, bigger) the way language models do, for unseen objects.",
-  "evidence": "Explore pairs: all 4 predictions met. A map from vision to language space places held-out relation kinds correctly 86% of the time, vs 54-65% for pixels and a random network; CLIP (saw text) 91%. Which object is where does not transfer. Held-out confirm pairs running (one look).",
+  "evidence": "Confirmed on held-out object pairs (same models). A map from vision to language space places held-out relation kinds correctly 84% of the time, vs 57-62% for pixels and a random network; CLIP (saw text) 92%. Which object is where does not transfer. No intervention yet, so \"the models use it\" is not shown.",
   "statement": "Image-only vision encoders and language models share relational organisation (layout types: vertical-gap, contact, horizontal, size) beyond what pixel layout gives, generalising to unseen objects.",
   "mode": "confirmatory",
-  "status": "running",
+  "status": "confirmed_heldout",
   "prediction": "B2: cross-type 2v2 vision->LM >= 0.75, >= pixel floor + 0.10, >= vit-rand + 0.10; trained LMs >= rand LM + 0.10 (FINDINGS 2026-12-13 G3b).",
   "kill": "B2 fails on the confirm pairs.",
   "family": "G3 vision-language relations",
-  "updated": "2026-12-13T17:12:44"
+  "updated": "2026-12-13T17:57:19"
+ },
+ {
+  "id": "H-034",
+  "plain": "One model can hand another model (of a different family) the missing word of a fact as internal states instead of text, at shallow depth, and it works as well as the receiver's own states. Deeper states don't work.",
+  "evidence": "Validation: ~0.4 of the text effect from every donor, same as the receiver's own states; wrong word ~0.05; gone at mid depth. Held-out test running.",
+  "statement": "At shallow depth a relation's object can be passed between model families as mapped internal states, as well as the recipient's own states, object-specifically; gone by mid depth",
+  "mode": "confirmatory",
+  "status": "running",
+  "prediction": "P1 cross lat E(f0.08)>=0.25; P2 minus third >=0.20; P3 >=0.85x self and own_R; P4 cross lat E(f0.5)<=0.10; each >=3/4 recipients (test worlds)",
+  "kill": "P1 or P2 fails on test worlds",
+  "family": "C. Integration",
+  "updated": "2026-12-13T18:01:40"
+ },
+ {
+  "id": "H-035",
+  "plain": "A language model's choice of words follows a spatial relation that it only received as a mapped state from a vision model that never read text, including relations the map was not trained on.",
+  "evidence": "Pre-registered; running on the Mac.",
+  "statement": "LMs use relation-kind information mapped from image-only vision encoders: injected at mid depth it shifts their verbal relation choice toward the depicted relation, for relations and objects not used to fit the map",
+  "mode": "confirmatory",
+  "status": "proposed",
+  "prediction": "P1 image-only cross-type functional 2v2 >= 0.70 and >= best floor + 0.10 (oracle >= 0.85 sanity)",
+  "kill": "P1 fails on confirm pairs",
+  "family": "G. Modalities",
+  "updated": "2026-12-13T18:25:30"
  }
 ]

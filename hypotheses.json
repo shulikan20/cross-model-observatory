@@ -419,6 +419,18 @@
    "findings_ref": "FINDINGS 2026-12-13 G4 expectations",
    "created": "2026-12-13T18:25:30",
    "updated": "2026-12-13T18:25:30"
+  },
+  {
+   "id": "H-036",
+   "statement": "A recipient's resistance to a conflicting foreign rule state is a strength threshold, not opposition: nothing pushes B back past its own rule, and B's own conflicting direction at the foreign norm switches B at least as fully",
+   "mode": "confirmatory",
+   "prediction": "T1 no median E > 1.05; T2 add_ownN <= add_conf at f 0.25 and 0.5 (test items, operator, cross)",
+   "kill_criterion": "T1 or T2 fails",
+   "status": "proposed",
+   "family": "B. Competition",
+   "findings_ref": "FINDINGS 2026-12-13 competition held-out expectations",
+   "created": "2026-12-13T18:44:05",
+   "updated": "2026-12-13T18:44:05"
   }
  ],
  "hypothesis_runs": [
@@ -973,6 +985,12 @@
    "proposed",
    "created",
    "2026-12-13T18:25:30"
+  ],
+  [
+   "H-036",
+   "proposed",
+   "created",
+   "2026-12-13T18:44:05"
   ]
  ]
 }
