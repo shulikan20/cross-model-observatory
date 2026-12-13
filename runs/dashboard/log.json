@@ -42,5 +42,9 @@
  {
   "at": "2026-12-13T00:45:00Z",
   "text": "Overnight: the cloud worker died after the snapshot extraction; restarted. H-019 confirmed on held-out: Pythia grows alike to Qwen/SmolLM/OLMo during training (0.33 -> 0.90). Rules on 5 models: label identity transplants across models; the digested rule state does not (H-020)."
+ },
+ {
+  "at": "2026-12-13T01:50:00Z",
+  "text": "H-019 replicated on OLMo checkpoints. H-021 confirmed: all models carry how pleasant a word is, but share far more word geometry with each other than the human affect ratings explain. Integration step 1 (text channel): what changes model B is what model A's message says, not which model sent it (H-022, held-out test running)."
  }
 ]

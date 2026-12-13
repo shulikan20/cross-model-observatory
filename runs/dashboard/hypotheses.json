@@ -218,14 +218,14 @@
  {
   "id": "H-019",
   "plain": "Language models from different teams start out unrelated and become more alike as they train. We check this on saved training snapshots of Pythia.",
-  "evidence": "Confirmed on held-out (Pythia snapshots). Alignment with Qwen/SmolLM/OLMo goes 0.33 at the start (same as a random network) to 0.87-0.90 at the end; most of it is reached after only ~6% of training. Translation ability keeps improving long after the geometry stops changing. Odd early dip: alignment first falls below the random start.",
+  "evidence": "Replicated on two independent training runs (Pythia and OLMo). Similarity to other models goes from ~0.33 (same as random) to ~0.90; most of it is reached in the first 1-6% of training. Translation keeps improving long after the geometry stops changing. Both runs show an odd early dip below the random start.",
   "statement": "Models trained on different data by different teams grow more alike over training; the alignment is absent at initialisation.",
   "mode": "confirmatory",
-  "status": "confirmed_heldout",
+  "status": "replicated",
   "prediction": "Pythia 160M/410M checkpoints: Spearman(step, cross-family CKA) >=0.8 and gain >=0.2; step0 ~ random floor; 160M-410M CKA rises; senses before translations; 410M > 160M at the end.",
   "kill": "Spearman(step, xfam) <0.5 or gain <0.1 in either size.",
   "family": "convergence",
-  "updated": "2026-12-13T00:39:07"
+  "updated": "2026-12-13T00:57:18"
  },
  {
   "id": "H-020",
@@ -238,5 +238,29 @@
   "kill": "Cross-model restw >=0.3 with an operator-fitted map (then the earlier null was the map's fault).",
   "family": "rules",
   "updated": "2026-12-13T00:40:50"
+ },
+ {
+  "id": "H-021",
+  "plain": "Do models 'know' how pleasant, how exciting and how powerful a word feels, the way people rate it? And do different models organise such words alike?",
+  "evidence": "Confirmed on held-out words: every trained model carries how pleasant a word is (probe 0.69-0.77; random ~0), dominance too, arousal weakest (my predicted order failed there). But models agree with each other about these words far more (0.74-0.85) than the 3-D human affect space explains (0.13).",
+  "statement": "Affect (valence, arousal, dominance as rated by humans) is linearly present in word states of trained models, valence most; models share affect-word geometry with each other more than with the 3-D human space.",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "prediction": "Held-out words: valence probe Spearman >=0.6 in all trained models, <=0.3 random; V>A>D in >=4/6; cross-model RSA > human RSA for every pair; partial RSA >=0.3.",
+  "kill": "Valence probe <0.6 in >=2 trained models.",
+  "family": "experience",
+  "updated": "2026-12-13T01:14:10"
+ },
+ {
+  "id": "H-022",
+  "plain": "When one model tells another something in words, what matters is what the message says - not whether it came from the same model, the same family or a different one.",
+  "evidence": "Exploratory (30 worlds, 16 model pairs): with a message that states the fact, B moves ~0.45 of the way whatever the source; without it, ~0.06. The 'better' source (Qwen-3B) only wrote correct messages more often. Pre-registered test on unseen worlds queued.",
+  "statement": "Through a text channel, how much model B updates toward model A's information depends on what A's message says, not on which model sent it (no compatibility effect).",
+  "mode": "confirmatory",
+  "status": "proposed",
+  "prediction": "Test worlds: given a correct message, |self - cross| <=0.10; correct - incorrect >=0.25; last > first in >=14/16 pairs.",
+  "kill": "|self - cross| > 0.10 given a correct message.",
+  "family": "integration",
+  "updated": "2026-12-13T01:44:16"
  }
 ]

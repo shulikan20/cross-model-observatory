@@ -1,5 +1,5 @@
 # Hand-maintained work plan for the progress dashboard (scripts/dashboard_data.py). Updated about hourly.
-updated: "2026-12-13T00:45:00Z"
+updated: "2026-12-13T01:50:00Z"
 eta_finish: "Wed 16 - Thu 17 Dec 2026"
 items:
   - {step: "1 Phase-1 close-out", title: "B1-B4 (shared vs remainder, pooling, in-context facts, latent vs text)", why: "Close-out tests of what transplanted states do and don't carry", state: done, machine: cloud, pct: 100, note: "All four logged in FINDINGS"}
@@ -15,6 +15,7 @@ items:
   - {step: "3 Rules (intervention)", title: "Rule transplantation across models (5 x 5)", why: "Can a rule learned by model A be installed in model B?", state: done, machine: mac, pct: 100, note: "Label identity transfers across models (~0.9 for one-token labels); the digested operator state does not (<=0.06). H-020 next"}
   - {step: "4 Formation & dynamics", title: "Piece-by-piece information, order permutations (train+val)", why: "How internal states build up and reorganise as information arrives", state: done, machine: cloud, pct: 100, note: "Models link the rule property to the entity mostly by association (76-86% even when the rule does not apply); bigger Qwen applies the rule more. H-018 pre-registered"}
   - {step: "4 Formation & dynamics", title: "H-018 confirmatory test on held-out worlds", why: "Does association-first, application-grows-with-scale hold on unseen worlds?", state: done, machine: cloud, pct: 100, note: "All 4 predictions met on 10 unseen worlds: confirmed on held-out"}
-  - {step: "5 Integration", title: "Two models with split information; what is preserved or lost", why: "Does interaction create new capability; what gets overwritten?", state: planned, machine: any, pct: 0, note: ""}
-  - {step: "6 Convergence", title: "Pythia checkpoints and scale ladders", why: "Do models grow more alike with training and size?", state: running, machine: cloud, pct: 40, note: "Pythia snapshots done: H-019 confirmed (alignment 0.33 -> 0.90, mostly in the first 6% of training). OLMo replication next"}
-  - {step: "7 Experience words", title: "Emotion-word geometry vs NRC VAD ratings", why: "Do models organise experience words like humans rate them?", state: planned, machine: any, pct: 0, note: ""}
+  - {step: "5 Integration", title: "Two models with split information; what is preserved or lost", why: "Does interaction create new capability; what gets overwritten?", state: running, machine: cloud, pct: 40, note: "Text channel: what spreads is content, not source (H-022). Held-out test running"}
+  - {step: "6 Convergence", title: "Pythia checkpoints and scale ladders", why: "Do models grow more alike with training and size?", state: done, machine: cloud, pct: 100, note: "H-019 replicated on Pythia and OLMo: models become alike early in training (0.33 -> 0.90)"}
+  - {step: "7 Experience words", title: "Emotion-word geometry vs NRC VAD ratings", why: "Do models organise experience words like humans rate them?", state: done, machine: cloud, pct: 100, note: "H-021 confirmed: pleasantness is in every model; models agree with each other far beyond the human 3-D ratings"}
+  - {step: "3 Rules (intervention)", title: "H-020a: digested operator state with operator-family maps", why: "Was the failed transfer of the digested rule the map's fault?", state: running, machine: mac, pct: 40, note: "recipient 2-3 of 5"}
