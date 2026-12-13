@@ -414,11 +414,11 @@
    "mode": "confirmatory",
    "prediction": "P1 image-only cross-type functional 2v2 >= 0.70 and >= best floor + 0.10 (oracle >= 0.85 sanity)",
    "kill_criterion": "P1 fails on confirm pairs",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "G. Modalities",
    "findings_ref": "FINDINGS 2026-12-13 G4 expectations",
    "created": "2026-12-13T18:25:30",
-   "updated": "2026-12-13T18:25:30"
+   "updated": "2026-12-13T23:00:36"
   },
   {
    "id": "H-036",
@@ -591,6 +591,11 @@
   [
    "H-034",
    "runs/p2-complement-latent-test",
+   "evidence"
+  ],
+  [
+   "H-035",
+   "runs/p2-relations-stitch",
    "evidence"
   ],
   [
@@ -1071,6 +1076,12 @@
    "confirmed_heldout",
    "Test twins: own 0.98, diff_out x2 0.86 vs rand 0.13; per recipient 0.87/0.53/1.13. FINDINGS 2026-12-13 H-038 RESULT",
    "2026-12-13T22:34:11"
+  ],
+  [
+   "H-035",
+   "confirmed_heldout",
+   "G4 confirm pairs: image-only 0.81 vs floors <=0.62 (P1); contact 0.75; antonym 0.51 (null as predicted); CLIP 0.87; no damage. FINDINGS 2026-12-13 H-035 RESULT",
+   "2026-12-13T23:00:36"
   ]
  ]
 }

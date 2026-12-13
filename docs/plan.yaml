@@ -118,5 +118,6 @@
     mapped state, for relations held out of the map?
   could_show: Whether the shared relational structure is used, not just mappable (similarity vs function)
   level: functional, causal
-  status: explore met; confirm running (Mac)
-  result: 'Explore: all predictions met, 0.81 vs floors 0.52-0.65 (CLIP 0.86); role binding at chance.'
+  status: confirmed on held-out (H-035)
+  result: 'Confirm pairs: 0.81 vs floors 0.51-0.62 (random ViT highest), the same in all 4 LMs; CLIP 0.87;
+    contact 0.75; which-object-on-top at chance (0.51).'

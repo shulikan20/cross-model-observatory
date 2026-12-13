@@ -126,5 +126,9 @@
  {
   "at": "2026-12-13T22:25:00Z",
   "text": "The late rule component also crosses model families on validation: Qwen, SmolLM and OLMo all pass it to each other (0.99 of a full switch vs 0.12 for a random direction), with no family advantage. Held-out test running. Every run now logs its memory use and flags growth early (no automatic stopping). G4 confirm: 3 of 4 language models done."
+ },
+ {
+  "at": "2026-12-13T23:10:00Z",
+  "text": "Three results tonight. (1) The late rule component crosses model families on held-out twins too (H-038): Qwen, SmolLM and OLMo pass 'add vs subtract' to each other at 0.86 of a full switch vs 0.13 for random directions. (2) At mid depth, ordinary maps already carry the rule as well as difference-trained ones, so the special treatment is only needed late, once the rule is compressed onto the question tokens. (3) G4 confirmed on held-out pairs (H-035): image-only vision vectors steer four language models' choice of relation words (0.81 vs 0.51-0.62 for floors). Which object is on top doesn't transfer."
  }
 ]

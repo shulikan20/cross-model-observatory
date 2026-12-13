@@ -410,14 +410,14 @@
  {
   "id": "H-035",
   "plain": "A language model's choice of words follows a spatial relation that it only received as a mapped state from a vision model that never read text, including relations the map was not trained on.",
-  "evidence": "Pre-registered; running on the Mac.",
+  "evidence": "Confirmed on held-out object pairs: image-only vision vectors, mapped into four language models, steer word choice to the right kind of relation 81% of the time (random-ViT 62%, pixels 59%, random direction 51%; CLIP 87%). Which object is on top does not transfer.",
   "statement": "LMs use relation-kind information mapped from image-only vision encoders: injected at mid depth it shifts their verbal relation choice toward the depicted relation, for relations and objects not used to fit the map",
   "mode": "confirmatory",
-  "status": "proposed",
+  "status": "confirmed_heldout",
   "prediction": "P1 image-only cross-type functional 2v2 >= 0.70 and >= best floor + 0.10 (oracle >= 0.85 sanity)",
   "kill": "P1 fails on confirm pairs",
   "family": "G. Modalities",
-  "updated": "2026-12-13T18:25:30"
+  "updated": "2026-12-13T23:00:36"
  },
  {
   "id": "H-036",
@@ -446,13 +446,13 @@
  {
   "id": "H-038",
   "plain": "The same late rule part also passes between different model families (Qwen, SmolLM, OLMo), with a map trained only on other rules' differences.",
-  "evidence": "Validation: 0.99 of a full switch vs 0.12 random, in every family pair. Held-out test queued.",
+  "evidence": "Confirmed on held-out twins: 0.86 of a full switch across families vs 0.13 for random directions (Qwen 0.87, SmolLM 0.53, OLMo 1.13). All tested rules share the add/subtract contrast, so rule-specific transfer is still untested.",
   "statement": "At 75% depth the rule-dependent part of the query-token state transfers between model families (Qwen, SmolLM, OLMo) through a linear map fit on other rules' twin differences",
   "mode": "confirmatory",
-  "status": "running",
+  "status": "confirmed_heldout",
   "prediction": "R1 cross-family diff_out x2 >= 0.5 and >= rand x2 + 0.3; R0 own >= 0.8; R2 each recipient (n>=10) >= 0.4 (test twins)",
   "kill": "R1 fails with R0 met",
   "family": "A. Shared structure that works",
-  "updated": "2026-12-13T21:30:19"
+  "updated": "2026-12-13T22:34:11"
  }
 ]

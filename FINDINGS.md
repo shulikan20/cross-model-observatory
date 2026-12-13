@@ -2493,3 +2493,18 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **Observation:** at mid depth, over the rule-text span, an ordinary whole-state map carries the rule about as well as the difference-fitted map. The difference map's advantage (H-037/H-038: 0.84 vs 0.10) is specific to the late query-position state.
 - **Interpretation (Hypothesis):** at 50% depth the rule is still carried by the rule-text tokens, in a form that whole-state maps fit well (consistent with H-029). By 75% it has been compressed onto the query tokens as a small "+k vs −k" component. Ordinary maps fit that component poorly because it is a small part of the variance, not because it is absent from the shared space.
 - **Caveat:** the mid-depth patch covers many more positions (the whole rule text and everything after), so the two depths differ in coverage as well as depth.
+
+## 2026-12-13 23:00 UTC — H-035 RESULT (G4 confirm pairs, one look): confirmed on held-out
+`runs/p2-relations-stitch/score_confirm.json` (Mac; pushed by the worker), scorer `experiments/p2_relations_stitch_score.py` unchanged since the explore run. Layer f 0.5 chosen by the oracle for all four LMs.
+- **References (confirm pairs, cross-type):** oracle 0.94–0.99; text 0.99–1.00.
+- **P1 (kill criterion), met:** image-only cross-type 0.81 vs max floor 0.62 (vit-rand; pixels 0.59, random direction 0.51).
+  - Per LM, DINOv2 / supervised ViT / random ViT: OLMo 0.84 / 0.78 / 0.63; Qwen-1.5B 0.86 / 0.77 / 0.61; Qwen-3B 0.85 / 0.79 / 0.65; SmolLM 0.84 / 0.77 / 0.60.
+- **P2 met:** contact pairs 0.75 (≥ 0.70).
+- **P3 met (expected null):** antonyms 0.51 (≤ 0.60). Which object is on top is not carried, as in G3b.
+- **P4 met:** no damage (max median −0.11 nat).
+- **CLIP** (reported separately): 0.87.
+- **H-035 confirmed on held-out object pairs** (same 4 LMs and 2 encoders; held-out relations per fold). Not independently replicated.
+- **Plain words:** a vector computed from an image by a vision model that never saw text can be mapped into a language model's mid-depth state, and the language model then picks words for the depicted *kind* of relation. This holds for relations and objects the map never saw.
+- **Caveats:**
+  - The random-ViT floor is high (0.62), so roughly half the effect above chance rides on low-level image layout. The trained-encoder margin is about +0.2.
+  - Role binding (above vs below the same object) transfers neither geometrically (G3b) nor functionally here.

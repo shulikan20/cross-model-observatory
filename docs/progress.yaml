@@ -1,4 +1,4 @@
-updated: '2026-12-13T23:05:00Z'
+updated: '2026-12-13T23:10:00Z'
 eta_finish: Wed 16 - Thu 17 Dec 2026
 items:
 - step: 1 Phase-1 close-out
@@ -281,11 +281,11 @@ items:
 - step: 8 Vision (G)
   title: 'G4: do language models USE vision-mapped relations? (H-035)'
   why: H-033 is geometric; this injects vision-mapped vectors into an LM and reads its verbal choice
-  state: running
+  state: done
   machine: mac
-  pct: 85
-  note: 'Explore: all predictions met (0.81 vs floors 0.52-0.65). Confirm pairs: 3 of 4 language models
-    done, last one running'
+  pct: 100
+  note: 'Confirmed on held-out pairs (H-035): 0.81 vs floors 0.51-0.62, all 4 LMs; CLIP 0.87; role binding
+    at chance'
 - step: 3 Rules (intervention)
   title: 'Late-state diagnosis: does the map carry the rule-dependent difference?'
   why: Why the answer-forming state does not stitch across models even with an accurate map

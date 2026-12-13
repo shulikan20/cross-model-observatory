@@ -36,8 +36,8 @@
   "question": "Is the 'deep donor to shallow recipient' offset general across tasks and pairs?",
   "could_show": "Where functional correspondence lives, beyond geometric similarity",
   "level": "functional",
-  "status": "late depth resolved (H-037); cross-family next",
-  "result": "Mid depth works through the rule tokens; late depth also works once the map is trained on rule differences (H-037 confirmed, 0.84 vs 0.14 random). General-purpose maps miss the small rule part of the state."
+  "status": "late depth resolved within and across families (H-037, H-038)",
+  "result": "Mid depth: general maps work through the rule tokens. Late depth: only a map trained on rule differences carries the small rule part (0.84 within Qwen, 0.86 across families, held-out; random 0.13). At 50% depth both maps work equally (0.97 vs 0.98)."
  },
  {
   "order": 5,
@@ -56,8 +56,8 @@
   "question": "Does a language model's word choice follow a relation it only 'saw' through a vision model's mapped state, for relations held out of the map?",
   "could_show": "Whether the shared relational structure is used, not just mappable (similarity vs function)",
   "level": "functional, causal",
-  "status": "explore met; confirm running (Mac)",
-  "result": "Explore: all predictions met, 0.81 vs floors 0.52-0.65 (CLIP 0.86); role binding at chance."
+  "status": "confirmed on held-out (H-035)",
+  "result": "Confirm pairs: 0.81 vs floors 0.51-0.62 (random ViT highest), the same in all 4 LMs; CLIP 0.87; contact 0.75; which-object-on-top at chance (0.51)."
  },
  {
   "order": 6,
