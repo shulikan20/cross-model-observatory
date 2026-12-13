@@ -1574,3 +1574,24 @@ Script `experiments/p2_flags.py`, data `lab/data/flags.py` (D-025). 232 flags: I
 - **F2.** clip-vis > vit-sup by ≥ 0.10 (mean over LMs). CLIP saw flags next to their names in text.
 - **F3.** Every trained LM's name RDM correlates with continent: RSA ≥ 0.15.
 - **F4 (open).** Whether any image-only flag–name agreement survives partialling out continent. Regional flag families (Nordic crosses, pan-African and pan-Arab colours) exist, so some agreement could be historical rather than visual.
+
+## 2026-12-13 06:33 UTC — G2 result on the 118 explore countries (exploratory; expectations above)
+`runs/p2-flags/results_explore.json`. CLS token, LM depth 0.5. Format: RSA / partial vs vit-rand / partial vs continent.
+- dinov2s: 0.04–0.05 / 0.03–0.04 / 0.02–0.03 (p ≤ 0.01).
+- vit-sup: 0.06–0.08 / 0.05–0.07 / 0.05–0.06 (p ≤ 0.005).
+- clip-vis: 0.16–0.19 / 0.16–0.19 / 0.12–0.15 (p ≤ 0.005).
+- vit-rand: 0.02–0.03. Random LM: about 0 against everything.
+- **F1 met.** Image-only mean partial is about 0.05, against 0.30–0.43 for objects (H-027).
+- **F2 met on CLS.** clip − vit-sup ≈ +0.11. Mean-patch gives only about +0.05.
+- **F3 met.** LM name RDM against continent: 0.22–0.29; random LM −0.01.
+- **F4.** Image-only agreement is reduced but still non-zero after partialling continent (0.02–0.06). CLIP keeps 0.12–0.15.
+- **Observation.** CLIP's flag RDM correlates with continent at 0.18 (CLS); image-only models at 0.04–0.06.
+
+## 2026-12-13 06:33 UTC — Pre-registration: H-028 (confirmatory, 114 held-out countries, run once)
+**H-028:** for conventional symbols (flags), image-only vision models share little class geometry with LMs: far less than for objects. A text-trained vision model (CLIP) recovers more of it.
+- The same script, split 'test', CLS token, LM depth 0.5.
+- **K1.** Image-only (dinov2s, vit-sup) partial vs vit-rand, mean over the 10 cells ≤ 0.15. That is under half the H-027 test mean (0.34).
+- **K2.** CLIP partial vs vit-rand, mean over 5 LMs ≥ 0.10, and ≥ image-only mean + 0.05.
+- **K3.** Random LM: |RSA| < 0.05 against all vision models.
+- **Kill:** image-only mean partial ≥ 0.20 (flags as shared as objects), or K2 fails (then the low image-only value could just mean flag images are uninformative).
+- **Confounds named in advance:** flags are synthetic renders, one image per item, a different image domain and a different number of items. The contrast with H-027 is between stimulus sets, not a controlled manipulation.

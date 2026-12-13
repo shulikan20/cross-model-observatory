@@ -323,6 +323,18 @@
    "findings_ref": "FINDINGS 2026-12-13 05:58",
    "created": "2026-12-13T05:58:19",
    "updated": "2026-12-13T06:04:23"
+  },
+  {
+   "id": "H-028",
+   "statement": "For conventional symbols (flags), image-only vision models share little geometry with LMs (far less than for objects); a text-trained vision model (CLIP) recovers more.",
+   "mode": "confirmatory",
+   "prediction": "114 held-out countries, CLS, depth 0.5: image-only partial mean <=0.15; CLIP >=0.10 and >= image-only+0.05; random LM |RSA|<0.05",
+   "kill_criterion": "image-only mean partial >= 0.20, or CLIP condition fails",
+   "status": "running",
+   "family": "G",
+   "findings_ref": "FINDINGS 2026-12-13 06:33",
+   "created": "2026-12-13T06:33:33",
+   "updated": "2026-12-13T06:33:33"
   }
  ],
  "hypothesis_runs": [
@@ -424,6 +436,11 @@
   [
    "H-027",
    "p2-vision",
+   "evidence"
+  ],
+  [
+   "H-028",
+   "p2-flags",
    "evidence"
   ]
  ],
@@ -751,6 +768,12 @@
    "confirmed_heldout",
    "40 held-out classes: partial RSA (vs random ViT) 0.30-0.43 in 10/10 cells, p=0.001, random LM <=0.045; T4 8/10 but artifact sub-RDM unreliable (random LM 0.28-0.38) (FINDINGS 2026-12-13 06:04)",
    "2026-12-13T06:04:23"
+  ],
+  [
+   "H-028",
+   "running",
+   "created",
+   "2026-12-13T06:33:33"
   ]
  ]
 }

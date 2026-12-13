@@ -44,3 +44,79 @@ Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 06:15:56 [flags] clip-vis: 232 flags
+06:21:24 [flags] vit-rand: 232 flags
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 150/290 [00:00<00:00, 1400.49it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2180.58it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+06:21:38 [extract] qwen0.5b 64/232  recall so far 0.000  13s
+06:22:33 [extract] qwen0.5b: recall 0.000, max|h| 190, 68s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6728.98it/s]
+06:22:54 [extract] qwen1.5b 64/232  recall so far 0.000  20s
+06:24:09 [extract] qwen1.5b: recall 0.000, max|h| 190, 95s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 86/434 [00:00<00:00, 854.85it/s]Loading weights:  44%|████▍     | 191/434 [00:00<00:00, 939.32it/s]Loading weights:  67%|██████▋   | 291/434 [00:00<00:00, 962.40it/s]Loading weights:  89%|████████▉ | 388/434 [00:00<00:00, 961.69it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 1002.33it/s]
+06:24:45 [extract] qwen3b 64/232  recall so far 1.000  34s
+06:26:17 [extract] qwen3b: recall 0.991, max|h| 300, 127s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  21%|██        | 46/218 [00:00<00:00, 459.53it/s]Loading weights:  50%|█████     | 110/218 [00:00<00:00, 559.47it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 724.44it/s]
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+06:26:40 [extract] smollm1.7b 64/232  recall so far 1.000  22s
+06:27:52 [extract] smollm1.7b: recall 0.983, max|h| 1216, 94s
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:03<09:34,  3.23s/it]Loading weights:   1%|          | 2/179 [00:05<07:12,  2.44s/it]Loading weights:  39%|███▊      | 69/179 [00:05<00:05, 21.49it/s]Loading weights:  45%|████▌     | 81/179 [00:06<00:04, 20.69it/s]Loading weights:  51%|█████     | 91/179 [00:06<00:04, 20.86it/s]Loading weights:  56%|█████▋    | 101/179 [00:06<00:03, 24.65it/s]Loading weights:  60%|██████    | 108/179 [00:07<00:03, 21.51it/s]Loading weights:  63%|██████▎   | 113/179 [00:07<00:03, 18.47it/s]Loading weights:  69%|██████▊   | 123/179 [00:07<00:02, 24.35it/s]Loading weights:  72%|███████▏  | 129/179 [00:08<00:02, 20.33it/s]Loading weights:  75%|███████▍  | 134/179 [00:08<00:02, 22.39it/s]Loading weights:  77%|███████▋  | 138/179 [00:08<00:02, 17.32it/s]Loading weights:  81%|████████  | 145/179 [00:08<00:01, 22.02it/s]Loading weights:  83%|████████▎ | 149/179 [00:09<00:01, 16.65it/s]Loading weights:  87%|████████▋ | 156/179 [00:09<00:01, 20.82it/s]Loading weights:  89%|████████▉ | 160/179 [00:10<00:01, 15.75it/s]Loading weights:  93%|█████████▎| 167/179 [00:10<00:00, 20.60it/s]Loading weights:  96%|█████████▌| 171/179 [00:10<00:00, 15.05it/s]Loading weights: 100%|██████████| 179/179 [00:10<00:00, 16.62it/s]
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Olmo2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+06:28:19 [extract] olmo1b 64/232  recall so far 0.953  15s
+06:29:29 [extract] olmo1b: recall 0.970, max|h| 69, 85s
+06:30:11 [extract] rand:qwen1.5b 64/232  recall so far 0.000  22s
+06:31:17 [extract] rand:qwen1.5b: recall 0.000, max|h| 21, 88s
+06:31:17 [flags] extract done
+06:31:26 [flags] explore dinov2s/cls vs qwen0.5b: +0.036 (p 0.008) partial_rand 0.03353215667051942 partial_cont +0.021
+06:31:28 [flags] explore dinov2s/cls vs qwen1.5b: +0.046 (p 0.002) partial_rand 0.04383744839316863 partial_cont +0.032
+06:31:29 [flags] explore dinov2s/cls vs qwen3b: +0.042 (p 0.002) partial_rand 0.0400499739727254 partial_cont +0.027
+06:31:31 [flags] explore dinov2s/cls vs smollm1.7b: +0.039 (p 0.006) partial_rand 0.03681505852341649 partial_cont +0.027
+06:31:33 [flags] explore dinov2s/cls vs olmo1b: +0.045 (p 0.002) partial_rand 0.042384456661238606 partial_cont +0.032
+06:31:35 [flags] explore dinov2s/cls vs rand:qwen1.5b: -0.014 (p 0.887) partial_rand -0.016174923236464286 partial_cont -0.013
+06:31:37 [flags] explore dinov2s/mean vs qwen0.5b: +0.051 (p 0.001) partial_rand 0.04664821255292562 partial_cont +0.040
+06:31:39 [flags] explore dinov2s/mean vs qwen1.5b: +0.059 (p 0.001) partial_rand 0.05487058302128488 partial_cont +0.049
+06:31:41 [flags] explore dinov2s/mean vs qwen3b: +0.054 (p 0.001) partial_rand 0.05073914174466809 partial_cont +0.043
+06:31:43 [flags] explore dinov2s/mean vs smollm1.7b: +0.053 (p 0.002) partial_rand 0.04943763528655293 partial_cont +0.045
+06:31:44 [flags] explore dinov2s/mean vs olmo1b: +0.058 (p 0.001) partial_rand 0.05368737211629342 partial_cont +0.049
+06:31:46 [flags] explore dinov2s/mean vs rand:qwen1.5b: -0.009 (p 0.773) partial_rand -0.012678719938108847 partial_cont -0.008
+06:31:48 [flags] explore vit-sup/cls vs qwen0.5b: +0.058 (p 0.001) partial_rand 0.05338667354798401 partial_cont +0.045
+06:31:50 [flags] explore vit-sup/cls vs qwen1.5b: +0.073 (p 0.001) partial_rand 0.06845813777046285 partial_cont +0.060
+06:31:52 [flags] explore vit-sup/cls vs qwen3b: +0.071 (p 0.001) partial_rand 0.06760340161398244 partial_cont +0.058
+06:31:54 [flags] explore vit-sup/cls vs smollm1.7b: +0.063 (p 0.001) partial_rand 0.05871289795251411 partial_cont +0.052
+06:31:56 [flags] explore vit-sup/cls vs olmo1b: +0.075 (p 0.001) partial_rand 0.07069330258404631 partial_cont +0.064
+06:31:57 [flags] explore vit-sup/cls vs rand:qwen1.5b: -0.001 (p 0.514) partial_rand -0.00610271291125323 partial_cont -0.001
+06:31:59 [flags] explore vit-sup/mean vs qwen0.5b: +0.063 (p 0.001) partial_rand 0.05857214897533986 partial_cont +0.050
+06:32:01 [flags] explore vit-sup/mean vs qwen1.5b: +0.079 (p 0.001) partial_rand 0.07398266746616067 partial_cont +0.066
+06:32:04 [flags] explore vit-sup/mean vs qwen3b: +0.078 (p 0.001) partial_rand 0.0742914610151087 partial_cont +0.065
+06:32:05 [flags] explore vit-sup/mean vs smollm1.7b: +0.068 (p 0.001) partial_rand 0.06394284571813039 partial_cont +0.057
+06:32:07 [flags] explore vit-sup/mean vs olmo1b: +0.083 (p 0.001) partial_rand 0.0777541240947823 partial_cont +0.071
+06:32:09 [flags] explore vit-sup/mean vs rand:qwen1.5b: +0.004 (p 0.357) partial_rand -0.0004486980472142587 partial_cont +0.005
+06:32:11 [flags] explore clip-vis/cls vs qwen0.5b: +0.175 (p 0.001) partial_rand 0.17379293068484356 partial_cont +0.133
+06:32:13 [flags] explore clip-vis/cls vs qwen1.5b: +0.182 (p 0.001) partial_rand 0.18108072040207127 partial_cont +0.141
+06:32:15 [flags] explore clip-vis/cls vs qwen3b: +0.180 (p 0.001) partial_rand 0.1804265845589725 partial_cont +0.136
+06:32:17 [flags] explore clip-vis/cls vs smollm1.7b: +0.157 (p 0.001) partial_rand 0.15589911886107485 partial_cont +0.122
+06:32:19 [flags] explore clip-vis/cls vs olmo1b: +0.187 (p 0.001) partial_rand 0.18532413105842846 partial_cont +0.149
+06:32:21 [flags] explore clip-vis/cls vs rand:qwen1.5b: -0.001 (p 0.515) partial_rand -0.006961025027415823 partial_cont +0.001
+06:32:23 [flags] explore clip-vis/mean vs qwen0.5b: +0.110 (p 0.001) partial_rand 0.1056044910641676 partial_cont +0.090
+06:32:25 [flags] explore clip-vis/mean vs qwen1.5b: +0.123 (p 0.001) partial_rand 0.1183295800922962 partial_cont +0.104
+06:32:27 [flags] explore clip-vis/mean vs qwen3b: +0.124 (p 0.001) partial_rand 0.12011630879934829 partial_cont +0.103
+06:32:29 [flags] explore clip-vis/mean vs smollm1.7b: +0.111 (p 0.001) partial_rand 0.10657730056962798 partial_cont +0.094
+06:32:30 [flags] explore clip-vis/mean vs olmo1b: +0.122 (p 0.001) partial_rand 0.11627981415311504 partial_cont +0.103
+06:32:32 [flags] explore clip-vis/mean vs rand:qwen1.5b: -0.002 (p 0.587) partial_rand -0.009449706446229007 partial_cont -0.002
+06:32:34 [flags] explore vit-rand/cls vs qwen0.5b: +0.028 (p 0.020) partial_rand None partial_cont +0.021
+06:32:36 [flags] explore vit-rand/cls vs qwen1.5b: +0.028 (p 0.021) partial_rand None partial_cont +0.021
+06:32:38 [flags] explore vit-rand/cls vs qwen3b: +0.023 (p 0.033) partial_rand None partial_cont +0.016
+06:32:40 [flags] explore vit-rand/cls vs smollm1.7b: +0.025 (p 0.034) partial_rand None partial_cont +0.019
+06:32:42 [flags] explore vit-rand/cls vs olmo1b: +0.031 (p 0.017) partial_rand None partial_cont +0.025
+06:32:44 [flags] explore vit-rand/cls vs rand:qwen1.5b: +0.024 (p 0.028) partial_rand None partial_cont +0.024
+06:32:46 [flags] explore vit-rand/mean vs qwen0.5b: +0.033 (p 0.012) partial_rand None partial_cont +0.026
+06:32:48 [flags] explore vit-rand/mean vs qwen1.5b: +0.035 (p 0.008) partial_rand None partial_cont +0.029
+06:32:50 [flags] explore vit-rand/mean vs qwen3b: +0.030 (p 0.017) partial_rand None partial_cont +0.022
+06:32:52 [flags] explore vit-rand/mean vs smollm1.7b: +0.033 (p 0.013) partial_rand None partial_cont +0.027
+06:32:54 [flags] explore vit-rand/mean vs olmo1b: +0.037 (p 0.008) partial_rand None partial_cont +0.031
+06:32:56 [flags] explore vit-rand/mean vs rand:qwen1.5b: +0.029 (p 0.014) partial_rand None partial_cont +0.029
+06:32:56 [flags] continent RSA: {'qwen0.5b': 0.269995604975348, 'qwen1.5b': 0.26898147198593425, 'qwen3b': 0.28710966341483635, 'smollm1.7b': 0.22149044412504246, 'olmo1b': 0.25147676921799406, 'rand:qwen1.5b': -0.007752700634946753, 'dinov2s|cls': 0.057365472300617754, 'dinov2s|mean': 0.04423891979908613, 'vit-sup|cls': 0.054279062540277645, 'vit-sup|mean': 0.05617529570828844, 'clip-vis|cls': 0.18156545248715492, 'clip-vis|mean': 0.08857526607051555, 'vit-rand|cls': 0.028153946514161095, 'vit-rand|mean': 0.029254408642867064}
+EXIT 0
