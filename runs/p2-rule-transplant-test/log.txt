@@ -32,3 +32,9 @@
 05:36:28 [transplant] recipient qwen0.5b done in 491s
 05:38:20 [transplant] smollm1.7b 20/150 classify1/fly gap 2.87
 05:44:14 [transplant] smollm1.7b 50/150 classify1/water gap 1.10
+05:49:38 [transplant] smollm1.7b 80/150 classify1/eurocap gap 3.95
+05:55:15 [transplant] smollm1.7b 110/150 operator/plus2 gap 2.28
+05:57:54 [transplant] smollm1.7b 120/150 operator/plus2 gap 1.06
+06:01:32 [transplant] smollm1.7b 140/150 operator/times1 gap 5.76
+06:03:01 [transplant] recipient smollm1.7b done in 1593s
+06:05:28 [transplant] olmo1b 20/150 classify1/fly gap 3.11
