@@ -1489,3 +1489,19 @@ Data: the cached OLMo-2-1B checkpoints (0, 300, 10k, 30k, 100k, 300k, 1M, 1.9M).
 - **Diagnosis: the behaviour didn't generalise, with a resolution caveat.** OLMo's checkpoints jump from step 300 to 10k (about 40B tokens, against Pythia's 2B at step 1000). Whether OLMo's xfam rose before its embedding moved, inside that gap, can't be seen. As tested, the claim fails.
 - **What does hold in both families (observation):** at the early dip, the input embedding is unchanged (emb0 = 1.00) while the blocks have moved (init 0.67–0.79) and anisotropy has spiked (0.77–0.83). The dip is a block-side event in Pythia (2 sizes) and OLMo.
 - **Observation.** Embedding drift is non-monotone in OLMo: emb0 goes 0.59 → 0.72 → 0.67, i.e. the embedding partly drifts back toward its init geometry later in training. Pythia does not show this.
+
+## 2026-12-13 05:34 UTC — Model stitching within the Qwen family: design and expectations (investigative; val twins)
+Script `experiments/p2_stitch.py`, config `configs/p2_stitch.yaml`. Qwen 0.5B, 1.5B and 3B share a tokenizer, so token alignment is exact. Ridge maps with intercept, fit on all positions of the corpus texts, leaving out the tested rule family.
+- **Measure.** Every E is a contrast: the same positions, patched from A's clean source versus A's flipped source, normalised by B's own clean − flipped margin. Groups: full (all positions ≥ 1), rest, after (rest + query), diff.
+
+**Smoke test (2 pairs per rule, qwen0.5b ↔ qwen1.5b, f = 0.5; seen before writing this).** It changed the design.
+- The first, non-contrast version gave 1.0–1.5 under the permuted-map control: damage, not transfer. Hence contrasts everywhere.
+- With contrasts, the permuted-map controls are about 0.
+- Full stitch: classify1 cross 0.58–0.87; **operator cross 0.00**; self 1.00.
+
+**Expectations (3 models, f ∈ {0.25, 0.5, 0.75}, 12 pairs per rule):**
+- **S1 (sanity).** The permuted-map full stitch has |median| ≤ 0.1 in every cell.
+- **S2.** classify1 cross-model full stitch median ≥ 0.5 at f = 0.5.
+- **S3 (H-020 extension).** Operator cross-model full stitch median ≤ 0.2 at f = 0.5 and 0.75. That would mean the digested operator state is not linearly mappable even when the whole sequence moves together. If it is ≥ 0.5, H-020's failure was about locality instead.
+- **S4 (depth control).** Operator cross-model full stitch at f = 0.25 ≥ 0.5. The map works where states are still token-like and B recomputes the operator itself. If this fails, S3 says nothing about digestion.
+- **S5.** Operator self rest ≥ 0.3 at f = 0.5 (as in H-020); cross rest ≤ 0.1.

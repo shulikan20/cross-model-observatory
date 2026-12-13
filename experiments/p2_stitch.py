@@ -1,0 +1,202 @@
+"""Phase 2: model stitching within the Qwen family (shared tokenizer -> exact token alignment). Investigative;
+expectations FINDINGS 2026-12-13 ~05:4x. Question: is the digested operator state (H-020: does not transfer at the
+rule tokens, 0.06) linearly mappable when MORE positions move together, or not at all?
+
+Rule twins (clean / flipped rule, same query) as in p2_rule_transplant; val split. For recipient B and donor A, at relative
+depth f (layer round(f*L), capped at L-1, both models), A's states are mapped by a ridge map with intercept
+(fit on all token positions >= 1 of the corpus texts - bank sentences + rule texts of the OTHER rule family -
+sink-filtered) and written into B's residual stream at a set of positions:
+  full  : all positions >= 1, on the clean prompt and on the flipped prompt -> E_full = (s_c - s_f) / (Mc - Mf)
+  rest  : flipped prompt; rule-text tokens identical in both prompts, after the first differing token
+  after : rest + every position after the rule text (query + answer prefix)
+  diff  : flipped prompt; the differing tokens only
+  E_x = (M_x[src clean] - M_x[src flipped]) / (Mc - Mf): a contrast, like E_full, so damage common to both sources
+  cancels (smoke test: a non-contrast version gave 1.0-1.5 under the permuted-map control). '_raw' keeps the
+  non-contrast (M_x[src clean] - Mf) / (Mc - Mf) for reference.
+Control: 'rand' = same, with a ridge map fit on row-permuted pairs (destroys the correspondence).
+Self (A = B) uses the identity map: E_full = 1 by construction; rest/after/diff = within-model token-level patches.
+
+    python3 -m experiments.p2_stitch --config configs/p2_stitch.yaml
+"""
+import argparse
+import os
+import time
+from collections import defaultdict
+
+import numpy as np
+import torch
+import yaml
+
+from experiments.p2_rule_locus import answer_split, last_logprobs, pair_items, replace_states
+from experiments.p2_rule_transplant import corpus_texts
+from lab import models
+from lab.data.rules import all_items
+from lab.runs import Logger, dump, make_run_dir
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+
+def layer_for(L, f):
+    return min(int(round(f * L)), L - 1)
+
+
+@torch.no_grad()
+def all_states(model, tok, id_lists, layers, bs=16):
+    """Per sequence: {layer: [T, d] float32} (all positions)."""
+    dev = next(model.parameters()).device
+    out = []
+    for i in range(0, len(id_lists), bs):
+        chunk = id_lists[i: i + bs]
+        T = max(map(len, chunk))
+        ids = torch.full((len(chunk), T), tok.pad_token_id or 0, dtype=torch.long)
+        mask = torch.zeros((len(chunk), T), dtype=torch.long)
+        for k, e in enumerate(chunk):
+            ids[k, :len(e)] = torch.tensor(e); mask[k, :len(e)] = 1
+        hs = model.base_model(input_ids=ids.to(dev), attention_mask=mask.to(dev), output_hidden_states=True).hidden_states
+        for k, e in enumerate(chunk):
+            out.append({l: hs[l][k, :len(e)].float().cpu().numpy() for l in layers})
+    return out
+
+
+def fit_map(XA, XB, lam, perm=None):
+    X, Y = XA.astype(np.float64), XB.astype(np.float64)
+    if perm is not None:
+        X = X[perm]
+    mx, my = X.mean(0), Y.mean(0)
+    Xc, Yc = X - mx, Y - my
+    G = Xc.T @ Xc
+    W = np.linalg.solve(G + lam * np.trace(G) / G.shape[0] * np.eye(G.shape[0]), Xc.T @ Yc)
+    return lambda Z: (Z.astype(np.float64) - mx) @ W + my
+
+
+def build_pairs(cfg, tok):
+    items = [i for i in all_items(cfg["seed"]) if i["split"] in cfg["splits"] and f"{i['family']}/{i['rule']}" in cfg["rules"]]
+    pairs, k = [], defaultdict(int)
+    for c, f in pair_items(items):
+        key = f"{c['family']}/{c['rule']}"
+        if k[key] >= cfg["max_pairs_per_rule"]:
+            continue
+        sp = answer_split(tok, c["answer"], f["answer"])
+        if sp is None:
+            continue
+        pre, a_c, a_f = sp
+        rc, rf = models.encode(tok, c["rule_text"]), models.encode(tok, f["rule_text"])
+        ic = models.encode(tok, c["rule_text"] + c["query"]) + pre
+        if_ = models.encode(tok, f["rule_text"] + f["query"]) + pre
+        if len(ic) != len(if_) or len(rc) != len(rf) or ic[:len(rc)] != rc or if_[:len(rf)] != rf:
+            continue  # need exact token alignment of the twins and a clean rule/query boundary
+        dif = [t for t in range(len(ic)) if ic[t] != if_[t]]
+        if not dif or max(dif) >= len(rc):
+            continue
+        nr = len(rc)
+        rest = [t for t in range(dif[0] + 1, nr) if t not in dif]
+        after = rest + list(range(nr, len(ic)))
+        pairs.append(dict(key=key, ic=ic, if_=if_, a_c=a_c, a_f=a_f, rest=rest, after=after, diff=dif,
+                          fam=c["family"]))
+        k[key] += 1
+    return pairs
+
+
+@torch.no_grad()
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="configs/p2_stitch.yaml")
+    a = ap.parse_args()
+    cfg = yaml.safe_load(open(a.config))
+    run = os.path.join(ROOT, "runs", cfg["name"]); make_run_dir(cfg, run)
+    log = Logger(os.path.join(run, "log.txt"))
+    ms = cfg["models"]
+    # the Qwen family shares one tokenizer: build pairs once, check identity across models
+    S, pairs, corpus_ids, corpus_fam, Ls = {}, None, None, None, {}
+    for m in ms:
+        t0 = time.time()
+        model, tok = models.load(m)
+        L = models.n_layers(model); Ls[m] = L
+        if pairs is None:
+            pairs = build_pairs(cfg, tok)
+            ct = corpus_texts()
+            corpus_ids = [models.encode(tok, t) for t, _ in ct]; corpus_fam = [f for _, f in ct]
+            ref_tok = tok
+            log(f"[stitch] {len(pairs)} pairs: {dict((k, sum(p['key'] == k for p in pairs)) for k in cfg['rules'])}")
+        else:
+            assert tok("Everything that 7 # 3 means")["input_ids"] == ref_tok("Everything that 7 # 3 means")["input_ids"]
+        layers = sorted({layer_for(L, f) for f in cfg["fracs"]})
+        S[m] = dict(corpus=all_states(model, tok, corpus_ids, layers),
+                    clean=all_states(model, tok, [p["ic"] for p in pairs], layers),
+                    flip=all_states(model, tok, [p["if_"] for p in pairs], layers))
+        del model
+        log(f"[stitch] states {m} {time.time() - t0:.0f}s")
+    rng = np.random.default_rng(cfg["seed"])
+    fam_of = lambda f: None if f is None else f.split("/")[0]
+    for B in ms:
+        path = os.path.join(run, f"B_{B}.json")
+        if os.path.exists(path):
+            continue
+        t0 = time.time()
+        model, tok = models.load(B); dev = next(model.parameters()).device
+        maps = {}
+        for A in ms:
+            for f in cfg["fracs"]:
+                la, lb = layer_for(Ls[A], f), layer_for(Ls[B], f)
+                for fam in sorted({p["fam"] for p in pairs}):
+                    keep = [i for i, cf in enumerate(corpus_fam) if fam_of(cf) != fam]
+                    XA = np.concatenate([S[A]["corpus"][i][la][1:] for i in keep])
+                    XB = np.concatenate([S[B]["corpus"][i][lb][1:] for i in keep])
+                    na, nb = np.linalg.norm(XA, axis=1), np.linalg.norm(XB, axis=1)
+                    ok = (na < 5 * np.median(na)) & (nb < 5 * np.median(nb))
+                    XA, XB = XA[ok], XB[ok]
+                    if A == B:
+                        maps[(A, f, fam)] = {"map": lambda Z: Z.astype(np.float64)}
+                    else:
+                        maps[(A, f, fam)] = {"map": fit_map(XA, XB, cfg["ridge"])}
+                    maps[(A, f, fam)]["rand"] = fit_map(XA, XB, cfg["ridge"], perm=rng.permutation(len(XA)))
+
+        def margin(ids, layer=None, pos=None, vecs=None, pr=None):
+            x = torch.tensor([ids], device=dev)
+            if layer is None:
+                lp = last_logprobs(model, x)[0]
+            else:
+                T = len(ids); mask = torch.zeros(1, T, dtype=torch.bool); mask[0, pos] = True
+                new = torch.zeros(1, T, vecs.shape[1]); new[0, pos] = torch.tensor(vecs[pos], dtype=torch.float32)
+                with replace_states(model, layer, mask.to(dev), new.to(dev)):
+                    lp = last_logprobs(model, x)[0]
+            return float(lp[pr[0]] - lp[pr[1]])
+        rows = []
+        for k, p in enumerate(pairs):
+            pr = (p["a_c"], p["a_f"])
+            Mc, Mf = margin(p["ic"], pr=pr), margin(p["if_"], pr=pr)
+            row = dict(key=p["key"], Mc=Mc, Mf=Mf, cells={})
+            if Mc - Mf < cfg["min_gap"]:
+                row["used"] = False; rows.append(row); continue
+            row["used"] = True
+            T = len(p["ic"]); allpos = list(range(1, T))
+            for A in ms:
+                for f in cfg["fracs"]:
+                    la, lb = layer_for(Ls[A], f), layer_for(Ls[B], f)
+                    c = {}
+                    for mk in ("map", "rand"):
+                        M = maps[(A, f, p["fam"])][mk]
+                        if A == B and mk == "map":
+                            vc, vf = S[A]["clean"][k][la], S[A]["flip"][k][la]
+                        else:
+                            vc, vf = M(S[A]["clean"][k][la]), M(S[A]["flip"][k][la])
+                        sc = margin(p["ic"], lb, allpos, vc, pr); sf = margin(p["if_"], lb, allpos, vf, pr)
+                        c[f"{mk}_full"] = (sc - sf) / (Mc - Mf)
+                        c[f"{mk}_full_c"] = (sc - Mf) / (Mc - Mf)
+                        for g in ("rest", "after", "diff"):
+                            if p[g]:  # contrast: same positions, source clean vs source flipped (cancels damage)
+                                mc_ = margin(p["if_"], lb, p[g], vc, pr); mf_ = margin(p["if_"], lb, p[g], vf, pr)
+                                c[f"{mk}_{g}"] = (mc_ - mf_) / (Mc - Mf)
+                                c[f"{mk}_{g}_raw"] = (mc_ - Mf) / (Mc - Mf)
+                    row["cells"][f"{A}|{f}"] = c
+            rows.append(row)
+            if k % 20 == 0:
+                log(f"[stitch] B={B} {k}/{len(pairs)}")
+        dump(dict(B=B, fracs=cfg["fracs"], rows=rows), path)
+        log(f"[stitch] B={B} done {time.time() - t0:.0f}s")
+        del model
+    log("[stitch] done")
+
+
+if __name__ == "__main__":
+    main()
