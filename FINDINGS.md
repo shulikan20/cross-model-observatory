@@ -1604,3 +1604,23 @@ Script `experiments/p2_flags.py`, data `lab/data/flags.py` (D-025). 232 flags: I
 - **H-028 → confirmed on held-out**; not independently replicated. The stimulus-set confounds named in the pre-registration apply.
 - **Observation.** LM name RDMs track continent at 0.26–0.35. CLIP flags track continent at 0.30, image-only at 0.08–0.15, and even vit-rand at 0.12 (regional colour schemes).
 - **Reading (hypothesis).** For objects, the similarity structure is partly in the world, and vision models without text recover it (H-027). For a conventional symbol, the image-only models recover little of how the referents relate. A model trained with text learns more of the convention (CLIP 0.21). This fits the brief's nature/convention contrast, but on different stimulus sets. It is not a controlled test of that variable.
+
+## 2026-12-13 07:26 UTC — Result: Qwen stitching (investigative; expectations 05:3x)
+`runs/p2-stitch/`: 3 recipients × 3 donors × 3 depths. Used pairs: operator 80 per depth per donor-kind for self, 160 for cross; classify1 58 and 116. Values are medians of the contrast E.
+
+| | f | full | rand full | rest | after | diff |
+|---|---|---|---|---|---|---|
+| operator self | 0.25 / 0.5 / 0.75 | 1.00 / 1.00 / 1.00 | 0.00 | 0.17 / **0.46** / 0.04 | 0.17 / 0.52 / **0.98** | **0.76** / 0.54 / 0.02 |
+| operator cross | 0.25 / 0.5 / 0.75 | **0.02 / 0.00 / 0.00** | 0.00 | 0.05 / 0.07 / 0.00 | 0.00 | 0.38 / 0.07 / 0.00 |
+| classify1 self | 0.25 / 0.5 / 0.75 | 1.00 | ≤ 0.03 | ≈ 0 | ≈ 0 / ≈ 0 / 0.12 | 1.01 / 1.00 / 0.84 |
+| classify1 cross | 0.25 / 0.5 / 0.75 | **0.79 / 0.57 / 0.03** | ≤ 0.02 | ≈ 0 | ≈ 0 | 0.72 / 0.80 / 0.41 |
+
+- **S1 met.** The permuted-map controls are ≤ 0.03 in every cell; the contrast measure removes the damage confound.
+- **S2 met.** classify1 cross full is 0.57 at f = 0.5.
+- **S3 met.** Operator cross full is 0.00 at f = 0.5 and 0.75.
+- **S4 failed.** Operator cross full at f = 0.25 is 0.02. By the rule fixed beforehand, S3 therefore says nothing about digestion.
+  - **Diagnosis: the intervention didn't reach the representation.** The whole-sequence map destroys operator processing at every depth, even where states are token-like. Candidate cause: the maps were fit leaving out the *whole* operator family, so numerals and arithmetic syntax were absent from the fit. The diff tokens alone still cross at 0.38 at f = 0.25.
+- **S5 met.** Operator rest: self 0.46, cross 0.07.
+- **Observation (self, information flow).** For the operator, the clean/flipped difference sits on the differing tokens at 25% depth (0.76), spreads to the rest of the rule at 50% (rest 0.46, diff 0.54), and has moved entirely to the query positions by 75% (after 0.98, rest 0.04). classify1 stays on the label tokens through 75% (0.84), as in H-017.
+- **Observation.** Even for classify1, whole-sequence stitching fails at depth: 0.79 → 0.57 → 0.03. Yet patching only the label tokens still crosses at 0.75 (0.41). Mapping every position at late layers breaks B's computation, while a sparse patch does not.
+- **Next (exploratory, a definition change):** refit the maps leaving out only the tested *rule*, so sibling operator texts are in the fit, as in H-020a. Then rerun the operator stitch.
