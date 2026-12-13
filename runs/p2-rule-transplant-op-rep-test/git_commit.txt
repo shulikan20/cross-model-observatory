@@ -1,0 +1,1 @@
+2026-12-13T14:46:34 446beee5dee9bd37c8eb5177aead0400e8c3ac63-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rule_transplant.py --config configs/p2_rule_transplant_op_rep_test.yaml
