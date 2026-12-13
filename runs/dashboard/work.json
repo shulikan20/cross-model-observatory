@@ -7,7 +7,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "All four logged in FINDINGS",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -18,7 +18,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Donor knowledge transfers (H-007 confirmed on held-out); transfer>self is a layer effect (H-008 supported)",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -29,7 +29,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Recall rides on ~128 high-variance directions where models align well (R2 0.47-0.73 vs -0.06 overall); H-011 supported",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -40,7 +40,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "REPORT.md rewritten: phase 1 closed",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -51,7 +51,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Pre-registration written (H-012..H-016)",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -62,7 +62,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "10 models recorded",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -73,7 +73,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Geometry ranks layers but misses the best one (H-012); offset is functional (H-013 confirmed); translation band and senses found (H-014/15 supported)",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -84,7 +84,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "All models use invented-label rules (AUROC 0.74-1.0); operator mainly in Qwen; real-word labels fight label priors",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -95,7 +95,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "All 5 models: classification rules are read from the label words at ~90% depth (H-017 supported)",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -106,7 +106,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Operator 0.9 of full effect; classify needed single-token labels",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -117,7 +117,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Label identity transfers across models (~0.9 for one-token labels); the digested operator state does not (<=0.06). H-020 next",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -128,7 +128,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Models link the rule property to the entity mostly by association (76-86% even when the rule does not apply); bigger Qwen applies the rule more. H-018 pre-registered",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -139,7 +139,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "All 4 predictions met on 10 unseen worlds: confirmed on held-out",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -150,7 +150,7 @@
   "machine": "cloud",
   "pct": 85,
   "note": "Text: content, not source (H-022). Latent: generic maps lose the content (H-023), but maps fitted on same-format prompts carry it across families as well as the model's own state (H-025 confirmed). Next: complementary information / emergence design",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -161,7 +161,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-019 replicated on Pythia and OLMo: models become alike early in training (0.33 -> 0.90)",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -172,7 +172,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-021 confirmed: pleasantness is in every model; models agree with each other far beyond the human 3-D ratings",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -183,7 +183,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Not the map: digested operator state still does not cross models (<=0.08 vs 0.36-0.56 within). H-020 supported",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -194,7 +194,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-024 confirmed (labels cross models: 0.85); H-020 confirmed (digested operator: 0.06)",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -205,7 +205,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Dip at step 64: internal layers scramble inherited structure while the embedding is unchanged (Pythia and OLMo). \"Convergence built on a near-random embedding\" held in Pythia but failed in OLMo (H-026 refuted)",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -216,7 +216,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-027 confirmed on held-out classes (0.30-0.43 beyond low-level image statistics). Institutional concepts not yet tested",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -227,7 +227,18 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-028 confirmed: image-only 0.08 (objects 0.34), CLIP 0.21",
-  "updated": "2026-12-13T06:05:00Z",
+  "updated": "2026-12-13T06:36:00Z",
+  "eta_finish": "Wed 16 - Thu 17 Dec 2026"
+ },
+ {
+  "step": "3 Rules (intervention)",
+  "title": "Model stitching within Qwen (digested operator: non-linear or spread out?)",
+  "why": "Why does the digested rule not cross models even with better maps?",
+  "state": "running",
+  "machine": "cloud",
+  "pct": 60,
+  "note": "recipient 2 of 3",
+  "updated": "2026-12-13T06:36:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  }
 ]

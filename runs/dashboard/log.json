@@ -62,5 +62,9 @@
  {
   "at": "2026-12-13T06:05:00Z",
   "text": "Vision started (G1): vision models trained on images only (DINOv2, supervised ViT) arrange 40 held-out object classes like the five language models do (0.30-0.43 after removing raw image statistics; random language model ~0) - H-027 confirmed. CLIP (saw text) slightly higher. Model stitching within Qwen running."
+ },
+ {
+  "at": "2026-12-13T06:36:00Z",
+  "text": "Vision G2: for country flags (a human convention), image-only vision models barely arrange them like language models arrange the country names (0.08, vs 0.34 for everyday objects); CLIP, trained with text, 0.21 - H-028 confirmed on 114 held-out countries. Qwen model stitching on recipient 2 of 3."
  }
 ]
