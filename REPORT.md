@@ -237,13 +237,13 @@ Predictions that failed, all logged:
 - In-context rules are consulted at the last moment, not compiled. Label assignments then transplant across families almost perfectly.
 
 ## What I'd explore next
-1. **Latent channel for complementary halves (C2):** validation shows shallow states of A's relation sentence (only on the relation's words) pass it to B across families at ~0.4 of text, specifically (wrong object ~0.05), and the effect fades with depth. A held-out confirmation on test worlds is next.
-1b. **C3, persistence and loss:** does B keep using A's information once the channel is gone, and does B's own rule survive the integration?
-1c. **Relations across modalities, causal side:** does steering a vision encoder's relation direction change a downstream relation readout? And is role binding absent, or just not linear?
-2. **Non-linear maps for the late, answer-forming state** (linear maps fail even at 0.95 accuracy).
-3. **Vision follow-ups:** a controlled nature/convention test inside one image domain, e.g. photos of animals vs photos of banknotes or buildings, with matched counts.
-4. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
-5. **Nature vs convention** (dropped as H-016): only worth retesting with about 20+ categories per side.
+1. **Is the late transferred rule component rule-specific?** (H-039, running.) Every twin so far contrasts "+ k" with "− k". New twins contrast kind ("add vs multiply", "which operand is doubled"). If difference maps carry those too, late transfer is about rules, not one shared sign direction.
+2. **C3, persistence and loss:** does B keep using A's information once the channel is gone, and does B's own rule survive the integration?
+3. **Role binding across modalities:** neither geometry (G3b) nor function (G4) carries which object is on top. Is that information absent from the vision vectors, or present but not linear? Probe within each vision model first.
+4. **Coverage maps (Block A):** which positions and layers of A drive B, now that "the part that matters" can be fitted directly.
+5. **Vision follow-ups:** a controlled nature/convention test inside one image domain, e.g. photos of animals vs photos of banknotes or buildings, with matched counts.
+6. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
+7. **Nature vs convention** (dropped as H-016): only worth retesting with about 20+ categories per side.
 
 ## Ask-list
 - **B6 (consensus-space training)** still needs cloud GPU budget (≈ $70–120 pilot, docs/b6_proposal.md). Nothing is spent.

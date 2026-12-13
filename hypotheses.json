@@ -455,6 +455,18 @@
    "findings_ref": "FINDINGS 2026-12-13 H-038 expectations",
    "created": "2026-12-13T21:30:19",
    "updated": "2026-12-13T22:34:11"
+  },
+  {
+   "id": "H-039",
+   "statement": "The late rule-dependent difference on query tokens transfers across models via a difference-fitted map for contrasts of kind (add vs multiply, operand order), not only offset sign.",
+   "mode": "investigative",
+   "prediction": "N1: diff_out best alpha >=0.5 and >= rand+0.3 (val)",
+   "kill_criterion": "N1 fails on val",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-13T23:03:11",
+   "updated": "2026-12-13T23:03:11"
   }
  ],
  "hypothesis_runs": [
@@ -1082,6 +1094,12 @@
    "confirmed_heldout",
    "G4 confirm pairs: image-only 0.81 vs floors <=0.62 (P1); contact 0.75; antonym 0.51 (null as predicted); CLIP 0.87; no damage. FINDINGS 2026-12-13 H-035 RESULT",
    "2026-12-13T23:00:36"
+  ],
+  [
+   "H-039",
+   "proposed",
+   "created",
+   "2026-12-13T23:03:11"
   ]
  ]
 }
