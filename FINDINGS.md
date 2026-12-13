@@ -2238,3 +2238,25 @@ E = 1 means B uses the patched relation as fully as when it reads the relation a
   - **P4 (depth):** cross lat at f 0.5 ≤ 0.10 for ≥ 3/4.
 - **Kill:** P1 or P2 fails → H-034 refuted. P3 alone failing → "transfer exists but the donor matters" (H-034 partly refuted). P4 alone failing → depth claim refuted.
 - **Not tested here:** whether this beats text (it doesn't on val: ~0.4 vs 0.65–1.6), or whether anything new emerges.
+
+## 2026-12-13 18:25 UTC — Expectations: G4, does an LM use relation information mapped from image-only vision encoders? (H-035; explore pairs, then confirm pairs, one look)
+- **Design** (`experiments/p2_relations_stitch.py`, D-030):
+  - Unseen object pair (x, y). Neutral prompt "The x is near the y. To be precise, the x is", then a candidate " {relation phrase} the y".
+  - At the chosen layer, the last token of "y" in the neutral sentence is replaced by base_p + α·M(v): base_p = the LM's mean state over the pair's kept relations; v = the vision relation vector (G3b scenes, 4 jitters, centred on kept relations); M = ridge map fit on fit pairs with the two test relations left out.
+  - A fold (r1, r2) is correct if logp(r1) − logp(r2) is larger when r1's vision vector is injected than when r2's is (ties 0.5; chance 0.5).
+- **Sources:** dinov2s|mean and vit-sup|mean (image-only); clip-vis|mean (separate); floors vit-rand|mean, pixels-rgb, randdir (random direction with the dinov2 vector's norm). α ∈ {1, 3}; each source gets its best α (the same selection for floors).
+- **References:**
+  - oracle: the LM's own true-sentence state injected;
+  - text: the true sentence unpatched.
+- **Layer rule:** of depth fractions 0.25 / 0.5 / 0.75, the best oracle cross-type accuracy on 40 fit pairs. If < 0.70, the run stops and is diagnosed as insufficient measurement sensitivity.
+- **Models:** qwen1.5b, smollm1.7b, olmo1b, qwen3b.
+- **Predictions (image-only, mean over the 2 encoders and 4 LMs):**
+  - **P0 (sanity):** oracle cross-type on explore pairs ≥ 0.85 for ≥ 3/4 LMs. If not, P1 is uninterpretable.
+  - **P1 (key):** cross-type ≥ 0.70 and ≥ max(vit-rand, pixels-rgb, randdir) + 0.10.
+  - **P2:** contact pairs (above vs on, below vs under) ≥ 0.70.
+  - **P3:** antonym pairs ≤ 0.60 (role binding was not shared geometrically; expected null here too).
+  - **P4 (damage):** median damage (mean drop in log-prob of the two candidates vs unpatched) ≤ 1 nat at the selected α; cells above it are flagged.
+- **H-035:** "Language models use relation-kind information mapped from image-only vision encoders: injected at mid depth, it shifts their verbal choice toward the depicted relation, for relations and objects not used to fit the map." **Kill:** P1 fails on the confirm pairs.
+- **What a negative would mean:**
+  - if the oracle passes and P1 fails → "the representation is mappable (H-033) but the mapped vector doesn't reach what the readout uses" (similarity ≠ function);
+  - if the vision source beats the floors but stays < 0.70 → a partial functional effect.

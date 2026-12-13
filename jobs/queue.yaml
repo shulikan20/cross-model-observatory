@@ -244,3 +244,8 @@ jobs:
     deps: [relations-v2]
     done: runs/p2-relations/score_v2_confirm.json
     cmd: python3 -m experiments.p2_relations_v2_score confirm
+  - id: relations-stitch-explore
+    where: mac   # G4 (H-035): vision-mapped relation vectors injected into LMs; explore pairs (FINDINGS 2026-12-13 G4)
+    deps: [relations-v2]
+    done: runs/p2-relations-stitch/explore_qwen3b.json
+    cmd: python3 -m experiments.p2_relations_stitch --split explore

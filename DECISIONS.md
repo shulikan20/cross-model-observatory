@@ -212,3 +212,14 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
 - G3b keeps objects, pairs, splits and sentences, and randomises scale, absolute position, gap and background, adding a distractor. A pixel check before any model confirmed that pixels lose the layout type (0.18 / 0.40 vs chance 0.125 / 0.25).
 - Primary functional measure: leave-two-relations-out 2v2, chance exactly 0.5, centred per fold on the kept relations. LORO retrieval is retired: its chance level is not 1/8 under a linear map.
 - The confirm pairs were never analysed in G3, so they remain valid held-out material for H-033.
+
+## D-030 (2026-12-13) — G4: from "decodable and mappable" to "used" for cross-modal relations
+- H-033 established cross-modal relational structure at the geometric/decodable level only.
+- The four-level rule (D-026) asks for a functional/causal test. The cheapest one that could come out negative: inject vision-mapped relation vectors into an LM at the last token of a neutral sentence ("The x is near the y") and read the LM's own verbal choice among relation phrases.
+  - Uses the same leave-two-relations-out maps as the 2v2, so relations absent from the map fit are the test.
+  - The contrast (matched minus mismatched injection) cancels the LM's priors over phrases.
+- **Layer:** chosen on fit pairs by the oracle (the LM's own state of the true sentence injected the same way).
+  - Smoke test, qwen1.5b, 4 fit pairs: oracle cross-type 0.66 / 1.00 / 0.86 at depth 0.25 / 0.5 / 0.75.
+  - So the readout can see relation information at mid depth; it is not insensitive by construction.
+- **Cost:** about 9 min per pair per LM on the busy cloud CPU, so it runs on the Mac (where the v2 vision cache is). Doses are trimmed to α ∈ {1, 3}.
+- **Base vector:** the LM's own mean state over the pair's kept relations (from text). It carries object identity, not relation. Only the relation vector comes from vision.

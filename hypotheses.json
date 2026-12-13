@@ -407,6 +407,18 @@
    "findings_ref": "FINDINGS 2026-12-13 C2 held-out expectations",
    "created": "2026-12-13T18:01:40",
    "updated": "2026-12-13T18:01:40"
+  },
+  {
+   "id": "H-035",
+   "statement": "LMs use relation-kind information mapped from image-only vision encoders: injected at mid depth it shifts their verbal relation choice toward the depicted relation, for relations and objects not used to fit the map",
+   "mode": "confirmatory",
+   "prediction": "P1 image-only cross-type functional 2v2 >= 0.70 and >= best floor + 0.10 (oracle >= 0.85 sanity)",
+   "kill_criterion": "P1 fails on confirm pairs",
+   "status": "proposed",
+   "family": "G. Modalities",
+   "findings_ref": "FINDINGS 2026-12-13 G4 expectations",
+   "created": "2026-12-13T18:25:30",
+   "updated": "2026-12-13T18:25:30"
   }
  ],
  "hypothesis_runs": [
@@ -955,6 +967,12 @@
    "running",
    "created",
    "2026-12-13T18:01:40"
+  ],
+  [
+   "H-035",
+   "proposed",
+   "created",
+   "2026-12-13T18:25:30"
   ]
  ]
 }
