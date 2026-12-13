@@ -53,3 +53,4 @@
 18:30:17 [relations] vit-rand: 8160 scenes
 18:30:17 [relations] vision extract done
 18:36:35 [relations] analysed explore: 40 unseen-object pairs
+18:50:35 [relations] analysed confirm: 40 unseen-object pairs

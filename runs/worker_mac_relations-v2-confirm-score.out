@@ -1,0 +1,31 @@
+
+=== 2026-12-13T17:56:46+00:00 mac start: python3 -m experiments.p2_relations_v2_score confirm
+split confirm
+S2 layout4/contact: {'dinov2s|cls': (0.71, 0.91), 'dinov2s|mean': (0.78, 0.94), 'vit-sup|cls': (0.68, 0.86), 'vit-sup|mean': (0.66, 0.84), 'clip-vis|cls': (0.79, 0.98), 'clip-vis|mean': (0.85, 0.97), 'vit-rand|cls': (0.33, 0.47), 'vit-rand|mean': (0.33, 0.47), 'pixels': (0.29, 0.55), 'pixels-rgb': (0.34, 0.56), 'qwen1.5b': (1.0, 1.0), 'qwen3b': (1.0, 1.0), 'smollm1.7b': (1.0, 1.0), 'olmo1b': (1.0, 1.0), 'rand:qwen1.5b': (1.0, 1.0)}
+v2l source: cross[trained LMs] mean | rand-LM cross | antonym mean | contact mean
+  dinov2s|cls    [0.88 0.85 0.88 0.84] mean 0.862 | rand 0.69 | ant 0.53 | contact 0.89
+  dinov2s|mean   [0.91 0.88 0.9  0.86] mean 0.888 | rand 0.72 | ant 0.56 | contact 0.88
+  vit-sup|cls    [0.82 0.79 0.81 0.78] mean 0.802 | rand 0.66 | ant 0.47 | contact 0.78
+  vit-sup|mean   [0.81 0.78 0.81 0.78] mean 0.793 | rand 0.65 | ant 0.49 | contact 0.78
+  clip-vis|cls   [0.93 0.9  0.91 0.89] mean 0.909 | rand 0.72 | ant 0.47 | contact 0.92
+  clip-vis|mean  [0.95 0.92 0.93 0.9 ] mean 0.926 | rand 0.75 | ant 0.50 | contact 0.91
+  vit-rand|cls   [0.63 0.63 0.63 0.63] mean 0.628 | rand 0.56 | ant 0.51 | contact 0.52
+  vit-rand|mean  [0.61 0.62 0.62 0.62] mean 0.619 | rand 0.53 | ant 0.50 | contact 0.49
+  pixels         [0.59 0.58 0.56 0.57] mean 0.574 | rand 0.52 | ant 0.50 | contact 0.53
+  pixels-rgb     [0.62 0.59 0.6  0.58] mean 0.596 | rand 0.54 | ant 0.51 | contact 0.53
+l2v source: cross[trained LMs] mean | rand-LM cross | antonym mean | contact mean
+  dinov2s|cls    [0.64 0.61 0.63 0.6 ] mean 0.618 | rand 0.52 | ant 0.51 | contact 0.70
+  dinov2s|mean   [0.7  0.64 0.66 0.63] mean 0.657 | rand 0.53 | ant 0.52 | contact 0.71
+  vit-sup|cls    [0.57 0.57 0.55 0.54] mean 0.560 | rand 0.54 | ant 0.53 | contact 0.55
+  vit-sup|mean   [0.56 0.59 0.59 0.59] mean 0.584 | rand 0.56 | ant 0.51 | contact 0.55
+  clip-vis|cls   [0.74 0.7  0.73 0.75] mean 0.731 | rand 0.66 | ant 0.48 | contact 0.86
+  clip-vis|mean  [0.78 0.72 0.75 0.76] mean 0.752 | rand 0.62 | ant 0.50 | contact 0.80
+  vit-rand|cls   [0.55 0.55 0.53 0.52] mean 0.539 | rand 0.54 | ant 0.51 | contact 0.49
+  vit-rand|mean  [0.55 0.54 0.53 0.53] mean 0.538 | rand 0.54 | ant 0.52 | contact 0.50
+  pixels         [0.5  0.52 0.48 0.53] mean 0.508 | rand 0.51 | ant 0.50 | contact 0.48
+  pixels-rgb     [0.54 0.53 0.54 0.53] mean 0.534 | rand 0.52 | ant 0.51 | contact 0.48
+B1 layout4 image-only 0.709 vs pixel floor 0.344+0.15, vit-rand 0.325+0.1 -> True
+B2 cross v2l image-only 0.836 (>=0.75); pixel floor 0.596(+0.10); vit-rand 0.624(+0.10); rand-LM target 0.680(+0.10) -> True
+   CLIP cross v2l 0.917
+B3 contact image-only 0.834 (>=0.70), pixel floor 0.528(+0.10) -> True
+B4 antonym max over sources 0.556 (<=0.60) -> True

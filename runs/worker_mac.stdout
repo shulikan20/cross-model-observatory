@@ -35,3 +35,5 @@
 2026-12-13T17:02:52+00:00 mac: running compete-v3
 2026-12-13T17:12:08+00:00 mac: compete-v3 -> done
 2026-12-13T17:17:09+00:00 mac: running relations-v2
+2026-12-13T17:36:41+00:00 mac: relations-v2 -> done
+2026-12-13T17:56:45+00:00 mac: running relations-v2-confirm-score
