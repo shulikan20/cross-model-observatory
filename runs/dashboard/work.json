@@ -7,7 +7,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "All four logged in FINDINGS",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -18,7 +18,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Donor knowledge transfers (H-007 confirmed on held-out); transfer>self is a layer effect (H-008 supported)",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -29,7 +29,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Recall rides on ~128 high-variance directions where models align well (R2 0.47-0.73 vs -0.06 overall); H-011 supported",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -40,7 +40,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "REPORT.md rewritten: phase 1 closed",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -51,7 +51,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Pre-registration written (H-012..H-016)",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -62,7 +62,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "10 models recorded",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -73,7 +73,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Geometry ranks layers but misses the best one (H-012); offset is functional (H-013 confirmed); translation band and senses found (H-014/15 supported)",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -84,7 +84,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "All models use invented-label rules (AUROC 0.74-1.0); operator mainly in Qwen; real-word labels fight label priors",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -95,7 +95,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "All 5 models: classification rules are read from the label words at ~90% depth (H-017 supported)",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -106,7 +106,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Operator 0.9 of full effect; classify needed single-token labels",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -117,7 +117,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Label identity transfers across models (~0.9 for one-token labels); the digested operator state does not (<=0.06). H-020 next",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -128,7 +128,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Models link the rule property to the entity mostly by association (76-86% even when the rule does not apply); bigger Qwen applies the rule more. H-018 pre-registered",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -139,7 +139,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "All 4 predictions met on 10 unseen worlds: confirmed on held-out",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -150,7 +150,7 @@
   "machine": "cloud",
   "pct": 85,
   "note": "Text: content, not source (H-022). Latent: generic maps lose the content (H-023), but maps fitted on same-format prompts carry it across families as well as the model's own state (H-025 confirmed). Next: complementary information / emergence design",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -161,7 +161,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-019 replicated on Pythia and OLMo: models become alike early in training (0.33 -> 0.90)",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -172,7 +172,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-021 confirmed: pleasantness is in every model; models agree with each other far beyond the human 3-D ratings",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -183,7 +183,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Not the map: digested operator state still does not cross models (<=0.08 vs 0.36-0.56 within). H-020 supported",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -194,7 +194,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-024 confirmed (labels cross models: 0.85); H-020 confirmed (digested operator: 0.06)",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -205,7 +205,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Dip at step 64: internal layers scramble inherited structure while the embedding is unchanged (Pythia and OLMo). \"Convergence built on a near-random embedding\" held in Pythia but failed in OLMo (H-026 refuted)",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -216,7 +216,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-027 confirmed on held-out classes (0.30-0.43 beyond low-level image statistics). Institutional concepts not yet tested",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -227,7 +227,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-028 confirmed: image-only 0.08 (objects 0.34), CLIP 0.21",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -238,7 +238,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Labels stitch early (0.79), not late; operator never, even at 25% depth -> depth control failed, map suspected",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -249,7 +249,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Coverage was the cause: map accuracy 0.67->0.95, stitching 0.02->0.50 (val)",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -260,7 +260,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Confirmed: mid-depth stitch 0.50, digested part 0.25; late stitch fails for all rules",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -271,7 +271,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Inconclusive: the transplant method itself failed its check (Qwen-Qwen 0.07); diagnosing why",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -282,7 +282,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Not the token: the patch TYPE. Replacing states transfers (0.26); adding a difference on top of the recipient's own reading doesn't (0.06)",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -293,7 +293,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Confirmed: crosses families at 0.11 (60% of within-Qwen), no same-family advantage",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -304,7 +304,7 @@
   "title": "Competition: B holds a rule, A's conflicting state is injected",
   "why": "Which positions decide, does a foreign state win less, does alignment predict takeover",
   "note": "Labels switch fully; operator takeover ~80% (B keeps about a fifth); fits a weak/misaligned signal, no sign of opposition yet",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -315,7 +315,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "No (0.04) even with map accuracy 0.95; mid depth 0.66",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -326,7 +326,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Matched strength: foreign states switch B; nothing pushes back (no opposition). Aligned part alone is just below threshold",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -337,7 +337,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Threshold: B's own direction at the same size switches it as fully; dose curve is a step. Foreign signal is weaker per unit size",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -348,7 +348,7 @@
   "machine": "mac",
   "pct": 100,
   "note": "Untestable with these scenes: trained vision = pixels at every level; H-032 dropped, redesign needed",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -359,7 +359,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Text relay about equals reading everything; structured record much weaker; summaries lose content at the sender",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -370,7 +370,7 @@
   "machine": "cloud",
   "pct": 100,
   "note": "All 4 recipients (val): shallow states pass the missing word across families as well as the receiver's own states (~0.4 of text); wrong word ~0.05; gone by mid depth. Pre-registered probe-position variant failed (map at probe positions); H-034 held-out test running",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -381,18 +381,18 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-033 confirmed on held-out pairs: vision\u2192LM relation kinds 0.84 vs 0.57-0.62 for pixels / random network; which object is where does not transfer",
-  "updated": "2026-12-13T18:45:00Z",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
   "step": "5 Integration",
   "title": "H-034: latent channel held-out test (test worlds)",
   "why": "Confirm the shallow cross-family latent channel on unseen worlds",
-  "state": "running",
+  "state": "done",
   "machine": "cloud",
-  "pct": 20,
-  "note": "Pre-registered; donors being extracted",
-  "updated": "2026-12-13T18:45:00Z",
+  "pct": 100,
+  "note": "Confirmed on held-out worlds: every donor ~0.37 of text, same as the receiver's own states; wrong word 0.04-0.11 (Qwen-3B 0.30: caveat); nothing from mid depth",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
@@ -401,20 +401,31 @@
   "why": "H-033 is geometric; this injects vision-mapped vectors into an LM and reads its verbal choice",
   "state": "running",
   "machine": "mac",
-  "pct": 5,
-  "note": "Pre-registered; smoke: the LM reads relations from its own injected mid-depth state (oracle 1.0)",
-  "updated": "2026-12-13T18:45:00Z",
+  "pct": 25,
+  "note": "Restarted 19:35 after fixing a memory leak in my scoring code (it had pushed the Mac into heavy swap; stopped with your OK). Now ~30 s per pair, memory flat",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  },
  {
   "step": "3 Rules (intervention)",
   "title": "Late-state diagnosis: does the map carry the rule-dependent difference?",
   "why": "Why the answer-forming state does not stitch across models even with an accurate map",
-  "state": "queued",
+  "state": "running",
   "machine": "cloud",
-  "pct": 0,
-  "note": "Linear, difference-fitted and non-linear (MLP) maps; starts after H-034",
-  "updated": "2026-12-13T18:45:00Z",
+  "pct": 5,
+  "note": "Started on the cloud 19:52",
+  "updated": "2026-12-13T19:56:00Z",
+  "eta_finish": "Wed 16 - Thu 17 Dec 2026"
+ },
+ {
+  "step": "3 Rules (intervention)",
+  "title": "H-036: competition on held-out items",
+  "why": "Confirm that 'resistance' is a threshold, not pushback, on unseen items",
+  "state": "done",
+  "machine": "cloud",
+  "pct": 100,
+  "note": "Confirmed: nothing pushes back; own conflicting signal of the same size flips the model more fully (0.03 vs 0.34); strength acts as a step",
+  "updated": "2026-12-13T19:56:00Z",
   "eta_finish": "Wed 16 - Thu 17 Dec 2026"
  }
 ]

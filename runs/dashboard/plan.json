@@ -76,8 +76,8 @@
   "question": "Is a failed takeover because the signal is weak, or because the model pushes back?",
   "could_show": "'Ineffective' vs 'actively opposed', with strength held equal",
   "level": "causal",
-  "status": "done (validation)",
-  "result": "No active opposition anywhere. Resistance is a threshold: B's own conflicting direction at the same size flips it as well; the foreign signal is weaker per unit size and partly misaligned."
+  "status": "done (confirmed on held-out items)",
+  "result": "H-036 confirmed: no active opposition anywhere; resistance is a switching threshold plus translation loss (own conflicting direction at the same size flips B more fully: 0.03 vs 0.34)."
  },
  {
   "order": 8,
@@ -96,8 +96,8 @@
   "question": "Can A's half be passed as internal states instead of words, and from which depth?",
   "could_show": "Whether latent integration matches text, and whether deep states are already too entangled with the reader's own context",
   "level": "functional, causal",
-  "status": "done (val); held-out test running",
-  "result": "Shallow states carry the missing word across families as well as the receiver's own (~0.4 of text), object-specific; nothing from mid depth. Pre-registered probe-position variant failed (map). H-034 held-out running."
+  "status": "done (confirmed on held-out)",
+  "result": "H-034 confirmed on test worlds: shallow states carry the missing word across families as well as the receiver's own (~0.37 of text), object-specific for 3 of 4 receivers; nothing from mid depth."
  },
  {
   "order": 10,
