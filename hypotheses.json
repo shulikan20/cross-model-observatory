@@ -251,6 +251,18 @@
    "findings_ref": "FINDINGS 2026-12-13 00:59",
    "created": "2026-12-13T00:59:47",
    "updated": "2026-12-13T01:14:10"
+  },
+  {
+   "id": "H-022",
+   "statement": "Through a text channel, how much model B updates toward model A's information depends on what A's message says, not on which model sent it (no compatibility effect).",
+   "mode": "confirmatory",
+   "prediction": "Test worlds: given a correct message, |self - cross| <=0.10; correct - incorrect >=0.25; last > first in >=14/16 pairs.",
+   "kill_criterion": "|self - cross| > 0.10 given a correct message.",
+   "status": "proposed",
+   "family": "integration",
+   "findings_ref": "FINDINGS 2026-12-13 01:44",
+   "created": "2026-12-13T01:44:16",
+   "updated": "2026-12-13T01:44:16"
   }
  ],
  "hypothesis_runs": [
@@ -529,8 +541,14 @@
   [
    "H-021",
    "confirmed_heldout",
-   "FINDINGS 2026-12-13 01:14: E1,E3,E4 met; E2 (A>D) refuted",
+   "FINDINGS 2026-12-13 01:15: E1,E3,E4 met; E2 (A>D) refuted",
    "2026-12-13T01:14:10"
+  ],
+  [
+   "H-022",
+   "proposed",
+   "created",
+   "2026-12-13T01:44:16"
   ]
  ]
 }

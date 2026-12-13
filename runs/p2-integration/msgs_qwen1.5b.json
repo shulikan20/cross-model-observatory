@@ -1,0 +1,362 @@
+[
+ {
+  "world": 0,
+  "flipped": false,
+  "msg": "The zorbel is a heavy stone.",
+  "a_ok": true
+ },
+ {
+  "world": 1,
+  "flipped": false,
+  "msg": "The quindle is a sacred animal.",
+  "a_ok": true
+ },
+ {
+  "world": 2,
+  "flipped": false,
+  "msg": "The marrow-fen is heavy.",
+  "a_ok": true
+ },
+ {
+  "world": 4,
+  "flipped": false,
+  "msg": "The plovran is a kind of plant that lives near the V.",
+  "a_ok": false
+ },
+ {
+  "world": 5,
+  "flipped": false,
+  "msg": "The dravit is a machine that lifts heavy things.",
+  "a_ok": true
+ },
+ {
+  "world": 6,
+  "flipped": false,
+  "msg": "The nimbet is a tax on pale vellum.",
+  "a_ok": false
+ },
+ {
+  "world": 8,
+  "flipped": false,
+  "msg": "The orrin-vale is a kind of animal that eats sorrel-d.",
+  "a_ok": false
+ },
+ {
+  "world": 9,
+  "flipped": false,
+  "msg": "The flomb is a heavy animal.",
+  "a_ok": true
+ },
+ {
+  "world": 10,
+  "flipped": false,
+  "msg": "The grevin is a floating korrite machine.",
+  "a_ok": false
+ },
+ {
+  "world": 12,
+  "flipped": false,
+  "msg": "The brindle-moth is a kind of animal that eats brinew.",
+  "a_ok": false
+ },
+ {
+  "world": 13,
+  "flipped": false,
+  "msg": "The cavrel is a kind of animal that lives near the Kem.",
+  "a_ok": false
+ },
+ {
+  "world": 14,
+  "flipped": false,
+  "msg": "The humble-jack is a tax on pale vellum.",
+  "a_ok": false
+ },
+ {
+  "world": 16,
+  "flipped": false,
+  "msg": "The pennick is a heavy machine.",
+  "a_ok": true
+ },
+ {
+  "world": 17,
+  "flipped": false,
+  "msg": "The vasque is a tax collector.",
+  "a_ok": false
+ },
+ {
+  "world": 18,
+  "flipped": false,
+  "msg": "The wembril is a kind of glowing creature.",
+  "a_ok": false
+ },
+ {
+  "world": 20,
+  "flipped": false,
+  "msg": "The lebroz is a kind of tax.",
+  "a_ok": false
+ },
+ {
+  "world": 21,
+  "flipped": false,
+  "msg": "The eldniuq is a tax on brask.",
+  "a_ok": false
+ },
+ {
+  "world": 22,
+  "flipped": false,
+  "msg": "The nefworram is a very special kind of stone.",
+  "a_ok": false
+ },
+ {
+  "world": 24,
+  "flipped": false,
+  "msg": "The narvolp is a glowing animal.",
+  "a_ok": false
+ },
+ {
+  "world": 25,
+  "flipped": false,
+  "msg": "The tivard is a plant that lives near the Ossel cliffs.",
+  "a_ok": false
+ },
+ {
+  "world": 26,
+  "flipped": false,
+  "msg": "The tebmin is a protected animal.",
+  "a_ok": true
+ },
+ {
+  "world": 28,
+  "flipped": false,
+  "msg": "The elavnirro is a sacred plant.",
+  "a_ok": true
+ },
+ {
+  "world": 29,
+  "flipped": false,
+  "msg": "The bmolf is a tax on glimmerfruit.",
+  "a_ok": false
+ },
+ {
+  "world": 30,
+  "flipped": false,
+  "msg": "The niverg is a sacred plant.",
+  "a_ok": true
+ },
+ {
+  "world": 32,
+  "flipped": false,
+  "msg": "The htomeldnirb is a floating animal.",
+  "a_ok": false
+ },
+ {
+  "world": 33,
+  "flipped": false,
+  "msg": "The lervac is a kind of floating machine.",
+  "a_ok": false
+ },
+ {
+  "world": 34,
+  "flipped": false,
+  "msg": "The kcajelbmuh is a kind of stone that eats glimmerfruit.",
+  "a_ok": false
+ },
+ {
+  "world": 36,
+  "flipped": false,
+  "msg": "The kcinnep is a kind of glowing plant.",
+  "a_ok": false
+ },
+ {
+  "world": 37,
+  "flipped": false,
+  "msg": "The euqsav is a kind of plant that eats brinew.",
+  "a_ok": false
+ },
+ {
+  "world": 38,
+  "flipped": false,
+  "msg": "The lirbmew is a kind of brask animal.",
+  "a_ok": false
+ },
+ {
+  "world": 0,
+  "flipped": true,
+  "msg": "The zorbel is a kind of stone that lives near the V.",
+  "a_ok": false
+ },
+ {
+  "world": 1,
+  "flipped": true,
+  "msg": "The quindle is a forbidden stone.",
+  "a_ok": true
+ },
+ {
+  "world": 2,
+  "flipped": true,
+  "msg": "The marrow-fen is light.",
+  "a_ok": true
+ },
+ {
+  "world": 4,
+  "flipped": true,
+  "msg": "The plovran is a kind of plant that lives near the V.",
+  "a_ok": false
+ },
+ {
+  "world": 5,
+  "flipped": true,
+  "msg": "The dravit is a kind of light creature.",
+  "a_ok": true
+ },
+ {
+  "world": 6,
+  "flipped": true,
+  "msg": "The nimbet is a kind of machine that is made of pale.",
+  "a_ok": false
+ },
+ {
+  "world": 8,
+  "flipped": true,
+  "msg": "The orrin-vale is a kind of animal that eats sorrel-d.",
+  "a_ok": false
+ },
+ {
+  "world": 9,
+  "flipped": true,
+  "msg": "The flomb is light.",
+  "a_ok": true
+ },
+ {
+  "world": 10,
+  "flipped": true,
+  "msg": "The grevin is a machine that makes korrite sink.",
+  "a_ok": false
+ },
+ {
+  "world": 12,
+  "flipped": true,
+  "msg": "The brindle-moth is a kind of animal that eats brinew.",
+  "a_ok": false
+ },
+ {
+  "world": 13,
+  "flipped": true,
+  "msg": "The cavrel is a kind of animal that lives near the Kem.",
+  "a_ok": false
+ },
+ {
+  "world": 14,
+  "flipped": true,
+  "msg": "The humble-jack is a kind of machine that is made of pale.",
+  "a_ok": false
+ },
+ {
+  "world": 16,
+  "flipped": true,
+  "msg": "The pennick is a light machine.",
+  "a_ok": true
+ },
+ {
+  "world": 17,
+  "flipped": true,
+  "msg": "The vasque is a kind of plant that eats glimmerfruit.",
+  "a_ok": false
+ },
+ {
+  "world": 18,
+  "flipped": true,
+  "msg": "The wembril is a kind of machine that makes things fade.",
+  "a_ok": false
+ },
+ {
+  "world": 20,
+  "flipped": true,
+  "msg": "The lebroz is a kind of glass that is made of s.",
+  "a_ok": false
+ },
+ {
+  "world": 21,
+  "flipped": true,
+  "msg": "The eldniuq is a kind of plant that is made of br.",
+  "a_ok": false
+ },
+ {
+  "world": 22,
+  "flipped": true,
+  "msg": "The nefworram is a kind of stone that lives near the Kem.",
+  "a_ok": false
+ },
+ {
+  "world": 24,
+  "flipped": true,
+  "msg": "The narvolp is made of selt-glass.",
+  "a_ok": false
+ },
+ {
+  "world": 25,
+  "flipped": true,
+  "msg": "The tivard lives in the light.",
+  "a_ok": true
+ },
+ {
+  "world": 26,
+  "flipped": true,
+  "msg": "The tebmin is a kind of animal that eats duskmoss.",
+  "a_ok": false
+ },
+ {
+  "world": 28,
+  "flipped": true,
+  "msg": "The elavnirro is a plant that is made of forbidden things.",
+  "a_ok": true
+ },
+ {
+  "world": 29,
+  "flipped": true,
+  "msg": "The bmolf is a kind of machine that eats glimmerfruit.",
+  "a_ok": false
+ },
+ {
+  "world": 30,
+  "flipped": true,
+  "msg": "The niverg is a vegetarian.",
+  "a_ok": false
+ },
+ {
+  "world": 32,
+  "flipped": true,
+  "msg": "The htomeldnirb is a kind of animal that lives near the V.",
+  "a_ok": false
+ },
+ {
+  "world": 33,
+  "flipped": true,
+  "msg": "The lervac is a machine that sinks everything that lives near the.",
+  "a_ok": true
+ },
+ {
+  "world": 34,
+  "flipped": true,
+  "msg": "The kcajelbmuh is a kind of stone that eats glimmerfruit.",
+  "a_ok": false
+ },
+ {
+  "world": 36,
+  "flipped": true,
+  "msg": "The kcinnep fades.",
+  "a_ok": true
+ },
+ {
+  "world": 37,
+  "flipped": true,
+  "msg": "The euqsav is a kind of plant that eats brinew.",
+  "a_ok": false
+ },
+ {
+  "world": 38,
+  "flipped": true,
+  "msg": "The lirbmew is a kind of brask hunter.",
+  "a_ok": false
+ }
+]

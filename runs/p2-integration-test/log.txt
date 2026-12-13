@@ -1,0 +1,1 @@
+01:48:36 [integ] 20 (wP, wQ) pairs

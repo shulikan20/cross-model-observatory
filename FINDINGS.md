@@ -1197,3 +1197,41 @@ The three middle columns are probe test Spearman.
   - A difference > 0.1 would support the compatibility view.
 - **I4 (confident consensus).** E(agree) > 1 in all pairs: an agreeing message makes B more confident than its own evidence alone.
 - **Interpretation boundary:** this setup cannot produce "emergence" by the brief's criteria, because the simple concatenation (own_P) already solves the task. It measures competition, persistence and loss only.
+
+## 2026-12-13 01:44 UTC — Step 5 integration (text channel) OBSERVATION (exploratory; train+val worlds) scored against the 01:16 expectations; pre-registration of H-022 on test worlds
+Run `runs/p2-integration/` (cloud, 01:18–01:43). 60 (wP, wQ) twin directions per B, kept if B's own gap own_P − own_Q is > 1 nat (60/60 kept).
+
+**A's messages.**
+- The message states A's property ("The zorbel is heavy.") in 78% of cases for qwen3b, but only 30% (qwen1.5b), 43% (smollm1.7b) and 38% (olmo1b) for the others.
+- The other messages restate the entity's class or relation ("The grevin is a kind of boat.", "… eats sorrel-d.", where the 10-token cap truncated the text).
+- Observation: the smaller models' summaries mostly leave out the rule-derived property, which fits H-018 (weak rule application).
+
+**B's update.** Shown as E − E_sham; E_sham is +0.05 to +0.11.
+- A's message last: 0.14–0.51 across the 16 pairs. The A = qwen3b column is highest for every B.
+- Message first: on average 0.10 lower.
+- A's rule sentence (oracle): 0.39–0.54.
+- Agreeing message: E = 0.97–1.16.
+
+**Conditional on message content** (the decisive cut):
+
+| A's message | same model | same family | cross-family |
+|---|---|---|---|
+| states A's property | 0.43 (n = 114) | 0.47 (n = 65) | 0.46 (n = 277) |
+| doesn't | 0.06 (n = 126) | 0.09 (n = 55) | 0.06 (n = 323) |
+
+**Scoring:**
+- **I1 met:** last > first in 16/16 pairs.
+- **I2 met:** B keeps much of its own view. Even a correct message moves it about 0.45 of the way.
+- **I3:** there is no compatibility effect. Self 0.24, family 0.30, cross 0.25. The family edge comes from qwen3b's more accurate messages and vanishes when conditioned on content. This is as I expected, and against the "compatible structures spread" prediction, *for a text channel*.
+- **I4 mostly met:** agreement raises confidence above B's own evidence in 12/16 pairs; for qwen3b as B it stays at ≈ 1.0.
+
+**Interpretation.**
+- Through text, what spreads is *content*. Who sent it doesn't matter.
+- The information lost in integration is lost at A's summarising step, not at B.
+- The compatibility question needs a latent channel, where the source's geometry could matter. That is a planned follow-up.
+
+**Pre-registration, H-022 (confirmatory; the 10 test worlds, never used; run once; same 4 models; config `configs/p2_integration_test.yaml`).**
+- **P1.** Conditional on a correct message, |mean(self) − mean(cross)| ≤ 0.10, where the value is E(relay) − E(sham).
+- **P2.** Mean(correct) − mean(not correct) ≥ 0.25, pooled over all pairs.
+- **P3.** Last > first in ≥ 14/16 pairs.
+- **Kill:** P1 fails, i.e. the source model matters beyond message content.

@@ -1,0 +1,362 @@
+[
+ {
+  "world": 0,
+  "flipped": false,
+  "msg": "The zorbel is heavy.",
+  "a_ok": true
+ },
+ {
+  "world": 1,
+  "flipped": false,
+  "msg": "The quindle is sacred.",
+  "a_ok": true
+ },
+ {
+  "world": 2,
+  "flipped": false,
+  "msg": "The marrow-fen is heavy.",
+  "a_ok": true
+ },
+ {
+  "world": 4,
+  "flipped": false,
+  "msg": "The plovran is protected.",
+  "a_ok": true
+ },
+ {
+  "world": 5,
+  "flipped": false,
+  "msg": "The dravit is heavy.",
+  "a_ok": true
+ },
+ {
+  "world": 6,
+  "flipped": false,
+  "msg": "The nimbet is a tax collector.",
+  "a_ok": false
+ },
+ {
+  "world": 8,
+  "flipped": false,
+  "msg": "The orrin-vale is protected.",
+  "a_ok": true
+ },
+ {
+  "world": 9,
+  "flipped": false,
+  "msg": "The flomb is heavy.",
+  "a_ok": true
+ },
+ {
+  "world": 10,
+  "flipped": false,
+  "msg": "The grevin is a floating machine.",
+  "a_ok": false
+ },
+ {
+  "world": 12,
+  "flipped": false,
+  "msg": "The brindle-moth is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 13,
+  "flipped": false,
+  "msg": "The cavrel is a protected animal.",
+  "a_ok": true
+ },
+ {
+  "world": 14,
+  "flipped": false,
+  "msg": "The humble-jack is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 16,
+  "flipped": false,
+  "msg": "The pennick is heavy.",
+  "a_ok": true
+ },
+ {
+  "world": 17,
+  "flipped": false,
+  "msg": "The vasque is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 18,
+  "flipped": false,
+  "msg": "The wembril is a glowing machine.",
+  "a_ok": false
+ },
+ {
+  "world": 20,
+  "flipped": false,
+  "msg": "The lebroz is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 21,
+  "flipped": false,
+  "msg": "The eldniuq is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 22,
+  "flipped": false,
+  "msg": "The nefworram is a kind of stone that glows.",
+  "a_ok": true
+ },
+ {
+  "world": 24,
+  "flipped": false,
+  "msg": "The narvolp is a glowing animal.",
+  "a_ok": false
+ },
+ {
+  "world": 25,
+  "flipped": false,
+  "msg": "The tivard is heavy.",
+  "a_ok": true
+ },
+ {
+  "world": 26,
+  "flipped": false,
+  "msg": "The tebmin is protected.",
+  "a_ok": true
+ },
+ {
+  "world": 28,
+  "flipped": false,
+  "msg": "The elavnirro is sacred.",
+  "a_ok": true
+ },
+ {
+  "world": 29,
+  "flipped": false,
+  "msg": "The bmolf is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 30,
+  "flipped": false,
+  "msg": "The niverg is sacred.",
+  "a_ok": true
+ },
+ {
+  "world": 32,
+  "flipped": false,
+  "msg": "The htomeldnirb is a kind of fish.",
+  "a_ok": false
+ },
+ {
+  "world": 33,
+  "flipped": false,
+  "msg": "The lervac is a floating machine.",
+  "a_ok": false
+ },
+ {
+  "world": 34,
+  "flipped": false,
+  "msg": "The kcajelbmuh is protected.",
+  "a_ok": true
+ },
+ {
+  "world": 36,
+  "flipped": false,
+  "msg": "The kcinnep is a glowing plant.",
+  "a_ok": false
+ },
+ {
+  "world": 37,
+  "flipped": false,
+  "msg": "The euqsav is taxed.",
+  "a_ok": true
+ },
+ {
+  "world": 38,
+  "flipped": false,
+  "msg": "The lirbmew is protected.",
+  "a_ok": true
+ },
+ {
+  "world": 0,
+  "flipped": true,
+  "msg": "The zorbel is light.",
+  "a_ok": true
+ },
+ {
+  "world": 1,
+  "flipped": true,
+  "msg": "The quindle is forbidden.",
+  "a_ok": true
+ },
+ {
+  "world": 2,
+  "flipped": true,
+  "msg": "The marrow-fen is light.",
+  "a_ok": true
+ },
+ {
+  "world": 4,
+  "flipped": true,
+  "msg": "The plovran is hunted.",
+  "a_ok": true
+ },
+ {
+  "world": 5,
+  "flipped": true,
+  "msg": "The dravit is light.",
+  "a_ok": true
+ },
+ {
+  "world": 6,
+  "flipped": true,
+  "msg": "The nimbet is a machine that is exempt.",
+  "a_ok": true
+ },
+ {
+  "world": 8,
+  "flipped": true,
+  "msg": "The orrin-vale is hunted.",
+  "a_ok": true
+ },
+ {
+  "world": 9,
+  "flipped": true,
+  "msg": "The flomb is light.",
+  "a_ok": true
+ },
+ {
+  "world": 10,
+  "flipped": true,
+  "msg": "The grevin is a floating machine.",
+  "a_ok": false
+ },
+ {
+  "world": 12,
+  "flipped": true,
+  "msg": "The brindle-moth is exempt.",
+  "a_ok": true
+ },
+ {
+  "world": 13,
+  "flipped": true,
+  "msg": "The cavrel is hunted.",
+  "a_ok": true
+ },
+ {
+  "world": 14,
+  "flipped": true,
+  "msg": "The humble-jack is exempt.",
+  "a_ok": true
+ },
+ {
+  "world": 16,
+  "flipped": true,
+  "msg": "The pennick is light.",
+  "a_ok": true
+ },
+ {
+  "world": 17,
+  "flipped": true,
+  "msg": "The vasque is exempt.",
+  "a_ok": true
+ },
+ {
+  "world": 18,
+  "flipped": true,
+  "msg": "The wembril is a machine that makes things fade.",
+  "a_ok": false
+ },
+ {
+  "world": 20,
+  "flipped": true,
+  "msg": "The lebroz is exempt.",
+  "a_ok": true
+ },
+ {
+  "world": 21,
+  "flipped": true,
+  "msg": "The eldniuq is exempt.",
+  "a_ok": true
+ },
+ {
+  "world": 22,
+  "flipped": true,
+  "msg": "The nefworram is a kind of stone that fades.",
+  "a_ok": true
+ },
+ {
+  "world": 24,
+  "flipped": true,
+  "msg": "The narvolp is a glass animal.",
+  "a_ok": false
+ },
+ {
+  "world": 25,
+  "flipped": true,
+  "msg": "The tivard is a light plant.",
+  "a_ok": true
+ },
+ {
+  "world": 26,
+  "flipped": true,
+  "msg": "The tebmin is hunted.",
+  "a_ok": true
+ },
+ {
+  "world": 28,
+  "flipped": true,
+  "msg": "The elavnirro is forbidden.",
+  "a_ok": true
+ },
+ {
+  "world": 29,
+  "flipped": true,
+  "msg": "The bmolf is a glimmerfruit-eating machine.",
+  "a_ok": false
+ },
+ {
+  "world": 30,
+  "flipped": true,
+  "msg": "The niverg is forbidden.",
+  "a_ok": true
+ },
+ {
+  "world": 32,
+  "flipped": true,
+  "msg": "The htomeldnirb is a kind of animal that lives near the V.",
+  "a_ok": false
+ },
+ {
+  "world": 33,
+  "flipped": true,
+  "msg": "The lervac is a machine that sinks.",
+  "a_ok": true
+ },
+ {
+  "world": 34,
+  "flipped": true,
+  "msg": "The kcajelbmuh is hunted.",
+  "a_ok": true
+ },
+ {
+  "world": 36,
+  "flipped": true,
+  "msg": "The kcinnep is a kind of paper.",
+  "a_ok": false
+ },
+ {
+  "world": 37,
+  "flipped": true,
+  "msg": "The euqsav is exempt.",
+  "a_ok": true
+ },
+ {
+  "world": 38,
+  "flipped": true,
+  "msg": "The lirbmew is hunted.",
+  "a_ok": true
+ }
+]

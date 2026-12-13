@@ -61,3 +61,6 @@ H-020:
 H-021:
   plain: Do models 'know' how pleasant, how exciting and how powerful a word feels, the way people rate it? And do different models organise such words alike?
   evidence: 'Confirmed on held-out words: every trained model carries how pleasant a word is (probe 0.69-0.77; random ~0), dominance too, arousal weakest (my predicted order failed there). But models agree with each other about these words far more (0.74-0.85) than the 3-D human affect space explains (0.13).'
+H-022:
+  plain: When one model tells another something in words, what matters is what the message says - not whether it came from the same model, the same family or a different one.
+  evidence: 'Exploratory (30 worlds, 16 model pairs): with a message that states the fact, B moves ~0.45 of the way whatever the source; without it, ~0.06. The ''better'' source (Qwen-3B) only wrote correct messages more often. Pre-registered test on unseen worlds queued.'
