@@ -1,0 +1,48 @@
+05:08:29 [extract] qwen0.5b 64/120  recall so far 0.047  3s
+05:08:30 [extract] qwen0.5b: recall 0.050, max|h| 189, 3s
+05:08:40 [extract] qwen1.5b 64/120  recall so far 0.000  9s
+05:08:42 [extract] qwen1.5b: recall 0.000, max|h| 185, 11s
+05:08:52 [extract] qwen3b 64/120  recall so far 1.000  9s
+05:08:55 [extract] qwen3b: recall 1.000, max|h| 286, 12s
+05:09:38 [extract] smollm360m 64/120  recall so far 0.938  22s
+05:09:38 [extract] smollm360m: recall 0.967, max|h| 1104, 23s
+05:09:48 [extract] smollm1.7b 64/120  recall so far 1.000  9s
+05:09:49 [extract] smollm1.7b: recall 1.000, max|h| 1224, 10s
+05:09:55 [extract] olmo1b 64/120  recall so far 1.000  1s
+05:09:57 [extract] olmo1b: recall 1.000, max|h| 72, 3s
+05:10:30 [extract] pythia410m 64/120  recall so far 0.891  1s
+05:10:31 [extract] pythia410m: recall 0.917, max|h| 44, 1s
+05:10:40 [extract] pythia1.4b 64/120  recall so far 0.969  1s
+05:10:41 [extract] pythia1.4b: recall 0.975, max|h| 164, 3s
+05:11:02 [extract] rand:qwen1.5b 64/120  recall so far 0.000  1s
+05:11:04 [extract] rand:qwen1.5b: recall 0.000, max|h| 22, 3s
+05:11:10 [extract] rand:pythia410m 64/120  recall so far 0.016  0s
+05:11:10 [extract] rand:pythia410m: recall 0.033, max|h| 13, 1s
+05:11:50 {
+ "trained": {
+  "nature": 0.7386309523809521,
+  "convention": 0.6964880952380952,
+  "diff": 0.042142857142856927,
+  "ci": [
+   -0.001684523809523727,
+   0.08172619047619034
+  ],
+  "ols_coef": 0.052113977701798514,
+  "ols_p": 0.0004940481974864486,
+  "zipf_coef": 0.03612724840196227,
+  "per_cat": "{('convention', 'civic'): 0.705, ('convention', 'finance'): 0.694, ('convention', 'game'): 0.641, ('convention', 'institution'): 0.694, ('convention', 'legal'): 0.678, ('convention', 'role'): 0.766, ('nature', 'animal'): 0.778, ('nature', 'body'): 0.778, ('nature', 'landform'): 0.736, ('nature', 'plant'): 0.675, ('nature', 'substance'): 0.738, ('nature', 'weather'): 0.727}"
+ },
+ "random": {
+  "nature": 0.08333333333333331,
+  "convention": 0.07666666666666666,
+  "diff": 0.006666666666666654,
+  "ci": [
+   -0.021666666666666667,
+   0.03666666666666665
+  ],
+  "ols_coef": 0.007654219783684895,
+  "ols_p": 0.6238035731964356,
+  "zipf_coef": 0.0035780910036893356,
+  "per_cat": "{('convention', 'civic'): 0.08, ('convention', 'finance'): 0.12, ('convention', 'game'): 0.09, ('convention', 'institution'): 0.05, ('convention', 'legal'): 0.08, ('convention', 'role'): 0.04, ('nature', 'animal'): 0.13, ('nature', 'body'): 0.08, ('nature', 'landform'): 0.08, ('nature', 'plant'): 0.09, ('nature', 'substance'): 0.07, ('nature', 'weather'): 0.05}"
+ }
+}
