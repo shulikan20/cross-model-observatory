@@ -15,3 +15,47 @@
 20:02:30 [g4] qwen1.5b pair cat|cactus done
 20:09:48 [g4] qwen1.5b pair cat|pencil done
 20:18:59 [g4] qwen1.5b pair cup|bread done
+20:35:58 [g4] qwen1.5b oracle fit f=0.25 (layer 7): {'all': 0.5705357142857143, 'cross': 0.5677083333333334, 'antonym': 0.5875, 'contact': 0.6375}
+20:36:41 [g4] qwen1.5b oracle fit f=0.5 (layer 14): {'all': 0.8946428571428572, 'cross': 0.9322916666666666, 'antonym': 0.66875, 'contact': 0.8625}
+20:37:24 [g4] qwen1.5b oracle fit f=0.75 (layer 21): {'all': 0.7767857142857143, 'cross': 0.7791666666666667, 'antonym': 0.7625, 'contact': 0.8625}
+20:38:05 [g4] qwen1.5b pair backpack|cup done
+20:38:30 [g4] qwen1.5b pair backpack|fish done
+20:38:55 [g4] qwen1.5b pair backpack|leaf done
+20:39:20 [g4] qwen1.5b pair bread|cup done
+20:39:46 [g4] qwen1.5b pair bread|fish done
+20:40:11 [g4] qwen1.5b pair bread|gift done
+20:40:37 [g4] qwen1.5b pair bread|mushroom done
+20:41:02 [g4] qwen1.5b pair bread|scissors done
+20:41:30 [g4] qwen1.5b pair cactus|bread done
+20:41:57 [g4] qwen1.5b pair cactus|fish done
+20:42:25 [g4] qwen1.5b pair cactus|leaf done
+20:42:53 [g4] qwen1.5b pair cat|cactus done
+20:43:18 [g4] qwen1.5b pair cat|pencil done
+20:43:44 [g4] qwen1.5b pair cup|bread done
+20:44:11 [g4] qwen1.5b pair cup|cactus done
+20:44:37 [g4] qwen1.5b pair cup|cat done
+20:45:02 [g4] qwen1.5b pair cup|fish done
+20:45:27 [g4] qwen1.5b pair cup|gift done
+20:45:52 [g4] qwen1.5b pair cup|pencil done
+20:46:17 [g4] qwen1.5b pair fish|leaf done
+20:46:43 [g4] qwen1.5b pair frog|gift done
+20:47:08 [g4] qwen1.5b pair frog|pencil done
+20:47:33 [g4] qwen1.5b pair frog|scissors done
+20:47:58 [g4] qwen1.5b pair gift|backpack done
+20:48:23 [g4] qwen1.5b pair gift|fish done
+20:48:49 [g4] qwen1.5b pair gift|scissors done
+20:49:14 [g4] qwen1.5b pair leaf|frog done
+20:49:39 [g4] qwen1.5b pair leaf|gift done
+20:50:05 [g4] qwen1.5b pair leaf|mushroom done
+20:50:30 [g4] qwen1.5b pair leaf|pencil done
+20:50:56 [g4] qwen1.5b pair pencil|backpack done
+20:51:21 [g4] qwen1.5b pair pencil|frog done
+20:51:47 [g4] qwen1.5b pair pencil|gift done
+20:52:12 [g4] qwen1.5b pair pencil|scissors done
+20:52:40 [g4] qwen1.5b pair scissors|cactus done
+20:53:05 [g4] qwen1.5b pair scissors|fish done
+20:53:31 [g4] qwen1.5b pair scissors|frog done
+20:53:56 [g4] qwen1.5b pair scissors|gift done
+20:54:22 [g4] qwen1.5b pair scissors|mushroom done
+20:54:47 [g4] qwen1.5b pair scissors|pencil done
+20:54:47 [g4] qwen1.5b done: oracle 0.93 text 1.00 dinov2s|mean@1 0.79 vit-sup|mean@1 0.76 clip-vis|mean@1 0.80 vit-rand|mean@1 0.62 pixels-rgb@1 0.57 randdir@1 0.55
