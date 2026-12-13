@@ -2327,3 +2327,40 @@ Scored by `experiments/p2_compete_v2_score.py runs/p2-compete-test` (unchanged).
 - **T4:** rep_conf 0.16 / 0.24 ≤ 0.35 → **met**.
 - **H-036: confirmed on held-out items** (same 3 rules and same 3 Qwen models; not new rules, not replicated). Every number is within ~0.05 of val.
 - **Plain words:** when another model's conflicting version of an invented operator is written into a model, the model never pushes back toward its own rule. It switches once the signal is strong enough, and the switch is a step. A foreign state does less than the model's own conflicting signal of the same size, which reads as signal lost in translation, not resistance. "Resistance" in this setup = a threshold plus translation loss.
+
+## 2026-12-13 20:25 UTC — Late-state diagnosis OBSERVATION (investigative, val twins), scored against the D1–D5 readings
+`runs/p2-late-diag/rows.json`: 216 rows per depth (6 ordered Qwen pairs × 36 operator val twins). Medians (IQR).
+
+| depth | sfid ridge (query pos.) | **dfid ridge** | dfid mlp | **dfid diff_out** | dfid diff_in | dfid selfmean | dfid rand |
+|---|---|---|---|---|---|---|---|
+| f 0.5 | 0.96 | **0.09** (0.07–0.10) | — | **0.42** (0.22–0.47) | 0.96 | 0.93 | 0.00 |
+| f 0.75 | 0.94 | **0.17** (0.13–0.22) | 0.23 (0.15–0.28) | **0.63** (0.35–0.69) | 0.97 | 0.94 | 0.00 |
+
+- **D1 not met:** the whole-state ridge map carries little of the rule-dependent difference at *either* depth, less at mid depth (0.09) than late (0.17). Yet stitching worked at mid depth (after-positions 0.28) and failed late (0.04).
+  - "The map misses the difference" therefore does **not** explain the depth contrast. The 15:10 caveat (query-position fidelity) is now measured: sfid 0.94–0.96.
+- **D2 not met:** the non-linear map adds little (0.23 vs 0.17).
+- **D3 met:** a linear map fit on the twin differences of *other* rules carries the late difference at 0.63 (0.42 at mid depth). Pre-registered consequence: a patching test with this map.
+- D4 and D5 not met.
+- **dfid selfmean 0.93–0.94 and diff_in 0.96:** within a model, the rule difference at the query positions is almost one fixed direction per rule.
+- **Reading (Hypothesis):**
+  - The rule-dependent part of the late state is low-dimensional and stereotyped. It is largely shared in direction across rules (diff_out 0.63), and maps across models once a map is fit on it.
+  - A whole-state map, dominated by high-variance non-rule directions, mostly misses it at both depths.
+  - Mid-depth stitching may still work because downstream layers amplify a small aligned component (cf. the threshold behaviour in H-036), while at 75% depth too few layers remain.
+- **Next (investigative, val):** patch B's flipped-prompt query states by adding the mapped difference (diff_out, also ridge) and by replacing with B_flip + mapped difference.
+  - Controls: B's own dB (ceiling), a norm-matched random direction, sham, and α dose.
+
+## 2026-12-13 20:26 UTC — Expectations: late-state patching with the difference map (investigative, val)
+- **Run:** `experiments/p2_late_patch.py`, `configs/p2_late_patch.yaml`. Qwen 0.5B/1.5B/3B, A ≠ B, operator val twins (gap ≥ 1 nat), f 0.5 and 0.75.
+- **Patch:** B's flipped-prompt query states := B_flip + α·delta, α ∈ {1, 2}. E = 1 means B answers as under the clean rule.
+- **delta per condition:**
+  - own: B's own difference (ceiling);
+  - diff_out: A's difference mapped by the other-rules difference map;
+  - ridge: the whole-state map's difference;
+  - other: A's difference from a twin of a *different* operator rule, same map;
+  - rand: a norm-matched random direction.
+- **Readings fixed in advance (medians, f 0.75):**
+  - **LP0 (manipulation):** own|1 ≥ 0.8. Otherwise the query positions don't carry the rule at that depth and the rest is uninterpretable.
+  - **LP1 (late state shared once mapped on the right data):** diff_out at its better α ≥ 0.30 and ≥ rand + 0.25.
+  - **LP2:** ridge|1 ≤ 0.10, i.e. the earlier late null reproduced in additive form.
+  - **LP3 (rule-specific vs generic):** other ≤ diff_out − 0.2 → the mapped difference is rule-specific. |other − diff_out| ≤ 0.1 → a generic "flip the answer" direction (fact-like, not rule transfer).
+- **Same readings at f 0.5** for comparison with the mid-depth stitch.

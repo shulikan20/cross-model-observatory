@@ -1,0 +1,59 @@
+19:52:53 [late] val twins 36, train twins 240, corpus 2574
+19:54:05 [late] states qwen0.5b 75s
+19:56:35 [late] states qwen1.5b 150s
+20:01:18 [late] states qwen3b 283s
+20:01:32 [late] f=0.5 qwen1.5b->qwen0.5b operator/plus2 14s
+20:01:37 [late] f=0.5 qwen1.5b->qwen0.5b operator/plusk 6s
+20:01:42 [late] f=0.5 qwen1.5b->qwen0.5b operator/times1 5s
+20:01:52 [late] f=0.5 qwen3b->qwen0.5b operator/plus2 10s
+20:02:05 [late] f=0.5 qwen3b->qwen0.5b operator/plusk 13s
+20:02:14 [late] f=0.5 qwen3b->qwen0.5b operator/times1 9s
+20:02:18 [late] f=0.5 qwen0.5b->qwen1.5b operator/plus2 4s
+20:02:22 [late] f=0.5 qwen0.5b->qwen1.5b operator/plusk 5s
+20:02:27 [late] f=0.5 qwen0.5b->qwen1.5b operator/times1 4s
+20:02:40 [late] f=0.5 qwen3b->qwen1.5b operator/plus2 14s
+20:02:52 [late] f=0.5 qwen3b->qwen1.5b operator/plusk 11s
+20:03:02 [late] f=0.5 qwen3b->qwen1.5b operator/times1 11s
+20:03:09 [late] f=0.5 qwen0.5b->qwen3b operator/plus2 7s
+20:03:14 [late] f=0.5 qwen0.5b->qwen3b operator/plusk 5s
+20:03:20 [late] f=0.5 qwen0.5b->qwen3b operator/times1 5s
+20:03:30 [late] f=0.5 qwen1.5b->qwen3b operator/plus2 10s
+20:03:39 [late] f=0.5 qwen1.5b->qwen3b operator/plusk 9s
+20:03:48 [late] f=0.5 qwen1.5b->qwen3b operator/times1 9s
+20:04:42     mlp val mse 0.040
+20:04:43 [late] f=0.75 qwen1.5b->qwen0.5b operator/plus2 55s
+20:05:35     mlp val mse 0.040
+20:05:36 [late] f=0.75 qwen1.5b->qwen0.5b operator/plusk 53s
+20:06:27     mlp val mse 0.040
+20:06:29 [late] f=0.75 qwen1.5b->qwen0.5b operator/times1 53s
+20:07:36     mlp val mse 0.043
+20:07:39 [late] f=0.75 qwen3b->qwen0.5b operator/plus2 69s
+20:08:45     mlp val mse 0.042
+20:08:47 [late] f=0.75 qwen3b->qwen0.5b operator/plusk 68s
+20:09:53     mlp val mse 0.042
+20:09:55 [late] f=0.75 qwen3b->qwen0.5b operator/times1 68s
+20:10:47     mlp val mse 0.039
+20:10:48 [late] f=0.75 qwen0.5b->qwen1.5b operator/plus2 52s
+20:11:40     mlp val mse 0.039
+20:11:41 [late] f=0.75 qwen0.5b->qwen1.5b operator/plusk 53s
+20:12:32     mlp val mse 0.039
+20:12:33 [late] f=0.75 qwen0.5b->qwen1.5b operator/times1 52s
+20:13:59     mlp val mse 0.033
+20:14:02 [late] f=0.75 qwen3b->qwen1.5b operator/plus2 89s
+20:15:26     mlp val mse 0.033
+20:15:28 [late] f=0.75 qwen3b->qwen1.5b operator/plusk 86s
+20:16:55     mlp val mse 0.033
+20:16:57 [late] f=0.75 qwen3b->qwen1.5b operator/times1 89s
+20:18:03     mlp val mse 0.047
+20:18:04 [late] f=0.75 qwen0.5b->qwen3b operator/plus2 67s
+20:19:12     mlp val mse 0.047
+20:19:12 [late] f=0.75 qwen0.5b->qwen3b operator/plusk 69s
+20:20:20     mlp val mse 0.047
+20:20:22 [late] f=0.75 qwen0.5b->qwen3b operator/times1 69s
+20:21:58     mlp val mse 0.040
+20:22:00 [late] f=0.75 qwen1.5b->qwen3b operator/plus2 98s
+20:23:24     mlp val mse 0.040
+20:23:26 [late] f=0.75 qwen1.5b->qwen3b operator/plusk 87s
+20:24:51     mlp val mse 0.040
+20:24:54 [late] f=0.75 qwen1.5b->qwen3b operator/times1 87s
+20:24:54 [late] done
