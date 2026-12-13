@@ -318,11 +318,11 @@
    "mode": "confirmatory",
    "prediction": "40 held-out CIFAR classes, CLS, LM depth 0.5: partial RSA (vs random ViT) >= 0.25 in all 10 cells; perm p<0.01; random LM |RSA|<0.1; natural>artifact in >=8/10",
    "kill_criterion": "partial RSA < 0.1 in >= 5 of 10 cells",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "G",
    "findings_ref": "FINDINGS 2026-12-13 05:58",
    "created": "2026-12-13T05:58:19",
-   "updated": "2026-12-13T05:58:19"
+   "updated": "2026-12-13T06:04:23"
   }
  ],
  "hypothesis_runs": [
@@ -745,6 +745,12 @@
    "running",
    "created",
    "2026-12-13T05:58:19"
+  ],
+  [
+   "H-027",
+   "confirmed_heldout",
+   "40 held-out classes: partial RSA (vs random ViT) 0.30-0.43 in 10/10 cells, p=0.001, random LM <=0.045; T4 8/10 but artifact sub-RDM unreliable (random LM 0.28-0.38) (FINDINGS 2026-12-13 06:04)",
+   "2026-12-13T06:04:23"
   ]
  ]
 }

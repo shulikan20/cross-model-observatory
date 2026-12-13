@@ -14,3 +14,4 @@
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3749.32it/s]
 05:47:25 [stitch] B=qwen1.5b 0/96
 05:55:51 [stitch] B=qwen1.5b 20/96
+06:03:23 [stitch] B=qwen1.5b 80/96

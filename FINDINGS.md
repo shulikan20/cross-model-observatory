@@ -1546,3 +1546,21 @@ Script `experiments/p2_vision.py`, classes and split in `lab/data/vision.py` (D-
 - **T4 (secondary).** Natural sub-RSA > artifact sub-RSA in ≥ 8 of the 10 cells.
 - **Kill:** partial RSA < 0.1 in ≥ 5 of the 10 cells.
 - CLIP is reported, with no prediction.
+
+## 2026-12-13 06:04 UTC — Result: H-027 confirmed on held-out classes (40 test classes, run once)
+`runs/p2-vision/results_test.json`. CLS token, LM depth 0.5. 28 natural and 12 artifact classes.
+
+| vision | qwen0.5b | qwen1.5b | qwen3b | smollm1.7b | olmo1b | rand LM |
+|---|---|---|---|---|---|---|
+| dinov2s RSA / partial | 0.39 / 0.33 | 0.37 / 0.30 | 0.38 / 0.32 | 0.38 / 0.30 | 0.38 / 0.30 | 0.05 / 0.03 |
+| vit-sup RSA / partial | 0.48 / 0.43 | 0.43 / 0.36 | 0.43 / 0.37 | 0.43 / 0.34 | 0.45 / 0.37 | 0.02 / 0.00 |
+| clip-vis RSA / partial | 0.51 / 0.45 | 0.45 / 0.39 | 0.46 / 0.40 | 0.46 / 0.37 | 0.48 / 0.39 | 0.04 / 0.02 |
+| vit-rand RSA | 0.26 | 0.26 | 0.26 | 0.32 | 0.32 | 0.04 |
+
+- **T1 met**: partial ≥ 0.25 in 10/10 cells (0.30–0.43).
+- **T2 met**: p = 0.001 in 10/10.
+- **T3 met**: random LM |RSA| ≤ 0.045.
+- **T4 met**: natural > artifact in 8/10. Kill not hit (0 cells < 0.1).
+- **H-027 → confirmed on held-out** (classes); not independently replicated (same image set, same models).
+- **Caveat on T4.** On the 12 artifact classes the *random* LM also reaches sub-RSA 0.28–0.38 against the vision models. With 66 pairs, the artifact sub-RDM is driven by something surface-level, plausibly multi-word names such as "pickup truck" and "lawn mower". T4 shouldn't be read as "natural kinds are more shared".
+- **Observation.** The ordering clip > vit-sup > dinov2s on CLS repeats in all 5 LMs. On explore it reversed for mean-patch, and mean-patch wasn't pre-registered, so it stays an observation.

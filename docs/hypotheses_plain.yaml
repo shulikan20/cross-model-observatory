@@ -76,3 +76,6 @@ H-024:
 H-026:
   plain: When models become alike during training, is that built by the internal layers while the word-embedding layer still looks like random initialisation?
   evidence: 'Refuted on OLMo (true in Pythia): by the time OLMo is mostly alike to other models, its embedding has already changed (0.59 similarity to init). What holds in both: the early dip happens while the embedding is untouched - the internal layers scramble the inherited structure first.'
+H-027:
+  plain: Do vision models that never saw any text (trained on images only) arrange object classes - which animals, plants, vehicles are similar to which - the same way language models arrange the words for them?
+  evidence: 'Confirmed on 40 held-out CIFAR-100 classes: yes, clearly (0.30-0.43 even after removing what a random vision network gets from raw image statistics; random language model ~0). CLIP, which did see text, is a bit higher. Only everyday objects tested - no flags, banknotes or other institutional things yet.'

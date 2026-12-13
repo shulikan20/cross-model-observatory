@@ -40,7 +40,7 @@ For passing information, **text still beats latent states** at equal size (phase
 | status | hypotheses |
 |---|---|
 | **replicated** | H-001 Plato's Key at 1–3B · **H-019 models grow alike early in training (Pythia + OLMo)** |
-| **confirmed on held-out** | **H-020 the digested operator state is model-specific (0.06 across models)** · **H-024 single-token label rule states cross models (0.85)** · **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit** · **H-025 with same-format maps, the answer state crosses families as well as self** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
+| **confirmed on held-out** | **H-027 image-only vision models share object-class geometry with LMs (0.30–0.43 beyond pixel statistics)** · **H-020 the digested operator state is model-specific (0.06 across models)** · **H-024 single-token label rule states cross models (0.85)** · **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit** · **H-025 with same-format maps, the answer state crosses families as well as self** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
 | **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
 | **alive** | H-002 |
 | **dropped** | H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
@@ -107,6 +107,15 @@ Predictions that failed, all logged:
 - **Diagnosis, which reverses the reading:** the map was the limit. Refit the map on same-format prompts from *other* worlds (train) instead of bank sentences, and cross-family transfer is 0.45 against self 0.47 (val). Fidelity rises from 0.35 to 0.85 and now predicts transfer (ρ = 0.83). So H-023 holds only for generic bank maps. What crosses is the answer's identity (fact transfer), which is shared across families once the map is fit on matching inputs. **H-025, confirmed on 20 held-out twins:** cross-family 0.41 against self 0.40 (ratio 1.01 [0.95, 1.08]).
 - **Contrast with H-020:** for the digested operator state, a better-fitted map did *not* help. The answer state is shared; the intermediate computation isn't.
 
+### Step 8 · Vision ↔ language (G1, H-027 confirmed on held-out classes)
+- **Plain words:** vision models that never saw text (DINOv2, an ImageNet-supervised ViT) arrange 40 unseen CIFAR-100 object classes the way all five language models arrange the class words. RSA is 0.37–0.48; with what a *random* vision network gets from raw image statistics removed, it is 0.30–0.43. A random language model gives about 0.
+- CLIP, which was trained against text, is slightly higher (0.45–0.51) on the CLS token. The CLIP advantage disappears for mean-patch embeddings (explore classes), so it isn't claimed.
+- **Surprise:** a random-init ViT alone reaches 0.18–0.32. Pixel statistics already carry part of the "semantic" class geometry.
+- **Limits:**
+  - 32 px images;
+  - objects only, no institutional concepts;
+  - the natural-vs-artifact comparison is unreliable (12 artifact classes; even a random LM correlates there).
+
 ### Step 6b · The early dip (dense checkpoints)
 - **Plain words:** in the first ~64 training steps, the internal layers scramble the structure the random network had, before the word embeddings change at all. That's why models first get *less* alike. This holds in Pythia (2 sizes) and OLMo.
 - **Stages in Pythia:**
@@ -147,7 +156,7 @@ Predictions that failed, all logged:
 
 ## What I'd explore next
 1. **Model stitching at the digested-operator layers (H-020).** A better linear map didn't help, and the answer state transfers (H-025) while the rule computation doesn't. Is the digested state non-linear across models, or spread across positions?
-3. **Vision (G):** not started. It needs care and new stimuli.
+3. **Vision, institutional half:** G1 covered objects only. Flags, banknotes and buildings need matched image/text stimuli, which CIFAR lacks.
 4. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
 5. **Nature vs convention** (dropped as H-016): only worth retesting with about 20+ categories per side.
 

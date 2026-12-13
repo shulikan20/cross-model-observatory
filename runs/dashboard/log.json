@@ -58,5 +58,9 @@
  {
   "at": "2026-12-13T05:35:00Z",
   "text": "Rule transplants confirmed on held-out items: label identity crosses models (0.85, H-024); the digested rule does not (0.06, H-020). H-016 (nature > convention agreement) dropped by its rule: direction held on new words (+0.04) but the interval touched zero. Early-training dip: internal layers scramble the inherited structure at step ~64 while word embeddings are untouched (Pythia + OLMo); the idea that convergence is built on a near-random embedding held in Pythia but failed in OLMo (H-026 refuted)."
+ },
+ {
+  "at": "2026-12-13T06:05:00Z",
+  "text": "Vision started (G1): vision models trained on images only (DINOv2, supervised ViT) arrange 40 held-out object classes like the five language models do (0.30-0.43 after removing raw image statistics; random language model ~0) - H-027 confirmed. CLIP (saw text) slightly higher. Model stitching within Qwen running."
  }
 ]

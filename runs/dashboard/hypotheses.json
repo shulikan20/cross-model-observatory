@@ -310,5 +310,17 @@
   "kill": "emb0 < 0.85 when xfam first reaches 0.8*final",
   "family": "F",
   "updated": "2026-12-13T05:26:16"
+ },
+ {
+  "id": "H-027",
+  "plain": "Do vision models that never saw any text (trained on images only) arrange object classes - which animals, plants, vehicles are similar to which - the same way language models arrange the words for them?",
+  "evidence": "Confirmed on 40 held-out CIFAR-100 classes: yes, clearly (0.30-0.43 even after removing what a random vision network gets from raw image statistics; random language model ~0). CLIP, which did see text, is a bit higher. Only everyday objects tested - no flags, banknotes or other institutional things yet.",
+  "statement": "Vision encoders trained without text (DINOv2-small, supervised ViT) share class-level similarity structure with language models beyond low-level image statistics.",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "prediction": "40 held-out CIFAR classes, CLS, LM depth 0.5: partial RSA (vs random ViT) >= 0.25 in all 10 cells; perm p<0.01; random LM |RSA|<0.1; natural>artifact in >=8/10",
+  "kill": "partial RSA < 0.1 in >= 5 of 10 cells",
+  "family": "G",
+  "updated": "2026-12-13T06:04:23"
  }
 ]

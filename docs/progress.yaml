@@ -1,4 +1,4 @@
-updated: '2026-12-13T05:35:00Z'
+updated: '2026-12-13T06:05:00Z'
 eta_finish: Wed 16 - Thu 17 Dec 2026
 items:
 - step: 1 Phase-1 close-out
@@ -134,3 +134,10 @@ items:
   machine: cloud
   pct: 100
   note: 'Dip at step 64: internal layers scramble inherited structure while the embedding is unchanged (Pythia and OLMo). "Convergence built on a near-random embedding" held in Pythia but failed in OLMo (H-026 refuted)'
+- step: 8 Vision (G)
+  title: 'G1: image-only vision models vs language models on object classes (CIFAR-100)'
+  why: Do models that never saw text organise physical concepts like language models do?
+  state: done
+  machine: mac
+  pct: 100
+  note: H-027 confirmed on held-out classes (0.30-0.43 beyond low-level image statistics). Institutional concepts not yet tested
