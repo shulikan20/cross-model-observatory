@@ -12,3 +12,4 @@ runs/queue_*.out
 lab.db
 .venv/
 runs/formation_test.out
+data/external/

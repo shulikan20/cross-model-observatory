@@ -1,0 +1,27 @@
+00:55:37 [conv] models 12; missing []
+00:55:47 [conv] core rows 289 (dropped 0)
+00:55:52 [conv] olmo1b@step0: xfam=0.350 xfam_best=0.355 lang=0.047 sense=-0.018
+00:55:57 [conv] olmo1b@step300: xfam=0.309 xfam_best=0.315 lang=0.034 sense=-0.027
+00:56:01 [conv] olmo1b@step10000: xfam=0.892 xfam_best=0.901 lang=0.310 sense=0.453
+00:56:06 [conv] olmo1b@step30000: xfam=0.896 xfam_best=0.908 lang=0.534 sense=0.464
+00:56:11 [conv] olmo1b@step100000: xfam=0.910 xfam_best=0.917 lang=0.728 sense=0.475
+00:56:15 [conv] olmo1b@step300000: xfam=0.915 xfam_best=0.924 lang=0.784 sense=0.471
+00:56:20 [conv] olmo1b@step1000000: xfam=0.918 xfam_best=0.925 lang=0.832 sense=0.479
+00:56:25 [conv] olmo1b@step1907359: xfam=0.922 xfam_best=0.929 lang=0.836 sense=0.484
+00:56:29 [conv] rand:pythia410m: xfam=0.335 xfam_best=0.391 lang=0.052 sense=-0.003
+00:56:29 [conv] xsize: {}
+00:56:29 [conv] trends: {"olmo1b|xfam": 0.9761904761904763, "olmo1b|xfam_best": 0.9761904761904763, "olmo1b|lang": 0.9761904761904763, "olmo1b|sense": 0.9523809523809524, "xsize": null}
+01:00:19 [conv] models 12; missing []
+01:00:23 [conv] core rows 289 (dropped 0)
+01:00:28 [conv] olmo1b@step0: xfam=0.350 xfam_best=0.355 lang=0.047 sense=-0.018
+01:00:33 [conv] olmo1b@step300: xfam=0.309 xfam_best=0.315 lang=0.034 sense=-0.027
+01:00:37 [conv] olmo1b@step10000: xfam=0.892 xfam_best=0.901 lang=0.310 sense=0.453
+01:00:42 [conv] olmo1b@step30000: xfam=0.896 xfam_best=0.908 lang=0.534 sense=0.464
+01:00:47 [conv] olmo1b@step100000: xfam=0.910 xfam_best=0.917 lang=0.728 sense=0.475
+01:00:51 [conv] olmo1b@step300000: xfam=0.915 xfam_best=0.924 lang=0.784 sense=0.471
+01:00:56 [conv] olmo1b@step1000000: xfam=0.918 xfam_best=0.925 lang=0.832 sense=0.479
+01:01:01 [conv] olmo1b@step1907359: xfam=0.922 xfam_best=0.929 lang=0.836 sense=0.484
+01:01:05 [conv] rand:pythia410m: xfam=0.335 xfam_best=0.391 lang=0.052 sense=-0.003
+01:01:05 [conv] xsize: {}
+01:01:05 [conv] trends: {"olmo1b|xfam": 0.9761904761904763, "olmo1b|xfam_best": 0.9761904761904763, "olmo1b|lang": 0.9761904761904763, "olmo1b|sense": 0.9523809523809524, "xsize": null}
+01:01:05 [conv] done

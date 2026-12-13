@@ -54,7 +54,10 @@ H-018:
   evidence: 'Train/val, 5 models: the ''rule doesn''t apply'' case still gets 76-86% of the effect. The extra effect when the rule really applies grows with Qwen size (0.64, 1.14, 1.84). Held-out test (10 unseen worlds, run once): all 4 predictions met - H-018 confirmed on held-out. Caveat: few worlds; the size trend is from 3 Qwen sizes.'
 H-019:
   plain: Language models from different teams start out unrelated and become more alike as they train. We check this on saved training snapshots of Pythia.
-  evidence: 'Confirmed on held-out (Pythia snapshots). Alignment with Qwen/SmolLM/OLMo goes 0.33 at the start (same as a random network) to 0.87-0.90 at the end; most of it is reached after only ~6% of training. Translation ability keeps improving long after the geometry stops changing. Odd early dip: alignment first falls below the random start.'
+  evidence: Replicated on two independent training runs (Pythia and OLMo). Similarity to other models goes from ~0.33 (same as random) to ~0.90; most of it is reached in the first 1-6% of training. Translation keeps improving long after the geometry stops changing. Both runs show an odd early dip below the random start.
 H-020:
   plain: When we move a rule's internal state from one model into another, what arrives is 'which label sits here' - not the model's digested understanding of the rule.
   evidence: 'Exploratory (val, 5x5 models): single-token labels transfer ~0.9 of the effect even across families; the digested operator state (0.4 within Qwen) transfers <=0.06. Next: rule-specific maps and new query items.'
+H-021:
+  plain: Do models 'know' how pleasant, how exciting and how powerful a word feels, the way people rate it? And do different models organise such words alike?
+  evidence: Pre-registered; running on the cloud with human ratings from the NRC VAD lexicon.

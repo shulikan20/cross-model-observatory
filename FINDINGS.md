@@ -1110,3 +1110,40 @@ Runs: `runs/p2-rule-locus/` and `runs/p2-rule-transplant/` (Mac; finished during
 - **P1 (H-020 holds).** Cross-model Qwen ↔ Qwen restw for plusk has median ≤ 0.10.
 - **P2 (sanity: the siblings are informative).** Within-model restw ≥ 0.25 for plus2 or times1 in qwen1.5b or qwen3b. If that fails, the siblings have no digested state and the test is uninformative.
 - **Kill for H-020:** cross-model Qwen ↔ Qwen restw for plusk ≥ 0.30 with these maps. That would mean the earlier null was the map's fault.
+
+## 2026-12-13 00:57 UTC — H-019 replication RESULT on OLMo-2-1B checkpoints (run once) scored against the 00:44 pre-registration
+Run `runs/p2_convergence_olmo/`. References: qwen1.5b, smollm1.7b, pythia1.4b.
+
+| step | 0 | 300 | 10k | 30k | 100k | 300k | 1M | 1.9M |
+|---|---|---|---|---|---|---|---|---|
+| xfam | 0.35 | 0.31 | 0.89 | 0.90 | 0.91 | 0.92 | 0.92 | 0.92 |
+| translation (de/fr) | 0.05 | 0.03 | 0.31 | 0.53 | 0.73 | 0.78 | 0.83 | 0.84 |
+| sense margin | −0.02 | −0.03 | 0.45 | 0.46 | 0.48 | 0.47 | 0.48 | 0.48 |
+
+- **R1 met:** Spearman 0.98; gain +0.57.
+- **R2 met:** sense reaches half its final value by 10k; translation by 30k.
+- **R3 met:** at 100k, xfam 0.91 against the required 0.81. In fact 0.89 already at 10k, about 0.5% of stage-1 tokens.
+- **R4 met:** the early dip replicates, 0.31 at step 300 vs 0.35 at init.
+- **H-019 → replicated:** a second checkpoint series from another lab, with different data and architecture, gives the same picture.
+
+**Plain words.**
+- Two independent training runs both start out unrelated to other models, briefly move *further* away, then become alike very early in training (most of it within the first ~1–6%).
+- After that, geometry hardly changes, while abilities like translation keep improving for most of training.
+
+## 2026-12-13 00:59 UTC — Pre-registration: step 7, affect geometry vs human ratings (H-021; written before any extraction)
+**Design.** `experiments/p2_emotion.py`; all definitions are in its docstring.
+- **Words:** 360 words from the NRC VAD lexicon (human valence, arousal and dominance ratings, 0–1).
+  - Each must be a single Qwen token, a frequency proxy, and is stratified over valence × arousal terciles.
+  - Split 50/50 into train and test words.
+  - Observation from the selection: these are general affect-rated vocabulary ("abandoned", "admire", "affidavit"), not only emotion terms.
+- **Carriers:** 2 neutral carriers, states averaged.
+- **Models:** qwen0.5b, qwen1.5b, qwen3b, smollm1.7b, olmo1b, pythia1.4b, and rand:qwen1.5b as the floor.
+- **Licence:** the lexicon is free for non-commercial research and may not be redistributed. It is downloaded to `data/external/` (git-ignored); only statistics are committed.
+
+**H-021 predictions.**
+- **E1.** A ridge probe decodes valence from the state on the held-out test words with Spearman ≥ 0.6 in every trained model, and ≤ 0.3 in random-init. Layer and alpha are chosen on train words by CV.
+- **E2.** Decodability is ordered valence > arousal > dominance (test Spearman) in ≥ 4 of 6 trained models.
+- **E3.** Models agree with each other more than with the human 3-D space. For every trained pair, rsa_cross raw > max(rsa_human of the two models), at 0.5 depth.
+- **E4.** Shared structure beyond affect: median partial RSA (VAD partialled out) over trained pairs is ≥ 0.3.
+- **Kill:** E1 fails in ≥ 2 trained models (affect not linearly present at this scale).
+- E2–E4 are scored separately.

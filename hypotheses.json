@@ -222,11 +222,11 @@
    "mode": "confirmatory",
    "prediction": "Pythia 160M/410M checkpoints: Spearman(step, cross-family CKA) >=0.8 and gain >=0.2; step0 ~ random floor; 160M-410M CKA rises; senses before translations; 410M > 160M at the end.",
    "kill_criterion": "Spearman(step, xfam) <0.5 or gain <0.1 in either size.",
-   "status": "confirmed_heldout",
+   "status": "replicated",
    "family": "convergence",
    "findings_ref": "FINDINGS 2026-12-12 20:00",
    "created": "2026-12-12T19:59:44",
-   "updated": "2026-12-13T00:39:07"
+   "updated": "2026-12-13T00:57:18"
   },
   {
    "id": "H-020",
@@ -239,6 +239,18 @@
    "findings_ref": "FINDINGS 2026-12-13 00:40",
    "created": "2026-12-13T00:40:50",
    "updated": "2026-12-13T00:40:50"
+  },
+  {
+   "id": "H-021",
+   "statement": "Affect (valence, arousal, dominance as rated by humans) is linearly present in word states of trained models, valence most; models share affect-word geometry with each other more than with the 3-D human space.",
+   "mode": "confirmatory",
+   "prediction": "Held-out words: valence probe Spearman >=0.6 in all trained models, <=0.3 random; V>A>D in >=4/6; cross-model RSA > human RSA for every pair; partial RSA >=0.3.",
+   "kill_criterion": "Valence probe <0.6 in >=2 trained models.",
+   "status": "proposed",
+   "family": "experience",
+   "findings_ref": "FINDINGS 2026-12-13 00:59",
+   "created": "2026-12-13T00:59:47",
+   "updated": "2026-12-13T00:59:47"
   }
  ],
  "hypothesis_runs": [
@@ -501,6 +513,18 @@
    "proposed",
    "created",
    "2026-12-13T00:40:50"
+  ],
+  [
+   "H-019",
+   "replicated",
+   "FINDINGS 2026-12-13 00:57: OLMo checkpoints R1-R4 met",
+   "2026-12-13T00:57:18"
+  ],
+  [
+   "H-021",
+   "proposed",
+   "created",
+   "2026-12-13T00:59:47"
   ]
  ]
 }

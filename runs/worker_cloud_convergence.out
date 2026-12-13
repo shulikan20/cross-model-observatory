@@ -1,0 +1,3 @@
+
+=== 2026-12-12T20:04:40+00:00 cloud start: python3 -m experiments.p2_convergence
+20:04:43 [conv] models 18; missing []

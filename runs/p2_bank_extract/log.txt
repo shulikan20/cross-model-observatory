@@ -76,3 +76,35 @@
 20:04:35 [extract] pythia410m@step143000: recall 0.382, max|h| 49, 10s
 20:04:35 [bank] pythia410m@step143000: L=24 d=1024 target merged with next text: 0
 20:04:35 [bank] done
+00:45:22 [extract] olmo1b@step0 64/1196  recall so far 0.000  2s
+00:45:43 [extract] olmo1b@step0: recall 0.001, max|h| 28, 24s
+00:45:43 [bank] olmo1b@step0: L=16 d=2048 target merged with next text: 0
+00:45:43 [bank] done
+00:46:07 [extract] olmo1b@step300 64/1196  recall so far 0.047  1s
+00:46:33 [extract] olmo1b@step300: recall 0.151, max|h| 30, 28s
+00:46:33 [bank] olmo1b@step300: L=16 d=2048 target merged with next text: 0
+00:46:33 [bank] done
+00:48:43 [extract] olmo1b@step10000 64/1196  recall so far 0.156  1s
+00:49:05 [extract] olmo1b@step10000: recall 0.295, max|h| 91, 23s
+00:49:05 [bank] olmo1b@step10000: L=16 d=2048 target merged with next text: 0
+00:49:05 [bank] done
+00:51:25 [extract] olmo1b@step30000 64/1196  recall so far 0.375  20s
+00:52:16 [extract] olmo1b@step30000: recall 0.311, max|h| 71, 70s
+00:52:16 [bank] olmo1b@step30000: L=16 d=2048 target merged with next text: 0
+00:52:16 [bank] done
+00:52:41 [extract] olmo1b@step100000 64/1196  recall so far 0.156  1s
+00:53:04 [extract] olmo1b@step100000: recall 0.292, max|h| 37, 23s
+00:53:04 [bank] olmo1b@step100000: L=16 d=2048 target merged with next text: 0
+00:53:04 [bank] done
+00:53:31 [extract] olmo1b@step300000 64/1196  recall so far 0.266  1s
+00:53:53 [extract] olmo1b@step300000: recall 0.309, max|h| 36, 23s
+00:53:53 [bank] olmo1b@step300000: L=16 d=2048 target merged with next text: 0
+00:53:53 [bank] done
+00:54:17 [extract] olmo1b@step1000000 64/1196  recall so far 0.203  1s
+00:54:39 [extract] olmo1b@step1000000: recall 0.293, max|h| 68, 23s
+00:54:39 [bank] olmo1b@step1000000: L=16 d=2048 target merged with next text: 0
+00:54:39 [bank] done
+00:55:03 [extract] olmo1b@step1907359 64/1196  recall so far 0.188  1s
+00:55:24 [extract] olmo1b@step1907359: recall 0.309, max|h| 75, 23s
+00:55:25 [bank] olmo1b@step1907359: L=16 d=2048 target merged with next text: 0
+00:55:25 [bank] done
