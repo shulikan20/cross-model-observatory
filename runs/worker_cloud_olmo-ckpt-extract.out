@@ -61,4 +61,37 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 [prune] allenai/OLMo-2-0425-1B@stage1-step100000-tokens210B: freeing 5.9G
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
-Fetching 2 files:  50%|█████     | 1/2 [00:04<00:04,  4.82s/it]
+Fetching 2 files:  50%|█████     | 1/2 [00:04<00:04,  4.82s/it]Fetching 2 files: 100%|██████████| 2/2 [00:16<00:00,  9.06s/it]Fetching 2 files: 100%|██████████| 2/2 [00:16<00:00,  8.42s/it]
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:00<00:51,  3.43it/s]Loading weights:  44%|████▎     | 78/179 [00:00<00:00, 252.43it/s]Loading weights:  68%|██████▊   | 122/179 [00:00<00:00, 301.96it/s]Loading weights:  92%|█████████▏| 165/179 [00:00<00:00, 308.56it/s]Loading weights: 100%|██████████| 179/179 [00:00<00:00, 268.83it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Olmo2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+00:53:31 [extract] olmo1b@step300000 64/1196  recall so far 0.266  1s
+00:53:53 [extract] olmo1b@step300000: recall 0.309, max|h| 36, 23s
+00:53:53 [bank] olmo1b@step300000: L=16 d=2048 target merged with next text: 0
+00:53:53 [bank] done
+[prune] allenai/OLMo-2-0425-1B@stage1-step300000-tokens630B: freeing 5.9G
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Fetching 2 files:  50%|█████     | 1/2 [00:07<00:07,  7.22s/it]Fetching 2 files: 100%|██████████| 2/2 [00:13<00:00,  6.68s/it]Fetching 2 files: 100%|██████████| 2/2 [00:13<00:00,  6.76s/it]
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:00<00:45,  3.87it/s]Loading weights:  46%|████▌     | 82/179 [00:00<00:00, 272.07it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 313.80it/s]Loading weights:  92%|█████████▏| 165/179 [00:00<00:00, 327.42it/s]Loading weights: 100%|██████████| 179/179 [00:00<00:00, 287.73it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Olmo2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+00:54:17 [extract] olmo1b@step1000000 64/1196  recall so far 0.203  1s
+00:54:39 [extract] olmo1b@step1000000: recall 0.293, max|h| 68, 23s
+00:54:39 [bank] olmo1b@step1000000: L=16 d=2048 target merged with next text: 0
+00:54:39 [bank] done
+[prune] allenai/OLMo-2-0425-1B@stage1-step1000000-tokens2098B: freeing 5.9G
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Fetching 2 files:  50%|█████     | 1/2 [00:04<00:04,  4.98s/it]Fetching 2 files: 100%|██████████| 2/2 [00:12<00:00,  6.61s/it]Fetching 2 files: 100%|██████████| 2/2 [00:12<00:00,  6.36s/it]
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:00<00:44,  3.96it/s]Loading weights:  45%|████▍     | 80/179 [00:00<00:00, 281.25it/s]Loading weights:  69%|██████▉   | 124/179 [00:00<00:00, 285.65it/s]Loading weights:  91%|█████████ | 162/179 [00:00<00:00, 299.16it/s]Loading weights: 100%|██████████| 179/179 [00:00<00:00, 274.77it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Olmo2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+00:55:03 [extract] olmo1b@step1907359 64/1196  recall so far 0.188  1s
+00:55:24 [extract] olmo1b@step1907359: recall 0.309, max|h| 75, 23s
+00:55:25 [bank] olmo1b@step1907359: L=16 d=2048 target merged with next text: 0
+00:55:25 [bank] done
+[prune] allenai/OLMo-2-0425-1B@stage1-step1907359-tokens4001B: freeing 5.9G
