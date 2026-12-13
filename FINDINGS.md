@@ -2508,3 +2508,23 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **Caveats:**
   - The random-ViT floor is high (0.62), so roughly half the effect above chance rides on low-level image layout. The trained-encoder margin is about +0.2.
   - Role binding (above vs below the same object) transfers neither geometrically (G3b) nor functionally here.
+
+## 2026-12-13 23:03 UTC — Expectations: H-039, is the late transferred rule component rule-specific, or one shared "sign" direction? (investigative, val; test only if N1 holds)
+- **Why:** every twin behind H-037/H-038 contrasts "+ k" with "− k". "Other" (a different ±k rule's difference) already switched B at 0.56–0.75. So the transfer may be one shared sign direction rather than the rule.
+- **New twins** (`lab/data/rules.py: operator_contrast_items`, opt-in via `contrast_items`; earlier runs unchanged):
+  - **opswap:** "a | b means a + b" vs "a * b";
+  - **ordswap:** "a ! b means 2 * a + b" vs "a + 2 * b".
+  - The contrast is in kind, not sign. Twins with equal answers are dropped.
+- **Run:** `configs/p2_contrast_patch.yaml`, Qwen 0.5B/1.5B/3B, all ordered pairs, f 0.75, query positions, α 1 and 2. Patched rules: opswap and ordswap only.
+- **Conditions:** as in H-037, plus:
+  - **diff_out:** leave-tested-rule-out difference map; its fit includes the *other* new contrast, the ±k rules and labels.
+  - **diff_sign:** a difference map fit only on ±k operator twins and label twins.
+  - **other:** a random other operator twin, with its source rule recorded.
+- **Readings (medians over used cells, gap ≥ 1 nat):**
+  - **N0:** own ×1 ≥ 0.8 and ≥ 30 used cells. Otherwise uninterpretable (the models don't follow the rule, or the query positions don't carry it).
+  - **N1 (key; H-039):** diff_out at its better α ≥ 0.5 and ≥ rand (same α) + 0.3.
+  - **N2:** diff_sign at its better α, reported. If N1 holds and diff_sign ≤ 0.2, the map has to see a contrast type to carry it.
+  - **N3 (specificity):** "other" from ±k rules, ×1, ≤ 0.2. Above 0.4 would mean a generic "switch to the other rule" direction.
+- **H-039:** "The late rule-dependent difference on the query tokens can be carried across models by a difference-fitted map for contrasts of kind (add vs multiply, which operand is doubled), not only for the sign of an offset."
+  - **Kill:** N1 fails on val. Then the H-037/H-038 transfer is read as a sign component, and no test run follows.
+- **My prior (Speculation):** N1 likely holds weaker than for ±k (0.3–0.6); N3 holds.

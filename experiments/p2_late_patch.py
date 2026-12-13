@@ -71,6 +71,8 @@ def main():
     else:
         qpos = lambda p: list(range(p["diff"][0], len(p["ic"])))
     keys = sorted({p["key"] for p in pairs})
+    if cfg.get("patch_rules"):  # 2026-12-13 (H-039): patch only these; other val rules serve as the "other" pool
+        keys = [k for k in keys if k in cfg["patch_rules"]]
     rng = np.random.default_rng(cfg["seed"])
     for B in ms:
         path = os.path.join(run, f"B_{B}.json")
@@ -107,6 +109,12 @@ def main():
                     dA = np.concatenate([(S[A]["tclean"][j][la] - S[A]["tflip"][j][la])[qpos(tpairs[j])] for j in idx])
                     dB = np.concatenate([(S[B]["tclean"][j][lb] - S[B]["tflip"][j][lb])[qpos(tpairs[j])] for j in idx])
                     D = fit_lin0(dA, dB, cfg["ridge"])
+                    Ds = None
+                    if cfg.get("sign_fit_rules"):  # 2026-12-13 (H-039): difference map fit on +k/-k twins (+ labels) only
+                        idx2 = [j for j, p in enumerate(tpairs) if p["key"] in cfg["sign_fit_rules"] and p["key"] != key]
+                        Ds = fit_lin0(np.concatenate([(S[A]["tclean"][j][la] - S[A]["tflip"][j][la])[qpos(tpairs[j])] for j in idx2]),
+                                      np.concatenate([(S[B]["tclean"][j][lb] - S[B]["tflip"][j][lb])[qpos(tpairs[j])] for j in idx2]),
+                                      cfg["ridge"])
                     others = [j for j, p in enumerate(pairs) if p["key"] != key and p["key"].startswith("operator")]
                     for k, p in enumerate(pairs):
                         if p["key"] != key:
@@ -123,10 +131,13 @@ def main():
                         delta = {"own": (S[B]["clean"][k][lb] - S[B]["flip"][k][lb])[Q].astype(np.float64),
                                  "diff_out": D(dAk),
                                  "ridge": R(S[A]["clean"][k][la][Q]) - R(S[A]["flip"][k][la][Q])}
+                        if Ds is not None:
+                            delta["diff_sign"] = Ds(dAk)
                         oth = [j for j in others if len(qpos(pairs[j])) == len(Q)]
                         if oth:
                             j = oth[int(rng.integers(len(oth)))]
                             delta["other"] = D((S[A]["clean"][j][la] - S[A]["flip"][j][la])[qpos(pairs[j])])
+                            row["other_key"] = pairs[j]["key"]
                         u = rng.standard_normal(base.shape); u /= np.linalg.norm(u, axis=1, keepdims=True)
                         delta["rand"] = u * np.linalg.norm(delta["diff_out"], axis=1, keepdims=True)
                         for nm, dl in delta.items():

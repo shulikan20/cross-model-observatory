@@ -137,6 +137,31 @@ def operator_sibling_items(seed=0):
     return out
 
 
-def all_items(seed=0):
+def operator_contrast_items(seed=0):
+    """Operators whose twins differ in KIND, not in the sign of an offset (added 2026-12-13 for H-039).
+    opswap: a | b := a + b (clean) vs a * b (flipped). ordswap: a ! b := 2 * a + b (clean) vs a + 2 * b (flipped).
+    Opt-in only (all_items(contrast=True)) so that earlier runs' corpora and maps are unchanged."""
+    pairs = [(a, b) for a in range(1, 10) for b in range(1, 10)]
+    out = []
+    for rid, sym, off, fc, ff, wc, wf in (
+            ("opswap", "|", 7, lambda a, b: a + b, lambda a, b: a * b, "a + b", "a * b"),
+            ("ordswap", "!", 8, lambda a, b: 2 * a + b, lambda a, b: a + 2 * b, "2 * a + b", "a + 2 * b")):
+        sp = _split(pairs, seed + off)
+        for flipped in (False, True):
+            rule = f"In Zeta arithmetic, a {sym} b means {wf if flipped else wc}."
+            for split in ("train", "val", "test"):
+                for a, b in sp[split]:
+                    c, f = fc(a, b), ff(a, b)
+                    if c == f:
+                        continue
+                    ans, alt = (f, c) if flipped else (c, f)
+                    out.append(dict(family="operator", rule=rid, basis="convention", labels=0, flipped=flipped,
+                                    split=split, entity=f"{a}{sym}{b}", positive=True, rule_text=rule,
+                                    query=f" So {a} {sym} {b} =", answer=str(ans), alt=str(alt)))
+    return out
+
+
+def all_items(seed=0, contrast=False):
     return (classify_items(seed) + law_items(seed) + operator_items(seed)
-            + classify_items(seed, LABELS_1TOK, "classify1") + operator_sibling_items(seed))
+            + classify_items(seed, LABELS_1TOK, "classify1") + operator_sibling_items(seed)
+            + (operator_contrast_items(seed) if contrast else []))
