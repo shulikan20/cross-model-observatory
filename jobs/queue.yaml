@@ -159,3 +159,8 @@ jobs:
     deps: []
     done: runs/p2-stitch-arith/B_qwen3b.json
     cmd: python3 -m experiments.p2_stitch --config configs/p2_stitch_arith.yaml
+  - id: stitch-arith-test
+    where: cloud   # H-029 confirmatory, pre-registered FINDINGS 2026-12-13
+    deps: []
+    done: runs/p2-stitch-arith-test/B_qwen3b.json
+    cmd: python3 -m experiments.p2_stitch --config configs/p2_stitch_arith_test.yaml

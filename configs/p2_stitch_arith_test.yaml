@@ -1,0 +1,13 @@
+name: p2-stitch-arith-test
+date: 2026-12-13
+mode: confirmatory       # H-029, pre-registered FINDINGS 2026-12-13
+seed: 0
+splits: [test]
+rules: [operator/plusk, operator/plus2, operator/times1, classify1/fly, classify1/water, classify1/metal]
+max_pairs_per_rule: 12
+min_gap: 1.0
+fracs: [0.25, 0.5, 0.75]
+ridge: 0.1
+holdout: rule
+extra_corpus: arith
+models: [qwen0.5b, qwen1.5b, qwen3b]

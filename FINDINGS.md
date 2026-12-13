@@ -1669,3 +1669,34 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - **A2:** full ≤ 0.2 → operator computation is fragile to residual map error that label rules tolerate.
 - **If M fails:** insufficient manipulation again. Stop this line and record it as an unresolved map limitation.
 - **Also recorded:** operator rest at f = 0.5, predicted ≥ 0.21 (no worse than rulehold).
+
+## 2026-12-13 09:14 UTC — Result: stitching with + 300 arithmetic texts (exploratory)
+`runs/p2-stitch-arith/summary.json`. Val; operator cross-model, n = 160 cells over 36 twin pairs; bracketed values are 95% CIs from a twin-cluster bootstrap.
+
+| map fit | fidelity cos (f 0.25) | full f 0.25 | full f 0.5 | rest f 0.5 |
+|---|---|---|---|---|
+| family-holdout (original) | 0.67 | 0.02 | 0.00 | 0.07 |
+| + 4 sibling rule texts | 0.86 | 0.08 | −0.01 | 0.21 |
+| + 300 arithmetic texts | **0.954** | **0.498** [0.43, 0.57] | **0.553** [0.45, 0.63] | **0.257** [0.21, 0.32] |
+
+- **M met** (0.954 ≥ 0.95).
+- **A1 (≥ 0.5): missed by 0.002**, and the CI spans 0.5. **A2 (≤ 0.2): clearly not met.** The result sits between my two pre-registered readings, much nearer A1. The dose-response across three maps (fidelity 0.67 → 0.86 → 0.95; full 0.02 → 0.08 → 0.50) points to map coverage as the main cause of the original null.
+- **Rest at f = 0.5 is 0.26** (predicted ≥ 0.21; met). That is 56% of within-model (0.46).
+- Controls: rand 0.00; classify1 is unaffected (full 1.06 / 0.63).
+- **Revision (Result, exploratory, val only).** The original stitch's S3 ("operator doesn't stitch at mid/late depth") was an artefact of map coverage, not evidence of model-specific digestion. With an adequate map, the operator stitches at 50% depth (0.55), and the digested rule-text part crosses at 0.26.
+  - This also casts doubt on **H-020a**, which found "the digested part doesn't cross even with sibling maps". Those maps were word-final and fit on bank + sibling rule texts, with no "So a ? b =" query text, so they probably had the same coverage gap. H-020a's held-out confirmation stands as a statement about *those* maps only.
+- This needs a held-out test, pre-registered next.
+
+## 2026-12-13 09:14 UTC — Expectations: H-029 confirmatory stitching on test twins
+- **H-029.** Within Qwen (0.5B / 1.5B / 3B), the operator's processed state is linearly shareable across models once the map covers arithmetic text. Earlier cross-model nulls for the digested part (stitch S3, H-020a) were map coverage, not model-specific coordinates.
+- **Setup:** `configs/p2_stitch_arith_test.yaml`.
+  - Test twins, never used before for stitching.
+  - Operator × 3 plus classify1 fly / water / metal.
+  - f = 0.25 / 0.5 / 0.75; the same arith + rule-holdout maps.
+  - Clustered bootstrap over twin pairs. One look.
+- **Predictions:**
+  - **C1:** operator cross full at f = 0.5, median ≥ 0.3, and the CI lower bound > 0.15.
+  - **C2:** operator cross rest at f = 0.5, median ≥ 0.12, and the CI lower bound > 0.05 (the digested part crosses).
+  - **C3:** operator-prompt fidelity cos ≥ 0.93 at f = 0.5 (manipulation check; if it fails, C1/C2 are uninterpretable).
+  - **C4, descriptive, two-sided:** at f = 0.75, operator full vs classify1 full. If both are ≤ 0.2, late whole-sequence stitching fails generically (it is not operator-specific). If operator ≤ 0.2 and classify1 ≥ 0.5, that is operator-specific late divergence.
+- **Kill:** H-029 is refuted if C3 holds and C1 or C2 fails.
