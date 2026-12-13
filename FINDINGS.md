@@ -1935,3 +1935,36 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - Non-linear maps were not tried.
 - **Observation.** Same-format prompts in the fit raise the mid-depth stitch from 0.50–0.55 to 0.66, and rest from 0.26 to 0.32.
 - **Hypothesis (picture so far).** Rule information is shared across models while it sits on the rule tokens: early and mid depth, and across families (H-031). Once a model has moved it to the query tokens and is forming the answer, the state becomes model-specific. Label rules, whose label tokens are copied late, are the exception (0.54 at f = 0.75).
+
+## 2026-12-13 15:31 UTC — Result: competition between conflicting rule states (exploratory, val)
+- **Runs:** `runs/p2-compete` (recipient Qwen-0.5B, cloud), `runs/p2-compete-mac` (3B) and `runs/p2-compete-mac2` (1.5B). The same config, split for time.
+- **Scorer:** `experiments/p2_compete_score.py`, written before the results. Cells with an answer-mass drop > 1 nat are excluded as damage; dmg% is reported per condition.
+- E = 1 means B keeps its rule; E = 0 means it switched to the injected conflicting rule. All values are medians.
+
+| | f | rep_diff | rep_rest (all) | rep_all | add α 0.5 / 1 / 2 | rnd α 1 / 2 | cos / norm ratio |
+|---|---|---|---|---|---|---|---|
+| operator self | 0.25 | 0.12 | 0.77 | **0.00** | 0.32 / 0.00 / −0.01 | 0.99 / 0.93 | 1 / 1 |
+| operator self | 0.5 | 0.47 | 0.56 | **0.01** | 0.60 / 0.01 / −0.09 | 0.96 / 0.85 | 1 / 1 |
+| operator cross | 0.25 | 0.47 | 0.95 | **0.16** | 0.97 / 0.29 / 0.00 (22% dmg) | 0.99 / 0.99 | 0.41 / 0.65 |
+| operator cross | 0.5 | 0.68 | 0.86 | **0.23** | 0.91 / 0.60 / 0.10 (25% dmg) | 0.94 / 0.87 | 0.35 / 0.64 |
+| classify1 self | 0.25 | −0.01 | 1.00 | 0.00 | 0.35 / 0.00 / — | 0.80 (30% dmg) / — | 1 / 1 |
+| classify1 cross | 0.25 | −0.10 | 1.00 | −0.10 | 0.55 / −0.41 / — | 0.95 / (76% dmg) | 0.09 / 0.63 |
+| classify1 cross | 0.5 | −0.20 | 1.04 | −0.15 | 0.53 / 0.01 / — | 0.81 / (61% dmg) | 0.08 / 0.60 |
+
+- **P1 classify1: met.** The label tokens alone decide: rep_diff ≤ 0 for self and cross. The rest of the rule text has no effect (1.00).
+- **P1 operator: met at f = 0.5, partly at f = 0.25.**
+  - At 0.5 the differing token and the rest both matter (0.47, 0.56), and only all of it switches B.
+  - At 0.25 the differing token alone nearly switches B (0.12; I predicted ≥ 0.3). The rule information spreads to the rest of the rule between 25% and 50% depth, as in the stitching flow.
+- **P2 met.**
+  - Operator: a foreign conflicting state switches B less completely than B's own (0.16 / 0.23 vs 0.00 / 0.01).
+  - classify1: a foreign label state switches B fully (−0.10 / −0.15).
+- **P3: met for the operator at f = 0.25** (Spearman(rep_all, cos) = −0.75): better-aligned foreign states switch B more completely.
+  - Not met at f = 0.5 (−0.26), and not met for classify1 (+0.24 / −0.22).
+  - Post hoc (flagged): for classify1, cos over R is dominated by rest positions that carry nothing (rest-replacement E = 1.00), so it is not a meaningful alignment measure there.
+- **P4 met for the operator** (random α = 1: |E − 1| ≤ 0.06). **Not met for classify1 self at f = 0.5** (0.39, with 30% damage). Label-rule prompts are fragile to random pushes of the same size. Even so, the conflicting push (E ≈ 0) is far beyond the random one (0.8–0.95).
+- **Observation.** For labels, *additive* foreign states switch B fully at α = 1 (cross −0.41 / 0.01), unlike the operator (0.29 / 0.60). The add-vs-replace gap is therefore specific to the processed operator, not a general property of foreign states.
+- **Interpretation, per D-026 (not "resistance").** The operator's incomplete takeover by foreign states is so far fully consistent with a *weaker, partly misaligned signal*: cos 0.35–0.41, norm 0.64, and alignment predicts takeover at f = 0.25. Nothing here yet shows *opposition*. Still missing:
+  - a compatible-donor control (does injecting an *agreeing* foreign state disturb B?);
+  - a matched on-direction control (B's own difference scaled to the foreign signal's aligned component);
+  - behaviour on held-out queries.
+  These are the v2 design.
