@@ -79,3 +79,8 @@ jobs:
     deps: []
     done: runs/p2-rule-transplant-op/olmo1b.json
     cmd: python3 -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_op.yaml
+  - id: emotion
+    where: cloud   # H-021, pre-registered FINDINGS 2026-12-13 00:59
+    deps: []
+    done: runs/p2_emotion/results.json
+    cmd: python3 -m experiments.p2_emotion extract && python3 -m experiments.p2_emotion analyse

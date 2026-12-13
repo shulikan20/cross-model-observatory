@@ -58,3 +58,6 @@ H-019:
 H-020:
   plain: When we move a rule's internal state from one model into another, what arrives is 'which label sits here' - not the model's digested understanding of the rule.
   evidence: 'Exploratory (val, 5x5 models): single-token labels transfer ~0.9 of the effect even across families; the digested operator state (0.4 within Qwen) transfers <=0.06. Next: rule-specific maps and new query items.'
+H-021:
+  plain: Do models 'know' how pleasant, how exciting and how powerful a word feels, the way people rate it? And do different models organise such words alike?
+  evidence: Pre-registered; running on the cloud with human ratings from the NRC VAD lexicon.
