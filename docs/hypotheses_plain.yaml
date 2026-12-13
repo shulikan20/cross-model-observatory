@@ -45,7 +45,7 @@ H-015:
   evidence: Supported. Trained models separate the senses of an ambiguous word strongly (margin 0.43-0.65), but in late layers rather than middle ones. Random models show nothing (slightly negative).
 H-016:
   plain: Models agree more about 'truths by nature' (physics, animals) than about 'truths by convention' (capitals, laws) - or the reverse. Exploratory, no direction assumed.
-  evidence: 'Exploratory lead: models agree more about the neighbourhoods of nature concepts (0.71) than convention concepts (0.64), difference +0.07 [0.03, 0.11]. Word frequency not yet controlled.'
+  evidence: 'Dropped by its pre-registered rule: on 120 new words models again agreed a bit more about nature words (+0.04, random networks 0), but with only 6 categories per side the uncertainty interval just touched zero. The direction held twice; the test couldn''t separate ''nature vs convention'' from ''which categories''.'
 H-017:
   plain: When given a made-up rule like 'flying animals are called blick', the model doesn't digest it into a summary; it looks the label up at answer time. A made-up arithmetic rule is partly digested.
   evidence: 'Supported in all 5 models: for classification rules the answer reads the label words directly at the very end (~90% depth); nothing is stored on the other rule words. A made-up arithmetic operator is the exception: Qwen partly re-encodes it on the following words.'

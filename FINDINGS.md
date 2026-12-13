@@ -1385,3 +1385,47 @@ Run `runs/p2-integration-latent-taskmap-test/`. 20 test twins, 4 models, f = 0.9
 - **Kill not hit.** H-025 → confirmed on held-out; not independently replicated.
 - **Observation.** Family with the task map is 0.35 [0.23, 0.47], not above cross-family. Bank maps reproduce H-023 (cross 0.09, family 0.12).
 - **Scope.** One task family (formation worlds), one position (final), one depth (0.9), linear maps fit on 80 same-template worlds. What transfers is the answer state (fact transfer).
+
+## 2026-12-13 05:07 UTC — H-016: exploratory confound checks on the bank, then pre-registration on new words
+**Exploratory (bank v1, the 95 items that produced the +0.07).**
+- Frequency is not the confound. Mean Zipf: nature 4.71, convention 4.74. Agreement against Zipf: ρ = −0.10.
+- OLS with frequency and category size as covariates: nature +0.073 [0.034, 0.113].
+- Mixed model with category as a random effect: +0.071 (p = 0.036).
+- Without emotion and sensation words (the highest-agreeing category, 0.83, with a debatable tag): +0.05.
+
+**Pre-registration (confirmatory, run once).**
+- Items: 120 new words (`lab/data/h016_words.py`). 6 nature and 6 convention categories, 10 words each. Disjoint from bank v1; no emotion words. Mean Zipf: nature 4.20, convention 4.47, hence the covariate.
+- Measure as before: per-item kNN overlap (k = 10, within the new pool), relative depth 0.5, mean over all pairs of the 8 trained models. Script: `experiments/p2_h016_confirm.py`.
+- **P1.** Mean nature − convention ≥ 0.03.
+- **P2.** 95% CI from a category-cluster bootstrap excludes 0.
+- **P3.** OLS with Zipf as a covariate: nature coefficient > 0 with p < 0.05.
+- **P4 (control).** The same difference in the random-init pair has |diff| < 0.03.
+- **Kill:** diff ≤ 0, or the P2 CI includes 0. Then H-016 is not supported on new items and is dropped as a bank-specific pattern.
+
+## 2026-12-13 05:12 UTC — Result: H-016 confirmatory on new words: kill triggered (narrowly); dropped
+Run `runs/p2-h016-confirm/` (8 trained + 2 random-init models, 120 new words).
+- **P1 met.** Nature 0.739, convention 0.696: diff **+0.042**.
+- **P2 not met.** Category-cluster bootstrap 95% CI [−0.002, +0.082] includes 0.
+- **P3 met.** OLS with Zipf: nature +0.052, p = 0.0005. This is per-item and ignores clustering, so it is weaker evidence than P2. Zipf +0.036 per unit.
+- **P4 met.** Random-init diff +0.007 [−0.022, +0.037].
+- **By the pre-registered kill rule** (the P2 CI includes 0), **H-016 → dropped**.
+- **Diagnosis: insufficient measurement sensitivity at the category level**, not absence of a pattern.
+  - The direction repeated on disjoint words: 4 of 6 nature categories sit above the convention mean, 0.696.
+  - With 6 categories per side, the between-category spread (game 0.64 to role 0.77; plant 0.68 to animal and body 0.78) is as large as the effect.
+- **Observation, for the record:** the nature − convention gap is +0.04 to +0.07 across two disjoint word sets. Whether it belongs to basis or to particular categories can't be separated with this many categories. A new hypothesis would need about 20+ categories per side; it is not proposed now.
+
+## 2026-12-13 05:13 UTC — Early-training dip probe: expectations (exploratory)
+Script: `experiments/p2_dip.py`. Measures per checkpoint at mid depth: xfam, init, embed, emb0, aniso, erank (definitions in the docstring).
+
+**Observation (existing checkpoints 0 / 64 / 512 / 2000 / 8000 / 143000, both sizes; seen before writing this):**
+- At step 64, emb0 = 1.000: the input embedding has not changed.
+- The mid layer has moved: CKA to its own init is 0.67–0.71.
+- Its CKA to the embedding drops from 0.75–0.76 to 0.57–0.59.
+- Anisotropy rises from 0.47–0.53 to 0.60–0.63. Effective rank falls from 152–160 to 124–127.
+- By step 2000 the embedding has started to change (emb0 0.76–0.90) and embed recovers (0.67–0.79).
+
+**Expectations for the dense checkpoints** (1, 2, 4, 8, 16, 32, 128, 256, 1000; both sizes):
+- **E1.** xfam has a minimum in steps [32, 256], at least 0.05 below step 0.
+- **E2.** emb0 ≥ 0.99 at every step ≤ 256: the dip happens while the embedding is still fixed, so the blocks drive it.
+- **E3.** Among steps ≤ 512, aniso peaks within one checkpoint of the xfam minimum. Candidate mechanism: a common direction swamps the inherited token structure.
+- **E4.** erank decreases from step 0 to the xfam minimum.

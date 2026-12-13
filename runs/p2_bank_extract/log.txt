@@ -108,3 +108,8 @@
 00:55:24 [extract] olmo1b@step1907359: recall 0.309, max|h| 75, 23s
 00:55:25 [bank] olmo1b@step1907359: L=16 d=2048 target merged with next text: 0
 00:55:25 [bank] done
+05:17:11 [extract] pythia160m@step1 64/1196  recall so far 0.000  0s
+05:17:15 [extract] pythia160m@step1: recall 0.005, max|h| 5, 4s
+05:17:15 [bank] pythia160m@step1: L=12 d=768 target merged with next text: 0
+05:17:15 [bank] done
+05:17:24 [extract] pythia160m@step2 64/1196  recall so far 0.000  0s

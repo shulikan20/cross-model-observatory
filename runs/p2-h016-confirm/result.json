@@ -1,0 +1,28 @@
+{
+ "trained": {
+  "nature": 0.7386309523809521,
+  "convention": 0.6964880952380952,
+  "diff": 0.042142857142856927,
+  "ci": [
+   -0.001684523809523727,
+   0.08172619047619034
+  ],
+  "ols_coef": 0.052113977701798514,
+  "ols_p": 0.0004940481974864486,
+  "zipf_coef": 0.03612724840196227,
+  "per_cat": "{('convention', 'civic'): 0.705, ('convention', 'finance'): 0.694, ('convention', 'game'): 0.641, ('convention', 'institution'): 0.694, ('convention', 'legal'): 0.678, ('convention', 'role'): 0.766, ('nature', 'animal'): 0.778, ('nature', 'body'): 0.778, ('nature', 'landform'): 0.736, ('nature', 'plant'): 0.675, ('nature', 'substance'): 0.738, ('nature', 'weather'): 0.727}"
+ },
+ "random": {
+  "nature": 0.08333333333333331,
+  "convention": 0.07666666666666666,
+  "diff": 0.006666666666666654,
+  "ci": [
+   -0.021666666666666667,
+   0.03666666666666665
+  ],
+  "ols_coef": 0.007654219783684895,
+  "ols_p": 0.6238035731964356,
+  "zipf_coef": 0.0035780910036893356,
+  "per_cat": "{('convention', 'civic'): 0.08, ('convention', 'finance'): 0.12, ('convention', 'game'): 0.09, ('convention', 'institution'): 0.05, ('convention', 'legal'): 0.08, ('convention', 'role'): 0.04, ('nature', 'animal'): 0.13, ('nature', 'body'): 0.08, ('nature', 'landform'): 0.08, ('nature', 'plant'): 0.09, ('nature', 'substance'): 0.07, ('nature', 'weather'): 0.05}"
+ }
+}

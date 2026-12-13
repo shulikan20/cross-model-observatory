@@ -137,3 +137,14 @@ The user asked for a scope between minimal and full, on cloud + Mac, with a clou
 - Checkpoint weights are deleted from the HF cache after extraction (`scripts/extract_prune.py`). Only non-pinned revisions are deleted. The activation caches are kept.
 - Phase-1 caches (cache/b3, b5, m1x) were deleted at 19:58 UTC on 12 Dec. They are regenerable from their run configs.
 - The disk had 14 GB free before that.
+
+## D-022 — Emergence test with the formation worlds is not run (2026-12-13)
+- **Planned design.** A gets E + U (entity + rule), B gets E + R (entity + relation). Rule application needs R and U together.
+- **Why it can't qualify.** Brief criterion 2 requires that a simple combination of their information doesn't solve the task. Every model in the population applies the rule when given the concatenated text (H-018: application index 0.71–1.59 on held-out), so concatenation already solves it. No interaction result could meet criteria 1–3 in this paradigm.
+- **What emergence would need.** A task that no single model solves even with all the text: beyond-capacity composition, long chains, or information that can't be serialised. That isn't feasible with 0.5–3B models on CPU now. It goes on the list as an open question.
+- **Instead.** Integration results stay framed as competition and transfer (H-022, H-023, H-025): what survives and what gets overwritten, not emergence.
+
+## D-023 — H-016 test words (2026-12-13)
+- New words in balanced categories (6 × 10 per basis), chosen by category before any states were computed.
+- Emotion words are excluded: they were the highest-agreeing group in the bank, and their nature tag is debatable (H-021 studies them separately).
+- Frequency could not be fully matched with whole categories (Zipf 4.20 against 4.47). It enters as a pre-specified covariate rather than by trimming items after the fact.
