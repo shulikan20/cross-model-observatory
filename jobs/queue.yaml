@@ -75,7 +75,7 @@ jobs:
     done: runs/p2_convergence_olmo/results.json
     cmd: python3 -m experiments.p2_convergence --sizes olmo1b --steps 0,300,10000,30000,100000,300000,1000000,1907359 --refs qwen1.5b,smollm1.7b,pythia1.4b --out p2_convergence_olmo
   - id: rule-transplant-op
-    where: mac     # H-020a, pre-registered FINDINGS 2026-12-13 00:52
+    where: mac     # H-020a, pre-registered FINDINGS 2026-12-13 00:49
     deps: []
     done: runs/p2-rule-transplant-op/olmo1b.json
     cmd: python3 -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_op.yaml

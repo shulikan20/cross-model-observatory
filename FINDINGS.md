@@ -1096,7 +1096,7 @@ Runs: `runs/p2-rule-locus/` and `runs/p2-rule-transplant/` (Mac; finished during
   - If R1 holds, H-019 → replicated (a second checkpoint series from another lab and dataset).
   - R2–R4 are scored separately; each can fail without killing H-019.
 
-## 2026-12-13 00:52 UTC — Pre-registration: H-020a, does the digested operator state transfer with an operator-family map? (investigative; val twins)
+## 2026-12-13 00:49 UTC — Pre-registration: H-020a, does the digested operator state transfer with an operator-family map? (investigative; val twins)
 **Why.**
 - In the 5 × 5 run, the ridge maps were fit on bank sentences plus the *other* rule families' texts. With only one operator rule, no operator-family text was in the fit.
 - So the null for operator restw transfer (≤ 0.06) could be "the intervention didn't reach the representation".
