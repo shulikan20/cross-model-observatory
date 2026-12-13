@@ -6,7 +6,7 @@ Started automatically by lab.runs.Logger (once per process). A daemon thread mea
   Linux : VmRSS from /proc/self/status
 It writes a "[mem]" line to the run log every `log_every` seconds. Growth beyond 1.5x + 2 GB of the footprint
 settled after start-up (10 min) logs a WARNING on every check (a leak shows within minutes; the job keeps running).
-Only past a machine-safety cap (80% of physical RAM, or LAB_MEM_LIMIT_GB) does it log and exit with code 86.
+It never stops a job by default; only a job that sets LAB_MEM_LIMIT_GB is stopped (exit 86) past that limit.
 LAB_MEM_GUARD=0 disables it.
 """
 from __future__ import annotations
@@ -51,14 +51,13 @@ def total_ram_gb() -> float:
 
 
 def start(log, limit_gb: float | None = None, every: int = 30, log_every: int = 120, warmup: int = 600):
-    """Growth (the leak signature) only WARNS; the hard stop is a machine-safety cap, not a job-size rule:
-    LAB_MEM_LIMIT_GB if set, else 80% of physical RAM (2026-12-13, after the user's point that a fixed 10 GB cap
-    would kill legitimately large jobs)."""
+    """Observe only (user's decision, 2026-12-13): log the footprint, WARN on growth (the leak signature), never
+    stop a job unless that job explicitly sets LAB_MEM_LIMIT_GB. Whether to restart is decided by reading the log."""
     global _started
     if _started or os.environ.get("LAB_MEM_GUARD", "1") == "0":
         return
     _started = True
-    limit = limit_gb or float(os.environ.get("LAB_MEM_LIMIT_GB", 0) or 0.8 * total_ram_gb())
+    limit = limit_gb or float(os.environ.get("LAB_MEM_LIMIT_GB", 0) or 0)  # 0 = never stop (observe only)
     t0 = time.time()
 
     def run():
@@ -71,11 +70,11 @@ def start(log, limit_gb: float | None = None, every: int = 30, log_every: int = 
                 grow = base is not None and gb > 1.5 * base + 2.0
                 if grow or time.time() - last_log >= log_every:
                     log(f"[mem] footprint {gb:.1f} GB (settled {base if base is None else round(base, 1)}, "
-                        f"safety cap {limit:.1f})" + ("  WARNING: growing, possible leak" if grow else ""))
+                        f"RAM {total_ram_gb():.0f} GB" + (f", cap {limit:.1f}" if limit else "") + ")" + ("  WARNING: growing, possible leak" if grow else ""))
                     last_log = time.time()
-                if gb > limit:
+                if limit and gb > limit:
                     log(f"[mem] ABORT: footprint {gb:.1f} GB > safety cap {limit:.1f} GB "
-                        f"(80% of RAM unless LAB_MEM_LIMIT_GB is set)")
+                        f"(LAB_MEM_LIMIT_GB)")
                     os._exit(86)
             time.sleep(every)
     threading.Thread(target=run, daemon=True, name="memguard").start()

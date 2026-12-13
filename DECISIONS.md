@@ -233,6 +233,5 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
 - **Why:** the G4 leak (D-030 fix) went unnoticed for ~45 min and pushed the user's Mac into swap. On macOS, plain RSS hid it: it read 186 MB while the footprint was 17 GB of unified/MPS memory.
 - **What:** `lab/memguard.py`, started by every `lab.runs.Logger`.
   - It logs the process footprint every 2 min ("[mem]" lines): `top`'s footprint on macOS, VmRSS on Linux.
-  - **Revised the same evening at the user's prompt:** a fixed 10 GB kill would stop legitimately large jobs. So growth only warns (footprint > 1.5 × the value settled after 10 min + 2 GB, logged as WARNING on every check). The hard stop (exit 86) is a machine-safety cap at 80% of physical RAM, overridable with LAB_MEM_LIMIT_GB per job.
-  - Tested: exit 86 with a log line at the cap.
+  - **Revised twice the same evening, by the user's decision: observe only.** No automatic stop: a job may use the memory it needs. Growth (footprint > 1.5 × the value settled after 10 min + 2 GB) logs a WARNING on every check, and I decide on a restart from the log. A hard stop exists only for a job that sets LAB_MEM_LIMIT_GB explicitly (tested: exit 86 with a log line).
 - **Standing rule:** before queuing a new script on the Mac, its smoke run must show the [mem] footprint flat across at least 3 iterations of its main loop. When checking a long run, read its [mem] lines first.
