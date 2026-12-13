@@ -390,11 +390,11 @@
    "mode": "confirmatory",
    "prediction": "B2: cross-type 2v2 vision->LM >= 0.75, >= pixel floor + 0.10, >= vit-rand + 0.10; trained LMs >= rand LM + 0.10 (FINDINGS 2026-12-13 G3b).",
    "kill_criterion": "B2 fails on the confirm pairs.",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "G3 vision-language relations",
    "findings_ref": "FINDINGS 2026-12-13 G3b expectations",
    "created": "2026-12-13T17:12:44",
-   "updated": "2026-12-13T17:12:44"
+   "updated": "2026-12-13T17:57:19"
   }
  ],
  "hypothesis_runs": [
@@ -521,6 +521,11 @@
   [
    "H-032",
    "p2-relations",
+   "evidence"
+  ],
+  [
+   "H-033",
+   "runs/p2-relations/results_v2_confirm.json",
    "evidence"
   ]
  ],
@@ -926,6 +931,12 @@
    "running",
    "created",
    "2026-12-13T17:12:44"
+  ],
+  [
+   "H-033",
+   "confirmed_heldout",
+   "Confirm pairs: B1-B4 all met (cross-type vision->LM 0.84 vs floors 0.57-0.62; CLIP 0.92; role binding null). FINDINGS 2026-12-13 G3b RESULT",
+   "2026-12-13T17:57:19"
   ]
  ]
 }

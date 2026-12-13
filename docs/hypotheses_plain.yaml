@@ -190,6 +190,7 @@ H-033:
   plain: With scenes where object positions, sizes and backgrounds vary (so raw pixels no longer give
     the answer), vision models that never read text still organise kinds of spatial relation (a gap above,
     resting on top, side by side, bigger) the way language models do, for unseen objects.
-  evidence: 'Explore pairs: all 4 predictions met. A map from vision to language space places held-out
-    relation kinds correctly 86% of the time, vs 54-65% for pixels and a random network; CLIP (saw text)
-    91%. Which object is where does not transfer. Held-out confirm pairs running (one look).'
+  evidence: Confirmed on held-out object pairs (same models). A map from vision to language space places
+    held-out relation kinds correctly 84% of the time, vs 57-62% for pixels and a random network; CLIP
+    (saw text) 92%. Which object is where does not transfer. No intervention yet, so "the models use it"
+    is not shown.

@@ -2179,3 +2179,24 @@ Operator, cross-model, medians (E = 1 B keeps its rule, 0 B switched; damaged ce
   - that the shared part is more than "kind of layout" (the cross-type pairs are layout kinds);
   - anything about causal relations.
 - Confirm pairs: `python3 -m experiments.p2_relations analyse --v2 --split confirm`, same code, run once.
+
+## 2026-12-13 17:57 UTC — G3b RESULT (confirm pairs, one look, same code): H-033 confirmed on held-out
+Scored by `experiments/p2_relations_v2_score.py confirm` (the explore scorer, unchanged). Unseen objects in unseen pairs; same models.
+
+| measure (confirm; image-only = dinov2s, vit-sup, CLS+mean) | image-only | CLIP | vit-rand | pixels / rgb | criterion |
+|---|---|---|---|---|---|
+| S layout-type 4-way | 0.71 | 0.82 | 0.33 | 0.29 / 0.34 | B1: ≥ 0.49 and ≥ 0.43 → **met** |
+| F cross-type 2v2 vision→LM | **0.84** | 0.92 | 0.62 | 0.57 / 0.60 | B2: ≥ 0.75, ≥ 0.70, ≥ 0.72; rand-LM target 0.68 (+0.10 → 0.78) → **met** |
+| F contact 2v2 vision→LM | 0.83 | 0.92 | 0.51 | 0.53 / 0.53 | B3: ≥ 0.70 and ≥ 0.63 → **met** |
+| F antonym 2v2 (role binding) | ≤ 0.56 | ≤ 0.50 | ~0.50 | ~0.50 | B4: max 0.556 ≤ 0.60 → **met** (null) |
+
+- **Result:** H-033 is confirmed on held-out pairs (not replicated: same models, same scene generator).
+  - Vision encoders trained only on images carry the *kind* of spatial relation (a gap above, resting on, side by side, bigger) linearly, in a way that maps onto language-model space for unseen objects.
+  - They do so beyond what pixels or a random network give: 0.84 against 0.57–0.62.
+  - The effect holds for every LM target (0.78–0.91 per source × LM) and for both encoders (DINOv2 0.86–0.89; supervised ViT 0.79–0.80).
+- **Not shown:**
+  - Which object occupies which role does not map, for any source.
+  - The vision models' *use* of this structure is untested (no intervention).
+  - The 4 layout kinds are coarse. The shared part may be "a gap vs contact vs side-by-side vs size" rather than relation meaning proper.
+  - CLIP (text-trained) is higher everywhere, as on explore.
+- **Contrast with G2 (flags):** physical relations line up across modalities; conventional symbols mostly don't. Two experiments, different stimuli; this fits the nature/convention variable but doesn't isolate it.
