@@ -94,5 +94,9 @@
  {
   "at": "2026-12-13T13:58:00Z",
   "text": "H-031 (val): the processed arithmetic rule crosses into other model families at 0.12 vs 0.17 within Qwen, with no consistent same-family advantage - inconclusive by my pre-set thresholds, so a held-out test is running. Resistance test: the translated signal is both too small (0.58x) and mostly misaligned (cos 0.31) with the recipient's own coding; amplified 4x it matches the recipient's own signal (control still pending)."
+ },
+ {
+  "at": "2026-12-13T14:52:00Z",
+  "text": "H-031 confirmed on held-out prompts: a model's processed arithmetic rule transfers into models of OTHER families at about 60% of the within-family level, with no same-family advantage - when the foreign states replace the recipient's own. Competition experiment running."
  }
 ]

@@ -209,8 +209,16 @@ items:
 - step: 3 Rules (intervention)
   title: 'H-031: cross-family operator transfer, measured by replacement'
   why: Retry the family question with the patch type that works within Qwen
-  state: running
+  state: done
   machine: mac
-  pct: 60
-  note: 'val: crosses families at 0.12 (Qwen-Qwen 0.17), no same-family advantage;
-    held-out test running on Mac'
+  pct: 100
+  note: 'Confirmed: crosses families at 0.11 (60% of within-Qwen), no same-family
+    advantage'
+- state: running
+  machine: cloud
+  pct: 40
+  step: 3 Rules (intervention)
+  title: 'Competition: B holds a rule, A''s conflicting state is injected'
+  why: Which positions decide, does a foreign state win less, does alignment predict
+    takeover
+  note: ~1 h

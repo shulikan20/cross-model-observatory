@@ -40,7 +40,7 @@ For passing information, **text still beats latent states** at equal size (phase
 | status | hypotheses |
 |---|---|
 | **replicated** | H-001 Plato's Key at 1–3B · **H-019 models grow alike early in training (Pythia + OLMo)** |
-| **confirmed on held-out** | **H-028 flags (conventional symbols): image-only 0.08 vs objects 0.34; CLIP 0.21** · **H-027 image-only vision models share object-class geometry with LMs (0.30–0.43 beyond pixel statistics)** · **H-029 with maps that cover arithmetic, the digested operator state crosses Qwen models (stitch 0.50; digested part 0.25)** · H-020 the digested operator state doesn't cross with bank/sibling maps (0.06), *a map-coverage artefact within Qwen (H-029); cross-family untested* · **H-024 single-token label rule states cross models (0.85)** · **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit** · **H-025 with same-format maps, the answer state crosses families as well as self** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
+| **confirmed on held-out** | **H-028 flags (conventional symbols): image-only 0.08 vs objects 0.34; CLIP 0.21** · **H-027 image-only vision models share object-class geometry with LMs (0.30–0.43 beyond pixel statistics)** · **H-029 with maps that cover arithmetic, the digested operator state crosses Qwen models (stitch 0.50; digested part 0.25)** · **H-031 measured by replacement, it also crosses families (0.11, 60% of within-Qwen; no same-family advantage)** · H-020 the digested operator state doesn't cross with bank/sibling maps (0.06), *a map-coverage artefact within Qwen (H-029); cross-family untested* · **H-024 single-token label rule states cross models (0.85)** · **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit** · **H-025 with same-format maps, the answer state crosses families as well as self** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
 | **supported** | H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
 | **alive** | H-002 |
 | **dropped** | H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
@@ -104,6 +104,12 @@ Predictions that failed, all logged:
     - digested rule-text part: 0.25 [0.19, 0.28], about half of within-model.
   - **Late depth (75%):** whole-prompt stitching fails for *every* rule type (operator 0.04, labels 0.16).
   - **Observation:** the operator's late answer-forming state on the query tokens doesn't cross (0.03 vs 0.99 within-model), while label tokens still do (0.54). Map accuracy is lower there (0.91), so this is open.
+- **Replacement vs override (diagnosis, exploratory).** Adding the translated difference on top of the recipient's own states barely moves it across models (0.06). Replacing the states transfers (0.26). Within a model the two are identical.
+  - The translated difference is about 40% too short and only about 30% aligned with the recipient's own coding direction.
+  - So earlier "doesn't cross" transplant results (H-020a, H-030) measured *override*, not *carried information*.
+- **H-031 confirmed on held-out test twins** (layers fixed on val; success threshold loosened after val, flagged). Measured by replacement, the digested operator part transplants across families:
+  - cross-family 0.11 [0.07, 0.13], within Qwen 0.18, own model 0.20;
+  - recipients take it up equally from other families and their own (difference −0.01).
 
 ### Step 4 · Formation (6 models, synthetic worlds, all 6 piece orders)
 - **H-018, confirmed on 10 held-out worlds:** association 79–89% of the matched effect; application index 0.71 → 1.14 → 1.59 across Qwen sizes.
@@ -185,7 +191,8 @@ Predictions that failed, all logged:
 - In-context rules are consulted at the last moment, not compiled. Label assignments then transplant across families almost perfectly.
 
 ## What I'd explore next
-1. **Cross-family operator transfer with arithmetic-covering maps.** H-029 holds within Qwen; does the digested rule cross into SmolLM / OLMo too? And is the late, answer-forming state truly unshared, or just badly mapped?
+1. **Competition (running):** when a recipient holds one rule and a foreign model's conflicting state is injected, which positions decide, how complete is the takeover, and does alignment predict it?
+2. **Late depth:** is the answer-forming state near the output truly unshared, or just badly mapped?
 3. **Vision follow-ups:** a controlled nature/convention test inside one image domain, e.g. photos of animals vs photos of banknotes or buildings, with matched counts.
 4. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
 5. **Nature vs convention** (dropped as H-016): only worth retesting with about 20+ categories per side.

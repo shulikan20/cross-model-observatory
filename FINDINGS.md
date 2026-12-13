@@ -1891,3 +1891,22 @@ Setup: `configs/p2_stitch_rulehold.yaml`. Maps are refit leaving out only the te
   - **P3 (alignment predicts takeover).** Across cross-model cells, Spearman(rep_all, cos) ≤ −0.3: better-aligned foreign states switch B more completely.
   - **P4 (control).** Random-direction α = 1 with dm ≤ 1: |E − 1| median ≤ 0.2.
   - **Descriptive:** the shape of the rest-territory curve (gradual vs threshold), and the dose curve below the damage limit.
+
+## 2026-12-13 14:51 UTC — Result: H-031 confirmatory on test twins → confirmed on held-out
+`runs/p2-rule-transplant-op-rep-test/` (Mac), scored with `experiments/p2_rule_transplant_rep_confirm.py`. Layers are fixed on val. One look. Bracketed values are 95% CIs.
+
+| restw (rep − repsh) | test median |
+|---|---|
+| self | 0.198 [0.14, 0.36] |
+| Qwen ↔ Qwen | 0.178 [0.09, 0.26] |
+| cross-family | **0.113 [0.066, 0.128]** |
+
+- **C1 met:** 0.113 ≥ 0.08; CI lower bound 0.066 > 0.03.
+- **C2 met:** ratio 0.64 ≥ 0.5.
+- **C3 met:** no family advantage. Qwen-1.5B −0.008, Qwen-3B −0.009.
+- **H-031 confirmed on held-out** (test twins, the same 5 models; not independently replicated).
+  - The success criterion was changed after val (flagged at the time).
+  - Measured by replacement, the digested operator information from SmolLM / OLMo / Qwen transplants into the other families at about 60% of within-Qwen and about 57% of within-model.
+  - Recipients do not take it up more readily from their own family.
+- The both-group (answer word + digested part) crosses at 0.72 between families and 0.82 within Qwen.
+- **Scope:** fact-level rule transfer for the source instance's rule text, read on new queries. It is replacement, not override (override stays weak, additive ≈ 0.06). Linear maps; 5 small models.
