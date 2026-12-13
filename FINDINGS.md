@@ -1299,3 +1299,14 @@ Run `runs/p2-integration-latent/`. Scorer: `experiments/p2_integration_latent_sc
 - **P2.** Pooled non-self T ≤ 0.5 × pooled self T.
 - **P3.** Pooled non-self T > 0.05: a small content signal does cross.
 - **Kill:** non-self T ≥ 0.75 × self T, i.e. the source doesn't matter, as with text. If P1 fails, the test is uninformative, not a kill.
+
+## 2026-12-13 03:05 UTC — Pre-registration: rule transplant on test twins (confirmatory; H-020 and new H-024)
+Config: `configs/p2_rule_transplant_test.yaml`. Test twins; rules operator × 3 and classify1 × 5; 5 × 5 models; same grid, controls and maps as on val. Job: rule-transplant-test (Mac).
+**Scorer:** `experiments/p2_rule_transplant_confirm.py`, written now. For every (rule, donor, recipient, token group), the layer pair is the one that was best on **val**; the test value is read at that pair. There is no selection on test. Sanity check: pointed at the val run, it reproduces the val medians.
+- **H-024 (new): a single-token label rule state transfers across models.**
+  - **C1.** classify1 diffw, all cross-model pairs (Qwen ↔ Qwen + cross-family): median ≥ 0.60. Val was about 0.91 at the best layer.
+  - **Kill:** median < 0.30.
+- **H-020: the digested operator state is model-specific.**
+  - **C2.** Operator restw, all cross-model pairs: median ≤ 0.10.
+  - **Kill:** ≥ 0.25.
+  - **C3 (sanity).** Operator restw self in qwen1.5b / qwen3b: median ≥ 0.20. If C3 fails, C2 is uninformative.

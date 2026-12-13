@@ -104,3 +104,8 @@ jobs:
     deps: []
     done: runs/p2-integration-latent-test/B_olmo1b.json
     cmd: python3 -m experiments.p2_integration_latent --config configs/p2_integration_latent_test.yaml
+  - id: rule-transplant-test
+    where: mac   # H-020 + H-024 confirmatory, pre-registered FINDINGS 2026-12-13 03:05
+    deps: []
+    done: runs/p2-rule-transplant-test/olmo1b.json
+    cmd: python3 -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_test.yaml

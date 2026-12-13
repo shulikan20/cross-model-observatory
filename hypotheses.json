@@ -234,11 +234,11 @@
    "mode": "investigative",
    "prediction": "Test twins: cross-model restw transfer <=0.1 even with an operator-family-fitted map, while within-model restw in qwen1.5b/qwen3b >=0.3; a transplanted classify1 label generalises to new query items (>=0.5 of the within-source effect).",
    "kill_criterion": "Cross-model restw >=0.3 with an operator-fitted map (then the earlier null was the map's fault).",
-   "status": "supported",
+   "status": "running",
    "family": "rules",
    "findings_ref": "FINDINGS 2026-12-13 00:40",
    "created": "2026-12-13T00:40:50",
-   "updated": "2026-12-13T02:02:42"
+   "updated": "2026-12-13T03:05:52"
   },
   {
    "id": "H-021",
@@ -275,6 +275,18 @@
    "findings_ref": "FINDINGS 2026-12-13 03:04",
    "created": "2026-12-13T03:04:06",
    "updated": "2026-12-13T03:04:06"
+  },
+  {
+   "id": "H-024",
+   "statement": "A rule whose label is a single token: its in-context state transplanted at the label positions changes another model's answer (label identity transfers across models).",
+   "mode": "confirmatory",
+   "prediction": "Test twins, val-chosen layers: classify1 diffw cross-model median >= 0.60",
+   "kill_criterion": "median < 0.30",
+   "status": "running",
+   "family": "D",
+   "findings_ref": "FINDINGS 2026-12-13 03:05",
+   "created": "2026-12-13T03:05:52",
+   "updated": "2026-12-13T03:05:52"
   }
  ],
  "hypothesis_runs": [
@@ -346,6 +358,16 @@
   [
    "H-023",
    "p2-integration-latent-test",
+   "evidence"
+  ],
+  [
+   "H-024",
+   "p2-rule-transplant",
+   "evidence"
+  ],
+  [
+   "H-024",
+   "p2-rule-transplant-test",
    "evidence"
   ]
  ],
@@ -589,6 +611,18 @@
    "running",
    "created",
    "2026-12-13T03:04:06"
+  ],
+  [
+   "H-020",
+   "running",
+   "confirmatory test-split run queued (FINDINGS 2026-12-13 03:05): C2 operator restw cross-model <= 0.10, kill >= 0.25",
+   "2026-12-13T03:05:52"
+  ],
+  [
+   "H-024",
+   "running",
+   "created",
+   "2026-12-13T03:05:52"
   ]
  ]
 }
