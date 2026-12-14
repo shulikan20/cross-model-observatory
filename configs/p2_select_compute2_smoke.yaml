@@ -1,0 +1,9 @@
+name: p2-select-compute2-smoke
+date: 2026-12-14
+mode: investigative      # SC-2 / H-067: FINDINGS 2026-12-14 SC-2 expectations
+seed: 0
+rules: [maxmin, opswap]
+eval_split: val
+n_items: 1
+n_bands: 8
+models: [qwen0.5b]

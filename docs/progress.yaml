@@ -1,4 +1,4 @@
-updated: '2026-12-14T14:03:00Z'
+updated: '2026-12-14T15:33:00Z'
 eta_finish: 'Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel'
 items:
 - step: 1 Phase-1 close-out
@@ -507,10 +507,10 @@ items:
 - step: R Internal communication (D-036)
   title: Latent vs text vs structured channels, same content and budget, by content type
   why: Tests whether mapped states carry some kinds of information better than words
-  state: queued
+  state: running
   machine: mac
-  pct: 30
-  note: Cloud receivers lost in a container restart (13:12); all receivers now on the Mac after LS-2
+  pct: 35
+  note: Receivers running on the Mac worker since 14:50 UTC; ETA this evening
 - step: R Functional differentiation (D-036)
   title: 'Dyn-5: is symbol capture an adjacency effect? Distance dose curve, 7 models (H-061)'
   why: Tests the 'adjacency' part of the selection-stage picture
@@ -529,10 +529,11 @@ items:
 - step: R Block M stages (D-036)
   title: 'LS-2: does the last retrieval copy the word as written? Mixed-language recipients (H-065)'
   why: Explains why foreign-language donors move content earlier
-  state: running
+  state: done
   machine: mac
-  pct: 20
-  note: Held-out contents; ETA about 15:00 UTC
+  pct: 100
+  note: 'H-065 confirmed on held-out contents: the last retrieval step copies the word as worded in the context; effect flips
+    sign with fact language (3/3)'
 - step: 'R Strengthen: vision role binding (D-036)'
   title: 'VR-1a: do image-only encoders bind top/bottom to the object? (H-063)'
   why: Earlier role-binding nulls used pooled features
@@ -543,14 +544,22 @@ items:
 - step: 'R Strengthen: vision role binding (D-036)'
   title: 'VR-1b: can an LM use the vision role? (H-066)'
   why: Cross-modal transfer of who-is-where, not just relation kind
-  state: queued
+  state: running
   machine: cloud
-  pct: 5
-  note: Pre-registered; runs after SC-1
+  pct: 20
+  note: Smoke ok; explore run on 4 LMs on the cloud, ETA about 17:00 UTC
 - step: R Functional differentiation (D-036)
   title: 'SC-1: does the repairing band carry the rule or the result? (H-064)'
   why: Separates selection from computation with donor operands that differ
-  state: running
+  state: done
   machine: cloud
-  pct: 15
-  note: 'Smoke: attn b4 keeps recipient numbers (rule), attn b5 / MLP b6 carry donor result; full run ETA about 16:00 UTC'
+  pct: 100
+  note: 'H-064 supported (Qwen-0.5B, 1.5B): attention at ~55% selects the rule (own numbers kept), MLPs at ~80% carry the
+    result; Qwen-3B not captured'
+- step: Infrastructure
+  title: Lab UI on the Mac; worker restart; per-machine run logs (D-037, D-038)
+  why: You can browse runs and hypotheses locally; no more merge conflicts on run logs
+  state: done
+  machine: mac
+  pct: 100
+  note: UI built on the Mac (bash ui/start.sh); worker restarted by you from Terminal

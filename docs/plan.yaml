@@ -228,9 +228,9 @@
   question: Is choosing which rule applies separable from computing it and from how the answer is expressed?
   could_show: Separate functions with their own loci, or one entangled process
   level: functional, causal
-  status: 'running (SC-1: selection vs computation with different donor operands)'
-  result: 'Capture by the adjacent rule (Qwen 96%). In Qwen it is undone by attention at 50-62% or MLP at 75-87% (select then
-    compute). Adjacency is not the general cause: across 7 models capture is small and model-specific (H-061 refuted).'
+  status: done (H-064 supported; H-059 alive; H-061 refuted)
+  result: 'Select then compute: attention at ~55% depth restores the rule with the recipient''s own numbers; MLPs at ~80%
+    carry the result (Qwen 0.5B/1.5B). Adjacency is not the general cause of capture.'
 - order: 15.2
   block: 'R. Refinement (D-036): strengthen'
   experiment: Rule code, wording vs computation, with paraphrases every family follows
@@ -264,14 +264,14 @@
   question: Which stage depends on the language of input or output?
   could_show: Where language dependence sits functionally, not just geometrically
   level: causal
-  status: running (LS-1 done, H-062 alive; LS-2 on the Mac)
-  result: Input language gone at the answer position; output language set first, content last; foreign-frame donors move content
-    earlier.
+  status: done (H-062 alive; H-065 confirmed on held-out)
+  result: Input language gone by the answer position; output language set before content; the final step copies the word as
+    worded in context (sign flips with fact language).
 - order: 15.6
   block: 'R. Refinement (D-036): strengthen'
   experiment: Vision → language relation transfer with role binding (location-blind readout)
   question: Does the transferred relation carry who-is-where, not just the relation kind?
   could_show: Role binding crossing modalities, or relation kind only
   level: causal
-  status: running (VR-1a confirmed on held-out, H-063; VR-1b next)
+  status: running (VR-1a confirmed on held-out; VR-1b explore on the cloud)
   result: Object-local features of image-only encoders carry top/bottom role at matched height (0.90-0.92 vs floors 0.52-0.60).

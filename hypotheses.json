@@ -791,6 +791,18 @@
    "findings_ref": "",
    "created": "2026-12-14T13:35:45",
    "updated": "2026-12-14T13:35:45"
+  },
+  {
+   "id": "H-067",
+   "statement": "Selecting an in-context rule and computing its result happen at different depths, selection first, across model families (no capture needed).",
+   "mode": "investigative",
+   "prediction": ">= 75% of eligible model x rule cells have a band moving only the rule (other-wording answer on own numbers >= 0.3) shallower than the band moving the donor's result (>= 0.5); eligible cells from >= 3 families",
+   "kill_criterion": "no rule-only band in >= 50% of eligible cells",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T15:31:51",
+   "updated": "2026-12-14T15:31:51"
   }
  ],
  "hypothesis_runs": [
@@ -2059,6 +2071,12 @@
    "supported",
    "SC-1: Qwen-0.5B and -1.5B (2/2 eligible): attn b4 restores rule with own operands (R +0.53/+0.39, D 0.01); MLP b6 carries donor result (D 0.35/0.51); result first appears at b5-b6 in the plain reference. Qwen-3B not captured (ineligible).",
    "2026-12-14T15:24:39"
+  ],
+  [
+   "H-067",
+   "proposed",
+   "created",
+   "2026-12-14T15:31:51"
   ]
  ]
 }

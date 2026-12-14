@@ -202,5 +202,9 @@
  {
   "at": "2026-12-14T14:03:00Z",
   "text": "Vision models that never saw text record, in each object's own features, whether the other object is above or below it, even at the same height in the image (confirmed on held-out objects, H-063). Earlier 'no role binding' results came from pooled features. Language test: by the time a model assembles its answer, the language the fact was stated in no longer matters, but the output language is fixed before the content arrives. A cloud restart lost one run; long jobs now go to the Mac."
+ },
+ {
+  "at": "2026-12-14T15:33:00Z",
+  "text": "Two clean dissociations. (1) Choosing which rule applies and computing its result happen in different places: attention at about 55% depth picks the rule without touching the numbers, and MLPs about two bands later produce the result (2 Qwen models, H-064). (2) When a model delivers a retrieved fact, the last step copies the word as it was written in the context: swapping in an answer works only if it is in a different language from the model's own facts, and the effect flips sign when the facts' language is changed (3 of 3 models, held-out contents, H-065)."
  }
 ]

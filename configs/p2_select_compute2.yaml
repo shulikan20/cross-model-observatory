@@ -1,0 +1,9 @@
+name: p2-select-compute2
+date: 2026-12-14
+mode: investigative      # SC-2 / H-067: FINDINGS 2026-12-14 SC-2 expectations
+seed: 0
+rules: [maxmin, opswap]
+eval_split: val
+n_items: 12
+n_bands: 8
+models: [qwen1.5b, smollm1.7b, olmo1b, pythia1.4b, qwen3b, smollm360m, qwen0.5b]

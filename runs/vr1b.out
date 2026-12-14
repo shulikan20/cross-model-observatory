@@ -1,0 +1,3 @@
+15:30:06 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+15:30:06 [vr1b] explore: 78 height-matched comparisons (fit sample 80)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5254.60it/s]
