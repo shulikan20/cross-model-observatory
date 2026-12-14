@@ -2775,3 +2775,18 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - The probe is a *trained* reader (a minimal narrator with state access); self-confidence is untrained.
   - Taking the best of 4 layers favours probes slightly, so all layers are reported.
   - One task, one doer.
+
+## 2026-12-14 02:04 UTC — M1b OBSERVATION (explore entities), scored against B0–B3
+`runs/m1b-stored` (Mac), `experiments/m1b_score.py` (committed before results). 216 used cells per model.
+- **Best (f, α) by same-form E, same / cross / ratio, random / wrong:**
+  - Qwen 0.5 ×4: 0.59 / 0.57 / 0.97, 0.05 / 0.07;
+  - SmolLM 0.5 ×4: 0.61 / 0.59 / 0.96, 0.03 / 0.07;
+  - OLMo 0.75 ×4: 0.61 / 0.54 / 0.88, 0.02 / 0.07.
+  - Same pattern at every f (cross/same 0.88–1.12). The effect is dose-dependent, with ×4 needed for ~0.6.
+- **B0, B1 and B2 met in 3 of 3 models.**
+- **B3 (per donor form at the best setting; all recipients):**
+  - sentence 0.70–0.76; paraphrase 0.61–0.77; list 0.65–0.69;
+  - German 0.41–0.53; JSON 0.37–0.39; story 0.15–0.24.
+- **Observation:** a fact's stored twin difference, taken from one form and added to the fact's tokens in another form, makes the model answer with the new value almost as well as the same form's own difference. This holds from 25% depth on, i.e. before retrieval. But **the pooled ratio hides strong differences between donor forms:** prose-like forms transfer fully; German, JSON and story carry roughly a quarter to two-thirds as much.
+- **Confound flagged (not yet tested):** d_Y is a *mean over the fact's tokens*. Story and JSON spans are longest and the value sits at one token, so their difference may point the same way but be smaller. A norm-matched rerun (d_Y rescaled to the recipient's own |d_X|) separates "smaller" from "different". Investigative, next on the cloud.
+- **H-041's stored-content extension:** supported on explore for prose-like forms; open for German / JSON / story until the norm-matched run.
