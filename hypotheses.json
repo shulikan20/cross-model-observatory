@@ -810,11 +810,11 @@
    "mode": "investigative",
    "prediction": "P1 attn b4 drop>=0.25 & >=0.15 beyond noise in >=3/4 eligible primary (Qwen-0.5B/1.5B) cells; P2 same for MLP b6; P3 b4 drop > b0-b2",
    "kill_criterion": "no single band drops R >=0.15 beyond noise in any eligible primary cell",
-   "status": "proposed",
+   "status": "alive",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T16:30:21",
-   "updated": "2026-12-14T16:30:21"
+   "updated": "2026-12-14T17:52:01"
   }
  ],
  "hypothesis_runs": [
@@ -1191,6 +1191,11 @@
   [
    "H-066",
    "runs/p2-vision-roles-lm",
+   "evidence"
+  ],
+  [
+   "H-068",
+   "runs/p2-select-necessity",
    "evidence"
   ]
  ],
@@ -2106,6 +2111,12 @@
    "dropped",
    "VR-1b explore: P0 (LM oracle >= 0.80) met in 1/4 LMs (Qwen-1.5B 0.83; others 0.46-0.67) -> uninterpretable; diagnosis: insufficient sensitivity on the LM readout. Qwen-1.5B exploratory: image-only 0.62-0.67 vs floors 0.51-0.56.",
    "2026-12-14T16:46:47"
+  ],
+  [
+   "H-068",
+   "alive",
+   "SC-3 (amended design, investigative): MLP b6 necessary 3/3 eligible Qwen cells (drop 0.75-0.89, noise-excess same); attention b4 necessary 2/3 (P1 not met; Qwen-1.5B opswap read-in redundant across bands: no single band >0.24, all-attn 0.80). Kill not met.",
+   "2026-12-14T17:52:01"
   ]
  ]
 }

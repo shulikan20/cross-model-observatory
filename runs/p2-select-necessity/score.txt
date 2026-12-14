@@ -1,0 +1,30 @@
+
+== qwen0.5b maxmin informative n=8/16 R base 0.43 sham 0.43 -> not eligible
+   attn drop b0:-0.00 b1:+0.01 b2:+0.02 b3:+0.13 b4:+0.37 b5:+0.16 b6:+0.20 b7:+0.08 all:+0.39
+   attn exc  b0:-0.01 b1:+0.00 b2:+0.02 b3:+0.11 b4:+0.30 b5:+0.16 b6:+0.19 b7:+0.07 all:+0.39
+   mlp  drop b0:-0.01 b1:-0.00 b2:+0.02 b3:+0.06 b4:+0.28 b5:+0.35 b6:+0.17 b7:-0.10 all:+0.39
+   mlp  exc  b0:-0.01 b1:-0.01 b2:+0.01 b3:+0.02 b4:+0.23 b5:+0.31 b6:+0.13 b7:-0.13 all:+0.37
+
+== qwen0.5b opswap informative n=9/16 R base 0.90 sham 0.90 -> eligible
+   attn drop b0:-0.01 b1:+0.00 b2:+0.01 b3:+0.02 b4:+0.63 b5:+0.33 b6:+0.04 b7:+0.03 all:+0.79
+   attn exc  b0:-0.01 b1:+0.00 b2:+0.01 b3:+0.02 b4:+0.62 b5:+0.32 b6:+0.03 b7:+0.03 all:+0.74
+   mlp  drop b0:-0.01 b1:+0.00 b2:+0.00 b3:+0.02 b4:+0.16 b5:+0.71 b6:+0.82 b7:+0.14 all:+0.82
+   mlp  exc  b0:-0.00 b1:+0.00 b2:+0.00 b3:+0.01 b4:+0.13 b5:+0.65 b6:+0.82 b7:+0.11 all:+0.83
+
+== qwen1.5b maxmin informative n=8/16 R base 0.98 sham 0.98 -> eligible
+   attn drop b0:-0.00 b1:-0.00 b2:+0.00 b3:+0.01 b4:+0.71 b5:+0.65 b6:+0.70 b7:+0.02 all:+0.97
+   attn exc  b0:+0.00 b1:+0.00 b2:-0.00 b3:+0.01 b4:+0.69 b5:+0.62 b6:+0.70 b7:+0.02 all:+0.94
+   mlp  drop b0:-0.00 b1:+0.00 b2:+0.00 b3:+0.03 b4:+0.44 b5:+0.63 b6:+0.89 b7:+0.08 all:+0.95
+   mlp  exc  b0:+0.00 b1:+0.00 b2:-0.00 b3:+0.02 b4:+0.30 b5:+0.52 b6:+0.85 b7:+0.08 all:+0.89
+
+== qwen1.5b opswap informative n=11/16 R base 0.98 sham 0.98 -> eligible
+   attn drop b0:+0.00 b1:-0.00 b2:-0.00 b3:+0.00 b4:+0.04 b5:+0.24 b6:+0.02 b7:+0.03 all:+0.80
+   attn exc  b0:+0.00 b1:-0.00 b2:-0.00 b3:+0.00 b4:+0.04 b5:+0.23 b6:+0.01 b7:+0.03 all:+0.78
+   mlp  drop b0:+0.00 b1:+0.00 b2:+0.00 b3:+0.00 b4:+0.04 b5:+0.15 b6:+0.75 b7:+0.33 all:+0.78
+   mlp  exc  b0:+0.00 b1:+0.00 b2:+0.00 b3:+0.00 b4:+0.03 b5:+0.14 b6:+0.75 b7:+0.33 all:+0.77
+
+== H-068 (primary models: Qwen-0.5B, Qwen-1.5B)
+   qwen0.5b opswap: P1 attn b4 True  P2 mlp b6 True  P3 b4 > b0-b2 True  any necessary band True
+   qwen1.5b maxmin: P1 attn b4 True  P2 mlp b6 True  P3 b4 > b0-b2 True  any necessary band True
+   qwen1.5b opswap: P1 attn b4 False  P2 mlp b6 True  P3 b4 > b0-b2 True  any necessary band True
+   eligible primary cells 3: P1 2/3  P2 3/3  P3 3/3; kill (no band necessary anywhere) False

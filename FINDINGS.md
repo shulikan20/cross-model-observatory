@@ -5405,3 +5405,36 @@ This is a redesign, so anything run from it is exploratory until it is pre-regis
 - "Text beats latent" here is a statement about *where receivers read*, not about latent states being worse carriers.
 - A fair latent channel must write where the receiver reads: the attribute positions, or the answer position (cf. C2, H-025, which worked at the answer state).
 - Ramesh & Li (ICML 2025) report activation communication beating language. They combine at a position the receiver reads. Reconciling the two is item D4 in `docs/literature_next_phase.md`.
+
+## 2026-12-14 17:52 UTC: Result: SC-3 (H-068, investigative, amended design). The ~80% MLP band is necessary in 3/3 cells; the ~55% attention band in 2/3, so P1 is not met
+`runs/p2-select-necessity/score.txt`.
+- **Eligible primary cells: 3 of 4.** Qwen-0.5B maxmin fails the gate: it follows "the smaller" only at 0.43.
+- **Informative items per cell:** 8–11 of 16.
+- **Sham = base in every cell.**
+
+Values below are the drop in R under mean-ablation; noise-excess is within 0.15 of the drop throughout:
+
+| cell | attn b4 | attn b5 | attn b6 | MLP b5 | MLP b6 | attn all |
+|---|---|---|---|---|---|---|
+| Qwen-0.5B opswap | **0.63** | 0.33 | 0.04 | 0.71 | **0.82** | 0.79 |
+| Qwen-1.5B maxmin | **0.71** | 0.65 | 0.70 | 0.63 | **0.89** | 0.97 |
+| Qwen-1.5B opswap | 0.04 | 0.24 | 0.02 | 0.15 | **0.75** | 0.80 |
+
+**As pre-registered** (threshold: ≥ 3/4 of eligible cells):
+- **P1** (attention b4 necessary): 2/3, **not met**.
+- **P2** (MLP b6 necessary): 3/3, **met**.
+- **P3** (b4 drop > b0–b2): 3/3, met.
+- **Kill not met:** necessary bands exist in every cell.
+
+**Result.**
+- The late MLP band (75–87% depth) is necessary for the rule's answer in every eligible Qwen cell. Together with SC-1's sufficiency, the "compute" stage is now shown both ways in Qwen.
+- For selection, attention is necessary *as a whole* (all-band ablation 0.79–0.97), but its location is not one band:
+  - in Qwen-0.5B opswap it is b4;
+  - in Qwen-1.5B maxmin each of b4, b5 and b6 alone removes about 0.7;
+  - in Qwen-1.5B opswap no single band does (largest 0.24 at b5), so the read-in is redundant across bands.
+- Sufficiency (SC-1: b4 alone repairs) and necessity therefore come apart in Qwen-1.5B opswap. A single band can carry the rule, but no single band is required. This is the pattern Makelov et al. warn about for sufficiency-only evidence.
+
+**Status:** H-068 alive.
+- Computation band: necessary (3/3).
+- Selection: necessary as attention overall, but not localised to one band (2/3).
+- Investigative, amended design (see the two amendments). **Qwen only.**
