@@ -2723,3 +2723,13 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
     - "One-way": one of D1 / D2 holds.
   - Also reported: German-frame content (C_de) under steering, i.e. whether content survives into the language the model is pushed toward.
 - **Caveat written now:** output language is one dimension of "realisation". Register and length are untested here.
+
+## 2026-12-14 01:16 UTC — H-041 RESULT (M1 confirm entities, one look): confirmed on held-out, in its narrow (retrieved-content) form
+`runs/m1-forms-confirm` (Mac), same code and scorer.
+- **K0:** every form is followed in every model (100%).
+- **At f 0.9, same / cross:** Qwen-1.5B 0.65 / 0.68; SmolLM 0.83 / 0.84; OLMo 0.74 / 0.76. Cross/same 1.01–1.05.
+- **K1 met in 3 of 3 models. K2 met** (sameval, noise ≤ 0.02).
+- **Per donor form at 0.9:** 0.61–0.92. German 0.68 / 0.83 / 0.75.
+- **At 0.75:** same-form is still only 0.06–0.16.
+- **Geometry** does not predict which form pairs transfer (ρ −0.41 to 0.00).
+- **H-041 confirmed on held-out entities** (same 3 models; not replicated). Scope, as written in the M1 observation: content *after retrieval* onto the question tokens is form- and language-independent. Whether stored content is form-invariant is M1b's question.

@@ -486,11 +486,11 @@
    "mode": "exploratory",
    "prediction": "prediction set before the M1 run",
    "kill_criterion": "no band where cross-form patch >= 0.5 of same-form",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-13T23:59:14",
-   "updated": "2026-12-13T23:59:14"
+   "updated": "2026-12-14T01:16:49"
   },
   {
    "id": "H-042",
@@ -698,6 +698,11 @@
   [
    "H-040",
    "runs/p2-footprint-patch",
+   "evidence"
+  ],
+  [
+   "H-041",
+   "runs/m1-forms-confirm",
    "evidence"
   ]
  ],
@@ -1223,6 +1228,12 @@
    "supported",
    "Test: Spearman 0.62 (criterion met) but fragile: leave-one-out 0.45-0.81, new rules only -0.80 (n 4); only add-vs-multiply carried by ordinary maps; difference maps carry offset-type rules only. FINDINGS 2026-12-14 H-040 RESULT",
    "2026-12-14T00:52:27"
+  ],
+  [
+   "H-041",
+   "confirmed_heldout",
+   "Confirm entities: retrieved content on question tokens at 0.9 is form-independent (cross/same 1.01-1.05 in 3 families; German facts work as well as English). Narrow: post-retrieval only; stored content = M1b. FINDINGS 2026-12-14",
+   "2026-12-14T01:16:49"
   ]
  ]
 }
