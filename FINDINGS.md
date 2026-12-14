@@ -5334,3 +5334,19 @@ Run `runs/p2-select-compute` (cloud), scorer `experiments/p2_select_compute_scor
 - **Lean:** 55%. Qwen shows it, but other families may select and compute in one step.
 - **Machine:** the cloud, one model per call, after VR-1b. A smoke run (Qwen-0.5B, 1 item per rule) comes first; any
   design change after it will be noted.
+
+## 2026-12-14 16:30 UTC: SC-3 expectations (H-068, investigative; written before any SC-3 run)
+**Question.** SC-1 (H-064) showed *sufficiency*: patching attention outputs at about 55% depth (b4) from a donor restores which rule applies, and patching MLP outputs at about 80% (b6) moves the result. Are those bands also *necessary* in ordinary, uncaptured runs?
+**Design** (`experiments/p2_select_necessity.py`). Recipient: "In Zeta arithmetic, a sT b means {T wording}. So x sT y =", wording alternating clean/flipped. Rules opswap and maxmin, validation operands, 12 items each.
+- **mean**: replace one band's attention (o_proj) or MLP outputs at post positions (from the final "=" on, plus continuation) with their mean over K=6 contexts that state other rules with the same symbol and the same question. This removes rule-specific content.
+- **noise**: the recipient's own outputs plus a random direction of the same norm as (mean − own), per position.
+- **sham**: own outputs written back (all layers).
+- Readout: share R of the recipient's own answer among: own, other wording, and the 6 other rules' answers on (x, y).
+- Gate: R_base ≥ 0.6 and |sham − base| ≤ 0.02.
+**Primary models:** Qwen-0.5B and Qwen-1.5B (where H-064 holds). SmolLM-1.7B and OLMo-1B are exploratory.
+**Predictions (H-068).**
+- P1: attention b4 mean-ablation drops R by ≥ 0.25, and by ≥ 0.15 more than noise, in ≥ 3/4 eligible primary cells.
+- P2: the same for MLP b6.
+- P3: attention b4's drop exceeds every attention drop in b0–b2.
+**Kill:** in no eligible primary cell does any single band (attention or MLP) drop R by ≥ 0.15 beyond noise. Reading if killed: the bands are sufficient but redundant, so selection is distributed.
+**Expectation, stated in advance:** attention 'all' must drop R heavily, because it removes all routing to "="; if not, the hook is broken. The design was fixed before the smoke; the smoke checks only that runs work and that sham equals base.

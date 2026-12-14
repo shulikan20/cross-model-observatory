@@ -803,6 +803,18 @@
    "findings_ref": "",
    "created": "2026-12-14T15:31:51",
    "updated": "2026-12-14T15:31:51"
+  },
+  {
+   "id": "H-068",
+   "statement": "The b4 attention (selection) and b6 MLP (computation) bands found sufficient in SC-1 are also necessary in uncaptured runs: mean-ablating them at post positions removes the rule's answer beyond norm-matched noise.",
+   "mode": "investigative",
+   "prediction": "P1 attn b4 drop>=0.25 & >=0.15 beyond noise in >=3/4 eligible primary (Qwen-0.5B/1.5B) cells; P2 same for MLP b6; P3 b4 drop > b0-b2",
+   "kill_criterion": "no single band drops R >=0.15 beyond noise in any eligible primary cell",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T16:30:21",
+   "updated": "2026-12-14T16:30:21"
   }
  ],
  "hypothesis_runs": [
@@ -2077,6 +2089,12 @@
    "proposed",
    "created",
    "2026-12-14T15:31:51"
+  ],
+  [
+   "H-068",
+   "proposed",
+   "created",
+   "2026-12-14T16:30:21"
   ]
  ]
 }
