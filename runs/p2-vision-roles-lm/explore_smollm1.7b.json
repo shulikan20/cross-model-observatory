@@ -1,0 +1,14 @@
+{
+ "model": "smollm1.7b",
+ "L": 24,
+ "split": "explore",
+ "oracle_fit": {
+  "6": 0.60625,
+  "12": 0.45,
+  "18": 0.53125
+ },
+ "layer": 6,
+ "n": 78,
+ "acc": {},
+ "stopped": "oracle < 0.70: insufficient measurement sensitivity"
+}

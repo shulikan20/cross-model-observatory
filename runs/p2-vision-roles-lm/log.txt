@@ -32,3 +32,17 @@
 16:27:11 [vr1b] explore: 78 height-matched comparisons (fit sample 80)
 16:29:08 [mem] footprint 3.8 GB (settled None, RAM 16 GB)
 16:29:32 [vr1b] smollm1.7b: LM role states and maps ready (141s)
+16:31:08 [mem] footprint 4.7 GB (settled None, RAM 16 GB)
+16:32:19 [vr1b] smollm1.7b: oracle on fit comparisons {6: 0.60625, 12: 0.45, 18: 0.53125} -> layer 6
+16:33:08 [mem] footprint 5.2 GB (settled None, RAM 16 GB)
+16:35:08 [mem] footprint 4.3 GB (settled None, RAM 16 GB)
+16:35:53 [vr1b] olmo1b: LM role states and maps ready (214s)
+16:37:08 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+16:38:13 [vr1b] olmo1b: oracle on fit comparisons {4: 0.45, 8: 0.4, 12: 0.4625} -> layer 12
+16:39:08 [mem] footprint 7.4 GB (settled 4.5, RAM 16 GB)
+16:41:08 [mem] footprint 7.4 GB (settled 4.5, RAM 16 GB)
+16:41:45 [vr1b] qwen3b: LM role states and maps ready (212s)
+16:43:08 [mem] footprint 8.1 GB (settled 4.5, RAM 16 GB)
+16:45:08 [mem] footprint 8.1 GB (settled 4.5, RAM 16 GB)
+16:46:16 [vr1b] qwen3b: oracle on fit comparisons {9: 0.5375, 18: 0.625, 27: 0.66875} -> layer 27
+16:46:16 [vr1b] done

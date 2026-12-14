@@ -1,0 +1,14 @@
+{
+ "model": "qwen3b",
+ "L": 36,
+ "split": "explore",
+ "oracle_fit": {
+  "9": 0.5375,
+  "18": 0.625,
+  "27": 0.66875
+ },
+ "layer": 27,
+ "n": 78,
+ "acc": {},
+ "stopped": "oracle < 0.70: insufficient measurement sensitivity"
+}

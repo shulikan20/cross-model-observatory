@@ -1,0 +1,7 @@
+olmo1b: stopped (oracle < 0.70: insufficient measurement sensitivity); oracle fit {'4': 0.45, '8': 0.4, '12': 0.4625}
+qwen1.5b    layer 21 (oracle fit 0.74, test 0.83) | dinov2 0.67 vit-sup 0.62 clip 0.67 | vit-rand 0.54 coords 0.56 randdir 0.51 | n 78
+qwen3b: stopped (oracle < 0.70: insufficient measurement sensitivity); oracle fit {'9': 0.5375, '18': 0.625, '27': 0.66875}
+smollm1.7b: stopped (oracle < 0.70: insufficient measurement sensitivity); oracle fit {'6': 0.60625, '12': 0.45, '18': 0.53125}
+
+P0 oracle >= 0.80: 1/4; image-only mean 0.644 vs max-floor mean 0.558; per-LM >= floor + 0.05: 1/1
+H-066: P1 not met | P0 NOT met (P1 uninterpretable)
