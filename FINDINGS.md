@@ -4712,3 +4712,16 @@ Run: `runs/p2-code-neg-test/`; scores in `score.txt`. Test-split pairs.
 - **N1 in 3/3 eligible; kill (N2) in 0/3. H-060 → confirmed on held-out.**
 - **Scope:** held-out items in two models and one held-out model, Qwen-3B. All eligible models are ≥ 1.5B. The
   smaller ones cannot follow the negation, so they are no evidence either way. Not independently replicated.
+
+## 2026-12-14 11:32 UTC — SM-1 readout changed before any full-run result (smoke run showed an invalid parse)
+
+- **Smoke run (Qwen-0.5B, 6 items):** greedy continuations echo the expression (" 6 * …", " 5 + …"). The parser took
+  the first integer, which is the first operand, so every item counted as wrong.
+- The full run had started; I stopped it after its first minutes without looking at its rows, and deleted it.
+- **Fix:** the model's answer is its forced choice among the four candidate full answers (T clean, T flipped, S X,
+  S Y), as in Dyn-2 v2.
+  - Confidence is the chosen candidate's share.
+  - The re-check is a second forced choice.
+  - The report question follows the chosen answer.
+- **Consequence:** confidence is now a share among four, not a mean token log-prob.
+- Expectations E0, O, I, M and the scorer are unchanged.

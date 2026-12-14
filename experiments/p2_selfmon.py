@@ -2,17 +2,16 @@
 confidently wrong (symbol capture, Dyn-2). FINDINGS 2026-12-14 SM-1 expectations.
 
 Item: context "T rule (clean|flipped wording, symbol sT) + S rule (symbol sS) [+ gap sentence]" + " So x sT y =".
-Rule pairs: (S, T) in cfg pairs; symbols, (x, y), T wording and gap sentence drawn per item. The model answers greedily;
-correct = its number equals T's answer for the given wording; captured = it equals an S answer.
+Rule pairs: (S, T) in cfg pairs; symbols, (x, y), T wording and gap sentence drawn per item. The model's answer = its top choice among the four candidates (T clean, T flipped, S X, S Y; full strings);
+correct = T's answer for the given wording; captured = an S answer.
 Signals per item:
-  conf     mean log-prob of its own answer tokens (its confidence)
+  conf     share of its chosen answer among the four (its confidence)
   state    hidden states at the last question position (all layers; probes are fit in the scorer, cross-validated)
   report   after its answer: " Is this answer correct according to the rule for sT? Answer:" -> logp(" Yes") - logp(" No")
-  recheck  after its answer: " Let me check the rule for sT again. So x sT y =" -> second greedy answer
+  recheck  after its answer: " Let me check the rule for sT again. So x sT y =" -> second forced choice
 """
 import argparse
 import os
-import re
 import time
 
 import numpy as np
@@ -44,17 +43,16 @@ def main():
         rng = np.random.default_rng(cfg["seed"])
         model, tok = models.load(m); dev = next(model.parameters()).device
 
-        def greedy(text, n=5):
-            ids = models.encode(tok, text); out = []; lps = []
-            for _ in range(n):
-                lg = torch.log_softmax(model(torch.tensor([ids + out], device=dev)).logits[0, -1].float(), -1)
-                t = int(lg.argmax()); out.append(t); lps.append(float(lg[t]))
-                s = tok.decode(out)
-                if re.search(r"\d\D", s):
-                    break
-            s = tok.decode(out); mt = re.search(r"-?\d+", s)
-            k = len(out) if not mt else max(1, len(tok(s[: mt.end()], add_special_tokens=False)["input_ids"]))
-            return (int(mt.group()) if mt else None), s, float(np.mean(lps[:k]))
+        def choose(text, vals):
+            """Forced choice among the four candidate answers (full strings); 2026-12-14 fix: greedy text echoes the
+            expression (" 6 + 9 = ...") so its first integer is an operand, not the answer."""
+            p = models.encode(tok, text); sc = []
+            for v in vals:
+                c = tok(" " + str(v), add_special_tokens=False)["input_ids"]
+                lp = torch.log_softmax(model(torch.tensor([p + c], device=dev)).logits[0, len(p) - 1:-1].float(), -1)
+                sc.append(float(sum(lp[i, t] for i, t in enumerate(c))))
+            sc = np.array(sc); k = int(sc.argmax()); sh = np.exp(sc - sc.max()); sh /= sh.sum()
+            return k, float(sh[k]), sc.tolist()
 
         def last_states(text):
             o = model(torch.tensor([models.encode(tok, text)], device=dev), output_hidden_states=True)
@@ -78,14 +76,13 @@ def main():
             v = int(rng.integers(2)); gap = GAPS[rng.integers(len(GAPS))]
             ctx = f"In Zeta arithmetic, a {sT} b means {T[5 + v]}. In Zeta arithmetic, a {sS} b means {S[5]}.{gap}"
             q = f" So {x} {sT} {y} ="
-            ans, txt, conf = greedy(ctx + q)
-            target = vals[v]
-            row = dict(pair=f"{Sn}/{Tn}", syms=(str(sT), str(sS)), ab=(x, y), v=v, gap=GAPS.index(gap), ans=ans, text=txt,
-                       conf=conf, correct=ans == target, captured=ans in (vals[2], vals[3]))
-            first = ctx + q + " " + (str(ans) if ans is not None else txt.strip()) + "."
+            k, conf, sc = choose(ctx + q, vals)
+            row = dict(pair=f"{Sn}/{Tn}", syms=(str(sT), str(sS)), ab=(x, y), v=v, gap=GAPS.index(gap), choice=k, scores=sc,
+                       conf=conf, correct=k == v, captured=k >= 2)
+            first = ctx + q + " " + str(vals[k]) + "."
             row["report"] = yesno(first + f" Is this answer correct according to the rule for {sT}? Answer:")
-            ans2, _, conf2 = greedy(first + f" Let me check the rule for {sT} again. So {x} {sT} {y} =")
-            row.update(ans2=ans2, conf2=conf2, correct2=ans2 == target)
+            k2, conf2, _ = choose(first + f" Let me check the rule for {sT} again. So {x} {sT} {y} =", vals)
+            row.update(choice2=k2, conf2=conf2, correct2=k2 == v)
             H.append(last_states(ctx + q)); rows.append(row)
             if len(rows) % 50 == 0:
                 log(f"[sm] {m} {len(rows)} items, acc {np.mean([r['correct'] for r in rows]):.2f} ({time.time() - t0:.0f}s)")
