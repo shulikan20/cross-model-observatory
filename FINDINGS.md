@@ -5468,3 +5468,55 @@ Values below are the drop in R under mean-ablation; noise-excess is within 0.15 
 
 **Status:** H-067 alive; not supported as stated.
 **Literature note:** this is the "same function, different implementation" pattern (Chughtai et al. 2023; Zhong et al. 2023) that `docs/literature_next_phase.md` C5 proposes to map systematically.
+
+## 2026-12-14 19:18 UTC — Expectations: GC-1, recalibrating the vision–language geometry claims (investigative audit; D-041 item 1)
+**Why.** Gröger et al. (ICML 2026) show that raw similarity scores are inflated by network scale. After permutation null-calibration, global spectral agreement largely disappears, while local-neighbourhood agreement survives. Koepke et al. show that small one-to-one paired sets inflate alignment. H-027, H-028 (and the refuted H-056) rest on uncalibrated RSA. The audit asks which claims survive.
+
+**Status of the data (stated before running):**
+- H-027 and H-028 test splits were each looked at once, at confirmation.
+- This is a re-analysis of the same test states with new metrics. It is an **audit**, not a new held-out confirmation, and it cannot upgrade any claim.
+- The explore splits are scored with the same code and reported alongside.
+- H-033 (2v2 map decoding) is not a similarity metric. It gets its own permutation audit (relation-label permutation) in a separate entry, later.
+
+**Metrics** (fixed now; all at the pre-registered LM depth 0.5 unless marked; prototypes, cosine, centred, as in the original scripts):
+
+| metric | kind | definition |
+|---|---|---|
+| RSA | the original | Spearman over RDM upper triangles |
+| partial RSA | the original | partial against vit-rand |
+| linear CKA | global spectral | on centred prototypes |
+| mKNN | local neighbourhood | mean fraction of shared k nearest neighbours; k ∈ {1, 3, 5, 10}, **primary k = 5** |
+| I2C | non-bijective (G1 and TIN only) | image→class kNN overlap. Each image, with its class prototype taken from the *other* image half, ranks the other classes; the LM ranks the other classes from the class word; top-5 overlap. Many images map to one word. Flags have one image per item, so it does not apply there. |
+
+**Calibration** (Gröger et al. eqs. 9, 10, 12):
+- K = 1000 permutations of the item correspondence (permuting rows on the LM side). For I2C the permutation is of class labels, consistent across all images of a class.
+- α = 0.05, giving τ, an add-one p, and s_cal = max((s − τ)/(1 − τ), 0).
+- **Aggregation-aware secondary:** max over LM layers ≥ 1, with each permutation applied identically across layers and the null built from the max.
+- **Floors:** random-init LM (rand:qwen1.5b) and vit-rand, calibrated the same way.
+
+**Ceilings:**
+- Same-modality, calibrated: LM↔LM over all pairs of the 5 trained LMs at depth 0.5; vision↔vision for dinov2s–vit-sup.
+- Cross-modal **fraction of ceiling** = s_cal(cross) / √(mean LM↔LM s_cal × vision↔vision s_cal).
+
+**Survival rules (pre-registered).** Holm correction across each claim's 10 cells (dinov2s, vit-sup × 5 trained LMs), on test.
+- **H-027 survives calibration** if all three hold:
+  - (a) calibrated RSA p < 0.05 (Holm) in ≥ 8/10 cells;
+  - (b) calibrated partial RSA (vs vit-rand) p < 0.05 (Holm) in ≥ 8/10;
+  - (c) cross-modal s_cal > random-LM s_cal in 10/10.
+
+  It is additionally reported as surviving **globally** (CKA: same rule as (a)) and/or **locally** (mKNN k = 5: same rule as (a)).
+- **H-028 survives** if both hold:
+  - (i) the mean image-only calibrated RSA for flags ≤ half the mean for objects (H-027 test), both s_cal;
+  - (ii) CLIP's calibrated partial (vs vit-rand) exceeds the image-only mean in ≥ 4/5 LMs.
+- **H-056 / G5b (TIN, no test split; descriptive):** calibrated sub-RSA per group. The refutation stands unless natural − convention becomes ≥ +0.10 in s_cal.
+- **Kill / downgrade:** if H-027 fails (a) or (b), its status becomes "did not survive calibration". The registry note will say which part failed.
+
+**Expectations (leans):**
+- **E1:** H-027 survives (a)–(c), lean 90%. The original p was already a permutation p at a fixed layer, with the null 95th percentile ≈ 0.05.
+- **E2 (Gröger's pattern in our data):** cross-modal CKA, as a fraction of ceiling, is lower than mKNN k = 5 as a fraction of ceiling in ≥ 8/10 cells. Lean 55%: with only 40 items the distinction may not show.
+- **E3:** the aggregation-aware max-over-layers s_cal ≤ depth-0.5 s_cal + 0.10 in ≥ 8/10 cells. Lean 70%: the max-null absorbs layer selection.
+- **E4:** I2C survives (p < 0.05, Holm) in ≥ 8/10 cells. Lean 75%.
+- **E5:** H-028 (i) survives, lean 80%; (ii) survives, lean 70%.
+- **E6:** cross-modal fraction of ceiling for objects lies in 0.2–0.6 (lean 60%). A value near 1 would mean the vision–LM agreement is as strong as agreement between LMs.
+
+Script: `experiments/p2_geo_calib.py` (to be written after this entry); helpers in `lab/calib.py` with unit tests.
