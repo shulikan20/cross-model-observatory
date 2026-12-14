@@ -570,11 +570,11 @@
    "mode": "exploratory",
    "prediction": "band code-direction interchange median E <= 0.6 on in-format items in >=2/3 models, >=2/4 rules; random >= 0.9; other-rule clearly higher",
    "kill_criterion": "band code E >= 0.85 (median) in >=2/3 models",
-   "status": "supported",
+   "status": "alive",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T05:04:29",
-   "updated": "2026-12-14T05:26:48"
+   "updated": "2026-12-14T06:00:24"
   },
   {
    "id": "H-049",
@@ -1490,6 +1490,12 @@
    "proposed",
    "created",
    "2026-12-14T05:26:48"
+  ],
+  [
+   "H-048",
+   "alive",
+   "Downgraded from supported: A-nec lacked a size-matched noise control (random swap changes the state by ~|d|/sqrt(D), the code swap by |d.u|). A-nec2 v2 tests it.",
+   "2026-12-14T06:00:24"
   ]
  ]
 }

@@ -49,6 +49,7 @@ def main():
         t0 = time.time()
         model, tok = models.load(m); dev = next(model.parameters()).device; L = models.n_layers(model)
         tp = build_pairs(tcfg, tok)
+        vp = build_pairs(dict(cfg, splits=["val"], rules=[f"operator/{r}" for r in rules], max_pairs_per_rule=cfg["max_pairs_per_rule"]), tok)
         layers = list(range(layer_for(L, 0.5), L))
         TC = all_states(model, tok, [p["ic"] for p in tp], layers)
         TF = all_states(model, tok, [p["if_"] for p in tp], layers)
@@ -69,20 +70,17 @@ def main():
                     h.remove()
             return float(lp[pr[0]] - lp[pr[1]])
 
-        def matched(d, u):
-            dh = unit(d); s = np.clip(((d * u).sum(-1) / (np.linalg.norm(d, axis=-1) + 1e-12)) ** 2, 0, 1)
-            r = rng.standard_normal(d.shape)
-            for v in (dh, u):  # Gram-Schmidt per position against d^ and the part of u orthogonal to d^
-                v2 = unit(v - (v * dh).sum(-1, keepdims=True) * dh) if v is u else v
-                r = r - (r * v2).sum(-1, keepdims=True) * v2
-            r = unit(r)
-            return np.sqrt(s)[:, None] * dh + np.sqrt(1 - s)[:, None] * r, s
         rows = []
         for r in rules:
-            for it in targets(tok, r, "nl", ab):
+            items = [dict(it, kind="nl") for it in targets(tok, r, "nl", ab)]
+            items += [dict(ic=q["ic"], if_=q["if_"], a_c=q["a_c"], a_f=q["a_f"], nseg=len(qpos(q)), ab=None, kind="in")
+                      for q in vp if q["key"] == f"operator/{r}"]  # 2026-12-14 addition: in-format items too
+            for it in items:
+                if len(it["ic"]) != len(it["if_"]):
+                    continue
                 pr = (it["a_c"], it["a_f"])
                 Mc, Mf = margin(it["ic"], pr), margin(it["if_"], pr)
-                row = dict(rule=r, ab=it["ab"], Mc=Mc, Mf=Mf, used=Mc - Mf >= cfg["min_gap"])
+                row = dict(rule=r, kind=it["kind"], ab=it["ab"], Mc=Mc, Mf=Mf, used=Mc - Mf >= cfg["min_gap"])
                 if not row["used"]:
                     rows.append(row); continue
                 S_c = all_states(model, tok, [it["ic"]], layers)[0]; S_f = all_states(model, tok, [it["if_"]], layers)[0]
@@ -91,18 +89,32 @@ def main():
                 E = lambda M: (M - Mf) / (Mc - Mf)
                 U = {l: unit(code[(l, r)][-k:]) for l in layers}
                 D = {l: (S_c[l][P] - S_f[l][P]).astype(np.float64) for l in layers}
-                dirs = {"code": U, "dfull": {l: unit(D[l]) for l in layers}}
-                shares = []
-                for nm in ("matched", "matched2"):
-                    W = {}
-                    for l in layers:
-                        W[l], s = matched(D[l], U[l]); shares.append(float(np.mean(s)))
-                    dirs[nm] = W
-                row["share"] = float(np.mean(shares))
-                row["cos_w_u"] = float(np.mean([np.mean(np.abs((dirs["matched"][l] * U[l]).sum(-1))) for l in layers]))
-                for nm, Dd in dirs.items():
-                    spec = {l: (P, Dd[l], S_f[l][P].astype(np.float64)) for l in layers}
-                    row[nm] = E(margin(it["ic"], pr, spec))
+                Fs = {l: S_f[l][P].astype(np.float64) for l in layers}
+                # one random draw per item (and per control copy), FIXED across layers, so that swaps along it do not
+                # pile up over the band (the code direction is also near-constant across layers); 2026-12-14 revision
+                R0 = [rng.standard_normal(D[layers[0]].shape) for _ in range(2)]
+                share = {l: np.clip(((D[l] * U[l]).sum(-1) / (np.linalg.norm(D[l], axis=-1) + 1e-12)) ** 2, 0, 1) for l in layers}
+                row["share"] = float(np.mean([share[l].mean() for l in layers]))
+
+                def rdir(R, l):
+                    dh = unit(D[l]); uo = unit(U[l] - (U[l] * dh).sum(-1, keepdims=True) * dh)
+                    x = R - (R * dh).sum(-1, keepdims=True) * dh
+                    x = x - (x * uo).sum(-1, keepdims=True) * uo
+                    return unit(x)
+                for site, Ls in (("f75", [layer_for(L, 0.75)]), ("band", layers)):
+                    specs = {"code": {l: (P, U[l], Fs[l]) for l in Ls},
+                             "dfull": {l: (P, unit(D[l]), Fs[l]) for l in Ls}}
+                    for j, nm in enumerate(("matched", "matched2")):
+                        specs[nm] = {l: (P, np.sqrt(share[l])[:, None] * unit(D[l]) + np.sqrt(1 - share[l])[:, None] * rdir(R0[j], l), Fs[l]) for l in Ls}
+                    for j, nm in enumerate(("noise", "noise2")):
+                        # swap the component along a fixed random direction (orthogonal to d and u) to clean + |d.u|:
+                        # the same size of change as the code swap at the first patched layer, no flip component
+                        specs[nm] = {}
+                        for l in Ls:
+                            rv = rdir(R0[j], l)
+                            specs[nm][l] = (P, rv, S_c[l][P].astype(np.float64) + np.abs((D[l] * U[l]).sum(-1))[:, None] * rv)
+                    for nm, spec in specs.items():
+                        row[f"M_{nm}|{site}"] = margin(it["ic"], pr, spec); row[f"{nm}|{site}"] = E(row[f"M_{nm}|{site}"])
                 rows.append(row)
             log(f"[anec2] {m} {r} done ({time.time() - t0:.0f}s)")
         dump(dict(model=m, rows=rows), path)

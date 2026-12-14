@@ -3493,3 +3493,43 @@ do the same, so the effect is the amount removed, not the direction.
 - **Lean:** S1, at maybe 60%. A share of 7% removed in random-ish directions usually does little.
 - **If S2:** the A-nec plain-language result is mostly about how much of the difference is removed. The code then marks
   a part of the difference, not a privileged direction. H-049's wording would need narrowing even if it is confirmed.
+
+## 2026-12-14 06:00 UTC — A-nec2 first look (Qwen-1.5B only), a control gap in A-nec, and a redesign (flagged: changes after seeing data)
+
+**Process slip:** my wait chain failed, so A-nec2 ran alongside the H-049 held-out models run from 05:38 to 05:58, with
+two models loaded at once. That breaks the standing rule. Results don't depend on it; only speed does. I stopped it after
+Qwen-1.5B. That partial run is kept as `runs/p2-code-necessity-matched-v1-partial`.
+
+**Observation (Qwen-1.5B, nl, band; first design):**
+
+| rule | code | matched (2 draws) | dfull | share |
+|---|---|---|---|---|
+| maxmin | 0.20 | 0.11 / 0.13 | 0.14 | 0.035 |
+| opswap | 0.27 | 0.19 / 0.13 | 0.00 | 0.035 |
+| pk5 | 0.41 | 0.02 / 0.11 | 0.00 | 0.045 |
+
+The matched direction does as much as the code, or more.
+
+**Two problems this exposes, both in my controls:**
+1. **A-nec's random control was not size-matched.** A swap along a random unit direction changes the state by only
+   about |d|/√D. The code swap changes it by |d·u| ≈ 0.19|d| per layer in plain language. The brief asks for norm-matched
+   noise; A-nec did not have it. So A-nec's plain-language "necessity" may be damage from a change of that size, and
+   H-048's in-format reading is exposed to the same doubt.
+2. **The matched control in this first design piles up.** It drew a new random direction at every layer of the band,
+   so ~18 independent pushes add up. The code direction is nearly the same at every layer, so repeated swaps along it
+   don't add. The first matched numbers are therefore not a fair comparison.
+
+**Redesign (A-nec2 v2, before running it):**
+- **Fixed directions:** one random draw per item, fixed across layers and orthogonalised per layer against d and u.
+- **Matched swap:** w = √s·d̂ + √(1−s)·r̂, as before but with r̂ fixed.
+- **New noise swap:** along r̂ toward clean + |d·u|·r̂. This is the same size of change as the code swap, with no flip
+  component, and it does not pile up.
+- **Sites:** f 0.75 (a single layer) and the band.
+- **Items:** in-format items (8 per rule) added beside nl, so that H-048 also gets the size-matched control.
+
+**Readings, fixed now:**
+- **S3, the decisive one:** mean noise E ≥ code E + 0.3 in ≥ 2 rules, in ≥ 2/3 models (nl, band). If S3 fails, the
+  A-nec plain-language result is a size effect. H-049 is then uninterpretable as written, whatever its held-out score.
+- **S1 and S2:** as pre-registered, now on v2.
+
+The H-049 held-out runs continue unchanged as pre-registered. Their reading will be stated together with S3.

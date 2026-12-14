@@ -1,6 +1,6 @@
 name: p2-code-necessity-matched
 date: 2026-12-14
-mode: investigative      # A-nec2: FINDINGS 2026-12-14 expectations
+mode: investigative      # A-nec2: FINDINGS 2026-12-14 expectations; noise + in-format added after seeing qwen1.5b (flagged)
 seed: 0
 contrast_items: true
 footprint_items: true
@@ -9,3 +9,4 @@ max_train_pairs_per_rule: 30
 n_ab: 24
 min_gap: 1.0
 models: [qwen1.5b, smollm1.7b, olmo1b]
+max_pairs_per_rule: 8
