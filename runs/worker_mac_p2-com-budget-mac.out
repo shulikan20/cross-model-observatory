@@ -108,3 +108,11 @@ Current thread 0x000000020475b080 (most recent call first):
 17:46:46 [mem] footprint 4.8 GB (settled 3.8, RAM 19 GB)
 17:47:33 [com] olmo1b 128/192 (1536s)
 17:48:50 [mem] footprint 4.8 GB (settled 3.8, RAM 19 GB)
+17:50:55 [mem] footprint 4.8 GB (settled 3.8, RAM 19 GB)
+17:53:00 [mem] footprint 4.8 GB (settled 3.8, RAM 19 GB)
+17:53:55 [com] olmo1b 160/192 (1918s)
+17:55:05 [mem] footprint 4.8 GB (settled 3.8, RAM 19 GB)
+17:57:09 [mem] footprint 4.8 GB (settled 3.8, RAM 19 GB)
+17:59:14 [mem] footprint 4.8 GB (settled 3.8, RAM 19 GB)
+18:00:14 [com] olmo1b 192/192 (2297s)
+18:00:14 [com] recipient done
