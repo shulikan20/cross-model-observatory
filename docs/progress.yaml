@@ -430,3 +430,10 @@ items:
   machine: cloud
   pct: 100
   note: 'H-047 met (Qwen clearly; SmolLM order-dependent). H-046 on 4 new models: not confirmed (1/4), add/multiply works in 7/7'
+- step: A Shared structure that works
+  title: 'A-persist: does an injected rule code carry over to the next question in the same text?'
+  why: Does an intervention stay local or persist (the brief's persistence question; C3)?
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'Strictly local: no effect on the next question (<= 0.03) in 9 of 9 cells; one written example moves it 0.17-0.89'

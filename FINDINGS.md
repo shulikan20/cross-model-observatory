@@ -3345,3 +3345,28 @@ maxmin, plain-language targets, f 0.75, α 2, median E by order; held-out (explo
   - Also reported: code-context none, the effect of a written counter-example alone.
 - **Expectation:** P0 met. **P1 not met:** the later question recomputes the rule from the rule text, so the injected code stays local. A written counter-example moves question 2 by itself.
 - **Smoke** (Qwen-0.5B, 3 items per rule): runs. Text-context patch_q1 ≈ 0.
+
+## 2026-12-14 05:01 UTC — A-persist result: the injected rule code is strictly local; written evidence persists (P0 met, P1 not met, as expected)
+`runs/p2-code-persist` (cloud). α 2, medians over 18–20 followed items per cell.
+
+| model | rule | text ctx: patch Q1 / rand Q1 / patch Q2 | code ctx: none / patch Q1 / patch Q2 |
+|---|---|---|---|
+| Qwen-1.5B | maxmin | −0.03 / −0.01 / **1.37** | 0.17 / 0.11 / 1.29 |
+| Qwen-1.5B | opswap | −0.00 / 0.00 / **0.78** | 0.45 / 0.45 / 0.59 |
+| Qwen-1.5B | pk5 | 0.01 / 0.00 / **0.60** | 0.43 / 0.45 / 0.78 |
+| SmolLM-1.7B | maxmin | −0.00 / −0.00 / **0.76** | 0.47 / 0.51 / 1.01 |
+| SmolLM-1.7B | opswap | −0.00 / −0.00 / **1.21** | 0.66 / 0.67 / 1.14 |
+| SmolLM-1.7B | pk5 | −0.02 / −0.00 / **0.92** | 0.83 / 0.80 / 0.46 |
+| OLMo-1B | maxmin | 0.01 / −0.00 / **0.80** | 0.63 / 0.63 / 1.54 |
+| OLMo-1B | opswap | −0.00 / 0.01 / **1.45** | 0.49 / 0.49 / 1.65 |
+| OLMo-1B | pk5 | −0.01 / −0.00 / **0.77** | 0.89 / 0.89 / 0.77 |
+
+- **P0 met (9 of 9 cells). P1 not met:** a code injected at question 1 changes question 2 by |E| ≤ 0.03 in all 9 cells. That is indistinguishable from random and from nothing.
+- **Result (exploratory):**
+  - The late rule code is consumed where it is injected. It leaves no trace that a later question reads, even though question 2 attends to question 1's positions.
+  - In contrast, *one written example answer* following the other rule moves question 2 by 0.17–0.89 of a full switch. The patch at question 1 adds nothing on top of it.
+- **Plain words:** changing a model's internal state at one question does not change how it treats the next question, while one visible example in the text does. For carrying a rule forward in a context, text persists and the latent intervention does not.
+- **Diagnosis category:** "behaviour changed but didn't generalise" (to later positions). The cause is plausible: the code is written at 75% depth, and later queries read earlier positions mostly through *earlier* layers' keys and values, which the patch never touched. Hypothesis: a code written at shallower depth would persist further. Not tested; f 0.5 codes were weak in A-gen.
+- **Links:**
+  - C3's "does B keep using A's information once the channel is removed?": for latent rule codes, no, not even within the same context.
+  - Phase 1's "text beats latent" now has a persistence side as well.
