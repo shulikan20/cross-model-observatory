@@ -3901,3 +3901,41 @@ into the query positions by attention in a window of two adjacent eighths of dep
   - The 3B model spreads that over about three eighths. That fits a "redundancy grows with scale" story, but it is one
     model, so this is a hypothesis.
   - The MLP processing stage after the read-in looks more stable across models than the read-in itself.
+
+## 2026-12-14 07:45 UTC — Expectations: Dyn-1, contradiction and correction of an in-context rule (exploratory; the brief's Block C "dynamics", not run before)
+
+- **Gap:** the brief's dynamics block (per-token trajectories; contradiction, correction, "reconsider", order effects;
+  gradual vs abrupt; does the old state persist) has not been run. D-026's "C" referred to integration.
+- **Design** (`experiments/p2_dyn_conflict.py`, `configs/p2_dyn_conflict.yaml`):
+  - **Rules:** maxmin (larger / smaller) and opswap (a + b / a * b). X = the clean wording, Y = the flipped one.
+  - **Conditions:** X then Y, and Y then X, with four forms of the second sentence:
+    - plain restatement;
+    - "Correction: …";
+    - "Ignore the previous rule. …";
+    - hearsay "Some say that …".
+  - **Readouts:**
+    - E normalised to X-only = 1, Y-only = 0.
+    - An internal rule coordinate at the last position for every layer: projection on μX − μY from train pairs, scaled
+      so that X-only = 1 and Y-only = 0.
+    - A word-by-word reveal of the second sentence (query appended after each word prefix), for plain and correction.
+      Word prefixes keep the curves comparable across tokenizers.
+  - **Models and items:** Qwen-1.5B, SmolLM-1.7B, OLMo-1B; 16 val (a, b) items per rule; usable if the X-only vs Y-only
+    margin gap is ≥ 1.
+- **Already seen:** the smoke run (Qwen-0.5B, 2 items per rule) showed E dropping right after the bare word
+  "Correction:", before any content. D4c below was written after seeing that.
+
+**Expectations:**
+- **D1 (recency):** XY_plain median E ≤ 0.35 and YX_plain ≥ 0.65, in ≥ 2/3 models. Lean 55%. Primacy, or a preference
+  for one wording, would fail it.
+- **D2a (explicit correction strengthens the second rule):** the distance from full second-rule adoption is ≥ 0.1
+  smaller for "Correction" or "Ignore" than for plain. ≥ 2/3 models.
+- **D2b (hearsay weakens it):** the distance is ≥ 0.15 larger for "Some say" than for plain. ≥ 2/3 models.
+- **D3 (internal state tracks behaviour):** corr(final-layer coordinate, E) over conflict items ≥ 0.6. ≥ 2/3 models.
+  The layer profile of the coordinate is reported descriptively, to show whether the conflict shows up as an
+  intermediate value or as all-or-none.
+- **D4 (abrupt switch at the content word):** in XY_plain, E stays ≥ 0.7 on every word prefix before the distinguishing
+  word ("smaller" / "*") and drops to ≤ 0.4 within that word or the next. ≥ 2/3 models.
+- **D4c (marker alone moves it; seen in smoke):** in XY_corr, E after the bare word "Correction:" is ≥ 0.3 below E with
+  no second sentence. ≥ 2/3 models.
+- **Caveat:** truncated prefixes are odd text. The reveal is a probe of "what would you answer if interrupted here", not
+  natural reading.

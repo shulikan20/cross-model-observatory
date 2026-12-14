@@ -1,0 +1,12 @@
+name: p2-dyn-conflict-smoke
+date: 2026-12-14
+mode: exploratory
+seed: 0
+rules:
+- maxmin
+- opswap
+n_train: 4
+n_items: 2
+min_gap: 1.0
+models:
+- qwen0.5b
