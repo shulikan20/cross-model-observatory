@@ -1,3 +1,8 @@
 10:34:20 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 10:36:20 [mem] footprint 3.6 GB (settled None, RAM 16 GB)
 10:38:20 [mem] footprint 3.7 GB (settled None, RAM 16 GB)
+10:39:34 [dloc] qwen1.5b item 4/16 (314s)
+10:40:20 [mem] footprint 3.7 GB (settled None, RAM 16 GB)
+10:42:20 [mem] footprint 3.7 GB (settled None, RAM 16 GB)
+10:44:20 [mem] footprint 3.7 GB (settled 3.7, RAM 16 GB)
+10:44:40 [dloc] qwen1.5b item 8/16 (620s)

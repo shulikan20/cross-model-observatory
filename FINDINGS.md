@@ -4616,3 +4616,33 @@ Run: `runs/p2-code-neg/`; scores in `score.txt`.
     is still information about the model's own likely error, but it is not "self-knowledge". A within-condition check
     (gap sentence present / absent separately) is part of the scoring if O is met.
   - One look per model on these items; nothing is tuned.
+
+## 2026-12-14 10:46 UTC — Expectations: COM-1, can one transplanted state carry more than one word of text? (exploratory; D-036 item 3)
+
+- **Question:** information per position. A fair comparison of channels holds the *budget* fixed.
+  - One word of text can carry one attribute.
+  - Can one internal state, the noun's last token in "There is a red wooden zorb.", carry two attributes to a receiver
+    that reads "There is a zorb."?
+- **Design** (`experiments/p2_com_budget.py`, `configs/p2_com_budget.yaml`):
+  - 40 invented nouns (28 for map fitting, 12 for evaluation); 8 colours × 8 materials; 192 evaluation items.
+  - Receiver questions: colour and material, 8-way full-string choice.
+  - **Channels:** none; text1 (colour or material word only); text2 (both words); struct ("(colour: red; material:
+    wood)"); and latent, one position, at depth 0.25 or 0.5:
+    - self: the receiver's own state from the sender sentence;
+    - cross: mapped from each other model (ridge on train-noun sentences);
+    - controls: wrong (own state from the same noun with other attributes) and norm-matched noise.
+  - Models: Qwen-1.5B, SmolLM-1.7B, OLMo-1B. Scorer `experiments/p2_com_budget_score.py`.
+- **Info score:** per attribute (acc − 1/8) / (acc_text2 − 1/8), averaged over the two attributes. text1 is about 0.5 by
+  construction: one attribute full, the other at chance.
+
+**Expectations:**
+- **K0 (task works):** text2 accuracy ≥ 0.6 for both attributes, and |info(none)| < 0.2.
+- **K1 (one state beats one word):** self info at the better depth ≥ 0.6 and > best text1 + 0.1, in ≥ 2/3 receivers.
+- **K2 (crosses models):** mean cross info ≥ 0.8 × self.
+- **Controls:**
+  - noise info < 0.15;
+  - the wrong control should *follow the wrong sentence's attributes*: share of answers matching them ≥ 0.3 is a
+    positive check that the state carries attributes at all.
+- **Leans:** K1 at about 45%. Phase 1 found the subject token carries identity rather than in-context facts, but
+  prenominal adjectives may fold into the noun. C2 found about 0.4 of text through single positions. K2 at about 50%.
+- **Not assumed:** that latent beats text overall. text2 and struct are the reference with a larger budget.
