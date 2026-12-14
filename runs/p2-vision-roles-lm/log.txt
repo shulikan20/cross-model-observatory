@@ -6,3 +6,5 @@
 15:28:49 [mem] footprint 2.0 GB (settled None, RAM 16 GB)
 15:29:55 [vr1b] qwen0.5b a=1: dinov2s 0.58 vit-sup 0.53 clip-vis 0.71 vit-rand 0.52 coords 0.48 randdir 0.53
 15:29:55 [vr1b] done
+15:30:06 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+15:30:06 [vr1b] explore: 78 height-matched comparisons (fit sample 80)
