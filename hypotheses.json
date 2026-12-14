@@ -563,6 +563,18 @@
    "findings_ref": "",
    "created": "2026-12-14T04:43:22",
    "updated": "2026-12-14T04:48:33"
+  },
+  {
+   "id": "H-048",
+   "statement": "A one-dimension-per-position rule-code direction at the query positions is necessary for an in-context invented rule: swapping only that component to its flipped-rule value over the late layer band removes most of the rule.",
+   "mode": "exploratory",
+   "prediction": "band code-direction interchange median E <= 0.6 on in-format items in >=2/3 models, >=2/4 rules; random >= 0.9; other-rule clearly higher",
+   "kill_criterion": "band code E >= 0.85 (median) in >=2/3 models",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T05:04:29",
+   "updated": "2026-12-14T05:04:29"
   }
  ],
  "hypothesis_runs": [
@@ -1443,6 +1455,12 @@
    "confirmed_heldout",
    "held-out items: confirmed (2/3). Held-out MODELS: NOT confirmed (1/4: Qwen-3B). opswap passes in 4/4 new models (7/7 overall); maxmin untestable in small models (not followed); pk5 fails in all",
    "2026-12-14T04:49:48"
+  ],
+  [
+   "H-048",
+   "proposed",
+   "created",
+   "2026-12-14T05:04:29"
   ]
  ]
 }

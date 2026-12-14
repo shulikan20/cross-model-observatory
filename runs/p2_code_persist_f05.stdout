@@ -1,2 +1,5 @@
 05:01:41 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 133/338 [00:00<00:00, 1329.80it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1885.50it/s]
+05:03:02 [persist] qwen1.5b maxmin: 20 items (81s)
+05:03:41 [mem] footprint 4.6 GB (settled None, RAM 16 GB)
+05:04:00 [persist] qwen1.5b opswap: 20 items (139s)

@@ -3374,3 +3374,38 @@ maxmin, plain-language targets, f 0.75, α 2, median E by order; held-out (explo
 ## 2026-12-14 05:01 UTC — A-persist at f 0.5 (exploratory check of the depth explanation)
 - Same design with codes taken and injected at f 0.5, α 2 and 4. α 4 is added because f 0.5 codes were weak locally in A-gen.
 - **Reading:** if text-context patch_q2 reaches ≥ 0.5 (a working local effect) and patch_q1 still ≤ 0.05, depth is not what makes the code local. If patch_q2 stays weak, the check is uninformative (no local effect to carry).
+
+## 2026-12-14 05:04 UTC — Expectations: A-nec, is the rule code direction necessary, not only sufficient? (exploratory; H-048 proposed)
+
+So far every code result is about *sufficiency*: adding a rule's code to the flipped prompt switches the answer. A-nec
+tests the opposite. On the **clean** prompt, at the query positions, only the component along the code direction is
+swapped for the flipped prompt's value: h_p ← h_p + ((f_p − h_p)·u_p)u_p, with u_p the unit code direction. The rest
+of the state is untouched. Readout: E on the clean prompt (1 = rule kept, 0 = fully flipped).
+
+- **Script:** `experiments/p2_code_necessity.py`, `configs/p2_code_necessity.yaml`.
+- **Models and items:** Qwen-1.5B, SmolLM-1.7B, OLMo-1B; rules maxmin, opswap, pk5, sqswap. Targets: 'in' (same-format
+  val twins) and 'nl' (plain-language contrast).
+- **Directions:** code, other rule's code, random unit, full interchange (every dimension at P; this is the reference
+  for how much P carries at all), and sham (zero change through the same hook).
+- **Sites:** a single layer at f 0.5 and at f 0.75; 'band' = every layer from 0.5 L to the end.
+
+**Expectations, written before running:**
+- **N0 (validity):** sham E within 0.02 of 1. Random-direction E ≥ 0.9 at every site. Otherwise the readout is broken.
+- **N1 (necessity, in-format):** at the band site, the code-direction interchange lowers the median 'in' E to ≤ 0.6,
+  in ≥ 2/3 models and ≥ 2/4 rules per model. Random stays ≥ 0.9, and other-rule E is clearly higher than code E (by ≥ 0.2).
+- **N2 (single layer):** at a single layer I expect code E to stay high (≥ 0.8). Later layers can re-read the rule
+  from the rule tokens, which the intervention leaves untouched. If the full interchange at a single layer also stays
+  high, single-layer necessity cannot be tested at P, and that reading is uninformative, not negative.
+- **N3 (plain language, open):** no prediction for 'nl'. A drop there would mean the same direction serves the
+  natural contrast, not just the invented notation (A-gen showed sufficiency there).
+- **frac_along:** the share of the item's clean−flipped difference that lies along u. A-cov found the code near-constant
+  per rule, so I expect most of the difference along u (≥ 0.5) at the late layers.
+
+**H-048 (proposed, exploratory):** "A one-dimension-per-position code direction is necessary for the in-format rule:
+swapping only that component over the late band removes most of the rule." **Kill:** band code E ≥ 0.85 (median) in
+≥ 2/3 models. That would mean the code is sufficient but redundant: the rule is also carried elsewhere.
+
+**Diagnoses if it fails:**
+- Full band also high → the rule is re-read from rule-token positions and P is not where it lives; the test cannot speak to necessity.
+- Full low but code high → the information at P is used, but not along u. Sufficiency then works by
+  overriding through another path.
