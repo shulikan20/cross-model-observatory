@@ -1,0 +1,1 @@
+2026-12-14T18:00:26 b305859aaeae1b8bc374fa91dd7bcd6da2bc19ff-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_select_compute2.py --config configs/p2_select_compute2_smoke.yaml

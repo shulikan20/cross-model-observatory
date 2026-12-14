@@ -1,0 +1,4 @@
+18:00:27 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+18:00:35 [sc2] qwen0.5b maxmin item 1/1 (8s)
+18:00:40 [sc2] qwen0.5b opswap item 1/1 (14s)
+18:00:40 [sc2] done

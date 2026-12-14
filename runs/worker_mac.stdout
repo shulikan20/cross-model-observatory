@@ -122,3 +122,5 @@ fatal: Exiting because of an unresolved conflict.
 2026-12-14T14:45:48+00:00 mac: running p2-com-budget-mac
 2026-12-14T14:47:33+00:00 mac: p2-com-budget-mac -> failed
 2026-12-14T14:50:18+00:00 mac: running p2-com-budget-mac
+2026-12-14T17:00:22+00:00 mac: p2-com-budget-mac -> done
+2026-12-14T17:00:23+00:00 mac: running p2-select-compute2-smoke

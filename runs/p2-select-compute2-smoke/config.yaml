@@ -1,0 +1,12 @@
+name: p2-select-compute2-smoke
+date: 2026-12-14
+mode: investigative
+seed: 0
+rules:
+- maxmin
+- opswap
+eval_split: val
+n_items: 1
+n_bands: 8
+models:
+- qwen0.5b
