@@ -1,0 +1,15 @@
+name: p2-code-generalise-models
+date: 2026-12-14
+mode: confirmatory     # H-046 on held-out MODELS, same fixed settings; FINDINGS 2026-12-14
+seed: 0
+contrast_items: true
+footprint_items: true
+rules: [maxmin, opswap, pk5]
+max_pairs_per_rule: 14
+max_train_pairs_per_rule: 30
+n_ab: 24
+fracs: [0.75]
+alphas: [2]
+min_gap: 1.0
+models: [qwen3b, qwen0.5b, smollm360m, pythia1.4b]
+heldout_ab: true

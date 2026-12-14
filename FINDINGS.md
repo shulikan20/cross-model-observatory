@@ -3227,3 +3227,10 @@ sqswap is mostly unfollowed outside its format (n < 5).
 - **Run:** `experiments/p2_code_generalise.py` (new kind "obj"), `configs/p2_code_obj.yaml`. Qwen-1.5B, SmolLM-1.7B, OLMo-1B, each with its own codes. f 0.5 / 0.75, α 1 / 2. Controls: opswap/pk5 codes norm-matched, random.
 - **Reading D1** (fixed in advance, f 0.75, α 2, as H-046): code E ≥ 0.3 and ≥ max(other, rand) + 0.2, ≥ 10 followed items, in ≥ 2 of 3 models.
 - **Expectation:** uncertain, about 50/50. If met, the code is a "more vs less" selector beyond numbers. If not, it is a numeric operation code.
+
+## 2026-12-14 04:23 UTC — Expectations: H-046 on held-out models (confirmatory, one look)
+- **Same code, config and fixed settings** as the H-046 held-out run (f 0.75, α 2, held-out (a, b), plain-language targets, maxmin / opswap / pk5).
+- **New models:** Qwen-3B and Qwen-0.5B (scale), SmolLM-360M, Pythia-1.4B (a fourth family).
+- **Criterion:** ≥ 2 rules pass (code ≥ 0.3 and ≥ max(other, rand) + 0.2, ≥ 5 followed items) in ≥ 2 of the 4 models. Models that follow too few targets count as failures.
+- **Expectation:** met in Qwen-3B and SmolLM-360M; Pythia probably follows too few targets.
+- **Status if met:** "confirmed on held-out models", which is still not an independent replication (same stimuli design and code).

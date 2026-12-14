@@ -1,7 +1,8 @@
 """H-046 held-out scorer (FINDINGS 2026-12-14, written before the run). Fixed f 0.75, alpha 2; nl targets."""
 import glob, json
 import numpy as np
-run = "runs/p2-code-generalise-confirm"
+import sys
+run = sys.argv[1] if len(sys.argv) > 1 else "runs/p2-code-generalise-confirm"
 ok_models = 0
 for p in sorted(glob.glob(f"{run}/*.json")):
     if p.endswith("score.json"):
@@ -16,3 +17,5 @@ for p in sorted(glob.glob(f"{run}/*.json")):
         print(f"{m} {r} n {len(U)} code {c:.2f} other {o:.2f} rand {q:.2f} -> {p_}")
     ok_models += ok >= 2
 print("H-046 (>= 2 rules in >= 2 of 3 models):", ok_models >= 2)
+if "models" in run:  # 2026-12-14: held-out-models reading (FINDINGS 2026-12-14, written before that run)
+    print("H-046 on held-out models (>= 2 rules in >= 2 of 4):", ok_models >= 2)

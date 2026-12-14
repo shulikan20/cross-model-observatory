@@ -334,3 +334,8 @@ jobs:
     deps: [p2-code-generalise]
     done: runs/p2-code-generalise-confirm/olmo1b.json
     cmd: python3 -m experiments.p2_code_generalise --config configs/p2_code_generalise_confirm.yaml && python3 -m experiments.p2_code_h046
+  - id: p2-code-generalise-models
+    where: mac   # H-046 on held-out models (FINDINGS 2026-12-14)
+    deps: [p2-code-generalise-confirm]
+    done: runs/p2-code-generalise-models/pythia1.4b.json
+    cmd: python3 -m experiments.p2_code_generalise --config configs/p2_code_generalise_models.yaml && python3 -m experiments.p2_code_h046 runs/p2-code-generalise-models
