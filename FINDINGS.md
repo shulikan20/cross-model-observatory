@@ -5128,3 +5128,14 @@ Run `runs/p2-vision-roles` (Mac worker), `score_explore.json`. Unseen-object sce
 - **Confirm split:** an ad-hoc run on the Mac was declined, so the features will be recomputed on the cloud and
   scored once on 'confirm'. This also gives a cross-machine check of explore.
 - **Next:** VR-1b, whether an LM can *use* role-bound object vectors (pre-registration to follow).
+
+## 2026-12-14 13:35 UTC — Note: cloud container restarted about 13:12; COM-1's Qwen receivers lost; all COM-1 receivers move to the Mac
+
+- The container was restarted while no turn was running: an empty page cache, a fresh kernel log, and every
+  background process gone.
+- Lost: COM-1's Qwen-1.5B receiver stage (32/192 items; rows are only written at the end) and the watcher process.
+  Donor files survived. No result is affected.
+- Fix at the cause:
+  - jobs longer than a turn go to the Mac worker, which survives between turns;
+  - the cloud runs only jobs that finish while I am working.
+- The Mac job now runs all three receivers (and recomputes donors). D-037.
