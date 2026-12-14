@@ -1,0 +1,1 @@
+2026-12-14T18:01:23 1f1300a4f854c0592b46bdf4248d8da6520f9ce5-dirty argv=/home/user/cross-model-observatory/experiments/p2_select_compute2.py --config configs/p2_select_compute2.yaml

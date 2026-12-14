@@ -798,11 +798,11 @@
    "mode": "investigative",
    "prediction": ">= 75% of eligible model x rule cells have a band moving only the rule (other-wording answer on own numbers >= 0.3) shallower than the band moving the donor's result (>= 0.5); eligible cells from >= 3 families",
    "kill_criterion": "no rule-only band in >= 50% of eligible cells",
-   "status": "proposed",
+   "status": "alive",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T15:31:51",
-   "updated": "2026-12-14T15:31:51"
+   "updated": "2026-12-14T18:47:30"
   },
   {
    "id": "H-068",
@@ -1191,6 +1191,11 @@
   [
    "H-066",
    "runs/p2-vision-roles-lm",
+   "evidence"
+  ],
+  [
+   "H-067",
+   "runs/p2-select-compute2",
    "evidence"
   ],
   [
@@ -2117,6 +2122,12 @@
    "alive",
    "SC-3 (amended design, investigative): MLP b6 necessary 3/3 eligible Qwen cells (drop 0.75-0.89, noise-excess same); attention b4 necessary 2/3 (P1 not met; Qwen-1.5B opswap read-in redundant across bands: no single band >0.24, all-attn 0.80). Kill not met.",
    "2026-12-14T17:52:01"
+  ],
+  [
+   "H-067",
+   "alive",
+   "SC-2: ordered 5/8 eligible cells under the written criterion (62%; Qwen 4/5, OLMo 1/1, SmolLM-1.7B 0/2) -> not supported as stated; scorer's lenient reading 6/8 (75%) flagged as a pre-reg/scorer discrepancy. Kill not met (1/8). SmolLM opswap: attention b5 carries the result (D 0.81), MLP b5 the rule-only change: roles swapped.",
+   "2026-12-14T18:47:30"
   ]
  ]
 }

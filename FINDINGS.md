@@ -5438,3 +5438,33 @@ Values below are the drop in R under mean-ablation; noise-excess is within 0.15 
 - Computation band: necessary (3/3).
 - Selection: necessary as attention overall, but not localised to one band (2/3).
 - Investigative, amended design (see the two amendments). **Qwen only.**
+
+## 2026-12-14 18:47 UTC: Result: SC-2 (H-067, investigative). Selection before computation holds in Qwen (4/5 cells) and OLMo (1/1), not in SmolLM-1.7B. Not supported under the pre-registered wording
+`runs/p2-select-compute2/score.txt`. Mac (3 models) + cloud (4 models; Pythia hooks fixed first, D-040).
+- **Eligible cells:** 8 of 14. Ineligible: Pythia-1.4B, SmolLM-360M, Qwen-0.5B maxmin and OLMo maxmin (own-answer shares 0.34–0.56).
+- **Values** below are F/D at post positions.
+
+| cell | rule-only band (F ≥ 0.3, F > D) | result band (D ≥ 0.5) | ordered |
+|---|---|---|---|
+| Qwen-0.5B opswap | b4 | b5 | yes |
+| Qwen-1.5B maxmin | b5 | b6 | yes |
+| Qwen-1.5B opswap | b5 (attn 0.87/0.01) | b6 (MLP 0.02/0.93) | yes |
+| Qwen-3B maxmin | b4 | b6 | yes |
+| Qwen-3B opswap | none (best F 0.26 at b5) | b6 | no |
+| OLMo-1B opswap | **b4 (attn 0.50/0.08)** | **b6 (MLP 0.19/0.53)** | yes |
+| SmolLM-1.7B maxmin | b5 (attn 0.33/0.19; F floor ≈ 0.17 in every band) | none (D ≤ 0.28) | see below |
+| SmolLM-1.7B opswap | b5 (MLP 0.44/0.22) | **b5 (attn 0.10/0.81)** | no |
+
+**A discrepancy between the pre-registration and the scorer, flagged:**
+- The written criterion says a cell is ordered if a rule-only band "is shallower than the result band".
+- The scorer, written at the same time and before any data, also counts a cell *with no result band* as ordered (SmolLM-1.7B maxmin).
+- Strict reading: 5/8 = 62% ordered, from 2 families (Qwen, OLMo). **Not supported.** The scorer's reading: 6/8 = 75% from 3 families, exactly at threshold.
+- I take the written text as primary. SmolLM's maxmin cell is weak anyway: its F barely clears a floor of about 0.17 that every band shows.
+- **Kill not met:** a rule-only band is missing in only 1/8 cells.
+**Result.**
+- In Qwen (three sizes) and in OLMo, patching attention at 50–62% depth carries *which rule* without the donor's numbers, and MLPs at 75–87% carry the donor's *result*. Selection comes first.
+- In SmolLM-1.7B opswap, attention at b5 already carries the donor's *result* (D 0.81). The MLP at the same band carries the rule-only change (0.44). The component roles are swapped and there is no depth separation.
+- So "select then compute, in that order, by attention then MLP" generalises beyond Qwen to OLMo. It is not universal.
+
+**Status:** H-067 alive; not supported as stated.
+**Literature note:** this is the "same function, different implementation" pattern (Chughtai et al. 2023; Zhong et al. 2023) that `docs/literature_next_phase.md` C5 proposes to map systematically.
