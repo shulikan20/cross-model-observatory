@@ -1,0 +1,7 @@
+{
+ "worker": "mac",
+ "host": "Nazars-MacBook-Pro.local",
+ "started": "2026-12-14T00:19:49+00:00",
+ "heartbeat": "2026-12-14T00:19:49+00:00",
+ "cmd": "python3 -m experiments.m1_forms --smoke"
+}
