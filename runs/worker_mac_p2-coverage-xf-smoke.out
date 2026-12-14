@@ -1,0 +1,24 @@
+
+=== 2026-12-14T02:52:31+00:00 mac start: python3 -m experiments.p2_late_patch_xf --config configs/p2_coverage_xf_smoke.yaml && python3 -m experiments.p2_coverage_score runs/p2-coverage-xf-smoke
+03:52:34 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7477.08it/s]
+03:52:37 [xf] qwen0.5b: val twins 12, train twins 84, 4s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3612.86it/s]
+03:52:46 [xf] smollm1.7b: val twins 12, train twins 84, 9s
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 21169.34it/s]
+/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_late_patch_xf.py:64: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return float(lp[pr[0]] - lp[pr[1]])
+03:52:50 [xf] B=qwen0.5b f=0.75 A=smollm1.7b done (3 used)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 7677.68it/s]
+03:52:59 [xf] B=smollm1.7b f=0.75 A=qwen0.5b done (6 used)
+03:52:59 [xf] done
+rule             n       own|1 diff_out|2  diff_in|1  diff_in|2  mean_in|1  mean_in|2 other_in|2     rand|2
+opswap             4       1.01       0.81       0.80       0.96       0.84       1.12       0.17       0.34
+ordswap            1       1.02       0.33       0.79       0.55       0.28       0.16      -1.57      -0.41
+pk5                1       0.98       0.75       0.82       1.35       1.06       1.80       2.05      -0.47
+sqswap             1       1.00       0.26       0.95       1.35       0.82       1.24      -0.08      -0.01
+tens               2       0.95      -0.21       0.23       0.50       0.31       0.58       0.02      -0.01
+C1 rules met: ['operator/sqswap', 'operator/tens'] -> True
+C2 rules where A adds beyond B's rule vector: ['operator/ordswap', 'operator/sqswap']
+Kill (not mappable even in-type): False

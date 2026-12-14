@@ -1,0 +1,6 @@
+03:52:34 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+03:52:37 [xf] qwen0.5b: val twins 12, train twins 84, 4s
+03:52:46 [xf] smollm1.7b: val twins 12, train twins 84, 9s
+03:52:50 [xf] B=qwen0.5b f=0.75 A=smollm1.7b done (3 used)
+03:52:59 [xf] B=smollm1.7b f=0.75 A=qwen0.5b done (6 used)
+03:52:59 [xf] done
