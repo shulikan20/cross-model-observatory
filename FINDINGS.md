@@ -4740,3 +4740,40 @@ Run: `runs/p2-code-neg-test/`; scores in `score.txt`. Test-split pairs.
 - **Hypothesis:** the answer is read from the attribute words' own positions, which a one-position channel does not
   have. The full run on the 1–2B models decides whether this holds beyond the smallest models. It is queued after
   Dyn-4b, unchanged.
+
+## 2026-12-14 12:00 UTC — Result: SM-1 (exploratory; Mac). No evidence of an internal self-monitor; the self-report checks against the same wrong rule the answer used
+
+Run: `runs/p2-selfmon/` (Mac worker, about 11:42–12:00 UTC); scores in `score.txt`. Accuracy: Qwen-1.5B 0.57,
+SmolLM-1.7B 0.32, OLMo-1B 0.23. E0 met in all three.
+
+**As pre-registered:**
+- **O met in 3/3** (probe on own state + confidence over confidence alone: +0.32 to +0.42; within the gap / no-gap
+  split +0.08 to +0.47).
+- **I not met in 3/3:** report AUROC 0.25–0.35, *below* chance.
+- **M not met in 3/3:** the re-check repeats the first answer in 100% of items: 0 fixes, 0 breaks.
+
+**Why O does not mean what it seems** (post hoc, after the scores; run on the Mac, where the states are):
+- Within (rule pair, wording) cells with mixed outcomes, the state probe at 75% depth gives AUROC 0.83–0.98.
+- **A predictor that sees only the inputs** (x, y, gap sentence; logistic or shallow boosting) gives 0.93–0.99, as good
+  or better. An embedding-layer probe gives 0.46–0.48.
+- The errors are almost fully determined by the inputs. The state probe recovers that, as M3's question-only narrator
+  did. Nothing here shows error information in the state beyond what the inputs determine. O is met by its letter but
+  is **uninformative**.
+- **Diagnosis:** the measure could not separate self-knowledge from input-determined difficulty, because the task
+  leaves no input-independent error variance. A design where the same input sometimes fails would be needed, e.g.
+  sampling, or noise in the context.
+- Confidence is a poor signal here, as intended (AUROC 0.40–0.57). So the task did remove the confidence advantage
+  that sank H-043; it did not create room for anything else.
+
+**The report (Observation):**
+- The Yes/No report predicts whether the answer came from the *captured* rule: AUROC 0.66 (Qwen), 0.76 (SmolLM), 0.89
+  (OLMo). It does not predict correctness (0.25–0.35).
+- Models say Yes in 81–100% of items.
+- **Reading (Hypothesis):** asked "correct according to the rule for ※?", the model looks up the rule for ※ the same
+  way as when answering, with the same adjacency failure, and finds its answer consistent. The "interpreter" shares the
+  doer's faulty lookup instead of checking it independently.
+- **Speculation:** a monitor that reuses the doer's own retrieval path cannot catch that path's errors. That would argue
+  for monitoring through a *different* route, a separate lookup or another model, which is the original narrator
+  idea, but for a reason H-043 could not test.
+- **Re-check:** with its first answer in context, the model copies it. Persistence of the written answer dominates (as
+  in A-persist, where one written example carried over).
