@@ -340,3 +340,5 @@ of settled observations come second. Blocks G, B, C and D/E keep their earlier p
   - I may fix git state there and run short analyses.
 - **Prevention:** run logs are written by one machine per run. When a run moves between machines, the second machine
   writes to a new log file name. That is a to-do for `lab.runs`.
+- **Prevention, done (same day):** `lab.runs.per_machine` gives the files every run appends to (log, git_commit,
+  pip_freeze) a `.mac` suffix on macOS, so the two machines never edit the same file. Unit test added.

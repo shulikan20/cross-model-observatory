@@ -23,3 +23,11 @@ def test_bad_status_rejected():
     import pytest
     with pytest.raises(AssertionError):
         registry.add_hypothesis("H-X", "s", "exploratory", status="true", con=registry.connect(":memory:"))
+
+
+def test_per_machine_paths(monkeypatch):
+    import lab.runs as r
+    monkeypatch.setattr(r.sys, "platform", "linux")
+    assert r.per_machine("runs/x/log.txt") == "runs/x/log.txt"
+    monkeypatch.setattr(r.sys, "platform", "darwin")
+    assert r.per_machine("runs/x/log.txt") == "runs/x/log.mac.txt"

@@ -21,6 +21,15 @@ def git_commit() -> str:
         return "unknown"
 
 
+def per_machine(path: str) -> str:
+    """D-038 (2026-12-14): files every run appends to (log, git_commit, pip_freeze) get a '.mac' suffix on macOS, so the
+    cloud and the Mac never edit the same file and git merges cannot conflict on them."""
+    if sys.platform != "darwin":
+        return path
+    root, ext = os.path.splitext(path)
+    return f"{root}.mac{ext}"
+
+
 def make_run_dir(cfg: dict, run_dir: str | None = None) -> str:
     if run_dir is None:
         date = cfg.get("date") or datetime.date.today().isoformat()
@@ -28,10 +37,10 @@ def make_run_dir(cfg: dict, run_dir: str | None = None) -> str:
     os.makedirs(os.path.join(run_dir, "plots"), exist_ok=True)
     with open(os.path.join(run_dir, "config.yaml"), "w") as f:
         yaml.safe_dump(cfg, f, sort_keys=False)
-    with open(os.path.join(run_dir, "git_commit.txt"), "a") as f:
+    with open(per_machine(os.path.join(run_dir, "git_commit.txt")), "a") as f:
         f.write(f"{datetime.datetime.now().isoformat(timespec='seconds')} {git_commit()} argv={' '.join(sys.argv)}\n")
     freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout
-    with open(os.path.join(run_dir, "pip_freeze.txt"), "w") as f:
+    with open(per_machine(os.path.join(run_dir, "pip_freeze.txt")), "w") as f:
         f.write(freeze)
     try:  # experiment registry (lab.db); a registry failure never stops a run
         from .registry import register_run
@@ -43,7 +52,7 @@ def make_run_dir(cfg: dict, run_dir: str | None = None) -> str:
 
 class Logger:
     def __init__(self, path, memguard=True):
-        self.path = path
+        self.path = per_machine(path)
         if memguard:  # 2026-12-13: every experiment logs its memory footprint and aborts past a limit
             from lab import memguard as _mg
             _mg.start(self)
