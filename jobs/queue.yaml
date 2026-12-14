@@ -354,3 +354,8 @@ jobs:
     deps: []
     done: runs/p2-dyn-distance/pythia1.4b.json
     cmd: python3 -m experiments.p2_dyn_distance && python3 experiments/p2_dyn_distance_score.py > runs/p2-dyn-distance/score.txt
+  - id: p2-lang-stages-smoke
+    where: mac   # LS-1 design check (no predictions read from it)
+    deps: [p2-dyn-distance]
+    done: runs/p2-lang-stages-smoke/qwen0.5b.json
+    cmd: python3 -m experiments.p2_lang_stages --config configs/p2_lang_stages_smoke.yaml && python3 experiments/p2_lang_stages_score.py runs/p2-lang-stages-smoke > runs/p2-lang-stages-smoke/score.txt
