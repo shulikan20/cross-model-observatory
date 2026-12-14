@@ -260,3 +260,9 @@ H-044:
   plain: Passing internal states between models beats passing words only for graded information (degrees,
     uncertainty), not for plain facts.
   evidence: Proposed (M4); so far words have won for plain facts.
+H-045:
+  plain: Before a fact is needed, a model stores it the same way whatever format it came in (sentence, list,
+    JSON, story), but differently when it came in German; the language difference disappears only when
+    the fact is pulled out to answer.
+  evidence: 'Seen on explore entities in 3 model families once donor signals are size-matched; held-out
+    test running.'

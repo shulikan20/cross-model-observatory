@@ -386,5 +386,19 @@ items:
   why: M1 only saw content after retrieval
   state: running
   machine: mac
-  pct: 85
-  note: 'Explore: cross-form steering works for prose (0.6-0.8), weaker for German/JSON, weak for story; size-matched check running (cloud)'
+  pct: 90
+  note: 'Size-matched: JSON and story were only weaker; German stores in a different direction (H-045, held-out test running on cloud)'
+- step: M Meaning-first
+  title: 'M3b: with item difficulty held fixed, does reading the doer''s state detect its errors?'
+  why: In M3 the question alone predicted correctness (0.88), so every reader may only read difficulty
+  state: running
+  machine: mac
+  pct: 30
+  note: Pre-registered (R1-R3); 1,200 fresh problems
+- step: A Shared structure that works
+  title: 'A-cov: are the late rules no map carried (max/min, squares, tens) a map-coverage problem?'
+  why: Every difference map so far held the tested rule out; and is it A's state or just a fixed rule vector?
+  state: queued
+  machine: mac
+  pct: 0
+  note: 'Cross-family (Qwen, SmolLM, OLMo); in-type map vs B-only rule vector control'

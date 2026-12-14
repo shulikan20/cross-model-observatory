@@ -1,0 +1,2 @@
+02:47:59 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3933.81it/s]
