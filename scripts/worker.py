@@ -193,8 +193,9 @@ def main():
         print(f"{now()} {a.name}: running {job['id']}", flush=True)
         st = run_job(job, a.name, a.sync_min)
         print(f"{now()} {a.name}: {job['id']} -> {st}", flush=True)
-        if st == "failed" or a.once:
+        if a.once:
             return
+        # a failed job keeps its 'failed' status (not retried); the worker carries on with the rest of the queue
 
 
 if __name__ == "__main__":

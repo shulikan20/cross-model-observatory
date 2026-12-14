@@ -349,3 +349,8 @@ The user's mid-turn message sets the next-phase question: how much internal orga
 - **Phase 2 continues unchanged.** Running now: SC-2 (Mac, queued), SC-3 (cloud) and COM-1 (Mac). No large additions to the schedule.
 - **In parallel:** a literature investigation (`docs/literature_next_phase.md`). Sources are verified where possible and labelled peer-reviewed / preprint / theory / speculation. Each connection is given as: shows → borrow → link to our results → experiment → controls.
 - When Phase 2 results are in, combine the two and reassess priorities into a ranked trajectory. Methodological ambiguities take priority over scale.
+
+## D-040 (2026-12-14): a worker no longer exits after a failed job
+- **What happened:** the Mac worker stopped at 17:12 UTC when SC-2 failed on Pythia. The attention/MLP hook helper did not know GPT-NeoX module names; that is now fixed and tested. Because the worker returned on any failure, the rest of the queue waited unnoticed.
+- **Change:** a failed job keeps its `failed` status and is never retried automatically (`runnable()` only picks open jobs, or claims it holds itself). The worker then carries on with other runnable jobs. To retry, delete the job's status and claim files, as before.
+- **Effect:** the change applies the next time the worker is started. SC-2's remaining four models run manually on the cloud; its queue entry is marked `where: cloud` so that a restarted Mac worker does not duplicate them.

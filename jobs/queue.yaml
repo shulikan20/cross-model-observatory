@@ -375,7 +375,7 @@ jobs:
     done: runs/p2-select-compute2-smoke/qwen0.5b.json
     cmd: python3 -m experiments.p2_select_compute2 --config configs/p2_select_compute2_smoke.yaml && python3 experiments/p2_select_compute2_score.py runs/p2-select-compute2-smoke > runs/p2-select-compute2-smoke/score.txt
   - id: p2-select-compute2
-    where: mac   # SC-2 / H-067 full run, 7 models (pre-registered in FINDINGS 2026-12-14)
+    where: cloud   # SC-2 / H-067 full run, 7 models. 3 done on the Mac; the Mac worker exited on the Pythia hook failure, remaining 4 run manually on the cloud (18:05 UTC)
     deps: [p2-select-compute2-smoke]
     done: runs/p2-select-compute2/qwen0.5b.json
     cmd: python3 -m experiments.p2_select_compute2 --config configs/p2_select_compute2.yaml && python3 experiments/p2_select_compute2_score.py > runs/p2-select-compute2/score.txt
