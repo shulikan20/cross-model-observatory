@@ -40,3 +40,48 @@
 13:46:05 [mem] footprint 6.9 GB (settled 3.7, RAM 19 GB)
 13:46:09 [lang] qwen3b content 6/24 (340s)
 13:47:02 [lang] qwen3b content 7/24 (393s)
+13:47:56 [lang] qwen3b content 8/24 (447s)
+13:48:11 [mem] footprint 6.9 GB (settled 3.7, RAM 19 GB)
+13:48:48 [lang] qwen3b content 9/24 (499s)
+13:49:42 [lang] qwen3b content 10/24 (553s)
+13:50:15 [mem] footprint 6.9 GB (settled 3.7, RAM 19 GB)
+13:50:35 [lang] qwen3b content 11/24 (606s)
+13:51:28 [lang] qwen3b content 12/24 (659s)
+13:52:20 [mem] footprint 6.9 GB (settled 3.7, RAM 19 GB)
+13:52:24 [lang] qwen3b content 13/24 (715s)
+13:53:19 [lang] qwen3b content 14/24 (771s)
+13:54:15 [lang] qwen3b content 15/24 (826s)
+13:54:24 [mem] footprint 6.9 GB (settled 3.7, RAM 19 GB)
+13:55:11 [lang] qwen3b content 16/24 (882s)
+13:56:08 [lang] qwen3b content 17/24 (939s)
+13:56:30 [mem] footprint 6.9 GB (settled 3.7, RAM 19 GB)
+13:57:07 [lang] qwen3b content 18/24 (998s)
+13:58:04 [lang] qwen3b content 19/24 (1055s)
+13:58:35 [mem] footprint 6.9 GB (settled 3.7, RAM 19 GB)
+13:59:01 [lang] qwen3b content 20/24 (1113s)
+13:59:58 [lang] qwen3b content 21/24 (1169s)
+14:00:40 [mem] footprint 6.9 GB (settled 3.7, RAM 19 GB)
+14:00:57 [lang] qwen3b content 22/24 (1229s)
+14:01:55 [lang] qwen3b content 23/24 (1286s)
+14:02:45 [mem] footprint 6.9 GB (settled 3.7, RAM 19 GB)
+14:02:52 [lang] qwen3b content 24/24 (1343s)
+14:02:52 [lang] qwen3b done (1343s)
+14:03:16 [mem] footprint 9.3 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:03:31 [lang] olmo1b content 1/24 (40s)
+14:03:47 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:03:57 [lang] olmo1b content 2/24 (65s)
+14:04:18 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:04:22 [lang] olmo1b content 3/24 (91s)
+14:04:49 [lang] olmo1b content 4/24 (117s)
+14:04:49 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:05:15 [lang] olmo1b content 5/24 (143s)
+14:05:20 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:05:41 [lang] olmo1b content 6/24 (170s)
+14:05:52 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:06:08 [lang] olmo1b content 7/24 (196s)
+14:06:23 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:06:34 [lang] olmo1b content 8/24 (222s)
+14:06:55 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:07:00 [lang] olmo1b content 9/24 (248s)
+14:07:26 [lang] olmo1b content 10/24 (274s)
+14:07:26 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
