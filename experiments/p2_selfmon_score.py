@@ -46,6 +46,13 @@ for f in sorted(glob.glob(os.path.join(run, "*.json"))):
     print(f"   conf AUROC {a_conf:.3f}; report AUROC {a_rep:.3f} (report vs conf Spearman "
           f"{__import__('scipy.stats', fromlist=['spearmanr']).spearmanr(rep, conf).correlation:+.2f})")
     print(f"   recheck: fixes {fix:.2f} of wrong items, breaks {dmg:.2f} of right ones")
+    if best[0] is not None:  # within-condition check (pre-registered): gap sentence absent / present, separately
+        l = int(round(best[0] * L))
+        for nm, sel in (("no gap", np.array([r["gap"] == 0 for r in R])), ("gap", np.array([r["gap"] > 0 for r in R]))):
+            if sel.sum() >= 40 and 5 <= y[sel].sum() <= sel.sum() - 5:
+                ys, X = y[sel], Hs[sel, l]
+                g = roc_auc_score(ys, cv_scores(np.c_[X, np.repeat(conf[sel][:, None], 50, 1)], ys)) - roc_auc_score(ys, cv_scores(np.repeat(conf[sel][:, None], 2, 1), ys))
+                print(f"   within condition ({nm}, n {sel.sum()}, acc {ys.mean():.2f}): state+conf gain {g:+.3f}")
     O = best[1] >= 0.05; I = a_rep >= 0.65; M = fix - dmg >= 0.15
     print(f"   O observer beyond confidence {'met' if O else 'not met'} (best gain {best[1]:+.3f} at {best[0]}); "
           f"I interpreter {'met' if I else 'not met'}; M self-monitor {'met' if M else 'not met'}")
