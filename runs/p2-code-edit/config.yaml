@@ -1,0 +1,33 @@
+name: p2-code-edit
+date: 2026-12-14
+mode: exploratory
+seed: 0
+contrast_items: true
+footprint_items: true
+edit_items: true
+sources:
+- ordswap
+- ordvar
+- tens
+- tenmove
+- sqswap
+- sqvar
+- opswap
+- pk5
+targets:
+- ordswap
+- ordvar
+- tens
+- tenmove
+max_pairs_per_rule: 20
+max_train_pairs_per_rule: 30
+fracs:
+- 0.75
+alphas:
+- 1
+- 2
+min_gap: 1.0
+models:
+- qwen1.5b
+- smollm1.7b
+- qwen3b

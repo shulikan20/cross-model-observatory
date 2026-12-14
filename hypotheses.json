@@ -599,6 +599,18 @@
    "findings_ref": "",
    "created": "2026-12-14T06:23:36",
    "updated": "2026-12-14T06:31:55"
+  },
+  {
+   "id": "H-051",
+   "statement": "A rule code carries the rule's textual edit more than its computation: codes from rules whose flipped text changes the same way (operator moves vs variables swap) switch each other more than codes of the same computation edited differently.",
+   "mode": "confirmatory",
+   "prediction": "test twins, qwen1.5b {ordswap,tens}, qwen3b {ordvar,tens}, f0.75 a1: same-edit minus other-edit source E > 0 in >= 6/8 comparisons, mean >= 0.2",
+   "kill_criterion": "mean difference <= 0",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T06:45:18",
+   "updated": "2026-12-14T06:45:18"
   }
  ],
  "hypothesis_runs": [
@@ -1563,6 +1575,12 @@
    "dropped",
    "Not supported: R1 not met (Qwen 5/9 cells but non-swap 0.22; SmolLM 2/9); kill not met at the primary alpha 2 (met at alpha 1); OLMo not evaluable. One reciprocal pair (ordswap<->sqswap, 0.79/0.40 Qwen, 0.89/0.93 SmolLM; cos 0.27-0.38 in all 3), possibly a shared textual edit.",
    "2026-12-14T06:31:55"
+  ],
+  [
+   "H-051",
+   "proposed",
+   "created",
+   "2026-12-14T06:45:18"
   ]
  ]
 }

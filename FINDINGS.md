@@ -3731,3 +3731,26 @@ A 2×2 of computation × textual edit. Three new opt-in rule variants (`lab/data
 - **Lean:** text edit, about 55%. A-swap's pairing followed the text pattern, and A-cov showed the code is a selector
   formed from the rule tokens.
 - **Diagnosis if no target is eligible:** insensitive (the models don't follow the rules), not negative.
+
+## 2026-12-14 06:45 UTC — Result: A-edit on val (exploratory). Pre-registered indices undefined (insensitive); post-hoc edit-match pattern 7/8. Pre-registration of H-051 on the test split
+
+- **Run:** `runs/p2-code-edit`; scored with `python3 -m experiments.p2_code_edit_score runs/p2-code-edit [1|2]`.
+- **Pre-registered reading:** TE is undefined at α 1 in all three models. It needs both edits of one computation
+  eligible as targets in the same model, and that never happens.
+  - Eligible targets: Qwen-1.5B ordswap, tens; Qwen-3B ordvar, tens.
+  - SmolLM has no eligible target (own code < 0.5 or n < 5); tenmove is followed by no model.
+  - **Diagnosis:** insufficient sensitivity, not a negative. Neither account is supported by the pre-registered indices.
+- **Post-hoc observation (eligible targets, α 1):**
+  - For each eligible target and each other computation, the source written with the target's edit beats the source
+    written with the other edit in 7 of 8 comparisons. Mean difference 0.42.
+  - Example: on tens (variables swap) in Qwen-3B, ordvar code 1.01 vs ordswap 0.07, and sqvar 0.97 vs sqswap 0.64.
+  - Codes of the *same computation written the other way* switch each other only weakly (mean ≈ 0.18).
+- **H-051 (confirmatory; criterion fixed now, one look at the test split):** "A rule code carries the rule's textual
+  edit more than its computation. Codes from rules whose flipped text changes the same way switch each other more than
+  codes of the same computation edited differently."
+  - **Test:** the test-split twins (`configs/p2_code_edit_test.yaml`), codes from train twins, f 0.75, α 1.
+  - **Fixed (model, target) list from val:** Qwen-1.5B {ordswap, tens}, Qwen-3B {ordvar, tens}.
+  - **Comparison:** d = E(other computation's variant with the target's edit) − E(its variant with the other edit).
+  - **Confirmed if** d > 0 in ≥ 6 of the 8 comparisons and mean d ≥ 0.2. **Kill:** mean d ≤ 0.
+  - **Scorer:** `experiments/p2_code_edit_confirm_score.py`. On val it gives 7/8, mean 0.42.
+  - **Caveat, written in advance:** same models, new items only. Not a held-out-model test, so not a replication.

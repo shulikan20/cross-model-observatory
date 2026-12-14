@@ -1,0 +1,16 @@
+name: p2-code-edit-test
+date: 2026-12-14
+mode: confirmatory     # H-051, FINDINGS 2026-12-14; TEST split, one look
+seed: 0
+contrast_items: true
+footprint_items: true
+edit_items: true
+sources: [ordswap, ordvar, tens, tenmove, sqswap, sqvar, opswap, pk5]
+targets: [ordswap, ordvar, tens]
+max_pairs_per_rule: 20
+max_train_pairs_per_rule: 30
+fracs: [0.75]
+alphas: [1]
+min_gap: 1.0
+models: [qwen1.5b, qwen3b]
+eval_split: test
