@@ -1,1 +1,2 @@
 2026-12-14T13:58:12 994f1882fd04e27eb6be2b05f366eb245fd4d619-dirty argv=/home/user/cross-model-observatory/experiments/p2_select_compute.py --config /tmp/claude-0/s/553678134305/scratchpad/sc_qwen1.5b.yaml
+2026-12-14T14:25:05 8e6e13c74f5e58d0e2f9e293946809d5f13e9695-dirty argv=/home/user/cross-model-observatory/experiments/p2_select_compute.py --config /tmp/claude-0/s/553678134305/scratchpad/sc_qwen0.5b.yaml

@@ -4,3 +4,31 @@
 14:00:21 [sc] qwen1.5b item 1/16 (128s)
 14:01:51 [sc] qwen1.5b item 2/16 (218s)
 14:02:13 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+14:03:29 [sc] qwen1.5b item 3/16 (316s)
+14:04:13 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+14:05:11 [sc] qwen1.5b item 4/16 (418s)
+14:06:13 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+14:06:55 [sc] qwen1.5b item 5/16 (522s)
+14:08:13 [mem] footprint 3.5 GB (settled 3.5, RAM 16 GB)
+14:08:27 [sc] qwen1.5b item 6/16 (614s)
+14:10:02 [sc] qwen1.5b item 7/16 (710s)
+14:10:13 [mem] footprint 3.5 GB (settled 3.5, RAM 16 GB)
+14:11:41 [sc] qwen1.5b item 8/16 (809s)
+14:12:13 [mem] footprint 3.5 GB (settled 3.5, RAM 16 GB)
+14:13:20 [sc] qwen1.5b item 9/16 (907s)
+14:14:13 [mem] footprint 3.5 GB (settled 3.5, RAM 16 GB)
+14:15:07 [sc] qwen1.5b item 10/16 (1014s)
+14:16:13 [mem] footprint 3.5 GB (settled 3.5, RAM 16 GB)
+14:16:55 [sc] qwen1.5b item 11/16 (1122s)
+14:18:13 [mem] footprint 3.5 GB (settled 3.5, RAM 16 GB)
+14:18:37 [sc] qwen1.5b item 12/16 (1225s)
+14:20:10 [sc] qwen1.5b item 13/16 (1317s)
+14:20:13 [mem] footprint 3.5 GB (settled 3.5, RAM 16 GB)
+14:21:50 [sc] qwen1.5b item 14/16 (1417s)
+14:22:13 [mem] footprint 3.5 GB (settled 3.5, RAM 16 GB)
+14:23:30 [sc] qwen1.5b item 15/16 (1517s)
+14:24:13 [mem] footprint 3.5 GB (settled 3.5, RAM 16 GB)
+14:25:02 [sc] qwen1.5b item 16/16 (1609s)
+14:25:02 [sc] done
+14:25:05 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/290 [00:00<00:37,  7.64it/s]Loading weights:   9%|▉         | 26/290 [00:00<00:05, 52.60it/s]Loading weights:  20%|██        | 58/290 [00:00<00:02, 101.17it/s]Loading weights:  26%|██▌       | 75/290 [00:02<00:09, 23.79it/s] Loading weights:  30%|██▉       | 86/290 [00:03<00:09, 20.96it/s]Loading weights:  32%|███▏      | 94/290 [00:04<00:11, 17.66it/s]Loading weights:  37%|███▋      | 107/290 [00:04<00:08, 20.98it/s]Loading weights:  39%|███▉      | 114/290 [00:04<00:08, 21.34it/s]Loading weights:  41%|████      | 118/290 [00:05<00:09, 18.13it/s]Loading weights:  43%|████▎     | 124/290 [00:05<00:08, 19.18it/s]Loading weights:  45%|████▍     | 130/290 [00:06<00:10, 15.06it/s]Loading weights:  47%|████▋     | 136/290 [00:06<00:08, 18.05it/s]Loading weights:  49%|████▊     | 141/290 [00:06<00:10, 13.99it/s]Loading weights:  50%|████▉     | 144/290 [00:06<00:09, 15.35it/s]Loading weights:  59%|█████▊    | 170/290 [00:07<00:02, 41.97it/s]Loading weights: 100%|██████████| 290/290 [00:07<00:00, 40.73it/s]
