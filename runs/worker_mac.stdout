@@ -93,3 +93,27 @@
 2026-12-14T13:32:54+00:00 mac: running p2-select-compute-smoke
 2026-12-14T13:33:17+00:00 mac: p2-select-compute-smoke -> done
 2026-12-14T13:33:18+00:00 mac: running p2-lang-stages2
+2026-12-14T14:09:15+00:00 mac: p2-lang-stages2 -> done
+2026-12-14T14:10:30+00:00 mac: running p2-com-budget-mac
+Traceback (most recent call last):
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/scripts/worker.py", line 201, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/scripts/worker.py", line 194, in main
+    st = run_job(job, a.name, a.sync_min)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/scripts/worker.py", line 130, in run_job
+    if not commit_push([cp], f"claim {job['id']} ({me})"):
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/scripts/worker.py", line 66, in commit_push
+    sh("git", "commit", "-q", "-m", msg + TRAILER)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/scripts/worker.py", line 44, in sh
+    raise RuntimeError(f"{' '.join(cmd)}: {r.stderr.strip()[:500]}")
+RuntimeError: git commit -q -m claim p2-com-budget-mac (mac)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01MfGdgCbcE28cD21eoDV4wU: error: Committing is not possible because you have unmerged files.
+hint: Fix them up in the work tree, and then use 'git add/rm <file>'
+hint: as appropriate to mark resolution and make a commit.
+fatal: Exiting because of an unresolved conflict.
+2026-12-14T14:39:45+00:00 mac: running p2-com-budget-mac

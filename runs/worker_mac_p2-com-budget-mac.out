@@ -1,0 +1,8 @@
+
+=== 2026-12-14T14:39:47+00:00 mac start: python3 -m experiments.p2_com_budget --stage donor && python3 -m experiments.p2_com_budget --stage recipient && python3 experiments/p2_com_budget_score.py > runs/p2-com-budget/score.txt
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_com_budget.py", line 29, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
