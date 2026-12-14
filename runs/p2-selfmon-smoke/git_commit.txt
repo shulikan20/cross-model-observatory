@@ -1,0 +1,1 @@
+2026-12-14T12:42:27 3089130b577d3ea718eca979bdc94ba823680352-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_selfmon.py --config configs/p2_selfmon_smoke.yaml

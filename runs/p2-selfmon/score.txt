@@ -1,0 +1,27 @@
+olmo1b: n 240, accuracy 0.23, captured 0.53
+   depth 0.5: state AUROC 0.884; conf-only (CV) 0.591; state+conf 0.929 (gain +0.338)
+   depth 0.75: state AUROC 0.896; conf-only (CV) 0.591; state+conf 0.941 (gain +0.350)
+   depth 1.0: state AUROC 0.893; conf-only (CV) 0.591; state+conf 0.924 (gain +0.333)
+   conf AUROC 0.397; report AUROC 0.252 (report vs conf Spearman +0.53)
+   recheck: fixes 0.00 of wrong items, breaks 0.00 of right ones
+   within condition (no gap, n 78, acc 0.22): state+conf gain +0.081
+   within condition (gap, n 162, acc 0.23): state+conf gain +0.381
+   O observer beyond confidence met (best gain +0.350 at 0.75); I interpreter not met; M self-monitor not met
+qwen1.5b: n 240, accuracy 0.57, captured 0.42
+   depth 0.5: state AUROC 0.976; conf-only (CV) 0.558; state+conf 0.974 (gain +0.416)
+   depth 0.75: state AUROC 0.977; conf-only (CV) 0.558; state+conf 0.974 (gain +0.416)
+   depth 1.0: state AUROC 0.973; conf-only (CV) 0.558; state+conf 0.973 (gain +0.415)
+   conf AUROC 0.569; report AUROC 0.349 (report vs conf Spearman -0.06)
+   recheck: fixes 0.00 of wrong items, breaks 0.00 of right ones
+   within condition (no gap, n 78, acc 0.50): state+conf gain +0.471
+   within condition (gap, n 162, acc 0.61): state+conf gain +0.335
+   O observer beyond confidence met (best gain +0.416 at 0.5); I interpreter not met; M self-monitor not met
+smollm1.7b: n 240, accuracy 0.32, captured 0.61
+   depth 0.5: state AUROC 0.902; conf-only (CV) 0.585; state+conf 0.899 (gain +0.314)
+   depth 0.75: state AUROC 0.907; conf-only (CV) 0.585; state+conf 0.906 (gain +0.321)
+   depth 1.0: state AUROC 0.893; conf-only (CV) 0.585; state+conf 0.898 (gain +0.313)
+   conf AUROC 0.399; report AUROC 0.293 (report vs conf Spearman -0.36)
+   recheck: fixes 0.00 of wrong items, breaks 0.00 of right ones
+   within condition (no gap, n 78, acc 0.37): state+conf gain +0.224
+   within condition (gap, n 162, acc 0.30): state+conf gain +0.203
+   O observer beyond confidence met (best gain +0.321 at 0.75); I interpreter not met; M self-monitor not met

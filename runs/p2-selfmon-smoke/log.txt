@@ -1,0 +1,2 @@
+12:42:29 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+12:42:34 [sm] done
