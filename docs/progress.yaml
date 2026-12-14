@@ -384,7 +384,7 @@ items:
 - step: M Meaning-first
   title: 'M1b: is the stored fact (before it is needed) form-independent?'
   why: M1 only saw content after retrieval
-  state: running
+  state: done
   machine: mac
   pct: 100
   note: 'H-045 criterion met (2/3) but narrowed: an English value-first paraphrase is as different as German; same word in same position is what aligns'
