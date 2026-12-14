@@ -405,7 +405,14 @@ items:
 - step: M Meaning-first
   title: 'M5: do masked-LM encoders (BERT, RoBERTa) line up with image-only vision on relation kinds?'
   why: Does the left-to-right text objective matter for the shared relation structure (H-033)?
-  state: queued
+  state: done
   machine: mac
-  pct: 0
-  note: Pre-registered (E1-E3); Pythia-160M as size-matched causal comparison
+  pct: 100
+  note: 'Yes: BERT 0.80, RoBERTa 0.84, Pythia-160M 0.85 vs causal 1-3B 0.86 (random 0.65-0.68)'
+- step: A Shared structure that works
+  title: 'A-gen: does the late rule code still work when the rule is written differently or in plain words?'
+  why: Is the rule-identity code abstract, or bound to the notation it came from?
+  state: running
+  machine: mac
+  pct: 10
+  note: 'Within 3 models; new symbol/wording and plain language targets; other-rule and random controls'

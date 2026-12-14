@@ -3031,3 +3031,21 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - After retrieval (M1), content is the same for all forms including German and paraphrase.
   - Before retrieval, it is not, in this measure.
   - "Language-independence appears at retrieval" is narrowed to "form-independence appears at retrieval". Word identity and position matter before it.
+
+## 2026-12-14 03:18 UTC — M5 result: masked-LM encoders line up with image-only vision on relation kinds about as well as causal LMs (E1 met)
+`runs/p2-relations/results_v2_explore_m5.json`, `python3 -m experiments.m5_score explore` (Mac extraction + analysis). Image-only vision → LM, leave-two-relations-out 2v2, cross-type pairs, 40 unseen-object pairs.
+
+| target LM | image-only | pixels | vit-rand | CLIP |
+|---|---|---|---|---|
+| causal 1–3B (mean of 4) | 0.858 | ~0.59 | ~0.65 | ~0.91 |
+| Pythia-160M (causal) | 0.849 | 0.586 | 0.657 | 0.898 |
+| BERT-base | 0.798 | 0.594 | 0.667 | 0.867 |
+| RoBERTa-base | 0.844 | 0.560 | 0.654 | 0.904 |
+| random BERT | 0.645 | | | |
+| random Qwen-1.5B | 0.680 | | | |
+
+- **E1 met** (MLM 0.821 ≥ 0.75; within 0.04 of the causal 1–3B mean). **E2 not met. E3 met** (0.821 vs random-LM floor 0.680).
+- **Result (exploratory):** the alignment of relation kinds with image-only vision does not need a left-to-right objective or billions of parameters. A 160M causal model and 110–125M masked encoders reach 0.80–0.85, against 0.86 for the 1–3B models.
+- **Observation:** every target LM, random ones included, decodes the 4 layout types from its own sentence states perfectly (1.00). The sentences differ in their relation words, so that probe says nothing about the LMs. The cross-modal 2v2 and its floors are the informative part.
+- **Limit:** one split (explore), one layer (50%). Objective, architecture and data differ together, but the main contrast came out null, so there is nothing to attribute.
+- **For Block M:** within this test, organisation of relation kinds is not tied to the generation objective.
