@@ -32,7 +32,12 @@ from lab.runs import Logger, dump, make_run_dir
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SPEC = {s[0]: s for s in CONTRAST_SPECS + FOOTPRINT_SPECS}
+# 2026-12-14 (H-055): new rules for the held-out test, kept out of the rules library (no corpus changes)
+SPEC.update({"firstsecond": ("firstsecond", "◊", 21, lambda a, b: a, lambda a, b: b, "the first of a and b", "the second of a and b"),
+             "plusminus": ("plusminus", "⊕", 22, lambda a, b: a + b, lambda a, b: a - b, "a plus b", "a minus b")})
 SECOND = {"plain": " In Zeta arithmetic, a {s} b means {w}.",
+          "rumour": " Rumour has it that a {s} b means {w}.",
+          "claimed": " Someone claimed that a {s} b means {w}.",
           "corr": " Correction: in Zeta arithmetic, a {s} b means {w}.",
           "ign": " Ignore the previous rule. In Zeta arithmetic, a {s} b means {w}.",
           "hear": " Some say that a {s} b means {w}."}
@@ -100,7 +105,7 @@ def main():
                 E = lambda lp: (M(lp) - MY) / (MX - MY)
                 row["coord|X"] = coord(hX).tolist(); row["coord|Y"] = coord(hY).tolist()
                 for order, (first, wsec) in (("XY", (X, wf)), ("YX", (Y, wc))):
-                    for mk, tmpl in SECOND.items():
+                    for mk, tmpl in ((k, SECOND[k]) for k in cfg.get("forms", ["plain", "corr", "ign", "hear"])):
                         sec = tmpl.format(s=sym, w=wsec)
                         lp, h = fwd(first + sec + q, pre)
                         row[f"E|{order}_{mk}"] = E(lp); row[f"coord|{order}_{mk}"] = coord(h).tolist()

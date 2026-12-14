@@ -1,0 +1,1 @@
+2026-12-14T08:22:33 1af6234fb19e53279dee2a1c3a17668b383a73f7-dirty argv=/home/user/cross-model-observatory/experiments/p2_dyn_conflict.py --config configs/p2_dyn_hearsay_smoke.yaml

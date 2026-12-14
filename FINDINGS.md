@@ -4025,3 +4025,22 @@ wins (XY_plain median E ≤ 0.35 and YX_plain ≥ 0.65), and the final-layer int
 - Within each family the order follows size.
 - **Hypothesis H-055** (to be tested with new wordings and more sizes before any claim): larger models within a family
   discount a rule attributed to hearsay more.
+
+## 2026-12-14 08:23 UTC — Pre-registration: H-055, hearsay discount grows with size within a family (confirmatory; new rules, new wordings)
+
+- **Source:** the post-hoc observation in the H-054 entry. Here every dimension that produced it is replaced.
+  - **Two new rules**, not in the rules library and never run before:
+    - firstsecond: "the first of a and b" vs "the second of a and b";
+    - plusminus: "a plus b" vs "a minus b", negatives excluded.
+  - **Two new hearsay wordings:** "Rumour has it that a ◊ b means …" and "Someone claimed that a ◊ b means …".
+- **Design:** `experiments/p2_dyn_conflict.py` with `configs/p2_dyn_hearsay.yaml`; both orders (XY, YX); val pairs
+  of the new rules (new items); 20 per rule.
+- **Models:** Qwen 0.5B / 1.5B / 3B, SmolLM 360M / 1.7B, Pythia 410M / 1.4B. Eligible with ≥ 8 usable items.
+- **Measure:** dist(form) = (median E|XY + 1 − median E|YX) / 2, where 0 means the second-stated rule is adopted and 1
+  means it is ignored. discount = mean over the two new wordings of dist(form) − dist(plain).
+- **Criterion** (scorer `experiments/p2_dyn_h055.py`):
+  - Within-family pairs: 3 for Qwen, 1 for SmolLM, 1 for Pythia.
+  - Confirmed if ≥ 4 of the eligible pairs (of 5) have the larger model discounting more, and Qwen-3B − Qwen-0.5B ≥ 0.15.
+  - **Kill:** ≤ 2 ordered.
+- **Caveat, in advance:** three families, at most three sizes each. Size is confounded with anything else that differs
+  between checkpoints of a family (data, training length). This tests an ordering, not a cause.

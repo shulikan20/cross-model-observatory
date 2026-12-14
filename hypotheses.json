@@ -647,6 +647,18 @@
    "findings_ref": "",
    "created": "2026-12-14T08:07:23",
    "updated": "2026-12-14T08:22:00"
+  },
+  {
+   "id": "H-055",
+   "statement": "Within a model family, larger models discount a conflicting rule attributed to hearsay ('Rumour has it', 'Someone claimed') more than smaller ones do.",
+   "mode": "confirmatory",
+   "prediction": "new rules (firstsecond, plusminus), new wordings; >= 4 of 5 within-family size pairs ordered and qwen3b - qwen0.5b discount >= 0.15",
+   "kill_criterion": "<= 2 of the pairs ordered",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T08:23:03",
+   "updated": "2026-12-14T08:23:03"
   }
  ],
  "hypothesis_runs": [
@@ -1700,6 +1712,12 @@
    "alive",
    "Not confirmed: test split 3/3; held-out models 2/4 (needed 3/4). Recency holds in 7/7 models; internal tracking fails in Pythia-1.4B (r 0.23) and SmolLM-360M (0.22). Kill not met.",
    "2026-12-14T08:22:00"
+  ],
+  [
+   "H-055",
+   "proposed",
+   "created",
+   "2026-12-14T08:23:03"
   ]
  ]
 }

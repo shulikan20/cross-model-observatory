@@ -1,0 +1,4 @@
+08:22:33 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+08:22:41 [dyn] qwen0.5b firstsecond: 2 items (8s)
+08:22:44 [dyn] qwen0.5b plusminus: 2 items (10s)
+08:22:44 [dyn] done
