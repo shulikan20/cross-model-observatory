@@ -324,3 +324,19 @@ of settled observations come second. Blocks G, B, C and D/E keep their earlier p
   - the cloud runs short jobs (≤ about 30 min) that I wait on.
 - **Code:** experiments that run longer than about 30 min should write partial results. That is a to-do for new
   experiments.
+
+## D-038 (2026-12-14): the Mac worker is started by the user, from Terminal
+- **Incident:**
+  - At about 14:00 UTC both machines appended to the same run log, and a merge conflict on the Mac crashed the worker
+    mid-claim.
+  - My restarts from this session failed in two ways:
+    - one was launched without the venv on PATH, so a job ran with the system Python (no numpy);
+    - background commands on the Mac are sandboxed and stopped after 30 min. A `nohup` copy lost its stdio when my
+      command ended, and its next job crashed with "Bad file descriptor".
+  - No result was affected. The donor stage reran and COM-1 was reset twice.
+- **Rule:**
+  - the user starts the worker from Terminal (venv active, `caffeinate`);
+  - I don't start workers on the Mac;
+  - I may fix git state there and run short analyses.
+- **Prevention:** run logs are written by one machine per run. When a run moves between machines, the second machine
+  writes to a new log file name. That is a to-do for `lab.runs`.
