@@ -1,2 +1,8 @@
 10:26:21 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 10:28:21 [mem] footprint 4.2 GB (settled None, RAM 16 GB)
+10:29:40 [aswap] qwen1.5b done (199s); train twins {'maxmin': 30, 'mm_fn': 30, 'mm_big': 30, 'mm_not': 30, 'mm_notmin': 30, 'opswap': 30}
+10:30:21 [mem] footprint 4.7 GB (settled None, RAM 16 GB)
+10:32:21 [mem] footprint 4.7 GB (settled None, RAM 16 GB)
+10:32:24 [aswap] smollm1.7b done (164s); train twins {'maxmin': 30, 'mm_fn': 30, 'mm_big': 30, 'mm_not': 30, 'mm_notmin': 30, 'opswap': 30}
+10:34:14 [aswap] olmo1b done (111s); train twins {'maxmin': 30, 'mm_fn': 30, 'mm_big': 30, 'mm_not': 30, 'mm_notmin': 30, 'opswap': 30}
+10:34:15 [aswap] done

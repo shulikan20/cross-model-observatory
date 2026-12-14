@@ -1,0 +1,26 @@
+olmo1b followed (used/total): maxmin 15/16 mm_fn 15/16 mm_big 16/16 mm_not 0/16 mm_notmin 0/16
+   no eligible negated rule (N0 not met)
+qwen1.5b followed (used/total): maxmin 16/16 mm_fn 16/16 mm_big 16/16 mm_not 16/16 mm_notmin 10/16
+   mm_not    -> maxmin  E +0.77 (own +0.99, opswap +0.26) cos +0.59
+   mm_not    -> mm_fn   E +0.84 (own +0.95, opswap +0.20) cos +0.52
+   mm_not    -> mm_big  E +0.87 (own +0.97, opswap +0.20) cos +0.53
+   mm_not    -> mm_notmin E +1.49 (own +1.08)
+   mm_notmin -> maxmin  E +0.66 (own +0.99, opswap +0.26) cos +0.39
+   mm_notmin -> mm_fn   E +0.65 (own +0.95, opswap +0.20) cos +0.34
+   mm_notmin -> mm_big  E +0.65 (own +0.97, opswap +0.20) cos +0.31
+   mm_notmin -> mm_not    E +0.70 (own +1.01)
+   maxmin    -> mm_not    E +1.07 (own +1.01)
+   mm_fn     -> mm_not    E +1.11 (own +1.01)
+   mm_big    -> mm_not    E +1.13 (own +1.01)
+   maxmin    -> mm_notmin E +1.44 (own +1.08)
+   mm_fn     -> mm_notmin E +1.62 (own +1.08)
+   mm_big    -> mm_notmin E +1.45 (own +1.08)
+   median ratio +0.73, mean cos +0.45 -> N1 computation
+smollm1.7b followed (used/total): maxmin 16/16 mm_fn 16/16 mm_big 12/16 mm_not 12/16 mm_notmin 0/16
+   mm_not    -> maxmin  E +0.71 (own +0.88, opswap +0.02) cos +0.45
+   mm_not    -> mm_fn   E +0.69 (own +0.87, opswap -0.02) cos +0.51
+   mm_not    -> mm_big  E +0.57 (own +0.67, opswap +0.00) cos +0.26
+   maxmin    -> mm_not    E +1.12 (own +0.91)
+   mm_fn     -> mm_not    E +1.22 (own +0.91)
+   mm_big    -> mm_not    E +1.04 (own +0.91)
+   median ratio +0.81, mean cos +0.40 -> N1 computation

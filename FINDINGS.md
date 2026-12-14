@@ -4534,3 +4534,48 @@ Runs: `runs/p2-code-para-test/` and `runs/p2-code-para-models/`; scores in each 
   come from donor runs with the same continuation, one per candidate.
 - Everything else in the pre-registration (S1–S3, H-059, bands, controls) is unchanged.
 - The smoke values above are invalid and are not used.
+
+## 2026-12-14 10:34 UTC — Result: A-neg (exploratory). Where the negated wording is followed, the code follows the computation, not the concept word (N1)
+
+Run: `runs/p2-code-neg/`; scores in `score.txt`.
+
+**N0, are the negated rules followed?** (pairs passing the gap filter)
+
+| model | mm_not | mm_notmin |
+|---|---|---|
+| Qwen-1.5B | 16/16 | 10/16 |
+| SmolLM-1.7B | 12/16 | 0/16 |
+| OLMo-1B | 0/16 | 0/16 |
+
+- OLMo is out: it does not follow either negated wording, so the test is not possible there. The positive wordings it
+  follows (15–16/16).
+
+**Code transfer:**
+- **Qwen-1.5B:** negated codes on the max/min targets give E +0.65 to +0.87 (own 0.95–0.99; opswap control
+  0.20–0.26), ratio 0.73, cosine +0.31 to +0.59.
+- **SmolLM-1.7B:** +0.57 to +0.71 (own 0.67–0.88; opswap −0.02 to +0.02), ratio 0.81, cosine +0.26 to +0.51.
+- **Verdict: N1 (computation) in both eligible models; N2 in none.**
+- The reverse direction holds too: the positive codes switch the negated rules at 1.04–1.62, at or above their own codes.
+
+**Observations:**
+- The cosines (0.26–0.59) are lower than for synonyms (0.65–0.76, A-para). So the code is not *only* the computation;
+  part of it follows the wording. But its sign and most of its effect follow what is computed.
+- **Combined with H-051 (Hypothesis):** the code represents the operation *as the model interprets it*.
+  - Named operations converge by meaning, even through negation.
+  - Short formulas keep their written term order ("a + 2 * b" vs "2 * b + a"), probably because these small models do
+    not treat those as the same operation.
+  - This is a level between wording and computation. "Interpretation" here is my label for the pattern, not something
+    measured directly.
+
+## 2026-12-14 10:34 UTC — Pre-registration: H-060 (confirmatory, one look)
+
+- **H-060:** where a model follows max/min worded through the opposite concept, its rule code points the way of the
+  computation.
+- **Run:** test-split pairs (`configs/p2_code_neg_test.yaml`) on Qwen-1.5B and SmolLM-1.7B (held-out items) and on
+  Qwen-3B, Qwen-0.5B, SmolLM-360M (held-out models). OLMo and Pythia are omitted: they do not follow the negated rule
+  (OLMo) or max/min at all (Pythia).
+- **Eligible model:** ≥ 50% of a negated rule's test pairs pass the gap filter, and ≥ 1 positive target has ≥ 5 pairs.
+- **Confirmed** if N1 (median ratio ≥ 0.5 and mean cosine > +0.3) holds in ≥ 2/3 of eligible models, with at least 3
+  eligible models. With fewer than 3 eligible, the result is reported as inconclusive.
+- **Kill:** N2 (ratio ≤ 0 or cosine < 0) in ≥ 2/3 of eligible models.
+- Scorer: `experiments/p2_code_neg_score.py RUN`.

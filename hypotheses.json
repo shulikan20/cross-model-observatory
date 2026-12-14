@@ -707,6 +707,18 @@
    "findings_ref": "",
    "created": "2026-12-14T10:05:48",
    "updated": "2026-12-14T10:05:48"
+  },
+  {
+   "id": "H-060",
+   "statement": "Where a model follows max/min worded through the opposite concept ('whichever is not smaller'), its rule code points the way of the computation (max), not of the concept word.",
+   "mode": "confirmatory",
+   "prediction": "on held-out items and models that follow a negated wording (>= 50% of pairs pass): median ratio of negated-code E to own E on positive max/min targets >= 0.5 and mean cosine > +0.3, in >= 2/3 eligible models; kill: ratio <= 0 or cosine < 0 in >= 2/3",
+   "kill_criterion": "ratio <= 0 or cosine < 0 in >= 2/3 eligible models",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T10:34:44",
+   "updated": "2026-12-14T10:34:44"
   }
  ],
  "hypothesis_runs": [
@@ -1856,6 +1868,12 @@
    "confirmed_heldout",
    "Test split 3/3 (same/own 0.94-1.01, margin +0.65..+0.77); held-out models 4/4 eligible (Qwen-3B, Qwen-0.5B, SmolLM-360M, Pythia-1.4B; Pythia via sum/product only)",
    "2026-12-14T10:25:24"
+  ],
+  [
+   "H-060",
+   "proposed",
+   "created",
+   "2026-12-14T10:34:44"
   ]
  ]
 }
