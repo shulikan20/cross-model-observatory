@@ -2656,3 +2656,18 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - It does not test whether the *stored* content at the fact tokens is form-invariant. The fact tokens differ in number and position across forms, so this patch cannot reach them.
   - So K1 supports a narrow claim: "retrieved content is form-independent". It is not evidence that a form-independent meaning exists before it is needed. That needs a different design (M1b).
 - **Per pre-registration:** a confirm run on the confirm entities follows.
+
+## 2026-12-14 00:50 UTC — Expectations: M1b, is the *stored* content at the fact tokens form-invariant? (exploratory, explore entities)
+- **Why:** M1 only saw content after retrieval (question tokens, f 0.9). The claim "meaning exists independently of the form before it is needed" needs the fact tokens themselves.
+- **Design** (`experiments/m1b_stored.py`, `configs/m1b_stored.yaml`):
+  - d_Y = mean over the target fact's tokens of (state with v1 − state with v2) in form Y, at layer f ∈ {0.25, 0.5, 0.75}.
+  - Added α·d_Y (α 1, 2, 4) to every token of the target fact in recipient form X (value v2). E as in M1.
+  - Y = X is the reference.
+  - Controls: random direction of the same norm; a wrong-content difference (another entity, disjoint value pair, form Y).
+  - Spans can include a merged trailing newline token.
+- **Readings** (medians over used cells):
+  - **B0:** same-form E at its best (f, α) ≥ 0.3 in ≥ 2 of 3 models. Otherwise insufficient sensitivity, and nothing below is read.
+  - **B1:** at that (f, α), cross/same ≥ 0.8 → stored content is form-invariant. ≤ 0.5 → stored content is form-specific, and form-independence appears only at retrieval (M1).
+  - **B2:** random and wrong-content ≤ 0.15 at that (f, α).
+  - **B3:** per-donor ratios, with German and JSON reported separately.
+- **Speculation:** stored content is less form-invariant than retrieved content (ratio 0.5–0.8).

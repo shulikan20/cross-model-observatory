@@ -43,3 +43,4 @@
 00:45:44 [mem] footprint 10.5 GB (settled 6.6, RAM 16 GB)
 00:47:44 [mem] footprint 10.5 GB (settled 6.6, RAM 16 GB)
 00:48:14 [mem] footprint 13.8 GB (settled 6.6, RAM 16 GB)  WARNING: growing, possible leak
+00:50:14 [mem] footprint 10.5 GB (settled 6.6, RAM 16 GB)

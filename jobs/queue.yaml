@@ -269,3 +269,13 @@ jobs:
     deps: [m1-forms]
     done: runs/m1-forms-confirm/olmo1b.json
     cmd: python3 -m experiments.m1_forms --config configs/m1_forms_confirm.yaml
+  - id: m1b-stored-smoke
+    where: mac   # Block M, M1b smoke
+    deps: [m1-forms-confirm]
+    done: runs/m1b-stored-smoke/qwen0.5b.json
+    cmd: python3 -m experiments.m1b_stored --smoke
+  - id: m1b-stored
+    where: mac   # Block M, M1b explore (FINDINGS 2026-12-14 M1b expectations)
+    deps: [m1b-stored-smoke]
+    done: runs/m1b-stored/olmo1b.json
+    cmd: python3 -m experiments.m1b_stored
