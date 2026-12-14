@@ -1,0 +1,19 @@
+name: m1b-stored
+date: 2026-12-14
+mode: exploratory
+seed: 0
+splits:
+- explore
+fracs:
+- 0.25
+- 0.5
+- 0.75
+alphas:
+- 1
+- 2
+- 4
+models:
+- qwen1.5b
+- smollm1.7b
+- olmo1b
+min_gap: 1.0
