@@ -4137,3 +4137,40 @@ buildings, shops, furniture of ritual. Its pairwise vision distances have a larg
   (a country), whereas uniform, police van, altar carry their function in their look.
 - A clean follow-up would need convention classes whose look is arbitrary (flags, banknotes, logos) *and* matched
   photographic controls. Tiny-ImageNet has none; I'm not pursuing it now.
+
+## 2026-12-14 09:05 UTC — Expectations: G5b, is the convention advantage just spread? (exploratory diagnosis, cached states only)
+
+- **Design:** 400 random 16-class subsets drawn from all 101 G5 classes (seed 1).
+  - For each subset: number of convention classes (n_conv); spread = coefficient of variation of the image-only vision
+    RDM; mean partial sub-RSA (DINOv2 and supervised ViT × 5 LMs).
+  - Regression: RSA ~ z(spread) + z(n_conv).
+- **Expectation (from the diagnosis hypothesis):** spread carries the effect, and n_conv's coefficient shrinks below
+  half of its value without spread in the model.
+- **If n_conv stays ≥ half,** the convention advantage is not explained by spread.
+- This is exploratory: H-056 is already refuted, and spread was chosen after seeing G5.
+
+## 2026-12-14 09:06 UTC — Result: G5b (exploratory). Convention is not special; G5's group differences track spread
+
+Run: `runs/p2-tin-convention/spread.json`. Script: `experiments/p2_tin_spread.py`.
+
+**Across 400 random 16-class subsets:**
+- Spread predicts agreement: Spearman(RSA, spread) = +0.31.
+- The number of convention classes does not: −0.12, and its standardised coefficient is −0.012 alone, −0.013 with
+  spread.
+- Spread and n_conv are unrelated (+0.01).
+- **The pre-written criterion is formally not met:** n_conv keeps more than half its coefficient. But that coefficient
+  is about zero to begin with and has the "wrong" sign. So the criterion was the wrong test: there was no n_conv effect
+  in mixed sets for spread to absorb.
+
+**Observation (post hoc check):**
+- The convention set sits at the 70th percentile of random subsets for agreement (0.43 vs mean 0.375, sd 0.09).
+- It sits at the 99.5th percentile for spread (CV 0.143 vs mean 0.097).
+- A line fitted on the random subsets predicts 0.46 from its spread alone.
+- The natural group's low value (0.22–0.30) is the outlier: 16 animals and plants form a fine-grained, low-spread set.
+
+**Reading:**
+- **Result (exploratory):** in Tiny-ImageNet photos, vision–LM agreement on a class set is governed by how coarse its
+  distinctions are, not by nature vs convention. A coarse set (garment / vehicle / building) agrees more; a fine set
+  (dog breeds, insects) agrees less.
+- For H-028 (flags) this leaves the domain explanation and the "look is arbitrary" explanation. Neither is tested here.
+- **Method note for G-block work:** sub-RSA comparisons between groups need spread-matched sets.
