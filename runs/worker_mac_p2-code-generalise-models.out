@@ -1,0 +1,39 @@
+
+=== 2026-12-14T04:23:28+00:00 mac start: python3 -m experiments.p2_code_generalise --config configs/p2_code_generalise_models.yaml && python3 -m experiments.p2_code_h046 runs/p2-code-generalise-models
+05:23:30 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6695.68it/s]
+/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_code_generalise.py:154: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return float(lp[pr[0]] - lp[pr[1]])
+05:24:13 [agen] qwen3b maxmin done (44s)
+05:24:41 [agen] qwen3b opswap done (72s)
+05:25:05 [agen] qwen3b pk5 done (95s)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7163.33it/s]
+05:25:12 [agen] qwen0.5b maxmin done (7s)
+05:25:21 [agen] qwen0.5b opswap done (16s)
+05:25:24 [agen] qwen0.5b pk5 done (19s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7151.50it/s]
+05:25:30 [agen] smollm360m maxmin done (6s)
+05:25:35 [mem] footprint 8.9 GB (settled None, RAM 19 GB)
+05:25:37 [agen] smollm360m opswap done (13s)
+05:25:40 [agen] smollm360m pk5 done (17s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<04:27,  1.09it/s]Loading weights:  21%|██        | 60/292 [00:01<00:04, 49.73it/s]Loading weights:  25%|██▌       | 74/292 [00:01<00:03, 55.01it/s]Loading weights:  29%|██▉       | 84/292 [00:01<00:03, 58.63it/s]Loading weights:  32%|███▏      | 92/292 [00:01<00:03, 57.04it/s]Loading weights:  36%|███▌      | 104/292 [00:02<00:02, 64.61it/s]Loading weights:  38%|███▊      | 112/292 [00:02<00:02, 65.21it/s]Loading weights:  44%|████▍     | 128/292 [00:02<00:02, 77.93it/s]Loading weights:  48%|████▊     | 140/292 [00:02<00:01, 83.46it/s]Loading weights:  51%|█████▏    | 150/292 [00:02<00:01, 78.27it/s]Loading weights:  56%|█████▌    | 164/292 [00:02<00:01, 84.94it/s]Loading weights:  59%|█████▉    | 173/292 [00:02<00:01, 85.52it/s]Loading weights:  62%|██████▏   | 182/292 [00:03<00:01, 70.15it/s]Loading weights:  68%|██████▊   | 200/292 [00:03<00:01, 87.97it/s]Loading weights:  73%|███████▎  | 212/292 [00:03<00:00, 88.92it/s]Loading weights:  76%|███████▌  | 222/292 [00:03<00:00, 85.82it/s]Loading weights:  79%|███████▉  | 231/292 [00:03<00:00, 86.16it/s]Loading weights:  82%|████████▏ | 240/292 [00:03<00:00, 79.91it/s]Loading weights:  86%|████████▋ | 252/292 [00:03<00:00, 88.36it/s]Loading weights:  90%|█████████ | 264/292 [00:03<00:00, 93.77it/s]Loading weights:  95%|█████████▍| 276/292 [00:04<00:00, 86.66it/s]Loading weights:  99%|█████████▉| 290/292 [00:04<00:00, 93.54it/s]Loading weights: 100%|██████████| 292/292 [00:04<00:00, 70.17it/s]
+05:25:58 [agen] pythia1.4b maxmin done (17s)
+05:26:07 [agen] pythia1.4b opswap done (27s)
+05:26:13 [agen] pythia1.4b pk5 done (33s)
+05:26:13 [agen] done
+pythia1.4b maxmin n 0 (too few)
+pythia1.4b opswap n 19 code 0.77 other 0.15 rand 0.07 -> True
+pythia1.4b pk5 n 21 code 0.19 other -0.13 rand -0.03 -> False
+qwen0.5b maxmin n 0 (too few)
+qwen0.5b opswap n 22 code 1.81 other 1.19 rand 0.42 -> True
+qwen0.5b pk5 n 7 code 0.20 other -0.09 rand -0.00 -> False
+qwen3b maxmin n 24 code 0.67 other 0.39 rand 0.24 -> True
+qwen3b opswap n 24 code 1.64 other 0.62 rand 0.40 -> True
+qwen3b pk5 n 20 code 0.66 other 0.63 rand 0.45 -> False
+smollm360m maxmin n 1 (too few)
+smollm360m opswap n 18 code 0.61 other 0.30 rand 0.34 -> True
+smollm360m pk5 n 12 code 0.21 other 0.06 rand 0.06 -> False
+H-046 (>= 2 rules in >= 2 of 3 models): False
+H-046 on held-out models (>= 2 rules in >= 2 of 4): False
