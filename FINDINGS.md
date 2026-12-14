@@ -2612,3 +2612,25 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 ## 2026-12-13 23:59 UTC — Note: Block M (meaning-first) added (D-033, docs/meaning_first.md); no results
 - Proposed: H-041 (form-invariant content band, functional), H-042 (double dissociation of realisation vs task computation), H-043 (narrator grounding beyond self-confidence), H-044 (latent beats verbal only for graded content).
 - Exact predictions and kill criteria get their own dated entries before each run.
+
+## 2026-12-14 00:11 UTC — Expectations: M1, meaning vs expression (H-041; exploratory on explore entities, confirm entities held back)
+- **Stimuli** (`lab/data/meaning_forms.py`):
+  - An invented entity with one attribute (colour / material / home city; 8 single-token values each), plus a distractor entity's fact, in one of six forms: sentence, paraphrase, list, JSON, German (values translated), story.
+  - Then an identical English question and answer frame.
+  - Twins differ only in the target's value. 12 explore + 12 confirm entities per relation.
+- **Run:** `experiments/m1_forms.py`, `configs/m1_forms.yaml`. Qwen-1.5B, SmolLM-1.7B, OLMo-1B (three families) on the Mac; f 0.25 / 0.5 / 0.75 / 0.9.
+- **Function:** on recipient form X with value v2, the question-frame states at layer f are replaced by donor form Y's states with value v1. E = fraction of the switch to v1. Y = X is the same-form reference.
+- **Controls:** donor in another form with the *same* value v2 (sameval); norm-matched noise.
+- **Geometry:** cosine between forms of the final-position twin difference, vs a different-content baseline.
+- **Readings:**
+  - **K0:** share of contents with a gap ≥ 1 nat, per model and form. A form under 50% is excluded for that model.
+  - **K1 (H-041):** at some f ∈ {0.5, 0.75, 0.9}, the median cross-form E (Y ≠ X) ≥ 0.8 × the median same-form E, with same-form ≥ 0.5, in ≥ 2 of 3 models.
+    - Kill (applied at confirm): cross < 0.5 × same at every f where same ≥ 0.5.
+  - **K2:** sameval and noise ≤ 0.15 at that f.
+  - **K3:** geometric invariance (same − base cosine) vs the functional cross/same ratio across the 30 ordered form pairs. Spearman reported; is geometry high where function is low?
+  - **K4:** per-form cross ratio. Speculation: JSON / list / German are farthest from the sentence form early and converge by 0.75.
+- **Outcome reading:**
+  - (a) a functional form-invariant band → content separable from form inside these models (for this content);
+  - (b) geometric invariance without functional cross-form transfer → form-specific use;
+  - (c) neither → entangled.
+- **If K1 holds:** a confirm run on the confirm entities (one look).

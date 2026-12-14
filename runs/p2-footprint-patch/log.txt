@@ -10,3 +10,11 @@
 23:57:14 [mem] footprint 6.6 GB (settled 6.6, RAM 16 GB)
 23:59:14 [mem] footprint 7.3 GB (settled 6.6, RAM 16 GB)
 23:59:20 [lpatch] B=qwen0.5b f=0.75 A=qwen1.5b done
+00:01:14 [mem] footprint 5.2 GB (settled 6.6, RAM 16 GB)
+00:03:14 [mem] footprint 5.1 GB (settled 6.6, RAM 16 GB)
+00:05:14 [mem] footprint 5.2 GB (settled 6.6, RAM 16 GB)
+00:07:14 [mem] footprint 5.2 GB (settled 6.6, RAM 16 GB)
+00:09:14 [mem] footprint 5.2 GB (settled 6.6, RAM 16 GB)
+00:10:06 [lpatch] B=qwen0.5b f=0.75 A=qwen3b done
+00:10:06 [lpatch] B=qwen0.5b 826s
+00:11:14 [mem] footprint 7.5 GB (settled 6.6, RAM 16 GB)

@@ -1,0 +1,8 @@
+name: m1-forms
+date: 2026-12-14
+mode: exploratory        # Block M, H-041; explore entities first (confirm entities held back). FINDINGS 2026-12-14
+seed: 0
+splits: [explore]
+fracs: [0.25, 0.5, 0.75, 0.9]
+models: [qwen1.5b, smollm1.7b, olmo1b]
+min_gap: 1.0
