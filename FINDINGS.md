@@ -5263,3 +5263,42 @@ LS-1). Layer fixed from LS-1.
   - Retrieval of *which value* is language-independent; delivering it is a copy of a surface form, and translation,
     when needed, has to happen after or alongside that copy.
   - This fits M1/H-045: stored content is tied to the word and its position.
+
+## 2026-12-14 15:24 UTC — SC-1 result: selection and computation sit in different bands, selection first (H-064 supported; 2 of 2 eligible Qwen models)
+
+Run `runs/p2-select-compute` (cloud), scorer `experiments/p2_select_compute_score.py`, val split, 16 items per model.
+- R = share of the recipient's own right-rule answers.
+- D = share of the donor's right-rule answers (the donor has different numbers).
+
+| model | gate (cap R, plain R) | selection band: R gain, D | result band (cap, MLP post): D | plain reference: first band moving D ≥ 0.5 |
+|---|---|---|---|---|
+| Qwen-0.5B (24 layers) | 0.01, 0.61 pass | **attn b4: +0.53, D 0.01** | b6: 0.35 | attn b5, MLP b6 |
+| Qwen-1.5B (28 layers) | 0.05, 0.70 pass | **attn b4: +0.39, D 0.01** | b6: 0.51 | attn b6, MLP b6 |
+| Qwen-3B (36 layers) | **0.71**, 0.42 **fail** (not captured) | — | b6: 0.60 | attn b6 |
+
+- **P1 (selection) met in 2/2 eligible models.** Writing the right-rule context's attention output at 50–62% depth into
+  the captured run restores the right rule *with the recipient's own numbers*. The donor's numbers do not come along
+  (D 0.01). This holds at post-operand positions alone too (R 0.45 / 0.54), so it is not operand identity.
+- **P2 met in 2/2:** MLP outputs at 75–87% depth (b6) carry the donor's *result* (D 0.35 / 0.51). Here the answer
+  follows the donor's numbers.
+- **P3 met in 2/2:**
+  - In the uncaptured reference, nothing at post-operand positions moves the answer until b5–b6.
+  - From b6 on, the donor's result takes over (D 0.67–0.81) and nothing before it moves the result at all.
+  - So the result is first present after the selection band.
+- **H-064 supported** (2 of 2 eligible Qwen models; one family, one rule pair; investigative).
+- **Plain words:**
+  - Inside these models, picking which rule applies happens at about 55% depth. It sets the rule but does not yet
+    involve the numbers.
+  - The numbers are combined into a result about two bands later, at about 80%.
+  - A repair at the first point fixes the rule and the model then computes correctly with its own numbers. A repair
+    at the second point imports someone else's result.
+- **Qwen-3B (not eligible), observations:**
+  - The result band is again b6 (D 0.60–0.75).
+  - Its uncaptured baseline is lower than the captured one (0.42 vs 0.71). With these symbols and the clean/flipped
+    wordings, it follows the T rule alone less reliably.
+  - Patching b4 attention from the T-only donor *lowers* R to 0.08 with D 0.00. That is unexplained; noted, not
+    interpreted.
+- **Next:**
+  - the plain reference needs no capture, so "where does the result first appear" can be measured in all 7 models
+    (cross-family);
+  - whether the selection band's content (the rule code, A-cov) and this band are the same thing is open.
