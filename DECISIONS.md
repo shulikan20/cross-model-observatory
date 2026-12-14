@@ -315,3 +315,12 @@ The user's message of 14 Dec, about 09:25 UTC, gives five adjustments. How I tak
 
 **Priority rule:** prefer experiments where two live explanations predict different outcomes. Further confirmations
 of settled observations come second. Blocks G, B, C and D/E keep their earlier priorities under this.
+
+## D-037 (2026-12-14): long jobs on the Mac worker; cloud only within a turn
+- **Cause:** the cloud container can be reclaimed while no turn runs. At about 13:12 a restart killed COM-1's
+  receivers mid-run.
+- **Rule:**
+  - any job expected to outlast the current turn goes to `jobs/queue.yaml` for the Mac worker;
+  - the cloud runs short jobs (≤ about 30 min) that I wait on.
+- **Code:** experiments that run longer than about 30 min should write partial results. That is a to-do for new
+  experiments.

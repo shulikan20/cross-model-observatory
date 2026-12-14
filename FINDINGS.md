@@ -5096,3 +5096,106 @@ Run `runs/p2-lang-stages` (Mac), scorer `experiments/p2_lang_stages_score.py`, 2
 - **Lean:** 45%.
 - Scorer: `experiments/p2_lang_stages2_score.py`. Runs on the cloud after COM-1's Qwen part, or on the Mac,
   whichever is free first.
+
+## 2026-12-14 13:33 UTC — VR-1a result (explore split): image-only encoders bind "top / bottom" to the object, far beyond absolute height (P1 met)
+
+Run `runs/p2-vision-roles` (Mac worker), `score_explore.json`. Unseen-object scenes: 640 scenes, 1,280 object rows.
+
+**AUROC for "this object is the top one":**
+
+| source | raw | height-binned | gap scenes | contact scenes |
+|---|---|---|---|---|
+| DINOv2-small | 0.99 | 0.98 | **0.95** | 0.99 |
+| supervised ViT | 0.98 | 0.96 | **0.92** | 0.98 |
+| CLIP (saw text; separate) | 0.97 | 0.93 | 0.94 | 0.96 |
+| random ViT (floor) | 0.79 | 0.54 | 0.50 | 0.57 |
+| box coordinates (floor) | 0.89 | 0.54 | 0.68 | 0.49 |
+
+- **P1 met for both image-only encoders:** gap-scene height-binned AUROC 0.95 / 0.92, against ≥ 0.75 and ≥ max
+  floor + 0.15 = 0.83.
+- **Result:**
+  - Within a band of fixed absolute height, an object's own patch features say whether its partner is above or below
+    it.
+  - Random weights with the same position embeddings do not (0.50), so this is learned, not positional.
+  - Gap scenes have no partner pixels inside the object's patches (the gap is ≥ 10 px; patches extend at most about
+    8 px beyond the box), so this is information moved between objects, not local overlap.
+- **The coords floor is 0.68 in gap scenes:** absolute position still leaks within a bin. The encoders exceed it by
+  +0.24 to +0.27.
+- **Reconciling with G3b / G4 (antonyms at chance):** the role information exists in the vision features at the
+  objects. The earlier tests mean-pooled over all patches, where "x above y" and "y above x" differ only by which
+  object's patches carry which role, and pooling mixes them. Earlier nulls on role binding were a measurement that
+  could not see it, not evidence that the role is absent.
+- **Confirm split:** an ad-hoc run on the Mac was declined, so the features will be recomputed on the cloud and
+  scored once on 'confirm'. This also gives a cross-machine check of explore.
+- **Next:** VR-1b, whether an LM can *use* role-bound object vectors (pre-registration to follow).
+
+## 2026-12-14 13:35 UTC — Note: cloud container restarted about 13:12; COM-1's Qwen receivers lost; all COM-1 receivers move to the Mac
+
+- The container was restarted while no turn was running: an empty page cache, a fresh kernel log, and every
+  background process gone.
+- Lost: COM-1's Qwen-1.5B receiver stage (32/192 items; rows are only written at the end) and the watcher process.
+  Donor files survived. No result is affected.
+- Fix at the cause:
+  - jobs longer than a turn go to the Mac worker, which survives between turns;
+  - the cloud runs only jobs that finish while I am working.
+- The Mac job now runs all three receivers (and recomputes donors). D-037.
+
+## 2026-12-14 13:35 UTC — Expectations: VR-1b, can a language model use the role bound in vision features? (investigative; H-066; explore, then confirm with one look)
+
+- **Design** (`experiments/p2_vision_roles_lm.py`):
+  - LM role vectors come from the object's last token in "Above the {y} there is a {x}." (top) or "Below the {y}
+    there is a {x}." (bottom), centred per object.
+  - Vision role vectors are VR-1a object rows, centred per object.
+  - A ridge map is fit on fit-object rows.
+  - Test prompt (unseen objects): "In the picture there is a {x} and a {y}. The one on top is the", candidates
+    " {x}" / " {y}".
+  - α·M(v) is added to the object's own token state at one layer.
+- **Location-blind comparisons:**
+  - For each object in a pair: its top-role row against its bottom-role row with the closest box height, kept only if
+    the heights are within 16 px.
+  - Correct if d = logp(object) − logp(other) is larger for the top row. Chance 0.5.
+- **Sources:**
+  - image-only: DINOv2-small, supervised ViT;
+  - CLIP, reported separately;
+  - floors: random ViT, box coordinates, and a random direction per row with the DINOv2 mapped norm;
+  - reference: oracle (the LM's own role vector).
+- **α and layer:**
+  - α ∈ {1, 3}, the best per source, chosen the same way for the floors (as in G4).
+  - Layer: the best oracle of 0.25 / 0.5 / 0.75 depth on 80 fit-object comparisons. If < 0.70, stop: insufficient
+    measurement sensitivity.
+- **LMs:** Qwen-1.5B, SmolLM-1.7B, OLMo-1B, Qwen-3B.
+- **P0 (sanity):** oracle on test ≥ 0.80 in ≥ 3/4 LMs. Otherwise P1 is uninterpretable.
+- **P1 (key):** image-only accuracy (mean of the 2 encoders, then of the LMs) ≥ 0.65 and ≥ max floor + 0.10. Also,
+  in ≥ 3/4 LMs separately, ≥ max floor + 0.05.
+- **Kill:** image-only ≤ max floor + 0.03, averaged over the LMs. The role is present in vision (VR-1a), but the
+  mapped vector does not reach what the LM uses.
+- **Lean:** 35%. The LM must link a vector at one token to an "on top" question that comes later.
+
+## 2026-12-14 13:46 UTC — Expectations: SC-1, do the bands that repair capture carry the rule or the result? (investigative; H-064; D-036 item 4)
+
+- **Design** (`experiments/p2_select_compute.py`, `configs/p2_select_compute.yaml`, val split, 16 items):
+  - As Dyn-4b (S = maxmin captures, T = opswap queried, library symbols), but the T-only donor has **different
+    operands** (x', y'), chosen so that all six candidate answers differ.
+  - Attention or MLP outputs are patched per eighth of depth, either at the question's positions (q) or only after the
+    operands (post: "=" and the answer-prefix positions).
+  - Settings:
+    - cap: the captured context;
+    - plain: T only, the reference for where the result travels.
+  - Readout over six full answers:
+    - R = share of the recipient's own T answers (rule restored, own numbers);
+    - D = share of the donor's T answers (result moved).
+- **Smoke (seen):** Qwen-0.5B, 1 item.
+  - attn b4 gives R 0.35 / D 0.00; attn b5 and MLP b6 move D.
+  - In the plain setting, MLP output at q positions in b0 moves D: the operand tokens themselves.
+  - **So P2 uses post positions; this was decided after the smoke.**
+- **Gate:** cap R ≤ 0.3 and plain R ≥ 0.6.
+- **P1 (selection):** the best attention band at q positions raises R by ≥ 0.3 over the captured baseline with D ≤ 0.15.
+  The band restores *which rule* and keeps the recipient's numbers.
+- **P2 (a result band exists in the captured context):** some MLP band at post positions gives D ≥ 0.3.
+- **P3 (order):** in the plain reference, the first band whose post-position patch moves the donor's result
+  (D ≥ 0.5, attention or MLP) is deeper than P1's selection band.
+- **H-064:** "selecting the rule and computing the result are carried by different bands, selection first." Supported
+  if P1 and P3 hold in ≥ 2 of the 3 Qwen models (0.5B, 1.5B, 3B) that pass the gate.
+- **Kill:** P1 fails (the selection band also moves D > 0.15, or never restores) in ≥ 2 eligible models.
+- **Lean:** 60%.
+- **Machine:** the cloud, one model per invocation (D-037), waited on.
