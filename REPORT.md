@@ -112,7 +112,7 @@ Can meaning be formed and organised without depending on producing sentences? A 
   - M5: masked-LM encoders.
 - **Kept conceptual:** the architecture itself, a trained narrator, a latent protocol.
 
-## Hypothesis board (43)
+## Hypothesis board (44)
 
 | status | hypotheses |
 |---|---|
@@ -121,7 +121,7 @@ Can meaning be formed and organised without depending on producing sentences? A 
 | **supported** | **H-048 the code direction is necessary for the in-format rule; size-matched noise does nothing** · **H-040 rule footprint predicts ordinary-map transfer (criterion met, fragile)** · H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
 | **alive** | **H-054 the later of two conflicting rules wins and the internal readout follows (recency 7/7 models; readout fails in 2 held-out models)** · **H-049 the notation code is necessary for plain-language contrasts (held-out pairs 3/3, held-out models 2/4: not confirmed)** · H-002 |
 | **dropped** | **H-052 a narrow KV read-in at the rule tokens (the measure also caught spreading within the rule)** · **H-050 a shared 'swap the arguments' code across rules (one reciprocal pair only)** · H-032 relations with the first scenes: untestable, since pixels did as well as any model · H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
-| **refuted** | **H-055 larger models discount hearsay more (only SmolLM-1.7B discounts it clearly)** · **H-053 the rule enters the question through attention in a two-eighth window, across models (4 of 5 models; Qwen-3B spreads it)** · **H-043 a narrator reading the doer's state predicts errors better than the doer's own confidence (0.91 vs 0.95; exploratory, one task)** · **H-039 difference maps carry rules that differ in kind (held-out 0.45 < 0.5; ordinary maps do better here)** · H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
+| **refuted** | **H-056 within one photo set, conventional kinds match LM geometry less than natural kinds (reversed: they match more)** · **H-055 larger models discount hearsay more (only SmolLM-1.7B discounts it clearly)** · **H-053 the rule enters the question through attention in a two-eighth window, across models (4 of 5 models; Qwen-3B spreads it)** · **H-043 a narrator reading the doer's state predicts errors better than the doer's own confidence (0.91 vs 0.95; exploratory, one task)** · **H-039 difference maps carry rules that differ in kind (held-out 0.45 < 0.5; ordinary maps do better here)** · H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
 | **testing now** | none |
 | **proposed** | H-044 latent beats words only for graded content |
 
