@@ -611,6 +611,18 @@
    "findings_ref": "",
    "created": "2026-12-14T06:45:18",
    "updated": "2026-12-14T06:51:16"
+  },
+  {
+   "id": "H-052",
+   "statement": "An in-context invented rule is read from the rule tokens into the query positions by attention in a narrow band (one eighth of depth) at a similar relative depth across model families, then processed by the query positions' MLPs in the following layers.",
+   "mode": "exploratory",
+   "prediction": "K1: one eighth b* with KV@rule E<=0.3, all others >=0.7, for >=2/3 rules in >=2/3 models (b* in 37.5-75% depth); K2 attn@query at b* <=0.3; K3 MLP@query after b* <=0.3 and >=0.7 before; noise at b* >=0.7",
+   "kill_criterion": "in >=2/3 models, >=2/3 rules have no single eighth below 0.7",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T06:53:46",
+   "updated": "2026-12-14T06:53:46"
   }
  ],
  "hypothesis_runs": [
@@ -1597,6 +1609,12 @@
    "confirmed_heldout",
    "Test split, one look: same-edit minus other-edit source E > 0 in 8/8 comparisons, mean 0.46 (qwen1.5b, qwen3b). Same models (Qwen family only); not replicated. Qwen-3B ordvar own code weak on test (0.23); without it 6/6, mean 0.55.",
    "2026-12-14T06:51:16"
+  ],
+  [
+   "H-052",
+   "proposed",
+   "created",
+   "2026-12-14T06:53:46"
   ]
  ]
 }

@@ -3782,3 +3782,43 @@ A 2×2 of computation × textual edit. Three new opt-in rule variants (`lab/data
     larger/smaller, where the text differs in one word).
   - It argues against reading the code as a transferable *computation*: here it transfers the text-level contrast, and
     the model then recomputes with that contrast in place.
+
+## 2026-12-14 06:53 UTC — Expectations: K-locus, through which component and in which layers does the rule reach the query? (exploratory; H-052 proposed)
+
+- **Why:**
+  - Every intervention so far patched the residual stream. The brief names attention outputs, MLP outputs and the KV
+    cache as separate targets; none had been tried.
+  - A-nec found that the query positions carry the rule at 75% depth but not at 50%. The only route from the rule tokens
+    to the query positions is attention.
+- **Design** (`experiments/p2_kv_locus.py`, `configs/p2_kv_locus.yaml`): clean rule twin, patched with the flipped
+  twin's component outputs in one eighth of the depth at a time, or in all layers.
+  - **kv_rule:** k_proj and v_proj outputs at the rule-text positions (first differing token to the end of the rule). This
+    changes what later positions *read* from the rule tokens at those layers; the rule tokens' own stream is untouched.
+  - **attn_q:** o_proj output at the query positions.
+  - **mlp_q:** MLP output at the query positions.
+  - **Controls:**
+    - size-matched noise for each target (|flipped − clean| per position, along a direction fixed across layers);
+    - sham (all-layer KV swap with the item's own clean values);
+    - the "all layers" swap as a full-effect reference.
+  - **Models and items:** Qwen-1.5B, SmolLM-1.7B, OLMo-1B; rules maxmin, opswap, pk5, sqswap; 12 val twins each. A rule
+    counts with n ≥ 5.
+- **Smoke run** (Qwen-0.5B, opswap, 2 items, not in the main set): KV at the rule tokens and attention at the query
+  matter in one eighth only (b4, E ≈ 0.0; every other band ≥ 0.93). The query MLP is necessary in b5–b6 (≈ 0.0) and
+  partly in b7 (0.65), and not before b4.
+
+**Expectations:**
+- **K0 (controls):** sham within 0.02 of 1. At the critical band b*, size-matched noise keeps E ≥ 0.7 for kv_rule and attn_q.
+- **K1 (narrow read-in):** for ≥ 2/3 of a model's rules, exactly one eighth b* has kv_rule E ≤ 0.3 while every other
+  single eighth has ≥ 0.7. Expected in ≥ 2/3 models, with b* at 37.5–75% depth (b3–b5).
+- **K2 (the read-in is attention at the query):** attn_q at b* ≤ 0.3 in those rules.
+- **K3 (staged):** after b*, some band has mlp_q ≤ 0.3, while mlp_q stays ≥ 0.7 in every band before b*.
+- **H-052 (proposed):** "An in-context invented rule is read from the rule tokens into the query positions by attention
+  in a narrow band (one eighth of depth) at roughly the same relative depth across model families, and then processed by
+  the query positions' MLPs in the following layers."
+  - **Kill:** in ≥ 2/3 models, ≥ 2/3 of rules have no single eighth below 0.7 (a distributed, redundant read-in).
+- **Lean:** K1 in 2–3 models, about 60%. Larger models may spread the read-in over two eighths, which would fail K1's
+  strict form without contradicting the staging.
+- **Diagnoses:**
+  - If the all-layer kv_rule swap is not near 0, the rule also reaches the query some other way, for example through the
+    tokens between the rule and the query. That would be a measurement gap, not a negative.
+  - If noise at b* also breaks the rule, the band is fragile, not specific.

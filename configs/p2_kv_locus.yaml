@@ -1,0 +1,11 @@
+name: p2-kv-locus
+date: 2026-12-14
+mode: exploratory        # K-locus: FINDINGS 2026-12-14 expectations
+seed: 0
+contrast_items: true
+footprint_items: true
+rules: [maxmin, opswap, pk5, sqswap]
+max_pairs_per_rule: 12
+n_bands: 8
+min_gap: 1.0
+models: [qwen1.5b, smollm1.7b, olmo1b]
