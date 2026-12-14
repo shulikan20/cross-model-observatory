@@ -3409,3 +3409,17 @@ swapping only that component over the late band removes most of the rule." **Kil
 - Full band also high → the rule is re-read from rule-token positions and P is not where it lives; the test cannot speak to necessity.
 - Full low but code high → the information at P is used, but not along u. Sufficiency then works by
   overriding through another path.
+
+## 2026-12-14 05:11 UTC — Result: A-persist at f 0.5 (exploratory). The check is uninformative: at mid depth the code is weak even locally
+
+- **Run:** `runs/p2-code-persist-f05`; scored with `python3 -m experiments.p2_code_persist_score runs/p2-code-persist-f05 {2,4}`.
+- **Observation (text context, α 2 / α 4):**
+  - patch_q2 (the local positive control) is −0.17 to 0.13 at α 2 and −0.13 to 0.28 at α 4. The f 0.75 run gave 0.60–1.45.
+  - patch_q1 is −0.05 to 0.05, the same as rand_q1 and none.
+  - The code-consistent context reproduces the f 0.75 run exactly (none 0.17–0.89), as it should: it does not depend on the layer.
+- **Result:** by the pre-registered reading, the local effect at f 0.5 does not reach 0.5. So this check cannot tell
+  whether depth is what makes the code local. P0 not met; P1 not met.
+- **Diagnosis:** this is a sensitivity failure, not a negative. In a two-query context, the mid-depth code is not
+  sufficient even at its own position. A-gen found f 0.5 codes sufficient in single-query prompts; the earlier Q1 answer
+  in context seems to dominate here. This is a post-hoc reading, not tested.
+- **What stands:** the f 0.75 result. An injected code is local to its own query, and one written answer carries over.
