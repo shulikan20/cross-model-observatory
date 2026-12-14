@@ -570,11 +570,23 @@
    "mode": "exploratory",
    "prediction": "band code-direction interchange median E <= 0.6 on in-format items in >=2/3 models, >=2/4 rules; random >= 0.9; other-rule clearly higher",
    "kill_criterion": "band code E >= 0.85 (median) in >=2/3 models",
-   "status": "proposed",
+   "status": "supported",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T05:04:29",
-   "updated": "2026-12-14T05:04:29"
+   "updated": "2026-12-14T05:26:48"
+  },
+  {
+   "id": "H-049",
+   "statement": "Swapping only the in-notation rule-code direction over the late band at a plain-language prompt's differing positions removes most of the plain-language contrast, specifically (code <= 0.6, other >= code+0.3, random >= 0.9).",
+   "mode": "confirmatory",
+   "prediction": "held-out (a,b): >=2/3 models pass (>=2 of maxmin/opswap/pk5 with n>=5); held-out models: >=2/3 of eligible models (>=2 eligible)",
+   "kill_criterion": "nl band code median >= 0.85 in most eligible models in either test",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T05:26:48",
+   "updated": "2026-12-14T05:26:48"
   }
  ],
  "hypothesis_runs": [
@@ -816,6 +828,11 @@
   [
    "H-047",
    "runs/p2-code-objheld",
+   "evidence"
+  ],
+  [
+   "H-048",
+   "p2-code-necessity",
    "evidence"
   ]
  ],
@@ -1461,6 +1478,18 @@
    "proposed",
    "created",
    "2026-12-14T05:04:29"
+  ],
+  [
+   "H-048",
+   "supported",
+   "A-nec explore: band code E <= 0.28 in-format in 3/3 models (11/12 cells), random ~1, sham 1. Caveat: 74-97% of the in-format difference lies along the code, so necessity is close to A-cov's constancy finding.",
+   "2026-12-14T05:26:48"
+  ],
+  [
+   "H-049",
+   "proposed",
+   "created",
+   "2026-12-14T05:26:48"
   ]
  ]
 }

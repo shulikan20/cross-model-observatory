@@ -3423,3 +3423,51 @@ swapping only that component over the late band removes most of the rule." **Kil
   sufficient even at its own position. A-gen found f 0.5 codes sufficient in single-query prompts; the earlier Q1 answer
   in context seems to dominate here. This is a post-hoc reading, not tested.
 - **What stands:** the f 0.75 result. An injected code is local to its own query, and one written answer carries over.
+
+## 2026-12-14 05:26 UTC — Result: A-nec (exploratory). The code direction is necessary in-format; it also carries much of the plain-language contrast. Pre-registration of H-049
+
+- **Run:** `runs/p2-code-necessity`; scored with `python3 -m experiments.p2_code_necessity_score runs/p2-code-necessity`.
+  Each cell is a median over items; E = 1 means the rule is kept, E = 0 means it is fully flipped.
+
+**N0 (validity): met.** Sham is 1.00 in every cell and random-direction swaps are 0.97–1.08.
+
+**In-format items (Zeta notation, val twins):**
+- **Observation:** at f 0.75 the code-direction swap gives E −0.01 to 0.12 for all 4 rules in all 3 models. That is about
+  the same as swapping every dimension (full, −0.02 to 0.08).
+- **Observation:** over the band, code gives −0.13 to 0.28, except OLMo sqswap at 0.78, which has n = 1.
+- **Observation:** the other-rule direction mostly stays 0.9–1.0. The exceptions (0.18–0.64) are pk5 and sqswap cells with n = 2–5.
+- **Observation:** at f 0.5 the query positions don't matter: code and full are both 0.86–1.05. The rule is read
+  into the query positions between 50% and 75% depth.
+- **Result:** N1 met in 3/3 models. H-048's kill is not met. My N2 expectation was wrong: I expected single-layer code
+  swaps to stay ≥ 0.8 because later layers would re-read the rule. At f 0.75 they don't; one layer suffices.
+- **Caveat (important):** frac_along is 0.74–0.97. Almost all of the in-format clean−flipped difference at these
+  positions lies along the code direction. So in-format necessity is close to "the difference is one direction per
+  position", which A-cov already showed. The new information is that the remaining 5–25% carries no behavioural effect.
+  This is not an independent discovery.
+
+**Plain-language items ('nl': "Which number is larger/smaller, a or b?"), the unexpected part:**
+- **Observation:** frac_along is only 0.01–0.15 at f 0.75 and over the band. The Zeta-notation direction holds a small share
+  of the natural prompt's clean−flipped difference.
+- **Observation:** swapping just that component over the band still drops E to 0.18–0.41 (maxmin, opswap, pk5) in Qwen and
+  SmolLM, and to 0.27–0.59 in OLMo. Other-rule stays 0.85–1.06 and random 0.99–1.01.
+- **Observation:** at a single layer, f 0.75, the drop is partial (0.29–0.80). At f 0.5 there is no drop (0.95–1.00).
+- **Result (exploratory):** a direction learned only from an invented notation is necessary for much of the model's
+  plain-language contrast, while holding about a tenth of that contrast's state difference. This is the necessity
+  counterpart of A-gen's sufficiency result (H-046). sqswap has too few usable nl items (1–2) and is set aside.
+- **Diagnosis of the gap:** the "full" swap removes everything (0.00), because it also swaps the differing word's own
+  states. The code direction is a small but load-bearing part of that difference.
+
+**H-049 (confirmatory; criterion fixed now, before the held-out runs):** "Swapping only the in-notation rule-code
+direction (from Zeta-notation train twins) over the late band, at the plain-language prompt's own differing positions,
+removes most of the plain-language contrast, specifically."
+
+- **Per rule:** maxmin, opswap and pk5; the band site; nl items. Eligible with n ≥ 5 used items. Passes if code ≤ 0.6,
+  other ≥ code + 0.3 and random ≥ 0.9.
+- **Per model:** eligible with ≥ 2 eligible rules. Passes if ≥ 2 of its eligible rules pass.
+- **Test 1, held-out (a, b) pairs** (`configs/p2_code_necessity_confirm.yaml`, the same seed's next 24 pairs; models
+  Qwen-1.5B, SmolLM-1.7B, OLMo-1B): passes if ≥ 2/3 models pass.
+- **Test 2, held-out models** (`configs/p2_code_necessity_models.yaml`: Qwen-3B, Qwen-0.5B, SmolLM-360M, Pythia-1.4B;
+  also on held-out pairs): passes if ≥ 2/3 of eligible models pass, with at least 2 eligible.
+- **Outcome rule:** confirmed_heldout if both tests pass. **Kill:** nl band code median ≥ 0.85 in most eligible models in either test.
+- **Mode switch:** the scorer's H-049 lines were written after seeing the explore run (3/3 pass there). The held-out runs
+  are the first look at their data.

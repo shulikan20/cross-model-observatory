@@ -39,3 +39,19 @@ print(f"N0 (sham within 0.02 of 1, rand >= 0.9 everywhere): {n0}")
 print(f"N1 models (band code <= 0.6, >= 2 rules): {n1_models}  -> N1 {'met' if len(n1_models) >= 2 else 'not met'}")
 print(f"H-048 kill models (band code median >= 0.85): {kill_models} -> kill {'met' if len(kill_models) >= 2 else 'not met'}")
 json.dump(dict(cells=out, n0=n0, n1_models=n1_models, kill_models=kill_models), open(os.path.join(run, "score.json"), "w"), indent=1)
+
+# H-049 (pre-registered 2026-12-14): plain-language ('nl') items, band site, rules maxmin/opswap/pk5.
+# A rule is eligible with n >= 5 used items; it passes if code <= 0.6, other >= code + 0.3, rand >= 0.9.
+# A model is eligible with >= 2 eligible rules; it passes if >= 2 of its eligible rules pass.
+h49 = {}
+for key, c in out.items():
+    m, rule, kind, s = key.split("|")
+    if kind != "nl" or s != "band" or rule not in ("maxmin", "opswap", "pk5") or c["n"] < 5:
+        continue
+    ok = c["code"] <= 0.6 and c["other"] >= c["code"] + 0.3 and c["rand"] >= 0.9
+    h49.setdefault(m, []).append((rule, ok))
+elig = {m: v for m, v in h49.items() if len(v) >= 2}
+passing = [m for m, v in elig.items() if sum(ok for _, ok in v) >= 2]
+print(f"H-049: eligible models {sorted(elig)}; passing {passing}  ({len(passing)}/{len(elig)})")
+for m, v in sorted(h49.items()):
+    print(f"   {m}: " + ", ".join(f"{r} {'pass' if ok else 'fail'}" for r, ok in v))
