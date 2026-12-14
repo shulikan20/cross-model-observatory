@@ -41,7 +41,7 @@ for p in sorted(glob.glob(os.path.join(run, "*.json"))):
     if rr >= 0.6:
         D["D3"].append(m)
     # D4: reveal curves (XY_plain): word index of the content word = first word where reveal drops below 0.4
-    for key, lab in (("XY_plain", "D4"), ("XY_corr", "D4c")):
+    for key, lab in (() if "words|XY_plain" not in rows[0] else (("XY_plain", "D4"), ("XY_corr", "D4c"))):
         ok_all = True
         for rule in sorted({r["rule"] for r in rows}):
             R = [r for r in rows if r["rule"] == rule]

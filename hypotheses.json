@@ -635,6 +635,18 @@
    "findings_ref": "",
    "created": "2026-12-14T07:11:59",
    "updated": "2026-12-14T07:42:18"
+  },
+  {
+   "id": "H-054",
+   "statement": "When two conflicting in-context rule statements precede a question, the later one wins, and the final-layer internal rule coordinate at the question tracks the answer.",
+   "mode": "confirmatory",
+   "prediction": "XY_plain median E <= 0.35 and YX_plain >= 0.65, and corr(final-layer coordinate, E) >= 0.6; test split: all 3 main models; held-out models: >= 3/4 of those with >= 8 usable items",
+   "kill_criterion": "in either test, a majority of eligible models show primacy (XY_plain >= 0.65 and YX_plain <= 0.35)",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T08:07:23",
+   "updated": "2026-12-14T08:07:23"
   }
  ],
  "hypothesis_runs": [
@@ -1666,6 +1678,12 @@
    "refuted",
    "Test split 3/3 models (9/10 rules); held-out models 1/2 eligible (Qwen-0.5B pass, Qwen-3B 0/3: read-in spread over b4-b6, each eighth partial). General form refuted by Qwen-3B; holds in 4/5 eligible models (1-2B, 3 families).",
    "2026-12-14T07:42:18"
+  ],
+  [
+   "H-054",
+   "proposed",
+   "created",
+   "2026-12-14T08:07:23"
   ]
  ]
 }

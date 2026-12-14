@@ -104,7 +104,7 @@ def main():
                         sec = tmpl.format(s=sym, w=wsec)
                         lp, h = fwd(first + sec + q, pre)
                         row[f"E|{order}_{mk}"] = E(lp); row[f"coord|{order}_{mk}"] = coord(h).tolist()
-                        if mk in ("plain", "corr"):
+                        if mk in ("plain", "corr") and not cfg.get("no_reveal"):  # no_reveal: confirm runs (2026-12-14)
                             words = sec.split(" ")[1:]
                             curve = []
                             for k in range(0, len(words) + 1):

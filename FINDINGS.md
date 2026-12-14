@@ -3944,3 +3944,48 @@ into the query positions by attention in a window of two adjacent eighths of dep
 
 The reveal curves differ in length between rules, so D4 and D4c are scored per rule. A model meets D4 or D4c only if
 **both** rules meet it. The rest is unchanged.
+
+## 2026-12-14 08:07 UTC — Result: Dyn-1 (exploratory). The later rule wins and the internal state follows; correction markers and hearsay are model-specific; the switch comes at the content word. H-054 pre-registered
+
+- **Run:** `runs/p2-dyn-conflict`; scored with `python3 -m experiments.p2_dyn_conflict_score runs/p2-dyn-conflict`.
+  32 items per model (16 per rule), all usable.
+- **D1 (recency): met in 3/3.**
+
+  | model | XY plain | YX plain |
+  |---|---|---|
+  | OLMo-1B | 0.07 | 0.88 |
+  | Qwen-1.5B | 0.23 | 0.70 |
+  | SmolLM-1.7B | 0.11 | 0.79 |
+
+  The second-stated rule wins in both orders, so this is not a preference for one wording.
+- **D2a (explicit correction strengthens the second rule): 1/3 (Qwen).**
+  - Distance from full adoption, Qwen: 0.27 → 0.12 / 0.11 (Correction / Ignore).
+  - OLMo is already near the floor (0.09 → 0.06 / 0.02), so the measure is insensitive there.
+  - SmolLM gets *worse* with "Correction" (0.16 → 0.24); "Ignore" changes little (0.13).
+- **D2b (hearsay weakens it): 1/3.**
+  - SmolLM discounts "Some say that …" strongly (distance 0.68: the first rule mostly stays).
+  - OLMo by +0.14 (just under the 0.15 bar); Qwen by +0.07.
+- **D3 (internal state tracks behaviour): met in 3/3.** corr(final-layer coordinate, E) is 0.63 (OLMo), 0.87 (Qwen)
+  and 0.80 (SmolLM).
+- **D4 (abrupt switch at the content word): 0/3 by the strict criterion.**
+  - Observation: the largest single drop comes at the content word in 5 of 6 model × rule curves. On "smaller" / "*",
+    E falls by 0.29–0.74: Qwen maxmin 0.59 → 0.09, opswap 0.83 → 0.21; SmolLM 0.60 → 0.13 and 0.61 → 0.33; OLMo opswap
+    0.68 → 0.14.
+  - The criterion fails because earlier prefixes already dip below 0.7. In SmolLM the wording words drift to about 0.6.
+  - OLMo maxmin is the outlier: E collapses on the first word "In" (0.09) and swings on later words. With truncated
+    text this looks like instability, not reading.
+- **D4c (the bare word "Correction:" moves the answer): 0/3.** The smoke-run observation did not generalise.
+- **Reading:**
+  - With two conflicting rule statements, all three models follow the later one, and the internal rule coordinate at
+    the question agrees with what they answer.
+  - How they treat the *framing* differs by model: correction words help in Qwen, hearsay is discounted in SmolLM.
+  - The switch is mostly carried by the content word, not by gradual accumulation over the sentence.
+
+**H-054 (confirmatory; criterion fixed now):** "When two conflicting rule statements precede a question, the later one
+wins (XY_plain median E ≤ 0.35 and YX_plain ≥ 0.65), and the final-layer internal rule coordinate tracks the answer
+(r ≥ 0.6 over conflict items)."
+- **Test 1, test split** (`configs/p2_dyn_conflict_test.yaml`; same 3 models; no reveal): all 3 must meet both parts.
+- **Test 2, held-out models** (`configs/p2_dyn_conflict_models.yaml`: Qwen-3B, Qwen-0.5B, SmolLM-360M, Pythia-1.4B;
+  test split): ≥ 3/4 of models with ≥ 8 usable items must meet both parts.
+- **Outcome rule:** confirmed_heldout if both tests pass. **Kill:** in either test, a majority of eligible models show
+  primacy (XY_plain ≥ 0.65 and YX_plain ≤ 0.35).

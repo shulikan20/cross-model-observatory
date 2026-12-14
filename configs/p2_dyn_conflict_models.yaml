@@ -1,0 +1,11 @@
+name: p2-dyn-conflict-models
+date: 2026-12-14
+mode: confirmatory     # H-054, FINDINGS 2026-12-14
+seed: 0
+rules: [maxmin, opswap]
+n_train: 20
+n_items: 16
+min_gap: 1.0
+models: [qwen3b, qwen0.5b, smollm360m, pythia1.4b]
+no_reveal: true
+eval_split: test
