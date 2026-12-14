@@ -7,8 +7,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "All four logged in FINDINGS",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "1 Phase-1 close-out",
@@ -18,8 +18,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Donor knowledge transfers (H-007 confirmed on held-out); transfer>self is a layer effect (H-008 supported)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "1 Phase-1 close-out",
@@ -29,8 +29,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Recall rides on ~128 high-variance directions where models align well (R2 0.47-0.73 vs -0.06 overall); H-011 supported",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "1 Phase-1 close-out",
@@ -40,8 +40,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "REPORT.md rewritten: phase 1 closed",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "2 Structure",
@@ -51,8 +51,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Pre-registration written (H-012..H-016)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "2 Structure",
@@ -62,8 +62,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "10 models recorded",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "2 Structure",
@@ -73,8 +73,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Geometry ranks layers but misses the best one (H-012); offset is functional (H-013 confirmed); translation band and senses found (H-014/15 supported)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -84,8 +84,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "All models use invented-label rules (AUROC 0.74-1.0); operator mainly in Qwen; real-word labels fight label priors",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -95,8 +95,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "All 5 models: classification rules are read from the label words at ~90% depth (H-017 supported)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -106,8 +106,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Operator 0.9 of full effect; classify needed single-token labels",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -117,8 +117,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Label identity transfers across models (~0.9 for one-token labels); the digested operator state does not (<=0.06). H-020 next",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "4 Formation & dynamics",
@@ -128,8 +128,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Models link the rule property to the entity mostly by association (76-86% even when the rule does not apply); bigger Qwen applies the rule more. H-018 pre-registered",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "4 Formation & dynamics",
@@ -139,8 +139,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "All 4 predictions met on 10 unseen worlds: confirmed on held-out",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "5 Integration",
@@ -150,8 +150,8 @@
   "machine": "cloud",
   "pct": 85,
   "note": "Text: content, not source (H-022). Latent: generic maps lose the content (H-023), but maps fitted on same-format prompts carry it across families as well as the model's own state (H-025 confirmed). Next: complementary information / emergence design",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "6 Convergence",
@@ -161,8 +161,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-019 replicated on Pythia and OLMo: models become alike early in training (0.33 -> 0.90)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "7 Experience words",
@@ -172,8 +172,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-021 confirmed: pleasantness is in every model; models agree with each other far beyond the human 3-D ratings",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -183,8 +183,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Not the map: digested operator state still does not cross models (<=0.08 vs 0.36-0.56 within). H-020 supported",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -194,8 +194,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-024 confirmed (labels cross models: 0.85); H-020 confirmed (digested operator: 0.06)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "6 Convergence",
@@ -205,8 +205,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Dip at step 64: internal layers scramble inherited structure while the embedding is unchanged (Pythia and OLMo). \"Convergence built on a near-random embedding\" held in Pythia but failed in OLMo (H-026 refuted)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "8 Vision (G)",
@@ -216,8 +216,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-027 confirmed on held-out classes (0.30-0.43 beyond low-level image statistics). Institutional concepts not yet tested",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "8 Vision (G)",
@@ -227,8 +227,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-028 confirmed: image-only 0.08 (objects 0.34), CLIP 0.21",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -238,8 +238,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Labels stitch early (0.79), not late; operator never, even at 25% depth -> depth control failed, map suspected",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -249,8 +249,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Coverage was the cause: map accuracy 0.67->0.95, stitching 0.02->0.50 (val)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -260,8 +260,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Confirmed: mid-depth stitch 0.50, digested part 0.25; late stitch fails for all rules",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -271,8 +271,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Inconclusive: the transplant method itself failed its check (Qwen-Qwen 0.07); diagnosing why",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -282,8 +282,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Not the token: the patch TYPE. Replacing states transfers (0.26); adding a difference on top of the recipient's own reading doesn't (0.06)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -293,8 +293,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Confirmed: crosses families at 0.11 (60% of within-Qwen), no same-family advantage",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "state": "done",
@@ -304,8 +304,8 @@
   "title": "Competition: B holds a rule, A's conflicting state is injected",
   "why": "Which positions decide, does a foreign state win less, does alignment predict takeover",
   "note": "Labels switch fully; operator takeover ~80% (B keeps about a fifth); fits a weak/misaligned signal, no sign of opposition yet",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -315,8 +315,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "No (0.04) even with map accuracy 0.95; mid depth 0.66",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -326,8 +326,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Matched strength: foreign states switch B; nothing pushes back (no opposition). Aligned part alone is just below threshold",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -337,8 +337,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Threshold: B's own direction at the same size switches it as fully; dose curve is a step. Foreign signal is weaker per unit size",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "8 Vision (G)",
@@ -348,8 +348,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Untestable with these scenes: trained vision = pixels at every level; H-032 dropped, redesign needed",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "5 Integration",
@@ -359,8 +359,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Text relay about equals reading everything; structured record much weaker; summaries lose content at the sender",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "5 Integration",
@@ -370,8 +370,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "All 4 recipients (val): shallow states pass the missing word across families as well as the receiver's own states (~0.4 of text); wrong word ~0.05; gone by mid depth. Pre-registered probe-position variant failed (map at probe positions); H-034 held-out test running",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "8 Vision (G)",
@@ -381,8 +381,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-033 confirmed on held-out pairs: vision\u2192LM relation kinds 0.84 vs 0.57-0.62 for pixels / random network; which object is where does not transfer",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "5 Integration",
@@ -392,8 +392,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Confirmed on held-out worlds: every donor ~0.37 of text, same as the receiver's own states; wrong word 0.04-0.11 (Qwen-3B 0.30: caveat); nothing from mid depth",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "8 Vision (G)",
@@ -403,8 +403,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Confirmed on held-out pairs (H-035): 0.81 vs floors 0.51-0.62, all 4 LMs; CLIP 0.87; role binding at chance",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -414,8 +414,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "General-purpose maps miss the small rule part of the state at both depths; a map trained on rule differences carries it",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -425,8 +425,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Confirmed: nothing pushes back; own conflicting signal of the same size flips the model more fully (0.03 vs 0.34); strength acts as a step",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -436,8 +436,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Confirmed: with a difference-trained map it transfers (0.84 vs 0.14 random; general map 0.10). Overturns 'late = model-specific'",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -447,8 +447,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Confirmed on held-out twins (H-038): 0.86 of a full switch vs 0.13 random; Qwen 0.87, OLMo 1.13, SmolLM 0.53",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -458,8 +458,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "No: at 50% depth general maps work as well (0.97 vs 0.98; random 0.13). The difference-map advantage is specific to the late, compressed state",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "0 Infrastructure",
@@ -469,8 +469,8 @@
   "machine": "both",
   "pct": 100,
   "note": "Every run logs its memory every 2 min and flags growth; no automatic stop (restart only when unavoidable)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -480,8 +480,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Refuted as stated: the difference map reached 0.45 on held-out (threshold 0.5); ordinary maps carry add vs multiply at 0.70. Specific: a +k/-k difference does nothing",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "3 Rules (intervention)",
@@ -491,8 +491,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Criterion met (rho 0.62) but fragile; better reading: a map carries only the contrast types it was trained on (offsets by difference maps, add vs multiply by ordinary maps), several rules by neither",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "M Meaning-first",
@@ -502,8 +502,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "M1-M5 planned, H-041..H-044 proposed; architecture, trained narrator and latent protocol kept conceptual",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "M Meaning-first",
@@ -513,8 +513,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-041 confirmed on held-out entities, narrow form: retrieved content is form- and language-independent in 3 families; stored content -> M1b (Mac)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "M Meaning-first",
@@ -524,8 +524,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-042 confirmed on held-out entities: dissociable in SmolLM and OLMo; Qwen one-way (near miss)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "M Meaning-first",
@@ -535,8 +535,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-043 refuted (exploratory): state probe 0.91 and narrator 0.89 do not beat the doer's own confidence 0.95",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "M Meaning-first",
@@ -546,8 +546,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-045 criterion met (2/3) but narrowed: an English value-first paraphrase is as different as German; same word in same position is what aligns",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "M Meaning-first",
@@ -557,8 +557,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "No: within a difficulty level, own confidence 0.83 beats the state probe 0.73 and the narrator 0.68",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "A Shared structure that works",
@@ -568,8 +568,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Yes, coverage: with the type in the fit every rule crosses (0.7-1.0); but B's own fixed rule vector does as well, so what crosses is a rule-identity code",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "M Meaning-first",
@@ -579,8 +579,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Yes: BERT 0.80, RoBERTa 0.84, Pythia-160M 0.85 vs causal 1-3B 0.86 (random 0.65-0.68)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "A Shared structure that works",
@@ -590,8 +590,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-046 confirmed on held-out items; across families too, when the map has seen the rule (A-gen-xf)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "M Meaning-first",
@@ -601,8 +601,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Untestable here: the receivers cannot use graded information even from the original record (only which side is ahead)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "A Shared structure that works",
@@ -612,8 +612,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-047 met (Qwen clearly; SmolLM order-dependent). H-046 on 4 new models: not confirmed (1/4), add/multiply works in 7/7",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "A Shared structure that works",
@@ -623,8 +623,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Strictly local: no effect on the next question (<= 0.03) in 9 of 9 cells; one written example moves it 0.17-0.89",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "A Shared structure that works",
@@ -634,8 +634,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Necessary and not size damage (noise of the same size does nothing). Plain language: special beyond overlap only in Qwen; H-049 held-out models 2/4",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "A Shared structure that works",
@@ -645,8 +645,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "No general swap code (H-050 dropped). Code follows the textual edit, not the computation (H-051 confirmed on test items, 8/8; Qwen only)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "D Intervention targets",
@@ -656,8 +656,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Attention read-in in one window at 50-75% depth in 4/5 models (test items too); Qwen-3B spreads it (H-053 not confirmed). MLP stage after it in all",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "C' Dynamics",
@@ -667,8 +667,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Later statement wins in 7/7 models; internal readout agrees in 5/7 (H-054 not confirmed); hearsay discounted clearly only by SmolLM-1.7B (H-055 refuted)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "G Across modalities",
@@ -678,8 +678,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Reversed: convention classes agree most with LMs (H-056 refuted). Agreement tracks how coarse a class set is, not convention (G5b)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Functional differentiation (D-036)",
@@ -689,8 +689,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Questions about one symbol go to the adjacent rule (Qwen 96%). Qwen also restates the wrong rule; SmolLM restates right but computes wrong. H-058 dropped (observer test insensitive)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Strengthen (D-036)",
@@ -700,8 +700,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Synonym wordings share the code (ratio 0.9-1.07); confirmed on held-out items and 4 new models (7 models, 4 families)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Strengthen (D-036)",
@@ -711,8 +711,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "The code follows the computation through negation (H-060 confirmed on held-out; 3 eligible models, others cannot follow negation)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Functional differentiation (D-036)",
@@ -722,8 +722,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "Dyn-4b: in Qwen-1.5B one attention band (50-62%) or MLP output (75-87%) undoes capture; SmolLM not eligible; H-059 alive (one model)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Observer / interpreter / self-monitor (D-036)",
@@ -733,8 +733,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "SM-1/SM-2: no report or use beyond inputs; self-reports endorse captured answers; restating the rule helps monitors (Qwen above chance)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Internal communication (D-036)",
@@ -744,8 +744,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "COM-1: one-position latent channel carries nothing a receiver uses, even its own state (info 0.0 vs text1 0.5, struct 1.0); receivers read attributes at the attribute words",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Functional differentiation (D-036)",
@@ -755,8 +755,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-061 killed: strong adjacency only in Qwen-1.5B maxmin; elsewhere small, model-specific, sometimes rising with distance",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Block M stages (D-036)",
@@ -766,8 +766,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Input language gone at the answer position (4/4, near ceiling); output language set before content arrives; foreign-frame donors move content earlier (follow-up LS-2)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Block M stages (D-036)",
@@ -777,8 +777,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "H-065 confirmed on held-out contents: the last retrieval step copies the word as worded in the context; effect flips sign with fact language (3/3)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Strengthen: vision role binding (D-036)",
@@ -788,8 +788,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Confirmed on held-out objects: DINOv2 0.92, ViT 0.90 vs floors 0.52-0.60 at matched height",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Strengthen: vision role binding (D-036)",
@@ -799,8 +799,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-066 dropped: the LM-side precondition held in 1/4 LMs (Qwen-1.5B); design cannot test vision role use; confirm look unspent",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Functional differentiation (D-036)",
@@ -810,8 +810,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "H-064 supported (Qwen-0.5B, 1.5B): attention at ~55% selects the rule (own numbers kept), MLPs at ~80% carry the result; Qwen-3B not captured",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "Infrastructure",
@@ -821,8 +821,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "UI built on the Mac (bash ui/start.sh); worker restarted by you from Terminal",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Functional differentiation (D-036)",
@@ -832,8 +832,8 @@
   "machine": "mac",
   "pct": 100,
   "note": "Select-then-compute in Qwen (4/5) and OLMo (1/1); SmolLM-1.7B swaps components (attention carries the result). 5/8 strict: H-067 not supported as stated",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "R Functional differentiation (D-036)",
@@ -843,8 +843,8 @@
   "machine": "cloud",
   "pct": 100,
   "note": "MLP ~80% band necessary 3/3 Qwen cells; attention necessary overall but not localised to one band (2/3); design amended after smoke",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
  {
   "step": "Next phase (D-039)",
@@ -854,7 +854,29 @@
   "machine": "cloud",
   "pct": 100,
   "note": "docs/literature_next_phase.md + docs/next_phase_picture.md (updated picture and ranked trajectory)",
-  "updated": "2026-12-14T19:00:00Z",
-  "eta_finish": "Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md"
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
+ },
+ {
+  "step": "N1 Next phase",
+  "title": "GC-1: permutation calibration of vision-language geometry (Gr\u00f6ger et al.)",
+  "why": "Which similarity claims survive calibration, k-sweeps, non-bijective pairing and ceilings?",
+  "state": "running",
+  "machine": "mac",
+  "pct": 80,
+  "note": "H-027 and H-028 survive on all metrics (Holm 10/10); raw CKA was inflated; H-056 refutation stands. H-033 audit running on the Mac.",
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
+ },
+ {
+  "step": "N2 Next phase",
+  "title": "RF-1/RF-1b: what does the rule code track? (factorial)",
+  "why": "Function vs procedure vs wording vs output space vs interpretation",
+  "state": "running",
+  "machine": "cloud",
+  "pct": 50,
+  "note": "Procedure factor inconclusive (small models fail reversed-wording procedures). The first/second code acts by operand position in 4/4 models; codes are function-specific within a shared operand readout. H-069 refuted: the asymmetry is target sensitivity.",
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  }
 ]

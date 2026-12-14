@@ -321,7 +321,7 @@
   "prediction": "40 held-out CIFAR classes, CLS, LM depth 0.5: partial RSA (vs random ViT) >= 0.25 in all 10 cells; perm p<0.01; random LM |RSA|<0.1; natural>artifact in >=8/10",
   "kill": "partial RSA < 0.1 in >= 5 of 10 cells",
   "family": "G",
-  "updated": "2026-12-13T06:04:23"
+  "updated": "2026-12-14T19:26:49"
  },
  {
   "id": "H-028",
@@ -333,7 +333,7 @@
   "prediction": "114 held-out countries, CLS, depth 0.5: image-only partial mean <=0.15; CLIP >=0.10 and >= image-only+0.05; random LM |RSA|<0.05",
   "kill": "image-only mean partial >= 0.20, or CLIP condition fails",
   "family": "G",
-  "updated": "2026-12-13T06:35:20"
+  "updated": "2026-12-14T19:26:49"
  },
  {
   "id": "H-029",
@@ -669,7 +669,7 @@
   "prediction": "image-only partial sub-RSA natural minus convention >= 0.10 (16-class groups, size-matched); CLIP advantage larger on convention by >= 0.05; random LM |sub-RSA| < 0.1",
   "kill": "natural minus convention <= 0",
   "family": "",
-  "updated": "2026-12-14T09:04:22"
+  "updated": "2026-12-14T19:26:49"
  },
  {
   "id": "H-057",
@@ -814,5 +814,17 @@
   "kill": "no single band drops R >=0.15 beyond noise in any eligible primary cell",
   "family": "",
   "updated": "2026-12-14T17:52:01"
+ },
+ {
+  "id": "H-069",
+  "plain": "",
+  "evidence": "",
+  "statement": "Asymmetric containment of rule codes: concept-worded max/min codes switch procedurally worded max/min rules (ratio 0.98-2.7), but the procedural rules' own codes barely switch the concept-worded rule (0.03-0.20).",
+  "mode": "exploratory",
+  "status": "refuted",
+  "prediction": "Projecting the maxmin direction out of the procedural code leaves its own-target effect; maxmin->procedural stays >= 0.8 with dose-matched controls.",
+  "kill": "Asymmetry disappears when the target's behavioural margin is matched (rival a) or when codes are not norm-matched (rival b).",
+  "family": "",
+  "updated": "2026-12-14T22:55:48"
  }
 ]
