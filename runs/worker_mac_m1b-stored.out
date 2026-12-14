@@ -24,3 +24,22 @@ Consider using tensor.detach() first. (Triggered internally at /Users/runner/wor
 02:34:11 [m1b] smollm1.7b content 1/36
 02:35:55 [mem] footprint 4.9 GB (settled 4.7, RAM 19 GB)
 02:36:54 [m1b] smollm1.7b content 7/36
+02:37:59 [mem] footprint 4.9 GB (settled 4.7, RAM 19 GB)
+02:39:37 [m1b] smollm1.7b content 13/36
+02:40:04 [mem] footprint 4.9 GB (settled 4.7, RAM 19 GB)
+02:42:08 [mem] footprint 4.8 GB (settled 4.7, RAM 19 GB)
+02:42:35 [m1b] smollm1.7b content 19/36
+02:44:12 [mem] footprint 4.8 GB (settled 4.7, RAM 19 GB)
+02:45:34 [m1b] smollm1.7b content 25/36
+02:46:16 [mem] footprint 4.8 GB (settled 4.7, RAM 19 GB)
+02:48:20 [mem] footprint 4.9 GB (settled 4.7, RAM 19 GB)
+02:48:30 [m1b] smollm1.7b content 31/36
+02:50:24 [mem] footprint 5.0 GB (settled 4.7, RAM 19 GB)
+02:50:54 [m1b] smollm1.7b done 1063s
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:03<11:13,  3.78s/it]Loading weights:   1%|          | 2/179 [00:03<04:49,  1.63s/it]Loading weights:  39%|███▊      | 69/179 [00:04<00:03, 31.22it/s]Loading weights:  46%|████▌     | 82/179 [00:04<00:03, 31.24it/s]Loading weights:  51%|█████▏    | 92/179 [00:04<00:02, 30.61it/s]Loading weights:  57%|█████▋    | 102/179 [00:05<00:02, 30.71it/s]Loading weights:  63%|██████▎   | 112/179 [00:05<00:01, 36.06it/s]Loading weights:  66%|██████▋   | 119/179 [00:05<00:01, 34.18it/s]Loading weights:  70%|██████▉   | 125/179 [00:05<00:01, 29.64it/s]Loading weights:  75%|███████▌  | 135/179 [00:06<00:01, 29.83it/s]Loading weights:  82%|████████▏ | 146/179 [00:06<00:01, 30.23it/s]Loading weights:  88%|████████▊ | 157/179 [00:06<00:00, 29.85it/s]Loading weights:  94%|█████████▍| 168/179 [00:07<00:00, 31.63it/s]Loading weights: 100%|██████████| 179/179 [00:07<00:00, 24.38it/s]
+02:51:43 [m1b] olmo1b content 1/36
+02:52:29 [mem] footprint 7.2 GB (settled 4.7, RAM 19 GB)
+02:53:45 [m1b] olmo1b content 7/36
+02:54:33 [mem] footprint 7.2 GB (settled 4.7, RAM 19 GB)
+02:55:49 [m1b] olmo1b content 13/36
+02:56:37 [mem] footprint 7.2 GB (settled 4.7, RAM 19 GB)

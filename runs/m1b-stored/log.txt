@@ -17,3 +17,21 @@
 02:34:11 [m1b] smollm1.7b content 1/36
 02:35:55 [mem] footprint 4.9 GB (settled 4.7, RAM 19 GB)
 02:36:54 [m1b] smollm1.7b content 7/36
+02:37:59 [mem] footprint 4.9 GB (settled 4.7, RAM 19 GB)
+02:39:37 [m1b] smollm1.7b content 13/36
+02:40:04 [mem] footprint 4.9 GB (settled 4.7, RAM 19 GB)
+02:42:08 [mem] footprint 4.8 GB (settled 4.7, RAM 19 GB)
+02:42:35 [m1b] smollm1.7b content 19/36
+02:44:12 [mem] footprint 4.8 GB (settled 4.7, RAM 19 GB)
+02:45:34 [m1b] smollm1.7b content 25/36
+02:46:16 [mem] footprint 4.8 GB (settled 4.7, RAM 19 GB)
+02:48:20 [mem] footprint 4.9 GB (settled 4.7, RAM 19 GB)
+02:48:30 [m1b] smollm1.7b content 31/36
+02:50:24 [mem] footprint 5.0 GB (settled 4.7, RAM 19 GB)
+02:50:54 [m1b] smollm1.7b done 1063s
+02:51:43 [m1b] olmo1b content 1/36
+02:52:29 [mem] footprint 7.2 GB (settled 4.7, RAM 19 GB)
+02:53:45 [m1b] olmo1b content 7/36
+02:54:33 [mem] footprint 7.2 GB (settled 4.7, RAM 19 GB)
+02:55:49 [m1b] olmo1b content 13/36
+02:56:37 [mem] footprint 7.2 GB (settled 4.7, RAM 19 GB)
