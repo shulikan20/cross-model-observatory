@@ -470,38 +470,38 @@
  {
   "id": "H-040",
   "plain": "The bigger a rule's change in the model's late state, the better an ordinary map carries it to another model.",
-  "evidence": "Running (11 rules, pre-registered).",
+  "evidence": "Met its pre-set threshold (rank correlation 0.62 over 9 rules) but fragile: it depends on one rule. Better reading: a map carries the kinds of rule contrast it was trained on.",
   "statement": "The larger a rule's late rule-dependent difference relative to the state, the better an ordinary whole-state map carries it across models.",
   "mode": "confirmatory",
-  "status": "proposed",
+  "status": "supported",
   "prediction": "F1: Spearman(footprint, ridge x1) >= 0.5 over >=7 rules (test twins)",
   "kill": "Spearman < 0.2",
   "family": "",
-  "updated": "2026-12-13T23:47:06"
+  "updated": "2026-12-14T00:52:27"
  },
  {
   "id": "H-041",
   "plain": "Inside a model, the same content has the same working form whether it was given as a sentence, a list, JSON, another language or a story.",
-  "evidence": "Proposed; M1 running.",
+  "evidence": "Confirmed on held-out entities, in a narrow form: once a model has pulled the answer out to respond, its internal state is the same whether the fact came as a sentence, list, JSON, German or a story (3 model families). Whether the stored fact itself is form-independent is being tested (M1b).",
   "statement": "A layer band exists where content is invariant across forms of expression geometrically and functionally (cross-form patch >= 0.8 of same-form).",
   "mode": "exploratory",
-  "status": "proposed",
+  "status": "confirmed_heldout",
   "prediction": "prediction set before the M1 run",
   "kill": "no band where cross-form patch >= 0.5 of same-form",
   "family": "",
-  "updated": "2026-12-13T23:59:14"
+  "updated": "2026-12-14T01:16:49"
  },
  {
   "id": "H-042",
   "plain": "A model's output language or style can be changed without changing its answer, and its answer without changing its style.",
-  "evidence": "Proposed (M2).",
+  "evidence": "Supported on the first set of entities: output language moved strongly toward German with the answer kept (2 of 3 models), and swapping the answer barely changed the language. Confirmation running.",
   "statement": "Output language/register steering and task computation are doubly dissociable in 1-3B Transformers.",
   "mode": "exploratory",
-  "status": "proposed",
+  "status": "supported",
   "prediction": "prediction set before the M2 run",
   "kill": "accuracy drops at every dose where style shifts beyond random",
   "family": "",
-  "updated": "2026-12-13T23:59:14"
+  "updated": "2026-12-14T01:35:33"
  },
  {
   "id": "H-043",

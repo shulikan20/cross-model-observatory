@@ -1,4 +1,4 @@
-updated: '2026-12-14T00:25:00Z'
+updated: '2026-12-14T01:40:00Z'
 eta_finish: 'Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel'
 items:
 - step: 1 Phase-1 close-out
@@ -344,11 +344,11 @@ items:
 - step: 3 Rules (intervention)
   title: 'H-040: does a rule''s footprint predict whether ordinary maps carry it? (11 rules)'
   why: 'Explains H-039: small rule changes need difference maps, large ones may not'
-  state: running
+  state: done
   machine: cloud
-  pct: 35
-  note: Pre-registered (Spearman >= 0.5, kill < 0.2); 6 new rules chosen before measuring; 1 of 3 recipients
-    done
+  pct: 100
+  note: 'Criterion met (rho 0.62) but fragile; better reading: a map carries only the contrast types it
+    was trained on (offsets by difference maps, add vs multiply by ordinary maps), several rules by neither'
 - step: M Meaning-first
   title: 'Block M design: functions to tell apart, initial experiments, what stays conceptual'
   why: 'New direction: can meaning be organised without depending on sentence generation? (docs/meaning_first.md,
@@ -361,17 +361,18 @@ items:
 - step: M Meaning-first
   title: 'M1: is content the same inside the model whatever form expressed it? (H-041)'
   why: Six forms (sentence, paraphrase, list, JSON, German, story); geometry and cross-form patching
-  state: running
+  state: done
   machine: mac
-  pct: 10
-  note: Pre-registered; smoke check, then 3 model families on the Mac
+  pct: 100
+  note: 'H-041 confirmed on held-out entities, narrow form: retrieved content is form- and language-independent
+    in 3 families; stored content -> M1b (Mac)'
 - step: M Meaning-first
   title: 'M2: can output language/style be changed without touching the answer, and vice versa? (H-042)'
   why: Is language realisation a separable function inside one model?
-  state: planned
+  state: running
   machine: cloud
-  pct: 0
-  note: Double dissociation with random-direction controls
+  pct: 70
+  note: 'Explore: supported in 2/3 models (graded separation; Qwen near miss); confirm running'
 - step: M Meaning-first
   title: 'M3: does a narrator reading the doer''s internal state know more than the doer''s own confidence?
     (H-043)'
@@ -380,3 +381,10 @@ items:
   machine: cloud
   pct: 0
   note: ''
+- step: M Meaning-first
+  title: 'M1b: is the stored fact (before it is needed) form-independent?'
+  why: M1 only saw content after retrieval
+  state: running
+  machine: mac
+  pct: 20
+  note: Pre-registered; additive difference steering on the fact tokens

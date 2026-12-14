@@ -279,3 +279,13 @@ jobs:
     deps: [m1b-stored-smoke]
     done: runs/m1b-stored/olmo1b.json
     cmd: python3 -m experiments.m1b_stored
+  - id: m3-narrator-smoke
+    where: mac   # Block M, M3 smoke (40 problems)
+    deps: [m1b-stored]
+    done: runs/m3-narrator-smoke/result.json
+    cmd: python3 -m experiments.m3_narrator --smoke
+  - id: m3-narrator
+    where: mac   # Block M, M3 (H-043) (FINDINGS 2026-12-14 M3 expectations)
+    deps: [m3-narrator-smoke]
+    done: runs/m3-narrator/result.json
+    cmd: python3 -m experiments.m3_narrator

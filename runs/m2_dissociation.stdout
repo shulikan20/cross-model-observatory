@@ -22,3 +22,24 @@
 01:13:30 [m2] smollm1.7b content 13/36
 01:15:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
 01:16:01 [m2] smollm1.7b content 19/36
+01:17:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:18:32 [m2] smollm1.7b content 25/36
+01:19:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:20:56 [m2] smollm1.7b content 31/36
+01:21:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:22:55 [m2] smollm1.7b done 879s
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]01:23:06 [mem] footprint 2.9 GB (settled 4.5, RAM 16 GB)
+Loading weights:   1%|          | 1/179 [00:46<2:16:31, 46.02s/it]Loading weights:   1%|          | 2/179 [01:14<1:44:31, 35.43s/it]Loading weights:  39%|███▊      | 69/179 [01:14<01:09,  1.59it/s] Loading weights:  44%|████▎     | 78/179 [01:16<00:55,  1.81it/s]Loading weights:  46%|████▋     | 83/179 [01:22<01:00,  1.59it/s]Loading weights:  50%|█████     | 90/179 [01:24<00:50,  1.77it/s]Loading weights:  51%|█████▏    | 92/179 [01:30<01:04,  1.35it/s]Loading weights:  56%|█████▋    | 101/179 [01:31<00:44,  1.77it/s]Loading weights:  57%|█████▋    | 102/179 [01:35<00:53,  1.45it/s]Loading weights:  58%|█████▊    | 103/179 [01:35<00:51,  1.48it/s]Loading weights:  58%|█████▊    | 104/179 [01:37<00:57,  1.29it/s]Loading weights:  63%|██████▎   | 112/179 [01:39<00:33,  2.01it/s]Loading weights:  63%|██████▎   | 113/179 [01:41<00:44,  1.48it/s]Loading weights:  64%|██████▎   | 114/179 [01:42<00:45,  1.43it/s]Loading weights:  69%|██████▊   | 123/179 [01:44<00:21,  2.58it/s]Loading weights:  69%|██████▉   | 124/179 [01:47<00:34,  1.61it/s]Loading weights:  70%|███████   | 126/179 [01:48<00:30,  1.75it/s]Loading weights:  75%|███████▍  | 134/179 [01:49<00:16,  2.79it/s]Loading weights:  75%|███████▌  | 135/179 [01:53<00:29,  1.47it/s]Loading weights:  76%|███████▌  | 136/179 [01:54<00:32,  1.34it/s]Loading weights:  77%|███████▋  | 137/179 [01:55<00:31,  1.32it/s]Loading weights:  81%|████████  | 145/179 [01:56<00:13,  2.51it/s]Loading weights:  82%|████████▏ | 146/179 [02:00<00:22,  1.50it/s]Loading weights:  82%|████████▏ | 147/179 [02:01<00:24,  1.31it/s]Loading weights:  87%|████████▋ | 156/179 [02:03<00:09,  2.32it/s]Loading weights:  88%|████████▊ | 157/179 [02:06<00:14,  1.53it/s]Loading weights:  88%|████████▊ | 158/179 [02:07<00:14,  1.46it/s]Loading weights:  89%|████████▉ | 159/179 [02:07<00:12,  1.60it/s]Loading weights:  93%|█████████▎| 167/179 [02:09<00:04,  2.72it/s]01:25:06 [mem] footprint 8.4 GB (settled 4.5, RAM 16 GB)
+Loading weights:  94%|█████████▍| 168/179 [02:12<00:06,  1.64it/s]Loading weights:  94%|█████████▍| 169/179 [02:12<00:05,  1.70it/s]Loading weights: 100%|██████████| 179/179 [02:12<00:00,  1.35it/s]
+01:25:26 [m2] olmo1b content 1/36
+01:26:59 [m2] olmo1b content 7/36
+01:27:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:28:35 [m2] olmo1b content 13/36
+01:29:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:30:22 [m2] olmo1b content 19/36
+01:31:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:32:08 [m2] olmo1b content 25/36
+01:33:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:33:45 [m2] olmo1b content 31/36
+01:35:05 [m2] olmo1b done 730s
+01:35:05 [m2] done

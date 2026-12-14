@@ -49,10 +49,16 @@ Can meaning be formed and organised without depending on producing sentences? A 
   - Some meaning-like structure exists without language: image-only vision models share relation kinds with language models, and the language models act on them (H-035).
   - It is incomplete: which object is on top is missing from the vision vectors.
   - For discrete content, every comparison so far favours language over latent messages. The loss we did see in communication was the sender leaving things out.
-- **Next, cheap and local:**
-  - M1: is content the same inside the model whatever form expressed it, also when patched?
-  - M2: can output language or style be changed without touching the answer, and vice versa?
-  - M3: does a narrator that reads the doer's internal state know more than the doer's own confidence?
+- **First results:**
+  - **M1, H-041 confirmed on held-out entities (narrow form).** Once a model has pulled a fact out to answer, its internal state is the same whether the fact came as a sentence, list, JSON, German or a story. This holds in three families (cross-form 0.68–0.84 of a full switch vs same-form 0.65–0.83). Whether the *stored* fact is already form-independent is being tested (M1b).
+  - **M2, H-042 supported on explore entities.**
+    - The output language can be pushed several nats toward German while the answer stays (retention ≥ 0.8), and the answer can be swapped while the language stays.
+    - The separation is graded: at high doses the style direction costs more of the answer than a random direction does.
+    - Read in German, the answer survives better, so part of the loss is just a language mismatch.
+    - Qwen-1.5B was a near miss. Confirmation on held-out entities is running.
+- **Next:**
+  - M1b (stored content);
+  - M3, the narrator: does reading the doer's internal state predict its errors better than its own confidence?
 - **Later:**
   - M4: latent vs text for graded content, after Block C;
   - M5: masked-LM encoders.
@@ -63,13 +69,13 @@ Can meaning be formed and organised without depending on producing sentences? A 
 | status | hypotheses |
 |---|---|
 | **replicated** | H-001 Plato's Key at 1–3B · **H-019 models grow alike early in training (Pythia + OLMo)** |
-| **confirmed on held-out** | **H-035 language models use relation kinds mapped from image-only vision models (held-out pairs)** · **H-038 the late rule component crosses model families through a difference-fitted map (held-out twins)** · **H-037 the same within Qwen** · **H-036 resistance to a conflicting rule state is a threshold plus translation loss, not opposition (held-out items)** · **H-034 at shallow depth the missing word of a fact passes between families as states, as well as the receiver's own (~0.37 of text); nothing from mid depth** · **H-033 image-only vision models line up with LMs on kinds of spatial relation (0.84 vs floors 0.57–0.62; role binding null)** · **H-028 flags (conventional symbols): image-only 0.08 vs objects 0.34; CLIP 0.21** · **H-027 image-only vision models share object-class geometry with LMs (0.30–0.43 beyond pixel statistics)** · **H-029 with maps that cover arithmetic, the digested operator state crosses Qwen models (stitch 0.50; digested part 0.25)** · **H-031 measured by replacement, it also crosses families (0.11, 60% of within-Qwen; no same-family advantage)** · H-020 the digested operator state doesn't cross with bank/sibling maps (0.06), *a map-coverage artefact within Qwen (H-029); cross-family untested* · **H-024 single-token label rule states cross models (0.85)** · **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit** · **H-025 with same-format maps, the answer state crosses families as well as self** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
+| **confirmed on held-out** | **H-041 retrieved content is the same whatever form or language the fact came in (3 families)** · **H-035 language models use relation kinds mapped from image-only vision models (held-out pairs)** · **H-038 the late rule component crosses model families through a difference-fitted map (held-out twins)** · **H-037 the same within Qwen** · **H-036 resistance to a conflicting rule state is a threshold plus translation loss, not opposition (held-out items)** · **H-034 at shallow depth the missing word of a fact passes between families as states, as well as the receiver's own (~0.37 of text); nothing from mid depth** · **H-033 image-only vision models line up with LMs on kinds of spatial relation (0.84 vs floors 0.57–0.62; role binding null)** · **H-028 flags (conventional symbols): image-only 0.08 vs objects 0.34; CLIP 0.21** · **H-027 image-only vision models share object-class geometry with LMs (0.30–0.43 beyond pixel statistics)** · **H-029 with maps that cover arithmetic, the digested operator state crosses Qwen models (stitch 0.50; digested part 0.25)** · **H-031 measured by replacement, it also crosses families (0.11, 60% of within-Qwen; no same-family advantage)** · H-020 the digested operator state doesn't cross with bank/sibling maps (0.06), *a map-coverage artefact within Qwen (H-029); cross-family untested* · **H-024 single-token label rule states cross models (0.85)** · **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit** · **H-025 with same-format maps, the answer state crosses families as well as self** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
 | **supported** | **H-040 rule footprint predicts ordinary-map transfer (criterion met, fragile)** · H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
 | **alive** | H-002 |
 | **dropped** | H-032 relations with the first scenes: untestable, since pixels did as well as any model · H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
 | **refuted** | **H-039 difference maps carry rules that differ in kind (held-out 0.45 < 0.5; ordinary maps do better here)** · H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
-| **testing now** | H-041 content is the same inside a model whatever form expressed it (M1: met on explore for *retrieved* content; confirm and stored-content test M1b queued) |
-| **proposed** | H-042 style vs answer separable · H-043 narrator grounding · H-044 latent beats words only for graded content |
+| **testing now** | H-042 output language and answer are separable (supported on explore; confirm running) · M1b stored content |
+| **proposed** | H-043 narrator grounding · H-044 latent beats words only for graded content |
 
 Predictions that failed, all logged:
 - the arousal > dominance order (H-021);

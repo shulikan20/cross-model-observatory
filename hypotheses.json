@@ -498,11 +498,11 @@
    "mode": "exploratory",
    "prediction": "prediction set before the M2 run",
    "kill_criterion": "accuracy drops at every dose where style shifts beyond random",
-   "status": "proposed",
+   "status": "supported",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-13T23:59:14",
-   "updated": "2026-12-13T23:59:14"
+   "updated": "2026-12-14T01:35:33"
   },
   {
    "id": "H-043",
@@ -703,6 +703,11 @@
   [
    "H-041",
    "runs/m1-forms-confirm",
+   "evidence"
+  ],
+  [
+   "H-042",
+   "runs/m2-dissociation",
    "evidence"
   ]
  ],
@@ -1234,6 +1239,12 @@
    "confirmed_heldout",
    "Confirm entities: retrieved content on question tokens at 0.9 is form-independent (cross/same 1.01-1.05 in 3 families; German facts work as well as English). Narrow: post-retrieval only; stored content = M1b. FINDINGS 2026-12-14",
    "2026-12-14T01:16:49"
+  ],
+  [
+   "H-042",
+   "supported",
+   "Explore: style (output language) steerable 4-7 nats with answer retention >=0.82 in SmolLM/OLMo (Qwen near miss); content patch switches answer with <=0.44 nat style change in 3/3. Graded: high doses cost content beyond random. FINDINGS 2026-12-14 M2",
+   "2026-12-14T01:35:33"
   ]
  ]
 }

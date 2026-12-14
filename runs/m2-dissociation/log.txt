@@ -20,3 +20,23 @@
 01:13:30 [m2] smollm1.7b content 13/36
 01:15:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
 01:16:01 [m2] smollm1.7b content 19/36
+01:17:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:18:32 [m2] smollm1.7b content 25/36
+01:19:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:20:56 [m2] smollm1.7b content 31/36
+01:21:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:22:55 [m2] smollm1.7b done 879s
+01:23:06 [mem] footprint 2.9 GB (settled 4.5, RAM 16 GB)
+01:25:06 [mem] footprint 8.4 GB (settled 4.5, RAM 16 GB)
+01:25:26 [m2] olmo1b content 1/36
+01:26:59 [m2] olmo1b content 7/36
+01:27:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:28:35 [m2] olmo1b content 13/36
+01:29:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:30:22 [m2] olmo1b content 19/36
+01:31:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:32:08 [m2] olmo1b content 25/36
+01:33:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:33:45 [m2] olmo1b content 31/36
+01:35:05 [m2] olmo1b done 730s
+01:35:05 [m2] done
