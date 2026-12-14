@@ -68,7 +68,8 @@ Can meaning be formed and organised without depending on producing sentences? A 
 | **alive** | H-002 |
 | **dropped** | H-032 relations with the first scenes: untestable, since pixels did as well as any model · H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
 | **refuted** | **H-039 difference maps carry rules that differ in kind (held-out 0.45 < 0.5; ordinary maps do better here)** · H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
-| **testing now** | — |
+| **testing now** | H-041 content is the same inside a model whatever form expressed it (M1: met on explore for *retrieved* content; confirm and stored-content test M1b queued) |
+| **proposed** | H-042 style vs answer separable · H-043 narrator grounding · H-044 latent beats words only for graded content |
 
 Predictions that failed, all logged:
 - the arousal > dominance order (H-021);
