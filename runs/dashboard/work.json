@@ -603,5 +603,27 @@
   "note": "Untestable here: the receivers cannot use graded information even from the original record (only which side is ahead)",
   "updated": "2026-12-14T01:40:00Z",
   "eta_finish": "Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel"
+ },
+ {
+  "step": "A Shared structure that works",
+  "title": "A-gen2: does the numeric larger/smaller code also decide everyday comparisons (mouse vs elephant)?",
+  "why": "Is the rule code about numbers, or a general \"which way the comparison goes\" component?",
+  "state": "done",
+  "machine": "cloud",
+  "pct": 100,
+  "note": "H-047 met (Qwen clearly; SmolLM order-dependent). H-046 on 4 new models: not confirmed (1/4), add/multiply works in 7/7",
+  "updated": "2026-12-14T01:40:00Z",
+  "eta_finish": "Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel"
+ },
+ {
+  "step": "A Shared structure that works",
+  "title": "A-persist: does an injected rule code carry over to the next question in the same text?",
+  "why": "Does an intervention stay local or persist (the brief's persistence question; C3)?",
+  "state": "done",
+  "machine": "cloud",
+  "pct": 100,
+  "note": "Strictly local: no effect on the next question (<= 0.03) in 9 of 9 cells; one written example moves it 0.17-0.89",
+  "updated": "2026-12-14T01:40:00Z",
+  "eta_finish": "Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel"
  }
 ]

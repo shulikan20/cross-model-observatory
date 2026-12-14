@@ -542,13 +542,25 @@
  {
   "id": "H-046",
   "plain": "Inside a model, the internal code for \"which rule applies\" (taken from prompts with a made-up symbol) also switches the same operation when it is asked in plain words, like \"Which number is smaller?\".",
-  "evidence": "Confirmed on held-out number pairs with fixed settings (all 3 rules in SmolLM and OLMo; in Qwen only larger/smaller is specific). Another family's code, mapped across, works too when the map has seen the rule.",
+  "evidence": "Confirmed on new number pairs, but not on 4 new models (only Qwen-3B passes). By rule: the add-vs-multiply code works in plain words in all 7 models tested; larger-vs-smaller wherever the model can compare at all; the plus-5-vs-minus-5 code does not generalise. Another family's code, mapped across, works when the map has seen the rule.",
   "statement": "Within a model, the late (f 0.75) rule-identity code from invented-operator twins switches the same contrast stated in plain language",
   "mode": "confirmatory",
   "status": "confirmed_heldout",
   "prediction": "Held-out (a,b), f 0.75 alpha 2 fixed: nl code E >= 0.3 and >= max(other, rand)+0.2 for >= 2 of maxmin/opswap/pk5 in >= 2 of 3 models",
   "kill": "Criterion not met",
   "family": "",
-  "updated": "2026-12-14T04:21:34"
+  "updated": "2026-12-14T04:49:48"
+ },
+ {
+  "id": "H-047",
+  "plain": "The same internal \"larger vs smaller\" code a model uses for numbers (learned from a made-up symbol) also decides everyday comparisons, like which is smaller, a mouse or an elephant.",
+  "evidence": "Met its test on new object pairs in Qwen and SmolLM, but a check afterwards shows that only in Qwen it works whichever item is named first; in SmolLM it mostly favours the second-named item, and in OLMo it is not specific.",
+  "statement": "The late larger/smaller code from invented-operator number twins switches everyday comparison questions (size, weight, speed, height, duration)",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "prediction": "18 new object pairs, 2-shot, f0.75 a2: code >= 0.3 and >= max(other, rand)+0.2 (>=10 items) in >= 2 of 3 models",
+  "kill": "fewer than 2 models pass",
+  "family": "",
+  "updated": "2026-12-14T04:48:33"
  }
 ]

@@ -158,5 +158,9 @@
  {
   "at": "2026-12-14T04:21:00Z",
   "text": "Confirmed on held-out items (H-046): the internal \"which rule\" code a model forms for a made-up symbol also switches the same operation asked in plain words. Mapped from another model family, it still works when the map has seen that kind of rule. What crosses is rule identity, executed by the receiver itself. M4 (states vs words for graded content) is parked: the models cannot use graded information even from the original record."
+ },
+ {
+  "at": "2026-12-14T05:01:00Z",
+  "text": "The rule-code results, tested harder. (1) On four new models, the plain-language effect was not confirmed (1 of 4): add-vs-multiply works in all 7 models tested, larger-vs-smaller only where a model can compare numbers at all, plus-5-vs-minus-5 not. (2) The larger/smaller code also decides everyday comparisons (mouse vs elephant) on new pairs, cleanly in Qwen only (order-dependent in SmolLM, unspecific in OLMo). (3) The code is strictly local: injected at one question, it leaves the next question untouched, while one written example answer carries over."
  }
 ]
