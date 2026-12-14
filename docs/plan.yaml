@@ -228,10 +228,9 @@
   question: Is choosing which rule applies separable from computing it and from how the answer is expressed?
   could_show: Separate functions with their own loci, or one entangled process
   level: functional, causal
-  status: running (Dyn-4b)
-  result: 'Capture by the adjacent rule (Qwen 96%); Qwen restates the wrong rule, SmolLM states right but computes wrong (H-058
-    dropped: observer test insensitive). Dyn-4 with new symbols uninterpretable; the question uses whatever rule it reads
-    via attention at 50-75%.'
+  status: done (H-059 alive, one model; H-061 refuted)
+  result: 'Capture by the adjacent rule (Qwen 96%). In Qwen it is undone by attention at 50-62% or MLP at 75-87% (select then
+    compute). Adjacency is not the general cause: across 7 models capture is small and model-specific (H-061 refuted).'
 - order: 15.2
   block: 'R. Refinement (D-036): strengthen'
   experiment: Rule code, wording vs computation, with paraphrases every family follows
@@ -247,7 +246,9 @@
   question: Does a model contain information about its own processing that it reports or uses?
   could_show: Observer-only (decodable, unused), interpreter (reported), self-monitor (causally used), or none
   level: internal, functional, causal
-  status: running (SM-1 on the Mac)
+  status: done (no report or use beyond inputs)
+  result: Probe no better than input features; Yes/No reports endorse captured answers; re-check repeats; restating the rule
+    lets monitors (Qwen) detect errors above chance.
 - order: 15.4
   block: 'R. Refinement (D-036): internal communication'
   experiment: Latent vs text vs structured channel, same content, same receiver, by content type
@@ -263,7 +264,7 @@
   question: Which stage depends on the language of input or output?
   could_show: Where language dependence sits functionally, not just geometrically
   level: causal
-  status: planned
+  status: running (LS-1 on the Mac)
 - order: 15.6
   block: 'R. Refinement (D-036): strengthen'
   experiment: Vision → language relation transfer with role binding (location-blind readout)

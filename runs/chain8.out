@@ -1,2 +1,5 @@
 12:22:38 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 148/338 [00:00<00:00, 1469.01it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2245.01it/s]
+12:24:38 [mem] footprint 3.1 GB (settled None, RAM 16 GB)
+12:24:41 [com] donor qwen1.5b (123s)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3193.29it/s]

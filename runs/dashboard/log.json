@@ -194,5 +194,9 @@
  {
   "at": "2026-12-14T11:31:00Z",
   "text": "The rule code follows what is computed, even when the wording names the opposite concept (\"whichever is not smaller\" behaves like max): confirmed on held-out items and on Qwen-3B (H-060). Together with yesterday's result that reordered formulas get different codes, the code looks like the operation as the model interprets it. The first attempt to localise \"symbol capture\" was uninterpretable (new symbols weakened rule following); a rerun with the original symbols is queued."
+ },
+ {
+  "at": "2026-12-14T12:26:00Z",
+  "text": "Rule selection, second look. In Qwen-1.5B, the wrong-rule answer is undone by writing clean activations into one attention band at 50-62% depth, or into MLP outputs two bands later: select, then compute. But the idea that a model picks whichever rule sits next to the question did not hold across 7 models (H-061 refuted): only Qwen-1.5B shows it strongly. New: a test of which processing stage depends on language (English vs German facts, questions and answer frames)."
  }
 ]

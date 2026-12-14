@@ -701,11 +701,11 @@
   "evidence": "",
   "statement": "Symbol capture (a question answered with the adjacent other rule) arises where the question reads in its rule through attention, in one mid-to-late band: patching that band's attention outputs from a T-only context restores T.",
   "mode": "exploratory",
-  "status": "proposed",
+  "status": "alive",
   "prediction": "one attention band in 37.5-75% depth raises T share by >= 0.40 over captured (controls < 0.15) and gives >= 50% of the all-layer gain, in Qwen-1.5B and SmolLM-1.7B (application)",
   "kill": "no single attention band reaches 0.40 in either model",
   "family": "",
-  "updated": "2026-12-14T10:05:48"
+  "updated": "2026-12-14T12:22:55"
  },
  {
   "id": "H-060",
@@ -718,5 +718,29 @@
   "kill": "ratio <= 0 or cosine < 0 in >= 2/3 eligible models",
   "family": "",
   "updated": "2026-12-14T11:31:41"
+ },
+ {
+  "id": "H-061",
+  "plain": "",
+  "evidence": "",
+  "statement": "Symbol capture is an adjacency effect: a question about symbol T is captured by the rule stated right before it; it disappears when T's rule is adjacent and falls with inserted neutral sentences.",
+  "mode": "confirmatory",
+  "status": "refuted",
+  "prediction": "in >= 75% of capture cells (eligible model x rule pair, test split, 7 models, 4 rule pairs incl. a held-out pair): capture with T adjacent <= baseline + 0.1 AND capture after 2 neutral sentences < adjacent capture - 0.15; capture cells in >= 3 models",
+  "kill": "capture persists with T adjacent in >= 50% of capture cells",
+  "family": "",
+  "updated": "2026-12-14T12:24:05"
+ },
+ {
+  "id": "H-062",
+  "plain": "",
+  "evidence": "",
+  "statement": "Retrieved content at the answer position is free of the input's language (facts, question); the output language is a separate component of that state.",
+  "mode": "investigative",
+  "status": "proposed",
+  "prediction": "P1: at the layer of max same-language content transfer, cross-fact-language and cross-question-language transfer >= 0.8x same; P2 (exploratory): some layer moves content without moving output language (shift <= 0.2)",
+  "kill": "cross-language transfer < 0.5x same-language at every layer where same >= 0.5",
+  "family": "",
+  "updated": "2026-12-14T12:24:05"
  }
 ]

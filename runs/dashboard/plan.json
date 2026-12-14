@@ -216,7 +216,8 @@
   "question": "Is choosing which rule applies separable from computing it and from how the answer is expressed?",
   "could_show": "Separate functions with their own loci, or one entangled process",
   "level": "functional, causal",
-  "status": "running (Dyn-2 v2)"
+  "status": "done (H-059 alive, one model; H-061 refuted)",
+  "result": "Capture by the adjacent rule (Qwen 96%). In Qwen it is undone by attention at 50-62% or MLP at 75-87% (select then compute). Adjacency is not the general cause: across 7 models capture is small and model-specific (H-061 refuted)."
  },
  {
   "order": 15.2,
@@ -225,7 +226,8 @@
   "question": "Is the rule code shared across different wordings of the same computation, in several families?",
   "could_show": "Whether H-051 (wording, Qwen only) generalises or the code is computation in other families",
   "level": "causal",
-  "status": "next"
+  "status": "done (H-057, H-060 confirmed on held-out)",
+  "result": "Synonym wordings share one code (7 models, 4 families); through negation the code follows the computation (3 eligible models). Reading: the operation as interpreted."
  },
  {
   "order": 15.3,
@@ -234,7 +236,8 @@
   "question": "Does a model contain information about its own processing that it reports or uses?",
   "could_show": "Observer-only (decodable, unused), interpreter (reported), self-monitor (causally used), or none",
   "level": "internal, functional, causal",
-  "status": "planned"
+  "status": "done (no report or use beyond inputs)",
+  "result": "Probe no better than input features; Yes/No reports endorse captured answers; re-check repeats; restating the rule lets monitors (Qwen) detect errors above chance."
  },
  {
   "order": 15.4,
@@ -243,7 +246,8 @@
   "question": "For which kinds of information, if any, does a mapped latent channel beat text?",
   "could_show": "Content-type-specific advantages, or text dominance throughout",
   "level": "functional",
-  "status": "planned"
+  "status": "running (COM-1)",
+  "result": "Smoke: attributes decodable from the noun state (material 0.86 at mid depth) but a receiver does not use a transplanted state; full run queued."
  },
  {
   "order": 15.5,
@@ -252,7 +256,7 @@
   "question": "Which stage depends on the language of input or output?",
   "could_show": "Where language dependence sits functionally, not just geometrically",
   "level": "causal",
-  "status": "planned"
+  "status": "running (LS-1 on the Mac)"
  },
  {
   "order": 15.6,

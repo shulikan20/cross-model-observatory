@@ -1,270 +1,247 @@
 - at: '2026-12-12T14:50:00Z'
-  text: Structure pre-registration and H-012..H-016 on the board. Rule-localisation experiment built;
-    smoke test fixed three measurement problems.
+  text: Structure pre-registration and H-012..H-016 on the board. Rule-localisation experiment built; smoke test fixed three
+    measurement problems.
 - at: '2026-12-12T15:25:00Z'
-  text: 'qwen1.5b rule map: classification rules stay on the label words until ~75% depth, then the answer
-    reads them directly; the operator is half re-encoded on later tokens (H-017).'
+  text: 'qwen1.5b rule map: classification rules stay on the label words until ~75% depth, then the answer reads them directly;
+    the operator is half re-encoded on later tokens (H-017).'
 - at: '2026-12-12T15:45:00Z'
-  text: 'Within-model transplant: operator 0.9 of the full effect; classify failed at first because multi-token
-    labels carry the rule on their first sub-token - added single-token labels (now ~1.0).'
+  text: 'Within-model transplant: operator 0.9 of the full effect; classify failed at first because multi-token labels carry
+    the rule on their first sub-token - added single-token labels (now ~1.0).'
 - at: '2026-12-12T16:20:00Z'
   text: Core models downloaded to the Mac. M1-X 9/12 pairs done on the cloud.
 - at: '2026-12-12T16:45:00Z'
-  text: 'M1-X done. On facts the recipient does not know at all, a deep donor state lifts recall from
-    8% to 30%: the donor delivers knowledge (H-007 confirmed on held-out). The recipient''s own deep state
-    matches or beats transfer where transfer beat self-swap: a layer effect (H-008 supported). R1 started.'
+  text: 'M1-X done. On facts the recipient does not know at all, a deep donor state lifts recall from 8% to 30%: the donor
+    delivers knowledge (H-007 confirmed on held-out). The recipient''s own deep state matches or beats transfer where transfer
+    beat self-swap: a layer effect (H-008 supported). R1 started.'
 - at: '2026-12-12T17:05:00Z'
-  text: 'Rule screen on 4 models: all follow invented classification rules; the made-up operator mainly
-    in Qwen. Formation experiment (step 4) built: smoke test suggests models attach a rule''s property
-    to a nearby entity even when the rule does not apply to it.'
+  text: 'Rule screen on 4 models: all follow invented classification rules; the made-up operator mainly in Qwen. Formation
+    experiment (step 4) built: smoke test suggests models attach a rule''s property to a nearby entity even when the rule
+    does not apply to it.'
 - at: '2026-12-12T17:30:00Z'
-  text: 'R1 done: recall uses ~128 high-variance directions, and inside them the two models line up well
-    (H-011 supported). Phase 1 closed; REPORT.md rewritten. Formation running on the cloud; rule localisation
-    on model 2 of 5 on the Mac.'
+  text: 'R1 done: recall uses ~128 high-variance directions, and inside them the two models line up well (H-011 supported).
+    Phase 1 closed; REPORT.md rewritten. Formation running on the cloud; rule localisation on model 2 of 5 on the Mac.'
 - at: '2026-12-12T18:20:00Z'
-  text: 'Formation (6 models): a rule''s property gets attached to an entity mostly by association, even
-    when the rule does not apply (76-86% of the effect); larger Qwen models apply the rule more (0.64
-    -> 1.14 -> 1.84). Planned cross-model measure failed its random-init control (diagnosed: it tracked
-    the text); a stricter post-hoc version separates trained from random. H-018 pre-registered and running
-    on held-out worlds.'
+  text: 'Formation (6 models): a rule''s property gets attached to an entity mostly by association, even when the rule does
+    not apply (76-86% of the effect); larger Qwen models apply the rule more (0.64 -> 1.14 -> 1.84). Planned cross-model measure
+    failed its random-init control (diagnosed: it tracked the text); a stricter post-hoc version separates trained from random.
+    H-018 pre-registered and running on held-out worlds.'
 - at: '2026-12-12T19:20:00Z'
-  text: 'H-018 confirmed on held-out: on 10 unseen worlds, association still carries ~80-89% of the effect
-    in all 5 models, and rule application grows with Qwen size (0.71 -> 1.14 -> 1.59). Structure maps
-    started on the cloud.'
+  text: 'H-018 confirmed on held-out: on 10 unseen worlds, association still carries ~80-89% of the effect in all 5 models,
+    and rule application grows with Qwen size (0.71 -> 1.14 -> 1.59). Structure maps started on the cloud.'
 - at: '2026-12-12T20:00:00Z'
-  text: Structure maps scored (10 models). Layers that look alike across models tend to transfer well,
-    but the most similar pair is never the most useful one. The phase-1 deep-to-shallow offset is functional,
-    not geometric (H-013 confirmed on held-out). Strong translation band in mid layers and late sense
-    separation; models agree more on nature than convention concepts (+0.07, exploratory).
+  text: Structure maps scored (10 models). Layers that look alike across models tend to transfer well, but the most similar
+    pair is never the most useful one. The phase-1 deep-to-shallow offset is functional, not geometric (H-013 confirmed on
+    held-out). Strong translation band in mid layers and late sense separation; models agree more on nature than convention
+    concepts (+0.07, exploratory).
 - at: '2026-12-13T00:45:00Z'
-  text: 'Overnight: the cloud worker died after the snapshot extraction; restarted. H-019 confirmed on
-    held-out: Pythia grows alike to Qwen/SmolLM/OLMo during training (0.33 -> 0.90). Rules on 5 models:
-    label identity transplants across models; the digested rule state does not (H-020).'
+  text: 'Overnight: the cloud worker died after the snapshot extraction; restarted. H-019 confirmed on held-out: Pythia grows
+    alike to Qwen/SmolLM/OLMo during training (0.33 -> 0.90). Rules on 5 models: label identity transplants across models;
+    the digested rule state does not (H-020).'
 - at: '2026-12-13T01:50:00Z'
-  text: 'H-019 replicated on OLMo checkpoints. H-021 confirmed: all models carry how pleasant a word is,
-    but share far more word geometry with each other than the human affect ratings explain. Integration
-    step 1 (text channel): what changes model B is what model A''s message says, not which model sent
-    it (H-022, held-out test running).'
+  text: 'H-019 replicated on OLMo checkpoints. H-021 confirmed: all models carry how pleasant a word is, but share far more
+    word geometry with each other than the human affect ratings explain. Integration step 1 (text channel): what changes model
+    B is what model A''s message says, not which model sent it (H-022, held-out test running).'
 - at: '2026-12-13T03:06:00Z'
-  text: 'H-020 supported: even with maps fitted on sibling operator rules, the model''s digested rule
-    state does not cross to other models (<=0.08 vs 0.36-0.56 within). Integration through a latent channel:
-    unlike text, the source matters - a model''s own late state moves it 0.46 of the way, another model''s
-    mapped state only ~0.12 (same family or not). H-023 pre-registered, held-out test running.'
+  text: 'H-020 supported: even with maps fitted on sibling operator rules, the model''s digested rule state does not cross
+    to other models (<=0.08 vs 0.36-0.56 within). Integration through a latent channel: unlike text, the source matters -
+    a model''s own late state moves it 0.46 of the way, another model''s mapped state only ~0.12 (same family or not). H-023
+    pre-registered, held-out test running.'
 - at: '2026-12-13T05:05:00Z'
-  text: 'Found and fixed a caching bug (an old model''s output matrix could be reused by the next model);
-    audited all past runs - none affected. H-023 confirmed with generic maps (another model''s state ~0.10
-    vs own 0.40), but the diagnosis reversed the reading: maps fitted on same-format prompts carry the
-    answer across model families as well as the model''s own state (H-025 confirmed on held-out, 0.41
-    vs 0.40). Rule-transplant test run on the Mac, 4 of 5.'
+  text: 'Found and fixed a caching bug (an old model''s output matrix could be reused by the next model); audited all past
+    runs - none affected. H-023 confirmed with generic maps (another model''s state ~0.10 vs own 0.40), but the diagnosis
+    reversed the reading: maps fitted on same-format prompts carry the answer across model families as well as the model''s
+    own state (H-025 confirmed on held-out, 0.41 vs 0.40). Rule-transplant test run on the Mac, 4 of 5.'
 - at: '2026-12-13T05:35:00Z'
-  text: 'Rule transplants confirmed on held-out items: label identity crosses models (0.85, H-024); the
-    digested rule does not (0.06, H-020). H-016 (nature > convention agreement) dropped by its rule: direction
-    held on new words (+0.04) but the interval touched zero. Early-training dip: internal layers scramble
-    the inherited structure at step ~64 while word embeddings are untouched (Pythia + OLMo); the idea
-    that convergence is built on a near-random embedding held in Pythia but failed in OLMo (H-026 refuted).'
+  text: 'Rule transplants confirmed on held-out items: label identity crosses models (0.85, H-024); the digested rule does
+    not (0.06, H-020). H-016 (nature > convention agreement) dropped by its rule: direction held on new words (+0.04) but
+    the interval touched zero. Early-training dip: internal layers scramble the inherited structure at step ~64 while word
+    embeddings are untouched (Pythia + OLMo); the idea that convergence is built on a near-random embedding held in Pythia
+    but failed in OLMo (H-026 refuted).'
 - at: '2026-12-13T06:05:00Z'
-  text: 'Vision started (G1): vision models trained on images only (DINOv2, supervised ViT) arrange 40
-    held-out object classes like the five language models do (0.30-0.43 after removing raw image statistics;
-    random language model ~0) - H-027 confirmed. CLIP (saw text) slightly higher. Model stitching within
-    Qwen running.'
+  text: 'Vision started (G1): vision models trained on images only (DINOv2, supervised ViT) arrange 40 held-out object classes
+    like the five language models do (0.30-0.43 after removing raw image statistics; random language model ~0) - H-027 confirmed.
+    CLIP (saw text) slightly higher. Model stitching within Qwen running.'
 - at: '2026-12-13T06:36:00Z'
-  text: 'Vision G2: for country flags (a human convention), image-only vision models barely arrange them
-    like language models arrange the country names (0.08, vs 0.34 for everyday objects); CLIP, trained
-    with text, 0.21 - H-028 confirmed on 114 held-out countries. Qwen model stitching on recipient 2 of
-    3.'
+  text: 'Vision G2: for country flags (a human convention), image-only vision models barely arrange them like language models
+    arrange the country names (0.08, vs 0.34 for everyday objects); CLIP, trained with text, 0.21 - H-028 confirmed on 114
+    held-out countries. Qwen model stitching on recipient 2 of 3.'
 - at: '2026-12-13T07:30:00Z'
-  text: 'Stitching (paste one model''s states into another): label rules carry over at shallow depth (0.79)
-    but not late; arithmetic-operator rules never, even shallow. My pre-registered depth control therefore
-    failed, so I can''t yet say the digested rule is model-specific. Suspect the linear map (fit without
-    any arithmetic text); a follow-up with fidelity checks is running.'
+  text: 'Stitching (paste one model''s states into another): label rules carry over at shallow depth (0.79) but not late;
+    arithmetic-operator rules never, even shallow. My pre-registered depth control therefore failed, so I can''t yet say the
+    digested rule is model-specific. Suspect the linear map (fit without any arithmetic text); a follow-up with fidelity checks
+    is running.'
 - at: '2026-12-13T08:21:00Z'
-  text: 'Stitching diagnosis: the cross-model map was much less accurate on arithmetic prompts (0.67)
-    than on label prompts (0.98). Adding a few arithmetic texts raised it to 0.86 and the first partial
-    transfer of the worked-out operator appeared (0.21), but whole-prompt stitching still fails. Running
-    a stronger fix (300 arithmetic texts).'
+  text: 'Stitching diagnosis: the cross-model map was much less accurate on arithmetic prompts (0.67) than on label prompts
+    (0.98). Adding a few arithmetic texts raised it to 0.86 and the first partial transfer of the worked-out operator appeared
+    (0.21), but whole-prompt stitching still fails. Running a stronger fix (300 arithmetic texts).'
 - at: '2026-12-13T09:16:00Z'
-  text: 'Reversal: with a translation map that had seen arithmetic text (accuracy 0.95), one Qwen model''s
-    states for a made-up operator rule DO work when pasted into another Qwen model (0.50-0.55, was 0.02).
-    My earlier ''the digested rule stays model-specific'' was a measurement artefact. Pre-registered as
-    H-029; held-out test running.'
+  text: 'Reversal: with a translation map that had seen arithmetic text (accuracy 0.95), one Qwen model''s states for a made-up
+    operator rule DO work when pasted into another Qwen model (0.50-0.55, was 0.02). My earlier ''the digested rule stays
+    model-specific'' was a measurement artefact. Pre-registered as H-029; held-out test running.'
 - at: '2026-12-13T10:45:00Z'
-  text: 'H-029 confirmed on held-out prompts: one Qwen model''s mid-depth states for a made-up arithmetic
-    rule work inside another Qwen model (0.50), including the part already ''digested'' (0.25, half of
-    within-model). Late (75%) states don''t transfer for any rule type. Next: does it hold across model
-    families?'
+  text: 'H-029 confirmed on held-out prompts: one Qwen model''s mid-depth states for a made-up arithmetic rule work inside
+    another Qwen model (0.50), including the part already ''digested'' (0.25, half of within-model). Late (75%) states don''t
+    transfer for any rule type. Next: does it hold across model families?'
 - at: '2026-12-13T11:57:00Z'
-  text: 'H-030 (does the arithmetic-rule state cross model families?) is inconclusive: the transplant
-    method failed its own check (it didn''t reproduce the within-Qwen transfer). Suspect a tokenisation
-    detail - Qwen''s bare-space token before digits, which that method never patches. Quick diagnosis
-    run going.'
+  text: 'H-030 (does the arithmetic-rule state cross model families?) is inconclusive: the transplant method failed its own
+    check (it didn''t reproduce the within-Qwen transfer). Suspect a tokenisation detail - Qwen''s bare-space token before
+    digits, which that method never patches. Quick diagnosis run going.'
 - at: '2026-12-13T12:40:00Z'
-  text: 'Diagnosis: the cross-model rule signal is there, but the recipient resists it. Replacing its
-    states transfers the rule (0.26); adding the same signal on top of its own reading barely does (0.06).
-    Earlier ''doesn''t cross'' transplant results measured override, not carried information. Re-running
-    the family test (H-031) with replacement.'
+  text: 'Diagnosis: the cross-model rule signal is there, but the recipient resists it. Replacing its states transfers the
+    rule (0.26); adding the same signal on top of its own reading barely does (0.06). Earlier ''doesn''t cross'' transplant
+    results measured override, not carried information. Re-running the family test (H-031) with replacement.'
 - at: '2026-12-13T13:58:00Z'
-  text: 'H-031 (val): the processed arithmetic rule crosses into other model families at 0.12 vs 0.17
-    within Qwen, with no consistent same-family advantage - inconclusive by my pre-set thresholds, so
-    a held-out test is running. Resistance test: the translated signal is both too small (0.58x) and mostly
-    misaligned (cos 0.31) with the recipient''s own coding; amplified 4x it matches the recipient''s own
-    signal (control still pending).'
+  text: 'H-031 (val): the processed arithmetic rule crosses into other model families at 0.12 vs 0.17 within Qwen, with no
+    consistent same-family advantage - inconclusive by my pre-set thresholds, so a held-out test is running. Resistance test:
+    the translated signal is both too small (0.58x) and mostly misaligned (cos 0.31) with the recipient''s own coding; amplified
+    4x it matches the recipient''s own signal (control still pending).'
 - at: '2026-12-13T14:52:00Z'
-  text: 'H-031 confirmed on held-out prompts: a model''s processed arithmetic rule transfers into models
-    of OTHER families at about 60% of the within-family level, with no same-family advantage - when the
-    foreign states replace the recipient''s own. Competition experiment running.'
+  text: 'H-031 confirmed on held-out prompts: a model''s processed arithmetic rule transfers into models of OTHER families
+    at about 60% of the within-family level, with no same-family advantage - when the foreign states replace the recipient''s
+    own. Competition experiment running.'
 - at: '2026-12-13T15:20:00Z'
-  text: 'Late-depth question answered (validation): near the output, where the model forms the answer,
-    the arithmetic-rule state does NOT transfer between Qwen models (0.04) even with an accurate map (0.95)
-    - while mid-depth transfers (0.66). Shared while the rule sits on the rule''s own words; model-specific
-    once it is turned into an answer. Competition experiment still running (split across cloud and Mac).'
+  text: 'Late-depth question answered (validation): near the output, where the model forms the answer, the arithmetic-rule
+    state does NOT transfer between Qwen models (0.04) even with an accurate map (0.95) - while mid-depth transfers (0.66).
+    Shared while the rule sits on the rule''s own words; model-specific once it is turned into an answer. Competition experiment
+    still running (split across cloud and Mac).'
 - at: '2026-12-13T17:03:00Z'
-  text: 'Big-picture plan added to the dashboard. Cross-modal relations (G3): trained vision encoders
-    did no better than raw pixels on any measure, so these scenes can''t test learned relational structure;
-    the hypothesis is dropped pending a redesign. Integration (C1): when two models each hold half the
-    facts, a plain text relay works about as well as one model reading everything; a structured record
-    carries much less. Latent channel (C2) running: first results show shallow internal states pass the
-    missing fact across model families about 40% as well as text; deeper ones don''t.'
+  text: 'Big-picture plan added to the dashboard. Cross-modal relations (G3): trained vision encoders did no better than raw
+    pixels on any measure, so these scenes can''t test learned relational structure; the hypothesis is dropped pending a redesign.
+    Integration (C1): when two models each hold half the facts, a plain text relay works about as well as one model reading
+    everything; a structured record carries much less. Latent channel (C2) running: first results show shallow internal states
+    pass the missing fact across model families about 40% as well as text; deeper ones don''t.'
 - at: '2026-12-13T17:55:00Z'
-  text: 'Competition (Block B) wrapped up for now: a model''s resistance to a conflicting rule looks like
-    a switching threshold, not pushback. Its own conflicting direction, at the same size, flips it just
-    as well; foreign states are a weaker, partly misaligned version. Relations across modalities, redesigned
-    (G3b): once pixel layout no longer reveals the relation, vision models trained only on images still
-    line up with language models on the kind of spatial relation (0.86 vs 0.54-0.65 for pixels and random
-    networks) on the explore pairs; held-out confirm pairs are running now. Latent channel (C2): 3 of
-    4 recipients done.'
+  text: 'Competition (Block B) wrapped up for now: a model''s resistance to a conflicting rule looks like a switching threshold,
+    not pushback. Its own conflicting direction, at the same size, flips it just as well; foreign states are a weaker, partly
+    misaligned version. Relations across modalities, redesigned (G3b): once pixel layout no longer reveals the relation, vision
+    models trained only on images still line up with language models on the kind of spatial relation (0.86 vs 0.54-0.65 for
+    pixels and random networks) on the explore pairs; held-out confirm pairs are running now. Latent channel (C2): 3 of 4
+    recipients done.'
 - at: '2026-12-13T18:45:00Z'
-  text: 'Relations across modalities confirmed on held-out object pairs (H-033): vision models trained
-    only on images line up with language models on the kind of spatial relation (84% vs 57-62% for pixels
-    and random networks). Latent channel (C2) finished on validation: at shallow depth, any model''s mapped
-    states hand over the missing word as well as the receiver''s own states, but only ~40% as well as
-    text, and not at all from mid depth; held-out test running. New: G4 asks whether a language model
-    actually uses vision-mapped relations to choose its words (running on the Mac); a diagnosis of why
-    late-depth states never cross models is queued.'
+  text: 'Relations across modalities confirmed on held-out object pairs (H-033): vision models trained only on images line
+    up with language models on the kind of spatial relation (84% vs 57-62% for pixels and random networks). Latent channel
+    (C2) finished on validation: at shallow depth, any model''s mapped states hand over the missing word as well as the receiver''s
+    own states, but only ~40% as well as text, and not at all from mid depth; held-out test running. New: G4 asks whether
+    a language model actually uses vision-mapped relations to choose its words (running on the Mac); a diagnosis of why late-depth
+    states never cross models is queued.'
 - at: '2026-12-13T19:56:00Z'
-  text: 'Two held-out confirmations. (1) Latent channel (H-034): at shallow depth, a model of another
-    family can hand over the missing word of a fact as internal states about as well as the receiver''s
-    own states, ~37% as well as text; nothing works from mid depth (with one caveat for Qwen-3B). (2)
-    Competition (H-036): a model never pushes back against a conflicting rule state; it switches once
-    the signal is strong enough, and foreign signals are just weaker per unit size. G4 (do language models
-    use vision-mapped relations?) was restarted after I fixed a memory leak in my scoring code that had
-    slowed the Mac; it now runs with flat memory.'
+  text: 'Two held-out confirmations. (1) Latent channel (H-034): at shallow depth, a model of another family can hand over
+    the missing word of a fact as internal states about as well as the receiver''s own states, ~37% as well as text; nothing
+    works from mid depth (with one caveat for Qwen-3B). (2) Competition (H-036): a model never pushes back against a conflicting
+    rule state; it switches once the signal is strong enough, and foreign signals are just weaker per unit size. G4 (do language
+    models use vision-mapped relations?) was restarted after I fixed a memory leak in my scoring code that had slowed the
+    Mac; it now runs with flat memory.'
 - at: '2026-12-13T21:27:00Z'
-  text: 'Surprise in Block A (H-037, confirmed on held-out twins): the late, answer-forming state of a
-    rule is not private to one model. Its rule part (''add vs subtract the constant'') is small and stereotyped,
-    and a map trained on rule differences carries it between Qwen models (0.84 of a full switch, random
-    0.14). The general-purpose map we used before misses it (0.10), which is why earlier late-depth transfers
-    failed. G4 explore: vectors from image-only vision models, mapped into a language model, steer its
-    choice of words toward the depicted relation (0.81 vs 0.52-0.65 for floors); the held-out confirm
-    run is going.'
+  text: 'Surprise in Block A (H-037, confirmed on held-out twins): the late, answer-forming state of a rule is not private
+    to one model. Its rule part (''add vs subtract the constant'') is small and stereotyped, and a map trained on rule differences
+    carries it between Qwen models (0.84 of a full switch, random 0.14). The general-purpose map we used before misses it
+    (0.10), which is why earlier late-depth transfers failed. G4 explore: vectors from image-only vision models, mapped into
+    a language model, steer its choice of words toward the depicted relation (0.81 vs 0.52-0.65 for floors); the held-out
+    confirm run is going.'
 - at: '2026-12-13T22:25:00Z'
-  text: 'The late rule component also crosses model families on validation: Qwen, SmolLM and OLMo all
-    pass it to each other (0.99 of a full switch vs 0.12 for a random direction), with no family advantage.
-    Held-out test running. Every run now logs its memory use and flags growth early (no automatic stopping).
-    G4 confirm: 3 of 4 language models done.'
+  text: 'The late rule component also crosses model families on validation: Qwen, SmolLM and OLMo all pass it to each other
+    (0.99 of a full switch vs 0.12 for a random direction), with no family advantage. Held-out test running. Every run now
+    logs its memory use and flags growth early (no automatic stopping). G4 confirm: 3 of 4 language models done.'
 - at: '2026-12-13T23:10:00Z'
-  text: 'Three results tonight. (1) The late rule component crosses model families on held-out twins too
-    (H-038): Qwen, SmolLM and OLMo pass ''add vs subtract'' to each other at 0.86 of a full switch vs
-    0.13 for random directions. (2) At mid depth, ordinary maps already carry the rule as well as difference-trained
-    ones, so the special treatment is only needed late, once the rule is compressed onto the question
-    tokens. (3) G4 confirmed on held-out pairs (H-035): image-only vision vectors steer four language
-    models'' choice of relation words (0.81 vs 0.51-0.62 for floors). Which object is on top doesn''t
+  text: 'Three results tonight. (1) The late rule component crosses model families on held-out twins too (H-038): Qwen, SmolLM
+    and OLMo pass ''add vs subtract'' to each other at 0.86 of a full switch vs 0.13 for random directions. (2) At mid depth,
+    ordinary maps already carry the rule as well as difference-trained ones, so the special treatment is only needed late,
+    once the rule is compressed onto the question tokens. (3) G4 confirmed on held-out pairs (H-035): image-only vision vectors
+    steer four language models'' choice of relation words (0.81 vs 0.51-0.62 for floors). Which object is on top doesn''t
     transfer.'
 - at: '2026-12-13T23:40:00Z'
-  text: 'H-039 refuted on held-out twins. Rules that differ in kind (add vs multiply) do cross between
-    models late, but through ordinary maps (0.70). The difference-trained map that was needed for ''+k
-    vs -k'' reached only 0.45, below my 0.5 threshold. Reading: which map works depends on how big the
-    rule''s footprint in the state is. Also: vision models do not encode which object is on top in their
-    pooled vectors at all, which explains why that never transferred.'
+  text: 'H-039 refuted on held-out twins. Rules that differ in kind (add vs multiply) do cross between models late, but through
+    ordinary maps (0.70). The difference-trained map that was needed for ''+k vs -k'' reached only 0.45, below my 0.5 threshold.
+    Reading: which map works depends on how big the rule''s footprint in the state is. Also: vision models do not encode which
+    object is on top in their pooled vectors at all, which explains why that never transferred.'
 - at: '2026-12-14T00:25:00Z'
-  text: 'New research direction added: Block M, meaning-first organisation (doer/narrator as a hypothesis
-    about separable functions, not an architecture to build). What the lab already shows: meaning-like
-    structure can form without language (vision models'' relation kinds steer LMs), but for discrete facts
-    every comparison so far favoured language over latent messages, and the communication loss we saw
-    was the sender leaving things out. First experiments: M1 meaning vs form (running), M2 separating
-    style from reasoning, M3 narrator grounding. Existing priorities unchanged; H-040 (rule footprint)
-    running.'
+  text: 'New research direction added: Block M, meaning-first organisation (doer/narrator as a hypothesis about separable
+    functions, not an architecture to build). What the lab already shows: meaning-like structure can form without language
+    (vision models'' relation kinds steer LMs), but for discrete facts every comparison so far favoured language over latent
+    messages, and the communication loss we saw was the sender leaving things out. First experiments: M1 meaning vs form (running),
+    M2 separating style from reasoning, M3 narrator grounding. Existing priorities unchanged; H-040 (rule footprint) running.'
 - at: '2026-12-14T01:40:00Z'
-  text: 'Block M first results. (1) Once a model has pulled out a fact to answer, its internal state is
-    the same whatever form the fact came in (sentence, list, JSON, German, story), confirmed on held-out
-    entities in three model families. Whether the stored fact itself is form-independent is the next test.
-    (2) A model''s output language can be pushed toward German while its answer stays, and its answer
-    swapped while its language stays: language and content are separable over a range of strengths (2
-    of 3 models; confirm running). Block A: the rule-footprint idea (H-040) met its threshold but is fragile;
+  text: 'Block M first results. (1) Once a model has pulled out a fact to answer, its internal state is the same whatever
+    form the fact came in (sentence, list, JSON, German, story), confirmed on held-out entities in three model families. Whether
+    the stored fact itself is form-independent is the next test. (2) A model''s output language can be pushed toward German
+    while its answer stays, and its answer swapped while its language stays: language and content are separable over a range
+    of strengths (2 of 3 models; confirm running). Block A: the rule-footprint idea (H-040) met its threshold but is fragile;
     a map carries only the kinds of rule contrast it was trained on.'
 - at: '2026-12-14T03:00:00Z'
-  text: 'Block M: (1) M3, the narrator: a second model reading the doer''s internal state or its text predicts
-    the doer''s arithmetic errors no better than the doer''s own answer probability (0.91 / 0.89 vs 0.95);
-    H-043 refuted on this task. Most of what readers pick up is item difficulty; a difficulty-matched
-    check (M3b) is running. (2) M2 confirmed on held-out entities. (3) Stored facts: once size-matched,
-    sentence, list, JSON and story store the fact in the same direction, German in a different one; held-out
-    test running (H-045). Block A: testing whether the rules no map carried fail for lack of map coverage.'
+  text: 'Block M: (1) M3, the narrator: a second model reading the doer''s internal state or its text predicts the doer''s
+    arithmetic errors no better than the doer''s own answer probability (0.91 / 0.89 vs 0.95); H-043 refuted on this task.
+    Most of what readers pick up is item difficulty; a difficulty-matched check (M3b) is running. (2) M2 confirmed on held-out
+    entities. (3) Stored facts: once size-matched, sentence, list, JSON and story store the fact in the same direction, German
+    in a different one; held-out test running (H-045). Block A: testing whether the rules no map carried fail for lack of
+    map coverage.'
 - at: '2026-12-14T03:19:00Z'
-  text: 'Block A: what crosses between model families at late depth is a compact rule-identity code. A map that
-    has seen the rule type carries every rule tested, but the receiver''s own fixed rule vector works just as
-    well; now testing whether that code works when the rule is written differently or in plain words (A-gen).
-    Block M: the narrator stays redundant even with difficulty held fixed (M3b). Stored facts: H-045 met its
-    criterion but the "language" reading failed; a German sentence about Berlin steers like an English one,
-    one about Rom does not, so storage depends on the token and its position. M5: BERT and RoBERTa line
-    up with vision on relation kinds like causal LMs.'
+  text: 'Block A: what crosses between model families at late depth is a compact rule-identity code. A map that has seen the
+    rule type carries every rule tested, but the receiver''s own fixed rule vector works just as well; now testing whether
+    that code works when the rule is written differently or in plain words (A-gen). Block M: the narrator stays redundant
+    even with difficulty held fixed (M3b). Stored facts: H-045 met its criterion but the "language" reading failed; a German
+    sentence about Berlin steers like an English one, one about Rom does not, so storage depends on the token and its position.
+    M5: BERT and RoBERTa line up with vision on relation kinds like causal LMs.'
 - at: '2026-12-14T03:45:00Z'
-  text: 'Surprise in Block A: the internal "which rule" code that a model forms for a made-up symbol also
-    works on ordinary questions. Added to "Which number is smaller, 7 or 3?", the larger/smaller code makes
-    the model answer the larger number; the add/multiply code turns "7 times 3" into 10. Another rule''s code
-    or a random push of the same size does much less. Held-out test (H-046) queued. Block M: M4 (passing
-    states vs words for graded content) v1 was too insensitive to decide; a better readout is being checked.'
+  text: 'Surprise in Block A: the internal "which rule" code that a model forms for a made-up symbol also works on ordinary
+    questions. Added to "Which number is smaller, 7 or 3?", the larger/smaller code makes the model answer the larger number;
+    the add/multiply code turns "7 times 3" into 10. Another rule''s code or a random push of the same size does much less.
+    Held-out test (H-046) queued. Block M: M4 (passing states vs words for graded content) v1 was too insensitive to decide;
+    a better readout is being checked.'
 - at: '2026-12-14T04:21:00Z'
-  text: 'Confirmed on held-out items (H-046): the internal "which rule" code a model forms for a made-up symbol
-    also switches the same operation asked in plain words. Mapped from another model family, it still works
-    when the map has seen that kind of rule. What crosses is rule identity, executed by the receiver itself.
-    M4 (states vs words for graded content) is parked: the models cannot use graded information even from
-    the original record.'
+  text: 'Confirmed on held-out items (H-046): the internal "which rule" code a model forms for a made-up symbol also switches
+    the same operation asked in plain words. Mapped from another model family, it still works when the map has seen that kind
+    of rule. What crosses is rule identity, executed by the receiver itself. M4 (states vs words for graded content) is parked:
+    the models cannot use graded information even from the original record.'
 - at: '2026-12-14T05:01:00Z'
-  text: 'The rule-code results, tested harder. (1) On four new models, the plain-language effect was not confirmed
-    (1 of 4): add-vs-multiply works in all 7 models tested, larger-vs-smaller only where a model can compare
-    numbers at all, plus-5-vs-minus-5 not. (2) The larger/smaller code also decides everyday comparisons (mouse vs
-    elephant) on new pairs, cleanly in Qwen only (order-dependent in SmolLM, unspecific in OLMo). (3) The code is
-    strictly local: injected at one question, it leaves the next question untouched, while one written example
-    answer carries over.'
+  text: 'The rule-code results, tested harder. (1) On four new models, the plain-language effect was not confirmed (1 of 4):
+    add-vs-multiply works in all 7 models tested, larger-vs-smaller only where a model can compare numbers at all, plus-5-vs-minus-5
+    not. (2) The larger/smaller code also decides everyday comparisons (mouse vs elephant) on new pairs, cleanly in Qwen only
+    (order-dependent in SmolLM, unspecific in OLMo). (3) The code is strictly local: injected at one question, it leaves the
+    next question untouched, while one written example answer carries over.'
 - at: '2026-12-14T05:27:00Z'
-  text: 'The rule code is necessary, not only sufficient. Swapping just that one direction for its other-rule value
-    removes the rule (random directions do nothing). In plain-language questions the direction is a small part of
-    the internal difference (about 7%), yet removing it takes away most of larger-vs-smaller and add-vs-multiply
-    in all three models. Now being checked on new number pairs and four new models (H-049).'
+  text: The rule code is necessary, not only sufficient. Swapping just that one direction for its other-rule value removes
+    the rule (random directions do nothing). In plain-language questions the direction is a small part of the internal difference
+    (about 7%), yet removing it takes away most of larger-vs-smaller and add-vs-multiply in all three models. Now being checked
+    on new number pairs and four new models (H-049).
 - at: '2026-12-14T06:09:00Z'
-  text: 'Correction to the last entry. The "necessity" test had a weak control: the random directions moved the
-    internal state much less than the code swap did, and a same-share direction does as much in Qwen. So it may be a
-    size effect. A size-matched noise control is running. Separately, the pre-registered held-out check (H-049) was
-    not confirmed: new number pairs 3/3, new models 2/4 (needed 2/3).'
+  text: 'Correction to the last entry. The "necessity" test had a weak control: the random directions moved the internal state
+    much less than the code swap did, and a same-share direction does as much in Qwen. So it may be a size effect. A size-matched
+    noise control is running. Separately, the pre-registered held-out check (H-049) was not confirmed: new number pairs 3/3,
+    new models 2/4 (needed 2/3).'
 - at: '2026-12-14T06:51:00Z'
-  text: 'Two answers about the internal rule code. (1) It is necessary, and that is not damage: a change of the same
-    size in a random direction does nothing. (2) It records how the rule wording changed, not what is computed:
-    codes swap rules that were reworded the same way (names swapped vs operator moved) far more than rules computing
-    the same thing worded differently. Confirmed on held-out items in two Qwen models (H-051); other families could
-    not be tested because they do not follow these rules.'
+  text: 'Two answers about the internal rule code. (1) It is necessary, and that is not damage: a change of the same size
+    in a random direction does nothing. (2) It records how the rule wording changed, not what is computed: codes swap rules
+    that were reworded the same way (names swapped vs operator moved) far more than rules computing the same thing worded
+    differently. Confirmed on held-out items in two Qwen models (H-051); other families could not be tested because they do
+    not follow these rules.'
 - at: '2026-12-14T07:42:00Z'
-  text: 'First experiments on attention and MLP outputs instead of the residual stream. In four of five models
-    (three families) the rule enters the question through attention in one narrow window at 50-75% depth, then the
-    question MLPs right after it process it. The 3B model spreads the read-in over a wider stretch, so the general
-    claim (H-053) was not confirmed on held-out models.'
+  text: First experiments on attention and MLP outputs instead of the residual stream. In four of five models (three families)
+    the rule enters the question through attention in one narrow window at 50-75% depth, then the question MLPs right after
+    it process it. The 3B model spreads the read-in over a wider stretch, so the general claim (H-053) was not confirmed on
+    held-out models.
 - at: '2026-12-14T08:32:00Z'
-  text: 'New block: what happens when an in-context rule is contradicted. In all 7 models the later statement wins,
-    whichever order; an internal readout of the rule agrees with the answer in 5 of 7. Correction words help only
-    one model, and only SmolLM-1.7B clearly discounts hearsay ("Rumour has it"). A size trend for hearsay that
-    appeared at first did not hold up on new rules (H-055 refuted).'
+  text: 'New block: what happens when an in-context rule is contradicted. In all 7 models the later statement wins, whichever
+    order; an internal readout of the rule agrees with the answer in 5 of 7. Correction words help only one model, and only
+    SmolLM-1.7B clearly discounts hearsay ("Rumour has it"). A size trend for hearsay that appeared at first did not hold
+    up on new rules (H-055 refuted).'
 - at: '2026-12-14T09:05:00Z'
-  text: 'Vision check: is the flag result about convention or about rendered images? Inside one photo set, it reverses:
-    uniforms, school buses, altars and similar classes match language-model geometry more than animals and plants do,
-    in all three vision models (H-056 refuted). The flag result now looks like a property of flags (their look is
-    arbitrary), not of conventional things in general.'
+  text: 'Vision check: is the flag result about convention or about rendered images? Inside one photo set, it reverses: uniforms,
+    school buses, altars and similar classes match language-model geometry more than animals and plants do, in all three vision
+    models (H-056 refuted). The flag result now looks like a property of flags (their look is arbitrary), not of conventional
+    things in general.'
 - at: '2026-12-14T10:28:00Z'
-  text: 'Two results on the rule code and rule selection. (1) The code that marks "which rule" is the same for
-    different wordings of the same operation ("the larger of", "max(a, b)", "whichever is bigger"): confirmed on new
-    items and on 4 new models, 7 models in 4 families (H-057). (2) With two rules in context, small models often
-    answer a question about one symbol with the rule stated right next to it, and Qwen even restates the wrong rule
-    when asked. Where this happens inside the model is being tested now.'
+  text: 'Two results on the rule code and rule selection. (1) The code that marks "which rule" is the same for different wordings
+    of the same operation ("the larger of", "max(a, b)", "whichever is bigger"): confirmed on new items and on 4 new models,
+    7 models in 4 families (H-057). (2) With two rules in context, small models often answer a question about one symbol with
+    the rule stated right next to it, and Qwen even restates the wrong rule when asked. Where this happens inside the model
+    is being tested now.'
 - at: '2026-12-14T11:31:00Z'
-  text: 'The rule code follows what is computed, even when the wording names the opposite concept ("whichever is not
-    smaller" behaves like max): confirmed on held-out items and on Qwen-3B (H-060). Together with yesterday''s result
-    that reordered formulas get different codes, the code looks like the operation as the model interprets it. The
-    first attempt to localise "symbol capture" was uninterpretable (new symbols weakened rule following); a rerun with
-    the original symbols is queued.'
+  text: 'The rule code follows what is computed, even when the wording names the opposite concept ("whichever is not smaller"
+    behaves like max): confirmed on held-out items and on Qwen-3B (H-060). Together with yesterday''s result that reordered
+    formulas get different codes, the code looks like the operation as the model interprets it. The first attempt to localise
+    "symbol capture" was uninterpretable (new symbols weakened rule following); a rerun with the original symbols is queued.'
+- at: '2026-12-14T12:26:00Z'
+  text: 'Rule selection, second look. In Qwen-1.5B, the wrong-rule answer is undone by writing clean activations into one
+    attention band at 50-62% depth, or into MLP outputs two bands later: select, then compute. But the idea that a model picks
+    whichever rule sits next to the question did not hold across 7 models (H-061 refuted): only Qwen-1.5B shows it strongly.
+    New: a test of which processing stage depends on language (English vs German facts, questions and answer frames).'

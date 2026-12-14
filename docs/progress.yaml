@@ -1,4 +1,4 @@
-updated: '2026-12-14T11:31:00Z'
+updated: '2026-12-14T12:26:00Z'
 eta_finish: 'Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel'
 items:
 - step: 1 Phase-1 close-out
@@ -14,16 +14,14 @@ items:
   state: done
   machine: cloud
   pct: 100
-  note: Donor knowledge transfers (H-007 confirmed on held-out); transfer>self is a layer effect (H-008
-    supported)
+  note: Donor knowledge transfers (H-007 confirmed on held-out); transfer>self is a layer effect (H-008 supported)
 - step: 1 Phase-1 close-out
   title: 'R1: readout subspace (why R2~0 yet transfer ~ self-swap)'
   why: Why transfer works although a linear fit between models looks poor
   state: done
   machine: cloud
   pct: 100
-  note: Recall rides on ~128 high-variance directions where models align well (R2 0.47-0.73 vs -0.06 overall);
-    H-011 supported
+  note: Recall rides on ~128 high-variance directions where models align well (R2 0.47-0.73 vs -0.06 overall); H-011 supported
 - step: 1 Phase-1 close-out
   title: REPORT.md rewrite for phase 1
   why: Plain-language summary of phase 1
@@ -51,16 +49,15 @@ items:
   state: done
   machine: cloud
   pct: 100
-  note: Geometry ranks layers but misses the best one (H-012); offset is functional (H-013 confirmed);
-    translation band and senses found (H-014/15 supported)
+  note: Geometry ranks layers but misses the best one (H-012); offset is functional (H-013 confirmed); translation band and
+    senses found (H-014/15 supported)
 - step: 3 Rules (intervention)
   title: Rule behaviour screen (which invented rules models follow)
   why: Which made-up rules do models actually follow from the prompt?
   state: done
   machine: mac
   pct: 100
-  note: All models use invented-label rules (AUROC 0.74-1.0); operator mainly in Qwen; real-word labels
-    fight label priors
+  note: All models use invented-label rules (AUROC 0.74-1.0); operator mainly in Qwen; real-word labels fight label priors
 - step: 3 Rules (intervention)
   title: 'Rule localisation: layer x position patching with controls'
   why: Where inside the model does a rule given in the prompt live?
@@ -81,16 +78,16 @@ items:
   state: done
   machine: mac
   pct: 100
-  note: Label identity transfers across models (~0.9 for one-token labels); the digested operator state
-    does not (<=0.06). H-020 next
+  note: Label identity transfers across models (~0.9 for one-token labels); the digested operator state does not (<=0.06).
+    H-020 next
 - step: 4 Formation & dynamics
   title: Piece-by-piece information, order permutations (train+val)
   why: How internal states build up and reorganise as information arrives
   state: done
   machine: cloud
   pct: 100
-  note: Models link the rule property to the entity mostly by association (76-86% even when the rule does
-    not apply); bigger Qwen applies the rule more. H-018 pre-registered
+  note: Models link the rule property to the entity mostly by association (76-86% even when the rule does not apply); bigger
+    Qwen applies the rule more. H-018 pre-registered
 - step: 4 Formation & dynamics
   title: H-018 confirmatory test on held-out worlds
   why: Does association-first, application-grows-with-scale hold on unseen worlds?
@@ -104,9 +101,9 @@ items:
   state: running
   machine: cloud
   pct: 85
-  note: 'Text: content, not source (H-022). Latent: generic maps lose the content (H-023), but maps fitted
-    on same-format prompts carry it across families as well as the model''s own state (H-025 confirmed).
-    Next: complementary information / emergence design'
+  note: 'Text: content, not source (H-022). Latent: generic maps lose the content (H-023), but maps fitted on same-format
+    prompts carry it across families as well as the model''s own state (H-025 confirmed). Next: complementary information
+    / emergence design'
 - step: 6 Convergence
   title: Pythia checkpoints and scale ladders
   why: Do models grow more alike with training and size?
@@ -120,16 +117,14 @@ items:
   state: done
   machine: cloud
   pct: 100
-  note: 'H-021 confirmed: pleasantness is in every model; models agree with each other far beyond the
-    human 3-D ratings'
+  note: 'H-021 confirmed: pleasantness is in every model; models agree with each other far beyond the human 3-D ratings'
 - step: 3 Rules (intervention)
   title: 'H-020a: digested operator state with operator-family maps'
   why: Was the failed transfer of the digested rule the map's fault?
   state: done
   machine: mac
   pct: 100
-  note: 'Not the map: digested operator state still does not cross models (<=0.08 vs 0.36-0.56 within).
-    H-020 supported'
+  note: 'Not the map: digested operator state still does not cross models (<=0.08 vs 0.36-0.56 within). H-020 supported'
 - step: 3 Rules (intervention)
   title: Confirmatory rule transplant on test twins (H-020, H-024)
   why: Do label-transfer and no-digested-transfer hold on unseen items?
@@ -143,17 +138,16 @@ items:
   state: done
   machine: cloud
   pct: 100
-  note: 'Dip at step 64: internal layers scramble inherited structure while the embedding is unchanged
-    (Pythia and OLMo). "Convergence built on a near-random embedding" held in Pythia but failed in OLMo
-    (H-026 refuted)'
+  note: 'Dip at step 64: internal layers scramble inherited structure while the embedding is unchanged (Pythia and OLMo).
+    "Convergence built on a near-random embedding" held in Pythia but failed in OLMo (H-026 refuted)'
 - step: 8 Vision (G)
   title: 'G1: image-only vision models vs language models on object classes (CIFAR-100)'
   why: Do models that never saw text organise physical concepts like language models do?
   state: done
   machine: mac
   pct: 100
-  note: H-027 confirmed on held-out classes (0.30-0.43 beyond low-level image statistics). Institutional
-    concepts not yet tested
+  note: H-027 confirmed on held-out classes (0.30-0.43 beyond low-level image statistics). Institutional concepts not yet
+    tested
 - step: 8 Vision (G)
   title: 'G2: country flags (conventional symbols) vs country names'
   why: Do image-only models organise institutional symbols like LMs do?
@@ -167,8 +161,7 @@ items:
   state: done
   machine: cloud
   pct: 100
-  note: Labels stitch early (0.79), not late; operator never, even at 25% depth -> depth control failed,
-    map suspected
+  note: Labels stitch early (0.79), not late; operator never, even at 25% depth -> depth control failed, map suspected
 - step: 3 Rules (intervention)
   title: 'Stitching follow-up: maps with arithmetic text + map fidelity'
   why: Is the operator stitching failure caused by the map lacking arithmetic text?
@@ -192,13 +185,12 @@ items:
   note: 'Inconclusive: the transplant method itself failed its check (Qwen-Qwen 0.07); diagnosing why'
 - step: 3 Rules (intervention)
   title: 'Diagnosis: which tokens carry the transferable arithmetic rule?'
-  why: Stitching works but transplant doesn't; suspect Qwen's bare-space token before digits, which transplant
-    never touches
+  why: Stitching works but transplant doesn't; suspect Qwen's bare-space token before digits, which transplant never touches
   state: done
   machine: cloud
   pct: 100
-  note: 'Not the token: the patch TYPE. Replacing states transfers (0.26); adding a difference on top
-    of the recipient''s own reading doesn''t (0.06)'
+  note: 'Not the token: the patch TYPE. Replacing states transfers (0.26); adding a difference on top of the recipient''s
+    own reading doesn''t (0.06)'
 - step: 3 Rules (intervention)
   title: 'H-031: cross-family operator transfer, measured by replacement'
   why: Retry the family question with the patch type that works within Qwen
@@ -212,8 +204,8 @@ items:
   step: 3 Rules (intervention)
   title: 'Competition: B holds a rule, A''s conflicting state is injected'
   why: Which positions decide, does a foreign state win less, does alignment predict takeover
-  note: Labels switch fully; operator takeover ~80% (B keeps about a fifth); fits a weak/misaligned signal,
-    no sign of opposition yet
+  note: Labels switch fully; operator takeover ~80% (B keeps about a fifth); fits a weak/misaligned signal, no sign of opposition
+    yet
 - step: 3 Rules (intervention)
   title: 'Late depth: is the answer-forming state shared?'
   why: Rule info crosses at mid depth; what about near the output?
@@ -227,105 +219,101 @@ items:
   state: done
   machine: mac
   pct: 100
-  note: 'Matched strength: foreign states switch B; nothing pushes back (no opposition). Aligned part
-    alone is just below threshold'
+  note: 'Matched strength: foreign states switch B; nothing pushes back (no opposition). Aligned part alone is just below
+    threshold'
 - step: 3 Rules (intervention)
   title: 'Competition v3: strength vs subspace'
   why: Is resistance a threshold or a mismatch of directions?
   state: done
   machine: mac
   pct: 100
-  note: 'Threshold: B''s own direction at the same size switches it as fully; dose curve is a step. Foreign
-    signal is weaker per unit size'
+  note: 'Threshold: B''s own direction at the same size switches it as fully; dose curve is a step. Foreign signal is weaker
+    per unit size'
 - step: 8 Vision (G)
   title: 'G3: spatial relations across vision and language (H-032)'
   why: Do relations, not just objects, line up across modalities for unseen object pairs?
   state: done
   machine: mac
   pct: 100
-  note: 'Untestable with these scenes: trained vision = pixels at every level; H-032 dropped, redesign
-    needed'
+  note: 'Untestable with these scenes: trained vision = pixels at every level; H-032 dropped, redesign needed'
 - step: 5 Integration
   title: 'C1: complementary halves through text, structured and summary channels'
   why: Fair baseline for any latent channel
   state: done
   machine: cloud
   pct: 100
-  note: Text relay about equals reading everything; structured record much weaker; summaries lose content
-    at the sender
+  note: Text relay about equals reading everything; structured record much weaker; summaries lose content at the sender
 - step: 5 Integration
   title: 'C2: the same halves through a latent channel, across depths'
   why: Can A pass its half as internal states, and from which depth?
   state: done
   machine: cloud
   pct: 100
-  note: 'All 4 recipients (val): shallow states pass the missing word across families as well as the receiver''s
-    own states (~0.4 of text); wrong word ~0.05; gone by mid depth. Pre-registered probe-position variant
-    failed (map at probe positions); H-034 held-out test running'
+  note: 'All 4 recipients (val): shallow states pass the missing word across families as well as the receiver''s own states
+    (~0.4 of text); wrong word ~0.05; gone by mid depth. Pre-registered probe-position variant failed (map at probe positions);
+    H-034 held-out test running'
 - step: 8 Vision (G)
   title: 'G3b: relations with non-pixel layouts (H-033)'
   why: Redesigned scenes where pixels no longer give away the relation type
   state: done
   machine: mac
   pct: 100
-  note: 'H-033 confirmed on held-out pairs: vision→LM relation kinds 0.84 vs 0.57-0.62 for pixels / random
-    network; which object is where does not transfer'
+  note: 'H-033 confirmed on held-out pairs: vision→LM relation kinds 0.84 vs 0.57-0.62 for pixels / random network; which
+    object is where does not transfer'
 - step: 5 Integration
   title: 'H-034: latent channel held-out test (test worlds)'
   why: Confirm the shallow cross-family latent channel on unseen worlds
   state: done
   machine: cloud
   pct: 100
-  note: 'Confirmed on held-out worlds: every donor ~0.37 of text, same as the receiver''s own states;
-    wrong word 0.04-0.11 (Qwen-3B 0.30: caveat); nothing from mid depth'
+  note: 'Confirmed on held-out worlds: every donor ~0.37 of text, same as the receiver''s own states; wrong word 0.04-0.11
+    (Qwen-3B 0.30: caveat); nothing from mid depth'
 - step: 8 Vision (G)
   title: 'G4: do language models USE vision-mapped relations? (H-035)'
   why: H-033 is geometric; this injects vision-mapped vectors into an LM and reads its verbal choice
   state: done
   machine: mac
   pct: 100
-  note: 'Confirmed on held-out pairs (H-035): 0.81 vs floors 0.51-0.62, all 4 LMs; CLIP 0.87; role binding
-    at chance'
+  note: 'Confirmed on held-out pairs (H-035): 0.81 vs floors 0.51-0.62, all 4 LMs; CLIP 0.87; role binding at chance'
 - step: 3 Rules (intervention)
   title: 'Late-state diagnosis: does the map carry the rule-dependent difference?'
   why: Why the answer-forming state does not stitch across models even with an accurate map
   state: done
   machine: cloud
   pct: 100
-  note: General-purpose maps miss the small rule part of the state at both depths; a map trained on rule
-    differences carries it
+  note: General-purpose maps miss the small rule part of the state at both depths; a map trained on rule differences carries
+    it
 - step: 3 Rules (intervention)
   title: 'H-036: competition on held-out items'
   why: Confirm that 'resistance' is a threshold, not pushback, on unseen items
   state: done
   machine: cloud
   pct: 100
-  note: 'Confirmed: nothing pushes back; own conflicting signal of the same size flips the model more
-    fully (0.03 vs 0.34); strength acts as a step'
+  note: 'Confirmed: nothing pushes back; own conflicting signal of the same size flips the model more fully (0.03 vs 0.34);
+    strength acts as a step'
 - step: 3 Rules (intervention)
   title: 'H-037: late rule component across Qwen models (held-out twins)'
   why: Is the answer-forming rule state really model-specific?
   state: done
   machine: cloud
   pct: 100
-  note: 'Confirmed: with a difference-trained map it transfers (0.84 vs 0.14 random; general map 0.10).
-    Overturns ''late = model-specific'''
+  note: 'Confirmed: with a difference-trained map it transfers (0.84 vs 0.14 random; general map 0.10). Overturns ''late =
+    model-specific'''
 - step: 3 Rules (intervention)
   title: Late rule component across families (SmolLM, OLMo)
   why: Does H-037 hold beyond one model family?
   state: done
   machine: cloud
   pct: 100
-  note: 'Confirmed on held-out twins (H-038): 0.86 of a full switch vs 0.13 random; Qwen 0.87, OLMo 1.13,
-    SmolLM 0.53'
+  note: 'Confirmed on held-out twins (H-038): 0.86 of a full switch vs 0.13 random; Qwen 0.87, OLMo 1.13, SmolLM 0.53'
 - step: 3 Rules (intervention)
   title: 'Mid-depth check: do difference-trained maps also beat general maps at 50% depth?'
   why: Is "the part that matters is small and stereotyped" general, or specific to late states?
   state: done
   machine: cloud
   pct: 100
-  note: 'No: at 50% depth general maps work as well (0.97 vs 0.98; random 0.13). The difference-map advantage
-    is specific to the late, compressed state'
+  note: 'No: at 50% depth general maps work as well (0.97 vs 0.98; random 0.13). The difference-map advantage is specific
+    to the late, compressed state'
 - step: 0 Infrastructure
   title: Memory guard on every run
   why: The G4 leak went unnoticed for ~45 min
@@ -339,33 +327,31 @@ items:
   state: done
   machine: cloud
   pct: 100
-  note: 'Refuted as stated: the difference map reached 0.45 on held-out (threshold 0.5); ordinary maps
-    carry add vs multiply at 0.70. Specific: a +k/-k difference does nothing'
+  note: 'Refuted as stated: the difference map reached 0.45 on held-out (threshold 0.5); ordinary maps carry add vs multiply
+    at 0.70. Specific: a +k/-k difference does nothing'
 - step: 3 Rules (intervention)
   title: 'H-040: does a rule''s footprint predict whether ordinary maps carry it? (11 rules)'
   why: 'Explains H-039: small rule changes need difference maps, large ones may not'
   state: done
   machine: cloud
   pct: 100
-  note: 'Criterion met (rho 0.62) but fragile; better reading: a map carries only the contrast types it
-    was trained on (offsets by difference maps, add vs multiply by ordinary maps), several rules by neither'
+  note: 'Criterion met (rho 0.62) but fragile; better reading: a map carries only the contrast types it was trained on (offsets
+    by difference maps, add vs multiply by ordinary maps), several rules by neither'
 - step: M Meaning-first
   title: 'Block M design: functions to tell apart, initial experiments, what stays conceptual'
-  why: 'New direction: can meaning be organised without depending on sentence generation? (docs/meaning_first.md,
-    D-033)'
+  why: 'New direction: can meaning be organised without depending on sentence generation? (docs/meaning_first.md, D-033)'
   state: done
   machine: cloud
   pct: 100
-  note: M1-M5 planned, H-041..H-044 proposed; architecture, trained narrator and latent protocol kept
-    conceptual
+  note: M1-M5 planned, H-041..H-044 proposed; architecture, trained narrator and latent protocol kept conceptual
 - step: M Meaning-first
   title: 'M1: is content the same inside the model whatever form expressed it? (H-041)'
   why: Six forms (sentence, paraphrase, list, JSON, German, story); geometry and cross-form patching
   state: done
   machine: mac
   pct: 100
-  note: 'H-041 confirmed on held-out entities, narrow form: retrieved content is form- and language-independent
-    in 3 families; stored content -> M1b (Mac)'
+  note: 'H-041 confirmed on held-out entities, narrow form: retrieved content is form- and language-independent in 3 families;
+    stored content -> M1b (Mac)'
 - step: M Meaning-first
   title: 'M2: can output language/style be changed without touching the answer, and vice versa? (H-042)'
   why: Is language realisation a separable function inside one model?
@@ -374,8 +360,7 @@ items:
   pct: 100
   note: 'H-042 confirmed on held-out entities: dissociable in SmolLM and OLMo; Qwen one-way (near miss)'
 - step: M Meaning-first
-  title: 'M3: does a narrator reading the doer''s internal state know more than the doer''s own confidence?
-    (H-043)'
+  title: 'M3: does a narrator reading the doer''s internal state know more than the doer''s own confidence? (H-043)'
   why: Is a separate interpretive component grounded and useful, or just commentary?
   state: done
   machine: mac
@@ -387,7 +372,8 @@ items:
   state: done
   machine: mac
   pct: 100
-  note: 'H-045 criterion met (2/3) but narrowed: an English value-first paraphrase is as different as German; same word in same position is what aligns'
+  note: 'H-045 criterion met (2/3) but narrowed: an English value-first paraphrase is as different as German; same word in
+    same position is what aligns'
 - step: M Meaning-first
   title: 'M3b: with item difficulty held fixed, does reading the doer''s state detect its errors?'
   why: In M3 the question alone predicted correctness (0.88), so every reader may only read difficulty
@@ -401,7 +387,8 @@ items:
   state: done
   machine: mac
   pct: 100
-  note: 'Yes, coverage: with the type in the fit every rule crosses (0.7-1.0); but B''s own fixed rule vector does as well, so what crosses is a rule-identity code'
+  note: 'Yes, coverage: with the type in the fit every rule crosses (0.7-1.0); but B''s own fixed rule vector does as well,
+    so what crosses is a rule-identity code'
 - step: M Meaning-first
   title: 'M5: do masked-LM encoders (BERT, RoBERTa) line up with image-only vision on relation kinds?'
   why: Does the left-to-right text objective matter for the shared relation structure (H-033)?
@@ -415,7 +402,7 @@ items:
   state: done
   machine: mac
   pct: 100
-  note: 'H-046 confirmed on held-out items; across families too, when the map has seen the rule (A-gen-xf)'
+  note: H-046 confirmed on held-out items; across families too, when the map has seen the rule (A-gen-xf)
 - step: M Meaning-first
   title: 'M4: does passing internal states beat words for graded content (how biased is a coin)? (H-044)'
   why: The one case where a non-linguistic channel could plausibly win
@@ -429,7 +416,8 @@ items:
   state: done
   machine: cloud
   pct: 100
-  note: 'H-047 met (Qwen clearly; SmolLM order-dependent). H-046 on 4 new models: not confirmed (1/4), add/multiply works in 7/7'
+  note: 'H-047 met (Qwen clearly; SmolLM order-dependent). H-046 on 4 new models: not confirmed (1/4), add/multiply works
+    in 7/7'
 - step: A Shared structure that works
   title: 'A-persist: does an injected rule code carry over to the next question in the same text?'
   why: Does an intervention stay local or persist (the brief's persistence question; C3)?
@@ -443,74 +431,97 @@ items:
   state: done
   machine: cloud
   pct: 100
-  note: 'Necessary and not size damage (noise of the same size does nothing). Plain language: special beyond overlap only in Qwen; H-049 held-out models 2/4'
+  note: 'Necessary and not size damage (noise of the same size does nothing). Plain language: special beyond overlap only
+    in Qwen; H-049 held-out models 2/4'
 - step: A Shared structure that works
   title: 'A-swap / A-edit: does the rule code carry a computation or the way the rule text changed? (H-050, H-051)'
   why: Separates computational transfer from transfer of a text-level contrast
   state: done
   machine: cloud
   pct: 100
-  note: 'No general swap code (H-050 dropped). Code follows the textual edit, not the computation (H-051 confirmed on test items, 8/8; Qwen only)'
+  note: No general swap code (H-050 dropped). Code follows the textual edit, not the computation (H-051 confirmed on test
+    items, 8/8; Qwen only)
 - step: D Intervention targets
   title: 'K-locus: KV, attention-output and MLP-output patching by depth (H-053)'
   why: The brief lists attention outputs and the KV cache as targets; nothing had used them
   state: done
   machine: cloud
   pct: 100
-  note: 'Attention read-in in one window at 50-75% depth in 4/5 models (test items too); Qwen-3B spreads it (H-053 not confirmed). MLP stage after it in all'
+  note: Attention read-in in one window at 50-75% depth in 4/5 models (test items too); Qwen-3B spreads it (H-053 not confirmed).
+    MLP stage after it in all
 - step: C' Dynamics
   title: 'Dyn-1: contradiction, correction and hearsay of an in-context rule (H-054, H-055)'
   why: The brief's dynamics block had not been run
   state: done
   machine: cloud
   pct: 100
-  note: 'Later statement wins in 7/7 models; internal readout agrees in 5/7 (H-054 not confirmed); hearsay discounted clearly only by SmolLM-1.7B (H-055 refuted)'
+  note: Later statement wins in 7/7 models; internal readout agrees in 5/7 (H-054 not confirmed); hearsay discounted clearly
+    only by SmolLM-1.7B (H-055 refuted)
 - step: G Across modalities
   title: 'G5/G5b: nature vs convention inside one photo set (Tiny-ImageNet; H-056)'
   why: The flags result compared rendered flags with photos; this holds the image domain fixed
   state: done
   machine: cloud
   pct: 100
-  note: 'Reversed: convention classes agree most with LMs (H-056 refuted). Agreement tracks how coarse a class set is, not convention (G5b)'
+  note: 'Reversed: convention classes agree most with LMs (H-056 refuted). Agreement tracks how coarse a class set is, not
+    convention (G5b)'
 - step: R Functional differentiation (D-036)
   title: 'Dyn-2/3: symbol capture by the adjacent rule; is the captured rule still statable? (H-058)'
   why: Is selecting a rule separable from representing and computing it?
   state: done
   machine: cloud
   pct: 100
-  note: 'Questions about one symbol go to the adjacent rule (Qwen 96%). Qwen also restates the wrong rule; SmolLM restates right but computes wrong. H-058 dropped (observer test insensitive)'
+  note: Questions about one symbol go to the adjacent rule (Qwen 96%). Qwen also restates the wrong rule; SmolLM restates
+    right but computes wrong. H-058 dropped (observer test insensitive)
 - step: R Strengthen (D-036)
   title: 'A-para: one rule code across wordings of the same computation (H-057)'
   why: Is the rule code surface wording (H-051) or something deeper, in all families?
   state: done
   machine: cloud
   pct: 100
-  note: 'Synonym wordings share the code (ratio 0.9-1.07); confirmed on held-out items and 4 new models (7 models, 4 families)'
+  note: Synonym wordings share the code (ratio 0.9-1.07); confirmed on held-out items and 4 new models (7 models, 4 families)
 - step: R Strengthen (D-036)
   title: 'A-neg: concept word vs computation ("whichever is not smaller")'
   why: Separates "concept of the operation" from "what is computed"
   state: done
   machine: cloud
   pct: 100
-  note: 'The code follows the computation through negation (H-060 confirmed on held-out; 3 eligible models, others cannot follow negation)'
+  note: The code follows the computation through negation (H-060 confirmed on held-out; 3 eligible models, others cannot follow
+    negation)
 - step: R Functional differentiation (D-036)
   title: 'Dyn-4: where does symbol capture happen? attention / MLP patching by band (H-059)'
   why: Localises rule selection as a function
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'Dyn-4b: in Qwen-1.5B one attention band (50-62%) or MLP output (75-87%) undoes capture; SmolLM not eligible; H-059
+    alive (one model)'
+- step: R Observer / interpreter / self-monitor (D-036)
+  title: Internal error signal beyond confidence; does the model report or use it?
+  why: Reopens the narrator idea inside one model, with three functions kept apart
+  state: done
+  machine: mac
+  pct: 100
+  note: 'SM-1/SM-2: no report or use beyond inputs; self-reports endorse captured answers; restating the rule helps monitors
+    (Qwen above chance)'
+- step: R Internal communication (D-036)
+  title: Latent vs text vs structured channels, same content and budget, by content type
+  why: Tests whether mapped states carry some kinds of information better than words
   state: running
   machine: cloud
   pct: 40
-  note: 'First run uninterpretable (new symbols weakened rule following); Dyn-4b with the original symbols queued'
-- step: R Observer / interpreter / self-monitor (D-036)
-  title: 'Internal error signal beyond confidence; does the model report or use it?'
-  why: Reopens the narrator idea inside one model, with three functions kept apart
+  note: 'COM-1 full run on cloud (smoke: attributes decodable, receiver does not use the state)'
+- step: R Functional differentiation (D-036)
+  title: 'Dyn-5: is symbol capture an adjacency effect? Distance dose curve, 7 models (H-061)'
+  why: Tests the 'adjacency' part of the selection-stage picture
+  state: done
+  machine: mac
+  pct: 100
+  note: 'H-061 killed: strong adjacency only in Qwen-1.5B maxmin; elsewhere small, model-specific, sometimes rising with distance'
+- step: R Block M stages (D-036)
+  title: 'LS-1: which stage depends on language? Cross-language patching at the answer position (H-062)'
+  why: Encoding / retrieval / expression and their language dependence
   state: running
-  machine: cloud
+  machine: mac
   pct: 10
-  note: 'SM-1 running: probe beyond confidence, Yes/No self-report, re-check'
-- step: R Internal communication (D-036)
-  title: 'Latent vs text vs structured channels, same content and budget, by content type'
-  why: Tests whether mapped states carry some kinds of information better than words
-  state: queued
-  machine: cloud
-  pct: 5
-  note: 'COM-1 written: can one noun state carry two attributes (vs one word, two words, structured)?'
+  note: 'Smoke: output language reaches the answer position at mid depth, content only at 90%; full run on the Mac'
