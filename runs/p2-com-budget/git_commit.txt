@@ -2,3 +2,5 @@
 2026-12-14T12:32:02 ff740808d21ae85cf28cdc000ffa2edbeaf21cb1-dirty argv=/home/user/cross-model-observatory/experiments/p2_com_budget.py --stage recipient
 2026-12-14T15:40:41 b693811aaf317de109a674597342c7625244975e-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_com_budget.py --stage donor
 2026-12-14T15:45:51 bc201ab2f565105d5606f3d6f695a58a91f7cb26-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_com_budget.py --stage donor
+2026-12-14T15:50:22 7d12314f15de711ac928464a7d008296dde9eee5-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_com_budget.py --stage donor
+2026-12-14T15:50:23 7d12314f15de711ac928464a7d008296dde9eee5-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_com_budget.py --stage recipient
