@@ -85,3 +85,5 @@
 2026-12-14T12:14:57+00:00 mac: running p2-dyn-distance
 2026-12-14T12:22:01+00:00 mac: p2-dyn-distance -> done
 2026-12-14T12:22:01+00:00 mac: running p2-lang-stages-smoke
+2026-12-14T12:22:18+00:00 mac: p2-lang-stages-smoke -> done
+2026-12-14T12:27:20+00:00 mac: running p2-lang-stages
