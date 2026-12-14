@@ -1,0 +1,1 @@
+2026-12-14T01:19:52 bc50e3eb1af0070387b772c4037c3855153ebf4e-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/m1_forms.py --smoke
