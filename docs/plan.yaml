@@ -228,7 +228,7 @@
   question: Is choosing which rule applies separable from computing it and from how the answer is expressed?
   could_show: Separate functions with their own loci, or one entangled process
   level: functional, causal
-  status: done (H-059 alive, one model; H-061 refuted)
+  status: 'running (SC-1: selection vs computation with different donor operands)'
   result: 'Capture by the adjacent rule (Qwen 96%). In Qwen it is undone by attention at 50-62% or MLP at 75-87% (select then
     compute). Adjacency is not the general cause: across 7 models capture is small and model-specific (H-061 refuted).'
 - order: 15.2
@@ -255,7 +255,7 @@
   question: For which kinds of information, if any, does a mapped latent channel beat text?
   could_show: Content-type-specific advantages, or text dominance throughout
   level: functional
-  status: running (COM-1)
+  status: running (COM-1 on the Mac)
   result: 'Smoke: attributes decodable from the noun state (material 0.86 at mid depth) but a receiver does not use a transplanted
     state; full run queued.'
 - order: 15.5
@@ -264,11 +264,14 @@
   question: Which stage depends on the language of input or output?
   could_show: Where language dependence sits functionally, not just geometrically
   level: causal
-  status: running (LS-1 on the Mac)
+  status: running (LS-1 done, H-062 alive; LS-2 on the Mac)
+  result: Input language gone at the answer position; output language set first, content last; foreign-frame donors move content
+    earlier.
 - order: 15.6
   block: 'R. Refinement (D-036): strengthen'
   experiment: Vision → language relation transfer with role binding (location-blind readout)
   question: Does the transferred relation carry who-is-where, not just the relation kind?
   could_show: Role binding crossing modalities, or relation kind only
   level: causal
-  status: planned
+  status: running (VR-1a confirmed on held-out, H-063; VR-1b next)
+  result: Object-local features of image-only encoders carry top/bottom role at matched height (0.90-0.92 vs floors 0.52-0.60).

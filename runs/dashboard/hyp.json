@@ -737,10 +737,58 @@
   "evidence": "",
   "statement": "Retrieved content at the answer position is free of the input's language (facts, question); the output language is a separate component of that state.",
   "mode": "investigative",
-  "status": "proposed",
+  "status": "alive",
   "prediction": "P1: at the layer of max same-language content transfer, cross-fact-language and cross-question-language transfer >= 0.8x same; P2 (exploratory): some layer moves content without moving output language (shift <= 0.2)",
   "kill": "cross-language transfer < 0.5x same-language at every layer where same >= 0.5",
   "family": "",
-  "updated": "2026-12-14T12:24:05"
+  "updated": "2026-12-14T13:30:53"
+ },
+ {
+  "id": "H-063",
+  "plain": "",
+  "evidence": "",
+  "statement": "Image-only vision encoders bind spatial role to the object: an object's own patch features carry whether it is the top or the bottom one, beyond its absolute height.",
+  "mode": "investigative",
+  "status": "confirmed_heldout",
+  "prediction": "gap scenes, unseen objects: height-binned AUROC >= 0.75 and >= max(vit-rand, box-coords) + 0.15, for DINOv2-small and supervised ViT",
+  "kill": "both trained encoders <= max floor + 0.05 in gap scenes",
+  "family": "",
+  "updated": "2026-12-14T13:55:48"
+ },
+ {
+  "id": "H-064",
+  "plain": "",
+  "evidence": "",
+  "statement": "Selecting which in-context rule applies and computing its result are carried by different bands, selection first: the selection band restores the rule with the recipient's own operands, later bands carry the operand-specific result.",
+  "mode": "investigative",
+  "status": "proposed",
+  "prediction": "P1: best attention band (question positions) raises own-operand T share >= 0.3 with donor-result share <= 0.15; P3: first post-operand band moving the donor's result (>= 0.5) is deeper; in >= 2 of 3 eligible Qwen models",
+  "kill": "P1 fails in >= 2 eligible models",
+  "family": "",
+  "updated": "2026-12-14T13:46:29"
+ },
+ {
+  "id": "H-065",
+  "plain": "",
+  "evidence": "",
+  "statement": "The last retrieval step writes the value as worded in the recipient's own facts (language-specific copy); a foreign-output-language donor escapes being overwritten by it.",
+  "mode": "investigative",
+  "status": "proposed",
+  "prediction": "held-out contents, at the LS-1 early layer: frame-donor advantage over same-language donor with mixed recipients (facts in the donor frame's language) <= 0.5x the advantage with matched recipients, in >= 3 eligible models",
+  "kill": "mixed advantage >= 0.8x matched in >= 3 eligible models",
+  "family": "",
+  "updated": "2026-12-14T13:31:50"
+ },
+ {
+  "id": "H-066",
+  "plain": "",
+  "evidence": "",
+  "statement": "Language models use the spatial role that image-only vision encoders bind to an object: mapped into the object's token, it decides which object the LM names as 'on top', at matched absolute height.",
+  "mode": "investigative",
+  "status": "proposed",
+  "prediction": "explore then confirm (one look): image-only accuracy (mean dinov2s, vit-sup; mean over 4 LMs) >= 0.65 and >= max(vit-rand, coords, randdir) + 0.10; >= floor + 0.05 in >= 3/4 LMs; P0 oracle >= 0.80 in >= 3/4",
+  "kill": "image-only <= max floor + 0.03 (mean over LMs)",
+  "family": "",
+  "updated": "2026-12-14T13:35:45"
  }
 ]
