@@ -104,6 +104,14 @@ def main():
                     if len(v) < k:
                         v = np.vstack([np.zeros((k - len(v), v.shape[1])), v])
                     vecs["own" if s == T else s] = v * (tn / (np.linalg.norm(v) + 1e-12))
+                for sname, bname in cfg.get("derived", []):  # 2026-12-14 (H-069 test): split s's code into its part along b and the rest
+                    if sname in vecs or (sname == T and "own" in vecs):
+                        vs = vecs["own" if sname == T else sname]
+                        vb = vecs.get("own" if bname == T else bname)
+                        if vb is None:
+                            continue
+                        par = (np.sum(vs * vb, 1, keepdims=True) / (np.sum(vb * vb, 1, keepdims=True) + 1e-12)) * vb
+                        vecs[f"{sname}_par_{bname}"], vecs[f"{sname}_perp_{bname}"] = par, vs - par
                 u = rng.standard_normal(own[-k:].shape)
                 vecs["rand"] = u / np.linalg.norm(u, axis=1, keepdims=True) * np.linalg.norm(own[-k:], axis=1, keepdims=True)
                 for nm, v in vecs.items():

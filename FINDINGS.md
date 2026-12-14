@@ -5781,3 +5781,17 @@ Random controls: 0.01–0.19.
 **Test that separates them:** project out the maxmin direction from the procedural code and re-test, and run a dose-response on maxmin → procedural.
 
 **Diagnosis of the inconclusive part:** the models lack competence on reversed-concept procedural wordings. The intervention can't be read; this is not a negative result.
+
+## 2026-12-14 22:43 UTC — Expectations: H-069 separating test, containment vs override (investigative; val, same items as RF-1/RF-1b)
+- **Design:** `configs/p2_code_fact_h069.yaml` on Qwen-1.5B and Qwen-3B; alphas 0.5, 1, 2.
+  - New derived vectors: each procedural code split per position into its component along the maxmin code (*par*) and the remainder (*perp*). Both are taken from the norm-matched code and not renormalised.
+  - The maxmin code is also split along mm_cond.
+- **Eligible cells:** the same gates as RF-1, i.e. (Qwen-1.5B, mm_cond), (Qwen-3B, mm_cond), (Qwen-3B, mm_procf).
+- **Prediction P1, containment:** the procedural code's *perp* part keeps ≥ 0.5 of its own-code effect on its own target (α = 1).
+- **Prediction P2, shared readout:** the maxmin code → procedural target is ≥ 0.8 at α = 1 and rises monotonically over α 0.5 → 1 → 2.
+- **Rival (a), override:** unrelated codes override a weakly held rule. Supported if opswap and rand at α = 2 → procedural target ≥ 0.5.
+- **Verdict per cell:**
+  - H-069 supported if P1 and P2 hold and rival (a) fails;
+  - refuted in that cell if rival (a) holds, or if P1 fails (the procedural code works only through its maxmin component).
+  - Overall: supported if ≥ 2/3 cells are supported.
+- **Lean:** 45%. RF-1b's firstsec → mm_cond of 0.98 in Qwen-3B already hints at override.
