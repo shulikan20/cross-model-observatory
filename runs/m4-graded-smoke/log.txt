@@ -1,0 +1,16 @@
+03:21:13 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+03:21:39 [m4] sender qwen1.5b states + 12 summaries (26s); e.g. 'these results show that the coin is biased towards heads.'
+03:22:17 [m4] receiver smollm1.7b done (38s)
+03:22:17 [m4] smollm1.7b full           r 0.696  r(q>=0.6) 0.232
+03:22:17 [m4] smollm1.7b summary        r 0.745  r(q>=0.6) 0.000
+03:22:17 [m4] smollm1.7b counts         r 0.544  r(q>=0.6) -0.829
+03:22:17 [m4] smollm1.7b none           r 0.000  r(q>=0.6) 0.000
+03:22:17 [m4] smollm1.7b latent|0.5     r 0.616  r(q>=0.6) 0.116
+03:22:17 [m4] smollm1.7b self|0.5       r 0.786  r(q>=0.6) 0.773
+03:22:17 [m4] smollm1.7b shuffled|0.5   r -0.032  r(q>=0.6) -0.779
+03:22:17 [m4] smollm1.7b rand|0.5       r 0.276  r(q>=0.6) -0.106
+03:22:17 [m4] smollm1.7b latent|0.75    r 0.526  r(q>=0.6) -0.443
+03:22:17 [m4] smollm1.7b self|0.75      r -0.077  r(q>=0.6) 0.376
+03:22:17 [m4] smollm1.7b shuffled|0.75  r 0.166  r(q>=0.6) -0.295
+03:22:17 [m4] smollm1.7b rand|0.75      r 0.216  r(q>=0.6) -0.581
+03:22:17 [m4] done

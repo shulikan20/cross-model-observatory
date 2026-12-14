@@ -522,11 +522,11 @@
    "mode": "exploratory",
    "prediction": "prediction set before the M4 run",
    "kill_criterion": "no content type where latent > verbal",
-   "status": "proposed",
+   "status": "running",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-13T23:59:14",
-   "updated": "2026-12-13T23:59:14"
+   "updated": "2026-12-14T03:22:35"
   },
   {
    "id": "H-045",
@@ -735,6 +735,11 @@
   [
    "H-043",
    "runs/m3b-narrator",
+   "evidence"
+  ],
+  [
+   "H-044",
+   "runs/m4-graded",
    "evidence"
   ],
   [
@@ -1318,6 +1323,12 @@
    "confirmed_heldout",
    "criterion met 2/3 (Qwen K2 miss); BUT language reading not supported: English value-first paraphrase as misaligned as German (cos 0.36-0.43). Narrowed: stored span difference shared only across forms with the same value word in the same clause position",
    "2026-12-14T03:18:11"
+  ],
+  [
+   "H-044",
+   "running",
+   "M4 coin-flip graded task (exploratory) running on cloud; readings H1/H2/R in FINDINGS 2026-12-14",
+   "2026-12-14T03:22:35"
   ]
  ]
 }

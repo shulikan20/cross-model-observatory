@@ -3071,3 +3071,30 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **Small n:** the same-name cells are 10 donor rows each (2 contents × 5 recipient forms). The pattern repeats in 6 of 6 model × split cells.
 - **Reading (Hypothesis):** the stored fact is coded largely token-locally, at the value token and the positions it influences. Equivalence across languages and word orders is produced at retrieval (M1), not at storage.
 - Supersedes the "language-specific" wording of H-045. The registry note already says the reading was narrowed.
+
+## 2026-12-14 03:22 UTC — Expectations: M4, does a latent channel beat words for graded content? (H-044, exploratory)
+- **Task:** model A sees a record of 20 coin flips (heads-rate p ~ U(0.1, 0.9)). The graded content is the observed heads frequency q.
+  - B's readout: R = logp(" heads") − logp(" tails") after "\nQuestion: what will the next flip be?\nAnswer: The next flip will be".
+  - Metric: Pearson r(R, q) over 120 test records; plus r within q ≥ 0.6 ("resolution inside mostly heads").
+- **Sender and receivers:** sender Qwen-1.5B. Receivers SmolLM-1.7B and OLMo-1B (cross-family) and Qwen-1.5B (self).
+- **Channels:**
+  - full: B reads the record (ceiling);
+  - **summary:** A's own greedy one-sentence summary, relayed as "A colleague … said: …";
+  - **counts:** exact counts in words ("heads 13, tails 7");
+  - none: floor;
+  - **latent:** B's suffix states on a neutral prompt replaced by a ridge map of A's suffix states, at f 0.5 / 0.75. Map fit on 400 train records;
+  - self: B's own full-record suffix states patched in (ceiling of the patch site);
+  - shuffled: A's state from another record;
+  - rand: norm-matched random.
+- **Code:** `experiments/m4_graded.py`, `configs/m4_graded.yaml`.
+- **Smoke** (12 records, SmolLM only; pipeline check): runs in ~1 min. A's summaries are coarse ("the coin is biased towards heads").
+- **Readings** (best of the two f per receiver, selection acknowledged):
+  - **K0:** full r ≥ 0.5 in ≥ 2 receivers (otherwise the task can't discriminate).
+  - **H1 (H-044 for this task):** latent r ≥ summary r + 0.15, ≥ shuffled + 0.2 and ≥ rand + 0.2, in ≥ 2 of 3 receivers.
+  - **H2 (words with numbers suffice):** counts r ≥ latent r − 0.05 in ≥ 2 receivers.
+  - **R (resolution):** latent r(q ≥ 0.6) ≥ summary r(q ≥ 0.6) + 0.2 in ≥ 2 receivers.
+  - **Kill for H-044 here:** latent ≤ summary in ≥ 2 receivers.
+- **Expectation:**
+  - H1 not met overall: a three-level verbal summary already orders records well.
+  - R met: inside "mostly heads" the words carry nothing, and a latent state might carry something.
+  - H2 uncertain: small LMs may read written counts poorly.
