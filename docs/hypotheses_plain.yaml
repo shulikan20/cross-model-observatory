@@ -232,3 +232,23 @@ H-039:
   evidence: 'Refuted on held-out twins: the difference map reached 0.45 of a full switch (threshold 0.5;
     random 0.12). An ordinary whole-state map did better (0.70). Large rule changes are caught by ordinary
     maps; small ones (+k vs -k) need difference maps.'
+H-040:
+  plain: The bigger a rule's change in the model's late state, the better an ordinary map carries it to
+    another model.
+  evidence: Running (11 rules, pre-registered).
+H-041:
+  plain: Inside a model, the same content has the same working form whether it was given as a sentence,
+    a list, JSON, another language or a story.
+  evidence: Proposed; M1 running.
+H-042:
+  plain: A model's output language or style can be changed without changing its answer, and its answer
+    without changing its style.
+  evidence: Proposed (M2).
+H-043:
+  plain: A second component that reads the first model's internal state can predict when it will be wrong
+    better than the model's own confidence.
+  evidence: Proposed (M3).
+H-044:
+  plain: Passing internal states between models beats passing words only for graded information (degrees,
+    uncertainty), not for plain facts.
+  evidence: Proposed (M4); so far words have won for plain facts.

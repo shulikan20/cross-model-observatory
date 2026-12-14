@@ -128,5 +128,65 @@
   "level": "geometric, semantic",
   "status": "low priority",
   "result": ""
+ },
+ {
+  "order": 13,
+  "block": "M. Meaning-first (parallel, cheap)",
+  "experiment": "M1 Meaning vs expression: the same content in 6 forms (sentence, paraphrase, list, JSON, other language, story)",
+  "question": "Is there a layer band where content is the same whatever form expressed it, both geometrically and when patched across forms (H-041)?",
+  "could_show": "Whether meaning and its linguistic form are separable inside these models, or only look separable geometrically",
+  "level": "geometric, semantic, functional, causal",
+  "status": "planned: next on the cloud",
+  "result": ""
+ },
+ {
+  "order": 14,
+  "block": "M. Meaning-first (parallel, cheap)",
+  "experiment": "M2 Separating language realisation from task computation (double dissociation)",
+  "question": "Can output language or register be steered without hurting the answer, and the answer changed without changing the style (H-042)?",
+  "could_show": "Whether \"realisation\" is a separable function inside one Transformer, or entangled with reasoning",
+  "level": "functional, causal",
+  "status": "planned",
+  "result": ""
+ },
+ {
+  "order": 15,
+  "block": "M. Meaning-first (parallel, cheap)",
+  "experiment": "M3 Narrator grounding: predicting the doer from its text vs its internal state",
+  "question": "Does a narrator with access to the doer's internal state predict and improve the doer beyond the doer's own confidence (H-043)?",
+  "could_show": "Whether a separate interpretive component is grounded and useful, redundant, or just commentary",
+  "level": "functional, causal",
+  "status": "planned",
+  "result": ""
+ },
+ {
+  "order": 16,
+  "block": "M. Meaning-first \u00d7 C",
+  "experiment": "M4 Channels by content type: discrete vs graded content through text, structured and latent channels",
+  "question": "Does latent communication beat language only for hard-to-verbalise (graded) content (H-044)?",
+  "could_show": "Whether there is any case for a non-linguistic protocol between components",
+  "level": "functional",
+  "status": "after M1-M3 and Block C controls",
+  "result": ""
+ },
+ {
+  "order": 17,
+  "block": "M. Meaning-first (parallel, cheap)",
+  "experiment": "M5 Non-autoregressive encoders (BERT, RoBERTa) in existing structure analyses",
+  "question": "Do masked-LM encoders organise translations, relations and role binding like autoregressive LMs?",
+  "could_show": "Differences that the training objective might cause (not proof of cause)",
+  "level": "geometric, semantic",
+  "status": "planned (low cost)",
+  "result": ""
+ },
+ {
+  "order": 18,
+  "block": "M. Meaning-first (conceptual)",
+  "experiment": "Doer-Narrator architecture, persistent narrative, latent protocol, trained narrator",
+  "question": "Which components should exist, and how should they be connected?",
+  "could_show": "Kept conceptual until M2/M3/M4 show which functions separate and whether a narrator helps; training needs cloud compute (ask-list)",
+  "level": "\u2014",
+  "status": "conceptual",
+  "result": ""
  }
 ]

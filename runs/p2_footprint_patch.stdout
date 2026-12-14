@@ -26,3 +26,6 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
 00:10:06 [lpatch] B=qwen0.5b 826s
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7879.82it/s]
 00:11:14 [mem] footprint 7.5 GB (settled 6.6, RAM 16 GB)
+00:13:14 [mem] footprint 7.5 GB (settled 6.6, RAM 16 GB)
+00:15:14 [mem] footprint 7.5 GB (settled 6.6, RAM 16 GB)
+00:17:14 [mem] footprint 7.5 GB (settled 6.6, RAM 16 GB)

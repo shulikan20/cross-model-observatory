@@ -254,3 +254,8 @@ jobs:
     deps: [relations-stitch-explore]
     done: runs/p2-relations-stitch/confirm_qwen3b.json
     cmd: python3 -m experiments.p2_relations_stitch --split confirm && python3 -m experiments.p2_relations_stitch_score confirm
+  - id: m1-forms-smoke
+    where: mac   # Block M, M1 smoke (qwen0.5b, 3 contents): memory and pipeline check before the full run
+    deps: []
+    done: runs/m1-forms-smoke/qwen0.5b.json
+    cmd: python3 -m experiments.m1_forms --smoke

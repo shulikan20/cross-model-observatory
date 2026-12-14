@@ -175,3 +175,11 @@
     vs -k'' reached only 0.45, below my 0.5 threshold. Reading: which map works depends on how big the
     rule''s footprint in the state is. Also: vision models do not encode which object is on top in their
     pooled vectors at all, which explains why that never transferred.'
+- at: '2026-12-14T00:25:00Z'
+  text: 'New research direction added: Block M, meaning-first organisation (doer/narrator as a hypothesis
+    about separable functions, not an architecture to build). What the lab already shows: meaning-like
+    structure can form without language (vision models'' relation kinds steer LMs), but for discrete facts
+    every comparison so far favoured language over latent messages, and the communication loss we saw
+    was the sender leaving things out. First experiments: M1 meaning vs form (running), M2 separating
+    style from reasoning, M3 narrator grounding. Existing priorities unchanged; H-040 (rule footprint)
+    running.'

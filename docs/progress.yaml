@@ -1,5 +1,5 @@
-updated: '2026-12-13T23:40:00Z'
-eta_finish: Wed 16 - Thu 17 Dec 2026
+updated: '2026-12-14T00:25:00Z'
+eta_finish: 'Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel'
 items:
 - step: 1 Phase-1 close-out
   title: B1-B4 (shared vs remainder, pooling, in-context facts, latent vs text)
@@ -341,3 +341,42 @@ items:
   pct: 100
   note: 'Refuted as stated: the difference map reached 0.45 on held-out (threshold 0.5); ordinary maps
     carry add vs multiply at 0.70. Specific: a +k/-k difference does nothing'
+- step: 3 Rules (intervention)
+  title: 'H-040: does a rule''s footprint predict whether ordinary maps carry it? (11 rules)'
+  why: 'Explains H-039: small rule changes need difference maps, large ones may not'
+  state: running
+  machine: cloud
+  pct: 35
+  note: Pre-registered (Spearman >= 0.5, kill < 0.2); 6 new rules chosen before measuring; 1 of 3 recipients
+    done
+- step: M Meaning-first
+  title: 'Block M design: functions to tell apart, initial experiments, what stays conceptual'
+  why: 'New direction: can meaning be organised without depending on sentence generation? (docs/meaning_first.md,
+    D-033)'
+  state: done
+  machine: cloud
+  pct: 100
+  note: M1-M5 planned, H-041..H-044 proposed; architecture, trained narrator and latent protocol kept
+    conceptual
+- step: M Meaning-first
+  title: 'M1: is content the same inside the model whatever form expressed it? (H-041)'
+  why: Six forms (sentence, paraphrase, list, JSON, German, story); geometry and cross-form patching
+  state: running
+  machine: mac
+  pct: 10
+  note: Pre-registered; smoke check, then 3 model families on the Mac
+- step: M Meaning-first
+  title: 'M2: can output language/style be changed without touching the answer, and vice versa? (H-042)'
+  why: Is language realisation a separable function inside one model?
+  state: planned
+  machine: cloud
+  pct: 0
+  note: Double dissociation with random-direction controls
+- step: M Meaning-first
+  title: 'M3: does a narrator reading the doer''s internal state know more than the doer''s own confidence?
+    (H-043)'
+  why: Is a separate interpretive component grounded and useful, or just commentary?
+  state: planned
+  machine: cloud
+  pct: 0
+  note: ''
