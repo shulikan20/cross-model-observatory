@@ -618,11 +618,11 @@
    "mode": "exploratory",
    "prediction": "K1: one eighth b* with KV@rule E<=0.3, all others >=0.7, for >=2/3 rules in >=2/3 models (b* in 37.5-75% depth); K2 attn@query at b* <=0.3; K3 MLP@query after b* <=0.3 and >=0.7 before; noise at b* >=0.7",
    "kill_criterion": "in >=2/3 models, >=2/3 rules have no single eighth below 0.7",
-   "status": "refuted",
+   "status": "dropped",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T06:53:46",
-   "updated": "2026-12-14T07:11:59"
+   "updated": "2026-12-14T07:12:06"
   },
   {
    "id": "H-053",
@@ -1644,6 +1644,12 @@
    "proposed",
    "created",
    "2026-12-14T07:11:59"
+  ],
+  [
+   "H-052",
+   "dropped",
+   "Correction: status 'dropped', not 'refuted'. The kill was not met; the strict K1 failed because the kv_rule target was not a clean measure of the query read-in (design flaw), so the data neither support nor refute it. Superseded by H-053.",
+   "2026-12-14T07:12:06"
   ]
  ]
 }
