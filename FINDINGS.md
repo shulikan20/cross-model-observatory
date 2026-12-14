@@ -5350,3 +5350,19 @@ Run `runs/p2-select-compute` (cloud), scorer `experiments/p2_select_compute_scor
 - P3: attention b4's drop exceeds every attention drop in b0–b2.
 **Kill:** in no eligible primary cell does any single band (attention or MLP) drop R by ≥ 0.15 beyond noise. Reading if killed: the bands are sufficient but redundant, so selection is distributed.
 **Expectation, stated in advance:** attention 'all' must drop R heavily, because it removes all routing to "="; if not, the hook is broken. The design was fixed before the smoke; the smoke checks only that runs work and that sham equals base.
+
+## 2026-12-14 16:46 UTC: VR-1b explore result (H-066): precondition failed, so the test is uninterpretable
+**Observation.** The precondition P0 (each LM's own role vector steers "The one on top is the" to ≥ 0.80) holds in 1/4 LMs.
+- Oracle on fit comparisons, best layer: Qwen-1.5B 0.74 (test 0.83); Qwen-3B 0.67; SmolLM-1.7B 0.61; OLMo-1B 0.46.
+- The script stopped the three LMs under 0.70, as designed.
+- In Qwen-1.5B (layer 21, n=78, α=1 and 3, best per source): DINOv2 0.67, ViT 0.62, CLIP 0.67, against floors of random ViT 0.54, box coordinates 0.56 and random direction 0.51.
+**Result.** H-066 is not testable with this design (P0 not met; the scorer marks P1 uninterpretable). Confirm will not be run; the one look stays unused.
+**Diagnosis:** insufficient measurement sensitivity on the LM side. The intervention does not reach a representation the readout uses.
+- The role vector comes from "Above/Below the y there is a x" at the object token.
+- Adding it to the object token in "In the picture there is a x and a y. The one on top is the" barely moves the choice, even when it is the LM's own vector.
+- So the failure says nothing yet about whether vision role information is usable. VR-1a (H-063, vision side) stands.
+**Exploratory note (one model, not a test):** in Qwen-1.5B, image-only vectors beat the floors by +0.06 to +0.11.
+**Next (proposal):** the readout must first be shown steerable. Options:
+- steer at the readout position instead of the object token;
+- derive the LM role vector from the same prompt frame, by contrasting "The one on top is the x" states.
+This is a redesign, so anything run from it is exploratory until it is pre-registered anew.

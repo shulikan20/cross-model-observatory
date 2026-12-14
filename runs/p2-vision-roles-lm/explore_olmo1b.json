@@ -1,0 +1,14 @@
+{
+ "model": "olmo1b",
+ "L": 16,
+ "split": "explore",
+ "oracle_fit": {
+  "4": 0.45,
+  "8": 0.4,
+  "12": 0.4625
+ },
+ "layer": 12,
+ "n": 78,
+ "acc": {},
+ "stopped": "oracle < 0.70: insufficient measurement sensitivity"
+}
