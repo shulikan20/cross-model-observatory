@@ -562,7 +562,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T04:43:22",
-   "updated": "2026-12-14T04:48:07"
+   "updated": "2026-12-14T04:48:33"
   }
  ],
  "hypothesis_runs": [
@@ -1426,6 +1426,12 @@
    "confirmed_heldout",
    "held-out objects: Qwen 1.07 (ctrl<=0.17), SmolLM 0.95 (ctrl<=0.08); OLMo unspecific (other 0.53)",
    "2026-12-14T04:48:07"
+  ],
+  [
+   "H-047",
+   "confirmed_heldout",
+   "criterion met (Qwen, SmolLM) BUT post hoc order split: SmolLM effect mostly when the larger item is mentioned second (0.39 vs 1.51); order-independent only in Qwen",
+   "2026-12-14T04:48:33"
   ]
  ]
 }

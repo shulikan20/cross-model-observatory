@@ -3281,3 +3281,19 @@ sqswap is mostly unfollowed outside its format (n < 5).
   - In OLMo, other arithmetic codes push the same way, so its code is not specific.
 - **Interpretation (Hypothesis):** these models compute comparisons with a shared direction-of-comparison component at ~75% depth. The invented-rule code points at it.
 - **Caveat:** E is measured on the first answer token of the object name. Steering might also favour the second-mentioned item in general. Both orders are included, and the random and other controls stay low in Qwen and SmolLM, which argues against a position bias.
+
+## 2026-12-14 04:48 UTC — H-047 post hoc: mention order. Qwen is order-independent; SmolLM is mostly "the second item"
+Median E (f 0.75, α 2), split by whether the "more" item is mentioned first or second. Counts are approximate: "boat" is a low item in one held-out pair and a high item in another.
+
+| model | held-out: more-first / more-second | explore v2: more-first / more-second |
+|---|---|---|
+| Qwen-1.5B | 1.00 / 1.23 | 0.89 / 0.93 |
+| SmolLM-1.7B | 0.39 / 1.51 | 0.05 / 1.23 |
+| OLMo-1B | 0.42 / −0.20 | 0.61 / 0.00 |
+
+- **Observation:**
+  - In Qwen the code moves the comparison in both orders: a direction-of-comparison effect.
+  - In SmolLM most of the effect appears when the larger item is mentioned second. The code may there largely act as "pick the later item", which in "a ¶ b → larger" twins correlates with… nothing in particular, since a and b are random. Yet it pushes toward the second-mentioned object.
+  - So SmolLM's pass of H-047 is weaker than the medians suggested.
+- **Revised H-047 reading:** clear and order-independent in Qwen-1.5B (1 of 3 models). Order-dependent in SmolLM. Unspecific in OLMo.
+  - The registered criterion was met. The order split was not part of it and is post hoc, but it changes how much weight the result deserves.

@@ -278,5 +278,6 @@ H-046:
 H-047:
   plain: The same internal "larger vs smaller" code a model uses for numbers (learned from a made-up symbol)
     also decides everyday comparisons, like which is smaller, a mouse or an elephant.
-  evidence: 'Confirmed on new object pairs in Qwen and SmolLM; in OLMo other codes push the same way, so
-    it is not specific there.'
+  evidence: 'Met its test on new object pairs in Qwen and SmolLM, but a check afterwards shows that only
+    in Qwen it works whichever item is named first; in SmolLM it mostly favours the second-named item,
+    and in OLMo it is not specific.'
