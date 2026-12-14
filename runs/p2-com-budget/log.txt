@@ -1,3 +1,7 @@
 12:22:38 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 12:24:38 [mem] footprint 3.1 GB (settled None, RAM 16 GB)
 12:24:41 [com] donor qwen1.5b (123s)
+12:26:38 [mem] footprint 3.7 GB (settled None, RAM 16 GB)
+12:26:48 [com] donor smollm1.7b (126s)
+12:28:38 [mem] footprint 3.4 GB (settled None, RAM 16 GB)
+12:30:38 [mem] footprint 3.4 GB (settled None, RAM 16 GB)

@@ -158,8 +158,10 @@ def _background(rng, W):
     return im.resize((W, W), Image.BICUBIC).convert("RGBA")
 
 
-def render_v2(s, seed=0, W=224, distractors=None):
-    """Render one G3b scene, deterministic in (s['id'], seed). distractors: names usable as the distractor."""
+def render_v2(s, seed=0, W=224, distractors=None, return_boxes=False):
+    """Render one G3b scene, deterministic in (s['id'], seed). distractors: names usable as the distractor.
+    return_boxes (added 2026-12-14 for VR-1; image unchanged): also return the pasted boxes in paste order
+    (vertical relations: [bottom object, top object])."""
     from PIL import ImageDraw
     rng = np.random.default_rng(seed * 100019 + s["id"] + 7)
     bg = _background(rng, W)
@@ -219,4 +221,4 @@ def render_v2(s, seed=0, W=224, distractors=None):
             px, py = float(rng.uniform(0, W - D.width)), float(rng.uniform(0, W - D.height))
             if px + D.width + 10 < x0 or px > x1 + 10 or py + D.height + 10 < y0 or py > y1 + 10:
                 bg.paste(D, (int(px), int(py)), D); break
-    return bg.convert("RGB")
+    return (bg.convert("RGB"), boxes[:2]) if return_boxes else bg.convert("RGB")
