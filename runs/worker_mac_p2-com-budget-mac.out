@@ -6,3 +6,25 @@ Traceback (most recent call last):
   File "/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_com_budget.py", line 29, in <module>
     import numpy as np
 ModuleNotFoundError: No module named 'numpy'
+
+=== 2026-12-14T14:40:39+00:00 mac start: python3 -m experiments.p2_com_budget --stage donor && python3 -m experiments.p2_com_budget --stage recipient && python3 experiments/p2_com_budget_score.py > runs/p2-com-budget/score.txt
+15:40:42 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4788.76it/s]
+/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-pius4nkr'}
+  warnings.warn(
+
+=== 2026-12-14T14:45:49+00:00 mac start: python3 -m experiments.p2_com_budget --stage donor && python3 -m experiments.p2_com_budget --stage recipient && python3 experiments/p2_com_budget_score.py > runs/p2-com-budget/score.txt
+15:45:53 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6161.12it/s]
+15:46:22 [com] donor qwen1.5b (30s)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5418.29it/s]
+15:46:57 [com] donor smollm1.7b (35s)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:03<08:58,  3.03s/it]Loading weights:  34%|███▎      | 60/179 [00:03<00:04, 26.24it/s]Loading weights:  46%|████▋     | 83/179 [00:03<00:03, 27.87it/s]Loading weights:  54%|█████▍    | 97/179 [00:04<00:02, 31.43it/s]Loading weights:  60%|██████    | 108/179 [00:04<00:02, 29.77it/s]Loading weights:  65%|██████▍   | 116/179 [00:05<00:02, 25.33it/s]Loading weights:  69%|██████▉   | 124/179 [00:05<00:02, 21.44it/s]Loading weights:  75%|███████▌  | 135/179 [00:06<00:02, 21.98it/s]Loading weights:  81%|████████  | 145/179 [00:06<00:01, 27.57it/s]Loading weights:  84%|████████▍ | 151/179 [00:06<00:01, 24.81it/s]Loading weights:  87%|████████▋ | 156/179 [00:06<00:00, 26.77it/s]Loading weights:  90%|████████▉ | 161/179 [00:07<00:00, 25.79it/s]Loading weights:  94%|█████████▍| 168/179 [00:07<00:00, 25.11it/s]Loading weights: 100%|██████████| 179/179 [00:07<00:00, 24.39it/s]
+15:47:26 [com] donor olmo1b (29s)
+15:47:26 [com] donor done
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x000000020475b080 (most recent call first):
+  <no Python frame>
