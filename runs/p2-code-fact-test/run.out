@@ -1,0 +1,12 @@
+23:16:45 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  40%|████      | 136/338 [00:00<00:00, 1342.85it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2075.18it/s]
+23:17:48 [aswap] qwen1.5b done (63s); train twins {'maxmin': 30, 'mm_fn': 30, 'firstsec': 30, 'opswap': 30}
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 140/434 [00:00<00:00, 1399.73it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 2245.97it/s]
+23:18:45 [mem] footprint 8.1 GB (settled None, RAM 16 GB)
+23:19:27 [aswap] qwen3b done (100s); train twins {'maxmin': 30, 'mm_fn': 30, 'firstsec': 30, 'opswap': 30}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 2439.01it/s]
+23:20:19 [aswap] smollm1.7b done (52s); train twins {'maxmin': 30, 'mm_fn': 30, 'firstsec': 30, 'opswap': 30}
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:00<02:23,  1.24it/s]Loading weights:   1%|          | 2/179 [00:01<01:36,  1.83it/s]Loading weights:  45%|████▍     | 80/179 [00:01<00:00, 101.88it/s]Loading weights:  61%|██████    | 109/179 [00:01<00:00, 114.32it/s]Loading weights:  74%|███████▎  | 132/179 [00:01<00:00, 113.90it/s]Loading weights:  84%|████████▍ | 151/179 [00:01<00:00, 110.09it/s]Loading weights:  93%|█████████▎| 167/179 [00:01<00:00, 118.15it/s]Loading weights: 100%|██████████| 179/179 [00:02<00:00, 86.98it/s] 
+23:20:45 [mem] footprint 4.5 GB (settled None, RAM 16 GB)
+23:20:55 [aswap] olmo1b done (36s); train twins {'maxmin': 30, 'mm_fn': 30, 'firstsec': 30, 'opswap': 30}
+23:20:55 [aswap] done

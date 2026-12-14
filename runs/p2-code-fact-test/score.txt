@@ -1,0 +1,21 @@
+
+olmo1b: used {'maxmin': 18, 'firstsec': 3} own {maxmin: 0.86, firstsec: 0.46} gate {'maxmin': True, 'firstsec': False}
+  target maxmin: own +1.00 mm_fn +0.86 firstsec +0.24 opswap +0.02 rand +0.05
+  firstsec->maxmin by order: {'a_gt_b': 0.37721470685720926, 'n_gt': 10, 'a_lt_b': -0.6767405985706343, 'n_lt': 8}
+
+qwen1.5b: used {'maxmin': 18, 'firstsec': 17} own {maxmin: 0.98, firstsec: 0.96} gate {'maxmin': True, 'firstsec': True}
+  target maxmin: own +1.00 mm_fn +0.92 firstsec +0.27 opswap +0.25 rand +0.06
+  target firstsec: own +1.00 maxmin -0.13 mm_fn -0.09 opswap +0.27 rand +0.07
+  firstsec->maxmin by order: {'a_gt_b': 0.4376708870162097, 'n_gt': 10, 'a_lt_b': -0.3068935389159304, 'n_lt': 8}
+
+qwen3b: used {'maxmin': 18, 'firstsec': 18} own {maxmin: 0.87, firstsec: 0.97} gate {'maxmin': True, 'firstsec': True}
+  target maxmin: own +1.00 mm_fn +0.99 firstsec +0.63 opswap +0.02 rand +0.15
+  target firstsec: own +1.00 maxmin -0.23 mm_fn -0.23 opswap -0.04 rand -0.05
+  firstsec->maxmin by order: {'a_gt_b': 0.6415782539193668, 'n_gt': 10, 'a_lt_b': -0.19649318330867788, 'n_lt': 8}
+
+smollm1.7b: used {'maxmin': 18, 'firstsec': 8} own {maxmin: 0.85, firstsec: 0.55} gate {'maxmin': True, 'firstsec': True}
+  target maxmin: own +1.00 mm_fn +0.97 firstsec +0.14 opswap -0.02 rand +0.04
+  target firstsec: own +1.00 maxmin -0.45 mm_fn -0.60 opswap +0.24 rand +0.23
+  firstsec->maxmin by order: {'a_gt_b': 0.14025933848751665, 'n_gt': 10, 'a_lt_b': -0.5716111635266241, 'n_lt': 8}
+
+accounts: {}

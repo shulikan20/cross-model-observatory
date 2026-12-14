@@ -1,0 +1,411 @@
+{
+ "model": "smollm1.7b",
+ "rows": [
+  {
+   "target": "maxmin",
+   "Mc": 1.6539230346679688,
+   "Mf": -0.37456703186035156,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 5 \u00b6 6 =",
+   "own|0.75|1": 0.8402727564214072,
+   "mm_fn|0.75|1": 0.8550276301276994,
+   "firstsec|0.75|1": -0.499206873822887,
+   "opswap|0.75|1": -0.04053735121244404,
+   "rand|0.75|1": -0.11260135043013109
+  },
+  {
+   "target": "maxmin",
+   "Mc": 1.298971176147461,
+   "Mf": -2.0442333221435547,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 4 \u00b6 2 =",
+   "own|0.75|1": 0.867579470613338,
+   "mm_fn|0.75|1": 0.818446122265949,
+   "firstsec|0.75|1": 0.13895237454087797,
+   "opswap|0.75|1": -0.11716896717370245,
+   "rand|0.75|1": -0.051286454488299306
+  },
+  {
+   "target": "maxmin",
+   "Mc": 2.0579700469970703,
+   "Mf": 0.5919761657714844,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 7 \u00b6 8 =",
+   "own|0.75|1": 0.74868690338185,
+   "mm_fn|0.75|1": 0.7684916660486623,
+   "firstsec|0.75|1": -0.6407911496572353,
+   "opswap|0.75|1": -0.006760276436599909,
+   "rand|0.75|1": 0.10292045275649457
+  },
+  {
+   "target": "maxmin",
+   "Mc": 2.751504898071289,
+   "Mf": 0.17574691772460938,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 1 \u00b6 6 =",
+   "own|0.75|1": 0.987760276473058,
+   "mm_fn|0.75|1": 1.0845673147768984,
+   "firstsec|0.75|1": -0.8630245423895488,
+   "opswap|0.75|1": -0.3426159706214053,
+   "rand|0.75|1": 0.08635041549451697
+  },
+  {
+   "target": "maxmin",
+   "Mc": 2.6589126586914062,
+   "Mf": 0.21850204467773438,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 2 \u00b6 3 =",
+   "own|0.75|1": 0.8400558665330705,
+   "mm_fn|0.75|1": 0.8329279596835585,
+   "firstsec|0.75|1": -0.3138506728916011,
+   "opswap|0.75|1": 0.2454665105613383,
+   "rand|0.75|1": 0.027711301014945157
+  },
+  {
+   "target": "maxmin",
+   "Mc": 1.7994422912597656,
+   "Mf": -1.3774738311767578,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 3 \u00b6 1 =",
+   "own|0.75|1": 0.8526097504891574,
+   "mm_fn|0.75|1": 0.8443233416525628,
+   "firstsec|0.75|1": 0.14580405242735583,
+   "opswap|0.75|1": -0.17756225313231896,
+   "rand|0.75|1": -0.0403495637357643
+  },
+  {
+   "target": "maxmin",
+   "Mc": 1.2227230072021484,
+   "Mf": -2.420083999633789,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 5 \u00b6 3 =",
+   "own|0.75|1": 0.8664696211280289,
+   "mm_fn|0.75|1": 0.8121217039814019,
+   "firstsec|0.75|1": 0.16502083900559197,
+   "opswap|0.75|1": 0.057991077973485246,
+   "rand|0.75|1": -0.10175403690284206
+  },
+  {
+   "target": "maxmin",
+   "Mc": 1.3270626068115234,
+   "Mf": -2.16748046875,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 9 \u00b6 6 =",
+   "own|0.75|1": 0.7722786606369467,
+   "mm_fn|0.75|1": 0.7449833446770374,
+   "firstsec|0.75|1": 0.12928711506227394,
+   "opswap|0.75|1": 0.05625804043016199,
+   "rand|0.75|1": 0.1740160587551108
+  },
+  {
+   "target": "maxmin",
+   "Mc": 3.6026382446289062,
+   "Mf": 0.8277187347412109,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 2 \u00b6 4 =",
+   "own|0.75|1": 0.9231787041613024,
+   "mm_fn|0.75|1": 0.9303697889208355,
+   "firstsec|0.75|1": -0.3848941854766482,
+   "opswap|0.75|1": 0.15775364864038183,
+   "rand|0.75|1": 0.21858299475481097
+  },
+  {
+   "target": "maxmin",
+   "Mc": 1.266885757446289,
+   "Mf": -1.3904380798339844,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 9 \u00b6 2 =",
+   "own|0.75|1": 0.7922391783537647,
+   "mm_fn|0.75|1": 0.7651519556015886,
+   "firstsec|0.75|1": 0.15223553207967538,
+   "opswap|0.75|1": -0.14492647517985535,
+   "rand|0.75|1": -0.037309710070965965
+  },
+  {
+   "target": "maxmin",
+   "Mc": 1.504196286201477,
+   "Mf": -1.9801387786865234,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 9 \u00b6 5 =",
+   "own|0.75|1": 0.8281585773116792,
+   "mm_fn|0.75|1": 0.8165606527907944,
+   "firstsec|0.75|1": 0.10355950915539548,
+   "opswap|0.75|1": -0.02444718672431818,
+   "rand|0.75|1": 0.03808086573476821
+  },
+  {
+   "target": "maxmin",
+   "Mc": 3.9883997440338135,
+   "Mf": 0.7836151123046875,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 3 \u00b6 6 =",
+   "own|0.75|1": 0.8958665706579925,
+   "mm_fn|0.75|1": 0.8335608195335743,
+   "firstsec|0.75|1": -0.502431177396013,
+   "opswap|0.75|1": -0.12963759949251,
+   "rand|0.75|1": 0.027648575072417535
+  },
+  {
+   "target": "maxmin",
+   "Mc": 4.1310882568359375,
+   "Mf": 1.543905258178711,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 3 \u00b6 7 =",
+   "own|0.75|1": 0.9672013795045667,
+   "mm_fn|0.75|1": 1.0761344677826852,
+   "firstsec|0.75|1": -0.9860951070789551,
+   "opswap|0.75|1": -0.01471953194748859,
+   "rand|0.75|1": -0.27028764498547286
+  },
+  {
+   "target": "maxmin",
+   "Mc": 1.6690140962600708,
+   "Mf": -2.2819271087646484,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 9 \u00b6 4 =",
+   "own|0.75|1": 0.8090807511485795,
+   "mm_fn|0.75|1": 0.784116835049151,
+   "firstsec|0.75|1": 0.13315046056474786,
+   "opswap|0.75|1": -0.012489433256241904,
+   "rand|0.75|1": 0.14155482545777456
+  },
+  {
+   "target": "maxmin",
+   "Mc": 1.1690940856933594,
+   "Mf": -2.9812793731689453,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 8 \u00b6 3 =",
+   "own|0.75|1": 0.9067404087379037,
+   "mm_fn|0.75|1": 0.8298995578336491,
+   "firstsec|0.75|1": 0.1415663024341553,
+   "opswap|0.75|1": -0.10096595068637693,
+   "rand|0.75|1": 0.14852956652853802
+  },
+  {
+   "target": "maxmin",
+   "Mc": 0.6065712571144104,
+   "Mf": -3.291105270385742,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 7 \u00b6 6 =",
+   "own|0.75|1": 0.8483145250391709,
+   "mm_fn|0.75|1": 0.8081741785532979,
+   "firstsec|0.75|1": 0.26839180310924426,
+   "opswap|0.75|1": 0.14487363401249273,
+   "rand|0.75|1": -0.047168467180645705
+  },
+  {
+   "target": "maxmin",
+   "Mc": 1.1889801025390625,
+   "Mf": -0.050159454345703125,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 8 \u00b6 9 =",
+   "own|0.75|1": 0.903926017368925,
+   "mm_fn|0.75|1": 1.1138492702404004,
+   "firstsec|0.75|1": -0.9004842488293985,
+   "opswap|0.75|1": 0.5045669139988855,
+   "rand|0.75|1": 0.2529099568085755
+  },
+  {
+   "target": "maxmin",
+   "Mc": 1.2592411041259766,
+   "Mf": -3.117940902709961,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u00b6 b means the larger of a and b.|| So 7 \u00b6 4 =",
+   "own|0.75|1": 0.8331346322111949,
+   "mm_fn|0.75|1": 0.7894722393616465,
+   "firstsec|0.75|1": 0.13262384831783813,
+   "opswap|0.75|1": 0.03911971916908071,
+   "rand|0.75|1": 0.12672033339956704
+  },
+  {
+   "target": "firstsec",
+   "Mc": -0.017183303833007812,
+   "Mf": -0.1830902099609375,
+   "used": false,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 9 \u25b3 4 ="
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.40869325399398804,
+   "Mf": -0.4108467102050781,
+   "used": false,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 5 \u25b3 2 ="
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.48185914754867554,
+   "Mf": -0.7111854553222656,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 2 \u25b3 5 =",
+   "maxmin|0.75|1": -0.2747710365429759,
+   "mm_fn|0.75|1": -0.3910605967725666,
+   "own|0.75|1": 0.48389842968865804,
+   "opswap|0.75|1": 0.12965329129489472,
+   "rand|0.75|1": 0.12506650315720444
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.8163928389549255,
+   "Mf": -0.7112045288085938,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 6 \u25b3 8 =",
+   "maxmin|0.75|1": -0.26727391506854137,
+   "mm_fn|0.75|1": -0.295101403571626,
+   "own|0.75|1": 0.5328049492386133,
+   "opswap|0.75|1": -0.22173395267228538,
+   "rand|0.75|1": 0.14745768154622424
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.19597816467285156,
+   "Mf": -0.5331745147705078,
+   "used": false,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 7 \u25b3 4 ="
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.6159667372703552,
+   "Mf": -0.1373157501220703,
+   "used": false,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 8 \u25b3 9 ="
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.9353581070899963,
+   "Mf": -0.8819484710693359,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 1 \u25b3 8 =",
+   "maxmin|0.75|1": -0.23296794339137164,
+   "mm_fn|0.75|1": -0.33168623333823666,
+   "own|0.75|1": 0.5841536772928378,
+   "opswap|0.75|1": -0.020979460201588456,
+   "rand|0.75|1": 0.12865451848834406
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.882020890712738,
+   "Mf": -1.2040138244628906,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 1 \u25b3 5 =",
+   "maxmin|0.75|1": -0.050483608209703136,
+   "mm_fn|0.75|1": -0.11397635655099433,
+   "own|0.75|1": 0.5135007274017221,
+   "opswap|0.75|1": 0.13357435762848893,
+   "rand|0.75|1": 0.14381772825791753
+  },
+  {
+   "target": "firstsec",
+   "Mc": -0.06853675842285156,
+   "Mf": -0.5565052032470703,
+   "used": false,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 9 \u25b3 5 ="
+  },
+  {
+   "target": "firstsec",
+   "Mc": -0.7223663330078125,
+   "Mf": -1.00787353515625,
+   "used": false,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 9 \u25b3 3 ="
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.4630699157714844,
+   "Mf": -0.292694091796875,
+   "used": false,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 4 \u25b3 3 ="
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.4637870788574219,
+   "Mf": -0.4044475555419922,
+   "used": false,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 8 \u25b3 6 ="
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.4876536726951599,
+   "Mf": -0.24797630310058594,
+   "used": false,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 9 \u25b3 7 ="
+  },
+  {
+   "target": "firstsec",
+   "Mc": 1.0213966369628906,
+   "Mf": -0.11015129089355469,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 2 \u25b3 9 =",
+   "maxmin|0.75|1": -0.23318224648002467,
+   "mm_fn|0.75|1": -0.3357077961153429,
+   "own|0.75|1": 0.5770939070251173,
+   "opswap|0.75|1": 0.177041315989529,
+   "rand|0.75|1": -0.07582717102368788
+  },
+  {
+   "target": "firstsec",
+   "Mc": 1.0333805084228516,
+   "Mf": -0.8781948089599609,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 1 \u25b3 6 =",
+   "maxmin|0.75|1": -0.15704897946151328,
+   "mm_fn|0.75|1": -0.21396192287890037,
+   "own|0.75|1": 0.5941284114402484,
+   "opswap|0.75|1": 0.1789095364671887,
+   "rand|0.75|1": 0.11386367808935399
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.4249267578125,
+   "Mf": 0.10384178161621094,
+   "used": false,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 3 \u25b3 1 ="
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.4886665344238281,
+   "Mf": -0.8216514587402344,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 2 \u25b3 6 =",
+   "maxmin|0.75|1": -0.3351955795185914,
+   "mm_fn|0.75|1": -0.3761339419840928,
+   "own|0.75|1": 0.6545843862448034,
+   "opswap|0.75|1": 0.11500850092578575,
+   "rand|0.75|1": 0.07693920091297614
+  },
+  {
+   "target": "firstsec",
+   "Mc": 0.7471160292625427,
+   "Mf": -0.467254638671875,
+   "used": true,
+   "item": "In Zeta arithmetic, a \u25b3 b means the first of a and b.|| So 1 \u25b3 2 =",
+   "maxmin|0.75|1": -0.42236133253564057,
+   "mm_fn|0.75|1": -0.40140260812940803,
+   "own|0.75|1": 0.520297506218661,
+   "opswap|0.75|1": 0.2888876814533832,
+   "rand|0.75|1": 0.23306995042004766
+  }
+ ],
+ "geo": {
+  "0.75|maxmin|maxmin": 1.0000000000000002,
+  "0.75|maxmin|mm_fn": 0.7571554458540207,
+  "0.75|maxmin|firstsec": -0.0931060516640077,
+  "0.75|maxmin|opswap": 0.06494488513471315,
+  "0.75|mm_fn|maxmin": 0.7571554458540207,
+  "0.75|mm_fn|mm_fn": 0.9999999999999999,
+  "0.75|mm_fn|firstsec": -0.15068585412326413,
+  "0.75|mm_fn|opswap": 0.11016800587268309,
+  "0.75|firstsec|maxmin": -0.0931060516640077,
+  "0.75|firstsec|mm_fn": -0.15068585412326413,
+  "0.75|firstsec|firstsec": 1.0,
+  "0.75|firstsec|opswap": 0.13448063320394749,
+  "0.75|opswap|maxmin": 0.06494488513471315,
+  "0.75|opswap|mm_fn": 0.11016800587268309,
+  "0.75|opswap|firstsec": 0.13448063320394749,
+  "0.75|opswap|opswap": 0.9999999999999998
+ },
+ "ntrain": {
+  "maxmin": 30,
+  "mm_fn": 30,
+  "firstsec": 30,
+  "opswap": 30
+ }
+}

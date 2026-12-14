@@ -5851,3 +5851,29 @@ Random controls: 0.01–0.19.
 - **Confirmed** if E(firstsec → maxmin | a > b) − E(… | a < b) ≥ 0.5 in ≥ 3/4 models.
 - **Kill:** difference < 0.2 in ≥ 2 eligible models, or E ≥ 0.5 on both splits in ≥ 2 models (output space).
 - **Reported, no prediction:** maxmin → firstsec by order.
+
+## 2026-12-14 23:26 UTC — Result: H-070 confirmed on held-out items (test split, one look; 3/3 eligible models, 2 families)
+**Run:** `runs/p2-code-fact-test/` (`score.txt`).
+
+firstsec code → maxmin targets, by operand order:
+
+| model | a > b | a < b | difference |
+|---|---|---|---|
+| Qwen-1.5B | +0.44 | −0.31 | 0.74 |
+| Qwen-3B | +0.64 | −0.20 | 0.84 |
+| SmolLM-1.7B | +0.14 | −0.57 | 0.71 |
+| OLMo-1B (*ineligible*: only 3 first/second pairs pass the gate) | +0.38 | −0.68 | 1.05 |
+
+- The criterion (≥ 0.5 in ≥ 3/4 models) is met by all 3 eligible models.
+- Kill not met: no model is below 0.2, and none has ≥ 0.5 on both splits.
+- **H-070 → confirmed on held-out items.**
+  - Not independently replicated: same code and generator.
+  - Families: Qwen and SmolLM. OLMo, the third family, failed competence on "first / second", as on val.
+- **Reported, no prediction:** maxmin → firstsec is again negative overall (−0.13 to −0.45).
+- **Asymmetry in SmolLM:** the effect there is carried mostly by the a < b side (+0.14 vs −0.57).
+
+**Reading (hypothesis):**
+- Two codes with near-orthogonal directions carry *different* selection functions: by position (first/second) and by size (larger/smaller).
+- Both are read through a shared "which operand is emitted" stage, and each keeps its own function when moved into the other rule's context.
+- This argues against the H-057/H-060 code being an output-space code. It is evidence for function-specific codes over a shared readout.
+- It does not settle procedure vs function (RF-1/RF-1b were inconclusive on that).

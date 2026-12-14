@@ -370,7 +370,7 @@ Predictions that failed, all logged:
 **Revised order:**
 1. geometry recalibration (**done**: H-027 and H-028 survive; H-033 downgraded to alive);
 2. rule-content factorial (what the H-057/H-060 code tracks: function, procedure, interpretation, wording or output space; Todd et al. as reference). **First results, RF-1 and RF-1b:**
-   - A "first → second" code moves max/min answers by operand position in all 4 models. The max/min code moves first/second answers by size. Each code carries its own function within a shared "which operand" readout, so the codes are not output-space codes.
+   - A "first → second" code moves max/min answers by operand position in all 4 models; **confirmed on held-out items (H-070; 3/3 eligible models, 2 families; OLMo ineligible)**. The max/min code moves first/second answers by size. Each code carries its own function within a shared "which operand" readout, so the codes are not output-space codes.
    - The procedure factor is still open: small models fail max/min rules worded through a reversed concept ("a + b minus the smaller…").
    - In Qwen, the max/min code switches procedural wordings strongly, but not the reverse. A dose test traced this to differential *sensitivity* along a shared direction (H-069 refuted).
    - Some models partly read "first/second" as "smaller/larger".

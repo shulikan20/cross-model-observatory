@@ -834,11 +834,11 @@
    "mode": "confirmatory",
    "prediction": "On test pairs, E(firstsec code -> maxmin | a>b) - E(... | a<b) >= 0.5 in >= 3 of 4 models (Qwen-1.5B, Qwen-3B, SmolLM-1.7B, OLMo-1B), with both maxmin and firstsec passing the competence gate.",
    "kill_criterion": "The difference is < 0.2 in >= 2 of 4 eligible models, or E >= 0.5 on both order splits in >= 2 models (output-space account).",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T23:16:40",
-   "updated": "2026-12-14T23:16:40"
+   "updated": "2026-12-14T23:26:53"
   }
  ],
  "hypothesis_runs": [
@@ -1260,6 +1260,11 @@
   [
    "H-069",
    "runs/p2-code-fact-h069",
+   "evidence"
+  ],
+  [
+   "H-070",
+   "runs/p2-code-fact-test",
    "evidence"
   ]
  ],
@@ -2235,6 +2240,12 @@
    "proposed",
    "created",
    "2026-12-14T23:16:40"
+  ],
+  [
+   "H-070",
+   "confirmed_heldout",
+   "Test split, one look: difference 0.74 / 0.84 / 0.71 in Qwen-1.5B, Qwen-3B, SmolLM-1.7B (3/3 eligible; OLMo ineligible, 3 pairs). Not independently replicated.",
+   "2026-12-14T23:26:53"
   ]
  ]
 }
