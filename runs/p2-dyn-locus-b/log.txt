@@ -1,2 +1,3 @@
 11:38:59 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 11:40:59 [mem] footprint 3.6 GB (settled None, RAM 16 GB)
+11:42:59 [mem] footprint 3.6 GB (settled None, RAM 16 GB)

@@ -5,29 +5,26 @@
   could_show: Whether cross-model transfer of a concept is real or a layer artefact
   level: functional, causal
   status: done
-  result: Replicated. Transfer works about as well as patching the model's own deep state, so the gain
-    is mostly a depth effect, not something special about the donor.
+  result: Replicated. Transfer works about as well as patching the model's own deep state, so the gain is mostly a depth effect,
+    not something special about the donor.
 - order: 2
   block: A. Shared structure that works
   experiment: 'Stitching: map one model''s states into another mid-computation (H-029)'
-  question: When a model's state is mapped into another model, does the second model still compute the
-    right answer?
-  could_show: Whether shared structure is usable, and whether that depends on what the map was fitted
-    on
+  question: When a model's state is mapped into another model, does the second model still compute the right answer?
+  could_show: Whether shared structure is usable, and whether that depends on what the map was fitted on
   level: functional, causal
   status: done
-  result: 'Confirmed on held-out problems: maps fitted on arithmetic text carry about half the effect
-    across families at mid depth; the effect fails at late depth.'
+  result: 'Confirmed on held-out problems: maps fitted on arithmetic text carry about half the effect across families at mid
+    depth; the effect fails at late depth.'
 - order: 3
   block: A. Shared structure that works
   experiment: Rule transplant by replacement (H-031)
-  question: Can an invented operator learned in context by one model be transplanted into a different-family
-    model?
+  question: Can an invented operator learned in context by one model be transplanted into a different-family model?
   could_show: Rule transfer (works on new problems) vs fact transfer
   level: causal
   status: done
-  result: 'Confirmed on held-out problems but small: cross-family about 0.11 of the full effect, 64% of
-    within-family. Adding states instead of replacing them did nothing.'
+  result: 'Confirmed on held-out problems but small: cross-family about 0.11 of the full effect, 64% of within-family. Adding
+    states instead of replacing them did nothing.'
 - order: 4
   block: A. Shared structure that works
   experiment: 'Coverage maps: which layers and positions of A drive B'
@@ -35,21 +32,20 @@
   could_show: Where functional correspondence lives, beyond geometric similarity
   level: functional
   status: late depth resolved; what crosses is a rule-identity code (A-cov)
-  result: 'Mid depth: general maps work through the rule tokens. Late depth: only a map trained on rule
-    differences carries the small rule part (0.84 within Qwen, 0.86 across families, held-out; random
-    0.13). At 50% depth both maps work equally (0.97 vs 0.98). H-040: a map carries only the contrast
-    types it was trained on; no general late rule channel.'
+  result: 'Mid depth: general maps work through the rule tokens. Late depth: only a map trained on rule differences carries
+    the small rule part (0.84 within Qwen, 0.86 across families, held-out; random 0.13). At 50% depth both maps work equally
+    (0.97 vs 0.98). H-040: a map carries only the contrast types it was trained on; no general late rule channel.'
 - order: 5
   block: G3. Relations across modalities
   experiment: 'Spatial relations: vision vs language models (H-032, then redesigned G3b / H-033)'
-  question: Do vision encoders that never read text and language models encode relations like 'above',
-    'inside', 'bigger' in a mutually mappable way, for object pairs never seen?
-  could_show: Whether relational structure, not just objects, is shared across modalities; pixels and
-    untrained models as floors
+  question: Do vision encoders that never read text and language models encode relations like 'above', 'inside', 'bigger'
+    in a mutually mappable way, for object pairs never seen?
+  could_show: Whether relational structure, not just objects, is shared across modalities; pixels and untrained models as
+    floors
   level: geometric, semantic, functional
   status: done (confirmed on held-out)
-  result: 'First scenes untestable (pixels = models; H-032 dropped). Redesigned scenes: H-033 confirmed
-    on held-out pairs, 0.84 vs floors 0.57-0.62, CLIP 0.92; role binding does not transfer.'
+  result: 'First scenes untestable (pixels = models; H-032 dropped). Redesigned scenes: H-033 confirmed on held-out pairs,
+    0.84 vs floors 0.57-0.62, CLIP 0.92; role binding does not transfer.'
 - order: 6
   block: B. Competition and resistance
   experiment: 'Conflicting rules: B learned rule X, A''s states carry conflicting Y (v1)'
@@ -57,8 +53,8 @@
   could_show: Weak signal vs incompatible signal vs active opposition
   level: causal
   status: done (validation)
-  result: Foreign states switch label rules completely and take over most of an operator rule (B keeps
-    about a fifth). The remainder tracks misalignment; no evidence yet of a model actively opposing.
+  result: Foreign states switch label rules completely and take over most of an operator rule (B keeps about a fifth). The
+    remainder tracks misalignment; no evidence yet of a model actively opposing.
 - order: 7
   block: B. Competition and resistance
   experiment: 'Competition v2/v3: matched strength, compatible vs conflicting, replace vs add, dose'
@@ -66,28 +62,27 @@
   could_show: '''Ineffective'' vs ''actively opposed'', with strength held equal'
   level: causal
   status: done (confirmed on held-out items)
-  result: 'H-036 confirmed: no active opposition anywhere; resistance is a switching threshold plus translation
-    loss (own conflicting direction at the same size flips B more fully: 0.03 vs 0.34).'
+  result: 'H-036 confirmed: no active opposition anywhere; resistance is a switching threshold plus translation loss (own
+    conflicting direction at the same size flips B more fully: 0.03 vs 0.34).'
 - order: 8
   block: C. Integration between models
-  experiment: 'C1: complementary halves through plain channels (text, text-first, structured record, A''s
-    own summary)'
+  experiment: 'C1: complementary halves through plain channels (text, text-first, structured record, A''s own summary)'
   question: When A holds a relation and B the rule, how well does each channel let B combine them?
   could_show: The fair baseline any latent channel must beat; where information is lost
   level: functional
   status: done (exploratory)
-  result: Text relay works about as well as reading everything (0.65 to 1.6); a structured record carries
-    much less (0.2 to 0.76); A's summaries lose content at the sender.
+  result: Text relay works about as well as reading everything (0.65 to 1.6); a structured record carries much less (0.2 to
+    0.76); A's summaries lose content at the sender.
 - order: 9
   block: C. Integration between models
   experiment: 'C2: the same halves through a latent channel, across depths'
   question: Can A's half be passed as internal states instead of words, and from which depth?
-  could_show: Whether latent integration matches text, and whether deep states are already too entangled
-    with the reader's own context
+  could_show: Whether latent integration matches text, and whether deep states are already too entangled with the reader's
+    own context
   level: functional, causal
   status: done (confirmed on held-out)
-  result: 'H-034 confirmed on test worlds: shallow states carry the missing word across families as well
-    as the receiver''s own (~0.37 of text), object-specific for 3 of 4 receivers; nothing from mid depth.'
+  result: 'H-034 confirmed on test worlds: shallow states carry the missing word across families as well as the receiver''s
+    own (~0.37 of text), object-specific for 3 of 4 receivers; nothing from mid depth.'
 - order: 10
   block: C. Integration between models
   experiment: 'C3: rounds, persistence and loss'
@@ -95,8 +90,8 @@
   could_show: Emergence criteria 4 and 5; overwrite vs preservation
   level: causal
   status: first piece done (A-persist)
-  result: Injected rule codes stay strictly local, with no effect on the next question; one written example answer
-    carries over (0.17-0.89).
+  result: Injected rule codes stay strictly local, with no effect on the next question; one written example answer carries
+    over (0.17-0.89).
 - order: 11
   block: D. Convergence over training and scale
   experiment: Pythia/OLMo checkpoints and model sizes
@@ -116,51 +111,47 @@
 - order: 5.5
   block: G4. Relations across modalities (function)
   experiment: Inject vision-mapped relation vectors into language models (H-035)
-  question: Does a language model's word choice follow a relation it only 'saw' through a vision model's
-    mapped state, for relations held out of the map?
+  question: Does a language model's word choice follow a relation it only 'saw' through a vision model's mapped state, for
+    relations held out of the map?
   could_show: Whether the shared relational structure is used, not just mappable (similarity vs function)
   level: functional, causal
   status: confirmed on held-out (H-035)
-  result: 'Confirm pairs: 0.81 vs floors 0.51-0.62 (random ViT highest), the same in all 4 LMs; CLIP 0.87;
-    contact 0.75; which-object-on-top at chance (0.51).'
+  result: 'Confirm pairs: 0.81 vs floors 0.51-0.62 (random ViT highest), the same in all 4 LMs; CLIP 0.87; contact 0.75; which-object-on-top
+    at chance (0.51).'
 - order: 13
   block: M. Meaning-first (parallel, cheap)
-  experiment: 'M1 Meaning vs expression: the same content in 6 forms (sentence, paraphrase, list, JSON,
-    other language, story)'
-  question: Is there a layer band where content is the same whatever form expressed it, both geometrically
-    and when patched across forms (H-041)?
-  could_show: Whether meaning and its linguistic form are separable inside these models, or only look
-    separable geometrically
+  experiment: 'M1 Meaning vs expression: the same content in 6 forms (sentence, paraphrase, list, JSON, other language, story)'
+  question: Is there a layer band where content is the same whatever form expressed it, both geometrically and when patched
+    across forms (H-041)?
+  could_show: Whether meaning and its linguistic form are separable inside these models, or only look separable geometrically
   level: geometric, semantic, functional, causal
   status: retrieved content confirmed (H-041); stored content H-045 confirmed but narrowed
-  result: After retrieval, the internal answer state is the same for sentence, list, JSON, German and
-    story input (3 families, held-out entities). Geometry does not predict which forms transfer. Stored
-    before retrieval, alike only with the same word in the same position (German and a value-first paraphrase differ).
+  result: After retrieval, the internal answer state is the same for sentence, list, JSON, German and story input (3 families,
+    held-out entities). Geometry does not predict which forms transfer. Stored before retrieval, alike only with the same
+    word in the same position (German and a value-first paraphrase differ).
 - order: 14
   block: M. Meaning-first (parallel, cheap)
   experiment: M2 Separating language realisation from task computation (double dissociation)
-  question: Can output language or register be steered without hurting the answer, and the answer changed
-    without changing the style (H-042)?
-  could_show: Whether "realisation" is a separable function inside one Transformer, or entangled with
-    reasoning
+  question: Can output language or register be steered without hurting the answer, and the answer changed without changing
+    the style (H-042)?
+  could_show: Whether "realisation" is a separable function inside one Transformer, or entangled with reasoning
   level: functional, causal
   status: confirmed on held-out entities (2 of 3 models)
-  result: Output language moves 4-7 nats with the answer kept (>=0.8) in 2 of 3 models; swapping content
-    leaves language nearly unchanged; separation is graded.
+  result: Output language moves 4-7 nats with the answer kept (>=0.8) in 2 of 3 models; swapping content leaves language nearly
+    unchanged; separation is graded.
 - order: 15
   block: M. Meaning-first (parallel, cheap)
   experiment: 'M3 Narrator grounding: predicting the doer from its text vs its internal state'
-  question: Does a narrator with access to the doer's internal state predict and improve the doer beyond
-    the doer's own confidence (H-043)?
+  question: Does a narrator with access to the doer's internal state predict and improve the doer beyond the doer's own confidence
+    (H-043)?
   could_show: Whether a separate interpretive component is grounded and useful, redundant, or just commentary
   level: functional, causal
   status: done (refuted on first task, also with difficulty held fixed)
-  result: Redundant here. Doer's own answer probability 0.95 AUROC; state probe 0.91; narrator reading text
-    0.89; question alone 0.88 (difficulty). Within a difficulty level, self 0.83 vs state 0.73 vs narrator 0.68.
+  result: Redundant here. Doer's own answer probability 0.95 AUROC; state probe 0.91; narrator reading text 0.89; question
+    alone 0.88 (difficulty). Within a difficulty level, self 0.83 vs state 0.73 vs narrator 0.68.
 - order: 16
   block: M. Meaning-first × C
-  experiment: 'M4 Channels by content type: discrete vs graded content through text, structured and latent
-    channels'
+  experiment: 'M4 Channels by content type: discrete vs graded content through text, structured and latent channels'
   question: Does latent communication beat language only for hard-to-verbalise (graded) content (H-044)?
   could_show: Whether there is any case for a non-linguistic protocol between components
   level: functional
@@ -169,8 +160,7 @@
 - order: 17
   block: M. Meaning-first (parallel, cheap)
   experiment: M5 Non-autoregressive encoders (BERT, RoBERTa) in existing structure analyses
-  question: Do masked-LM encoders organise translations, relations and role binding like autoregressive
-    LMs?
+  question: Do masked-LM encoders organise translations, relations and role binding like autoregressive LMs?
   could_show: Differences that the training objective might cause (not proof of cause)
   level: geometric, semantic
   status: first result on relations, masked encoders line up like causal LMs
@@ -179,8 +169,8 @@
   block: M. Meaning-first (conceptual)
   experiment: Doer-Narrator architecture, persistent narrative, latent protocol, trained narrator
   question: Which components should exist, and how should they be connected?
-  could_show: Kept conceptual until M2/M3/M4 show which functions separate and whether a narrator helps;
-    training needs cloud compute (ask-list)
+  could_show: Kept conceptual until M2/M3/M4 show which functions separate and whether a narrator helps; training needs cloud
+    compute (ask-list)
   level: —
   status: conceptual
   result: ''
@@ -191,8 +181,8 @@
   could_show: Necessity vs sufficiency; whether the invented-notation code is part of how plain-language comparisons are computed
   level: causal
   status: done (H-048 supported; H-049 not confirmed on held-out models)
-  result: Swapping the code direction removes the rule (in-format about 0, plain language 0.2-0.6) while size-matched noise does
-    nothing, so it is not damage. In plain language the code is special beyond its overlap with the question's own difference
+  result: Swapping the code direction removes the rule (in-format about 0, plain language 0.2-0.6) while size-matched noise
+    does nothing, so it is not damage. In plain language the code is special beyond its overlap with the question's own difference
     only in Qwen; held-out models 2/4.
 - order: 4.7
   block: A. Shared structure that works
@@ -207,11 +197,13 @@
   block: D. Intervention targets beyond the residual stream
   experiment: K-locus, patch KV entries, attention outputs and MLP outputs by depth band (H-052, H-053)
   question: Through which component and at which depth does an in-context rule reach the question being answered?
-  could_show: Whether models of different families read the rule in at the same relative depth, and whether reading and processing are staged
+  could_show: Whether models of different families read the rule in at the same relative depth, and whether reading and processing
+    are staged
   level: causal
   status: done (H-053 not confirmed; holds in 4 of 5 models)
-  result: Attention at the question reads the rule in one window at 50-75% depth in all three families; question MLPs just after are needed
-    for most rules. Keys/values at the rule tokens were a flawed measure (they also feed the rest of the rule).
+  result: Attention at the question reads the rule in one window at 50-75% depth in all three families; question MLPs just
+    after are needed for most rules. Keys/values at the rule tokens were a flawed measure (they also feed the rest of the
+    rule).
 - order: 9.5
   block: C'. Dynamics (brief's block C)
   experiment: Dyn-1, contradiction, correction and hearsay of an in-context rule; word-by-word reveal (H-054, H-055)
@@ -228,45 +220,52 @@
   could_show: Whether image-only vision models miss conventional kinds when the image domain is held fixed
   level: geometric (with a random-network floor)
   status: done (H-056 refuted)
-  result: Reversed. Convention classes agree most with LMs (+0.39..+0.47 vs natural +0.22..+0.30) in all three vision
-    models. Likely the group's coarse heterogeneity; flags' arbitrary look is the remaining hypothesis.
+  result: Reversed. Convention classes agree most with LMs (+0.39..+0.47 vs natural +0.22..+0.30) in all three vision models.
+    Likely the group's coarse heterogeneity; flags' arbitrary look is the remaining hypothesis.
 - order: 15.1
-  block: "R. Refinement (D-036): functional differentiation"
+  block: 'R. Refinement (D-036): functional differentiation'
   experiment: Dyn-2 symbol capture, then a selection / computation / expression dissociation grid
   question: Is choosing which rule applies separable from computing it and from how the answer is expressed?
   could_show: Separate functions with their own loci, or one entangled process
   level: functional, causal
-  status: running (Dyn-2 v2)
+  status: running (Dyn-4b)
+  result: 'Capture by the adjacent rule (Qwen 96%); Qwen restates the wrong rule, SmolLM states right but computes wrong (H-058
+    dropped: observer test insensitive). Dyn-4 with new symbols uninterpretable; the question uses whatever rule it reads
+    via attention at 50-75%.'
 - order: 15.2
-  block: "R. Refinement (D-036): strengthen"
+  block: 'R. Refinement (D-036): strengthen'
   experiment: Rule code, wording vs computation, with paraphrases every family follows
   question: Is the rule code shared across different wordings of the same computation, in several families?
   could_show: Whether H-051 (wording, Qwen only) generalises or the code is computation in other families
   level: causal
-  status: next
+  status: done (H-057, H-060 confirmed on held-out)
+  result: 'Synonym wordings share one code (7 models, 4 families); through negation the code follows the computation (3 eligible
+    models). Reading: the operation as interpreted.'
 - order: 15.3
-  block: "R. Refinement (D-036): observer / interpreter / self-monitor"
+  block: 'R. Refinement (D-036): observer / interpreter / self-monitor'
   experiment: Internal error signal beyond confidence; does the model's own report track it; does it act on it
   question: Does a model contain information about its own processing that it reports or uses?
   could_show: Observer-only (decodable, unused), interpreter (reported), self-monitor (causally used), or none
   level: internal, functional, causal
-  status: planned
+  status: running (SM-1 on the Mac)
 - order: 15.4
-  block: "R. Refinement (D-036): internal communication"
+  block: 'R. Refinement (D-036): internal communication'
   experiment: Latent vs text vs structured channel, same content, same receiver, by content type
   question: For which kinds of information, if any, does a mapped latent channel beat text?
   could_show: Content-type-specific advantages, or text dominance throughout
   level: functional
-  status: planned
+  status: running (COM-1)
+  result: 'Smoke: attributes decodable from the noun state (material 0.86 at mid depth) but a receiver does not use a transplanted
+    state; full run queued.'
 - order: 15.5
-  block: "R. Refinement (D-036): Block M stages"
+  block: 'R. Refinement (D-036): Block M stages'
   experiment: Cross-language patching of stored vs retrieved fact states (encoding, retrieval, expression)
   question: Which stage depends on the language of input or output?
   could_show: Where language dependence sits functionally, not just geometrically
   level: causal
   status: planned
 - order: 15.6
-  block: "R. Refinement (D-036): strengthen"
+  block: 'R. Refinement (D-036): strengthen'
   experiment: Vision → language relation transfer with role binding (location-blind readout)
   question: Does the transferred relation carry who-is-where, not just the relation kind?
   could_show: Role binding crossing modalities, or relation kind only
