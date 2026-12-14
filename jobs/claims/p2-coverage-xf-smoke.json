@@ -1,0 +1,7 @@
+{
+ "worker": "mac",
+ "host": "Nazars-MacBook-Pro.local",
+ "started": "2026-12-14T02:52:29+00:00",
+ "heartbeat": "2026-12-14T02:52:29+00:00",
+ "cmd": "python3 -m experiments.p2_late_patch_xf --config configs/p2_coverage_xf_smoke.yaml && python3 -m experiments.p2_coverage_score runs/p2-coverage-xf-smoke"
+}
