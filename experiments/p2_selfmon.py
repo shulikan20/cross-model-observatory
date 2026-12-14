@@ -69,6 +69,8 @@ def main():
             Sn, Tn = cfg["pairs"][rng.integers(len(cfg["pairs"]))]
             S, T = SPEC[Sn], SPEC[Tn]
             sT, sS = rng.choice(SYMS, 2, replace=False)
+            if cfg.get("library_syms"):  # 2026-12-14, before any SM-1 data: new symbols weakened rule following (Dyn-4)
+                sT, sS = T[1], S[1]
             x, y = int(rng.integers(1, 10)), int(rng.integers(1, 10))
             vals = [T[3](x, y), T[4](x, y), S[3](x, y), S[4](x, y)]
             if len(set(vals)) < 4 or min(vals) < 0:

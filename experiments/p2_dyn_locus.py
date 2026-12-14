@@ -78,6 +78,8 @@ def main():
         rows = []
         for it in range(cfg["n_items"]):
             sT, sS = sympairs[rng.integers(len(sympairs))]
+            if cfg.get("library_syms"):  # Dyn-4b (2026-12-14): the rules' own symbols, as in Dyn-2/3
+                sT, sS = T[1], S[1]
             x, y = pool[it % len(pool)]
             v = "c" if it % 2 == 0 else "f"   # T's given wording alternates
             tw = T[5] if v == "c" else T[6]

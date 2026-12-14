@@ -19,6 +19,8 @@ for f in sorted(glob.glob(os.path.join(run, "*.json"))):
         print(f"{m:11s} {task:6s} n={len(R)} T share: captured {cap:.2f}  T-only {To:.2f}  S-only {So:.2f}")
         for cond in ("attn_T", "mlp_T", "attn_S", "noise"):
             print(f"   {cond:7s} " + " ".join(f"{b}:{med(f'{cond}|{b}'):.2f}" for b in B))
+        gate = To >= 0.6 and cap <= 0.3
+        print(f"   applicability gate (T-only >= 0.6, captured <= 0.3): {'passed' if gate else 'FAILED, not interpretable'}")
         bands = [b for b in B if b != "all"]
         best = max(bands, key=lambda b: med(f"attn_T|{b}"))
         res[(m, task)] = dict(cap=cap, best=best, gain=med(f"attn_T|{best}") - cap, all=med("attn_T|all") - cap,

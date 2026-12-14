@@ -4669,3 +4669,13 @@ Run: `runs/p2-code-neg/`; scores in `score.txt`.
   - SM-1 (queued) also draws these new symbols. Its pre-registered applicability gate (accuracy 0.2–0.8) still applies,
     but a low accuracy there may reflect poor rule following, not capture. The capture rate it records separates the
     two.
+
+## 2026-12-14 10:55 UTC — Dyn-4b and SM-1: switched to the library symbols (before any data of either)
+
+- **Dyn-4b** (`configs/p2_dyn_locus_b.yaml`): as Dyn-4, but with the rules' own symbols (| and ¶). Items vary by
+  (x, y) and T's wording.
+  - Applicability gate (also added to the scorer): median T-only share ≥ 0.6 and captured ≤ 0.3, per model × question.
+  - S1–S3 and H-059 unchanged, scored only where the gate passes.
+- **SM-1:** now uses the library symbols as well (`library_syms: true`). Nothing else changed; no SM-1 data existed
+  when this was decided.
+- **Item variety drops:** for Dyn-4b, 16 items with one symbol pair. Any result holds for these symbols only.

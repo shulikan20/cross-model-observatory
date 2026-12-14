@@ -5,3 +5,4 @@ seed: 0
 pairs: [[maxmin, opswap], [opswap, maxmin]]   # [S stated second, T queried]
 n_items: 6
 models: [qwen0.5b]
+library_syms: true
