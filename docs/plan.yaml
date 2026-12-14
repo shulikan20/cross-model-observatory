@@ -94,8 +94,9 @@
   question: Does B keep using A's information once the channel is removed, and does B's own rule survive?
   could_show: Emergence criteria 4 and 5; overwrite vs preservation
   level: causal
-  status: planned
-  result: ''
+  status: first piece done (A-persist)
+  result: Injected rule codes stay strictly local, with no effect on the next question; one written example answer
+    carries over (0.17-0.89).
 - order: 11
   block: D. Convergence over training and scale
   experiment: Pythia/OLMo checkpoints and model sizes
