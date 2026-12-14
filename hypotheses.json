@@ -822,11 +822,11 @@
    "mode": "exploratory",
    "prediction": "Projecting the maxmin direction out of the procedural code leaves its own-target effect; maxmin->procedural stays >= 0.8 with dose-matched controls.",
    "kill_criterion": "Asymmetry disappears when the target's behavioural margin is matched (rival a) or when codes are not norm-matched (rival b).",
-   "status": "alive",
+   "status": "refuted",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T22:38:22",
-   "updated": "2026-12-14T22:38:22"
+   "updated": "2026-12-14T22:55:48"
   }
  ],
  "hypothesis_runs": [
@@ -1238,6 +1238,11 @@
   [
    "H-069",
    "runs/p2-code-fact-b",
+   "evidence"
+  ],
+  [
+   "H-069",
+   "runs/p2-code-fact-h069",
    "evidence"
   ]
  ],
@@ -2195,6 +2200,12 @@
    "alive",
    "RF-1/RF-1b: 3 eligible Qwen cells (Qwen-1.5B mm_cond, Qwen-3B mm_cond, Qwen-3B mm_procf); SmolLM/OLMo not competent on procedural rules.",
    "2026-12-14T22:38:22"
+  ],
+  [
+   "H-069",
+   "refuted",
+   "Separating test: containment (perp >= 0.5) in 1/3 cells (Qwen-3B mm_procf). In both mm_cond cells the procedural code acts mainly along the shared maxmin direction, and the asymmetry is target sensitivity (steep maxmin dose-response), not private components.",
+   "2026-12-14T22:55:48"
   ]
  ]
 }

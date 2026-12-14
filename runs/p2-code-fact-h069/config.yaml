@@ -1,0 +1,39 @@
+name: p2-code-fact-h069
+date: 2026-12-14
+mode: investigative
+seed: 0
+contrast_items: true
+footprint_items: true
+para_items: true
+fact_items: true
+sources:
+- maxmin
+- mm_fn
+- mm_cond
+- mm_procf
+- firstsec
+- opswap
+targets:
+- maxmin
+- mm_cond
+- mm_procf
+derived:
+- - mm_cond
+  - maxmin
+- - mm_procf
+  - maxmin
+- - maxmin
+  - mm_cond
+max_pairs_per_rule: 24
+max_train_pairs_per_rule: 30
+fracs:
+- 0.75
+alphas:
+- 0.5
+- 1
+- 2
+min_gap: 1.0
+eval_split: val
+models:
+- qwen1.5b
+- qwen3b

@@ -1,0 +1,11 @@
+22:44:05 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 98/338 [00:00<00:00, 970.42it/s]Loading weights:  58%|█████▊    | 196/338 [00:00<00:00, 865.01it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1315.47it/s]
+22:46:05 [mem] footprint 4.7 GB (settled None, RAM 16 GB)
+22:47:55 [aswap] qwen1.5b done (230s); train twins {'maxmin': 30, 'mm_fn': 30, 'mm_cond': 30, 'mm_procf': 30, 'firstsec': 30, 'opswap': 30}
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 162/434 [00:00<00:00, 1609.80it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 2424.69it/s]
+22:48:05 [mem] footprint 7.2 GB (settled None, RAM 16 GB)
+22:50:05 [mem] footprint 8.1 GB (settled None, RAM 16 GB)
+22:52:05 [mem] footprint 8.1 GB (settled None, RAM 16 GB)
+22:54:05 [mem] footprint 8.1 GB (settled 8.1, RAM 16 GB)
+22:55:26 [aswap] qwen3b done (451s); train twins {'maxmin': 30, 'mm_fn': 30, 'mm_cond': 30, 'mm_procf': 30, 'firstsec': 30, 'opswap': 30}
+22:55:26 [aswap] done

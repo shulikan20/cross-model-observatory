@@ -5795,3 +5795,22 @@ Random controls: 0.01–0.19.
   - refuted in that cell if rival (a) holds, or if P1 fails (the procedural code works only through its maxmin component).
   - Overall: supported if ≥ 2/3 cells are supported.
 - **Lean:** 45%. RF-1b's firstsec → mm_cond of 0.98 in Qwen-3B already hints at override.
+
+## 2026-12-14 22:55 UTC — Result: H-069 separating test (investigative). Containment holds in 1/3 cells; mostly the asymmetry is differential sensitivity along a shared direction
+
+**Run:** `runs/p2-code-fact-h069/` (`score.txt`). Ratios are to the target's own code at α = 1.
+
+| cell | perp (P1 ≥ 0.5) | par | maxmin dose α 0.5 / 1 / 2 | opswap α 2 | rand α 2 | verdict |
+|---|---|---|---|---|---|---|
+| Qwen-1.5B mm_cond | **0.23** | 0.75 | 1.03 / 1.91 / 3.18 | −0.07 | 0.07 | P1 fails |
+| Qwen-3B mm_cond | **0.36** | 0.40 | 1.02 / 2.32 / 4.49 | **0.86** | 0.05 | P1 fails |
+| Qwen-3B mm_procf | 0.90 | 0.12 | 0.75 / 0.98 / 1.02 | −0.77 | 0.37 | supported |
+
+- **H-069 → refuted as stated** (1/3 cells; pre-registered threshold 2/3). Rival (a), override by any code, is also not met as defined (rand ≈ 0). In Qwen-3B mm_cond an unrelated code (opswap) does reach 0.86 at α = 2.
+- **What explains the asymmetry instead, in the two mm_cond cells (hypothesis, post hoc):**
+  - The conditional rule's own code acts mostly through its component *along* the shared maxmin direction (par 0.40–0.75 vs perp 0.23–0.36).
+  - The conditional rule is far more *sensitive* to that direction than maxmin is: the maxmin code at half norm already gives about 1.0, and the effect rises to 3–4.5 at double norm.
+  - So the conditional rule's code is small along the shared direction. That is enough to switch a sensitive target, not the maxmin target. This is a **gain difference on a shared readout**, not a private code.
+- **In Qwen-3B mm_procf, containment fits:** the code acts through its own non-maxmin component (perp 0.90), and the maxmin code saturates near 1.
+- **Reading:** "same function, different implementation" questions need dose-response, not single-dose ratios. A single ratio confounds direction sharing with target sensitivity.
+- **Method consequence for item 3 (causal comparison of matched functions):** report sensitivity curves per target, not only ratios at one norm.
