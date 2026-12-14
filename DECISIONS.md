@@ -342,3 +342,10 @@ of settled observations come second. Blocks G, B, C and D/E keep their earlier p
   writes to a new log file name. That is a to-do for `lab.runs`.
 - **Prevention, done (same day):** `lab.runs.per_machine` gives the files every run appends to (log, git_commit,
   pip_freeze) a `.mac` suffix on macOS, so the two machines never edit the same file. Unit test added.
+
+## D-039 (2026-12-14, user direction): shared vs system-specific organisation; literature track in parallel
+The user's mid-turn message sets the next-phase question: how much internal organisation is shared, how much is specific to each system, and how the two interact to produce different behaviour and evolving representations.
+- No universal representation is assumed. The Platonic Representation Hypothesis and the five-stage decomposition stay working hypotheses.
+- **Phase 2 continues unchanged.** Running now: SC-2 (Mac, queued), SC-3 (cloud) and COM-1 (Mac). No large additions to the schedule.
+- **In parallel:** a literature investigation (`docs/literature_next_phase.md`). Sources are verified where possible and labelled peer-reviewed / preprint / theory / speculation. Each connection is given as: shows → borrow → link to our results → experiment → controls.
+- When Phase 2 results are in, combine the two and reassess priorities into a ranked trajectory. Methodological ambiguities take priority over scale.
