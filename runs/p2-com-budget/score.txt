@@ -1,0 +1,57 @@
+olmo1b: text2 acc colour 1.00 material 0.94
+   lat_cross_qwen1.5b@0.25 colour 0.11 material 0.07 info -0.04
+   lat_cross_qwen1.5b@0.5 colour 0.10 material 0.14 info -0.00
+   lat_cross_smollm1.7b@0.25 colour 0.09 material 0.08 info -0.05
+   lat_cross_smollm1.7b@0.5 colour 0.09 material 0.12 info -0.02
+   lat_noise@0.25         colour 0.09 material 0.10 info -0.04
+   lat_noise@0.5          colour 0.10 material 0.10 info -0.03
+   lat_self@0.25          colour 0.11 material 0.10 info -0.02
+   lat_self@0.5           colour 0.11 material 0.11 info -0.02
+   lat_wrong@0.25         colour 0.09 material 0.09 info -0.04
+   lat_wrong@0.5          colour 0.10 material 0.08 info -0.04
+   none                   colour 0.11 material 0.10 info -0.02
+   struct                 colour 1.00 material 1.00 info +1.04
+   text1c                 colour 1.00 material 0.07 info +0.47
+   text1m                 colour 0.13 material 0.98 info +0.53
+   text2                  colour 1.00 material 0.94 info +1.00
+   lat_wrong@0.25: follows the WRONG sentence's attributes 0.17
+   lat_wrong@0.5: follows the WRONG sentence's attributes 0.17
+   K0 task works: met; best f 0.5: self info -0.02 vs best text1 +0.53; K1 (self >= 0.6 and > text1 + 0.1) not met; K2 cross mean -0.01 (>= 0.8 self: met); controls max -0.03
+qwen1.5b: text2 acc colour 1.00 material 0.99
+   lat_cross_olmo1b@0.25  colour 0.12 material 0.08 info -0.03
+   lat_cross_olmo1b@0.5   colour 0.08 material 0.08 info -0.05
+   lat_cross_smollm1.7b@0.25 colour 0.13 material 0.07 info -0.03
+   lat_cross_smollm1.7b@0.5 colour 0.11 material 0.09 info -0.03
+   lat_noise@0.25         colour 0.10 material 0.08 info -0.04
+   lat_noise@0.5          colour 0.11 material 0.08 info -0.03
+   lat_self@0.25          colour 0.11 material 0.09 info -0.03
+   lat_self@0.5           colour 0.11 material 0.10 info -0.02
+   lat_wrong@0.25         colour 0.11 material 0.09 info -0.03
+   lat_wrong@0.5          colour 0.12 material 0.09 info -0.02
+   none                   colour 0.11 material 0.09 info -0.03
+   struct                 colour 1.00 material 1.00 info +1.01
+   text1c                 colour 1.00 material 0.11 info +0.49
+   text1m                 colour 0.11 material 0.94 info +0.46
+   text2                  colour 1.00 material 0.99 info +1.00
+   lat_wrong@0.25: follows the WRONG sentence's attributes 0.14
+   lat_wrong@0.5: follows the WRONG sentence's attributes 0.16
+   K0 task works: met; best f 0.5: self info -0.02 vs best text1 +0.49; K1 (self >= 0.6 and > text1 + 0.1) not met; K2 cross mean -0.04 (>= 0.8 self: not met); controls max -0.02
+smollm1.7b: text2 acc colour 0.97 material 0.99
+   lat_cross_olmo1b@0.25  colour 0.14 material 0.07 info -0.02
+   lat_cross_olmo1b@0.5   colour 0.15 material 0.09 info -0.00
+   lat_cross_qwen1.5b@0.25 colour 0.15 material 0.08 info -0.01
+   lat_cross_qwen1.5b@0.5 colour 0.16 material 0.08 info -0.01
+   lat_noise@0.25         colour 0.12 material 0.08 info -0.03
+   lat_noise@0.5          colour 0.14 material 0.08 info -0.02
+   lat_self@0.25          colour 0.12 material 0.08 info -0.03
+   lat_self@0.5           colour 0.12 material 0.09 info -0.02
+   lat_wrong@0.25         colour 0.10 material 0.08 info -0.04
+   lat_wrong@0.5          colour 0.11 material 0.08 info -0.03
+   none                   colour 0.14 material 0.08 info -0.02
+   struct                 colour 0.99 material 1.00 info +1.02
+   text1c                 colour 1.00 material 0.11 info +0.51
+   text1m                 colour 0.12 material 1.00 info +0.51
+   text2                  colour 0.97 material 0.99 info +1.00
+   lat_wrong@0.25: follows the WRONG sentence's attributes 0.14
+   lat_wrong@0.5: follows the WRONG sentence's attributes 0.14
+   K0 task works: met; best f 0.5: self info -0.02 vs best text1 +0.51; K1 (self >= 0.6 and > text1 + 0.1) not met; K2 cross mean -0.01 (>= 0.8 self: met); controls max -0.02

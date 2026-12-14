@@ -1,7 +1,0 @@
-{
- "worker": "mac",
- "host": "Nazars-MacBook-Pro.local",
- "started": "2026-12-14T14:50:18+00:00",
- "heartbeat": "2026-12-14T16:50:53+00:00",
- "cmd": "python3 -m experiments.p2_com_budget --stage donor && python3 -m experiments.p2_com_budget --stage recipient && python3 experiments/p2_com_budget_score.py > runs/p2-com-budget/score.txt"
-}
