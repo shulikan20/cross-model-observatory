@@ -5732,3 +5732,22 @@ firstsec code → maxmin targets, split by operand order:
 **Diagnosis.** For the procedure factor: the intervention could not be read because the model lacks competence. It is not a negative result.
 
 **Next (decided after seeing data, so exploratory):** procedure variants that small models do compute, e.g. conditional forms ("a if a > b, else b") or two-step wordings, screened for competence first. Then a one-look test-split confirmation of the position result.
+
+## 2026-12-14 22:32 UTC — Expectations: RF-1b, conditional procedures (exploratory; designed after RF-1's competence failure)
+- **New twins** (FACT_SPECS):
+
+  | rule | max wording | min wording | comparison symbol vs function |
+  |---|---|---|---|
+  | mm_cond □ | "a if a > b, else b" | "a if a < b, else b" | agrees |
+  | mm_condr ▽ | "b if a < b, else a" | "b if a > b, else a" | reversed: "<" goes with max |
+
+- **Design:** same script, gates and scorer as RF-1 (`configs/p2_code_fact_b.yaml`, val); targets maxmin, mm_cond, mm_condr; the same 4 models.
+- **Accounts, for each eligible model and conditional rule** (ratio of conditional code → maxmin, plus maxmin → conditional):
+  - **function:** ≥ 0.5, for both mm_cond and mm_condr;
+  - **symbol / wording:** mm_condr ≤ −0.25 while mm_cond ≥ 0.5;
+  - **procedure-specific:** \|ratio\| < 0.25 while synonyms ≥ 0.5.
+- **Inconclusive** if fewer than 2 models pass the gate for both conditional rules.
+- **Lean:**
+  - competence is fine for mm_cond in ≥ 2 models (60%) and lower for mm_condr (40%);
+  - the function account where testable: 45%;
+  - procedure-specific (as in Qwen-3B for RF-1): 35%.

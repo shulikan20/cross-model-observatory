@@ -208,7 +208,10 @@ FACT_SPECS = (  # added 2026-12-14 for the rule-content factorial (D-041 item 2)
     ("mm_procw", "◇", 29, lambda a, b: max(a, b), lambda a, b: min(a, b), "a + b minus the smaller of a and b", "a + b minus the larger of a and b"),
     ("mm_procf", "○", 30, lambda a, b: max(a, b), lambda a, b: min(a, b), "a + b - min(a, b)", "a + b - max(a, b)"),
     # same OUTPUT SPACE as maxmin (one of the operands), different function (operand position)
-    ("firstsec", "△", 31, lambda a, b: a, lambda a, b: b, "the first of a and b", "the second of a and b"))
+    ("firstsec", "△", 31, lambda a, b: a, lambda a, b: b, "the first of a and b", "the second of a and b"),
+    # RF-1b (added after RF-1, exploratory): conditional procedures; mm_condr pairs max with '<' (symbol reversed)
+    ("mm_cond", "□", 32, lambda a, b: max(a, b), lambda a, b: min(a, b), "a if a > b, else b", "a if a < b, else b"),
+    ("mm_condr", "▽", 33, lambda a, b: max(a, b), lambda a, b: min(a, b), "b if a < b, else a", "b if a > b, else a"))
 
 
 def operator_fact_items(seed=0):

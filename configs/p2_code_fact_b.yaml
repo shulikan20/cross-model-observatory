@@ -1,0 +1,17 @@
+name: p2-code-fact-b
+date: 2026-12-14
+mode: exploratory        # rule-content factorial (D-041 item 2): FINDINGS 2026-12-14 "Expectations: RF-1b"
+seed: 0
+contrast_items: true
+footprint_items: true
+para_items: true
+fact_items: true
+sources: [maxmin, mm_fn, mm_big, mm_cond, mm_condr, firstsec, opswap]
+targets: [maxmin, mm_cond, mm_condr]
+max_pairs_per_rule: 24
+max_train_pairs_per_rule: 30
+fracs: [0.75]
+alphas: [1]
+min_gap: 1.0
+eval_split: val
+models: [qwen1.5b, qwen3b, smollm1.7b, olmo1b]
