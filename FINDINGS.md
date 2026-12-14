@@ -3297,3 +3297,13 @@ Median E (f 0.75, α 2), split by whether the "more" item is mentioned first or 
   - So SmolLM's pass of H-047 is weaker than the medians suggested.
 - **Revised H-047 reading:** clear and order-independent in Qwen-1.5B (1 of 3 models). Order-dependent in SmolLM. Unspecific in OLMo.
   - The registered criterion was met. The order split was not part of it and is post hoc, but it changes how much weight the result deserves.
+
+## 2026-12-14 04:48 UTC — H-046 post hoc: mention order for larger/smaller on numbers
+maxmin, plain-language targets, f 0.75, α 2, median E by order; held-out (explore in brackets).
+- **Qwen-1.5B:** larger-first 1.90 (1.91), larger-second 2.32 (1.69). Order-independent.
+- **SmolLM-1.7B:** 1.17 (1.19, n 3–4) vs 1.13 (1.09). Both orders work, but few larger-first twins are followed.
+- **OLMo-1B:** *no* larger-first twin passes the follow filter (0 of 12). All its maxmin evidence is on larger-second items (2.44).
+- **Observation:**
+  - OLMo does not distinguish "larger" from "smaller" questions when the larger number comes first. Its baseline comparison behaviour is order-biased, so its H-046 maxmin pass rests on one order.
+  - Qwen's effect is order-independent for numbers and for objects (H-047), the clearest case.
+  - The other rules (opswap, pk5) have no comparable order confound.
