@@ -20,3 +20,9 @@
 13:41:33 [mem] footprint 1.8 GB (settled None, RAM 16 GB)
 13:43:33 [mem] footprint 1.7 GB (settled None, RAM 16 GB)
 13:45:33 [mem] footprint 1.9 GB (settled 1.9, RAM 16 GB)
+14:55:25 [roles] confirm coords    raw 0.888  height-binned 0.553 (gap 0.600, contact 0.540)  cv 0.881 C 0.01
+14:55:25 [mem] footprint 0.6 GB (settled None, RAM 19 GB)
+14:55:26 [roles] confirm dinov2s   raw 0.990  height-binned 0.979 (gap 0.919, contact 0.996)  cv 0.993 C 0.1
+14:55:27 [roles] confirm vit-sup   raw 0.977  height-binned 0.952 (gap 0.898, contact 0.967)  cv 0.986 C 0.01
+14:55:30 [roles] confirm vit-rand  raw 0.813  height-binned 0.623 (gap 0.516, contact 0.657)  cv 0.776 C 0.1
+14:55:31 [roles] confirm clip-vis  raw 0.974  height-binned 0.950 (gap 0.894, contact 0.986)  cv 0.983 C 0.01
