@@ -2981,3 +2981,12 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **Observation (post hoc):** the tens rule (10a+b vs 10b+a) is switched by sqswap's difference (a·a+b vs a+b·b) at 0.69 (n 38), but not the reverse (−0.02). Both swap the roles of a and b. A shared "swap a and b" component is possible; Hypothesis only.
 - **Cross-family vs within Qwen:** without type coverage (diff_out), sqswap crosses at 0.60 and opswap at 0.56 here, vs 0.10 / 0.41 within Qwen in H-040 (different splits and pairs; not directly comparable).
 - **Diagnosis for "not carried" in H-040:** map coverage, as C1's first part suggested. The thing being carried is a rule selector.
+
+## 2026-12-14 03:00 UTC — Correction to the A-cov entry above
+- One sentence in that entry is wrong: "B's flipped prompt still contains the other rule's text … the patch chooses *which* rule B applies".
+- **The flipped prompt contains only the flipped rule's text** (`pair_items`: twins differ in the rule text, and each prompt carries one).
+- **So the correct reading:**
+  - A fixed per-rule vector at the query positions makes B compute a rule its prompt does not state, on new items (e.g. a + 5 when told a − 5; the larger number when told the smaller).
+  - The late state is a rule-identity code that B's later layers turn into a computation they can already do.
+  - Across families, A's mapped state delivers that code, without measurable item-specific content.
+  - In the brief's terms this is **rule transfer through a compact code**, not fact transfer. It does not show computational transfer: the computations (add, max, swap) are ones B already has.
