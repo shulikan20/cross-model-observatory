@@ -4725,3 +4725,18 @@ Run: `runs/p2-code-neg-test/`; scores in `score.txt`. Test-split pairs.
   - The report question follows the chosen answer.
 - **Consequence:** confidence is now a share among four, not a mean token log-prob.
 - Expectations E0, O, I, M and the scorer are unchanged.
+
+## 2026-12-14 11:42 UTC — COM-1 smoke (Qwen-0.5B, SmolLM-360M; 8 items): the attributes are in the noun's state, but a receiver does not use them there (exploratory, smoke scale)
+
+- **K0 met:** text2 0.88–1.00. text1 gives info about 0.5, as constructed. struct 1.00.
+- **Latent, one position:** info −0.07 to +0.10 for self, cross and the controls alike. The patched noun state changes
+  nothing measurable.
+- **Decodability check** (linear, 5-fold, on the 560 map-fit sentences; chance 0.125). Colour / material at the noun's
+  last token:
+  - Qwen-0.5B: f 0.25 0.23 / 0.61; f 0.5 0.43 / 0.88;
+  - SmolLM-360M: f 0.25 0.15 / 0.45; f 0.5 0.41 / 0.86.
+- **Diagnosis category:** "the representation changed but behaviour didn't". The information is in the transplanted
+  state, especially material, the adjacent word. The receiver's question does not read it from there.
+- **Hypothesis:** the answer is read from the attribute words' own positions, which a one-position channel does not
+  have. The full run on the 1–2B models decides whether this holds beyond the smallest models. It is queued after
+  Dyn-4b, unchanged.
