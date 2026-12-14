@@ -1,0 +1,14 @@
+14:26:35 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+14:26:41 [roles] rendered 3840 scenes, 7680 object rows
+14:27:43 [roles] dinov2s: 7680 object rows
+14:28:40 [mem] footprint 1.5 GB (settled None, RAM 19 GB)
+14:29:54 [roles] vit-sup: 7680 object rows
+14:30:45 [mem] footprint 1.9 GB (settled None, RAM 19 GB)
+14:32:06 [roles] vit-rand: 7680 object rows
+14:32:42 [roles] clip-vis: 7680 object rows
+14:32:44 [roles] explore coords    raw 0.889  height-binned 0.538 (gap 0.683, contact 0.492)  cv 0.881 C 0.01
+14:32:44 [mem] footprint 0.6 GB (settled None, RAM 19 GB)
+14:32:44 [roles] explore dinov2s   raw 0.991  height-binned 0.981 (gap 0.948, contact 0.995)  cv 0.993 C 0.1
+14:32:45 [roles] explore vit-sup   raw 0.980  height-binned 0.960 (gap 0.919, contact 0.980)  cv 0.986 C 0.01
+14:32:46 [roles] explore vit-rand  raw 0.790  height-binned 0.541 (gap 0.495, contact 0.572)  cv 0.776 C 0.1
+14:32:47 [roles] explore clip-vis  raw 0.971  height-binned 0.925 (gap 0.943, contact 0.957)  cv 0.983 C 0.01

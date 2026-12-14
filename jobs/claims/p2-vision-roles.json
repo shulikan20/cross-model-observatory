@@ -1,7 +1,0 @@
-{
- "worker": "mac",
- "host": "Nazars-MacBook-Pro.local",
- "started": "2026-12-14T13:26:31+00:00",
- "heartbeat": "2026-12-14T13:26:31+00:00",
- "cmd": "python3 -m experiments.p2_vision_roles extract && python3 -m experiments.p2_vision_roles analyse --split explore"
-}

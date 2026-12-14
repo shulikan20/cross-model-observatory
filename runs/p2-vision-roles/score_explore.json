@@ -1,0 +1,52 @@
+{
+ "split": "explore",
+ "n_fit": 5120,
+ "n_test": 1280,
+ "per": {
+  "coords": {
+   "cv_fit": 0.8805346679687499,
+   "C": 0.01,
+   "auroc_raw": 0.8886572265625001,
+   "auroc_binned": 0.5384067899682036,
+   "n_binned": 960,
+   "auroc_binned_gap": 0.6832870817184552,
+   "auroc_binned_contact": 0.49236597374934044
+  },
+  "dinov2s": {
+   "cv_fit": 0.9934490966796875,
+   "C": 0.1,
+   "auroc_raw": 0.99132568359375,
+   "auroc_binned": 0.9808910261307785,
+   "n_binned": 960,
+   "auroc_binned_gap": 0.9475255691387982,
+   "auroc_binned_contact": 0.9950883430086335
+  },
+  "vit-sup": {
+   "cv_fit": 0.9858233642578125,
+   "C": 0.01,
+   "auroc_raw": 0.979853515625,
+   "auroc_binned": 0.959501901995529,
+   "n_binned": 960,
+   "auroc_binned_gap": 0.9192824680709812,
+   "auroc_binned_contact": 0.9801734901091652
+  },
+  "vit-rand": {
+   "cv_fit": 0.7756085205078125,
+   "C": 0.1,
+   "auroc_raw": 0.7898144531249999,
+   "auroc_binned": 0.541373112043504,
+   "n_binned": 960,
+   "auroc_binned_gap": 0.4948936652695873,
+   "auroc_binned_contact": 0.5719790047453934
+  },
+  "clip-vis": {
+   "cv_fit": 0.9834130859375,
+   "C": 0.01,
+   "auroc_raw": 0.97063232421875,
+   "auroc_binned": 0.9248297886062163,
+   "n_binned": 960,
+   "auroc_binned_gap": 0.9433416317945752,
+   "auroc_binned_contact": 0.9573704040767154
+  }
+ }
+}
