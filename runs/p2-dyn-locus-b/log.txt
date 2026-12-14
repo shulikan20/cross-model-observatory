@@ -23,3 +23,9 @@
 12:11:53 [dloc] smollm1.7b item 8/16 (631s)
 12:12:59 [mem] footprint 3.9 GB (settled 3.6, RAM 16 GB)
 12:14:59 [mem] footprint 3.9 GB (settled 3.6, RAM 16 GB)
+12:16:59 [mem] footprint 3.9 GB (settled 3.6, RAM 16 GB)
+12:17:14 [dloc] smollm1.7b item 12/16 (952s)
+12:18:59 [mem] footprint 3.9 GB (settled 3.6, RAM 16 GB)
+12:20:59 [mem] footprint 3.9 GB (settled 3.6, RAM 16 GB)
+12:22:24 [dloc] smollm1.7b item 16/16 (1262s)
+12:22:24 [dloc] done

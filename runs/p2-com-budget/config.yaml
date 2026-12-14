@@ -1,0 +1,12 @@
+name: p2-com-budget
+date: 2026-12-14
+mode: exploratory
+seed: 0
+fracs:
+- 0.25
+- 0.5
+ridge: 0.1
+models:
+- qwen1.5b
+- smollm1.7b
+- olmo1b

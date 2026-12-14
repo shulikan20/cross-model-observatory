@@ -4855,3 +4855,36 @@ inverted.
 - **Prior evidence:** Dyn-2 v2 showed one inserted sentence cut Qwen's capture from 0.96 to 0.31, but raised SmolLM's
   in one direction (0.49 → 0.77). So C2 is genuinely uncertain. Lean: C1 70%, C2 50%.
 - Scorer: `experiments/p2_dyn_distance_score.py`. Runs on the Mac worker.
+
+## 2026-12-14 12:22 UTC — Dyn-4b result (library symbols): in Qwen-1.5B, capture is undone by one attention band at 50–62% depth, or by MLP output at 75–87%. SmolLM fails the gate. H-059 not supported (one eligible model)
+
+Run `runs/p2-dyn-locus-b`, scorer `experiments/p2_dyn_locus_score.py`. 16 items per question; bands are eighths of
+depth (b0 shallowest). T share is T's share of the four full answers.
+
+| model / question | gate (captured, T-only) | best attn_T band | attn all | best mlp_T band | controls max |
+|---|---|---|---|---|---|
+| Qwen-1.5B apply | 0.01, 0.70 (pass) | **b4 0.53** | 0.70 | b6 0.54 | 0.02 |
+| Qwen-1.5B report | 0.12, 0.75 (pass) | b5 0.56 | 0.78 | b4 0.65 | **noise 0.44 (b4), 0.58 (all)** |
+| SmolLM-1.7B apply | 0.11, **0.38 (fail)** | b5 0.41 | 0.41 | b5/b6 0.38 | 0.12 |
+| SmolLM-1.7B report | **0.80** (fail: not captured) | — | — | — | — |
+
+- **Result (Qwen-1.5B, apply):**
+  - Writing T-only attention outputs at the question's positions in one band (b4, 50–62% depth) restores T from 0.01
+    to 0.53: 76% of the all-layer gain (0.70). Every other single band gives ≤ 0.14.
+  - attn_S and noise stay ≤ 0.02. **S1 and S3 are met in Qwen.**
+  - But MLP outputs at b6 (75–87%) restore just as much (0.54). This fits a pipeline: read-in by attention at b4,
+    then computation by MLPs two bands later. Patching either stage's output from the T-only run repairs the answer.
+    It does not fit "capture happens only in attention".
+- **Report question:** noise alone raises T's share to 0.44 at b4 and 0.58 for all layers. The captured restatement
+  is fragile enough that any disturbance at the question undoes it. S2 is uninterpretable as an attention claim.
+- **SmolLM-1.7B:**
+  - With library symbols, SmolLM follows opswap alone only 0.38 of the time, below the gate's 0.6.
+  - Its restatement is not captured (0.80 T already). As in Dyn-3, it restates T while applying S.
+  - Not interpretable for H-059.
+- **H-059:** the support criterion needed both models. Only Qwen is eligible, so H-059 is **not supported**. Status
+  stays "alive", with one model's evidence for a b4 read-in plus b6 computation.
+  - Diagnosis for SmolLM: no detectable baseline. The model does not follow the T rule reliably with these symbols,
+    so there is nothing to restore.
+- **Observation for the stage picture (D-036 item 4):** in Qwen, rule selection (attention at about 55%) and rule
+  computation (MLP at about 80%) sit about 3 layers apart, and each is separately sufficient to repair the answer when
+  given clean activations. That matches the order in the working hypothesis: select, then compute.
