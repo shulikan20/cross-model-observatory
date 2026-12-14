@@ -4289,3 +4289,42 @@ held-out check):**
 - **Lean:** P1 at about 55%. These synonym edits are closer in meaning than A-edit's syntactic edits, so H-051 does not
   predict P2 here.
 - **Geometry, descriptive:** code cosines, same vs other computation.
+
+## 2026-12-14 09:45 UTC — Result: Dyn-2 v2 (exploratory). A question about one symbol is answered with the rule stated next to it
+
+Run: `runs/p2-dyn-capture/`; scores in `score.txt`.
+
+**Capture:** share of the other rule's answers among the four candidates, median over items. Baseline is "Tonly".
+
+| model | T = opswap, S = maxmin last | T = maxmin, S = opswap last |
+|---|---|---|
+| Qwen-1.5B | Tonly 0.26 → none **0.96** | 0.00 → 0.01 |
+| SmolLM-1.7B | 0.53 → **0.91** | 0.04 → **0.49** |
+| OLMo-1B | **invalid**: Tonly 0.97 | 0.02 → **0.29** |
+
+- OLMo's opswap cells are invalid: with only the opswap rule, it puts 0.64–0.91 of the mass on an operand (the
+  max / min answers). Dyn-1's margin measure hid this, because it compared a + b with a × b only.
+- **V1 met** in both triples (2 of 3 models each, counting OLMo's invalid cell as not met).
+- **V2 (capture follows S's latest version):** 3 of 4 eligible cells.
+  - In Qwen after the plain contradiction, S's mass on the T query is split: Sx 0.56 / Sy 0.41.
+  - After "ignore …": Sy 0.78.
+- **V3 not met (3/6).** One neutral sentence between S and the question changes capture a lot, and not in one
+  direction:
+  - Qwen 0.96 → 0.31;
+  - SmolLM 0.91 → 0.64 (one triple), but 0.49 → 0.77 (the other).
+  - A third rule (rule3) also interrupts capture in Qwen (0.35).
+
+**Reading:**
+- **Observation:** small models often do not select a rule by its symbol. A question about symbol T is answered with
+  whichever rule is stated right before it, and the effect is large: Qwen moves 96% of its mass to the wrong rule.
+  - It is asymmetric: in Qwen only the verbal rule (maxmin) captures.
+  - It is sensitive to adjacency: an intervening sentence cuts it in Qwen.
+- **Hypothesis (H-058, to test):** rule *selection* (binding a symbol to its rule) is a separate, weak step from
+  representing the rule. When it fails, the T rule is still represented but not used.
+  - Support from v1: Qwen's T coordinate at 75% depth stayed 0.56–0.92 under the contradiction.
+  - **Alternative:** T's rule is not represented at the question at all when S is adjacent. Then nothing is "known but
+    unused".
+  - These two readings predict different outcomes in Dyn-3.
+- **Method lesson:** full-answer candidate shares catch failures that two-answer margins hide (the OLMo opswap case).
+  Earlier opswap results that used margins only (Dyn-1, A-block E values) measured the relative preference between
+  two answers, not whether the model follows the rule. They stay valid as relative measures.

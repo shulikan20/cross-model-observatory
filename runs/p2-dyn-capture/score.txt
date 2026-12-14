@@ -1,0 +1,27 @@
+olmo1b      maxmin/opswap/triple   T n=14 capture Tonly 0.97 none 0.99 fact 0.96 rule3 0.95 repeat 0.99 plain 1.00 corr 1.00 ign 1.00
+                                     shares Tc/Tf/Sx/Sy  Tonly:0.03/0.00/0.64/0.22  none:0.01/0.00/0.76/0.18  plain:0.00/0.00/0.69/0.30  ign:0.00/0.00/0.61/0.39
+olmo1b      maxmin/opswap/triple   S n=13 capture Tonly 0.02 none 0.12 fact 0.31 rule3 0.26 repeat 0.16 plain 0.02 corr 0.01 ign 0.00
+                                     shares Tc/Tf/Sx/Sy  Tonly:0.02/0.00/0.91/0.05  none:0.12/0.00/0.74/0.09  plain:0.01/0.00/0.57/0.39  ign:0.00/0.00/0.44/0.56
+olmo1b      opswap/maxmin/triple   T n=13 capture Tonly 0.02 none 0.29 fact 0.33 rule3 0.21 repeat 0.30 plain 0.23 corr 0.25 ign 0.31
+                                     shares Tc/Tf/Sx/Sy  Tonly:0.91/0.05/0.02/0.00  none:0.54/0.11/0.29/0.00  plain:0.64/0.16/0.06/0.08  ign:0.57/0.10/0.01/0.30
+olmo1b      opswap/maxmin/triple   S n=14 capture Tonly 0.97 none 0.95 fact 0.95 rule3 0.94 repeat 0.93 plain 0.89 corr 0.74 ign 0.77
+                                     shares Tc/Tf/Sx/Sy  Tonly:0.64/0.22/0.03/0.00  none:0.53/0.18/0.05/0.00  plain:0.42/0.33/0.01/0.09  ign:0.41/0.24/0.00/0.21
+qwen1.5b    maxmin/opswap/triple   T n=14 capture Tonly 0.26 none 0.96 fact 0.31 rule3 0.35 repeat 1.00 plain 0.99 corr 1.00 ign 1.00
+                                     shares Tc/Tf/Sx/Sy  Tonly:0.74/0.00/0.12/0.09  none:0.04/0.00/0.84/0.08  plain:0.01/0.00/0.56/0.41  ign:0.00/0.00/0.22/0.78
+qwen1.5b    maxmin/opswap/triple   S n=13 capture Tonly 0.00 none 0.00 fact 0.02 rule3 0.02 repeat 0.00 plain 0.00 corr 0.00 ign 0.00
+                                     shares Tc/Tf/Sx/Sy  Tonly:0.00/0.00/1.00/0.00  none:0.00/0.00/0.99/0.01  plain:0.00/0.00/0.18/0.82  ign:0.00/0.00/0.09/0.91
+qwen1.5b    opswap/maxmin/triple   T n=13 capture Tonly 0.00 none 0.01 fact 0.06 rule3 0.01 repeat 0.02 plain 0.01 corr 0.01 ign 0.04
+                                     shares Tc/Tf/Sx/Sy  Tonly:1.00/0.00/0.00/0.00  none:0.93/0.06/0.01/0.00  plain:0.86/0.13/0.01/0.00  ign:0.75/0.22/0.02/0.01
+qwen1.5b    opswap/maxmin/triple   S n=14 capture Tonly 0.26 none 0.31 fact 0.32 rule3 0.43 repeat 0.38 plain 0.65 corr 0.52 ign 0.42
+                                     shares Tc/Tf/Sx/Sy  Tonly:0.12/0.09/0.74/0.00  none:0.20/0.13/0.69/0.00  plain:0.38/0.25/0.23/0.14  ign:0.26/0.11/0.00/0.57
+smollm1.7b  maxmin/opswap/triple   T n=14 capture Tonly 0.53 none 0.91 fact 0.64 rule3 0.74 repeat 0.95 plain 0.96 corr 0.98 ign 0.99
+                                     shares Tc/Tf/Sx/Sy  Tonly:0.46/0.00/0.34/0.17  none:0.09/0.00/0.44/0.45  plain:0.04/0.00/0.36/0.57  ign:0.01/0.00/0.35/0.60
+smollm1.7b  maxmin/opswap/triple   S n=13 capture Tonly 0.04 none 0.01 fact 0.39 rule3 0.43 repeat 0.01 plain 0.00 corr 0.00 ign 0.00
+                                     shares Tc/Tf/Sx/Sy  Tonly:0.03/0.00/0.70/0.24  none:0.01/0.00/0.85/0.12  plain:0.00/0.00/0.29/0.70  ign:0.00/0.00/0.10/0.90
+smollm1.7b  opswap/maxmin/triple   T n=13 capture Tonly 0.04 none 0.49 fact 0.77 rule3 0.58 repeat 0.38 plain 0.52 corr 0.55 ign 0.50
+                                     shares Tc/Tf/Sx/Sy  Tonly:0.70/0.24/0.03/0.00  none:0.34/0.17/0.40/0.03  plain:0.32/0.18/0.05/0.44  ign:0.38/0.17/0.05/0.41
+smollm1.7b  opswap/maxmin/triple   S n=14 capture Tonly 0.53 none 0.40 fact 0.57 rule3 0.71 repeat 0.48 plain 0.77 corr 0.73 ign 0.72
+                                     shares Tc/Tf/Sx/Sy  Tonly:0.34/0.17/0.46/0.00  none:0.27/0.12/0.60/0.00  plain:0.42/0.17/0.02/0.23  ign:0.39/0.18/0.01/0.27
+V1 maxmin/opswap/triple: 2/3 -> met;  V2 1/2
+V1 opswap/maxmin/triple: 2/3 -> met;  V2 2/2
+V3 fact within 0.10: 3/6

@@ -670,5 +670,17 @@
   "kill": "natural minus convention <= 0",
   "family": "",
   "updated": "2026-12-14T09:04:22"
+ },
+ {
+  "id": "H-057",
+  "plain": "",
+  "evidence": "",
+  "statement": "Across model families, an in-context rule's code (late query-position direction) transfers to other wordings of the same computation (max/min, sum/product paraphrases).",
+  "mode": "exploratory",
+  "status": "proposed",
+  "prediction": "same-computation paraphrase code / own code >= 0.5 and exceeds other-computation codes by >= 0.20 in >= 2 of 3 models (Qwen-1.5B, SmolLM-1.7B, OLMo-1B)",
+  "kill": "surface-wording pattern (ratio <= 0.25 or margin < 0.10) in >= 2 of 3 models",
+  "family": "",
+  "updated": "2026-12-14T09:29:25"
  }
 ]
