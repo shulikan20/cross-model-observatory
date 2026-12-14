@@ -36,3 +36,10 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
 02:42:07 [mem] footprint 4.8 GB (settled 4.7, RAM 16 GB)
 02:42:09 [m1b] olmo1b content 7/36
 02:43:08 [m1b] olmo1b content 13/36
+02:44:07 [mem] footprint 4.8 GB (settled 4.7, RAM 16 GB)
+02:44:11 [m1b] olmo1b content 19/36
+02:45:14 [m1b] olmo1b content 25/36
+02:46:07 [mem] footprint 4.8 GB (settled 4.7, RAM 16 GB)
+02:46:14 [m1b] olmo1b content 31/36
+02:47:05 [m1b] olmo1b done 431s
+02:47:05 [m1b] done

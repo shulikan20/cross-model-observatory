@@ -527,6 +527,18 @@
    "findings_ref": "",
    "created": "2026-12-13T23:59:14",
    "updated": "2026-12-13T23:59:14"
+  },
+  {
+   "id": "H-045",
+   "statement": "Stored fact differences are form-independent across formats within English but language-specific (German) before retrieval",
+   "mode": "confirmatory",
+   "prediction": "Held-out entities, norm-matched: JSON/story >= 0.8 of prose level (K1); German < 0.6 with cos <= min(json,story,list)-0.15 (K2), in >= 2 of 3 models",
+   "kill_criterion": "K2 fails in >= 2 of 3 models",
+   "status": "running",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T02:47:51",
+   "updated": "2026-12-14T02:47:51"
   }
  ],
  "hypothesis_runs": [
@@ -718,6 +730,11 @@
   [
    "H-043",
    "runs/m3-narrator-v2",
+   "evidence"
+  ],
+  [
+   "H-045",
+   "runs/m1b-stored-nm",
    "evidence"
   ]
  ],
@@ -1267,6 +1284,18 @@
    "refuted",
    "M3 v2: doer-state probe 0.906 <= doer self-confidence 0.946 (kill); narrator reading answer adds <=0.01; exploratory, one task",
    "2026-12-14T02:40:57"
+  ],
+  [
+   "H-045",
+   "proposed",
+   "created",
+   "2026-12-14T02:47:51"
+  ],
+  [
+   "H-045",
+   "running",
+   "explore: K1,K2 met in 3/3 (thresholds set after explore); confirm on entities 12-23 running",
+   "2026-12-14T02:47:51"
   ]
  ]
 }

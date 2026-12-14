@@ -494,26 +494,26 @@
  {
   "id": "H-042",
   "plain": "A model's output language or style can be changed without changing its answer, and its answer without changing its style.",
-  "evidence": "Supported on the first set of entities: output language moved strongly toward German with the answer kept (2 of 3 models), and swapping the answer barely changed the language. Confirmation running.",
+  "evidence": "Confirmed on held-out entities in 2 of 3 models (Qwen-1.5B a near miss): the answer language can be pushed strongly toward German with the answer kept, and the answer swapped with the language kept. The separation weakens at high strengths.",
   "statement": "Output language/register steering and task computation are doubly dissociable in 1-3B Transformers.",
   "mode": "exploratory",
-  "status": "supported",
+  "status": "confirmed_heldout",
   "prediction": "prediction set before the M2 run",
   "kill": "accuracy drops at every dose where style shifts beyond random",
   "family": "",
-  "updated": "2026-12-14T01:35:33"
+  "updated": "2026-12-14T02:13:33"
  },
  {
   "id": "H-043",
   "plain": "A second component that reads the first model's internal state can predict when it will be wrong better than the model's own confidence.",
-  "evidence": "Proposed (M3).",
+  "evidence": "Refuted on the first task (exploratory): for multi-digit multiplication, a probe on the doer's state (0.91) or a second model reading question and answer (0.89) predicts errors no better than the doer's own answer probability (0.95). Most of what they read is item difficulty.",
   "statement": "A narrator with access to the doer's internal state predicts the doer's correctness better than the doer's own confidence and better than a text-only narrator.",
   "mode": "exploratory",
-  "status": "proposed",
+  "status": "refuted",
   "prediction": "prediction set before the M3 run",
   "kill": "state-access narrator <= doer self-confidence",
   "family": "",
-  "updated": "2026-12-13T23:59:14"
+  "updated": "2026-12-14T02:40:57"
  },
  {
   "id": "H-044",
@@ -526,5 +526,17 @@
   "kill": "no content type where latent > verbal",
   "family": "",
   "updated": "2026-12-13T23:59:14"
+ },
+ {
+  "id": "H-045",
+  "plain": "Before a fact is needed, a model stores it the same way whatever format it came in (sentence, list, JSON, story), but differently when it came in German; the language difference disappears only when the fact is pulled out to answer.",
+  "evidence": "Seen on explore entities in 3 model families once donor signals are size-matched; held-out test running.",
+  "statement": "Stored fact differences are form-independent across formats within English but language-specific (German) before retrieval",
+  "mode": "confirmatory",
+  "status": "running",
+  "prediction": "Held-out entities, norm-matched: JSON/story >= 0.8 of prose level (K1); German < 0.6 with cos <= min(json,story,list)-0.15 (K2), in >= 2 of 3 models",
+  "kill": "K2 fails in >= 2 of 3 models",
+  "family": "",
+  "updated": "2026-12-14T02:47:51"
  }
 ]

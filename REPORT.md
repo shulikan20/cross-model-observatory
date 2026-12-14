@@ -50,7 +50,7 @@ Can meaning be formed and organised without depending on producing sentences? A 
   - It is incomplete: which object is on top is missing from the vision vectors.
   - For discrete content, every comparison so far favours language over latent messages. The loss we did see in communication was the sender leaving things out.
 - **First results:**
-  - **M1b, stored content (explore):** the fact's stored difference already transfers between prose-like forms before it is needed (0.65–0.77 per donor). German, JSON and story donors carry much less (0.15–0.53); a size-matched test is running.
+  - **M1b, stored content (explore):** the fact's stored difference already transfers between forms before it is needed. Once donor signals are size-matched, JSON and story donors work as well as prose; their earlier weakness was only that their signal was smaller. A German donor stays weak (0.20–0.27 vs prose 0.47–0.53) and points in a different direction. Read with M1, the language difference would disappear only when the fact is pulled out to answer. That is H-045, and its held-out test is running. Caveat: German value words differ, so part of this may be lexical.
   - **M1, H-041 confirmed on held-out entities (narrow form).** Once a model has pulled a fact out to answer, its internal state is the same whether the fact came as a sentence, list, JSON, German or a story. This holds in three families (cross-form 0.68–0.84 of a full switch vs same-form 0.65–0.83). Whether the *stored* fact is already form-independent is being tested (M1b).
   - **M2, H-042 confirmed on held-out entities (2 of 3 models).**
     - The output language can be pushed several nats toward German while the answer stays (retention ≥ 0.8), and the answer can be swapped while the language stays.
@@ -76,7 +76,7 @@ Can meaning be formed and organised without depending on producing sentences? A 
 | **alive** | H-002 |
 | **dropped** | H-032 relations with the first scenes: untestable, since pixels did as well as any model · H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
 | **refuted** | **H-043 a narrator reading the doer's state predicts errors better than the doer's own confidence (0.91 vs 0.95; exploratory, one task)** · **H-039 difference maps carry rules that differ in kind (held-out 0.45 < 0.5; ordinary maps do better here)** · H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
-| **testing now** | M1b stored content (size-matched) |
+| **testing now** | H-045 stored facts: same across English formats, different in German (held-out) · M3b narrator with difficulty held fixed · A-cov map coverage for uncarried rules |
 | **proposed** | H-044 latent beats words only for graded content |
 
 Predictions that failed, all logged:

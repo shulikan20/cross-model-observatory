@@ -131,9 +131,10 @@
   could_show: Whether meaning and its linguistic form are separable inside these models, or only look
     separable geometrically
   level: geometric, semantic, functional, causal
-  status: retrieved content confirmed (H-041); stored content (M1b) running
+  status: retrieved content confirmed (H-041); stored content explored, held-out test running (H-045)
   result: After retrieval, the internal answer state is the same for sentence, list, JSON, German and
-    story input (3 families, held-out entities). Geometry does not predict which forms transfer.
+    story input (3 families, held-out entities). Geometry does not predict which forms transfer. Stored
+    before retrieval, same direction across English formats once size-matched; German differs.
 - order: 14
   block: M. Meaning-first (parallel, cheap)
   experiment: M2 Separating language realisation from task computation (double dissociation)
@@ -152,7 +153,7 @@
     the doer's own confidence (H-043)?
   could_show: Whether a separate interpretive component is grounded and useful, redundant, or just commentary
   level: functional, causal
-  status: done (refuted on first task)
+  status: done (refuted on first task); M3b difficulty-matched check running
   result: Redundant here. Doer's own answer probability 0.95 AUROC; state probe 0.91; narrator reading text
     0.89; question alone 0.88 (difficulty). Error detection on difficulty-matched items not yet tested.
 - order: 16

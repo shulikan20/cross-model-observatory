@@ -136,8 +136,8 @@
   "question": "Is there a layer band where content is the same whatever form expressed it, both geometrically and when patched across forms (H-041)?",
   "could_show": "Whether meaning and its linguistic form are separable inside these models, or only look separable geometrically",
   "level": "geometric, semantic, functional, causal",
-  "status": "retrieved content confirmed (H-041); stored content (M1b) running",
-  "result": "After retrieval, the internal answer state is the same for sentence, list, JSON, German and story input (3 families, held-out entities). Geometry does not predict which forms transfer."
+  "status": "retrieved content confirmed (H-041); stored content explored, held-out test running (H-045)",
+  "result": "After retrieval, the internal answer state is the same for sentence, list, JSON, German and story input (3 families, held-out entities). Geometry does not predict which forms transfer. Stored before retrieval, same direction across English formats once size-matched; German differs."
  },
  {
   "order": 14,
@@ -146,7 +146,7 @@
   "question": "Can output language or register be steered without hurting the answer, and the answer changed without changing the style (H-042)?",
   "could_show": "Whether \"realisation\" is a separable function inside one Transformer, or entangled with reasoning",
   "level": "functional, causal",
-  "status": "supported on explore; confirm running",
+  "status": "confirmed on held-out entities (2 of 3 models)",
   "result": "Output language moves 4-7 nats with the answer kept (>=0.8) in 2 of 3 models; swapping content leaves language nearly unchanged; separation is graded."
  },
  {
@@ -156,8 +156,8 @@
   "question": "Does a narrator with access to the doer's internal state predict and improve the doer beyond the doer's own confidence (H-043)?",
   "could_show": "Whether a separate interpretive component is grounded and useful, redundant, or just commentary",
   "level": "functional, causal",
-  "status": "planned",
-  "result": ""
+  "status": "done (refuted on first task); M3b difficulty-matched check running",
+  "result": "Redundant here. Doer's own answer probability 0.95 AUROC; state probe 0.91; narrator reading text 0.89; question alone 0.88 (difficulty). Error detection on difficulty-matched items not yet tested."
  },
  {
   "order": 16,

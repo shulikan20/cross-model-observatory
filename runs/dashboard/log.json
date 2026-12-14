@@ -142,5 +142,9 @@
  {
   "at": "2026-12-14T01:40:00Z",
   "text": "Block M first results. (1) Once a model has pulled out a fact to answer, its internal state is the same whatever form the fact came in (sentence, list, JSON, German, story), confirmed on held-out entities in three model families. Whether the stored fact itself is form-independent is the next test. (2) A model's output language can be pushed toward German while its answer stays, and its answer swapped while its language stays: language and content are separable over a range of strengths (2 of 3 models; confirm running). Block A: the rule-footprint idea (H-040) met its threshold but is fragile; a map carries only the kinds of rule contrast it was trained on."
+ },
+ {
+  "at": "2026-12-14T03:00:00Z",
+  "text": "Block M: (1) M3, the narrator: a second model reading the doer's internal state or its text predicts the doer's arithmetic errors no better than the doer's own answer probability (0.91 / 0.89 vs 0.95); H-043 refuted on this task. Most of what readers pick up is item difficulty; a difficulty-matched check (M3b) is running. (2) M2 confirmed on held-out entities. (3) Stored facts: once size-matched, sentence, list, JSON and story store the fact in the same direction, German in a different one; held-out test running (H-045). Block A: testing whether the rules no map carried fail for lack of map coverage."
  }
 ]
