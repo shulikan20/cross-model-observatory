@@ -5220,3 +5220,9 @@ Run `runs/p2-vision-roles` (Mac worker), `score_explore.json`. Unseen-object sce
 - The cloud recompute of VR-1a features was **not** stopped. It is kept because VR-1b will run on the cloud and needs
   the features there.
 - Its explore score will be logged as a cross-machine check.
+
+## 2026-12-14 14:00 UTC — VR-1a cross-machine check
+
+- Features recomputed on the cloud give the same explore scores as the Mac to 3 decimals: DINOv2 gap 0.948, ViT 0.919,
+  CLIP 0.943, coords 0.683, vit-rand 0.495.
+- SC-1 started on the cloud: one model per invocation, Qwen-1.5B, then 0.5B, then 3B.

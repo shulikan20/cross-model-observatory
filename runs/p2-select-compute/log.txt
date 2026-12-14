@@ -1,0 +1,3 @@
+13:58:13 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+14:00:13 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+14:00:21 [sc] qwen1.5b item 1/16 (128s)
