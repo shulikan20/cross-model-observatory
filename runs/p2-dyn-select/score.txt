@@ -1,0 +1,23 @@
+olmo1b      maxmin/opswap  report: own wording 0.89 (alone 0.77), S wordings 0.10 | late max acc apply 1.00 floorq 1.00 Tonly 1.00 Tonly->apply 1.00 Tonly->floorq 1.00; O1 gap +0.12
+                           Tonly->apply by layer 0.00 0.97 0.97 1.00 0.97 1.00 1.00 1.00 1.00
+                           Tonly->floorq by layer 0.00 0.97 0.97 0.91 1.00 0.94 0.97 0.94 0.97
+olmo1b      opswap/maxmin  report: own wording 0.37 (alone 0.55), S wordings 0.53 | late max acc apply 1.00 floorq 1.00 Tonly 1.00 Tonly->apply 1.00 Tonly->floorq 1.00; O1 gap +0.12
+                           Tonly->apply by layer 0.00 0.75 0.75 1.00 0.94 1.00 1.00 1.00 1.00
+                           Tonly->floorq by layer 0.00 0.62 0.81 0.97 1.00 0.91 1.00 1.00 1.00
+qwen1.5b    maxmin/opswap  report: own wording 0.12 (alone 0.75), S wordings 0.87 | late max acc apply 1.00 floorq 1.00 Tonly 1.00 Tonly->apply 1.00 Tonly->floorq 1.00; O1 gap +0.19
+                           Tonly->apply by layer 0.00 0.94 0.94 1.00 0.84 0.84 1.00 1.00 1.00 1.00
+                           Tonly->floorq by layer 0.00 0.84 0.91 0.88 0.88 0.75 0.97 1.00 0.81 0.81
+qwen1.5b    opswap/maxmin  report: own wording 0.64 (alone 0.51), S wordings 0.06 | late max acc apply 1.00 floorq 1.00 Tonly 1.00 Tonly->apply 1.00 Tonly->floorq 1.00; O1 gap +0.22
+                           Tonly->apply by layer 0.00 0.69 0.91 0.66 0.88 0.97 1.00 1.00 1.00 1.00
+                           Tonly->floorq by layer 0.00 0.59 0.81 0.81 0.91 0.81 0.84 0.97 0.88 0.88
+smollm1.7b  maxmin/opswap  report: own wording 0.80 (alone 0.94), S wordings 0.19 | late max acc apply 1.00 floorq 1.00 Tonly 1.00 Tonly->apply 1.00 Tonly->floorq 0.97; O1 gap +0.16
+                           Tonly->apply by layer 0.00 1.00 1.00 0.88 0.81 0.72 1.00 1.00 1.00
+                           Tonly->floorq by layer 0.00 1.00 1.00 0.78 0.78 0.88 0.84 0.94 0.97
+smollm1.7b  opswap/maxmin  report: own wording 0.34 (alone 0.86), S wordings 0.42 | late max acc apply 1.00 floorq 1.00 Tonly 1.00 Tonly->apply 1.00 Tonly->floorq 0.91; O1 gap +0.22
+                           Tonly->apply by layer 0.00 1.00 0.88 0.66 0.56 0.91 1.00 0.97 0.94
+                           Tonly->floorq by layer 0.00 0.94 0.84 0.69 0.69 0.72 0.88 0.78 0.88
+eligible olmo1b opswap/maxmin R1 not met O1 not met
+eligible qwen1.5b maxmin/opswap R1 not met O1 met
+eligible smollm1.7b maxmin/opswap R1 met O1 met
+eligible smollm1.7b opswap/maxmin R1 not met O1 met
+H-058: R1 and O1 together in 1/4 eligible cells -> not supported; alternative (O1 fails) in 1/4

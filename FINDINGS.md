@@ -4398,3 +4398,47 @@ Run: `runs/p2-code-para/`; scores in `score.txt`. All 18 model × target cells a
   - Fewer than 2 eligible held-out models → Test 2 is inconclusive, not failed.
 - **Kill:** the surface-wording pattern (ratio ≤ 0.25 or margin < 0.10) in ≥ 2/3 models on Test 1.
 - Same scorer: `experiments/p2_code_para_score.py RUN`.
+
+## 2026-12-14 10:04 UTC — Result: Dyn-3 (exploratory). H-058 not supported (1/4). The observer test was insensitive; the report test shows capture affects stating the rule too, in Qwen
+
+Run: `runs/p2-dyn-select/`; scores in `score.txt`.
+
+**O1, observer: uninformative (diagnosis: insufficient measurement sensitivity).**
+- The text-presence floor, T's wording decoded from a question about S, is already 0.81–1.00 at late layers.
+- Every condition reaches 1.00 somewhere at ≥ 50% depth.
+- The pre-registered "max layer gap" (+0.12 to +0.22) picks up layer-to-layer noise near ceiling. It is not evidence
+  for or against T being represented "for use".
+- With two different wordings in context, linear decodability of which wording was given is trivial. This design
+  cannot separate "represented for use" from "text present". Logged as a design error of mine. The v1 coordinate
+  measure had the same weakness.
+
+**R1, report (eligible cells):**
+
+| cell | captured application (Dyn-2 v2) | restating T: own wording (T alone) | S wordings |
+|---|---|---|---|
+| Qwen-1.5B, S = maxmin | 0.96 | **0.12** (0.75) | **0.87** |
+| SmolLM-1.7B, S = maxmin | 0.91 | **0.80** (0.94) | 0.19 |
+| SmolLM-1.7B, S = opswap | 0.49 | 0.34 (0.86) | 0.42 |
+| OLMo-1B, S = opswap | 0.29 | 0.37 (0.55) | 0.53 |
+
+- R1 met in 1 of 4 cells.
+- **H-058 not supported** as pre-registered: R1 and O1 together in 1 of 4 cells.
+
+**Observations:**
+- **In Qwen-1.5B, the capture reaches the restatement:** asked "In other words, a ※ b means", it gives the adjacent
+  rule's wording. Whatever fails is not specific to *applying* a rule. Looking up a rule by its symbol goes to the
+  adjacent rule for both kinds of question.
+- **SmolLM-1.7B (S = maxmin) dissociates:** it restates T correctly (0.80) while answering T's arithmetic question with
+  S (0.91). Report and application come apart in this model and direction.
+- In the cells without capture (Qwen and SmolLM with T = maxmin…), restatement mostly holds.
+
+**Reading (hypothesis):**
+- Two different failures exist:
+  - (a) symbol → rule lookup captured for all uses (Qwen);
+  - (b) correct lookup for restating, wrong for computing (SmolLM).
+- (a) predicts that the question attends to S's rule instead of T's in the read-in window (K-locus: attention at 50–75%
+  depth).
+- (a) also predicts that patching the question's attention outputs in that window, from a context where T is selected,
+  restores T for both report and application.
+- That is a test of selection as a localised function (D-036 item 4), with a functional readout instead of
+  decodability.

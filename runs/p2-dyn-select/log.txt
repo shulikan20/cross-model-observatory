@@ -1,0 +1,10 @@
+09:58:42 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+09:59:49 [sel] qwen1.5b maxmin/opswap (66s)
+10:00:37 [sel] qwen1.5b opswap/maxmin (115s)
+10:00:42 [mem] footprint 3.9 GB (settled None, RAM 16 GB)
+10:01:32 [sel] smollm1.7b maxmin/opswap (55s)
+10:02:24 [sel] smollm1.7b opswap/maxmin (107s)
+10:02:42 [mem] footprint 3.6 GB (settled None, RAM 16 GB)
+10:03:04 [sel] olmo1b maxmin/opswap (40s)
+10:03:41 [sel] olmo1b opswap/maxmin (76s)
+10:03:41 [sel] done

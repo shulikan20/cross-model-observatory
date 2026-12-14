@@ -1,0 +1,15 @@
+name: p2-dyn-select
+date: 2026-12-14
+mode: exploratory
+seed: 0
+pairs:
+- - maxmin
+  - opswap
+- - opswap
+  - maxmin
+n_train: 20
+n_items: 16
+models:
+- qwen1.5b
+- smollm1.7b
+- olmo1b

@@ -1,0 +1,15 @@
+09:58:42 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 101/338 [00:00<00:00, 974.56it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1751.71it/s]
+09:59:49 [sel] qwen1.5b maxmin/opswap (66s)
+10:00:37 [sel] qwen1.5b opswap/maxmin (115s)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3413.36it/s]
+10:00:42 [mem] footprint 3.9 GB (settled None, RAM 16 GB)
+10:01:32 [sel] smollm1.7b maxmin/opswap (55s)
+10:02:24 [sel] smollm1.7b opswap/maxmin (107s)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:00<01:17,  2.31it/s]Loading weights:  31%|███▏      | 56/179 [00:00<00:00, 135.68it/s]Loading weights:  49%|████▊     | 87/179 [00:01<00:00, 92.53it/s] Loading weights:  60%|█████▉    | 107/179 [00:02<00:02, 27.43it/s]Loading weights:  67%|██████▋   | 120/179 [00:03<00:02, 28.64it/s]Loading weights: 100%|██████████| 179/179 [00:03<00:00, 51.89it/s]
+10:02:42 [mem] footprint 3.6 GB (settled None, RAM 16 GB)
+10:03:04 [sel] olmo1b maxmin/opswap (40s)
+10:03:41 [sel] olmo1b opswap/maxmin (76s)
+10:03:41 [sel] done
+10:03:44 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  60%|██████    | 204/338 [00:00<00:00, 2028.60it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2866.36it/s]
