@@ -32,18 +32,18 @@ from lab.runs import Logger, dump, make_run_dir
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 
-def problems(seed, n):
+def problems(seed, n, lo_a=100, hi_a=1000):  # 2026-12-14: 3x2-digit (2x2 was 90% correct with 2 shots)
     rng = np.random.default_rng(seed)
     out, seen = [], set()
     while len(out) < n:
-        a, b = int(rng.integers(11, 100)), int(rng.integers(11, 100))
+        a, b = int(rng.integers(lo_a, hi_a)), int(rng.integers(11, 100))
         if (a, b) in seen:
             continue
         seen.add((a, b)); out.append((a, b))
     return out
 
 
-SHOTS = "Q: What is 12 times 13?\nA: 156\nQ: What is 47 times 21?\nA: 987\n"  # 2026-12-14 fix: answer format (FINDINGS)
+SHOTS = "Q: What is 123 times 13?\nA: 1599\nQ: What is 407 times 21?\nA: 8547\n"  # 2026-12-14 fix: answer format (FINDINGS)
 
 
 def q_text(a, b):

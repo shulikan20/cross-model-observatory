@@ -1,1 +1,0 @@
-2026-12-14T03:23:08 9626345060a09781adb3f8f8838282945b1b7d7f-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/m3_narrator.py --smoke

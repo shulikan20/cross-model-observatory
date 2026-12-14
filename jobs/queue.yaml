@@ -294,3 +294,8 @@ jobs:
     deps: [m3-narrator]
     done: runs/m3-narrator-v2-smoke/result.json
     cmd: python3 -m experiments.m3_narrator --smoke
+  - id: m3-narrator-v2b-smoke
+    where: mac   # M3 v2 smoke with 3x2-digit problems (balance check)
+    deps: [m3-narrator-v2-smoke]
+    done: runs/m3-narrator-v2-smoke/result.json
+    cmd: python3 -m experiments.m3_narrator --smoke
