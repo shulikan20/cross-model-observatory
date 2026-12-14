@@ -354,3 +354,34 @@ The user's mid-turn message sets the next-phase question: how much internal orga
 - **What happened:** the Mac worker stopped at 17:12 UTC when SC-2 failed on Pythia. The attention/MLP hook helper did not know GPT-NeoX module names; that is now fixed and tested. Because the worker returned on any failure, the rest of the queue waited unnoticed.
 - **Change:** a failed job keeps its `failed` status and is never retried automatically (`runnable()` only picks open jobs, or claims it holds itself). The worker then carries on with other runnable jobs. To retry, delete the job's status and claim files, as before.
 - **Effect:** the change applies the next time the worker is started. SC-2's remaining four models run manually on the cloud; its queue entry is marked `where: cloud` so that a restarted Mac worker does not duplicate them.
+
+## D-041 (2026-12-14, user direction): resolve methodological ambiguities before the atlas; revised order and criteria
+The user approved the trajectory in `docs/next_phase_picture.md` with eight adjustments. They apply before any new experiment is scheduled.
+1. **Headline stays provisional.** SC-2/SC-3 show that related functions can sit in different component/depth arrangements. They do not establish "models converge on *what* more than *how*" as a general principle. Every statement of it carries the exact counts:
+   - SC-2: 5/8 eligible cells strictly (6/8 by the scorer's reading), from 2 of 3 eligible families;
+   - SC-3: 2/3 for P1, Qwen only, after two post-look design amendments;
+   - the pre-registration/scorer discrepancy is stated wherever SC-2 is cited.
+2. **Geometry recalibration first**, with Gröger et al. (ICML 2026) alongside Koepke et al. and Herbst et al.:
+   - permutation null-calibration;
+   - k-sweeps;
+   - non-bijective correspondences;
+   - same-modality ceilings.
+
+   Existing vision–language results are not assumed invalid. The aim is to establish which claims survive.
+3. **The rule-content factorial moves ahead of the causal-profile atlas.** First establish what the H-057/H-060 codes track: mathematical function, procedure, interpretation, wording or output space. Todd et al.'s function vectors are the methodological reference. Only then compare causal implementations.
+4. **Causal-profile comparisons are competence-controlled**, test necessity *and* sufficiency, and use the same behavioural function in every model. A different component assignment counts as a different implementation only after the high-level function is shown to be equivalent.
+5. **Shared/specific decomposition is a pilot.** Test reliability and held-out behavioural relevance of residuals before scaling. A stable residual is not by itself a meaningful private representation.
+6. **COM-1 is revisited against Ramesh & Li (ICML 2025),** who replace the receiver's last-token activation at an intermediate layer. Our noun-position transplant is not that design. Test before concluding anything about latent communication:
+   - receiver-relevant positions;
+   - replacement vs addition;
+   - same-family vs cross-family pairs.
+7. **Optional, small: supervised error probing** (starting point Sun et al., EMNLP 2025). Distinguish three claims:
+   - error information is encoded;
+   - an external observer can decode it;
+   - the model monitors and corrects itself.
+8. **Reorganisation criteria revised:**
+   - separate functional, representational and causal novelty;
+   - out-of-linear-span is no longer a necessary condition for every form of reorganisation;
+   - distinguish persistent parameter change from external memory and retained state.
+
+**Not now:** large-scale training, crosscoder/USAE, 7–8B scaling.

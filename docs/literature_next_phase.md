@@ -448,3 +448,39 @@ Ranking criterion, as asked: resolve methodological ambiguity before scaling; pr
 - Recheck the details of the (mem) sources before relying on them, especially Gurnee et al.'s universal-neuron fraction and Ramesh & Li's model pairs.
 - Read the full texts of Koepke et al. and Herbst et al. for their exact baselines and metrics before C1 is designed.
 - After SC-2 / SC-3 / COM-1: rewrite §4 with those results, and add a "what appears shared / specific / differently processed / changed by learning and interaction" summary, as the user requested in point 5.
+
+---
+
+## 6. Additions after the user's adjustments (2026-12-14, D-041)
+
+§4's ranking is superseded by `docs/next_phase_picture.md` §6 (revised order: recalibration → rule-content factorial → competence-controlled causal comparison → decomposition pilot → COM-1 vs Ramesh & Li → optional error probing → seeds → reorganisation).
+
+### Gröger, Wen, Brbic: "Revisiting the Platonic Representation Hypothesis: An Aristotelian View". ICML 2026, PMLR 306:36724–36766 (arXiv 2602.14486). [PR] ✓
+- **Shows:**
+  - Common similarity metrics are confounded by network scale: more depth or width inflates scores.
+  - A permutation-based null-calibration turns any metric into a calibrated score with a right-tail permutation p-value. For layer-wise maxima, "aggregation-aware" calibration permutes consistently across all layers, so the max over layers is compared with a max over the null.
+  - After calibration, global spectral convergence (e.g. CKA-type) largely disappears. *Local neighbourhood* similarity (mKNN-type), but not local distances, keeps significant cross-modal agreement.
+  - Their proposed "Aristotelian Representation Hypothesis": convergence is in local neighbourhood relationships.
+- **Borrow:**
+  - the calibration procedure, including the aggregation-aware version, since our G1/G3b analyses report a best layer;
+  - separate reporting of global vs local measures.
+- **Link to our results:** H-027, H-028, H-033 and H-056 were scored uncalibrated, on small paired sets, often with best-layer selection. They are exactly the claims to recheck.
+- **Experiment:** next_phase_picture §6 item 1.
+- **Controls:** random-init floors (ours) in addition to permutation nulls. The two answer different questions: the permutation null asks about chance pairing, the random-init floor asks about architecture.
+
+### Sun et al.: "Probing for Arithmetic Errors in Language Models". EMNLP 2025 (arXiv 2507.12379). [PR] ✓
+- **Shows:**
+  - Probes on hidden states predict whether the model's arithmetic answer will be correct.
+  - Used as "weak oracles" for targeted re-prompting, they improve accuracy.
+- **Borrow:** the probe-then-gated-re-prompt design.
+- **Link to our results:** errors are shared across models (Phase 1). Also H-054: an internal readout tracks behaviour in 5/7 models.
+- **Experiment:** optional item 6. It keeps three claims apart:
+  - (a) the information is encoded;
+  - (b) an external probe decodes it;
+  - (c) the model itself monitors and corrects.
+
+  Sun et al. show (a), (b) and externally-mediated correction. They do not show (c).
+- **Related, seen but not checked in detail:** Zhang et al., "Reasoning models know when they're right" (OpenReview); arXiv 2604.22271, "How LLMs detect and correct their own errors" [PP].
+
+### Ramesh & Li (ICML 2025), design note
+They replace the receiver's **last-token** activation at an intermediate layer. COM-1 transplanted at the **noun** position, so it does not test their claim (D-041 point 6).
