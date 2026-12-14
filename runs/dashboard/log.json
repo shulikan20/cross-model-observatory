@@ -162,5 +162,9 @@
  {
   "at": "2026-12-14T05:01:00Z",
   "text": "The rule-code results, tested harder. (1) On four new models, the plain-language effect was not confirmed (1 of 4): add-vs-multiply works in all 7 models tested, larger-vs-smaller only where a model can compare numbers at all, plus-5-vs-minus-5 not. (2) The larger/smaller code also decides everyday comparisons (mouse vs elephant) on new pairs, cleanly in Qwen only (order-dependent in SmolLM, unspecific in OLMo). (3) The code is strictly local: injected at one question, it leaves the next question untouched, while one written example answer carries over."
+ },
+ {
+  "at": "2026-12-14T05:27:00Z",
+  "text": "The rule code is necessary, not only sufficient. Swapping just that one direction for its other-rule value removes the rule (random directions do nothing). In plain-language questions the direction is a small part of the internal difference (about 7%), yet removing it takes away most of larger-vs-smaller and add-vs-multiply in all three models. Now being checked on new number pairs and four new models (H-049)."
  }
 ]

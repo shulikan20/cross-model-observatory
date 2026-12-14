@@ -1,0 +1,1 @@
+05:26:53 [mem] footprint 0.3 GB (settled None, RAM 16 GB)

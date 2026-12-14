@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC.*
+*Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, extended ~05:45 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in every planned family.
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
@@ -23,6 +23,7 @@
    - Mapped from one model family into another, the code still works on plain questions, provided the map has seen that kind of rule (A-gen-xf).
    - **It even reaches beyond numbers:** the "larger vs smaller" code from number prompts turns "Which is smaller, the mouse or the elephant?" toward the elephant. The same holds for height, duration, weight and speed. **Confirmed on held-out object pairs (H-047)** in Qwen and SmolLM. But a check afterwards shows that only in Qwen does it work whichever item is named first. In SmolLM it mostly favours the second-named item, and in OLMo other codes push the same way. So one model clearly shares a "which way the comparison goes" component between numbers and things; for the other two this is not established.
    - **The code's effect is strictly local** (A-persist): injected at one question, it changes that answer but not the next question in the same text (≤ 0.03 of a switch, in all 9 model × rule cells). One written example answer moves the next question by 0.17–0.89. For carrying a rule forward, text persists and the latent intervention doesn't. Whether that is because the patch is late (75% depth) is open: at 50% depth the code is too weak even at its own question in this two-question setting, so that check was uninformative.
+   - **The code is also necessary, not only sufficient** (A-nec, exploratory; H-048 supported). Swap just that one direction per position for its flipped-rule value, leave the rest of the state alone, and the rule is gone (E 0.0–0.3; random directions 1.0, sham 1.0). In-format this is nearly built in, since 74–97% of the difference between the two rule states already lies along that direction. The surprise is plain language: there the direction learned from the made-up symbol holds only about 7% of the difference, yet removing it takes away most of "larger vs smaller" and "add vs multiply" in all three models (E 0.18–0.59; other rules' directions 0.85–1.0). Held-out pairs and held-out models are running now (H-049).
    - **What this is and isn't:** transfer of rule *identity*, which the receiver then executes in its own terms, including in ordinary language. It is not transfer of a new computation: the operations are ones the receiver already has.
 2. **Meaning-first (Block M), first round complete:**
    - Retrieved content is form-independent (H-041), and output language is separable from answer content (H-042).

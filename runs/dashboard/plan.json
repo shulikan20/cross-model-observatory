@@ -40,6 +40,16 @@
   "result": "Mid depth: general maps work through the rule tokens. Late depth: only a map trained on rule differences carries the small rule part (0.84 within Qwen, 0.86 across families, held-out; random 0.13). At 50% depth both maps work equally (0.97 vs 0.98). H-040: a map carries only the contrast types it was trained on; no general late rule channel."
  },
  {
+  "order": 4.6,
+  "block": "A. Shared structure that works",
+  "experiment": "A-nec, is the rule code necessary? Swap only the code direction for its flipped value (H-048, H-049)",
+  "question": "Does the model need the rule-code direction, or is it only one way to push the answer?",
+  "could_show": "Necessity vs sufficiency; whether the invented-notation code is part of how plain-language comparisons are computed",
+  "level": "causal",
+  "status": "explore done; held-out pairs and models running (H-049)",
+  "result": "Necessary in-format (E 0.0-0.3, random 1.0). In plain language the direction holds about 7% of the state difference but removing it takes away most of the contrast (0.18-0.59), in all 3 models."
+ },
+ {
   "order": 5,
   "block": "G3. Relations across modalities",
   "experiment": "Spatial relations: vision vs language models (H-032, then redesigned G3b / H-033)",
