@@ -4359,3 +4359,42 @@ Run: `runs/p2-dyn-capture/`; scores in `score.txt`.
   - O1 about 40%: v1's coordinate survived, but that measure had no text-presence floor.
 - **Caveat:** R1 is a copy task, so a "met" R1 shows the information is retrievable when asked, not that the model
   monitors its own error. Self-monitoring proper (noticing the conflict) is not tested here.
+
+## 2026-12-14 09:58 UTC — Result: A-para (exploratory). The rule code is shared across wordings of the same computation, in three families (H-057 supported)
+
+Run: `runs/p2-code-para/`; scores in `score.txt`. All 18 model × target cells are usable (n 12–16).
+
+| model | same-computation / own (median) | same − other | code cosine, same vs other |
+|---|---|---|---|
+| Qwen-1.5B | 1.00 | +0.80 | 0.76 vs 0.01 |
+| SmolLM-1.7B | 0.98 | +0.75 | 0.65 vs 0.07 |
+| OLMo-1B | 1.00 | +0.78 | 0.67 vs 0.02 |
+
+- Own codes give E 0.67–0.99. Codes from other computations give −0.19 to +0.26, and random −0.08 to +0.16.
+- **P1 met 3/3, P2 0/3: H-057 supported** (exploratory, val pairs).
+
+**How this squares with H-051 (Hypothesis):**
+- **H-051:** for *formula* rules in Qwen, codes of the same computation written with terms in a different order
+  ("a + 2 * b" vs "2 * b + a") did not transfer.
+- **Here:** *named* operations with different words (larger / max / bigger; plus / sum; times / product) transfer
+  fully.
+- **One reading that fits both:** the code represents the described operation at the level of its concepts. Synonyms
+  converge; formulas keep their syntactic structure. It is neither pure surface wording nor the computation as such.
+- **Alternative:** in H-051's swap rules, the computation itself is only defined jointly with the argument order, so
+  "same computation" was a description of mine (kind 3), not a property the model has to compute the same way.
+- A held-out check follows. A test that separates these two readings would need named operations that compute the same
+  thing under different concepts, for example "the larger of a and b" vs "a + b minus the smaller of a and b". Noted
+  as next.
+
+## 2026-12-14 09:58 UTC — Pre-registration: H-057 held-out check (confirmatory, one look)
+
+- **Test 1, held-out items:** test-split (a, b) pairs; same three models (`configs/p2_code_para_test.yaml`).
+- **Test 2, held-out models:** Qwen-3B, Qwen-0.5B, SmolLM-360M, Pythia-1.4B, on val pairs
+  (`configs/p2_code_para_models.yaml`).
+- **Per model, as before** (targets with own E ≥ 0.3, at least 3 such targets): median same/own ≥ 0.5 and median
+  (same − other) ≥ 0.20.
+- **Confirmed on held-out** if Test 1 passes in ≥ 2/3 models and Test 2 in ≥ 3/4 *eligible* models.
+  - A model is eligible if it has ≥ 3 targets with own E ≥ 0.3.
+  - Fewer than 2 eligible held-out models → Test 2 is inconclusive, not failed.
+- **Kill:** the surface-wording pattern (ratio ≤ 0.25 or margin < 0.10) in ≥ 2/3 models on Test 1.
+- Same scorer: `experiments/p2_code_para_score.py RUN`.

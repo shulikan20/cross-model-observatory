@@ -1,0 +1,16 @@
+name: p2-code-para-models
+date: 2026-12-14
+mode: confirmatory     # H-057 held-out, FINDINGS 2026-12-14
+seed: 0
+contrast_items: true
+footprint_items: true
+para_items: true
+sources: [maxmin, mm_fn, mm_big, opswap, op_word, op_noun]
+targets: [maxmin, mm_fn, mm_big, opswap, op_word, op_noun]
+max_pairs_per_rule: 16
+max_train_pairs_per_rule: 30
+fracs: [0.75]
+alphas: [1]
+min_gap: 1.0
+models: [qwen3b, qwen0.5b, smollm360m, pythia1.4b]
+eval_split: test

@@ -678,11 +678,11 @@
    "mode": "exploratory",
    "prediction": "same-computation paraphrase code / own code >= 0.5 and exceeds other-computation codes by >= 0.20 in >= 2 of 3 models (Qwen-1.5B, SmolLM-1.7B, OLMo-1B)",
    "kill_criterion": "surface-wording pattern (ratio <= 0.25 or margin < 0.10) in >= 2 of 3 models",
-   "status": "proposed",
+   "status": "supported",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T09:29:25",
-   "updated": "2026-12-14T09:29:25"
+   "updated": "2026-12-14T09:58:37"
   },
   {
    "id": "H-058",
@@ -1011,6 +1011,11 @@
   [
    "H-056",
    "p2-tin-convention",
+   "evidence"
+  ],
+  [
+   "H-057",
+   "p2-code-para",
    "evidence"
   ]
  ],
@@ -1794,6 +1799,12 @@
    "proposed",
    "created",
    "2026-12-14T09:46:28"
+  ],
+  [
+   "H-057",
+   "supported",
+   "A-para val: same-computation paraphrase codes transfer ~fully (same/own 0.98-1.00, margin +0.75..+0.80) in Qwen-1.5B, SmolLM-1.7B, OLMo-1B; code cosine 0.65-0.76 vs 0.01-0.07",
+   "2026-12-14T09:58:37"
   ]
  ]
 }

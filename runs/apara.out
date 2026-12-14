@@ -1,3 +1,16 @@
 09:45:27 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B/tree/8faed761d45a263340a0528343f099c05c9a4323/additional_chat_templates
 Rate limited. Waiting 119.0s before retry [Retry 1/5].
+09:47:27 [mem] footprint 0.4 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 196/338 [00:00<00:00, 1956.28it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2926.63it/s]
+09:49:27 [mem] footprint 4.6 GB (settled None, RAM 16 GB)
+09:51:23 [aswap] qwen1.5b done (356s); train twins {'maxmin': 30, 'mm_fn': 30, 'mm_big': 30, 'opswap': 30, 'op_word': 30, 'op_noun': 30}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 2397.42it/s]
+09:51:27 [mem] footprint 4.9 GB (settled None, RAM 16 GB)
+09:53:27 [mem] footprint 4.7 GB (settled None, RAM 16 GB)
+09:55:05 [aswap] smollm1.7b done (222s); train twins {'maxmin': 30, 'mm_fn': 30, 'mm_big': 30, 'opswap': 30, 'op_word': 30, 'op_noun': 30}
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:04<14:08,  4.76s/it]Loading weights:   1%|          | 2/179 [00:05<06:14,  2.11s/it]Loading weights:  32%|███▏      | 58/179 [00:05<00:05, 20.46it/s]Loading weights:  38%|███▊      | 68/179 [00:05<00:05, 21.96it/s]Loading weights:  42%|████▏     | 75/179 [00:06<00:05, 18.31it/s]Loading weights:  45%|████▍     | 80/179 [00:06<00:05, 18.25it/s]Loading weights:  63%|██████▎   | 113/179 [00:06<00:01, 39.59it/s]Loading weights:  70%|██████▉   | 125/179 [00:06<00:01, 45.39it/s]Loading weights:  82%|████████▏ | 147/179 [00:06<00:00, 64.21it/s]Loading weights:  93%|█████████▎| 166/179 [00:07<00:00, 81.15it/s]Loading weights: 100%|██████████| 179/179 [00:07<00:00, 25.01it/s]
+09:55:27 [mem] footprint 4.6 GB (settled 4.6, RAM 16 GB)
+09:57:27 [mem] footprint 4.6 GB (settled 4.6, RAM 16 GB)
+09:57:54 [aswap] olmo1b done (169s); train twins {'maxmin': 30, 'mm_fn': 30, 'mm_big': 30, 'opswap': 30, 'op_word': 30, 'op_noun': 30}
+09:57:54 [aswap] done
