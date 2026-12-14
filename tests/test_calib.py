@@ -50,3 +50,15 @@ def test_i2c_detects_shared_class_structure():
     perms = [rng.permutation(12) for _ in range(199)]
     r = calib_cell(v, [l, l], perms, None, 1, (cnt, 5))
     assert r["i2c"]["s"] > 0.8 and r["i2c"]["p"] < 0.05
+
+
+def test_relations_folds_match_original_2v2():
+    from experiments.p2_relations import two_v_two_pairs
+    from experiments.p2_relations_calib import Folds
+    rng = np.random.default_rng(3)
+    a_s, b_s = rng.normal(size=(6, 8, 10)), rng.normal(size=(4, 8, 10))
+    M = rng.normal(size=(10, 7))
+    a_d, b_d = a_s @ M + 0.5 * rng.normal(size=(6, 8, 7)), b_s @ M + 0.5 * rng.normal(size=(4, 8, 7))
+    ref = two_v_two_pairs(a_s, b_s, a_d, b_d)
+    new = Folds(a_s, b_s).score(a_d, b_d, np.arange(8))
+    assert all(abs(ref[k] - new[k]) < 1e-12 for k in ref)

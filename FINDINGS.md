@@ -5587,3 +5587,32 @@ Script: `experiments/p2_geo_calib.py` (to be written after this entry); helpers 
   - **Independent replication.** None.
 - The cross-modal agreement is about half the agreement between two LMs, or between two vision models, on the same items.
 - **H-033** (relation kinds; a 2v2 map-decoding measure) still needs its own relation-label permutation audit.
+
+## 2026-12-14 19:27 UTC — Expectations: GC-1b, permutation audit of H-033 (relation kinds; investigative audit)
+**Question.** Is H-033's cross-type 2v2 (a ridge map from vision to LM, fit with two relations left out) specific to the true relation correspondence? Or would a random relabelling of the LM's relations score similarly, so that 0.5 was the wrong chance level? The pixel and vit-rand floors already sat at 0.57–0.65.
+**Data.** The confirm pairs were looked at once (G3b result), so this is an audit, not a new confirmation. Explore is scored too.
+
+**Null:**
+- K = 500 permutations π of the 8 relation labels on the LM side, applied consistently to fit and test pairs.
+- The map is fit on vision relation q ↔ LM relation π(q), with the same folds and centring as `two_v_two_pairs`.
+- The statistic is the mean 2v2 over the 24 cross-type relation pairs, in vision indexing.
+
+**Calibration:** as in GC-1 (τ at α = 0.05, add-one p, s_cal with s_max = 1).
+
+**Cells and floors:**
+- Cells: dinov2s and vit-sup × {CLS, mean} × 4 trained LMs = 16, Holm across them.
+- Floors (same procedure): pixels, pixels-rgb, vit-rand {CLS, mean}, and the random LM as target.
+- Ceilings:
+  - LM→LM, calibrated, for the 6 ordered pairs among qwen1.5b, smollm1.7b and olmo1b;
+  - vision→vision: dinov2s|cls → vit-sup|cls and the reverse.
+
+**Survival rule (pre-registered).** H-033 survives calibration if both hold:
+1. cross-type permutation p < 0.05 (Holm) in ≥ 13/16 cells;
+2. mean image-only s_cal ≥ the largest floor mean s_cal + 0.10.
+
+**Expectations:**
+- **R1:** H-033 survives. Lean 75%. The permutation null may sit well above 0.5, because the relation set has symmetric structure: swapping above↔below together with on↔under preserves a lot.
+- **R2:** at least one floor (pixels-rgb or vit-rand) has s_cal > 0 in its mean. Lean 50%.
+- **R3:** the null 95th percentile τ is ≥ 0.60 for the image-only cells. Lean 60%.
+
+**Script:** `experiments/p2_relations_calib.py`, run on the Mac, where the caches are.
