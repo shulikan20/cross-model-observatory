@@ -3234,3 +3234,12 @@ sqswap is mostly unfollowed outside its format (n < 5).
 - **Criterion:** ≥ 2 rules pass (code ≥ 0.3 and ≥ max(other, rand) + 0.2, ≥ 5 followed items) in ≥ 2 of the 4 models. Models that follow too few targets count as failures.
 - **Expectation:** met in Qwen-3B and SmolLM-360M; Pythia probably follows too few targets.
 - **Status if met:** "confirmed on held-out models", which is still not an independent replication (same stimuli design and code).
+
+## 2026-12-14 04:29 UTC — A-gen2 v1: not readable (targets not followed); v2 with a 2-shot prefix
+`runs/p2-code-obj`.
+- **Followed twins** (clean − flipped margin ≥ 1): Qwen 7, SmolLM 2, OLMo 3 of 36. D1 not met for lack of items, not for lack of effect.
+- Among the few followed items the code pushes the right way at f 0.75 (0.4–0.84), while other codes push the opposite way. Not interpretable at n ≤ 7.
+- **Diagnosis:** insufficient measurement sensitivity. These small models do not reliably answer "Which is smaller, the X or the Y?" differently from "Which is bigger …" in the bare format.
+- **Change (flagged, after seeing follow rates and the small-n medians):**
+  - The same twins with a 2-shot prefix ("Q: Which is bigger, the dog or the bee? A: the dog\nQ: Which is lighter, the stone or the paper? A: the paper\n"). Shot items are not in the test set.
+  - Same D1 criterion. Stays exploratory.

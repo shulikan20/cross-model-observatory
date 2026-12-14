@@ -52,13 +52,20 @@ FN = {"maxmin": (max, min), "opswap": (lambda a, b: a + b, lambda a, b: a * b),
       "sqswap": (lambda a, b: a * a + b, lambda a, b: a + b * b)}
 
 
-def obj_targets(tok):
+OBJ_SHOTS = "Q: Which is bigger, the dog or the bee? A: the dog\nQ: Which is lighter, the stone or the paper? A: the paper\n"
+
+
+def obj_targets(tok, shots=False):
     """maxmin only: clean = 'Which is <more>, the X or the Y?' (answer: the high item), flipped = <less>."""
     out = []
     for lo, hi, more, less in OBJ:
         for x, y in ((lo, hi), (hi, lo)):
-            pc = f"Which is {more}, the {x} or the {y}? The answer is the"
-            pf = f"Which is {less}, the {x} or the {y}? The answer is the"
+            if shots:  # 2026-12-14 (A-gen2 v2): 2-shot prefix, because only 2-7 of 36 bare twins were followed
+                pc = OBJ_SHOTS + f"Q: Which is {more}, the {x} or the {y}? A: the"
+                pf = OBJ_SHOTS + f"Q: Which is {less}, the {x} or the {y}? A: the"
+            else:
+                pc = f"Which is {more}, the {x} or the {y}? The answer is the"
+                pf = f"Which is {less}, the {x} or the {y}? The answer is the"
             sp = answer_split(tok, hi, lo)
             if sp is None:
                 continue
@@ -72,8 +79,8 @@ def obj_targets(tok):
 
 
 def targets(tok, rule, kind, pairs_ab):
-    if kind == "obj":
-        return obj_targets(tok) if rule == "maxmin" else []
+    if kind in ("obj", "obj2"):
+        return obj_targets(tok, kind == "obj2") if rule == "maxmin" else []
     out = []
     fc, ff = FN[rule]
     for a, b in pairs_ab:

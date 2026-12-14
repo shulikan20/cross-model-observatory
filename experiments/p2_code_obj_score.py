@@ -6,11 +6,13 @@ dim = {}
 for lo, hi, more, less in OBJ:
     dim[lo] = dim[hi] = more
 n_ok = 0
-for p in sorted(glob.glob("runs/p2-code-obj/*.json")):
+import sys
+RUN, KIND = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else ("runs/p2-code-obj", "obj")
+for p in sorted(glob.glob(f"{RUN}/*.json")):
     if p.endswith("score.json"):
         continue
     d = json.load(open(p)); m = d["model"]
-    U = [r for r in d["rows"] if r["rule"] == "maxmin" and r["kind"] == "obj" and r["used"]]
+    U = [r for r in d["rows"] if r["rule"] == "maxmin" and r["kind"] == KIND and r["used"]]
     md = lambda k, R=U: float(np.median([r[k] for r in R]))
     print(m, "n", len(U), {f: {al: (round(md(f"code|{f}|{al}"), 2), round(md(f"other|{f}|{al}"), 2), round(md(f"rand|{f}|{al}"), 2))
                                 for al in ("1", "2")} for f in ("0.5", "0.75")})
