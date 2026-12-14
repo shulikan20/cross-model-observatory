@@ -369,3 +369,13 @@ jobs:
     deps: [p2-lang-stages]
     done: runs/p2-vision-roles/score_explore.json
     cmd: python3 -m experiments.p2_vision_roles extract && python3 -m experiments.p2_vision_roles analyse --split explore
+  - id: p2-select-compute-smoke
+    where: mac   # SC-1 design check (1 item, Qwen-0.5B; no predictions read from it)
+    deps: [p2-vision-roles]
+    done: runs/p2-select-compute-smoke/qwen0.5b.json
+    cmd: python3 -m experiments.p2_select_compute --config configs/p2_select_compute_smoke.yaml && python3 experiments/p2_select_compute_score.py runs/p2-select-compute-smoke > runs/p2-select-compute-smoke/score.txt
+  - id: p2-com-budget-mac
+    where: mac   # COM-1 receivers SmolLM-1.7B and OLMo-1B (cloud runs Qwen-1.5B); donors recomputed on the Mac
+    deps: [p2-select-compute-smoke]
+    done: runs/p2-com-budget/olmo1b.json
+    cmd: python3 -m experiments.p2_com_budget --stage donor && python3 -m experiments.p2_com_budget --stage recipient --only smollm1.7b,olmo1b

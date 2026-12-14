@@ -5008,3 +5008,11 @@ Run `runs/p2-dyn-distance` (Mac), scorer `experiments/p2_dyn_distance_score.py`,
   relative position.
 - **Next if P1 holds (VR-1b, separate pre-registration):** map role-bound object vectors into an LM and test
   whether its "which one is on top" answer follows.
+
+## 2026-12-14 12:57 UTC — Note: COM-1 receiver stage split across machines (no receiver results seen)
+
+- The receiver stage takes about 2.5 h per model here (192 items × 30 conditions × 8 candidates).
+- The design is unchanged. Qwen-1.5B's receivers run on the cloud. SmolLM-1.7B's and OLMo-1B's run on the Mac
+  (`--only`), whose job first recomputes the donor states.
+- Maps for the Mac receivers are fit on Mac-computed donor states. bf16 kernels differ slightly across machines; this
+  matters only for cross-model rows and should be immaterial.
