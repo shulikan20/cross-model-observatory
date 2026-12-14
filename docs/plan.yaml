@@ -142,7 +142,7 @@
   could_show: Whether "realisation" is a separable function inside one Transformer, or entangled with
     reasoning
   level: functional, causal
-  status: supported on explore; confirm running
+  status: confirmed on held-out entities (2 of 3 models)
   result: Output language moves 4-7 nats with the answer kept (>=0.8) in 2 of 3 models; swapping content
     leaves language nearly unchanged; separation is graded.
 - order: 15
@@ -152,8 +152,9 @@
     the doer's own confidence (H-043)?
   could_show: Whether a separate interpretive component is grounded and useful, redundant, or just commentary
   level: functional, causal
-  status: planned
-  result: ''
+  status: done (refuted on first task)
+  result: Redundant here. Doer's own answer probability 0.95 AUROC; state probe 0.91; narrator reading text
+    0.89; question alone 0.88 (difficulty). Error detection on difficulty-matched items not yet tested.
 - order: 16
   block: M. Meaning-first × C
   experiment: 'M4 Channels by content type: discrete vs graded content through text, structured and latent

@@ -510,11 +510,11 @@
    "mode": "exploratory",
    "prediction": "prediction set before the M3 run",
    "kill_criterion": "state-access narrator <= doer self-confidence",
-   "status": "proposed",
+   "status": "refuted",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-13T23:59:14",
-   "updated": "2026-12-13T23:59:14"
+   "updated": "2026-12-14T02:40:57"
   },
   {
    "id": "H-044",
@@ -713,6 +713,11 @@
   [
    "H-042",
    "runs/m2-dissociation-confirm",
+   "evidence"
+  ],
+  [
+   "H-043",
+   "runs/m3-narrator-v2",
    "evidence"
   ]
  ],
@@ -1256,6 +1261,12 @@
    "confirmed_heldout",
    "Confirm entities: dissociable in SmolLM and OLMo (style 4-7.6 nats with answer >=0.87), Qwen one-way (near miss); content swap moves language <=0.65 nats in 3/3. Graded at high doses. FINDINGS 2026-12-14",
    "2026-12-14T02:13:33"
+  ],
+  [
+   "H-043",
+   "refuted",
+   "M3 v2: doer-state probe 0.906 <= doer self-confidence 0.946 (kill); narrator reading answer adds <=0.01; exploratory, one task",
+   "2026-12-14T02:40:57"
   ]
  ]
 }

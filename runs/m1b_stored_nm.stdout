@@ -16,3 +16,20 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
 02:27:43 [m1b] qwen1.5b content 25/36
 02:28:07 [mem] footprint 4.8 GB (settled 4.7, RAM 16 GB)
 02:29:02 [m1b] qwen1.5b content 31/36
+02:30:07 [mem] footprint 4.7 GB (settled 4.7, RAM 16 GB)
+02:30:10 [m1b] qwen1.5b done 963s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3803.42it/s]
+02:31:21 [m1b] smollm1.7b content 1/36
+02:32:07 [mem] footprint 4.8 GB (settled 4.7, RAM 16 GB)
+02:32:47 [m1b] smollm1.7b content 7/36
+02:34:07 [mem] footprint 4.8 GB (settled 4.7, RAM 16 GB)
+02:34:12 [m1b] smollm1.7b content 13/36
+02:35:42 [m1b] smollm1.7b content 19/36
+02:36:07 [mem] footprint 4.9 GB (settled 4.7, RAM 16 GB)
+02:37:11 [m1b] smollm1.7b content 25/36
+02:38:07 [mem] footprint 4.9 GB (settled 4.7, RAM 16 GB)
+02:38:39 [m1b] smollm1.7b content 31/36
+02:39:54 [m1b] smollm1.7b done 584s
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]02:40:07 [mem] footprint 7.2 GB (settled 4.7, RAM 16 GB)
+Loading weights:   1%|          | 1/179 [00:17<50:27, 17.01s/it]Loading weights:   1%|          | 2/179 [00:19<25:20,  8.59s/it]Loading weights:  39%|███▊      | 69/179 [00:20<00:17,  6.38it/s]Loading weights:  44%|████▍     | 79/179 [00:20<00:13,  7.52it/s]Loading weights:  48%|████▊     | 86/179 [00:22<00:14,  6.38it/s]Loading weights:  51%|█████     | 91/179 [00:23<00:15,  5.75it/s]Loading weights:  56%|█████▋    | 101/179 [00:24<00:10,  7.61it/s]Loading weights:  59%|█████▊    | 105/179 [00:24<00:09,  8.07it/s]Loading weights:  63%|██████▎   | 113/179 [00:24<00:06,  9.76it/s]Loading weights:  69%|██████▊   | 123/179 [00:24<00:04, 13.73it/s]Loading weights:  72%|███████▏  | 128/179 [00:25<00:03, 13.89it/s]Loading weights:  75%|███████▌  | 135/179 [00:25<00:02, 15.40it/s]Loading weights:  82%|████████▏ | 146/179 [00:25<00:01, 19.64it/s]Loading weights:  88%|████████▊ | 157/179 [00:26<00:00, 22.91it/s]Loading weights:  93%|█████████▎| 167/179 [00:26<00:00, 30.01it/s]Loading weights:  97%|█████████▋| 173/179 [00:26<00:00, 27.94it/s]Loading weights: 100%|██████████| 179/179 [00:26<00:00,  6.74it/s]
+02:41:09 [m1b] olmo1b content 1/36

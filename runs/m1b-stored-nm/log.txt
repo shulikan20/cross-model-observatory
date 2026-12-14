@@ -12,3 +12,18 @@
 02:27:43 [m1b] qwen1.5b content 25/36
 02:28:07 [mem] footprint 4.8 GB (settled 4.7, RAM 16 GB)
 02:29:02 [m1b] qwen1.5b content 31/36
+02:30:07 [mem] footprint 4.7 GB (settled 4.7, RAM 16 GB)
+02:30:10 [m1b] qwen1.5b done 963s
+02:31:21 [m1b] smollm1.7b content 1/36
+02:32:07 [mem] footprint 4.8 GB (settled 4.7, RAM 16 GB)
+02:32:47 [m1b] smollm1.7b content 7/36
+02:34:07 [mem] footprint 4.8 GB (settled 4.7, RAM 16 GB)
+02:34:12 [m1b] smollm1.7b content 13/36
+02:35:42 [m1b] smollm1.7b content 19/36
+02:36:07 [mem] footprint 4.9 GB (settled 4.7, RAM 16 GB)
+02:37:11 [m1b] smollm1.7b content 25/36
+02:38:07 [mem] footprint 4.9 GB (settled 4.7, RAM 16 GB)
+02:38:39 [m1b] smollm1.7b content 31/36
+02:39:54 [m1b] smollm1.7b done 584s
+02:40:07 [mem] footprint 7.2 GB (settled 4.7, RAM 16 GB)
+02:41:09 [m1b] olmo1b content 1/36

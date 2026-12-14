@@ -2831,3 +2831,30 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **Change (seen: accuracy only, no signal AUROCs):** problems become three-digit × two-digit (a 100–999, b 11–99), with the shots changed to 123 × 13 = 1599 and 407 × 21 = 8547. Readings unchanged.
 
 ## 2026-12-14 02:29 UTC — M3 v2 smoke (3 × 2 digits): 40/40 well-formed, accuracy 0.33; errors are arithmetic near-misses (e.g. 21311 for 21331). Full v2 queued (600 problems).
+
+## 2026-12-14 02:40 UTC — M3 v2 result: the narrator adds nothing beyond the doer's own confidence (H-043 refuted, exploratory)
+`runs/m3-narrator-v2` (Mac). Doer Qwen-1.5B, narrator SmolLM-1.7B, 600 three-digit × two-digit problems, 5-fold CV probes.
+- **Raw numbers:** accuracy 0.312; well-formed 600/600; shuffle AUROC 0.483.
+- **AUROC for predicting correctness:**
+
+| signal | AUROC | selective acc. at 80% coverage |
+|---|---|---|
+| doer's own mean answer log-prob | **0.946** | 0.388 |
+| doer's top-2 margin, first token | 0.490 | — |
+| narrator reads question only (best f) | 0.888 | — |
+| narrator reads question + answer (best f) | 0.893 | — |
+| probe on doer state (best f, 0.5) | 0.906 | 0.383 |
+| doer state + narrator (best f) | 0.901 | — |
+
+- **Readings:**
+  - Q0 met (0.31 inside 0.2–0.8).
+  - **Q1 not met; kill criterion triggered** (best doer_st 0.906 ≤ self 0.946; doer_st beats narr_q by 0.02, not 0.05).
+  - Q2 not met (reading the answer adds ≤ 0.01 over the question).
+  - Q3 not met (0.383 < 0.388 + 0.02).
+- **H-043 refuted on this task** (exploratory). A separate narrator, with or without access to the doer's state, is redundant with the doer's own answer confidence.
+- **Observation (post hoc):**
+  - Most of what any reader predicts is item difficulty. The question alone gives 0.88.
+  - Simple difficulty heuristics give less: −a·b gives 0.71, and b a multiple of 10 gives accuracy 0.98 on those items.
+  - So the readers learn difficulty beyond magnitude. They do not detect the doer's *specific* errors better than the doer's own log-prob.
+- **Diagnosis category:** not "no structure". The structure exists (state probe 0.91), but it is not more informative than a cheaper signal.
+- **Caveats:** one task, one doer, linear probes. A difficulty-matched set, where the question alone is near chance, would test error detection proper. Recorded as a possible follow-up, not queued.

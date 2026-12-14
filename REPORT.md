@@ -57,9 +57,10 @@ Can meaning be formed and organised without depending on producing sentences? A 
     - The separation is graded: at high doses the style direction costs more of the answer than a random direction does.
     - Read in German, the answer survives better, so part of the loss is just a language mismatch.
     - Qwen-1.5B was a near miss twice (it reached 6.0 of the 6.3 nats its own German instruction gives).
+  - **M3, the narrator: H-043 refuted on the first task (exploratory).** For three-digit × two-digit multiplication (doer Qwen-1.5B, 31% correct), the doer's own answer probability predicts its errors best (AUROC 0.95). A probe on its internal state reaches 0.91; a second model (SmolLM) reading the question and answer reaches 0.89, and the question alone 0.88. So a separate reader is redundant here, and mostly reads item difficulty. Untested: items matched for difficulty, where only real error detection would help.
 - **Next:**
-  - M1b (stored content);
-  - M3, the narrator: does reading the doer's internal state predict its errors better than its own confidence?
+  - M1b size-matched check (running);
+  - M3 follow-up only if cheap: difficulty-matched items.
 - **Later:**
   - M4: latent vs text for graded content, after Block C;
   - M5: masked-LM encoders.
@@ -74,8 +75,8 @@ Can meaning be formed and organised without depending on producing sentences? A 
 | **supported** | **H-040 rule footprint predicts ordinary-map transfer (criterion met, fragile)** · H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
 | **alive** | H-002 |
 | **dropped** | H-032 relations with the first scenes: untestable, since pixels did as well as any model · H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
-| **refuted** | **H-039 difference maps carry rules that differ in kind (held-out 0.45 < 0.5; ordinary maps do better here)** · H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
-| **testing now** | M1b stored content (size-matched) · H-043 narrator grounding (M3, Mac) |
+| **refuted** | **H-043 a narrator reading the doer's state predicts errors better than the doer's own confidence (0.91 vs 0.95; exploratory, one task)** · **H-039 difference maps carry rules that differ in kind (held-out 0.45 < 0.5; ordinary maps do better here)** · H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
+| **testing now** | M1b stored content (size-matched) |
 | **proposed** | H-044 latent beats words only for graded content |
 
 Predictions that failed, all logged:
