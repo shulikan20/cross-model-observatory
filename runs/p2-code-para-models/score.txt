@@ -1,0 +1,29 @@
+pythia1.4b  maxmin   0 usable, skipped
+pythia1.4b  mm_fn    0 usable, skipped
+pythia1.4b  mm_big   0 usable, skipped
+pythia1.4b  opswap   n=12 own +0.62 same-comp +0.68 other-comp +0.05 rand +0.14
+pythia1.4b  op_word  n=16 own +0.60 same-comp +0.54 other-comp -0.10 rand +0.09
+pythia1.4b  op_noun  n=16 own +0.45 same-comp +0.48 other-comp -0.09 rand +0.04
+pythia1.4b  same/own median 1.07, same-other +0.63 over 3 targets; cos same 0.40 other 0.03
+qwen0.5b    maxmin   n=10 own +0.44 same-comp +0.18 other-comp -0.04 rand -0.03
+qwen0.5b    mm_fn    n=16 own +0.35 same-comp +0.45 other-comp +0.03 rand +0.05
+qwen0.5b    mm_big   0 usable, skipped
+qwen0.5b    opswap   n=16 own +0.76 same-comp +0.77 other-comp +0.11 rand +0.10
+qwen0.5b    op_word  n=16 own +0.77 same-comp +0.88 other-comp +0.16 rand +0.08
+qwen0.5b    op_noun  n=16 own +0.71 same-comp +0.68 other-comp +0.14 rand +0.04
+qwen0.5b    same/own median 1.01, same-other +0.54 over 5 targets; cos same 0.70 other 0.19
+qwen3b      maxmin   n=16 own +0.87 same-comp +0.88 other-comp +0.03 rand +0.12
+qwen3b      mm_fn    n=16 own +0.90 same-comp +0.90 other-comp +0.02 rand +0.07
+qwen3b      mm_big   n=16 own +0.78 same-comp +0.74 other-comp +0.04 rand +0.03
+qwen3b      opswap   n=16 own +0.90 same-comp +0.80 other-comp +0.15 rand +0.06
+qwen3b      op_word  n=16 own +0.91 same-comp +0.86 other-comp +0.14 rand +0.09
+qwen3b      op_noun  n=16 own +0.94 same-comp +0.95 other-comp +0.12 rand +0.06
+qwen3b      same/own median 0.97, same-other +0.77 over 6 targets; cos same 0.66 other 0.06
+smollm360m  maxmin   n= 6 own +0.78 same-comp +0.55 other-comp -0.03 rand -0.07
+smollm360m  mm_fn    1 usable, skipped
+smollm360m  mm_big   0 usable, skipped
+smollm360m  opswap   n=13 own +0.83 same-comp +1.06 other-comp +0.19 rand +0.09
+smollm360m  op_word  n=16 own +0.92 same-comp +0.83 other-comp +0.23 rand +0.11
+smollm360m  op_noun  n=16 own +0.90 same-comp +0.81 other-comp +0.27 rand +0.15
+smollm360m  same/own median 0.90, same-other +0.59 over 4 targets; cos same 0.70 other 0.03
+P1 computation/semantic pattern in 4/4 models; P2 surface-wording pattern in 0/4

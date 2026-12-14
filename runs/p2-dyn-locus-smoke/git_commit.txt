@@ -1,0 +1,1 @@
+2026-12-14T10:25:06 f89ebf8eb3e16c7f634e5ec90dc4792280e11034-dirty argv=/home/user/cross-model-observatory/experiments/p2_dyn_locus.py --config configs/p2_dyn_locus_smoke.yaml

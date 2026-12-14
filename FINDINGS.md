@@ -4494,3 +4494,30 @@ Run: `runs/p2-dyn-select/`; scores in `score.txt`.
   it, and the late code is read out at the question, after the read-in.
 - **Caveat:** only items the model follows are used. That selects for the cases where it computes correctly, which
   favours N1. The fraction followed is the check on this.
+
+## 2026-12-14 10:25 UTC — Result: H-057 confirmed on held-out (one look). The rule code is shared across wordings of the same computation in 7 models, 4 families
+
+Runs: `runs/p2-code-para-test/` and `runs/p2-code-para-models/`; scores in each `score.txt`.
+
+**Test 1, held-out items: passed, 3/3.**
+
+| model | same/own | same − other |
+|---|---|---|
+| Qwen-1.5B | 0.97 | +0.77 |
+| SmolLM-1.7B | 0.94 | +0.65 |
+| OLMo-1B | 1.01 | +0.71 |
+
+**Test 2, held-out models: passed, 4/4 eligible.**
+
+| model | same/own | same − other | targets used |
+|---|---|---|---|
+| Qwen-3B | 0.97 | +0.77 | 6 |
+| Qwen-0.5B | 1.01 | +0.54 | 5 |
+| SmolLM-360M | 0.90 | +0.59 | 4 |
+| Pythia-1.4B | 1.07 | +0.63 | 3 |
+
+- Pythia passes on the sum/product family only: it follows none of the max/min wordings (0 usable pairs).
+- SmolLM-360M follows max/min only in its "the larger of" form (6 pairs).
+- **H-057 → confirmed on held-out** (items and models). Not independently replicated: same code, same stimulus
+  generator.
+- Kill not reached (surface pattern 0/3 on Test 1).

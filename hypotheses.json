@@ -678,11 +678,11 @@
    "mode": "exploratory",
    "prediction": "same-computation paraphrase code / own code >= 0.5 and exceeds other-computation codes by >= 0.20 in >= 2 of 3 models (Qwen-1.5B, SmolLM-1.7B, OLMo-1B)",
    "kill_criterion": "surface-wording pattern (ratio <= 0.25 or margin < 0.10) in >= 2 of 3 models",
-   "status": "supported",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T09:29:25",
-   "updated": "2026-12-14T09:58:37"
+   "updated": "2026-12-14T10:25:24"
   },
   {
    "id": "H-058",
@@ -1028,6 +1028,16 @@
   [
    "H-057",
    "p2-code-para",
+   "evidence"
+  ],
+  [
+   "H-057",
+   "p2-code-para-models",
+   "evidence"
+  ],
+  [
+   "H-057",
+   "p2-code-para-test",
    "evidence"
   ],
   [
@@ -1840,6 +1850,12 @@
    "proposed",
    "created",
    "2026-12-14T10:05:48"
+  ],
+  [
+   "H-057",
+   "confirmed_heldout",
+   "Test split 3/3 (same/own 0.94-1.01, margin +0.65..+0.77); held-out models 4/4 eligible (Qwen-3B, Qwen-0.5B, SmolLM-360M, Pythia-1.4B; Pythia via sum/product only)",
+   "2026-12-14T10:25:24"
   ]
  ]
 }
