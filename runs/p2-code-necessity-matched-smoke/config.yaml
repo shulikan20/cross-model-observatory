@@ -1,0 +1,14 @@
+name: p2-code-necessity-matched-smoke
+date: 2026-12-14
+mode: investigative
+seed: 0
+contrast_items: true
+footprint_items: true
+rules:
+- maxmin
+max_train_pairs_per_rule: 30
+n_ab: 6
+min_gap: 1.0
+models:
+- qwen0.5b
+max_pairs_per_rule: 2

@@ -582,11 +582,11 @@
    "mode": "confirmatory",
    "prediction": "held-out (a,b): >=2/3 models pass (>=2 of maxmin/opswap/pk5 with n>=5); held-out models: >=2/3 of eligible models (>=2 eligible)",
    "kill_criterion": "nl band code median >= 0.85 in most eligible models in either test",
-   "status": "proposed",
+   "status": "alive",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T05:26:48",
-   "updated": "2026-12-14T05:26:48"
+   "updated": "2026-12-14T06:09:18"
   }
  ],
  "hypothesis_runs": [
@@ -833,6 +833,16 @@
   [
    "H-048",
    "p2-code-necessity",
+   "evidence"
+  ],
+  [
+   "H-049",
+   "p2-code-necessity-confirm",
+   "evidence"
+  ],
+  [
+   "H-049",
+   "p2-code-necessity-models",
    "evidence"
   ]
  ],
@@ -1496,6 +1506,12 @@
    "alive",
    "Downgraded from supported: A-nec lacked a size-matched noise control (random swap changes the state by ~|d|/sqrt(D), the code swap by |d.u|). A-nec2 v2 tests it.",
    "2026-12-14T06:00:24"
+  ],
+  [
+   "H-049",
+   "alive",
+   "Not confirmed: held-out pairs 3/3, held-out models 2/4 (needed 2/3 of eligible). opswap 7/7, pk5 3/7. Kill not met. Interpretation pending size-matched noise control (A-nec2 v2).",
+   "2026-12-14T06:09:18"
   ]
  ]
 }

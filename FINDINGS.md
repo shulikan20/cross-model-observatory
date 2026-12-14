@@ -3533,3 +3533,38 @@ The matched direction does as much as the code, or more.
 - **S1 and S2:** as pre-registered, now on v2.
 
 The H-049 held-out runs continue unchanged as pre-registered. Their reading will be stated together with S3.
+
+## 2026-12-14 06:09 UTC — Result: H-049 (confirmatory). Test 1 passed, test 2 failed: not confirmed
+
+- **Runs:** `runs/p2-code-necessity-confirm` (held-out pairs) and `runs/p2-code-necessity-models` (held-out models,
+  held-out pairs). Scored with `python3 -m experiments.p2_code_necessity_score <run>`. N0 met in both runs.
+- **Test 1, held-out (a, b) pairs: passed (3/3 models).**
+
+  | model | maxmin | opswap | pk5 |
+  |---|---|---|---|
+  | Qwen-1.5B | 0.17 | 0.25 | 0.45 |
+  | SmolLM-1.7B | 0.38 | 0.29 | 0.31 |
+  | OLMo-1B | 0.28 | 0.26 | 0.59, fails on other 0.68 |
+
+  Values are nl band code E.
+- **Test 2, held-out models: failed (2/4 eligible; ≥ 2/3 required).**
+
+  | model | maxmin | opswap | pk5 | passes |
+  |---|---|---|---|---|
+  | Qwen-3B | 0.02 | 0.42 | 0.76 | yes |
+  | Qwen-0.5B | not eligible | 0.36 | 0.30 | yes |
+  | Pythia-1.4B | not eligible | 0.58 | 0.87 | no |
+  | SmolLM-360M | not eligible | 0.16 | 0.65 | no |
+
+  Values are nl band code E. Not eligible means maxmin had n < 5 usable nl items.
+- **Result:** H-049 not confirmed. Kill not met: no majority of eligible models has code ≥ 0.85.
+- **By rule:**
+  - opswap passes in 7/7 models.
+  - pk5 passes in 3 of 7.
+  - maxmin passes wherever the model has enough usable comparisons.
+
+  This is the same rule-by-rule pattern as H-046 (sufficiency).
+- **Interpretation is on hold until A-nec2 v2 (S3, size-matched noise) reports.** If size-matched noise removes the
+  contrast as well, these numbers say nothing about the code direction.
+- **New observation (in-format, held-out models):** the band code swap gives −0.25 to 0.12 for every eligible rule and
+  model, with random 0.97–1.02. Full single-layer swaps at f 0.75 are lower in the larger models.

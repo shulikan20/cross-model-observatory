@@ -1,0 +1,1 @@
+2026-12-14T06:08:31 f91d946d30a951ad101c487d71b4504782c38137-dirty argv=/home/user/cross-model-observatory/experiments/p2_code_necessity_matched.py --config configs/p2_code_necessity_matched_smoke.yaml

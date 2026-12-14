@@ -1,3 +1,0 @@
-Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 113/338 [00:00<00:00, 1117.44it/s]Loading weights:  67%|██████▋   | 225/338 [00:00<00:00, 837.00it/s] Loading weights:  93%|█████████▎| 313/338 [00:00<00:00, 835.95it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 922.97it/s]
-Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 64/218 [00:00<00:00, 639.91it/s]Loading weights:  59%|█████▊    | 128/218 [00:00<00:00, 594.02it/s]Loading weights:  87%|████████▋ | 190/218 [00:00<00:00, 598.48it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 673.91it/s]
-Terminated
