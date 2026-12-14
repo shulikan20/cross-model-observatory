@@ -1,0 +1,12 @@
+09:10:43 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+09:12:23 [dyn2] qwen1.5b maxmin/opswap/pk5 (101s)
+09:12:43 [mem] footprint 3.6 GB (settled None, RAM 16 GB)
+09:13:58 [dyn2] qwen1.5b opswap/maxmin/pk5 (196s)
+09:14:43 [mem] footprint 3.9 GB (settled None, RAM 16 GB)
+09:15:52 [dyn2] smollm1.7b maxmin/opswap/pk5 (114s)
+09:16:43 [mem] footprint 3.9 GB (settled None, RAM 16 GB)
+09:17:23 [dyn2] smollm1.7b opswap/maxmin/pk5 (205s)
+09:18:39 [dyn2] olmo1b maxmin/opswap/pk5 (77s)
+09:18:43 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+09:19:31 [dyn2] olmo1b opswap/maxmin/pk5 (128s)
+09:19:31 [dyn2] done

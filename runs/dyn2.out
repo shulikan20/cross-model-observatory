@@ -1,0 +1,15 @@
+09:10:43 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 183/338 [00:00<00:00, 1825.24it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2649.49it/s]
+09:12:23 [dyn2] qwen1.5b maxmin/opswap/pk5 (101s)
+09:12:43 [mem] footprint 3.6 GB (settled None, RAM 16 GB)
+09:13:58 [dyn2] qwen1.5b opswap/maxmin/pk5 (196s)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 48/218 [00:00<00:00, 477.37it/s]Loading weights:  44%|████▍     | 96/218 [00:00<00:00, 400.78it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 755.50it/s]
+09:14:43 [mem] footprint 3.9 GB (settled None, RAM 16 GB)
+09:15:52 [dyn2] smollm1.7b maxmin/opswap/pk5 (114s)
+09:16:43 [mem] footprint 3.9 GB (settled None, RAM 16 GB)
+09:17:23 [dyn2] smollm1.7b opswap/maxmin/pk5 (205s)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:00<02:04,  1.43it/s]Loading weights:   1%|          | 2/179 [00:01<01:51,  1.59it/s]Loading weights:  63%|██████▎   | 113/179 [00:01<00:00, 117.02it/s]Loading weights:  77%|███████▋  | 138/179 [00:02<00:00, 49.96it/s] Loading weights:  86%|████████▌ | 154/179 [00:03<00:00, 43.78it/s]Loading weights:  92%|█████████▏| 165/179 [00:04<00:00, 34.09it/s]Loading weights:  97%|█████████▋| 173/179 [00:04<00:00, 31.95it/s]Loading weights: 100%|██████████| 179/179 [00:04<00:00, 39.45it/s]
+09:18:39 [dyn2] olmo1b maxmin/opswap/pk5 (77s)
+09:18:43 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+09:19:31 [dyn2] olmo1b opswap/maxmin/pk5 (128s)
+09:19:31 [dyn2] done

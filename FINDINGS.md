@@ -4203,3 +4203,36 @@ Run: `runs/p2-tin-convention/spread.json`. Script: `experiments/p2_tin_spread.py
   beyond its target.
 - **Internal, descriptive:** whether the late-layer T coordinate moves with E_T across conditions.
 - **Lean:** C1 about 60%, but only for opswap as bystander. In the smoke run, maxmin as bystander held in Qwen.
+
+## 2026-12-14 09:20 UTC — Result: Dyn-2 v1 (exploratory). Scored as pre-registered; the measure misses what happens. Diagnosis and v2
+
+`runs/p2-dyn-collateral/`, scorer `experiments/p2_dyn_collateral_score.py`.
+
+**As pre-registered:**
+- C0 not met: the "neutral" rule raised the bystander (E_T 1.14–1.40).
+- C1 met for T = opswap (3/3), not for T = maxmin (1/2; OLMo had 2 usable items).
+- C2 not met (1/3).
+- C3 met (3/3): after "Ignore the previous rule …" the bystander falls further: Qwen −0.64, OLMo 0.59, SmolLM 0.62,
+  against plain −0.05 / 0.81 / 0.78.
+- With maxmin as bystander, T stays 0.79–1.06 in every model and condition.
+
+**Diagnosis 1, a control that did not isolate:** the "neutral" third rule pk5 ("a + b + 5") contains "a + b", which is
+opswap's clean answer. It is not neutral for T = opswap. C0's failure is a design error, not a finding.
+
+**Diagnosis 2, the measure did not reach what changed:**
+- Greedy continuations in Qwen-1.5B for the opswap bystander query, after context "opswap rule + maxmin rule", answer
+  with **max(a, b)** (3 of 3 items: " 5", " 7", " 6"), even with no addition.
+- After the contradiction they still answer max; after "ignore …" they answer **min(a, b)**.
+- **Observation:** the query about T is answered with the most recent rule about another symbol S.
+- E_T only compares a + b with a × b at the first differing token, so it records a residue. A collapse of E_T here is
+  symbol capture, not damage to T's own representation.
+- **Consistent with this:** Qwen's T coordinate at 75% depth stays 0.56–0.92, while E_T goes to −0.6.
+
+**Decision (flagged: new metric and new controls after seeing data; everything from here is exploratory until the
+held-out check):**
+- **v2 readout:** for each query, the log-probability of the full answer string under four candidates: T clean,
+  T flipped, S current (X, or Y after a contradiction), and S other.
+- **Capture:** the share of probability mass on S's answers among the four (items where all four differ).
+- **Neutral controls replaced:** a non-rule sentence of similar length ("fact"), and a third rule with no shared
+  operation (tens, "10 * a + b").
+- The S query is still scored as before.
