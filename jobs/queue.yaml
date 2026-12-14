@@ -369,6 +369,16 @@ jobs:
     deps: [p2-lang-stages]
     done: runs/p2-vision-roles/score_explore.json
     cmd: python3 -m experiments.p2_vision_roles extract && python3 -m experiments.p2_vision_roles analyse --split explore
+  - id: p2-select-compute2-smoke
+    where: mac   # SC-2 design check (1 item, Qwen-0.5B; no predictions read from it)
+    deps: [p2-com-budget-mac]
+    done: runs/p2-select-compute2-smoke/qwen0.5b.json
+    cmd: python3 -m experiments.p2_select_compute2 --config configs/p2_select_compute2_smoke.yaml && python3 experiments/p2_select_compute2_score.py runs/p2-select-compute2-smoke > runs/p2-select-compute2-smoke/score.txt
+  - id: p2-select-compute2
+    where: mac   # SC-2 / H-067 full run, 7 models (pre-registered in FINDINGS 2026-12-14)
+    deps: [p2-select-compute2-smoke]
+    done: runs/p2-select-compute2/qwen0.5b.json
+    cmd: python3 -m experiments.p2_select_compute2 --config configs/p2_select_compute2.yaml && python3 experiments/p2_select_compute2_score.py > runs/p2-select-compute2/score.txt
   - id: p2-select-compute-smoke
     where: mac   # SC-1 design check (1 item, Qwen-0.5B; no predictions read from it)
     deps: [p2-vision-roles]
