@@ -4521,3 +4521,16 @@ Runs: `runs/p2-code-para-test/` and `runs/p2-code-para-models/`; scores in each 
 - **H-057 → confirmed on held-out** (items and models). Not independently replicated: same code, same stimulus
   generator.
 - Kill not reached (surface pattern 0/3 on Test 1).
+
+## 2026-12-14 10:28 UTC — Dyn-4 design fix after the smoke run (before any full-run result)
+
+- **Smoke run:** Qwen-0.5B, 2 items, new symbols.
+  - Capture is strong: T share 0.06 captured, 0.68 T-only.
+  - But patching *all* layers' attention outputs at the question positions gives only 0.13.
+- **Cause (named):** the answers are multi-token. Qwen writes " 8" as a space token then "8", and "max(a, b)." etc.
+  span several tokens. The positions inside the answer read the context directly through attention, and they were not
+  patched. The intervention did not reach all positions that read the rule.
+- **Fix:** the patched positions are the question tokens plus every answer token that predicts a later one. Donor values
+  come from donor runs with the same continuation, one per candidate.
+- Everything else in the pre-registration (S1–S3, H-059, bands, controls) is unchanged.
+- The smoke values above are invalid and are not used.

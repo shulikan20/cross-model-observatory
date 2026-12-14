@@ -95,37 +95,41 @@ def main():
                 ids = {k: models.encode(tok, c + q) for k, c in (("cap", tctx + " " + sctx), ("T", tctx), ("S", sctx))}
                 nq = len(models.encode(tok, tctx + q)) - len(models.encode(tok, tctx))
                 nq = min(nq, len(ids["S"]) - 1)
-                Pq = {k: list(range(len(i) - nq, len(i))) for k, i in ids.items()}
                 cid = [tok(c, add_special_tokens=False)["input_ids"] for c in cands]
                 share = lambda sc: float(np.exp(np.array(sc) - max(sc))[own].sum() / np.exp(np.array(sc) - max(sc)).sum())
-                cap = {(i, nm): Pq["T"] for i in range(L) for nm in ("attn", "mlp")}
-                capS = {(i, "attn"): Pq["S"] for i in range(L)}
-                capC = {(i, "attn"): Pq["cap"] for i in range(L)}
                 row = dict(task=task, ab=(x, y), syms=(sT, sS), v=v)
-                base = {}
+                scores = {}
                 for k in ("cap", "T", "S"):
-                    base[k] = [run_lp(ids[k], c)[0] for c in cid]
-                    row[f"base|{k}"] = share(base[k])
-                # donor component outputs at the question positions are the same for every candidate (causal model)
-                _, DT = run_lp(ids["T"], cid[0], capture=cap)
-                _, DS = run_lp(ids["S"], cid[0], capture=capS)
-                _, OWN = run_lp(ids["cap"], cid[0], capture=capC)
-                for bn, layers in bands.items():
-                    for cond in ("attn_T", "mlp_T", "attn_S", "noise"):
+                    scores[f"base|{k}"] = []
+                conds = [(c, b) for b in bands for c in ("attn_T", "mlp_T", "attn_S", "noise")]
+                for cnd in conds:
+                    scores[cnd] = []
+                for ci in cid:
+                    # positions: the question tokens plus every continuation token that predicts a later one
+                    # (2026-12-14 fix after the smoke run: answer-prefix tokens read the context too)
+                    P = {k: list(range(len(i) - nq, len(i) + len(ci) - 1)) for k, i in ids.items()}
+                    capT = {(i, nm): P["T"] for i in range(L) for nm in ("attn", "mlp")}
+                    sT_, DT = run_lp(ids["T"], ci, capture=capT)
+                    sS_, DS = run_lp(ids["S"], ci, capture={(i, "attn"): P["S"] for i in range(L)})
+                    sC_, OWN = run_lp(ids["cap"], ci, capture={(i, "attn"): P["cap"] for i in range(L)})
+                    scores["base|T"].append(sT_); scores["base|S"].append(sS_); scores["base|cap"].append(sC_)
+                    for (cond, bn) in conds:
                         patch = {}
-                        for i in layers:
+                        for i in bands[bn]:
                             if cond == "attn_T":
-                                patch[(i, "attn")] = (Pq["cap"], DT[(i, "attn")])
+                                patch[(i, "attn")] = (P["cap"], DT[(i, "attn")])
                             elif cond == "mlp_T":
-                                patch[(i, "mlp")] = (Pq["cap"], DT[(i, "mlp")])
+                                patch[(i, "mlp")] = (P["cap"], DT[(i, "mlp")])
                             elif cond == "attn_S":
-                                patch[(i, "attn")] = (Pq["cap"], DS[(i, "attn")])
+                                patch[(i, "attn")] = (P["cap"], DS[(i, "attn")])
                             else:
                                 u = np.random.default_rng(cfg["seed"] * 1000 + it).standard_normal(DT[(i, "attn")].shape[1])
                                 u /= np.linalg.norm(u)
                                 dn = np.linalg.norm(DT[(i, "attn")] - OWN[(i, "attn")], axis=1, keepdims=True)
-                                patch[(i, "attn")] = (Pq["cap"], OWN[(i, "attn")] + dn * u[None])
-                        row[f"{cond}|{bn}"] = share([run_lp(ids["cap"], c, patch=patch)[0] for c in cid])
+                                patch[(i, "attn")] = (P["cap"], OWN[(i, "attn")] + dn * u[None])
+                        scores[(cond, bn)].append(run_lp(ids["cap"], ci, patch=patch)[0])
+                for k, sc in scores.items():
+                    row[k if isinstance(k, str) else f"{k[0]}|{k[1]}"] = share(sc)
                 rows.append(row)
             if it % 4 == 3:
                 log(f"[dloc] {m} item {it + 1}/{cfg['n_items']} ({time.time() - t0:.0f}s)")

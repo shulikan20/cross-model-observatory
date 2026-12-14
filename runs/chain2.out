@@ -1,2 +1,5 @@
 10:25:06 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 73/290 [00:00<00:00, 726.79it/s]Loading weights:  57%|█████▋    | 164/290 [00:00<00:00, 825.11it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1223.72it/s]
+10:26:17 [dloc] done
+10:26:21 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  11%|█         | 36/338 [00:00<00:00, 349.26it/s]Loading weights:  21%|██        | 71/338 [00:00<00:00, 331.10it/s]Loading weights:  31%|███       | 105/338 [00:00<00:00, 266.24it/s]Loading weights:  39%|███▉      | 133/338 [00:00<00:00, 258.91it/s]Loading weights:  47%|████▋     | 160/338 [00:00<00:00, 235.40it/s]Loading weights:  55%|█████▌    | 187/338 [00:00<00:00, 238.75it/s]Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 261.24it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 369.83it/s]
