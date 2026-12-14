@@ -1,0 +1,6 @@
+
+=== 2026-12-14T13:32:55+00:00 mac start: python3 -m experiments.p2_select_compute --config configs/p2_select_compute_smoke.yaml && python3 experiments/p2_select_compute_score.py runs/p2-select-compute-smoke > runs/p2-select-compute-smoke/score.txt
+14:32:58 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7248.37it/s]
+14:33:15 [sc] qwen0.5b item 1/1 (18s)
+14:33:15 [sc] done

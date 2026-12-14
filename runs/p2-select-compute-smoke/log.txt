@@ -1,0 +1,3 @@
+14:32:58 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+14:33:15 [sc] qwen0.5b item 1/1 (18s)
+14:33:15 [sc] done

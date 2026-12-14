@@ -89,3 +89,5 @@
 2026-12-14T12:27:20+00:00 mac: running p2-lang-stages
 2026-12-14T13:26:31+00:00 mac: p2-lang-stages -> done
 2026-12-14T13:26:31+00:00 mac: running p2-vision-roles
+2026-12-14T13:32:53+00:00 mac: p2-vision-roles -> done
+2026-12-14T13:32:54+00:00 mac: running p2-select-compute-smoke
