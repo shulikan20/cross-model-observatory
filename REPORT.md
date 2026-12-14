@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, extended ~05:45 UTC.*
+*Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in every planned family.
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
@@ -16,34 +16,42 @@
 
 ## New on 14 December (read this first)
 
-1. **Models encode "which rule applies" as a compact code, and the code is not tied to wording** (Block A).
-   - Late in the network, the state that decides between two rules (larger vs smaller, add vs multiply, +5 vs −5) is nearly the same vector for every item of a rule.
-   - The model's own *average* vector switches the rule on new items as well as anything from another model does (A-cov).
-   - That code, taken from prompts with a made-up symbol ("a ¶ b means the larger of a and b"), also flips *plain-language* questions: "Which number is smaller, 7 or 3?" gets answered with the larger number. **Confirmed on held-out items (H-046)** in SmolLM and OLMo; in Qwen only for larger/smaller, where other codes are less specific. **On four new models it was not confirmed (1 of 4).** By rule: the add-vs-multiply code works in plain words in all 7 models tested, including Pythia. Larger-vs-smaller works wherever the model can compare numbers at all (the small models can't). The ±5 code doesn't generalise. So this holds for some rules, not as a general law.
-   - Mapped from one model family into another, the code still works on plain questions, provided the map has seen that kind of rule (A-gen-xf).
-   - **It even reaches beyond numbers:** the "larger vs smaller" code from number prompts turns "Which is smaller, the mouse or the elephant?" toward the elephant. The same holds for height, duration, weight and speed. **Confirmed on held-out object pairs (H-047)** in Qwen and SmolLM. But a check afterwards shows that only in Qwen does it work whichever item is named first. In SmolLM it mostly favours the second-named item, and in OLMo other codes push the same way. So one model clearly shares a "which way the comparison goes" component between numbers and things; for the other two this is not established.
-   - **The code's effect is strictly local** (A-persist): injected at one question, it changes that answer but not the next question in the same text (≤ 0.03 of a switch, in all 9 model × rule cells). One written example answer moves the next question by 0.17–0.89. For carrying a rule forward, text persists and the latent intervention doesn't. Whether that is because the patch is late (75% depth) is open: at 50% depth the code is too weak even at its own question in this two-question setting, so that check was uninformative.
-   - **The code is also necessary, with qualifications** (A-nec, A-nec2; H-048 supported, H-049 not confirmed).
-     - Swap just that one direction per position for its other-rule value and the rule goes (in-format E −0.15 to 0.18). A noise change of exactly the same size does nothing (0.75–1.2). So it is not damage. My first control was not size-matched; this one is.
-     - In plain-language questions, the same swap takes away much of the contrast (0.20–0.59; size-matched noise 0.87–1.04). At the answer position, the direction learned from the made-up symbol makes up a quarter to a half of the plain-language difference between "larger" and "smaller" (or "add" and "multiply"); at earlier positions, almost none.
-     - But in OLMo and SmolLM, *any* direction that overlaps the question's own internal difference by the same amount does as well. So there the code is necessary only as part of that difference, not as a privileged direction. Only in Qwen does the code beat its overlap (larger/smaller, add/multiply).
-     - On held-out models the plain-language necessity was not confirmed (2 of 4). Add-vs-multiply holds in 7 of 7 models; ±5 in 3 of 7.
-   - **What the code encodes: the edit in the rule's wording, not the computation** (A-swap, A-edit; H-051 confirmed on held-out items, Qwen models only). Some rule pairs differ by swapping the variable names ("10·a+b" vs "10·b+a"), others by moving an operator ("2·a+b" vs "a+2·b"). Codes switch rules that were edited *the same way* far more than rules that compute the same thing but were worded differently (8/8 comparisons, mean difference 0.46 on test items). An earlier test for a general "swap the arguments" code found none (H-050 dropped).
-   - **Where the rule enters the question** (K-locus; H-053 not confirmed). This is the first intervention on attention and MLP outputs rather than the residual stream.
-     - Replace the attention output at the question's positions with the other rule's, one eighth of the depth at a time. In 4 of 5 models (three families, 0.5–2B) only one window at 50–75% depth matters, on held-out items too. Everywhere else it does nothing, and noise of the same size does nothing.
-     - The 3B model spreads that read-in over about three eighths, so the general claim failed on held-out models.
-     - The question positions' MLPs right after the read-in are needed in every model, including the 3B. That processing stage looks more stable across models than the read-in itself.
-     - All four Qwen models also show a family-specific early step: the rule text passes the changed word along in its first layers. SmolLM and OLMo don't.
-   - **What this is and isn't:** transfer of rule *identity*, which the receiver then executes in its own terms, including in ordinary language. It is not transfer of a new computation: the operations are ones the receiver already has.
+1. **Models mark "which of two rules applies" with a compact code; it records how the rule's wording differs, and it is used** (Block A).
+
+   *What it is.*
+   - Late in the network (75% depth), at the question being answered, the state difference between two rule versions is nearly the same vector for every item of a rule. The model's own average of it switches the rule on new items as well as anything from another model does (A-cov).
+   - It records the *textual contrast*, not the computation. Some rule pairs differ by swapping the variable names ("10·a+b" vs "10·b+a"), others by moving an operator ("2·a+b" vs "a+2·b"). Codes switch rules that were reworded the same way far more than rules computing the same thing worded differently. **Confirmed on held-out items (H-051; 8/8 comparisons; two Qwen models only, since the other families don't follow these rules).** There is no general "swap the arguments" code (H-050 dropped).
+
+   *Where it reaches.*
+   - It works wherever the same contrast appears in words. The code from "a ¶ b means the larger / smaller of a and b" flips "Which number is smaller, 7 or 3?". **Confirmed on held-out items (H-046)** in SmolLM and OLMo, but **not on four new models (1 of 4)**. By rule: add-vs-multiply works in all 7 models tested, larger-vs-smaller wherever a model can compare numbers at all, and ±5 never.
+   - It even reaches comparisons of things ("Which is smaller, the mouse or the elephant?"): **confirmed on held-out pairs (H-047)**. A later check shows it works regardless of which item is named first only in Qwen.
+   - Mapped from one family into another, it still works on plain questions if the map has seen that kind of rule (A-gen-xf).
+
+   *Is it used?*
+   - **Yes, as far as these tests go (H-048 supported).** Swapping just that one direction per position for its other-rule value removes the rule (E −0.15 to 0.18). Noise of exactly the same size does nothing (0.75–1.2).
+   - In plain-language questions the same swap removes much of the contrast (0.20–0.59; noise 0.87–1.04). At the answer position the code is a quarter to a half of the plain-language difference.
+   - But in OLMo and SmolLM, any direction overlapping that difference as much does as well. Only in Qwen is the code itself special. The plain-language necessity was not confirmed on new models (H-049, 2 of 4).
+
+   *Where it comes from.*
+   - This is the first intervention on attention and MLP outputs instead of the residual stream (K-locus). In 4 of 5 models (three families, 0.5–2B), the rule enters the question through attention in one window at 50–75% depth, on held-out items too. The question's MLPs right after that window are needed in every model.
+   - The 3B model spreads the read-in over a wider stretch, so the general claim failed (H-053 not confirmed).
+   - Qwen models also pass the changed word along inside the rule text in their first layers; SmolLM and OLMo don't.
+
+   *How long it lasts.*
+   - Injected at one question, the code changes that answer and not the next question in the same text (≤ 0.03; A-persist). One written example answer carries over (0.17–0.89). For carrying a rule forward, text persists and the latent intervention doesn't.
+
+   *What this is and isn't.* Transfer of *which contrast applies*, which the receiver then executes with operations it already has, including in ordinary language. It is not transfer of a new computation.
 2. **Meaning-first (Block M), first round complete:**
    - Retrieved content is form-independent (H-041), and output language is separable from answer content (H-042).
    - Before retrieval, the stored fact depends on which word holds it and where. German "wohnt in Berlin" behaves like English; "wohnt in Rom" doesn't (H-045 narrowed; its "language-specific" reading failed).
    - **A separate narrator was redundant:** a probe on the doer's state or a second model reading its text never beat the doer's own answer probability, even with difficulty held fixed (H-043 refuted, one task).
    - Passing states vs words for *graded* content (H-044) could not be tested: even reading the original record, these models only know which side is ahead, not by how much.
    - Masked-LM encoders (BERT, RoBERTa) line up with image-only vision on relation kinds just like causal LMs (M5).
-3. **Two of my own errors, caught and logged:**
+3. **Four of my own errors, caught and logged:**
    - H-045's criterion ignored a paraphrase donor that already contradicted the hypothesis on explore.
    - A-cov's first reading said B's prompt contained the other rule; it doesn't.
+   - A-nec's first random control was not size-matched, so "necessary" briefly rested on a control that moved the state far less than the intervention. The rerun with size-matched noise holds up, but the first claim was premature.
+   - K-locus's key/value target at the rule tokens did not measure only what the question reads, because the rest of the rule reads those entries too. The pre-registered H-052 was dropped for that reason, and the clean attention measure was tested separately (H-053).
 
 ## In plain words: what has been learned so far
 
