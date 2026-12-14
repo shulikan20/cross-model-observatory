@@ -140,6 +140,16 @@
   "result": "Later statement wins in 7/7 models; internal readout tracks the answer in 5/7; switch mostly at the content word; hearsay discounted clearly only by SmolLM-1.7B; no size trend on new rules (H-055 refuted)."
  },
  {
+  "order": 9.6,
+  "block": "G. Across modalities",
+  "experiment": "G5, nature vs convention inside one photo set (Tiny-ImageNet; H-056)",
+  "question": "Is the flags result (H-028) about convention, or about rendered flags vs photos?",
+  "could_show": "Whether image-only vision models miss conventional kinds when the image domain is held fixed",
+  "level": "geometric (with a random-network floor)",
+  "status": "done (H-056 refuted)",
+  "result": "Reversed. Convention classes agree most with LMs (+0.39..+0.47 vs natural +0.22..+0.30) in all three vision models. Likely the group's coarse heterogeneity; flags' arbitrary look is the remaining hypothesis."
+ },
+ {
   "order": 10,
   "block": "C. Integration between models",
   "experiment": "C3: rounds, persistence and loss",

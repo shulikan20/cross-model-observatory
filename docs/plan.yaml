@@ -230,3 +230,45 @@
   status: done (H-056 refuted)
   result: Reversed. Convention classes agree most with LMs (+0.39..+0.47 vs natural +0.22..+0.30) in all three vision
     models. Likely the group's coarse heterogeneity; flags' arbitrary look is the remaining hypothesis.
+- order: 15.1
+  block: "R. Refinement (D-036): functional differentiation"
+  experiment: Dyn-2 symbol capture, then a selection / computation / expression dissociation grid
+  question: Is choosing which rule applies separable from computing it and from how the answer is expressed?
+  could_show: Separate functions with their own loci, or one entangled process
+  level: functional, causal
+  status: running (Dyn-2 v2)
+- order: 15.2
+  block: "R. Refinement (D-036): strengthen"
+  experiment: Rule code, wording vs computation, with paraphrases every family follows
+  question: Is the rule code shared across different wordings of the same computation, in several families?
+  could_show: Whether H-051 (wording, Qwen only) generalises or the code is computation in other families
+  level: causal
+  status: next
+- order: 15.3
+  block: "R. Refinement (D-036): observer / interpreter / self-monitor"
+  experiment: Internal error signal beyond confidence; does the model's own report track it; does it act on it
+  question: Does a model contain information about its own processing that it reports or uses?
+  could_show: Observer-only (decodable, unused), interpreter (reported), self-monitor (causally used), or none
+  level: internal, functional, causal
+  status: planned
+- order: 15.4
+  block: "R. Refinement (D-036): internal communication"
+  experiment: Latent vs text vs structured channel, same content, same receiver, by content type
+  question: For which kinds of information, if any, does a mapped latent channel beat text?
+  could_show: Content-type-specific advantages, or text dominance throughout
+  level: functional
+  status: planned
+- order: 15.5
+  block: "R. Refinement (D-036): Block M stages"
+  experiment: Cross-language patching of stored vs retrieved fact states (encoding, retrieval, expression)
+  question: Which stage depends on the language of input or output?
+  could_show: Where language dependence sits functionally, not just geometrically
+  level: causal
+  status: planned
+- order: 15.6
+  block: "R. Refinement (D-036): strengthen"
+  experiment: Vision → language relation transfer with role binding (location-blind readout)
+  question: Does the transferred relation carry who-is-where, not just the relation kind?
+  could_show: Role binding crossing modalities, or relation kind only
+  level: causal
+  status: planned

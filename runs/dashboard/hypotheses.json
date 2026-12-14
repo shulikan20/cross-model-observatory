@@ -658,5 +658,17 @@
   "kill": "<= 2 of the pairs ordered",
   "family": "",
   "updated": "2026-12-14T08:32:47"
+ },
+ {
+  "id": "H-056",
+  "plain": "",
+  "evidence": "",
+  "statement": "Within one photo domain (Tiny-ImageNet), image-only vision models share less class geometry with language models for convention-defined classes (uniforms, role vehicles, monuments, shops) than for natural kinds.",
+  "mode": "exploratory",
+  "status": "refuted",
+  "prediction": "image-only partial sub-RSA natural minus convention >= 0.10 (16-class groups, size-matched); CLIP advantage larger on convention by >= 0.05; random LM |sub-RSA| < 0.1",
+  "kill": "natural minus convention <= 0",
+  "family": "",
+  "updated": "2026-12-14T09:04:22"
  }
 ]

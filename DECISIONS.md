@@ -284,3 +284,34 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
   hard in both directions (A-swap). Chosen before the A-edit run.
 - **OLMo-1B and SmolLM cannot test composite invented rules;** they do not follow them (too few usable items). Qwen-3B
   is used instead where rule-following is needed. This limits family coverage, and the reports say so.
+
+## D-036 · 2026-12-14 · Direction refined by the user (not restructured): represent → transform → interpret → use → communicate
+
+The user's message of 14 Dec, about 09:25 UTC, gives five adjustments. How I take them:
+
+1. **Block M stays and goes deeper.** H-041, H-042 and H-045 are read as three stages with different language
+   dependence: encoding (stored content: form-bound, H-045), retrieval (retrieved content: form-invariant, H-041), and
+   expression (output language separable from content, H-042). The next M work tests the stages *functionally*, by
+   cross-language patching. It no longer treats "meaning" as one language-independent thing.
+2. **Doer/narrator is reopened as a hypothesis (revises D-034).** H-043 only showed that a *second model* did not beat
+   the doer's own confidence on arithmetic errors. New line, three functions kept apart:
+   - **observer:** is error or state information decodable inside the model beyond its output confidence?
+   - **interpreter:** does the model's own verbal report about its processing track that information?
+   - **self-monitor:** does that internal signal causally change behaviour (report, revision)?
+   These need not be separate modules or models.
+3. **Internal communication is a direction in its own right.** Latent vs text vs structured, compared fairly: the same
+   information, the same receiver, the same budget where definable, and per content type. Latent superiority is not
+   assumed. Earlier evidence: C2 shallow latent was about 0.37 of text; M4 was blocked by receiver resolution;
+   A-gen-xf rule codes cross families when the map covers them.
+4. **Functional differentiation:** rule selection (which rule binds to which symbol), rule computation, interpretation,
+   and expression (language and format). Tested by dissociation (patch one, measure all) and by locus (band /
+   component). Dyn-2's symbol capture, where the latest rule answers another symbol's query, is a first handle on
+   *selection* as a separable function.
+5. **Strengthen before claiming:**
+   - wording vs computation for the rule code, in families beyond Qwen;
+   - meaning/form separation on new tasks;
+   - vision → language relational transfer with **role binding** (revises D-034's "not pursued"; it needs a readout
+     that does not know object positions).
+
+**Priority rule:** prefer experiments where two live explanations predict different outcomes. Further confirmations
+of settled observations come second. Blocks G, B, C and D/E keep their earlier priorities under this.

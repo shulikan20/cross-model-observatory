@@ -1,0 +1,16 @@
+name: p2-dyn-capture
+date: 2026-12-14
+mode: exploratory
+seed: 0
+triples:
+- - maxmin
+  - opswap
+  - triple
+- - opswap
+  - maxmin
+  - triple
+n_items: 16
+models:
+- qwen1.5b
+- smollm1.7b
+- olmo1b
