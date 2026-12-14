@@ -790,5 +790,17 @@
   "kill": "image-only <= max floor + 0.03 (mean over LMs)",
   "family": "",
   "updated": "2026-12-14T13:35:45"
+ },
+ {
+  "id": "H-067",
+  "plain": "",
+  "evidence": "",
+  "statement": "Selecting an in-context rule and computing its result happen at different depths, selection first, across model families (no capture needed).",
+  "mode": "investigative",
+  "status": "proposed",
+  "prediction": ">= 75% of eligible model x rule cells have a band moving only the rule (other-wording answer on own numbers >= 0.3) shallower than the band moving the donor's result (>= 0.5); eligible cells from >= 3 families",
+  "kill": "no rule-only band in >= 50% of eligible cells",
+  "family": "",
+  "updated": "2026-12-14T15:31:51"
  }
 ]
