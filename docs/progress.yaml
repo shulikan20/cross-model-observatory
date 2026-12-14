@@ -440,7 +440,7 @@ items:
 - step: A Shared structure that works
   title: 'A-nec: is the rule code necessary? Swap only its direction for the flipped value (H-048, H-049)'
   why: Sufficiency alone could mean the code is one way to push the answer; necessity says the model uses it
-  state: running
+  state: done
   machine: cloud
-  pct: 50
-  note: 'Explore looked like necessity, but the random control was not size-matched and a same-share direction does as much (Qwen). Size-matched control (A-nec2 v2) and H-049 held-out runs going'
+  pct: 100
+  note: 'Necessary and not size damage (noise of the same size does nothing). Plain language: special beyond overlap only in Qwen; H-049 held-out models 2/4'

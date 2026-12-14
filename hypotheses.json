@@ -570,11 +570,11 @@
    "mode": "exploratory",
    "prediction": "band code-direction interchange median E <= 0.6 on in-format items in >=2/3 models, >=2/4 rules; random >= 0.9; other-rule clearly higher",
    "kill_criterion": "band code E >= 0.85 (median) in >=2/3 models",
-   "status": "alive",
+   "status": "supported",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T05:04:29",
-   "updated": "2026-12-14T06:00:24"
+   "updated": "2026-12-14T06:19:49"
   },
   {
    "id": "H-049",
@@ -586,7 +586,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T05:26:48",
-   "updated": "2026-12-14T06:09:18"
+   "updated": "2026-12-14T06:19:49"
   }
  ],
  "hypothesis_runs": [
@@ -836,8 +836,18 @@
    "evidence"
   ],
   [
+   "H-048",
+   "p2-code-necessity-matched",
+   "evidence"
+  ],
+  [
    "H-049",
    "p2-code-necessity-confirm",
+   "evidence"
+  ],
+  [
+   "H-049",
+   "p2-code-necessity-matched",
    "evidence"
   ],
   [
@@ -1512,6 +1522,18 @@
    "alive",
    "Not confirmed: held-out pairs 3/3, held-out models 2/4 (needed 2/3 of eligible). opswap 7/7, pk5 3/7. Kill not met. Interpretation pending size-matched noise control (A-nec2 v2).",
    "2026-12-14T06:09:18"
+  ],
+  [
+   "H-048",
+   "supported",
+   "Survives size-matched noise (A-nec2 v2: noise 0.75-1.24 in-format vs code -0.15-0.18). Caveat: in-format the code holds 84-91% of the difference.",
+   "2026-12-14T06:19:49"
+  ],
+  [
+   "H-049",
+   "alive",
+   "Not confirmed on held-out models (2/4). Plain-language effect is not size damage (noise 0.87-1.04 vs code 0.20-0.59); beyond a same-overlap direction only in Qwen (and OLMo maxmin).",
+   "2026-12-14T06:19:49"
   ]
  ]
 }

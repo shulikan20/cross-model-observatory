@@ -3568,3 +3568,49 @@ The H-049 held-out runs continue unchanged as pre-registered. Their reading will
   contrast as well, these numbers say nothing about the code direction.
 - **New observation (in-format, held-out models):** the band code swap gives −0.25 to 0.12 for every eligible rule and
   model, with random 0.97–1.02. Full single-layer swaps at f 0.75 are lower in the larger models.
+
+## 2026-12-14 06:19 UTC — Result: A-nec2 v2 (investigative). Not size damage. The code direction is special beyond its share only in Qwen
+
+- **Run:** `runs/p2-code-necessity-matched`; scored with `python3 -m experiments.p2_code_necessity_matched_score runs/p2-code-necessity-matched`.
+  Medians; E = 1 means the contrast is kept.
+
+**S3 (decisive): met in 3/3 models.**
+- **Observation:** size-matched noise (a swap of the same size as the code swap, no flip component, fixed direction)
+  leaves the plain-language contrast nearly intact: 0.87–1.04 at the band, 0.94–1.02 at f 0.75. The code swap gives
+  0.20–0.59 at the band.
+- **Observation:** in-format, noise stays 0.75–1.24, with two band cells lower (Qwen pk5 noise2 0.45, SmolLM opswap
+  0.67), while the code gives −0.15 to 0.18.
+- **Result:** A-nec's effects are not damage from a change of that size, in-format or in plain language. The first-look
+  worry is resolved. That worry came from a control that was not size-matched, plus a matched control that piled up
+  over the band.
+
+**S1 vs S2 (plain language, band):**
+
+| model | rule | code | matched (2 draws) | reading |
+|---|---|---|---|---|
+| Qwen-1.5B | maxmin | 0.20 | 0.50 / 0.53 | code special |
+| Qwen-1.5B | opswap | 0.27 | 0.82 / 0.55 | code special |
+| Qwen-1.5B | pk5 | 0.41 | 0.54 / 0.36 | same |
+| SmolLM-1.7B | opswap | 0.34 | 0.30 / 0.32 | same |
+| SmolLM-1.7B | maxmin | 0.38 | 0.47 / 0.54 | same |
+| SmolLM-1.7B | pk5 | 0.28 | 0.52 / 0.58 | code a bit better |
+| OLMo-1B | opswap | 0.27 | 0.29 / 0.27 | same |
+| OLMo-1B | pk5 | 0.59 | 0.54 / 0.54 | same |
+| OLMo-1B | maxmin | 0.27 | 0.65 / 0.65 | code special |
+
+S1 holds in Qwen; S2 holds in OLMo and SmolLM. At f 0.75, matched is higher than code in all maxmin cells (by 0.19–0.34).
+
+- **Result:** in OLMo and SmolLM, the code's plain-language effect is accounted for by how much it overlaps the item's
+  own clean−flipped difference. Any direction with that overlap (plus a random part) removes as much. In Qwen, and in
+  OLMo for maxmin, the code removes more than its overlap predicts.
+- **Observation:** removing such a small share of the difference (3–6% on average over positions) takes away half the
+  contrast or more, while a same-size push with no flip component does nothing.
+- **Hypothesis:** the share is an average over positions. It is probably small at the word that differs (large norm)
+  and large at the final positions, where the rule is read. So "small share" overstates how little is removed at the
+  positions that matter. Not checked; the per-position shares were not saved.
+
+**Status changes:**
+- **H-048** (in-format necessity) back to supported. It survives size-matched noise. The A-nec caveat stays: in-format,
+  the code holds 84–91% of the difference, so code ≈ matched ≈ dfull by construction.
+- **H-049** stays not confirmed (held-out models 2/4). Its plain-language effect is real, not damage. Its specificity
+  beyond a generic overlap direction holds clearly only in Qwen.
