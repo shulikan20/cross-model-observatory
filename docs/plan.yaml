@@ -131,10 +131,10 @@
   could_show: Whether meaning and its linguistic form are separable inside these models, or only look
     separable geometrically
   level: geometric, semantic, functional, causal
-  status: retrieved content confirmed (H-041); stored content explored, held-out test running (H-045)
+  status: retrieved content confirmed (H-041); stored content H-045 confirmed but narrowed
   result: After retrieval, the internal answer state is the same for sentence, list, JSON, German and
     story input (3 families, held-out entities). Geometry does not predict which forms transfer. Stored
-    before retrieval, same direction across English formats once size-matched; German differs.
+    before retrieval, alike only with the same word in the same position (German and a value-first paraphrase differ).
 - order: 14
   block: M. Meaning-first (parallel, cheap)
   experiment: M2 Separating language realisation from task computation (double dissociation)
@@ -172,7 +172,7 @@
     LMs?
   could_show: Differences that the training objective might cause (not proof of cause)
   level: geometric, semantic
-  status: planned (low cost)
+  status: first result on relations, masked encoders line up like causal LMs
   result: ''
 - order: 18
   block: M. Meaning-first (conceptual)

@@ -3009,3 +3009,92 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **Kill for "abstract code":** G1 not met. The code is then notation-bound.
 - **Expectation:** G0 and G1 met, G2 not met.
 - **Smoke** (Qwen-0.5B, 3 items; pipeline check only): runs. Few new/nl items pass the follow filter at 0.5B.
+
+## 2026-12-14 03:18 UTC — H-045 RESULT (held-out entities, one look): criterion met in 2 of 3 models, but the "language" reading does not survive
+`runs/m1b-stored-nm-confirm` (cloud), `python3 -m experiments.m1b_nm_score runs/m1b-stored-nm-confirm none`. Entities 12–23. No unmatched run here, so the "un" column repeats nm.
+
+| model | prose level | JSON nm / cos | story nm / cos | German nm / cos | paraphrase nm / cos / norm | K1 | K2 |
+|---|---|---|---|---|---|---|---|
+| Qwen-1.5B | 0.46 | 0.48 / 0.72 | 0.62 / 0.78 | 0.31 / 0.51 | 0.20 / 0.42 / 4.31 | ✓ | ✗ (0.31 ≥ 0.6 × 0.46) |
+| SmolLM-1.7B | 0.48 | 0.57 / 0.62 | 0.68 / 0.68 | 0.25 / 0.31 | 0.16 / 0.36 / 3.55 | ✓ | ✓ |
+| OLMo-1B | 0.52 | 0.63 / 0.59 | 0.61 / 0.60 | 0.25 / 0.27 | 0.29 / 0.43 / 1.75 | ✓ | ✓ |
+
+- **H-045 confirmed by its registered criterion** (K1 and K2 in 2 of 3 models; Qwen fails K2 on size by 0.03). Same models; not replicated.
+- **But the hypothesis as worded ("language-specific") is not supported. I should have caught this from the explore numbers.**
+  - The English *paraphrase* donor ("Brown is the colour of the zorbel") is at least as misaligned as German: nm 0.16–0.29, cos 0.36–0.43.
+  - I noted paraphrase's drop in the explore entry but left it out of H-045's criteria, which tested only JSON and story against German.
+  - So the data separate donors where the value word is the clause-final element *and* the same word (sentence, list, JSON, story: aligned) from donors where it is a different word (German) or comes first, with the rest of the clause after it (paraphrase): misaligned.
+- **Narrowed reading (Result):** the stored fact difference, measured as a span mean on the fact tokens, is shared across formats that put the same value word in the same clause position. Changing the word (German) or the word order (paraphrase) changes its direction.
+  - This is compatible with a largely token-local stored code. It does not show storage that is specific to a language.
+- **Measurement diagnosis:** the span mean mixes the value token with every later token in the clause that it influences. Word order therefore changes the measured direction. A cleaner test would restrict to the value token itself, or to the tokens after the value in a fixed frame. Not run.
+- **What remains of the M1 + M1b picture:**
+  - After retrieval (M1), content is the same for all forms including German and paraphrase.
+  - Before retrieval, it is not, in this measure.
+  - "Language-independence appears at retrieval" is narrowed to "form-independence appears at retrieval". Word identity and position matter before it.
+
+## 2026-12-14 03:18 UTC — M5 result: masked-LM encoders line up with image-only vision on relation kinds about as well as causal LMs (E1 met)
+`runs/p2-relations/results_v2_explore_m5.json`, `python3 -m experiments.m5_score explore` (Mac extraction + analysis). Image-only vision → LM, leave-two-relations-out 2v2, cross-type pairs, 40 unseen-object pairs.
+
+| target LM | image-only | pixels | vit-rand | CLIP |
+|---|---|---|---|---|
+| causal 1–3B (mean of 4) | 0.858 | ~0.59 | ~0.65 | ~0.91 |
+| Pythia-160M (causal) | 0.849 | 0.586 | 0.657 | 0.898 |
+| BERT-base | 0.798 | 0.594 | 0.667 | 0.867 |
+| RoBERTa-base | 0.844 | 0.560 | 0.654 | 0.904 |
+| random BERT | 0.645 | | | |
+| random Qwen-1.5B | 0.680 | | | |
+
+- **E1 met** (MLM 0.821 ≥ 0.75; within 0.04 of the causal 1–3B mean). **E2 not met. E3 met** (0.821 vs random-LM floor 0.680).
+- **Result (exploratory):** the alignment of relation kinds with image-only vision does not need a left-to-right objective or billions of parameters. A 160M causal model and 110–125M masked encoders reach 0.80–0.85, against 0.86 for the 1–3B models.
+- **Observation:** every target LM, random ones included, decodes the 4 layout types from its own sentence states perfectly (1.00). The sentences differ in their relation words, so that probe says nothing about the LMs. The cross-modal 2v2 and its floors are the informative part.
+- **Limit:** one split (explore), one layer (50%). Objective, architecture and data differ together, but the main contrast came out null, so there is nothing to attribute.
+- **For Block M:** within this test, organisation of relation kinds is not tied to the generation objective.
+
+## 2026-12-14 03:19 UTC — M1b post hoc: German donors align when the city name is the same word in both languages (Observation, exploratory)
+- **Why:** H-045's misaligned donors confound language, word identity and word order. The city values give a natural split with no new run.
+  - Some cities have the same name in German and English (Paris, London, Berlin, Madrid); others differ (Rom, Tokio, Kairo, Wien).
+  - Paraphrase city facts keep the value's token unchanged ("Paris is where …") but put it first. Colour and material paraphrases also capitalise it ("Brown").
+- **Data:** the existing norm-matched runs, f 0.5, α 4, medians over donor rows.
+
+| | Qwen E / cos | SmolLM E / cos | OLMo E / cos |
+|---|---|---|---|
+| German donor, city, same name (explore; confirm) | 0.48 / 0.88; 0.39 / 0.89 | 0.55 / 0.75; 0.50 / 0.79 | 0.50 / 0.76; 0.50 / 0.81 |
+| German donor, city, both names differ | 0.17 / 0.14; 0.31 / 0.63 | 0.19 / 0.47; 0.23 / 0.34 | 0.19 / 0.40; 0.16 / 0.32 |
+| German donor, colour/material (words differ) | 0.27 / 0.44; 0.27 / 0.42 | 0.20 / 0.27; 0.20 / 0.28 | 0.18 / 0.21; 0.24 / 0.22 |
+| sentence donor, city | 0.48 / 0.78; 0.50 / 0.78 | 0.58 / 0.73; 0.54 / 0.70 | 0.52 / 0.65; 0.49 / 0.63 |
+| paraphrase donor, city (same token, value first) | 0.12 / 0.31; 0.12 / 0.58 | 0.08 / 0.13; 0.11 / 0.52 | 0.28 / 0.48; 0.27 / 0.47 |
+
+- **Observation:**
+  - A German sentence storing "lives in Berlin" steers like an English sentence (E ≈ 0.5, cos 0.75–0.89). One storing "wohnt in Rom" does not (E 0.16–0.31).
+  - An English paraphrase with the same token but the value first does not steer either (0.08–0.28).
+  - So before retrieval, the stored difference depends on **which token carries the value and where it sits**, not on the language of the surrounding frame.
+- **Small n:** the same-name cells are 10 donor rows each (2 contents × 5 recipient forms). The pattern repeats in 6 of 6 model × split cells.
+- **Reading (Hypothesis):** the stored fact is coded largely token-locally, at the value token and the positions it influences. Equivalence across languages and word orders is produced at retrieval (M1), not at storage.
+- Supersedes the "language-specific" wording of H-045. The registry note already says the reading was narrowed.
+
+## 2026-12-14 03:22 UTC — Expectations: M4, does a latent channel beat words for graded content? (H-044, exploratory)
+- **Task:** model A sees a record of 20 coin flips (heads-rate p ~ U(0.1, 0.9)). The graded content is the observed heads frequency q.
+  - B's readout: R = logp(" heads") − logp(" tails") after "\nQuestion: what will the next flip be?\nAnswer: The next flip will be".
+  - Metric: Pearson r(R, q) over 120 test records; plus r within q ≥ 0.6 ("resolution inside mostly heads").
+- **Sender and receivers:** sender Qwen-1.5B. Receivers SmolLM-1.7B and OLMo-1B (cross-family) and Qwen-1.5B (self).
+- **Channels:**
+  - full: B reads the record (ceiling);
+  - **summary:** A's own greedy one-sentence summary, relayed as "A colleague … said: …";
+  - **counts:** exact counts in words ("heads 13, tails 7");
+  - none: floor;
+  - **latent:** B's suffix states on a neutral prompt replaced by a ridge map of A's suffix states, at f 0.5 / 0.75. Map fit on 400 train records;
+  - self: B's own full-record suffix states patched in (ceiling of the patch site);
+  - shuffled: A's state from another record;
+  - rand: norm-matched random.
+- **Code:** `experiments/m4_graded.py`, `configs/m4_graded.yaml`.
+- **Smoke** (12 records, SmolLM only; pipeline check): runs in ~1 min. A's summaries are coarse ("the coin is biased towards heads").
+- **Readings** (best of the two f per receiver, selection acknowledged):
+  - **K0:** full r ≥ 0.5 in ≥ 2 receivers (otherwise the task can't discriminate).
+  - **H1 (H-044 for this task):** latent r ≥ summary r + 0.15, ≥ shuffled + 0.2 and ≥ rand + 0.2, in ≥ 2 of 3 receivers.
+  - **H2 (words with numbers suffice):** counts r ≥ latent r − 0.05 in ≥ 2 receivers.
+  - **R (resolution):** latent r(q ≥ 0.6) ≥ summary r(q ≥ 0.6) + 0.2 in ≥ 2 receivers.
+  - **Kill for H-044 here:** latent ≤ summary in ≥ 2 receivers.
+- **Expectation:**
+  - H1 not met overall: a three-level verbal summary already orders records well.
+  - R met: inside "mostly heads" the words carry nothing, and a latent state might carry something.
+  - H2 uncertain: small LMs may read written counts poorly.

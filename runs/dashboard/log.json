@@ -146,5 +146,9 @@
  {
   "at": "2026-12-14T03:00:00Z",
   "text": "Block M: (1) M3, the narrator: a second model reading the doer's internal state or its text predicts the doer's arithmetic errors no better than the doer's own answer probability (0.91 / 0.89 vs 0.95); H-043 refuted on this task. Most of what readers pick up is item difficulty; a difficulty-matched check (M3b) is running. (2) M2 confirmed on held-out entities. (3) Stored facts: once size-matched, sentence, list, JSON and story store the fact in the same direction, German in a different one; held-out test running (H-045). Block A: testing whether the rules no map carried fail for lack of map coverage."
+ },
+ {
+  "at": "2026-12-14T03:19:00Z",
+  "text": "Block A: what crosses between model families at late depth is a compact rule-identity code. A map that has seen the rule type carries every rule tested, but the receiver's own fixed rule vector works just as well; now testing whether that code works when the rule is written differently or in plain words (A-gen). Block M: the narrator stays redundant even with difficulty held fixed (M3b). Stored facts: H-045 met its criterion but the \"language\" reading failed; a German sentence about Berlin steers like an English one, one about Rom does not, so storage depends on the token and its position. M5: BERT and RoBERTa line up with vision on relation kinds like causal LMs."
  }
 ]

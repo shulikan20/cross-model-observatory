@@ -522,11 +522,11 @@
    "mode": "exploratory",
    "prediction": "prediction set before the M4 run",
    "kill_criterion": "no content type where latent > verbal",
-   "status": "proposed",
+   "status": "running",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-13T23:59:14",
-   "updated": "2026-12-13T23:59:14"
+   "updated": "2026-12-14T03:22:35"
   },
   {
    "id": "H-045",
@@ -534,11 +534,11 @@
    "mode": "confirmatory",
    "prediction": "Held-out entities, norm-matched: JSON/story >= 0.8 of prose level (K1); German < 0.6 with cos <= min(json,story,list)-0.15 (K2), in >= 2 of 3 models",
    "kill_criterion": "K2 fails in >= 2 of 3 models",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T02:47:51",
-   "updated": "2026-12-14T02:47:51"
+   "updated": "2026-12-14T03:18:11"
   }
  ],
  "hypothesis_runs": [
@@ -738,8 +738,18 @@
    "evidence"
   ],
   [
+   "H-044",
+   "runs/m4-graded",
+   "evidence"
+  ],
+  [
    "H-045",
    "runs/m1b-stored-nm",
+   "evidence"
+  ],
+  [
+   "H-045",
+   "runs/m1b-stored-nm-confirm",
    "evidence"
   ]
  ],
@@ -1307,6 +1317,18 @@
    "refuted",
    "M3b: within difficulty, self 0.83 > state probe 0.73 > narrator 0.68; stacking adds nothing",
    "2026-12-14T02:53:32"
+  ],
+  [
+   "H-045",
+   "confirmed_heldout",
+   "criterion met 2/3 (Qwen K2 miss); BUT language reading not supported: English value-first paraphrase as misaligned as German (cos 0.36-0.43). Narrowed: stored span difference shared only across forms with the same value word in the same clause position",
+   "2026-12-14T03:18:11"
+  ],
+  [
+   "H-044",
+   "running",
+   "M4 coin-flip graded task (exploratory) running on cloud; readings H1/H2/R in FINDINGS 2026-12-14",
+   "2026-12-14T03:22:35"
   ]
  ]
 }
