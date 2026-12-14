@@ -269,3 +269,18 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
   - With object boxes known from the renderer, "which object is on top" is trivially readable from local patch tokens: each patch encodes its own object. A probe would do the binding for the model, mixing an external task description (3) with internal states (1).
   - The informative version needs a readout that does not know where the objects are. That is a larger design, parked until a question needs it.
 - **M5** is run through the G3b relation test (encoders as extra target LMs), connecting Block M with G, rather than through the translation band first.
+
+## D-035 (2026-12-14): what the rule-code line has established, and where it stops
+
+- **Necessity is now tested with a size-matched noise control.** A-nec's first random control was not size-matched.
+  I caught this through the matched-share check and logged it before rerunning. From now on, every intervention gets a
+  noise control of the same per-layer size, with a fixed direction across layers, as well as the usual random-direction
+  control. A random direction that changes from layer to layer piles up over a band, and that is not a fair comparison.
+- **What the code encodes:** the textual edit between the two rule wordings, not the computation (H-051, Qwen only).
+  So the cross-family "transfer of processed rules" found earlier (A-cov, A-gen-xf) is transfer of a text-level
+  contrast that the receiver then computes with. That is a substantive answer to the D-026 priority-1 question. I
+  stop extending this line here. Further variants would only refine a description that is already clear.
+- **α 1 is the primary dose for between-rule comparisons from A-edit on.** At α 2, norm-matched codes of unrelated rules push
+  hard in both directions (A-swap). Chosen before the A-edit run.
+- **OLMo-1B and SmolLM cannot test composite invented rules;** they do not follow them (too few usable items). Qwen-3B
+  is used instead where rule-following is needed. This limits family coverage, and the reports say so.
