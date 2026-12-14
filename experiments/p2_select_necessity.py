@@ -12,6 +12,10 @@ continuation positions):
   sham   recipient's own outputs written back (band 'all' only; must equal base)
 Readout: softmax over full answers: T-own(x,y), T-other-wording(x,y), and the K other rules' answers on (x,y).
 R = share of T-own.
+Amendment (2026-12-14, after the design-check smoke, before any full-run data; FINDINGS SC-3 amendment): the other-rule
+contexts are mostly not followed by small models, so their mean is the model's DEFAULT answer, not a rule-free state.
+Every operand pair is therefore run with both wordings, a no-rule prompt ("So x sT y =") records the default answer,
+and the scorer uses only items whose own answer differs from that default.
 """
 import argparse
 import os
@@ -84,8 +88,8 @@ def main():
             others = [SPEC[o] for o in cfg["others"] if o != rule][: cfg["K"]]
             sp = _split([(x, y) for x in range(1, 10) for y in range(1, 10)], cfg["seed"] + T[2])
             pool = [(x, y) for (x, y) in sp[cfg.get("eval_split", "val")] if T[3](x, y) != T[4](x, y)]
-            for it in range(cfg["n_items"]):
-                x, y = pool[it % len(pool)]
+            for it in range(2 * cfg["n_items"]):   # 2026-12-14 amendment: every operand pair with BOTH wordings
+                x, y = pool[(it // 2) % len(pool)]
                 v = "c" if it % 2 == 0 else "f"
                 own, oth = (T[3](x, y), T[4](x, y)) if v == "c" else (T[4](x, y), T[3](x, y))
                 vals = [own, oth] + [o[3](x, y) for o in others]
@@ -98,12 +102,14 @@ def main():
                 q = f" So {x} {sT} {y} ="
                 rec = models.encode(tok, sent(T[5] if v == "c" else T[6]) + q)
                 srcs = [models.encode(tok, sent(o[5]) + q) for o in others]
+                norule = models.encode(tok, q.strip())   # amendment: the model's default answer without any rule
                 sc = {}
                 for ci in cid:
                     post = lambda i: list(range(len(i) - 1, len(i) + len(ci) - 1))
                     cap = lambda i: {(l, nm): post(i) for l in range(L) for nm in ("attn", "mlp")}
                     base, OWN = run_lp(rec, ci, capture=cap(rec))
                     sc.setdefault("base", []).append(base)
+                    sc.setdefault("norule", []).append(run_lp(norule, ci)[0])
                     caps = [run_lp(s, ci, capture=cap(s))[1] for s in srcs]
                     MEAN = {k: np.mean([c[k] for c in caps], 0) for k in OWN}
                     P = post(rec)
@@ -121,7 +127,7 @@ def main():
                     e = np.exp(np.array(s) - max(s)); e /= e.sum()
                     row[k] = [float(u) for u in e]
                 rows.append(row)
-                log(f"[sn] {m} {rule} item {it + 1}/{cfg['n_items']} ({time.time() - t0:.0f}s)")
+                log(f"[sn] {m} {rule} item {it + 1}/{2 * cfg['n_items']} ({time.time() - t0:.0f}s)")
         dump(dict(model=m, L=L, bands=bands, rows=rows), path)
         del model
     log("[sn] done")

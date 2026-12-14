@@ -5366,3 +5366,18 @@ Run `runs/p2-select-compute` (cloud), scorer `experiments/p2_select_compute_scor
 - steer at the readout position instead of the object token;
 - derive the LM role vector from the same prompt frame, by contrasting "The one on top is the x" states.
 This is a redesign, so anything run from it is exploratory until it is pre-registered anew.
+
+## 2026-12-14 16:52 UTC: SC-3 amendment after the design-check smoke (before any full-run data)
+**What the smoke showed** (Qwen-0.5B; one clean-worded item per rule).
+- Attention mean-ablation at post positions on *all* layers left R almost unchanged: opswap −0.13, maxmin +0.12 (R rose). This failed my sanity expectation.
+**Diagnosis**, from a separate check with one source rule (tens):
+- The hooks work: replacing every attention and MLP output at post positions makes the recipient equal to the donor.
+- But the donor itself answers a+b (10, not 73). Qwen-0.5B does not follow most other rules written with this symbol.
+- So the "mean over other rules" is the model's default answer, not a rule-free state. That default coincides with the clean wording of both test rules (a+b; the larger number).
+- On such items no ablation can lower R by construction. The smoke item was clean-worded, so it was uninformative.
+**Change** (a definition change made after looking at the smoke; flagged as such):
+- Each operand pair runs with both wordings; 8 pairs per rule, so 16 rows.
+- A no-rule prompt ("So x sT y =") records the model's default answer.
+- The scorer uses only items whose own answer differs from that default, with ≥ 4 such items needed per cell.
+- Predictions, thresholds and kill criterion are unchanged. Primary models: Qwen-0.5B and Qwen-1.5B.
+- Because the design changed after a look, H-068's result will be reported as investigative with this amendment noted. It is not a clean pre-registered test.
