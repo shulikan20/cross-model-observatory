@@ -4679,3 +4679,19 @@ Run: `runs/p2-code-neg/`; scores in `score.txt`.
 - **SM-1:** now uses the library symbols as well (`library_syms: true`). Nothing else changed; no SM-1 data existed
   when this was decided.
 - **Item variety drops:** for Dyn-4b, 16 items with one symbol pair. Any result holds for these symbols only.
+
+## 2026-12-14 11:18 UTC — Dyn-4 (new symbols) closed: not interpretable in either model; one observation kept
+
+Scores in `runs/p2-dyn-locus/score.txt`.
+
+- **SmolLM-1.7B also fails the applicability gate.**
+  - Application: T-only 0.55, captured 0.64.
+  - Report: T-only 0.93 but captured 0.49.
+  - H-059 is not scored on this run; Dyn-4b (library symbols) is the test.
+- **Observation, usable despite the failed gate, because it does not depend on capture:** replacing the question's
+  attention outputs in the 50–75% band (b4–b5) with those from an *S-only* context drives T's share to 0.00–0.09 in
+  both models, for both questions.
+  - The same bands from noise: 0.34–0.63.
+  - Other bands: mostly near baseline.
+  - This repeats K-locus (the read-in window at 50–75%) with a different readout and new symbols. Whatever rule the
+    question reads there is the rule it uses.

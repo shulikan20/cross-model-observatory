@@ -1,0 +1,28 @@
+qwen1.5b    apply  n=16 T share: captured 0.45  T-only 0.23  S-only 0.00
+   attn_T  b0:0.44 b1:0.12 b2:0.18 b3:0.30 b4:0.29 b5:0.37 b6:0.42 b7:0.41 all:0.23
+   mlp_T   b0:0.50 b1:0.50 b2:0.58 b3:0.57 b4:0.38 b5:0.20 b6:0.28 b7:0.30 all:0.27
+   attn_S  b0:0.52 b1:0.24 b2:0.45 b3:0.02 b4:0.00 b5:0.01 b6:0.09 b7:0.38 all:0.00
+   noise   b0:0.40 b1:0.40 b2:0.48 b3:0.38 b4:0.35 b5:0.34 b6:0.41 b7:0.44 all:0.07
+   applicability gate (T-only >= 0.6, captured <= 0.3): FAILED, not interpretable
+qwen1.5b    report n=16 T share: captured 0.64  T-only 0.87  S-only 0.03
+   attn_T  b0:0.66 b1:0.68 b2:0.61 b3:0.68 b4:0.48 b5:0.62 b6:0.62 b7:0.60 all:0.87
+   mlp_T   b0:0.64 b1:0.62 b2:0.52 b3:0.71 b4:0.61 b5:0.49 b6:0.86 b7:0.25 all:0.60
+   attn_S  b0:0.57 b1:0.38 b2:0.61 b3:0.39 b4:0.11 b5:0.09 b6:0.64 b7:0.60 all:0.04
+   noise   b0:0.62 b1:0.63 b2:0.65 b3:0.47 b4:0.70 b5:0.76 b6:0.65 b7:0.63 all:0.96
+   applicability gate (T-only >= 0.6, captured <= 0.3): FAILED, not interpretable
+smollm1.7b  apply  n=16 T share: captured 0.64  T-only 0.55  S-only 0.03
+   attn_T  b0:0.62 b1:0.63 b2:0.58 b3:0.51 b4:0.55 b5:0.63 b6:0.59 b7:0.64 all:0.55
+   mlp_T   b0:0.65 b1:0.61 b2:0.62 b3:0.53 b4:0.06 b5:0.54 b6:0.58 b7:0.67 all:0.73
+   attn_S  b0:0.62 b1:0.67 b2:0.63 b3:0.41 b4:0.05 b5:0.02 b6:0.60 b7:0.54 all:0.03
+   noise   b0:0.63 b1:0.65 b2:0.63 b3:0.62 b4:0.46 b5:0.57 b6:0.60 b7:0.64 all:0.20
+   applicability gate (T-only >= 0.6, captured <= 0.3): FAILED, not interpretable
+smollm1.7b  report n=16 T share: captured 0.49  T-only 0.93  S-only 0.03
+   attn_T  b0:0.52 b1:0.69 b2:0.65 b3:0.60 b4:0.76 b5:0.71 b6:0.88 b7:0.63 all:0.94
+   mlp_T   b0:0.56 b1:0.66 b2:0.60 b3:0.74 b4:0.32 b5:0.35 b6:0.86 b7:0.23 all:0.45
+   attn_S  b0:0.59 b1:0.67 b2:0.54 b3:0.74 b4:0.78 b5:0.20 b6:0.25 b7:0.51 all:0.03
+   noise   b0:0.53 b1:0.50 b2:0.53 b3:0.64 b4:0.54 b5:0.63 b6:0.49 b7:0.52 all:0.94
+   applicability gate (T-only >= 0.6, captured <= 0.3): FAILED, not interpretable
+qwen1.5b    apply  best attn band b0 gain -0.01 (all -0.22; MLP best +0.13; controls max +0.07) -> S1 not met, S3 localised not met
+qwen1.5b    report best attn band b1 gain +0.04 (all +0.24; MLP best +0.23; controls max +0.32) -> S1 not met, S3 localised not met
+smollm1.7b  apply  best attn band b7 gain +0.00 (all -0.09; MLP best +0.03; controls max +0.03) -> S1 not met, S3 localised not met
+smollm1.7b  report best attn band b6 gain +0.39 (all +0.45; MLP best +0.37; controls max +0.45) -> S1 not met, S3 localised met
