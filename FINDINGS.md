@@ -3699,3 +3699,35 @@ S1 holds in Qwen; S2 holds in OLMo and SmolLM. At f 0.75, matched is higher than
 
 **Result:** no evidence for a shared argument-swap operation across rules. The code remains best described as rule
 identity, with a pairwise shared component between two rules whose texts change the same way.
+
+## 2026-12-14 06:33 UTC — Expectations: A-edit, does the shared code follow the textual edit or the computation? (exploratory)
+
+A 2×2 of computation × textual edit. Three new opt-in rule variants (`lab/data/rules.py` EDIT_SPECS; earlier corpora unchanged):
+
+| rule | clean | flipped | computation | edit |
+|---|---|---|---|---|
+| ordswap (existing) | "2 * a + b" | "a + 2 * b" | ord | operator moves |
+| ordvar | "2 * a + b" | "2 * b + a" | ord | variables swap |
+| tens (existing) | "10 * a + b" | "10 * b + a" | ten | variables swap |
+| tenmove | "10 * a + b" | "a + 10 * b" | ten | operator moves |
+| sqswap (existing) | "a * a + b" | "a + b * b" | sq | operator moves |
+| sqvar | "a * a + b" | "b * b + a" | sq | variables swap |
+
+- **Design:** as A-swap (`experiments/p2_code_roleswap.py` with `configs/p2_code_edit.yaml`).
+  - Targets: ordswap, ordvar, tens, tenmove, on val twins (up to 20).
+  - Sources: all six variants plus opswap, pk5, random.
+  - f 0.75.
+  - **Primary α 1,** chosen now because A-swap showed α 2 is loosely specific. α 2 is reported too.
+  - **Models:** Qwen-1.5B, SmolLM-1.7B, Qwen-3B. Qwen-3B replaces OLMo, which follows almost none of these rules.
+- **Scorer:** `python3 -m experiments.p2_code_edit_score RUN [alpha]`. A target is eligible with n ≥ 5 and own E ≥ 0.5.
+- **TE** = mean over sources sqswap and sqvar of [E on the target with the source's edit − E on the same computation's
+  target with the other edit].
+- **C** = mean E of a variant's code on its same-computation partner with the other edit.
+
+**Expectations:**
+- **Text-edit account:** TE ≥ 0.25 in ≥ 2/3 evaluable models.
+- **Computation account:** C ≥ 0.5 and |TE| < 0.15 in ≥ 2/3 evaluable models.
+- Both can partly hold (C high and TE > 0). Neither may hold.
+- **Lean:** text edit, about 55%. A-swap's pairing followed the text pattern, and A-cov showed the code is a selector
+  formed from the rule tokens.
+- **Diagnosis if no target is eligible:** insensitive (the models don't follow the rules), not negative.

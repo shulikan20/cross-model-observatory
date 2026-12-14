@@ -36,7 +36,7 @@ def main():
     cfg = yaml.safe_load(open(a.config))
     run = os.path.join(ROOT, "runs", cfg["name"]); make_run_dir(cfg, run)
     log = Logger(os.path.join(run, "log.txt"))
-    allr = SWAP + NONSWAP
+    allr = cfg.get("sources", SWAP + NONSWAP)  # 2026-12-14: configurable for A-edit
     tcfg = dict(cfg, splits=["train"], rules=[f"operator/{r}" for r in allr], max_pairs_per_rule=cfg["max_train_pairs_per_rule"])
     vcfg = dict(cfg, splits=[cfg.get("eval_split", "val")], rules=[f"operator/{r}" for r in cfg.get("targets", SWAP)],
                 max_pairs_per_rule=cfg["max_pairs_per_rule"])

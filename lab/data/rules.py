@@ -180,8 +180,20 @@ def operator_footprint_items(seed=0):
     return _contrast(FOOTPRINT_SPECS, seed)
 
 
-def all_items(seed=0, contrast=False, footprint=False):
+EDIT_SPECS = (  # added 2026-12-14 for A-edit: same computations as ordswap / tens / sqswap, other textual edit; opt-in
+    ("ordvar", "¢", 15, lambda a, b: 2 * a + b, lambda a, b: a + 2 * b, "2 * a + b", "2 * b + a"),
+    ("tenmove", "¥", 16, lambda a, b: 10 * a + b, lambda a, b: a + 10 * b, "10 * a + b", "a + 10 * b"),
+    ("sqvar", "µ", 17, lambda a, b: a * a + b, lambda a, b: a + b * b, "a * a + b", "b * b + a"))
+
+
+def operator_edit_items(seed=0):
+    """A-edit variants (2026-12-14), opt-in via all_items(edit=True)."""
+    return _contrast(EDIT_SPECS, seed)
+
+
+def all_items(seed=0, contrast=False, footprint=False, edit=False):
     return (classify_items(seed) + law_items(seed) + operator_items(seed)
             + classify_items(seed, LABELS_1TOK, "classify1") + operator_sibling_items(seed)
             + (operator_contrast_items(seed) if contrast else [])
-            + (operator_footprint_items(seed) if footprint else []))
+            + (operator_footprint_items(seed) if footprint else [])
+            + (operator_edit_items(seed) if edit else []))
