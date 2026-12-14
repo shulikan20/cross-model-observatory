@@ -55,3 +55,5 @@
 2026-12-14T01:17:14+00:00 mac: running m1b-stored
 2026-12-14T02:04:12+00:00 mac: m1b-stored -> done
 2026-12-14T02:04:12+00:00 mac: running m3-narrator-smoke
+2026-12-14T02:04:41+00:00 mac: m3-narrator-smoke -> done
+2026-12-14T02:04:42+00:00 mac: running m3-narrator
