@@ -1,0 +1,7 @@
+{
+ "worker": "mac",
+ "host": "Nazars-MacBook-Pro.local",
+ "started": "2026-12-14T02:58:35+00:00",
+ "heartbeat": "2026-12-14T02:58:35+00:00",
+ "cmd": "python3 -m experiments.m5_encoders extract && python3 -m experiments.p2_relations analyse --v2 --split explore --lms qwen1.5b,qwen3b,smollm1.7b,olmo1b,pythia160m,enc:bert,enc:roberta,enc:rand-bert,rand:qwen1.5b --tag m5 && python3 -m experiments.m5_score explore"
+}
