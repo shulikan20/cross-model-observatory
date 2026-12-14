@@ -5016,3 +5016,83 @@ Run `runs/p2-dyn-distance` (Mac), scorer `experiments/p2_dyn_distance_score.py`,
   (`--only`), whose job first recomputes the donor states.
 - Maps for the Mac receivers are fit on Mac-computed donor states. bf16 kernels differ slightly across machines; this
   matters only for cross-model rows and should be immaterial.
+
+## 2026-12-14 13:30 UTC — LS-1 result: the answer arrives at the answer position only in the last few layers, nearly independent of input language (P1 4/4, but near ceiling). Content never moves without the output language (P2 0/4). Unexpected: a foreign-language donor moves content earlier
+
+Run `runs/p2-lang-stages` (Mac), scorer `experiments/p2_lang_stages_score.py`, 24 contents × 2 recipient languages,
+4 models. All gates passed (own answer in own language 0.98–1.00). Sham and noise are 0.00–0.02 everywhere.
+
+**Content transfer** (CT = share of the donor's value) at the answer position, by donor type:
+
+| model | first layer where same-language CT ≥ 0.5 | same | fact | question | frame | all |
+|---|---|---|---|---|---|---|
+| Qwen-1.5B | 25 / 28 | 0.80 | 0.66 | 0.87 | 0.89 | 0.94 |
+| Qwen-3B | 35 / 36 | 1.00 | 0.98 | 1.00 | 0.97 | 0.99 |
+| OLMo-1B | 14 / 16 | 0.82 | 0.78 | 0.93 | 0.95 | 0.94 |
+| SmolLM-1.7B | 22 / 24 | 0.89 | 0.85 | 0.91 | 0.91 | 0.94 |
+
+- **P1 (input language gone from the retrieved content): met 4/4 at l*.**
+  - At l*, the fact-language donor is 0.87–0.98 of same-language and the question-language donor 0.99–1.07.
+  - **Caveat:**
+    - l* is the last or second-to-last layer, where the replaced state nearly decides the output for any donor. So P1
+      was weak by design.
+    - At the first layer where same-language CT ≥ 0.5, the fact-language donor gives 0.83× (Qwen-1.5B), 0.95×
+      (OLMo), 0.96× (SmolLM) and 0.98× (Qwen-3B).
+    - So a small trace of the stored language remains, clearest in Qwen-1.5B.
+  - Question language never matters (≥ 0.99×).
+- **P2 (content movable without the output language): not met in any model.**
+  - Wherever content transfers, the output language follows the donor's frame (shift +0.75 to +0.97).
+  - Before that, the output language moves alone (+0.4 to +0.8 from the shallowest layer tested).
+  - Part of the early shift is trivial: the final token itself is German or English (" ist" / " is").
+  - So at the answer position, language is set first and content arrives last. Within this position, expression is
+    not a separable later stage.
+  - (M2 found language and content separable when steering over many positions; this test used one position.)
+- **Observation (not predicted, consistent in 4/4 models):** a donor whose answer frame is in the *other* language
+  moves content several layers earlier than a same-language donor.
+
+| model | layer | same | frame | all |
+|---|---|---|---|---|
+| Qwen-1.5B | 22 | 0.03 | 0.31 | 0.30 |
+| Qwen-3B | 32 | 0.07 | **0.86** | 0.55 |
+| OLMo-1B | 13 | 0.06 | 0.32 | 0.36 |
+| SmolLM-1.7B | 19 | 0.27 | 0.55 | 0.59 |
+
+  - **Hypothesis (to test):** with a same-language donor, the recipient's own late retrieval still writes its own
+    value (v2) into the answer position after the patch, and overwrites it.
+  - When the patched state already expects the other language, the recipient's retrieval, which copies the word as
+    written in its own context, no longer fits and loses.
+  - That would make the last retrieval step a *language-specific copy*, even though the content it retrieves is the
+    same across languages.
+  - A direct test: German facts with an English frame vs English facts with a German frame, with the retrieved word's
+    own language as the readout.
+- **H-062:** the first half is supported (on explore contents, with the ceiling caveat). The second half fails at this
+  position. Status: alive.
+
+## 2026-12-14 13:31 UTC — Expectations: LS-2, why does a foreign-frame donor move content earlier? (investigative; H-065)
+
+- **H-065 (proposed):** the last retrieval step writes the value *as worded in the recipient's own facts* (a
+  language-specific copy). A same-language donor's content is overwritten by that late copy. A donor whose output
+  language differs from the facts' language is not, because the copied word no longer fits.
+- **Alternative:** any language mismatch between the patched state and the recipient's frame helps the donor,
+  whatever language the facts are in. For example, the recipient's own later layers might be disrupted.
+- **Design** (`configs/p2_lang_stages2.yaml`, same script):
+  - Recipients:
+    - matched: all-EN and all-DE (as LS-1);
+    - mixed: facts in the *other* language from the question and frame (DE facts with EN question and frame; EN
+      facts with DE question and frame).
+  - Donors: same languages as the recipient, or frame flipped (for mixed recipients, the flipped frame matches the
+    recipient's facts).
+  - Layers fixed from LS-1: the "early" layer where the advantage appeared (Qwen-1.5B 22, Qwen-3B 32, OLMo 13,
+    SmolLM 19), plus its two neighbours.
+  - **Contents:** the 'confirm' entities, not used in LS-1.
+- **Measure:** advantage = CT(frame donor) − CT(same donor) at the early layer, averaged over the two recipients of a
+  kind.
+- **Gate:** each recipient gives its own answer in its frame's language ≥ 0.5. For mixed recipients this means
+  translating the fact.
+- **Eligible:** the gate passes, and the matched advantage replicates (≥ 0.15).
+- **Prediction (H-065):** in ≥ 3 eligible models, the mixed advantage ≤ 0.5 × the matched advantage. The facts
+  already being in the donor's output language should remove the advantage.
+- **Kill:** the mixed advantage ≥ 0.8 × the matched one in ≥ 3 eligible models (a mismatch effect, not a copy).
+- **Lean:** 45%.
+- Scorer: `experiments/p2_lang_stages2_score.py`. Runs on the cloud after COM-1's Qwen part, or on the Mac,
+  whichever is free first.

@@ -738,11 +738,11 @@
    "mode": "investigative",
    "prediction": "P1: at the layer of max same-language content transfer, cross-fact-language and cross-question-language transfer >= 0.8x same; P2 (exploratory): some layer moves content without moving output language (shift <= 0.2)",
    "kill_criterion": "cross-language transfer < 0.5x same-language at every layer where same >= 0.5",
-   "status": "proposed",
+   "status": "alive",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T12:24:05",
-   "updated": "2026-12-14T12:24:05"
+   "updated": "2026-12-14T13:30:53"
   },
   {
    "id": "H-063",
@@ -755,6 +755,18 @@
    "findings_ref": "",
    "created": "2026-12-14T12:26:48",
    "updated": "2026-12-14T12:26:48"
+  },
+  {
+   "id": "H-065",
+   "statement": "The last retrieval step writes the value as worded in the recipient's own facts (language-specific copy); a foreign-output-language donor escapes being overwritten by it.",
+   "mode": "investigative",
+   "prediction": "held-out contents, at the LS-1 early layer: frame-donor advantage over same-language donor with mixed recipients (facts in the donor frame's language) <= 0.5x the advantage with matched recipients, in >= 3 eligible models",
+   "kill_criterion": "mixed advantage >= 0.8x matched in >= 3 eligible models",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T13:31:50",
+   "updated": "2026-12-14T13:31:50"
   }
  ],
  "hypothesis_runs": [
@@ -1106,6 +1118,11 @@
   [
    "H-061",
    "p2-dyn-distance",
+   "evidence"
+  ],
+  [
+   "H-062",
+   "p2-lang-stages",
    "evidence"
   ]
  ],
@@ -1961,6 +1978,18 @@
    "proposed",
    "created",
    "2026-12-14T12:26:48"
+  ],
+  [
+   "H-062",
+   "alive",
+   "LS-1: P1 met 4/4 at l* (near ceiling; fact-language 0.83-0.98x at first good layer), question language irrelevant; P2 0/4: output language moves with content and earlier; foreign-frame donors move content earlier (4/4, unexplained)",
+   "2026-12-14T13:30:53"
+  ],
+  [
+   "H-065",
+   "proposed",
+   "created",
+   "2026-12-14T13:31:50"
   ]
  ]
 }

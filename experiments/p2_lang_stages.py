@@ -33,7 +33,8 @@ QUES = {("colour", "en"): "\nQuestion: What colour is the {e}?", ("colour", "de"
 FRAME = {("colour", "en"): "\nAnswer: The {e} is", ("colour", "de"): "\nAntwort: Der {e} ist",
          ("material", "en"): "\nAnswer: The {e} is made of", ("material", "de"): "\nAntwort: Der {e} ist aus"}
 FLIP = {"en": "de", "de": "en"}
-DONORS = {"same": (0, 0, 0), "fact": (1, 0, 0), "question": (0, 1, 0), "frame": (0, 0, 1), "all": (1, 1, 1)}
+DONORS_ALL = {"same": (0, 0, 0), "fact": (1, 0, 0), "question": (0, 1, 0), "frame": (0, 0, 1), "all": (1, 1, 1)}
+DONORS = DONORS_ALL
 
 
 def build(c, which, langs):
@@ -56,13 +57,15 @@ def main():
     log = Logger(os.path.join(run, "log.txt"))
     C = [c for c in contents(cfg["seed"]) if c["split"] in cfg["splits"] and c["rel"] in ("colour", "material")]
     C = C[: cfg.get("max_contents")]
+    global DONORS
+    DONORS = {k: DONORS_ALL[k] for k in cfg.get("donors", list(DONORS_ALL))}
     for m in cfg["models"]:
         path = os.path.join(run, f"{m}.json")
         if os.path.exists(path):
             continue
         t0 = time.time()
         model, tok = models.load(m); L = models.n_layers(model); dev = next(model.parameters()).device
-        layers = sorted({layer_for(L, f) for f in cfg["fracs"]})
+        layers = sorted(cfg["layers"][m]) if "layers" in cfg else sorted({layer_for(L, f) for f in cfg["fracs"]})
         rng = np.random.default_rng(cfg["seed"])
 
         def final_states(ids):
@@ -91,14 +94,14 @@ def main():
         rows = []
         for ci, c in enumerate(C):
             cands = [c["v1"][0], c["v1"][1], c["v2"][0], c["v2"][1]]  # v1_en, v1_de, v2_en, v2_de
-            for R in ("en", "de"):
-                rl = (R, R, R)
+            for rl in [tuple(r) for r in cfg.get("recipients", [["en"] * 3, ["de"] * 3])]:
+                R = rl[0] if len(set(rl)) == 1 else "-".join(rl)  # LS-2 (2026-12-14): mixed-language recipients
                 rid = models.encode(tok, build(c, "v2", rl)); rs = final_states(rid)
                 row = dict(content=ci, rel=c["rel"], entity=c["entity"], R=R, cands=cands,
                            base=cand_scores(rid, cands), patch={}, sham={}, noise={})
                 dstates = {}
                 for dn, flips in DONORS.items():
-                    dl = tuple(FLIP[R] if f else R for f in flips)
+                    dl = tuple(FLIP[r] if f else r for r, f in zip(rl, flips))
                     dstates[dn] = final_states(models.encode(tok, build(c, "v1", dl)))
                 for l in layers:
                     for dn in DONORS:
