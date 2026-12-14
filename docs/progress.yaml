@@ -398,7 +398,14 @@ items:
 - step: A Shared structure that works
   title: 'A-cov: are the late rules no map carried (max/min, squares, tens) a map-coverage problem?'
   why: Every difference map so far held the tested rule out; and is it A's state or just a fixed rule vector?
+  state: done
+  machine: mac
+  pct: 100
+  note: 'Yes, coverage: with the type in the fit every rule crosses (0.7-1.0); but B''s own fixed rule vector does as well, so what crosses is a rule-identity code'
+- step: M Meaning-first
+  title: 'M5: do masked-LM encoders (BERT, RoBERTa) line up with image-only vision on relation kinds?'
+  why: Does the left-to-right text objective matter for the shared relation structure (H-033)?
   state: queued
   machine: mac
   pct: 0
-  note: 'Cross-family (Qwen, SmolLM, OLMo); in-type map vs B-only rule vector control'
+  note: Pre-registered (E1-E3); Pythia-160M as size-matched causal comparison
