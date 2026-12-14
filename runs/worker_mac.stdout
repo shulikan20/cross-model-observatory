@@ -73,3 +73,5 @@
 2026-12-14T02:58:35+00:00 mac: running m5-encoders
 2026-12-14T03:17:53+00:00 mac: m5-encoders -> done
 2026-12-14T03:17:54+00:00 mac: running p2-code-generalise
+2026-12-14T03:25:47+00:00 mac: p2-code-generalise -> done
+2026-12-14T03:35:49+00:00 mac: running p2-code-generalise-confirm
