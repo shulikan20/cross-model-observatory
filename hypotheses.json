@@ -750,11 +750,11 @@
    "mode": "investigative",
    "prediction": "gap scenes, unseen objects: height-binned AUROC >= 0.75 and >= max(vit-rand, box-coords) + 0.15, for DINOv2-small and supervised ViT",
    "kill_criterion": "both trained encoders <= max floor + 0.05 in gap scenes",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T12:26:48",
-   "updated": "2026-12-14T12:26:48"
+   "updated": "2026-12-14T13:55:48"
   },
   {
    "id": "H-064",
@@ -1147,6 +1147,11 @@
   [
    "H-062",
    "p2-lang-stages",
+   "evidence"
+  ],
+  [
+   "H-063",
+   "p2-vision-roles",
    "evidence"
   ]
  ],
@@ -2026,6 +2031,12 @@
    "proposed",
    "created",
    "2026-12-14T13:46:29"
+  ],
+  [
+   "H-063",
+   "confirmed_heldout",
+   "VR-1a confirm (one look): gap-scene height-binned AUROC DINOv2 0.92, ViT-sup 0.90 vs floors coords 0.60, vit-rand 0.52; CLIP 0.89",
+   "2026-12-14T13:55:48"
   ]
  ]
 }

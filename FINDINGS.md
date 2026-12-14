@@ -5199,3 +5199,18 @@ Run `runs/p2-vision-roles` (Mac worker), `score_explore.json`. Unseen-object sce
 - **Kill:** P1 fails (the selection band also moves D > 0.15, or never restores) in ≥ 2 eligible models.
 - **Lean:** 60%.
 - **Machine:** the cloud, one model per invocation (D-037), waited on.
+
+## 2026-12-14 13:55 UTC — VR-1a confirm (one look): H-063 confirmed on held-out objects
+
+- `runs/p2-vision-roles/score_confirm.json` (Mac). Unchanged scorer and probes; 640 scenes of unseen confirm objects.
+- **Gap scenes, height-binned AUROC:**
+  - DINOv2-small **0.92**;
+  - supervised ViT **0.90**;
+  - CLIP 0.89 (separate);
+  - floors: box coordinates 0.60, random ViT 0.52.
+  - P1 threshold: ≥ 0.75 and ≥ 0.70.
+- **Contact scenes:** 0.97–1.00 for the trained encoders (random ViT 0.66, coordinates 0.54).
+- **H-063 confirmed on held-out objects** (same encoders, same renderer). Not independently replicated.
+- **Plain words:** in vision models that never saw text, an object's own features record whether the other object is
+  above or below it. Earlier "role binding is not shared" results came from pooled features, which cannot show it.
+- **Note:** the user granted ad-hoc runs on the Mac (14:5x Mac time), so the cloud recompute was stopped as redundant.

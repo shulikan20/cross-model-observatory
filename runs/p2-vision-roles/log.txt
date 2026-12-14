@@ -20,3 +20,10 @@
 13:41:33 [mem] footprint 1.8 GB (settled None, RAM 16 GB)
 13:43:33 [mem] footprint 1.7 GB (settled None, RAM 16 GB)
 13:45:33 [mem] footprint 1.9 GB (settled 1.9, RAM 16 GB)
+13:47:28 [roles] vit-sup: 7680 object rows
+13:47:33 [mem] footprint 1.7 GB (settled 1.9, RAM 16 GB)
+13:49:33 [mem] footprint 1.8 GB (settled 1.9, RAM 16 GB)
+13:51:33 [mem] footprint 1.7 GB (settled 1.9, RAM 16 GB)
+13:53:33 [mem] footprint 1.8 GB (settled 1.9, RAM 16 GB)
+13:54:41 [roles] vit-rand: 7680 object rows
+13:55:33 [mem] footprint 2.1 GB (settled 1.9, RAM 16 GB)
