@@ -2753,3 +2753,25 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **The reverse direction is clean:** swapping the retrieved content changes the answer and leaves the language nearly untouched (≤ 0.44 nats against shifts of 4–10).
   - **Where:** language realisation is steerable late (0.75–0.9), at the same depth where retrieved content sits. The two share depth but use separable directions.
 - **Next:** confirm run on the confirm entities (one look), with the same criteria.
+
+## 2026-12-14 01:37 UTC — Expectations: M3, is a narrator with access to the doer's internal state grounded and useful? (H-043; exploratory)
+- **Run:** `experiments/m3_narrator.py`, `configs/m3_narrator.yaml`.
+  - Doer Qwen-1.5B answers 600 two-digit multiplications greedily ("Q: What is a times b?\nA:"); correctness checked.
+  - Narrator SmolLM-1.7B (another family).
+- **Signals for the doer's correctness** (5-fold CV, logistic probe on PCA-64 features, f 0.25 / 0.5 / 0.75 / 0.9):
+  - **self:** the doer's own confidence (mean log-prob of its answer's number tokens; first-token top-2 margin). No training.
+  - **narr_q:** the narrator reading only the question, i.e. how hard the question looks.
+  - **narr_qa:** the narrator reading the question and the doer's answer text.
+  - **doer_st:** the doer's pre-answer state, read by a probe.
+  - **st+qa:** doer_st and narr_qa together.
+- **Readings:**
+  - **Q0:** doer accuracy between 0.2 and 0.8; otherwise the task is reported as unbalanced and the AUROCs are noisy.
+  - **Q1 (H-043 key):** best doer_st AUROC ≥ best self AUROC + 0.03 **and** ≥ best narr_q + 0.05.
+    - **Kill:** best doer_st ≤ best self, i.e. reading the state adds nothing beyond the doer's own confidence.
+  - **Q2:** narr_qa − narr_q ≥ 0.03, i.e. does seeing the doer's answer text help a separate model?
+  - **Q3 (use):** selective accuracy at 80% coverage, doer_st ≥ self + 0.02.
+  - **Sanity:** label-shuffled probe AUROC within 0.5 ± 0.06.
+- **Caveats written now:**
+  - The probe is a *trained* reader (a minimal narrator with state access); self-confidence is untrained.
+  - Taking the best of 4 layers favours probes slightly, so all layers are reported.
+  - One task, one doer.
