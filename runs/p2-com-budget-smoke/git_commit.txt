@@ -1,1 +1,2 @@
 2026-12-14T11:32:30 1577cd261979ed15cfed5f8dceea02d08776f460-dirty argv=/home/user/cross-model-observatory/experiments/p2_com_budget.py --config configs/p2_com_budget_smoke.yaml --stage donor
+2026-12-14T11:33:56 f7abe07dd85d319651d89337cbb7ff0b99454e0a-dirty argv=/home/user/cross-model-observatory/experiments/p2_com_budget.py --config configs/p2_com_budget_smoke.yaml --stage recipient

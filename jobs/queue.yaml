@@ -339,3 +339,8 @@ jobs:
     deps: [p2-code-generalise-confirm]
     done: runs/p2-code-generalise-models/pythia1.4b.json
     cmd: python3 -m experiments.p2_code_generalise --config configs/p2_code_generalise_models.yaml && python3 -m experiments.p2_code_h046 runs/p2-code-generalise-models
+  - id: p2-selfmon
+    where: mac   # SM-1, observer / interpreter / self-monitor (FINDINGS 2026-12-14 SM-1 expectations + readout fix)
+    deps: []
+    done: runs/p2-selfmon/olmo1b.json
+    cmd: python3 -m experiments.p2_selfmon --config configs/p2_selfmon_smoke.yaml && python3 -m experiments.p2_selfmon && python3 experiments/p2_selfmon_score.py > runs/p2-selfmon/score.txt
