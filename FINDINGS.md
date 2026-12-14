@@ -2955,3 +2955,29 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **E3:** MLM ≥ random-LM floor + 0.10.
 - **Expectation:** E1 and E3 met; relation kinds are coarse and sentence-level.
 - **Limit:** objective, architecture, data and size all differ, so a difference cannot be attributed to the objective alone. Pythia-160M separates size from objective only partly.
+
+## 2026-12-14 02:59 UTC — A-cov result: with the rule's type in the fit, every rule crosses families, but B's own fixed rule vector does as well
+`runs/p2-coverage-xf` (Mac), `python3 -m experiments.p2_coverage_score`. Val twins; Qwen-1.5B / SmolLM-1.7B / OLMo-1B, all 6 ordered pairs; f 0.75. Medians of E.
+
+| rule | n | own | diff_out ×2 | diff_in ×1 | diff_in ×2 | mean_in ×1 | mean_in ×2 | other_in ×2 | rand ×2 |
+|---|---|---|---|---|---|---|---|---|---|
+| maxmin | 27 | 0.98 | 0.11 | 0.98 | 1.22 | 0.98 | 1.25 | 0.30 | −0.04 |
+| sqswap | 25 | 0.99 | 0.60 | 0.93 | 1.31 | 1.05 | 1.35 | 0.05 | 0.04 |
+| tens | 50 | 0.98 | 0.15 | 0.72 | 1.62 | 0.73 | 1.56 | 0.65 | 0.03 |
+| opswap | 84 | 1.00 | 0.56 | 0.97 | 1.05 | 0.93 | 1.00 | 0.13 | 0.15 |
+| ordswap | 21 | 0.87 | 0.53 | 0.79 | 1.21 | 0.70 | 1.01 | 0.32 | 0.05 |
+| pk5 | 33 | 0.97 | 1.23 | 1.00 | 1.14 | 0.95 | 1.04 | 0.05 | 0.07 |
+
+- **Readings:**
+  - **C1 not met** (1 of 3). diff_in ≥ 0.5 and far above diff_out for maxmin, sqswap and tens alike. Only sqswap passes the specificity part: other_in is 0.30 for maxmin and 0.65 for tens.
+  - **Kill not met:** the rules *are* mappable once the map has seen their type.
+  - **C2 met only for ordswap and pk5, and only at ×2.** Elsewhere B's own mean rule vector, with no input from A, matches A's mapped state. For tens, per-twin E of diff_in and mean_in correlate 0.95.
+- **Result (investigative, val):**
+  - At late depth the rule-dependent query state behaves like a **per-rule selector**: nearly the same vector for every item of a rule.
+  - Across families, A's state, mapped with a map that has seen the rule type, delivers that selector. A's item-specific content adds nothing measurable.
+  - Since B's flipped prompt still contains the other rule's text, B computes the answer itself. The patch chooses *which* rule B applies.
+  - This reframes H-037/H-038: they show transfer of rule *identity* across families, not of a computed result.
+  - Specificity is imperfect: the in-type map partly turns any rule difference into the tested rule's direction (other_in up to 0.65).
+- **Observation (post hoc):** the tens rule (10a+b vs 10b+a) is switched by sqswap's difference (a·a+b vs a+b·b) at 0.69 (n 38), but not the reverse (−0.02). Both swap the roles of a and b. A shared "swap a and b" component is possible; Hypothesis only.
+- **Cross-family vs within Qwen:** without type coverage (diff_out), sqswap crosses at 0.60 and opswap at 0.56 here, vs 0.10 / 0.41 within Qwen in H-040 (different splits and pairs; not directly comparable).
+- **Diagnosis for "not carried" in H-040:** map coverage, as C1's first part suggested. The thing being carried is a rule selector.

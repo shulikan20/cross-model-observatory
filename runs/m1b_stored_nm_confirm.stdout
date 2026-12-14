@@ -13,3 +13,8 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
 02:54:02 [m1b] qwen1.5b content 25/36
 02:55:19 [m1b] qwen1.5b content 31/36
 02:55:59 [mem] footprint 4.7 GB (settled None, RAM 16 GB)
+02:56:29 [m1b] qwen1.5b done 510s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 4127.06it/s]
+02:57:34 [m1b] smollm1.7b content 1/36
+02:57:59 [mem] footprint 4.8 GB (settled 4.8, RAM 16 GB)
+02:58:59 [m1b] smollm1.7b content 7/36
