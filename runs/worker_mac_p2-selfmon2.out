@@ -1,0 +1,19 @@
+
+=== 2026-12-14T12:02:55+00:00 mac start: python3 -m experiments.p2_selfmon2 && python3 experiments/p2_selfmon2_score.py > runs/p2-selfmon2/score.txt
+13:02:58 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4851.23it/s]
+13:03:52 [sm2] monitor qwen1.5b on doer qwen1.5b (54s)
+13:04:37 [sm2] monitor qwen1.5b on doer smollm1.7b (100s)
+13:05:03 [mem] footprint 3.7 GB (settled None, RAM 19 GB)
+13:05:22 [sm2] monitor qwen1.5b on doer olmo1b (145s)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3706.04it/s]
+13:06:17 [sm2] monitor smollm1.7b on doer qwen1.5b (55s)
+13:07:04 [sm2] monitor smollm1.7b on doer smollm1.7b (102s)
+13:07:07 [mem] footprint 4.7 GB (settled None, RAM 19 GB)
+13:07:51 [sm2] monitor smollm1.7b on doer olmo1b (149s)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:02<08:04,  2.72s/it]Loading weights:  39%|███▊      | 69/179 [00:02<00:03, 32.07it/s]Loading weights:  48%|████▊     | 86/179 [00:03<00:02, 34.36it/s]Loading weights:  55%|█████▍    | 98/179 [00:03<00:02, 34.70it/s]Loading weights:  60%|█████▉    | 107/179 [00:04<00:02, 32.46it/s]Loading weights:  64%|██████▎   | 114/179 [00:04<00:02, 29.79it/s]Loading weights:  69%|██████▉   | 124/179 [00:04<00:01, 30.06it/s]Loading weights:  75%|███████▌  | 135/179 [00:05<00:01, 30.11it/s]Loading weights:  82%|████████▏ | 146/179 [00:05<00:01, 30.31it/s]Loading weights:  88%|████████▊ | 157/179 [00:05<00:00, 31.11it/s]Loading weights:  94%|█████████▍| 168/179 [00:06<00:00, 31.98it/s]Loading weights: 100%|██████████| 179/179 [00:06<00:00, 29.27it/s]
+13:08:39 [sm2] monitor olmo1b on doer qwen1.5b (48s)
+13:09:12 [mem] footprint 4.9 GB (settled None, RAM 19 GB)
+13:09:15 [sm2] monitor olmo1b on doer smollm1.7b (84s)
+13:09:52 [sm2] monitor olmo1b on doer olmo1b (121s)
+13:09:52 [sm2] done

@@ -1,0 +1,12 @@
+monitor olmo1b      doer qwen1.5b    direct 0.11 restate 0.23 (monitor restates the right rule 0.52)
+monitor olmo1b      doer smollm1.7b  direct 0.47 restate 0.56 (monitor restates the right rule 0.52)
+monitor olmo1b      doer olmo1b      direct 0.25 restate 0.35 (monitor restates the right rule 0.52)
+monitor qwen1.5b    doer qwen1.5b    direct 0.35 restate 0.58 (monitor restates the right rule 0.54)
+monitor qwen1.5b    doer smollm1.7b  direct 0.51 restate 0.70 (monitor restates the right rule 0.54)
+monitor qwen1.5b    doer olmo1b      direct 0.48 restate 0.67 (monitor restates the right rule 0.54)
+monitor smollm1.7b  doer qwen1.5b    direct 0.04 restate 0.07 (monitor restates the right rule 0.79)
+monitor smollm1.7b  doer smollm1.7b  direct 0.29 restate 0.41 (monitor restates the right rule 0.79)
+monitor smollm1.7b  doer olmo1b      direct 0.16 restate 0.19 (monitor restates the right rule 0.79)
+R1 restatement route helps the doer itself: []
+R2 another model's direct check beats the self-report by >= 0.15: 2/3 ['olmo1b', 'smollm1.7b'] -> met
+kill (independent route never helps): not met

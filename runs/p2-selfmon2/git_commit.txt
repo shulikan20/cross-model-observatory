@@ -1,0 +1,1 @@
+2026-12-14T13:02:57 fcdb8decfb252d7a4d271890eef3c8f416812cfa-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_selfmon2.py
