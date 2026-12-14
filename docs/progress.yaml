@@ -443,4 +443,4 @@ items:
   state: running
   machine: cloud
   pct: 50
-  note: 'Explore: necessary in-format (0.0-0.3) and for most of the plain-language contrast (0.18-0.59) though it holds ~7% of the difference; held-out pairs + 4 new models running'
+  note: 'Explore looked like necessity, but the random control was not size-matched and a same-share direction does as much (Qwen). Size-matched control (A-nec2 v2) and H-049 held-out runs going'
