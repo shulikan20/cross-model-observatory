@@ -72,13 +72,16 @@ def main():
     rng = np.random.default_rng(a.seed)
     perms = [rng.permutation(8) for _ in range(a.n_perm)]
     ident = np.arange(8)
-    cells = {}
+    part = os.path.join(run, f"relations_{a.split}_cells.json")   # resumable: finished cells are kept and skipped
+    cells = json.load(open(part)) if os.path.exists(part) else {}
     jobs = [(v, m) for v in IMG + FLOORS + CLIP for m in TR]
     jobs += [(v, "rand:qwen1.5b") for v in IMG]
     jobs += [(x, y) for x in CEIL_LM for y in CEIL_LM if x != y]
     jobs += [("dinov2s|cls", "vit-sup|cls"), ("vit-sup|cls", "dinov2s|cls")]
     folds = {}
     for v, m in jobs:
+        if f"{v}~{m}" in cells:
+            continue
         if v not in folds:
             folds[v] = Folds(*RAW[v])
         fo = folds[v]
@@ -89,6 +92,7 @@ def main():
         cells[f"{v}~{m}"] = r
         log(f"[gc1b] {a.split} {v} -> {m}: cross {r['s']:.3f} tau {r['tau']:.3f} null mean {r['null_mean']:.3f} "
             f"p {r['p']:.4f} s_cal {r['s_cal']:.3f}")
+        json.dump(cells, open(part + ".tmp", "w")); os.replace(part + ".tmp", part)
     io = [f"{v}~{m}" for v in IMG for m in TR]
     adj = holm([cells[k]["p"] for k in io])
     fl = {v: float(np.mean([cells[f"{v}~{m}"]["s_cal"] for m in TR])) for v in FLOORS}
