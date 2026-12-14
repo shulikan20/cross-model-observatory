@@ -245,3 +245,9 @@
     attention band at 50-62% depth, or into MLP outputs two bands later: select, then compute. But the idea that a model picks
     whichever rule sits next to the question did not hold across 7 models (H-061 refuted): only Qwen-1.5B shows it strongly.
     New: a test of which processing stage depends on language (English vs German facts, questions and answer frames).'
+- at: '2026-12-14T14:03:00Z'
+  text: 'Vision models that never saw text record, in each object''s own features, whether the other object is above or below
+    it, even at the same height in the image (confirmed on held-out objects, H-063). Earlier ''no role binding'' results came
+    from pooled features. Language test: by the time a model assembles its answer, the language the fact was stated in no
+    longer matters, but the output language is fixed before the content arrives. A cloud restart lost one run; long jobs now
+    go to the Mac.'

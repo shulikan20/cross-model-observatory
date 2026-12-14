@@ -5226,3 +5226,40 @@ Run `runs/p2-vision-roles` (Mac worker), `score_explore.json`. Unseen-object sce
 - Features recomputed on the cloud give the same explore scores as the Mac to 3 decimals: DINOv2 gap 0.948, ViT 0.919,
   CLIP 0.943, coords 0.683, vit-rand 0.495.
 - SC-1 started on the cloud: one model per invocation, Qwen-1.5B, then 0.5B, then 3B.
+
+## 2026-12-14 14:03 UTC — LS-2 result: H-065 confirmed on held-out contents (3/3 eligible models; the advantage reverses sign). The last retrieval step writes the word in the language of the recipient's own facts
+
+Run `runs/p2-lang-stages2` (Mac), scorer `experiments/p2_lang_stages2_score.py`, 'confirm' contents (not used in
+LS-1). Layer fixed from LS-1.
+
+**Frame-donor advantage** (CT frame − CT same) at the early layer:
+
+| model | matched recipients | mixed recipients (facts in the donor frame's language) | gate |
+|---|---|---|---|
+| Qwen-3B (L32) | **+0.73** | **−0.53** | pass |
+| OLMo-1B (L13) | +0.33 | −0.21 | pass |
+| SmolLM-1.7B (L19) | +0.33 | −0.28 | pass |
+| Qwen-1.5B (L22) | +0.29 | −0.15 | **fail**: with German facts and an English frame it answers in German about half the time (0.52) |
+
+- **Prediction met in 3/3 eligible models.** The mixed advantage is not just smaller: it is *negative*. With mixed
+  recipients the *same-language* donor moves content early (Qwen-3B 0.47 / 0.76, against 0.09 / 0.08 for the frame
+  donor).
+- **Result:**
+  - Across all eight recipient × donor combinations, one rule fits:
+    - a donor's content takes over early when its output language differs from the language of the recipient's
+      facts;
+    - it is overwritten when they match.
+  - With matched recipients that is the frame donor. With mixed recipients it is the same-language donor, whose
+    output language (that of the frame) differs from the facts.
+  - This is what H-065 predicts: the recipient's late retrieval writes its own value *as worded in its facts*.
+  - A patched state that already expects a word in another language is not overwritten by that copy. One that
+    expects the same language is.
+- **Qwen-1.5B fails the gate, consistent with the same account:** given German facts and an English answer frame, it
+  copies the German word half the time instead of translating.
+- **H-065 confirmed on held-out contents** (same 4 models as LS-1; not independently replicated).
+- **What this adds to the stage picture:**
+  - LS-1: content at the answer position is the same whatever the input language.
+  - LS-2: the last step that writes it is a word-level copy from the context, tied to how the fact was worded.
+  - Retrieval of *which value* is language-independent; delivering it is a copy of a surface form, and translation,
+    when needed, has to happen after or alongside that copy.
+  - This fits M1/H-045: stored content is tied to the word and its position.

@@ -774,11 +774,11 @@
    "mode": "investigative",
    "prediction": "held-out contents, at the LS-1 early layer: frame-donor advantage over same-language donor with mixed recipients (facts in the donor frame's language) <= 0.5x the advantage with matched recipients, in >= 3 eligible models",
    "kill_criterion": "mixed advantage >= 0.8x matched in >= 3 eligible models",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T13:31:50",
-   "updated": "2026-12-14T13:31:50"
+   "updated": "2026-12-14T14:03:01"
   },
   {
    "id": "H-066",
@@ -1152,6 +1152,11 @@
   [
    "H-063",
    "p2-vision-roles",
+   "evidence"
+  ],
+  [
+   "H-065",
+   "p2-lang-stages2",
    "evidence"
   ]
  ],
@@ -2037,6 +2042,12 @@
    "confirmed_heldout",
    "VR-1a confirm (one look): gap-scene height-binned AUROC DINOv2 0.92, ViT-sup 0.90 vs floors coords 0.60, vit-rand 0.52; CLIP 0.89",
    "2026-12-14T13:55:48"
+  ],
+  [
+   "H-065",
+   "confirmed_heldout",
+   "LS-2 (held-out contents): frame advantage +0.29..+0.73 with matched recipients reverses to -0.15..-0.53 with mixed recipients; 3/3 eligible (Qwen-1.5B fails gate by copying German 52%)",
+   "2026-12-14T14:03:01"
   ]
  ]
 }
