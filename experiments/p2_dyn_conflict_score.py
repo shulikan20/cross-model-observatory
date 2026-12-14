@@ -42,14 +42,19 @@ for p in sorted(glob.glob(os.path.join(run, "*.json"))):
         D["D3"].append(m)
     # D4: reveal curves (XY_plain): word index of the content word = first word where reveal drops below 0.4
     for key, lab in (("XY_plain", "D4"), ("XY_corr", "D4c")):
-        curves = [r[f"reveal|{key}"] for r in rows]; words = rows[0][f"words|{key}"]
-        mc = np.median(np.array(curves), 0)
-        print(f"  reveal {key}: " + " ".join(f"{w}:{v:.2f}" for w, v in zip(["<none>"] + words, mc)))
-        ci = next(i for i, w in enumerate(words) if w in ("smaller", "larger", "*", "+")) + 1  # curve index after that word
-        before = mc[:ci]; after = mc[ci: ci + 2]
-        if lab == "D4" and before.min() >= 0.7 and after.min() <= 0.4:
-            D["D4"].append(m)
-        if lab == "D4c" and mc[1] <= mc[0] - 0.3:
-            D["D4c"].append(m)
+        ok_all = True
+        for rule in sorted({r["rule"] for r in rows}):
+            R = [r for r in rows if r["rule"] == rule]
+            curves = [r[f"reveal|{key}"] for r in R]; words = R[0][f"words|{key}"]
+            mc = np.median(np.array(curves), 0)
+            print(f"  reveal {rule} {key}: " + " ".join(f"{w}:{v:.2f}" for w, v in zip(["<none>"] + words, mc)))
+            ci = next(i for i, w in enumerate(words) if w in ("smaller", "larger", "*", "+")) + 1
+            if lab == "D4":
+                ok = mc[:ci].min() >= 0.7 and mc[ci: ci + 2].min() <= 0.4
+            else:
+                ok = mc[1] <= mc[0] - 0.3
+            ok_all &= bool(ok)
+        if ok_all:
+            D[lab].append(m)
 for k, v in D.items():
     print(f"{k}: {v}")

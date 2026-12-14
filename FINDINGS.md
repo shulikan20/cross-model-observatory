@@ -3939,3 +3939,8 @@ into the query positions by attention in a window of two adjacent eighths of dep
   no second sentence. ≥ 2/3 models.
 - **Caveat:** truncated prefixes are odd text. The reveal is a probe of "what would you answer if interrupted here", not
   natural reading.
+
+## 2026-12-14 07:45 UTC — Dyn-1 clarification (written while the run was in progress, before any of its results)
+
+The reveal curves differ in length between rules, so D4 and D4c are scored per rule. A model meets D4 or D4c only if
+**both** rules meet it. The rest is unchanged.
