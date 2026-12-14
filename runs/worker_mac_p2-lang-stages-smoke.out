@@ -1,0 +1,7 @@
+
+=== 2026-12-14T12:22:03+00:00 mac start: python3 -m experiments.p2_lang_stages --config configs/p2_lang_stages_smoke.yaml && python3 experiments/p2_lang_stages_score.py runs/p2-lang-stages-smoke > runs/p2-lang-stages-smoke/score.txt
+13:22:06 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6989.50it/s]
+13:22:12 [lang] qwen0.5b content 1/2 (7s)
+13:22:16 [lang] qwen0.5b content 2/2 (12s)
+13:22:16 [lang] qwen0.5b done (12s)
