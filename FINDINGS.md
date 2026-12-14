@@ -2798,3 +2798,17 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **N-a ("smaller, same direction"):** German / JSON / story rise to ≥ 0.8 of the prose-donor level once norm-matched, and their norm ratios are < 0.7.
   - **N-b ("different direction"):** they stay < 0.6 of the prose level despite matching. The stored content is then form-specific in direction for those forms.
   - Cosines reported alongside.
+
+## 2026-12-14 02:13 UTC — H-042 RESULT (M2 confirm entities, one look): confirmed on held-out (2 of 3 models), same pattern as explore
+`runs/m2-dissociation-confirm`, same code and scorer.
+- **ΔS_instr:** Qwen 6.27, SmolLM 4.32, OLMo 1.40.
+- **D1 (style moved with answer kept):**
+  - SmolLM met (0.75 ×2: ΔS 7.63, retention 0.87, German-frame 0.91, random 0.14);
+  - OLMo met (0.75 ×2: 4.08 / 0.99 / 0.94 / −0.03);
+  - Qwen not met (0.9 ×1: 5.99 < 6.27 at retention 0.84; German-frame 0.95), again a near miss.
+- **D2 (answer swapped with language kept):** met in 3 of 3 at 0.9 (E 0.65 / 0.85 / 0.73; |ΔS| 0.36 / 0.28 / 0.65).
+- **H-042 confirmed on held-out entities** by the registered rule (dissociable in 2 of 3 models; Qwen one-way). Same models; not replicated.
+- **Plain words:**
+  - Inside these small Transformers, which language the answer comes out in and what the answer is can be changed independently, over a range of strengths.
+  - At high doses the language push starts to cost the answer more than a random push of the same size does, so the separation is real but not perfect.
+  - Only output language was tested, not register or length.
