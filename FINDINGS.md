@@ -2939,3 +2939,19 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - So a separate reader is redundant on this task, for difficulty and for specific errors alike.
 - **Diagnosis:** not insufficient sensitivity; the probes find real signal. The doer's output distribution is the more complete readout of its own error. Linear probes on a single position may be weaker readers than the model's own unembedding; a nonlinear reader is untested.
 - **H-043 stays refuted** (exploratory, one task, one doer).
+
+## 2026-12-14 02:55 UTC — Expectations: M5, do masked-LM encoders line up with image-only vision on relation kinds? (exploratory)
+- **Why (Block M × G):** H-033/H-035 showed autoregressive LMs share relation kinds with image-only vision models. M5 asks whether this needs the left-to-right text objective. Phase 1 and H-033 used only causal LMs.
+- **Models:**
+  - BERT-base-cased and RoBERTa-base (masked LM, ~110–125M);
+  - a random-init BERT (floor);
+  - Pythia-160M (causal, size-matched);
+  - the 4 earlier LMs (1–3B) as the reference.
+- **State:** last token of the second object word at 50% depth, the same definition as the LM cache. Code: `experiments/m5_encoders.py`; `p2_relations.py` gains `--lms` / `--tag` (old results unchanged).
+- **Measure:** the H-033 B2 number per target LM: image-only vision (DINOv2, supervised ViT) → LM, leave-two-relations-out 2v2 on cross-type pairs, explore pairs. Floors: pixels, vit-rand, random LMs.
+- **Readings** (`experiments/m5_score.py`):
+  - **E1 (objective doesn't matter here):** MLM mean ≥ 0.75 and within 0.10 of the 1–3B causal mean.
+  - **E2 (masked LMs line up less):** MLM ≤ min(causal 1–3B, Pythia-160M) − 0.10.
+  - **E3:** MLM ≥ random-LM floor + 0.10.
+- **Expectation:** E1 and E3 met; relation kinds are coarse and sentence-level.
+- **Limit:** objective, architecture, data and size all differ, so a difference cannot be attributed to the objective alone. Pythia-160M separates size from objective only partly.

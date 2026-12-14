@@ -319,3 +319,8 @@ jobs:
     deps: [p2-coverage-xf-smoke]
     done: runs/p2-coverage-xf/B_olmo1b.json
     cmd: python3 -m experiments.p2_late_patch_xf --config configs/p2_coverage_xf.yaml
+  - id: m5-encoders
+    where: mac   # Block M x G, M5: masked-LM encoders vs vision relation kinds (FINDINGS 2026-12-14 M5 expectations)
+    deps: [p2-coverage-xf]
+    done: runs/p2-relations/score_m5_explore.json
+    cmd: python3 -m experiments.m5_encoders extract && python3 -m experiments.p2_relations analyse --v2 --split explore --lms qwen1.5b,qwen3b,smollm1.7b,olmo1b,pythia160m,enc:bert,enc:roberta,enc:rand-bert,rand:qwen1.5b --tag m5 && python3 -m experiments.m5_score explore
