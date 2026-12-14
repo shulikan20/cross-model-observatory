@@ -1,0 +1,25 @@
+name: p2-dyn-hearsay
+date: 2026-12-14
+mode: confirmatory
+seed: 0
+rules:
+- firstsecond
+- plusminus
+forms:
+- plain
+- rumour
+- claimed
+- hear
+eval_split: val
+n_train: 20
+n_items: 20
+min_gap: 1.0
+no_reveal: true
+models:
+- qwen0.5b
+- qwen1.5b
+- qwen3b
+- smollm360m
+- smollm1.7b
+- pythia410m
+- pythia1.4b

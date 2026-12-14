@@ -458,3 +458,10 @@ items:
   machine: cloud
   pct: 100
   note: 'Attention read-in in one window at 50-75% depth in 4/5 models (test items too); Qwen-3B spreads it (H-053 not confirmed). MLP stage after it in all'
+- step: C' Dynamics
+  title: 'Dyn-1: contradiction, correction and hearsay of an in-context rule (H-054, H-055)'
+  why: The brief's dynamics block had not been run
+  state: running
+  machine: cloud
+  pct: 70
+  note: 'Later statement wins in 7/7 models; internal readout agrees in 5/7 (H-054 not confirmed); hearsay-by-scale test running'

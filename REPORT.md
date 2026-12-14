@@ -41,13 +41,18 @@
    - Injected at one question, the code changes that answer and not the next question in the same text (≤ 0.03; A-persist). One written example answer carries over (0.17–0.89). For carrying a rule forward, text persists and the latent intervention doesn't.
 
    *What this is and isn't.* Transfer of *which contrast applies*, which the receiver then executes with operations it already has, including in ordinary language. It is not transfer of a new computation.
-2. **Meaning-first (Block M), first round complete:**
+2. **When a rule is contradicted, the later statement wins** (Dyn-1, first experiment of the brief's dynamics block; H-054 not confirmed as a whole).
+   - Given "a ◊ b means the larger…" and then "…means the smaller…", every model tested follows the later statement, in either order (7 of 7 models, three families plus Pythia; no model prefers the first).
+   - In five of seven models, an internal readout of "which rule" at the question agrees with the answer (r 0.65–0.87). In Pythia-1.4B and SmolLM-360M it doesn't (r ≈ 0.2), so the combined claim failed on held-out models.
+   - Explicit "Correction:" helps only Qwen. Read word by word, the switch comes mostly at the content word ("smaller", "*"), not gradually.
+   - Attributing the second rule to hearsay ("Some say that…") is discounted more by larger models within each family (post hoc; a pre-registered test with new rules and wordings is running, H-055).
+3. **Meaning-first (Block M), first round complete:**
    - Retrieved content is form-independent (H-041), and output language is separable from answer content (H-042).
    - Before retrieval, the stored fact depends on which word holds it and where. German "wohnt in Berlin" behaves like English; "wohnt in Rom" doesn't (H-045 narrowed; its "language-specific" reading failed).
    - **A separate narrator was redundant:** a probe on the doer's state or a second model reading its text never beat the doer's own answer probability, even with difficulty held fixed (H-043 refuted, one task).
    - Passing states vs words for *graded* content (H-044) could not be tested: even reading the original record, these models only know which side is ahead, not by how much.
    - Masked-LM encoders (BERT, RoBERTa) line up with image-only vision on relation kinds just like causal LMs (M5).
-3. **Four of my own errors, caught and logged:**
+4. **Four of my own errors, caught and logged:**
    - H-045's criterion ignored a paraphrase donor that already contradicted the hypothesis on explore.
    - A-cov's first reading said B's prompt contained the other rule; it doesn't.
    - A-nec's first random control was not size-matched, so "necessary" briefly rested on a control that moved the state far less than the intervention. The rerun with size-matched noise holds up, but the first claim was premature.
@@ -107,17 +112,17 @@ Can meaning be formed and organised without depending on producing sentences? A 
   - M5: masked-LM encoders.
 - **Kept conceptual:** the architecture itself, a trained narrator, a latent protocol.
 
-## Hypothesis board (41)
+## Hypothesis board (43)
 
 | status | hypotheses |
 |---|---|
 | **replicated** | H-001 Plato's Key at 1–3B · **H-019 models grow alike early in training (Pythia + OLMo)** |
 | **confirmed on held-out** | **H-051 the rule code records how the rule's wording differs, not what is computed (8/8 on test items; Qwen only)** · **H-047 the numeric larger/smaller code also decides everyday comparisons (criterion 2 of 3; order-independent only in Qwen)** · **H-046 a model's rule code from a made-up symbol also switches the plain-language operation (held-out items 2 of 3 models; held-out models NOT confirmed, 1 of 4; add/multiply works in 7 of 7)** · **H-045 (narrowed): stored facts align only across forms with the same word in the same position; the 'language-specific' reading failed** · **H-042 output language and answer content can be changed independently (2 of 3 models)** · **H-041 retrieved content is the same whatever form or language the fact came in (3 families)** · **H-035 language models use relation kinds mapped from image-only vision models (held-out pairs)** · **H-038 the late rule component crosses model families through a difference-fitted map (held-out twins)** · **H-037 the same within Qwen** · **H-036 resistance to a conflicting rule state is a threshold plus translation loss, not opposition (held-out items)** · **H-034 at shallow depth the missing word of a fact passes between families as states, as well as the receiver's own (~0.37 of text); nothing from mid depth** · **H-033 image-only vision models line up with LMs on kinds of spatial relation (0.84 vs floors 0.57–0.62; role binding null)** · **H-028 flags (conventional symbols): image-only 0.08 vs objects 0.34; CLIP 0.21** · **H-027 image-only vision models share object-class geometry with LMs (0.30–0.43 beyond pixel statistics)** · **H-029 with maps that cover arithmetic, the digested operator state crosses Qwen models (stitch 0.50; digested part 0.25)** · **H-031 measured by replacement, it also crosses families (0.11, 60% of within-Qwen; no same-family advantage)** · H-020 the digested operator state doesn't cross with bank/sibling maps (0.06), *a map-coverage artefact within Qwen (H-029); cross-family untested* · **H-024 single-token label rule states cross models (0.85)** · **H-022 text channel: content, not source** · **H-023 latent channel with bank maps: source matters (0.40 vs 0.10); a map limit** · **H-025 with same-format maps, the answer state crosses families as well as self** · H-006 portable heads within a family · H-007 states carry donor knowledge · **H-013 the deep → shallow offset is functional, not geometric** · **H-018 association first, application grows with scale** · **H-021 affect is decodable; shared geometry ≫ human affect space** |
 | **supported** | **H-048 the code direction is necessary for the in-format rule; size-matched noise does nothing** · **H-040 rule footprint predicts ordinary-map transfer (criterion met, fragile)** · H-005 text voting > pooled states · H-008 transfer > self is a depth effect · H-009 / H-010 · H-011 recall subspace = high-variance subspace · **H-012 geometry ranks layers but misses the optimum** · **H-014 translation band** · **H-015 senses separated (late)** · **H-017 rules are looked up late** |
-| **alive** | **H-049 the notation code is necessary for plain-language contrasts (held-out pairs 3/3, held-out models 2/4: not confirmed)** · H-002 |
+| **alive** | **H-054 the later of two conflicting rules wins and the internal readout follows (recency 7/7 models; readout fails in 2 held-out models)** · **H-049 the notation code is necessary for plain-language contrasts (held-out pairs 3/3, held-out models 2/4: not confirmed)** · H-002 |
 | **dropped** | **H-052 a narrow KV read-in at the rule tokens (the measure also caught spreading within the rule)** · **H-050 a shared 'swap the arguments' code across rules (one reciprocal pair only)** · H-032 relations with the first scenes: untestable, since pixels did as well as any model · H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
 | **refuted** | **H-053 the rule enters the question through attention in a two-eighth window, across models (4 of 5 models; Qwen-3B spreads it)** · **H-043 a narrator reading the doer's state predicts errors better than the doer's own confidence (0.91 vs 0.95; exploratory, one task)** · **H-039 difference maps carry rules that differ in kind (held-out 0.45 < 0.5; ordinary maps do better here)** · H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
-| **testing now** | none |
+| **testing now** | H-055 larger models discount hearsay more |
 | **proposed** | H-044 latent beats words only for graded content |
 
 Predictions that failed, all logged:
