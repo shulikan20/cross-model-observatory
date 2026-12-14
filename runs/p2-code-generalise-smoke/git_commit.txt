@@ -1,0 +1,1 @@
+2026-12-14T03:01:43 c217e403c65a7f583f9562ec454b5cfcc3556c9d argv=/home/user/cross-model-observatory/experiments/p2_code_generalise.py --config configs/p2_code_generalise_smoke.yaml

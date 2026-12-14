@@ -1,0 +1,8 @@
+03:01:43 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+03:03:42 [agen] qwen0.5b maxmin done (118s)
+03:03:43 [mem] footprint 2.1 GB (settled None, RAM 16 GB)
+03:05:09 [agen] qwen0.5b opswap done (206s)
+03:05:43 [mem] footprint 2.1 GB (settled None, RAM 16 GB)
+03:06:07 [agen] qwen0.5b pk5 done (264s)
+03:06:44 [agen] qwen0.5b sqswap done (301s)
+03:06:44 [agen] done

@@ -1,0 +1,47 @@
+{
+ "per": {
+  "qwen0.5b": {
+   "maxmin|in": {
+    "n": 1
+   },
+   "maxmin|new": {
+    "n": 0
+   },
+   "maxmin|nl": {
+    "n": 0
+   },
+   "opswap|in": {
+    "n": 2
+   },
+   "opswap|new": {
+    "n": 3
+   },
+   "opswap|nl": {
+    "n": 3
+   },
+   "pk5|in": {
+    "n": 0
+   },
+   "pk5|new": {
+    "n": 0
+   },
+   "pk5|nl": {
+    "n": 2
+   },
+   "sqswap|in": {
+    "n": 1
+   },
+   "sqswap|new": {
+    "n": 0
+   },
+   "sqswap|nl": {
+    "n": 0
+   }
+  }
+ },
+ "G": {
+  "G1": 0,
+  "G2": 0,
+  "G0": 0
+ }
+}

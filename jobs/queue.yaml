@@ -324,3 +324,8 @@ jobs:
     deps: [p2-coverage-xf]
     done: runs/p2-relations/score_m5_explore.json
     cmd: python3 -m experiments.m5_encoders extract && python3 -m experiments.p2_relations analyse --v2 --split explore --lms qwen1.5b,qwen3b,smollm1.7b,olmo1b,pythia160m,enc:bert,enc:roberta,enc:rand-bert,rand:qwen1.5b --tag m5 && python3 -m experiments.m5_score explore
+  - id: p2-code-generalise
+    where: mac   # Block A, A-gen (FINDINGS 2026-12-14 expectations)
+    deps: [m5-encoders]
+    done: runs/p2-code-generalise/olmo1b.json
+    cmd: python3 -m experiments.p2_code_generalise --config configs/p2_code_generalise.yaml && python3 -m experiments.p2_code_generalise_score

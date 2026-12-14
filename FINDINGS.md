@@ -2990,3 +2990,22 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - The late state is a rule-identity code that B's later layers turn into a computation they can already do.
   - Across families, A's mapped state delivers that code, without measurable item-specific content.
   - In the brief's terms this is **rule transfer through a compact code**, not fact transfer. It does not show computational transfer: the computations (add, max, swap) are ones B already has.
+
+## 2026-12-14 03:07 UTC — Expectations: A-gen, does the late rule-identity code work outside its own notation? (exploratory)
+- **Why:** A-cov showed that a fixed per-rule vector, B's mean late difference over train twins, switches B's rule on new items. The brief separates rule transfer from computational transfer. Here I ask how abstract that code is: is it bound to the "In Zeta arithmetic, a ¶ b means …" notation, or does it act on the same contrast stated differently?
+- **Run:** `experiments/p2_code_generalise.py`, `configs/p2_code_generalise.yaml`. Within each model (Qwen-1.5B, SmolLM-1.7B, OLMo-1B; no cross-model map).
+  - Codes for maxmin, opswap, pk5, sqswap at f 0.5 and 0.75.
+  - The code is added (α 1, 2, 4) to the final positions of the *flipped* target, aligned from the end. Read E as before.
+- **Targets:**
+  - in: the same-format val twins (protocol control);
+  - **new:** a new symbol and wording ("In Kappa notation, x ◊ y stands for …. Then 7 ◊ 3 =");
+  - **nl:** plain language ("Which number is larger, 7 or 3? The answer is"; "7 plus 3 equals" vs "7 times 3 equals"; …).
+- **Controls:** another rule's code, norm-matched; a random direction with the code's per-position norms.
+- **Readings** (`experiments/p2_code_generalise_score.py`; medians, cells with ≥ 5 followed items, best of f ∈ {0.5, 0.75} × α ∈ {1, 2} chosen by margin over controls):
+  - **G0 (protocol):** in E ≥ 0.7 for ≥ 3 of 4 rules.
+  - **G1 (new notation):** E ≥ 0.5 and ≥ max(other, rand) + 0.2 for ≥ 2 rules, in ≥ 2 of 3 models.
+  - **G2 (plain language):** the same with E ≥ 0.3.
+  - α 4 is reported only.
+  - **Kill for "abstract code":** G1 not met. The code is then notation-bound.
+- **Expectation:** G0 and G1 met, G2 not met.
+- **Smoke** (Qwen-0.5B, 3 items; pipeline check only): runs. Few new/nl items pass the follow filter at 0.5B.
