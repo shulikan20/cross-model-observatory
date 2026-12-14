@@ -3370,3 +3370,7 @@ maxmin, plain-language targets, f 0.75, α 2, median E by order; held-out (explo
 - **Links:**
   - C3's "does B keep using A's information once the channel is removed?": for latent rule codes, no, not even within the same context.
   - Phase 1's "text beats latent" now has a persistence side as well.
+
+## 2026-12-14 05:01 UTC — A-persist at f 0.5 (exploratory check of the depth explanation)
+- Same design with codes taken and injected at f 0.5, α 2 and 4. α 4 is added because f 0.5 codes were weak locally in A-gen.
+- **Reading:** if text-context patch_q2 reaches ≥ 0.5 (a working local effect) and patch_q1 still ≤ 0.05, depth is not what makes the code local. If patch_q2 stays weak, the check is uninformative (no local effect to carry).

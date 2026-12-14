@@ -12,7 +12,7 @@ for p in sorted(glob.glob(f"{run}/*.json")):
         if len(U) < 5:
             print(m, r, "n", len(U), "(too few)"); continue
         md = lambda k: float(np.median([x[k] for x in U]))
-        al = "2"
+        al = sys.argv[2] if len(sys.argv) > 2 else "2"
         t = dict(none=md("text|none"), q1=md(f"text|patch_q1|{al}"), q2=md(f"text|patch_q2|{al}"), rq1=md(f"text|rand_q1|{al}"))
         c = dict(none=md("code|none"), q1=md(f"code|patch_q1|{al}"), q2=md(f"code|patch_q2|{al}"), rq1=md(f"code|rand_q1|{al}"))
         n0 += t["q2"] >= 0.5; n1 += t["q1"] >= 0.2 and t["q1"] >= t["rq1"] + 0.2
