@@ -1,0 +1,7 @@
+{
+ "worker": "mac",
+ "host": "Nazars-MacBook-Pro.local",
+ "started": "2026-12-14T17:00:23+00:00",
+ "heartbeat": "2026-12-14T17:00:23+00:00",
+ "cmd": "python3 -m experiments.p2_select_compute2 --config configs/p2_select_compute2_smoke.yaml && python3 experiments/p2_select_compute2_score.py runs/p2-select-compute2-smoke > runs/p2-select-compute2-smoke/score.txt"
+}
