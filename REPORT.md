@@ -357,23 +357,37 @@ Predictions that failed, all logged:
 - The rule code tracks how the rule's *wording* changed, not what it computes. Two rules that compute the same thing but were reworded differently share less than two rules that compute different things but were reworded the same way (H-051).
 - One narrow window of attention, at about the same relative depth in three families, carries a rule into the question (4 of 5 models); everything before and after it can be swapped with no effect.
 
-## Next phase: shared vs system-specific organisation (your 14 Dec message; D-039)
-- Phase 2 continues unchanged. Separately, I started a literature investigation: **`docs/literature_next_phase.md`**.
-  - It verifies the 11 sources you listed, plus about 25 more, including work that challenges the convergence picture.
-  - For each connection it gives: what the work shows, the method to borrow, how it links to our results, a candidate experiment, and the controls.
-- **Two corrections from checking sources:**
-  - Plato's Key is a lab blog post, not a peer-reviewed paper.
-  - Recent critiques (Koepke et al.; Herbst et al.) show the similarity measures behind some of our vision–language claims (H-027, H-033) are inflated by small paired datasets. Those claims should be recalibrated before building on them.
-- **Updated picture and ranked trajectory, now that all Phase 2 results are in: `docs/next_phase_picture.md`.** In one sentence: at this scale, models converge on *what* is computed and passed along far more than on *how*, meaning which components, which bands, and how redundantly. SC-2 (SmolLM's swapped components) and SC-3 (redundant selection) are the clearest cases.
-- **Proposed order:**
-  1. recalibrate the vision–language similarity claims;
-  2. split representations into shared and model-specific parts, with a reliability test;
-  3. a causal-profile atlas across 7 models (do *how*-profiles follow geometry?);
-  4. a factorial test of what the rule code encodes;
-  5. where receivers read (reconciling COM-1 with work showing latent channels beating text);
-  6. geometry vs function over training across independent seeds;
-  7. reorganisation through interaction, after a design review.
-- Scaling to larger models is deliberately not first.
+## Next phase: shared vs system-specific organisation (D-039; adjusted by your second message, D-041)
+- Literature: **`docs/literature_next_phase.md`**. Gröger et al. (ICML 2026) and Sun et al. (EMNLP 2025) were added and verified.
+- Picture and plan: **`docs/next_phase_picture.md`**, revised for D-041.
+
+**The headline is provisional.** In the cells we could test, related functions sit in different component/depth arrangements. This is *not* established as a general "what converges more than how" principle. The exact counts:
+- SC-2: 5/8 eligible cells by the pre-registered text (6/8 by the scorer, a discrepancy that is flagged), from 2 of 3 eligible families. Ineligible: Pythia-1.4B, SmolLM-360M, Qwen-0.5B maxmin, OLMo maxmin.
+- SC-3: Qwen only, 3 eligible cells, after two post-look design amendments.
+- All results come from 2 rules at ≤ 3B parameters.
+- We have not yet shown that the high-level function is equivalent across the models compared.
+
+**Revised order:**
+1. geometry recalibration (**done for H-027/H-028/H-056; H-033 running**);
+2. rule-content factorial (what the H-057/H-060 code tracks: function, procedure, interpretation, wording or output space; Todd et al. as reference);
+3. competence-controlled necessity + sufficiency comparison of *matched* functions;
+4. shared/specific decomposition as a pilot (reliability and held-out relevance of residuals);
+5. COM-1 revisited against Ramesh & Li (last-token / receiver-relevant positions, replace vs add, same- vs cross-family);
+6. optional error probing (encoded / externally decodable / self-monitoring; Sun et al.);
+7. seeds over training;
+8. reorganisation.
+
+The reorganisation criteria now separate three kinds of novelty: functional, representational and causal. Out-of-span is sufficient, not necessary. Persistence through weights is kept apart from external memory and retained state.
+
+**Not now:** large-scale training, crosscoder/USAE, 7–8B scaling.
+
+**GC-1 result (audit, 14 Dec).** The vision–language claims we hold survive permutation null-calibration (Gröger et al.):
+- **H-027 (objects):** survives on rank similarity, partial similarity, CKA, nearest-neighbour overlap and a many-images-to-one-word measure. Holm-corrected, 10/10 cells on both splits.
+- **H-028 (flags):** survives. Flag–name agreement is small (calibrated 0.08 vs 0.38 for objects); CLIP recovers more (0.17–0.20).
+- **H-056:** the refutation stands.
+- Raw CKA was the inflated metric: chance pairings already score about 0.6 with 40 items. Calibrated, it is still significant.
+- Vision–language agreement is about half the agreement between two LMs, or between two vision models, on the same items.
+- This is an audit of already-seen test data, not a new confirmation. Small concept sets and model scale remain untested.
 
 ## What I'd explore next (Phase 2 list; see the section above for the next phase)
 1. **Scale and the read-in.** Qwen 0.5B and 1.5B read the rule in through one narrow window; Qwen 3B spreads it out. Is that a scale trend? This needs more sizes in one family (Pythia needs its own hook names; SmolLM-360M follows too few rules).
