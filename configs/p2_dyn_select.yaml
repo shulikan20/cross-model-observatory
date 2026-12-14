@@ -1,0 +1,8 @@
+name: p2-dyn-select
+date: 2026-12-14
+mode: exploratory        # Dyn-3: FINDINGS 2026-12-14 expectations (H-058)
+seed: 0
+pairs: [[maxmin, opswap], [opswap, maxmin]]   # [S stated last, T queried]
+n_train: 20
+n_items: 16
+models: [qwen1.5b, smollm1.7b, olmo1b]

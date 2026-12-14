@@ -4328,3 +4328,34 @@ Run: `runs/p2-dyn-capture/`; scores in `score.txt`.
 - **Method lesson:** full-answer candidate shares catch failures that two-answer margins hide (the OLMo opswap case).
   Earlier opswap results that used margins only (Dyn-1, A-block E values) measured the relative preference between
   two answers, not whether the model follows the rule. They stay valid as relative measures.
+
+## 2026-12-14 09:46 UTC — Expectations: Dyn-3, is a captured rule still represented and statable? (exploratory; H-058; D-036 items 2 and 4)
+
+- **Question:** in Dyn-2, a question about T is answered with the adjacent rule S. Two explanations:
+  - **(i) represented but not selected:** T's rule is still present at the question, and the model can state it.
+    Selection is a separate step that failed.
+  - **(ii) not represented:** S has displaced T at the question.
+- **Design** (`experiments/p2_dyn_select.py`, `configs/p2_dyn_select.yaml`):
+  - Contexts "T rule (clean | flipped wording) + S rule (X)".
+  - **Observer:** per-layer diff-of-means direction for T clean vs flipped, from train (x, y), with accuracy on 16 val
+    (x, y) × 2.
+    - "Tonly → apply" = the direction learned when T is the only rule (T selected), read on the captured question.
+    - Floor "Tonly → floorq" = the same direction read on a question about S, where T's text is present but irrelevant.
+  - **Report:** after the same context, " In other words, a T b means" → share of the four full wordings (T clean, T
+    flipped, S X, S Y). "Own wording" = the variant actually given.
+- **Eligible cells** (capture V1 met in Dyn-2 v2): Qwen-1.5B and SmolLM-1.7B with S = maxmin; SmolLM-1.7B and OLMo-1B
+  with S = opswap.
+- Scorer: `experiments/p2_dyn_select_score.py`.
+
+**Expectations:**
+- **R1 (report survives capture):** own-wording share ≥ 0.6.
+- **O1 (the selected-T code is present beyond text presence):** in layers ≥ 50% depth, max over layers of
+  (Tonly → apply) − (Tonly → floorq) ≥ 0.15.
+- **H-058 (proposed):** "When a question is captured by an adjacent rule, the queried rule is still represented and
+  statable; what fails is selection." Supported if R1 and O1 both hold in ≥ 3 of the 4 eligible cells.
+- **Alternative (ii):** O1 fails in most cells.
+- **Leans:**
+  - R1 about 70%: restating a rule is copying.
+  - O1 about 40%: v1's coordinate survived, but that measure had no text-presence floor.
+- **Caveat:** R1 is a copy task, so a "met" R1 shows the information is retrievable when asked, not that the model
+  monitors its own error. Self-monitoring proper (noticing the conflict) is not tested here.

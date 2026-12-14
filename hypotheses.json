@@ -683,6 +683,18 @@
    "findings_ref": "",
    "created": "2026-12-14T09:29:25",
    "updated": "2026-12-14T09:29:25"
+  },
+  {
+   "id": "H-058",
+   "statement": "When a question about one rule's symbol is answered with an adjacent other rule (capture), the queried rule is still represented at the question and can be stated; what fails is selection (binding symbol to rule).",
+   "mode": "exploratory",
+   "prediction": "report own-wording share >= 0.6 AND Tonly-direction decoding on the captured question exceeds the text-presence floor by >= 0.15 (layers >= 50%), in >= 3 of 4 eligible model x rule cells",
+   "kill_criterion": "the Tonly-direction gap < 0.15 in most eligible cells (rule displaced, not unselected)",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T09:46:28",
+   "updated": "2026-12-14T09:46:28"
   }
  ],
  "hypothesis_runs": [
@@ -1776,6 +1788,12 @@
    "proposed",
    "created",
    "2026-12-14T09:29:25"
+  ],
+  [
+   "H-058",
+   "proposed",
+   "created",
+   "2026-12-14T09:46:28"
   ]
  ]
 }
