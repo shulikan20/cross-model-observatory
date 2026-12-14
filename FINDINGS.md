@@ -5170,3 +5170,32 @@ Run `runs/p2-vision-roles` (Mac worker), `score_explore.json`. Unseen-object sce
 - **Kill:** image-only ≤ max floor + 0.03, averaged over the LMs. The role is present in vision (VR-1a), but the
   mapped vector does not reach what the LM uses.
 - **Lean:** 35%. The LM must link a vector at one token to an "on top" question that comes later.
+
+## 2026-12-14 13:46 UTC — Expectations: SC-1, do the bands that repair capture carry the rule or the result? (investigative; H-064; D-036 item 4)
+
+- **Design** (`experiments/p2_select_compute.py`, `configs/p2_select_compute.yaml`, val split, 16 items):
+  - As Dyn-4b (S = maxmin captures, T = opswap queried, library symbols), but the T-only donor has **different
+    operands** (x', y'), chosen so that all six candidate answers differ.
+  - Attention or MLP outputs are patched per eighth of depth, either at the question's positions (q) or only after the
+    operands (post: "=" and the answer-prefix positions).
+  - Settings:
+    - cap: the captured context;
+    - plain: T only, the reference for where the result travels.
+  - Readout over six full answers:
+    - R = share of the recipient's own T answers (rule restored, own numbers);
+    - D = share of the donor's T answers (result moved).
+- **Smoke (seen):** Qwen-0.5B, 1 item.
+  - attn b4 gives R 0.35 / D 0.00; attn b5 and MLP b6 move D.
+  - In the plain setting, MLP output at q positions in b0 moves D: the operand tokens themselves.
+  - **So P2 uses post positions; this was decided after the smoke.**
+- **Gate:** cap R ≤ 0.3 and plain R ≥ 0.6.
+- **P1 (selection):** the best attention band at q positions raises R by ≥ 0.3 over the captured baseline with D ≤ 0.15.
+  The band restores *which rule* and keeps the recipient's numbers.
+- **P2 (a result band exists in the captured context):** some MLP band at post positions gives D ≥ 0.3.
+- **P3 (order):** in the plain reference, the first band whose post-position patch moves the donor's result
+  (D ≥ 0.5, attention or MLP) is deeper than P1's selection band.
+- **H-064:** "selecting the rule and computing the result are carried by different bands, selection first." Supported
+  if P1 and P3 hold in ≥ 2 of the 3 Qwen models (0.5B, 1.5B, 3B) that pass the gate.
+- **Kill:** P1 fails (the selection band also moves D > 0.15, or never restores) in ≥ 2 eligible models.
+- **Lean:** 60%.
+- **Machine:** the cloud, one model per invocation (D-037), waited on.

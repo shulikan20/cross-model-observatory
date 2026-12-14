@@ -757,6 +757,18 @@
    "updated": "2026-12-14T12:26:48"
   },
   {
+   "id": "H-064",
+   "statement": "Selecting which in-context rule applies and computing its result are carried by different bands, selection first: the selection band restores the rule with the recipient's own operands, later bands carry the operand-specific result.",
+   "mode": "investigative",
+   "prediction": "P1: best attention band (question positions) raises own-operand T share >= 0.3 with donor-result share <= 0.15; P3: first post-operand band moving the donor's result (>= 0.5) is deeper; in >= 2 of 3 eligible Qwen models",
+   "kill_criterion": "P1 fails in >= 2 eligible models",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T13:46:29",
+   "updated": "2026-12-14T13:46:29"
+  },
+  {
    "id": "H-065",
    "statement": "The last retrieval step writes the value as worded in the recipient's own facts (language-specific copy); a foreign-output-language donor escapes being overwritten by it.",
    "mode": "investigative",
@@ -2008,6 +2020,12 @@
    "proposed",
    "created",
    "2026-12-14T13:35:45"
+  ],
+  [
+   "H-064",
+   "proposed",
+   "created",
+   "2026-12-14T13:46:29"
   ]
  ]
 }
