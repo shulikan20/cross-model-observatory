@@ -2955,3 +2955,57 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **E3:** MLM ≥ random-LM floor + 0.10.
 - **Expectation:** E1 and E3 met; relation kinds are coarse and sentence-level.
 - **Limit:** objective, architecture, data and size all differ, so a difference cannot be attributed to the objective alone. Pythia-160M separates size from objective only partly.
+
+## 2026-12-14 02:59 UTC — A-cov result: with the rule's type in the fit, every rule crosses families, but B's own fixed rule vector does as well
+`runs/p2-coverage-xf` (Mac), `python3 -m experiments.p2_coverage_score`. Val twins; Qwen-1.5B / SmolLM-1.7B / OLMo-1B, all 6 ordered pairs; f 0.75. Medians of E.
+
+| rule | n | own | diff_out ×2 | diff_in ×1 | diff_in ×2 | mean_in ×1 | mean_in ×2 | other_in ×2 | rand ×2 |
+|---|---|---|---|---|---|---|---|---|---|
+| maxmin | 27 | 0.98 | 0.11 | 0.98 | 1.22 | 0.98 | 1.25 | 0.30 | −0.04 |
+| sqswap | 25 | 0.99 | 0.60 | 0.93 | 1.31 | 1.05 | 1.35 | 0.05 | 0.04 |
+| tens | 50 | 0.98 | 0.15 | 0.72 | 1.62 | 0.73 | 1.56 | 0.65 | 0.03 |
+| opswap | 84 | 1.00 | 0.56 | 0.97 | 1.05 | 0.93 | 1.00 | 0.13 | 0.15 |
+| ordswap | 21 | 0.87 | 0.53 | 0.79 | 1.21 | 0.70 | 1.01 | 0.32 | 0.05 |
+| pk5 | 33 | 0.97 | 1.23 | 1.00 | 1.14 | 0.95 | 1.04 | 0.05 | 0.07 |
+
+- **Readings:**
+  - **C1 not met** (1 of 3). diff_in ≥ 0.5 and far above diff_out for maxmin, sqswap and tens alike. Only sqswap passes the specificity part: other_in is 0.30 for maxmin and 0.65 for tens.
+  - **Kill not met:** the rules *are* mappable once the map has seen their type.
+  - **C2 met only for ordswap and pk5, and only at ×2.** Elsewhere B's own mean rule vector, with no input from A, matches A's mapped state. For tens, per-twin E of diff_in and mean_in correlate 0.95.
+- **Result (investigative, val):**
+  - At late depth the rule-dependent query state behaves like a **per-rule selector**: nearly the same vector for every item of a rule.
+  - Across families, A's state, mapped with a map that has seen the rule type, delivers that selector. A's item-specific content adds nothing measurable.
+  - Since B's flipped prompt still contains the other rule's text, B computes the answer itself. The patch chooses *which* rule B applies.
+  - This reframes H-037/H-038: they show transfer of rule *identity* across families, not of a computed result.
+  - Specificity is imperfect: the in-type map partly turns any rule difference into the tested rule's direction (other_in up to 0.65).
+- **Observation (post hoc):** the tens rule (10a+b vs 10b+a) is switched by sqswap's difference (a·a+b vs a+b·b) at 0.69 (n 38), but not the reverse (−0.02). Both swap the roles of a and b. A shared "swap a and b" component is possible; Hypothesis only.
+- **Cross-family vs within Qwen:** without type coverage (diff_out), sqswap crosses at 0.60 and opswap at 0.56 here, vs 0.10 / 0.41 within Qwen in H-040 (different splits and pairs; not directly comparable).
+- **Diagnosis for "not carried" in H-040:** map coverage, as C1's first part suggested. The thing being carried is a rule selector.
+
+## 2026-12-14 03:00 UTC — Correction to the A-cov entry above
+- One sentence in that entry is wrong: "B's flipped prompt still contains the other rule's text … the patch chooses *which* rule B applies".
+- **The flipped prompt contains only the flipped rule's text** (`pair_items`: twins differ in the rule text, and each prompt carries one).
+- **So the correct reading:**
+  - A fixed per-rule vector at the query positions makes B compute a rule its prompt does not state, on new items (e.g. a + 5 when told a − 5; the larger number when told the smaller).
+  - The late state is a rule-identity code that B's later layers turn into a computation they can already do.
+  - Across families, A's mapped state delivers that code, without measurable item-specific content.
+  - In the brief's terms this is **rule transfer through a compact code**, not fact transfer. It does not show computational transfer: the computations (add, max, swap) are ones B already has.
+
+## 2026-12-14 03:07 UTC — Expectations: A-gen, does the late rule-identity code work outside its own notation? (exploratory)
+- **Why:** A-cov showed that a fixed per-rule vector, B's mean late difference over train twins, switches B's rule on new items. The brief separates rule transfer from computational transfer. Here I ask how abstract that code is: is it bound to the "In Zeta arithmetic, a ¶ b means …" notation, or does it act on the same contrast stated differently?
+- **Run:** `experiments/p2_code_generalise.py`, `configs/p2_code_generalise.yaml`. Within each model (Qwen-1.5B, SmolLM-1.7B, OLMo-1B; no cross-model map).
+  - Codes for maxmin, opswap, pk5, sqswap at f 0.5 and 0.75.
+  - The code is added (α 1, 2, 4) to the final positions of the *flipped* target, aligned from the end. Read E as before.
+- **Targets:**
+  - in: the same-format val twins (protocol control);
+  - **new:** a new symbol and wording ("In Kappa notation, x ◊ y stands for …. Then 7 ◊ 3 =");
+  - **nl:** plain language ("Which number is larger, 7 or 3? The answer is"; "7 plus 3 equals" vs "7 times 3 equals"; …).
+- **Controls:** another rule's code, norm-matched; a random direction with the code's per-position norms.
+- **Readings** (`experiments/p2_code_generalise_score.py`; medians, cells with ≥ 5 followed items, best of f ∈ {0.5, 0.75} × α ∈ {1, 2} chosen by margin over controls):
+  - **G0 (protocol):** in E ≥ 0.7 for ≥ 3 of 4 rules.
+  - **G1 (new notation):** E ≥ 0.5 and ≥ max(other, rand) + 0.2 for ≥ 2 rules, in ≥ 2 of 3 models.
+  - **G2 (plain language):** the same with E ≥ 0.3.
+  - α 4 is reported only.
+  - **Kill for "abstract code":** G1 not met. The code is then notation-bound.
+- **Expectation:** G0 and G1 met, G2 not met.
+- **Smoke** (Qwen-0.5B, 3 items; pipeline check only): runs. Few new/nl items pass the follow filter at 0.5B.

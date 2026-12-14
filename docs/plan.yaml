@@ -34,7 +34,7 @@
   question: Is the 'deep donor to shallow recipient' offset general across tasks and pairs?
   could_show: Where functional correspondence lives, beyond geometric similarity
   level: functional
-  status: late depth resolved within and across families (H-037, H-038)
+  status: late depth resolved; what crosses is a rule-identity code (A-cov)
   result: 'Mid depth: general maps work through the rule tokens. Late depth: only a map trained on rule
     differences carries the small rule part (0.84 within Qwen, 0.86 across families, held-out; random
     0.13). At 50% depth both maps work equally (0.97 vs 0.98). H-040: a map carries only the contrast
