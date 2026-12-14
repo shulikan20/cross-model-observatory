@@ -1,0 +1,1 @@
+2026-12-14T13:15:00 76a5dc720d81b2d2ff365dea21f878574db0bfad-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_dyn_distance.py

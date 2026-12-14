@@ -81,3 +81,7 @@
 2026-12-14T11:42:24+00:00 mac: running p2-selfmon
 2026-12-14T11:52:51+00:00 mac: p2-selfmon -> done
 2026-12-14T12:02:53+00:00 mac: running p2-selfmon2
+2026-12-14T12:09:56+00:00 mac: p2-selfmon2 -> done
+2026-12-14T12:14:57+00:00 mac: running p2-dyn-distance
+2026-12-14T12:22:01+00:00 mac: p2-dyn-distance -> done
+2026-12-14T12:22:01+00:00 mac: running p2-lang-stages-smoke

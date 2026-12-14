@@ -1,0 +1,30 @@
+olmo1b      firstsecond/plusminus  T-only T share 0.62 | capture Tonly 0.38 ST_0 0.44 TS_0 0.52 TS_1 0.32 TS_2 0.26
+olmo1b      maxmin/opswap          T-only T share 0.05 | capture Tonly 0.95 ST_0 0.95 TS_0 0.99 TS_1 0.97 TS_2 0.97  [not eligible]
+olmo1b      opswap/maxmin          T-only T share 0.99 | capture Tonly 0.01 ST_0 0.10 TS_0 0.24 TS_1 0.21 TS_2 0.20  [capture cell]
+olmo1b      plusminus/firstsecond  T-only T share 0.86 | capture Tonly 0.14 ST_0 0.18 TS_0 0.23 TS_1 0.20 TS_2 0.23
+pythia1.4b  firstsecond/plusminus  T-only T share 0.20 | capture Tonly 0.80 ST_0 0.75 TS_0 0.79 TS_1 0.58 TS_2 0.51  [not eligible]
+pythia1.4b  maxmin/opswap          T-only T share 0.08 | capture Tonly 0.92 ST_0 0.92 TS_0 0.95 TS_1 0.85 TS_2 0.88  [not eligible]
+pythia1.4b  opswap/maxmin          T-only T share 0.98 | capture Tonly 0.02 ST_0 0.03 TS_0 0.02 TS_1 0.06 TS_2 0.04
+pythia1.4b  plusminus/firstsecond  T-only T share 0.89 | capture Tonly 0.11 ST_0 0.13 TS_0 0.15 TS_1 0.18 TS_2 0.28
+qwen0.5b    firstsecond/plusminus  T-only T share 0.66 | capture Tonly 0.34 ST_0 0.43 TS_0 0.50 TS_1 0.44 TS_2 0.29
+qwen0.5b    maxmin/opswap          T-only T share 0.59 | capture Tonly 0.41 ST_0 0.32 TS_0 0.96 TS_1 0.94 TS_2 0.92  [not eligible]
+qwen0.5b    opswap/maxmin          T-only T share 0.95 | capture Tonly 0.05 ST_0 0.20 TS_0 0.19 TS_1 0.05 TS_2 0.09
+qwen0.5b    plusminus/firstsecond  T-only T share 0.85 | capture Tonly 0.15 ST_0 0.26 TS_0 0.37 TS_1 0.07 TS_2 0.24  [capture cell]
+qwen1.5b    firstsecond/plusminus  T-only T share 0.53 | capture Tonly 0.47 ST_0 0.50 TS_0 0.53 TS_1 0.57 TS_2 0.59  [not eligible]
+qwen1.5b    maxmin/opswap          T-only T share 0.77 | capture Tonly 0.23 ST_0 0.35 TS_0 0.92 TS_1 0.30 TS_2 0.38  [capture cell]
+qwen1.5b    opswap/maxmin          T-only T share 1.00 | capture Tonly 0.00 ST_0 0.00 TS_0 0.01 TS_1 0.07 TS_2 0.05
+qwen1.5b    plusminus/firstsecond  T-only T share 0.99 | capture Tonly 0.01 ST_0 0.03 TS_0 0.19 TS_1 0.07 TS_2 0.14
+qwen3b      firstsecond/plusminus  T-only T share 0.80 | capture Tonly 0.20 ST_0 0.35 TS_0 0.37 TS_1 0.15 TS_2 0.09
+qwen3b      maxmin/opswap          T-only T share 0.52 | capture Tonly 0.48 ST_0 0.46 TS_0 0.24 TS_1 0.49 TS_2 0.28  [not eligible]
+qwen3b      opswap/maxmin          T-only T share 1.00 | capture Tonly 0.00 ST_0 0.00 TS_0 0.00 TS_1 0.00 TS_2 0.00
+qwen3b      plusminus/firstsecond  T-only T share 1.00 | capture Tonly 0.00 ST_0 0.00 TS_0 0.00 TS_1 0.00 TS_2 0.00
+smollm1.7b  firstsecond/plusminus  T-only T share 0.72 | capture Tonly 0.28 ST_0 0.38 TS_0 0.42 TS_1 0.33 TS_2 0.35
+smollm1.7b  maxmin/opswap          T-only T share 0.48 | capture Tonly 0.52 ST_0 0.40 TS_0 0.82 TS_1 0.67 TS_2 0.51  [not eligible]
+smollm1.7b  opswap/maxmin          T-only T share 0.96 | capture Tonly 0.04 ST_0 0.01 TS_0 0.44 TS_1 0.78 TS_2 0.70  [capture cell]
+smollm1.7b  plusminus/firstsecond  T-only T share 0.90 | capture Tonly 0.10 ST_0 0.03 TS_0 0.15 TS_1 0.48 TS_2 0.33
+smollm360m  firstsecond/plusminus  T-only T share 0.83 | capture Tonly 0.17 ST_0 0.39 TS_0 0.39 TS_1 0.25 TS_2 0.26  [capture cell]
+smollm360m  maxmin/opswap          T-only T share 0.04 | capture Tonly 0.96 ST_0 0.92 TS_0 0.98 TS_1 0.90 TS_2 0.93  [not eligible]
+smollm360m  opswap/maxmin          T-only T share 0.93 | capture Tonly 0.07 ST_0 0.05 TS_0 0.14 TS_1 0.18 TS_2 0.19
+smollm360m  plusminus/firstsecond  T-only T share 0.65 | capture Tonly 0.35 ST_0 0.43 TS_0 0.57 TS_1 0.37 TS_2 0.40  [capture cell]
+capture cells 6 in 5 models; C1 (T adjacent removes capture) 3/6; C2 (distance lowers capture) 2/6
+H-061: killed (capture persists with T adjacent)
