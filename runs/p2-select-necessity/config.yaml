@@ -1,0 +1,25 @@
+name: p2-select-necessity
+date: 2026-12-14
+mode: investigative
+seed: 0
+rules:
+- opswap
+- maxmin
+others:
+- ordswap
+- pk5
+- off10
+- sqswap
+- tens
+- abab
+- firstsecond
+- plusminus
+- opswap
+- maxmin
+K: 6
+eval_split: val
+n_items: 8
+n_bands: 8
+models:
+- qwen0.5b
+- qwen1.5b
