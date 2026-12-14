@@ -5096,3 +5096,35 @@ Run `runs/p2-lang-stages` (Mac), scorer `experiments/p2_lang_stages_score.py`, 2
 - **Lean:** 45%.
 - Scorer: `experiments/p2_lang_stages2_score.py`. Runs on the cloud after COM-1's Qwen part, or on the Mac,
   whichever is free first.
+
+## 2026-12-14 13:33 UTC — VR-1a result (explore split): image-only encoders bind "top / bottom" to the object, far beyond absolute height (P1 met)
+
+Run `runs/p2-vision-roles` (Mac worker), `score_explore.json`. Unseen-object scenes: 640 scenes, 1,280 object rows.
+
+**AUROC for "this object is the top one":**
+
+| source | raw | height-binned | gap scenes | contact scenes |
+|---|---|---|---|---|
+| DINOv2-small | 0.99 | 0.98 | **0.95** | 0.99 |
+| supervised ViT | 0.98 | 0.96 | **0.92** | 0.98 |
+| CLIP (saw text; separate) | 0.97 | 0.93 | 0.94 | 0.96 |
+| random ViT (floor) | 0.79 | 0.54 | 0.50 | 0.57 |
+| box coordinates (floor) | 0.89 | 0.54 | 0.68 | 0.49 |
+
+- **P1 met for both image-only encoders:** gap-scene height-binned AUROC 0.95 / 0.92, against ≥ 0.75 and ≥ max
+  floor + 0.15 = 0.83.
+- **Result:**
+  - Within a band of fixed absolute height, an object's own patch features say whether its partner is above or below
+    it.
+  - Random weights with the same position embeddings do not (0.50), so this is learned, not positional.
+  - Gap scenes have no partner pixels inside the object's patches (the gap is ≥ 10 px; patches extend at most about
+    8 px beyond the box), so this is information moved between objects, not local overlap.
+- **The coords floor is 0.68 in gap scenes:** absolute position still leaks within a bin. The encoders exceed it by
+  +0.24 to +0.27.
+- **Reconciling with G3b / G4 (antonyms at chance):** the role information exists in the vision features at the
+  objects. The earlier tests mean-pooled over all patches, where "x above y" and "y above x" differ only by which
+  object's patches carry which role, and pooling mixes them. Earlier nulls on role binding were a measurement that
+  could not see it, not evidence that the role is absent.
+- **Confirm split:** an ad-hoc run on the Mac was declined, so the features will be recomputed on the cloud and
+  scored once on 'confirm'. This also gives a cross-machine check of explore.
+- **Next:** VR-1b, whether an LM can *use* role-bound object vectors (pre-registration to follow).
