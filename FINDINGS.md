@@ -2874,3 +2874,22 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **Kill (for "a state reader adds error knowledge"):** R1 and R2 both not met.
 - **Expectation:** none of R1–R3 is met. The doer's own probability already carries its error signal.
 - **Caveat:** the difficulty proxy is itself a learned probe; residual difficulty may remain within quintiles.
+
+## 2026-12-14 02:43 UTC — Expectations: A-cov, is the late cross-family failure for some rules a map-coverage problem? (investigative, val twins)
+- **Why:** in H-040, maxmin, sqswap and tens were carried by neither map (≤ 0.16 ordinary, ≤ 0.12 difference map). The models follow those rules well (own ≥ 0.97). Every difference map so far held the tested rule out of its fit.
+  - If the rule is carried once the map has seen its *type*, the failure was coverage.
+  - If not, the late rule difference is not linearly mappable between models, or not where we patch.
+- **Run:** `experiments/p2_late_patch_xf.py` with the new `in_type` option, `configs/p2_coverage_xf.yaml`.
+  - Cross-family: Qwen-1.5B, SmolLM-1.7B, OLMo-1B; f 0.75; query positions; val twins.
+  - Rules tested: maxmin, sqswap, tens, opswap, ordswap, pk5 (positive control).
+- **Conditions (E = fraction of a full switch):**
+  - diff_out: map fit without this rule (as before);
+  - **diff_in:** map fit on train twins of all rules, *including this rule's* (different items from the val twins);
+  - **mean_in:** B's own mean train difference for this rule, with no A input at all. This is the "fixed rule vector" control: if it does as well, A contributes no item-specific information;
+  - other_in: diff_in map applied to a different rule's A difference (specificity);
+  - rand: norm-matched random.
+- **Readings** (`experiments/p2_coverage_score.py`, medians over A ≠ B and twins):
+  - **C1 (coverage explains it):** for ≥ 2 of maxmin / sqswap / tens, diff_in ×2 ≥ 0.5, ≥ diff_out ×2 + 0.25, and other_in ×2 ≤ 0.25.
+  - **C2 (A adds item information):** for a rule, diff_in ×2 ≥ max(mean_in ×1, ×2) + 0.10.
+  - **Kill (not mappable even in-type):** diff_in ×2 ≤ 0.3 for all three.
+- **Expectation:** C1 met. But C2 is mostly not met: a fixed rule vector in B does about as well. That would mean the "transfer" is rule identity, not A's processed state.

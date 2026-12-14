@@ -309,3 +309,13 @@ jobs:
     deps: [m3-narrator-v2]
     done: runs/m3b-narrator/result.json
     cmd: python3 -m experiments.m3_narrator --config configs/m3b_narrator.yaml
+  - id: p2-coverage-xf-smoke
+    where: mac   # Block A coverage (A-cov) smoke
+    deps: [m3b-narrator]
+    done: runs/p2-coverage-xf-smoke/B_smollm1.7b.json
+    cmd: python3 -m experiments.p2_late_patch_xf --config configs/p2_coverage_xf_smoke.yaml && python3 -m experiments.p2_coverage_score runs/p2-coverage-xf-smoke
+  - id: p2-coverage-xf
+    where: mac   # Block A coverage (A-cov), FINDINGS 2026-12-14 expectations
+    deps: [p2-coverage-xf-smoke]
+    done: runs/p2-coverage-xf/B_olmo1b.json
+    cmd: python3 -m experiments.p2_late_patch_xf --config configs/p2_coverage_xf.yaml

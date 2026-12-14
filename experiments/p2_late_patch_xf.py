@@ -75,6 +75,17 @@ def main():
                     dA = np.concatenate([(S[A]["tclean"][i][la] - S[A]["tflip"][i][la])[qpos(TP[A][i])] for i in tr])
                     dB = np.concatenate([(S[B]["tclean"][i][lb] - S[B]["tflip"][i][lb])[qpos(TP[B][i])] for i in tr])
                     D = fit_lin0(dA, dB, cfg["ridge"])
+                    Din = mean_in = None
+                    if cfg.get("in_type"):  # 2026-12-14 (A-cov): map fit INCLUDING this rule's train twins + B-only rule vector
+                        tri = [i for i in TP[B] if i in TP[A] and same(TP[A][i], TP[B][i])]
+                        Din = fit_lin0(np.concatenate([(S[A]["tclean"][i][la] - S[A]["tflip"][i][la])[qpos(TP[A][i])] for i in tri]),
+                                       np.concatenate([(S[B]["tclean"][i][lb] - S[B]["tflip"][i][lb])[qpos(TP[B][i])] for i in tri]),
+                                       cfg["ridge"])
+                        own_tr = [i for i in TP[B] if TP[B][i]["key"] == key]
+                        mean_in = {}  # per number of query positions: B's mean own train difference for this rule
+                        for i in own_tr:
+                            mean_in.setdefault(len(qpos(TP[B][i])), []).append((S[B]["tclean"][i][lb] - S[B]["tflip"][i][lb])[qpos(TP[B][i])])
+                        mean_in = {k: np.mean(v, axis=0).astype(np.float64) for k, v in mean_in.items()}
                     test = [i for i in P[B] if i in P[A] and P[B][i]["key"] == key and same(P[A][i], P[B][i])]
                     others = [i for i in P[A] if P[A][i]["key"] != key]
                     for i in test:
@@ -93,6 +104,13 @@ def main():
                         if oth:
                             j = oth[int(rng.integers(len(oth)))]
                             delta["other"] = D((S[A]["clean"][j][la] - S[A]["flip"][j][la])[qpos(P[A][j])])
+                            if Din is not None:
+                                delta["other_in"] = Din((S[A]["clean"][j][la] - S[A]["flip"][j][la])[qpos(P[A][j])])
+                                row["other_key"] = P[A][j]["key"]
+                        if Din is not None:
+                            delta["diff_in"] = Din((S[A]["clean"][i][la] - S[A]["flip"][i][la])[qpos(pa)])
+                            if len(Q) in mean_in:
+                                delta["mean_in"] = mean_in[len(Q)]
                         u = rng.standard_normal(base.shape); u /= np.linalg.norm(u, axis=1, keepdims=True)
                         delta["rand"] = u * np.linalg.norm(delta["diff_out"], axis=1, keepdims=True)
                         for nm, dl in delta.items():

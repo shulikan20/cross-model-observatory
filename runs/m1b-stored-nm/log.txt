@@ -27,3 +27,6 @@
 02:39:54 [m1b] smollm1.7b done 584s
 02:40:07 [mem] footprint 7.2 GB (settled 4.7, RAM 16 GB)
 02:41:09 [m1b] olmo1b content 1/36
+02:42:07 [mem] footprint 4.8 GB (settled 4.7, RAM 16 GB)
+02:42:09 [m1b] olmo1b content 7/36
+02:43:08 [m1b] olmo1b content 13/36
