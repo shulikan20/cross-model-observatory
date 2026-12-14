@@ -108,3 +108,152 @@ Python(7966) MallocStackLogging: can't turn off malloc stack logging because it 
 14:07:26 [lang] olmo1b content 10/24 (274s)
 Python(7967) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
 14:07:26 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:07:52 [lang] olmo1b content 11/24 (300s)
+Python(8018) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8019) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:07:58 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:08:19 [lang] olmo1b content 12/24 (328s)
+Python(8029) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8034) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:08:29 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:08:47 [lang] olmo1b content 13/24 (356s)
+Python(8043) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8044) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:09:00 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:09:14 [lang] olmo1b content 14/24 (383s)
+Python(8050) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8051) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:09:32 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:09:44 [lang] olmo1b content 15/24 (412s)
+Python(8061) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8062) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:10:03 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:10:11 [lang] olmo1b content 16/24 (439s)
+Python(8067) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8068) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:10:34 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:10:38 [lang] olmo1b content 17/24 (467s)
+Python(8070) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8073) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:11:05 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:11:06 [lang] olmo1b content 18/24 (495s)
+14:11:34 [lang] olmo1b content 19/24 (522s)
+Python(8075) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8076) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:11:36 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:12:01 [lang] olmo1b content 20/24 (549s)
+Python(8079) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8080) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:12:07 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:12:28 [lang] olmo1b content 21/24 (577s)
+Python(8083) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8084) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:12:39 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:12:56 [lang] olmo1b content 22/24 (605s)
+Python(8091) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8092) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:13:10 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:13:23 [lang] olmo1b content 23/24 (631s)
+Python(8095) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8096) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:13:41 [mem] footprint 8.0 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:13:50 [lang] olmo1b content 24/24 (658s)
+14:13:50 [lang] olmo1b done (658s)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5209.72it/s]
+Python(8101) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8102) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:14:12 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:14:30 [lang] smollm1.7b content 1/24 (40s)
+Python(8105) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8107) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:14:43 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:14:59 [lang] smollm1.7b content 2/24 (69s)
+Python(8135) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8136) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:15:14 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:15:29 [lang] smollm1.7b content 3/24 (99s)
+Python(8139) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8140) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:15:45 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:15:59 [lang] smollm1.7b content 4/24 (130s)
+Python(8145) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8146) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:16:17 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:16:30 [lang] smollm1.7b content 5/24 (161s)
+Python(8148) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8149) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:16:48 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:16:59 [lang] smollm1.7b content 6/24 (189s)
+Python(8166) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8167) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:17:19 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:17:30 [lang] smollm1.7b content 7/24 (220s)
+Python(8186) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8187) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:17:50 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:17:59 [lang] smollm1.7b content 8/24 (249s)
+Python(8203) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8206) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:18:21 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:18:27 [lang] smollm1.7b content 9/24 (277s)
+Python(8239) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8241) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:18:52 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:18:58 [lang] smollm1.7b content 10/24 (308s)
+Python(8245) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8246) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:19:23 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:19:28 [lang] smollm1.7b content 11/24 (338s)
+Python(8379) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8380) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:19:54 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:19:58 [lang] smollm1.7b content 12/24 (368s)
+Python(8390) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8391) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:20:25 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:20:30 [lang] smollm1.7b content 13/24 (400s)
+Python(8394) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8395) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:20:57 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:21:02 [lang] smollm1.7b content 14/24 (432s)
+Python(8398) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8399) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:21:28 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:21:34 [lang] smollm1.7b content 15/24 (464s)
+Python(8406) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8408) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:21:59 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:22:06 [lang] smollm1.7b content 16/24 (496s)
+Python(8411) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8412) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:22:30 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:22:38 [lang] smollm1.7b content 17/24 (529s)
+Python(8414) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8415) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:23:01 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:23:10 [lang] smollm1.7b content 18/24 (560s)
+Python(8419) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8420) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:23:32 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:23:43 [lang] smollm1.7b content 19/24 (593s)
+Python(8423) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8424) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:24:03 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:24:15 [lang] smollm1.7b content 20/24 (625s)
+Python(8427) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8428) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:24:34 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:24:46 [lang] smollm1.7b content 21/24 (656s)
+Python(8441) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8444) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:25:05 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:25:19 [lang] smollm1.7b content 22/24 (689s)
+Python(8456) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8457) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:25:36 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:25:50 [lang] smollm1.7b content 23/24 (721s)
+Python(8467) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(8468) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+14:26:08 [mem] footprint 7.9 GB (settled 3.7, RAM 19 GB)  WARNING: growing, possible leak
+14:26:22 [lang] smollm1.7b content 24/24 (753s)
+14:26:22 [lang] smollm1.7b done (753s)
