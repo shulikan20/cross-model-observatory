@@ -112,7 +112,13 @@ def main():
                     f = lay_f[l]
                     for al in cfg["alphas"]:
                         for Y in FORMS:
-                            row[f"E|{f}|{al}|{Y}"] = (margin(ids, pr, l, P, al * Dm[(ci, Y, l)]) - Mf) / (Mc - Mf)
+                            dY = Dm[(ci, Y, l)]
+                            if cfg.get("norm_match"):  # 2026-12-14: rescale donor difference to the recipient's own |d_X|
+                                dY = dY * np.linalg.norm(Dm[(ci, X, l)]) / np.linalg.norm(dY)
+                            row[f"E|{f}|{al}|{Y}"] = (margin(ids, pr, l, P, al * dY) - Mf) / (Mc - Mf)
+                            if al == cfg["alphas"][0]:
+                                row[f"dnorm|{f}|{Y}"] = float(np.linalg.norm(Dm[(ci, Y, l)]) / np.linalg.norm(Dm[(ci, X, l)]))
+                                row[f"dcos|{f}|{Y}"] = float(Dm[(ci, Y, l)] @ Dm[(ci, X, l)] / np.linalg.norm(Dm[(ci, Y, l)]) / np.linalg.norm(Dm[(ci, X, l)]))
                         d = Dm[(ci, Yc, l)]
                         u = rng.standard_normal(d.shape); u *= np.linalg.norm(d) / np.linalg.norm(u)
                         row[f"rand|{f}|{al}"] = (margin(ids, pr, l, P, al * u) - Mf) / (Mc - Mf)

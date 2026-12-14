@@ -2790,3 +2790,11 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **Observation:** a fact's stored twin difference, taken from one form and added to the fact's tokens in another form, makes the model answer with the new value almost as well as the same form's own difference. This holds from 25% depth on, i.e. before retrieval. But **the pooled ratio hides strong differences between donor forms:** prose-like forms transfer fully; German, JSON and story carry roughly a quarter to two-thirds as much.
 - **Confound flagged (not yet tested):** d_Y is a *mean over the fact's tokens*. Story and JSON spans are longest and the value sits at one token, so their difference may point the same way but be smaller. A norm-matched rerun (d_Y rescaled to the recipient's own |d_X|) separates "smaller" from "different". Investigative, next on the cloud.
 - **H-041's stored-content extension:** supported on explore for prose-like forms; open for German / JSON / story until the norm-matched run.
+
+## 2026-12-14 02:05 UTC — Expectations: M1b norm-matched (investigative, explore entities)
+- **Run:** `configs/m1b_stored_nm.yaml`: f 0.5, α 4 (the best setting for 2 of 3 models; fixed before looking at norm-matched results). Each donor difference d_Y is rescaled to the recipient's own |d_X|.
+- **Also logged:** the norm ratio |d_Y| / |d_X| and the cosine cos(d_Y, d_X) per cell.
+- **Readings** (per donor form, median over recipients ≠ Y, compared with the unmatched M1b values):
+  - **N-a ("smaller, same direction"):** German / JSON / story rise to ≥ 0.8 of the prose-donor level once norm-matched, and their norm ratios are < 0.7.
+  - **N-b ("different direction"):** they stay < 0.6 of the prose level despite matching. The stored content is then form-specific in direction for those forms.
+  - Cosines reported alongside.

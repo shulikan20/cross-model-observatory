@@ -1,0 +1,10 @@
+name: m1b-stored-nm
+date: 2026-12-14
+mode: investigative      # M1b follow-up: donor differences norm-matched to the recipient's own; FINDINGS 2026-12-14
+seed: 0
+splits: [explore]
+fracs: [0.5]
+alphas: [4]
+norm_match: true
+models: [qwen1.5b, smollm1.7b, olmo1b]
+min_gap: 1.0
