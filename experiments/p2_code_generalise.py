@@ -88,7 +88,11 @@ def main():
     vcfg = dict(cfg, splits=["val"], rules=[f"operator/{r}" for r in rules], max_pairs_per_rule=cfg["max_pairs_per_rule"])
     ab = [(x, y) for x in range(1, 10) for y in range(1, 10) if x != y]
     rng = np.random.default_rng(cfg["seed"])
-    ab = [ab[i] for i in rng.permutation(len(ab))[: cfg["n_ab"]]]
+    perm = rng.permutation(len(ab))
+    if cfg.get("heldout_ab"):  # 2026-12-14 (H-046): the (a, b) pairs NOT used by the explore run (same seed's first n_ab)
+        ab = [ab[i] for i in perm[cfg["n_ab"]: 2 * cfg["n_ab"]]]
+    else:
+        ab = [ab[i] for i in perm[: cfg["n_ab"]]]
     for m in cfg["models"]:
         path = os.path.join(run, f"{m}.json")
         if os.path.exists(path):

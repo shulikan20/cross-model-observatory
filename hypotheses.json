@@ -539,6 +539,18 @@
    "findings_ref": "",
    "created": "2026-12-14T02:47:51",
    "updated": "2026-12-14T03:18:11"
+  },
+  {
+   "id": "H-046",
+   "statement": "Within a model, the late (f 0.75) rule-identity code from invented-operator twins switches the same contrast stated in plain language",
+   "mode": "confirmatory",
+   "prediction": "Held-out (a,b), f 0.75 alpha 2 fixed: nl code E >= 0.3 and >= max(other, rand)+0.2 for >= 2 of maxmin/opswap/pk5 in >= 2 of 3 models",
+   "kill_criterion": "Criterion not met",
+   "status": "running",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T03:33:39",
+   "updated": "2026-12-14T03:33:39"
   }
  ],
  "hypothesis_runs": [
@@ -750,6 +762,11 @@
   [
    "H-045",
    "runs/m1b-stored-nm-confirm",
+   "evidence"
+  ],
+  [
+   "H-046",
+   "runs/p2-code-generalise",
    "evidence"
   ]
  ],
@@ -1329,6 +1346,18 @@
    "running",
    "M4 coin-flip graded task (exploratory) running on cloud; readings H1/H2/R in FINDINGS 2026-12-14",
    "2026-12-14T03:22:35"
+  ],
+  [
+   "H-046",
+   "proposed",
+   "created",
+   "2026-12-14T03:33:39"
+  ],
+  [
+   "H-046",
+   "running",
+   "explore: G1, G2 met in 3/3 models (cell selection); held-out run queued",
+   "2026-12-14T03:33:39"
   ]
  ]
 }

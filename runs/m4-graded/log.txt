@@ -1,0 +1,8 @@
+03:22:39 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+03:24:39 [mem] footprint 4.3 GB (settled None, RAM 16 GB)
+03:25:20 [m4] sender qwen1.5b states + 120 summaries (161s); e.g. 'these results show that the coin is biased towards heads.'
+03:26:39 [mem] footprint 6.0 GB (settled None, RAM 16 GB)
+03:28:39 [mem] footprint 6.0 GB (settled None, RAM 16 GB)
+03:30:39 [mem] footprint 6.1 GB (settled None, RAM 16 GB)
+03:30:55 [m4] receiver smollm1.7b done (335s)
+03:32:39 [mem] footprint 6.1 GB (settled 6.1, RAM 16 GB)

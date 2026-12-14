@@ -3098,3 +3098,38 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - H1 not met overall: a three-level verbal summary already orders records well.
   - R met: inside "mostly heads" the words carry nothing, and a latent state might carry something.
   - H2 uncertain: small LMs may read written counts poorly.
+
+## 2026-12-14 03:33 UTC — A-gen result: the late rule code works in a new notation AND in plain language (G1 and G2 met; against expectation)
+`runs/p2-code-generalise` (Mac), `python3 -m experiments.p2_code_generalise_score`. Within each model; medians over followed items; best cell shown (f, α), always f 0.75.
+
+| model | rule | in | new notation | plain language | other / rand (nl) |
+|---|---|---|---|---|---|
+| Qwen-1.5B | maxmin | 1.22 | 1.06 | **1.81** | 0.08 / 0.20 |
+| Qwen-1.5B | opswap | 0.96 | 0.99 | **0.95** | 0.19 / 0.17 |
+| Qwen-1.5B | pk5 | 1.01 | 1.18 (other 0.76) | 0.85 (other 0.70: fails) | |
+| SmolLM-1.7B | maxmin | 1.17 | 1.18 | **1.09** | 0.01 / 0.03 |
+| SmolLM-1.7B | opswap | 0.88 | 0.79 | **1.26** | 0.42 / 0.27 |
+| SmolLM-1.7B | pk5 | (n 1) | (n 0) | **0.71** | 0.39 / 0.11 |
+| OLMo-1B | maxmin | 1.24 | 2.92 | **2.40** | 0.04 / 0.06 |
+| OLMo-1B | opswap | 1.20 | 1.91 | **0.89** | 0.39 / 0.43 |
+| OLMo-1B | pk5 | (n 3) | (n 0) | **0.36** | −0.01 / −0.04 |
+
+sqswap is mostly unfollowed outside its format (n < 5).
+
+- **G0 met in 2 of 3 models. G1 met in 3 of 3. G2 met in 3 of 3.** My expectation (G2 not met) was wrong.
+- **Result (exploratory, within-model):**
+  - The code is B's mean late difference from "In Zeta arithmetic, a ¶ b means the larger/smaller of a and b" twins.
+  - Added at the end of "Which number is smaller, 7 or 3? The answer is", it makes the model answer the larger number. Likewise "7 times 3 equals" → 10 with the add/multiply code, and "plus 5" vs "minus 5".
+  - Another rule's code of the same size, and random directions, do much less.
+  - So the code is not bound to the invented notation. It acts on the same *operation* expressed in ordinary language.
+- **Confound checks:**
+  - **Magnitude** ("push toward a larger/smaller number"): the maxmin code pushes toward the larger number, the opswap code mostly toward the smaller (a + b < a·b). On the 5 items per model where a + b is the *larger* result, the opswap code still pushes toward a + b (E 0.85 / 0.38 / 0.43 in Qwen / SmolLM / OLMo, vs 0.95 / 0.80 / 0.61 otherwise). A partial magnitude component in SmolLM/OLMo is possible; it does not explain the effect.
+  - **Overshoot:** E > 1 (up to 2.4–2.9 in OLMo maxmin) means the code pushes past the clean answer's margin.
+- **Selection:** f and α were picked per cell (best margin over controls). f 0.5 is weak everywhere. Hence a held-out test with f and α fixed.
+- **H-046 registered (confirmatory, one look):**
+  - "Within a model, the late (f 0.75) rule-identity code taken from invented-operator twins switches the same contrast stated in plain language."
+  - Held-out (a, b) pairs (the next 24 of the same permutation, disjoint from explore), f 0.75 and α 2 fixed, rules maxmin / opswap / pk5, plain-language targets.
+  - **Pass per rule:** code ≥ 0.3 and ≥ max(other, rand) + 0.2 (≥ 5 followed items).
+  - **Confirmed** if ≥ 2 rules pass in ≥ 2 of 3 models. **Kill:** otherwise.
+  - Scorer `experiments/p2_code_h046.py`, committed before the run.
+- **Note:** codes come from the same train twins as before (by design: the code is the thing being tested). Only the targets are new.

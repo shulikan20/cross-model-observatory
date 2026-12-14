@@ -329,3 +329,8 @@ jobs:
     deps: [m5-encoders]
     done: runs/p2-code-generalise/olmo1b.json
     cmd: python3 -m experiments.p2_code_generalise --config configs/p2_code_generalise.yaml && python3 -m experiments.p2_code_generalise_score
+  - id: p2-code-generalise-confirm
+    where: mac   # H-046 held-out (FINDINGS 2026-12-14)
+    deps: [p2-code-generalise]
+    done: runs/p2-code-generalise-confirm/olmo1b.json
+    cmd: python3 -m experiments.p2_code_generalise --config configs/p2_code_generalise_confirm.yaml && python3 -m experiments.p2_code_h046
