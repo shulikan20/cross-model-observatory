@@ -1,0 +1,2 @@
+03:42:22 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+03:43:13 [m4] sender qwen1.5b states + 120 summaries (51s); e.g. 'these results show that the coin'

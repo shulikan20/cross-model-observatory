@@ -20,6 +20,7 @@ Channels into B:
     python3 -m experiments.m4_graded --config configs/m4_graded.yaml
 """
 import argparse
+import contextlib
 import os
 import time
 
@@ -36,6 +37,9 @@ from lab.runs import Logger, dump, make_run_dir
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SUF = "\nQuestion: what will the next flip be?\nAnswer: The next flip will be"
 NEUTRAL = "Some coin flips were made."
+# 2026-12-14 (M4 v2, after v1's insensitive readout): ask for a count out of 100; expected value over candidates
+SUF_PCT = "\nQuestion: out of 100 more flips of this coin, about how many will land heads?\nAnswer: About"
+CANDS = [10, 20, 30, 40, 50, 60, 70, 80, 90]
 
 
 def records(seed, n, n_flips):
@@ -76,6 +80,10 @@ def main():
     a = ap.parse_args()
     torch.set_grad_enabled(False)
     cfg = yaml.safe_load(open(a.config))
+    global SUF
+    pct = cfg.get("readout") == "percent"
+    if pct:
+        SUF = SUF_PCT
     if a.smoke:
         cfg = dict(cfg, name=cfg["name"] + "-smoke", n_train=40, n_test=12, receivers=["smollm1.7b"])
     run = os.path.join(ROOT, "runs", cfg["name"]); make_run_dir(cfg, run)
@@ -104,8 +112,33 @@ def main():
         lb = {f: layer_for(LB, f) for f in cfg["fracs"]}
         nsuf = len(models.encode(tok, SUF))
 
+        W = None
+        if pct:
+            from experiments.p2_rule_locus import w32
+            W = w32(model)
+            cand_ids = [tok(f" {c}", add_special_tokens=False)["input_ids"] for c in CANDS]
+
         def readout(text, layer=None, vecs=None):
             ids = models.encode(tok, text + SUF)
+            if pct:  # expected count over candidates, scored by full-continuation log-likelihood (one batch)
+                T0 = len(ids); Tm = T0 + max(map(len, cand_ids))
+                x = torch.full((len(CANDS), Tm), tok.pad_token_id or 0, dtype=torch.long)
+                for j, c in enumerate(cand_ids):
+                    x[j, :T0 + len(c)] = torch.tensor(ids + c)
+                ctx = contextlib.nullcontext()
+                if layer is not None:
+                    k = vecs.shape[0]
+                    mask = torch.zeros(len(CANDS), Tm, dtype=torch.bool); mask[:, T0 - k:T0] = True
+                    new = torch.zeros(len(CANDS), Tm, vecs.shape[1]); new[:, T0 - k:T0] = torch.tensor(vecs, dtype=torch.float32)
+                    ctx = replace_states(model, layer, mask.to(dev), new.to(dev))
+                with ctx:
+                    h = model.base_model(input_ids=x.to(dev)).last_hidden_state.float()
+                lp = torch.log_softmax(h @ W.T, -1)
+                sc = []
+                for j, c in enumerate(cand_ids):
+                    sc.append(sum(float(lp[j, T0 - 1 + t, c[t]]) for t in range(len(c))))
+                sc = np.array(sc); w = np.exp(sc - sc.max()); w /= w.sum()
+                return float(w @ np.array(CANDS))
             x = torch.tensor([ids], device=dev)
             if layer is None:
                 lp = last_logprobs(model, x)[0]
@@ -121,6 +154,10 @@ def main():
         SB_tr, SB_te = sB(tr), sB(te)
         neu = all_states(model, tok, [models.encode(tok, NEUTRAL + SUF)], sorted(set(lb.values())))[0]
         k = min(nsuf, nsufA)
+        if cfg.get("precheck_only"):  # v2 sensitivity check: full channel only
+            res["receivers"][B] = {"full": [readout(full_text(r)) for r in te]}
+            log(f"[m4] receiver {B} precheck done ({time.time() - t1:.0f}s)")
+            del model; free_cache(); continue
         R = {"full": [readout(full_text(r)) for r in te],
              "summary": [readout("A colleague looked at some coin flips and said: " + s[0].upper() + s[1:] + ".") for s in summ],
              "counts": [readout(counts_text(r)) for r in te],

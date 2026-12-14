@@ -260,7 +260,7 @@ H-043:
 H-044:
   plain: Passing internal states between models beats passing words only for graded information (degrees,
     uncertainty), not for plain facts.
-  evidence: Proposed (M4); so far words have won for plain facts.
+  evidence: 'Untested: the first coin-flip test was too insensitive (diagnosed); a better readout is being checked.'
 H-045:
   plain: Before a fact is needed, a model stores it the same way whatever format it came in (sentence, list,
     JSON, story), but differently when it came in German; the language difference disappears only when
@@ -268,3 +268,8 @@ H-045:
   evidence: 'Criterion met on held-out entities (2 of 3 models), but the language reading failed: an English
     paraphrase that puts the value word first is as different as German. What holds is narrower: before
     retrieval the stored fact looks the same only across forms that use the same word in the same position.'
+H-046:
+  plain: Inside a model, the internal code for "which rule applies" (taken from prompts with a made-up symbol)
+    also switches the same operation when it is asked in plain words, like "Which number is smaller?".
+  evidence: 'Seen in all 3 model families on exploratory items (best layer and strength chosen per cell);
+    held-out test with fixed settings queued.'

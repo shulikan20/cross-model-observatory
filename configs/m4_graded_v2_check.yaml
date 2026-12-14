@@ -1,0 +1,14 @@
+name: m4-graded-v2-check
+date: 2026-12-14
+mode: exploratory        # M4 v2 readout sensitivity pre-check (full channel only); FINDINGS 2026-12-14
+seed: 0
+n_train: 4
+n_test: 120
+n_flips: 20
+sender: qwen1.5b
+receivers: [smollm1.7b, olmo1b, qwen1.5b]
+fracs: [0.5]
+ridge: 0.1
+max_summary_tokens: 2
+readout: percent
+precheck_only: true

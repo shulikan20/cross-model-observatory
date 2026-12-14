@@ -1,0 +1,4 @@
+03:42:22 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3532.43it/s]
+03:43:13 [m4] sender qwen1.5b states + 120 summaries (51s); e.g. 'these results show that the coin'
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  50%|█████     | 109/218 [00:00<00:00, 1086.20it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 2088.23it/s]
