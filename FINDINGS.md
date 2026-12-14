@@ -5390,3 +5390,18 @@ This is a redesign, so anything run from it is exploratory until it is pre-regis
 **Sanity check now passes** on the informative opswap item (flipped wording, own answer a×b): attention mean-ablation on all layers moves R from 0.93 to 0.02.
 **Unchanged:** predictions, thresholds and kill criterion.
 **Also seen:** Qwen-0.5B follows the flipped maxmin wording ("smaller") only at 0.40, so maxmin cells may fail the gate.
+
+## 2026-12-14 17:03 UTC: Result: COM-1 full (exploratory; Mac, Qwen-1.5B / SmolLM-1.7B / OLMo-1B, 192 items each). A one-position latent channel carries nothing a receiver uses, even the receiver's own state
+`runs/p2-com-budget/score.txt`.
+**As pre-registered:**
+- **K0 met in 3/3.** text2 accuracy 0.94–1.00; info(none) −0.02 to −0.03.
+- **K1 not met in 3/3.** Self info at the better depth is −0.02 in every receiver, against best text1 of +0.49 to +0.53. struct gives +1.01 to +1.04.
+- **K2:** the scorer prints "met" for OLMo and SmolLM. This is an artefact: both cross and self are about 0, so the ratio criterion is meaningless. **I record K2 as not applicable**, not met.
+- **Controls:** noise −0.02 to −0.04. The wrong control follows the wrong sentence's attributes only 0.14–0.17, below the 0.3 positive check. So even a state that certainly contains different attributes does not steer the answer.
+**Result.** At 1–2B, as in the smoke, replacing the noun's last-token state at 25% or 50% depth changes nothing measurable in the answer. This holds for the receiver's *own* state from the full sentence (self), for mapped cross-model states and for the controls alike.
+**Diagnosis:** "the representation changed but behaviour didn't". The attributes are decodable at that position (smoke check: material 0.86–0.88, colour 0.41–0.43 at f 0.5, chance 0.125), but the question does not read them from there. Since even self fails, this says nothing yet about cross-model compatibility. The channel tests a position the receiver does not consult.
+**Hypothesis (from the smoke, now supported at 1–2B):** attribute answers are read from the attribute words' own positions. A one-position channel lacks those positions.
+**Consequences:**
+- "Text beats latent" here is a statement about *where receivers read*, not about latent states being worse carriers.
+- A fair latent channel must write where the receiver reads: the attribute positions, or the answer position (cf. C2, H-025, which worked at the answer state).
+- Ramesh & Li (ICML 2025) report activation communication beating language. They combine at a position the receiver reads. Reconciling the two is item D4 in `docs/literature_next_phase.md`.

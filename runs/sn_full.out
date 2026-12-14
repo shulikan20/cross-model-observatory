@@ -1,0 +1,14 @@
+16:58:02 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2901.45it/s]
+16:58:38 [sn] qwen0.5b opswap item 1/16 (36s)
+16:59:09 [sn] qwen0.5b opswap item 2/16 (67s)
+16:59:40 [sn] qwen0.5b opswap item 3/16 (98s)
+17:00:02 [mem] footprint 1.5 GB (settled None, RAM 16 GB)
+17:00:10 [sn] qwen0.5b opswap item 4/16 (128s)
+17:00:41 [sn] qwen0.5b opswap item 5/16 (159s)
+17:01:12 [sn] qwen0.5b opswap item 6/16 (189s)
+17:01:44 [sn] qwen0.5b opswap item 7/16 (221s)
+17:02:02 [mem] footprint 1.5 GB (settled None, RAM 16 GB)
+17:02:20 [sn] qwen0.5b opswap item 8/16 (257s)
+17:02:55 [sn] qwen0.5b opswap item 9/16 (293s)
+17:03:30 [sn] qwen0.5b opswap item 10/16 (328s)
