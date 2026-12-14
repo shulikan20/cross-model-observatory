@@ -1,4 +1,4 @@
-name: p2-select-necessity-smoke2
+name: p2-select-necessity-smoke3
 date: 2026-12-14
 mode: investigative      # SC-3 / H-068 design check (1 item per rule, Qwen-0.5B; no predictions read from it)
 seed: 0

@@ -1,0 +1,15 @@
+
+== qwen0.5b maxmin informative n=1/2 R base 0.40 sham 0.40 -> not eligible
+   attn drop b0:+0.00 b1:+0.03 b2:+0.06 b3:+0.12 b4:+0.35 b5:+0.14 b6:+0.21 b7:+0.06 all:+0.37
+   attn exc  b0:-0.02 b1:+0.01 b2:+0.05 b3:+0.12 b4:+0.24 b5:+0.11 b6:+0.19 b7:+0.04 all:+0.35
+   mlp  drop b0:+0.00 b1:+0.00 b2:+0.03 b3:+0.04 b4:+0.30 b5:+0.32 b6:+0.15 b7:-0.10 all:+0.38
+   mlp  exc  b0:+0.01 b1:-0.03 b2:+0.05 b3:+0.00 b4:+0.20 b5:+0.08 b6:+0.08 b7:-0.15 all:+0.30
+
+== qwen0.5b opswap informative n=1/2 R base 0.99 sham 0.99 -> not eligible
+   attn drop b0:-0.00 b1:+0.00 b2:+0.00 b3:-0.00 b4:+0.13 b5:+0.02 b6:+0.01 b7:+0.01 all:+0.13
+   attn exc  b0:-0.00 b1:+0.00 b2:+0.00 b3:-0.00 b4:+0.12 b5:+0.02 b6:+0.01 b7:+0.00 all:+0.13
+   mlp  drop b0:+0.00 b1:-0.00 b2:+0.00 b3:-0.00 b4:+0.04 b5:+0.20 b6:+0.15 b7:+0.02 all:+0.36
+   mlp  exc  b0:-0.00 b1:-0.00 b2:+0.00 b3:-0.00 b4:+0.03 b5:+0.19 b6:+0.14 b7:+0.02 all:+0.37
+
+== H-068 (primary models: Qwen-0.5B, Qwen-1.5B)
+   eligible primary cells 0: P1 0/0  P2 0/0  P3 0/0; kill (no band necessary anywhere) False

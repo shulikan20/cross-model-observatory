@@ -16,6 +16,9 @@ Amendment (2026-12-14, after the design-check smoke, before any full-run data; F
 contexts are mostly not followed by small models, so their mean is the model's DEFAULT answer, not a rule-free state.
 Every operand pair is therefore run with both wordings, a no-rule prompt ("So x sT y =") records the default answer,
 and the scorer uses only items whose own answer differs from that default.
+Amendment 2 (same day, after smoke2, before any full-run data): the bare no-rule prompt's default (a*b) differs from the
+other-rule contexts' (a+b). "Default" is therefore defined by the ablation SOURCES: their own answer shares (src0..srcK-1)
+are recorded, and an item is informative if the mean source share of the recipient's own answer is not the largest.
 """
 import argparse
 import os
@@ -110,7 +113,10 @@ def main():
                     base, OWN = run_lp(rec, ci, capture=cap(rec))
                     sc.setdefault("base", []).append(base)
                     sc.setdefault("norule", []).append(run_lp(norule, ci)[0])
-                    caps = [run_lp(s, ci, capture=cap(s))[1] for s in srcs]
+                    outs = [run_lp(s, ci, capture=cap(s)) for s in srcs]
+                    caps = [o[1] for o in outs]
+                    for j, o in enumerate(outs):   # amendment 2: the ablation sources' own answers
+                        sc.setdefault(f"src{j}", []).append(o[0])
                     MEAN = {k: np.mean([c[k] for c in caps], 0) for k in OWN}
                     P = post(rec)
                     sc.setdefault("sham", []).append(

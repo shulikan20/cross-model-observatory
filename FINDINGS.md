@@ -5381,3 +5381,12 @@ This is a redesign, so anything run from it is exploratory until it is pre-regis
 - The scorer uses only items whose own answer differs from that default, with ≥ 4 such items needed per cell.
 - Predictions, thresholds and kill criterion are unchanged. Primary models: Qwen-0.5B and Qwen-1.5B.
 - Because the design changed after a look, H-068's result will be reported as investigative with this amendment noted. It is not a clean pre-registered test.
+
+## 2026-12-14 16:55 UTC: SC-3 amendment 2 (after smoke 2, before any full-run data)
+**Observation from smoke 2** (Qwen-0.5B, opswap 4·8; maxmin 6,4):
+- The bare no-rule prompt prefers a×b (32, 0.62). The other-rule contexts used as the ablation source prefer a+b.
+- So my first "default" did not describe what the ablation inserts.
+**Change:** an item counts as informative if the ablation *sources'* own mean answer share does not favour the recipient's answer. This is a property of the replacement content, recorded before patching.
+**Sanity check now passes** on the informative opswap item (flipped wording, own answer a×b): attention mean-ablation on all layers moves R from 0.93 to 0.02.
+**Unchanged:** predictions, thresholds and kill criterion.
+**Also seen:** Qwen-0.5B follows the flipped maxmin wording ("smaller") only at 0.40, so maxmin cells may fail the gate.
