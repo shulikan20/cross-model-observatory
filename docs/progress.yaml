@@ -1,5 +1,5 @@
-updated: '2026-12-14T19:00:00Z'
-eta_finish: Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md
+updated: '2026-12-14T22:56:00Z'
+eta_finish: 'Next phase (D-041): geometry audit nearly done; rule-content factorial under way'
 items:
 - step: 1 Phase-1 close-out
   title: B1-B4 (shared vs remainder, pooling, in-context facts, latent vs text)
@@ -588,3 +588,20 @@ items:
   machine: cloud
   pct: 100
   note: docs/literature_next_phase.md + docs/next_phase_picture.md (updated picture and ranked trajectory)
+- step: N1 Next phase
+  title: 'GC-1: permutation calibration of vision-language geometry (Gröger et al.)'
+  why: Which similarity claims survive calibration, k-sweeps, non-bijective pairing and ceilings?
+  state: running
+  machine: mac
+  pct: 80
+  note: H-027 and H-028 survive on all metrics (Holm 10/10); raw CKA was inflated; H-056 refutation stands. H-033 audit running
+    on the Mac.
+- step: N2 Next phase
+  title: 'RF-1/RF-1b: what does the rule code track? (factorial)'
+  why: Function vs procedure vs wording vs output space vs interpretation
+  state: running
+  machine: cloud
+  pct: 50
+  note: 'Procedure factor inconclusive (small models fail reversed-wording procedures). The first/second code acts by operand
+    position in 4/4 models; codes are function-specific within a shared operand readout. H-069 refuted: the asymmetry is target
+    sensitivity.'

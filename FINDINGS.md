@@ -5616,3 +5616,201 @@ Script: `experiments/p2_geo_calib.py` (to be written after this entry); helpers 
 - **R3:** the null 95th percentile τ is ≥ 0.60 for the image-only cells. Lean 60%.
 
 **Script:** `experiments/p2_relations_calib.py`, run on the Mac, where the caches are.
+
+## 2026-12-14 22:13 UTC — Expectations: RF-1, what does the rule code track? A rule-content factorial (exploratory, val; D-041 item 2)
+**Question.** H-057 showed that synonyms share a code, and H-060 that the code follows the computation through a negation. Neither separates *mathematical function* from *procedure*, *wording*, or *output space*. Todd et al.'s function-vector work is the methodological reference:
+- a code averaged over many contexts;
+- transplanted into contexts that differ in one factor;
+- read by its causal effect, not its geometry.
+
+**New twins** (`lab/data/rules.py` FACT_SPECS, opt-in; symbols not used before):
+
+| rule | clean → flipped | function contrast | procedure | concept word | output space |
+|---|---|---|---|---|---|
+| mm_procw ◇ | "a + b minus the smaller of a and b" → "… the larger …" | max → min (same as maxmin) | arithmetic | **reversed** (smaller → larger) | operands |
+| mm_procf ○ | "a + b - min(a, b)" → "a + b - max(a, b)" | max → min | arithmetic | reversed (min → max) | operands |
+| firstsec △ | "the first of a and b" → "the second of a and b" | a → b (not max/min) | selection | none shared | **operands (same as maxmin)** |
+
+Existing rules: maxmin, mm_fn, mm_big (synonym controls, H-057), opswap (other computation).
+
+**Design.** `experiments/p2_code_roleswap.py` with `configs/p2_code_fact.yaml`, the same procedure as A-para:
+- codes at depth 0.75 from train twins, added norm-matched at alpha 1 at the target's flipped-twin query positions;
+- readout E per item; random-direction control;
+- targets maxmin, mm_procw, mm_procf, firstsec; val split, ≤ 24 pairs per target;
+- models Qwen-1.5B, Qwen-3B, SmolLM-1.7B, OLMo-1B.
+
+**Gates:**
+- **Competence:** a pair is used only if the model follows both twins (Mc − Mf ≥ 1, as before).
+- A target counts if it has ≥ 5 used pairs and own E ≥ 0.3.
+- A model enters a comparison only if both the source rule and the target pass the gate. A source that fails as a target still gets a code, so the source must pass too.
+
+**Measure.** ratio(s → t) = median E(source code) / median E(own code), over the target's used pairs.
+
+**Rival predictions for the key cell, procedure codes → maxmin target (and maxmin → procedure targets):**
+
+| account of the code | predicted ratio |
+|---|---|
+| **function** | ≥ 0.5 for both mm_procw and mm_procf |
+| **wording / concept word** | ≤ −0.25: the code points the opposite way, because the concept word is reversed |
+| **procedure-specific** | \|ratio\| < 0.25, while the synonyms (mm_fn, mm_big) give ≥ 0.5 |
+
+**Output-space / operand-position test (firstsec ↔ maxmin):**
+- maxmin targets are split by operand order. A code meaning "emit the other operand / the second position" moves max → min on items with a > b, and away from min on items with a < b.
+- **Position account:** E(firstsec → maxmin | a > b) − E(… | a < b) ≥ 0.5.
+- **Function account:** both near 0 (\|E\| < 0.2).
+- **Output-space account** ("pick the other operand" regardless of order): E ≥ 0.5 on both splits.
+
+**Interpretation** (descriptive only): for each new rule and model, which function the model's preferred twin answer matches. Where a model follows mm_procw while misreading it, codes are compared with the function the model computes.
+
+**Leans:**
+- function account for the procedure codes in ≥ 2 of the eligible models: about 50%;
+- wording account: about 25%;
+- firstsec: function account (no transfer), about 60%.
+- Competence risk: small models may not compute "a + b minus the smaller of a and b". If fewer than 2 models pass the gate for the procedure rules, the result is **inconclusive (competence)**, not negative.
+
+**Next step if the pattern is clear:** a one-look confirmation on the test split, with the same code and scorer.
+
+## 2026-12-14 22:31 UTC — Result: RF-1, rule-content factorial (exploratory, val). Procedure test inconclusive (competence); the first/second code acts by operand position
+
+**Run:** `runs/p2-code-fact/`. **Scorer:** `experiments/p2_code_fact_score.py` → `score.txt` / `score.json`. All numbers are ratios to the target's own code (median E over used pairs).
+
+**Competence gate (used pairs; own E):**
+
+| model | maxmin | mm_procw | mm_procf | firstsec |
+|---|---|---|---|---|
+| Qwen-1.5B | 17; 0.98 | 0 | 1 | 19; 0.96 |
+| Qwen-3B | 17; 0.88 | 3 | **9; 0.64** | 19; 1.01 |
+| SmolLM-1.7B | 17; 0.88 | 0 | 0 | 10; 0.58 |
+| OLMo-1B | 16; 0.90 | 0 | 0 | 7; 0.66 |
+
+**1. Procedure codes → maxmin target: inconclusive (competence), as pre-registered.**
+- Only Qwen-3B passes the gate for a procedure rule (mm_procf). The others do not reliably compute "a + b minus the smaller of a and b". For Qwen-1.5B the median twin gap is 0.3–0.4, against 9.2 for maxmin.
+- **In Qwen-3B (one model, one rule):**
+  - procf → maxmin 0.03; synonyms 0.98–1.02. That is the procedure-specific pattern.
+  - In the other direction, maxmin → procf is 0.98 and mm_fn → procf 1.00.
+  - So the synonym codes switch the procedure rule fully, while the procedure rule's own code does nothing to maxmin.
+  - Cosine of the procedure code with the maxmin code: 0.07.
+- **Observation, not interpretable under the gate:**
+  - In the two models that *fail* the procedure rules behaviourally, Qwen-1.5B and SmolLM-1.7B, the procedure codes still push maxmin the *function* way: 0.53–0.69, cosine 0.21–0.33.
+  - The concept word is reversed in these rules ("smaller" in the max rule), so this is not a wording effect.
+  - In OLMo and Qwen-3B they do not (0.03–0.12).
+  - **Speculation:** these models represent which operand the rule selects but fail the arithmetic. Not tested.
+
+**2. Operand position vs function vs output space (firstsec ↔ maxmin): position account met in 4/4 models.**
+
+firstsec code → maxmin targets, split by operand order:
+
+| model | a > b | a < b | difference (≥ 0.5 = position) |
+|---|---|---|---|
+| Qwen-1.5B | +0.43 | −0.27 | 0.70 |
+| Qwen-3B | +0.68 | −0.14 | 0.82 |
+| SmolLM-1.7B | +0.27 | −0.79 | 1.06 |
+| OLMo-1B | +0.36 | −0.57 | 0.93 |
+
+- The function account (both \|E\| < 0.2) and the output-space account (≥ 0.5 on both splits) are each 0/4.
+- The first→second code carries "emit the second operand", not "switch to the other operand" and not "nothing". In a max/min context, it changes the answer exactly where position and function agree.
+
+**Reverse direction (exploratory; the split was not pre-registered):**
+- The maxmin code applied to first/second targets pushes toward the *smaller* operand on both orders:
+  - a > b: +0.25 to +0.68;
+  - a < b: −0.21 to −0.37, and for SmolLM, whose used items are all a < b, −0.40.
+- **Reading (hypothesis):** each code carries its own selection function (by size, or by position), and both act in a shared "which operand is emitted" readout. The codes are not output-space codes: the two near-orthogonal codes (cosine −0.09 to −0.18) have different, function-specific effects within the same output space.
+
+**Confound found (interpretation factor):**
+- Every model follows "first / second" more strongly when a < b. Twin gaps:
+
+  | model | a > b | a < b |
+  |---|---|---|
+  | Qwen-1.5B | 2.1 | 4.3 |
+  | Qwen-3B | 4.8 | 6.3 |
+  | SmolLM-1.7B | 0.75 | 1.4 |
+  | OLMo-1B | 0.41 | 1.0 |
+
+- So SmolLM's and OLMo's usable first/second items are almost all a < b, where "first" = min. These models partly read "first / second" as "smaller / larger": a misreading, and itself evidence for the interpretation factor.
+- This does not affect the firstsec → maxmin split above, whose maxmin items are balanced (9 vs 7–8).
+
+**Diagnosis.** For the procedure factor: the intervention could not be read because the model lacks competence. It is not a negative result.
+
+**Next (decided after seeing data, so exploratory):** procedure variants that small models do compute, e.g. conditional forms ("a if a > b, else b") or two-step wordings, screened for competence first. Then a one-look test-split confirmation of the position result.
+
+## 2026-12-14 22:32 UTC — Expectations: RF-1b, conditional procedures (exploratory; designed after RF-1's competence failure)
+- **New twins** (FACT_SPECS):
+
+  | rule | max wording | min wording | comparison symbol vs function |
+  |---|---|---|---|
+  | mm_cond □ | "a if a > b, else b" | "a if a < b, else b" | agrees |
+  | mm_condr ▽ | "b if a < b, else a" | "b if a > b, else a" | reversed: "<" goes with max |
+
+- **Design:** same script, gates and scorer as RF-1 (`configs/p2_code_fact_b.yaml`, val); targets maxmin, mm_cond, mm_condr; the same 4 models.
+- **Accounts, for each eligible model and conditional rule** (ratio of conditional code → maxmin, plus maxmin → conditional):
+  - **function:** ≥ 0.5, for both mm_cond and mm_condr;
+  - **symbol / wording:** mm_condr ≤ −0.25 while mm_cond ≥ 0.5;
+  - **procedure-specific:** \|ratio\| < 0.25 while synonyms ≥ 0.5.
+- **Inconclusive** if fewer than 2 models pass the gate for both conditional rules.
+- **Lean:**
+  - competence is fine for mm_cond in ≥ 2 models (60%) and lower for mm_condr (40%);
+  - the function account where testable: 45%;
+  - procedure-specific (as in Qwen-3B for RF-1): 35%.
+
+## 2026-12-14 22:38 UTC — Result: RF-1b, conditional procedures (exploratory). Inconclusive as pre-registered; an asymmetry repeats in Qwen
+
+**Run:** `runs/p2-code-fact-b/` (`score.txt`).
+
+**Competence:**
+- mm_condr (symbol reversed) passes in **0/4** models. The pre-registered condition for inconclusive is met: fewer than 2 models pass both conditional rules.
+- mm_cond passes in Qwen-1.5B (11 pairs, own E 0.81) and Qwen-3B (10 pairs, 0.40). It fails in SmolLM-1.7B and OLMo-1B (0 pairs).
+- The function vs symbol/wording question therefore stays open. In these small models, every procedural wording that reverses the concept or comparison word fails competence (mm_procw, mm_condr, and mm_procf except in Qwen-3B).
+
+**Observation, repeated in 3 eligible model × rule cells (Qwen-1.5B mm_cond, Qwen-3B mm_cond, Qwen-3B mm_procf from RF-1):**
+
+| direction | ratio |
+|---|---|
+| concept-worded codes (maxmin, mm_fn, mm_big) → procedural rule | **0.98–2.69**, often stronger than the rule's own code |
+| procedural rule's own code → maxmin | **0.03–0.20** |
+
+Random controls: 0.01–0.19.
+
+**Hypothesis H-069 (exploratory, Qwen only, 3 cells):** codes are **asymmetrically contained**.
+- A procedurally worded max/min rule is read out through the same direction as the concept-worded rule, so concept codes switch it.
+- But that rule's own clean − flipped difference is dominated by components specific to its wording or procedure, which the concept-worded rule does not read.
+
+**Rival explanations, not yet excluded:**
+- **(a) Weaker behavioural control:** the procedural rules are followed less firmly (own E 0.40–0.81, twin gaps smaller), so any strong code overrides them.
+- **(b) Norm matching:** codes are scaled to the target's own code norm. A large maxmin code shrunk to a small procedural norm may still be "denser" in the shared direction.
+
+**Test that separates them:** project out the maxmin direction from the procedural code and re-test, and run a dose-response on maxmin → procedural.
+
+**Diagnosis of the inconclusive part:** the models lack competence on reversed-concept procedural wordings. The intervention can't be read; this is not a negative result.
+
+## 2026-12-14 22:43 UTC — Expectations: H-069 separating test, containment vs override (investigative; val, same items as RF-1/RF-1b)
+- **Design:** `configs/p2_code_fact_h069.yaml` on Qwen-1.5B and Qwen-3B; alphas 0.5, 1, 2.
+  - New derived vectors: each procedural code split per position into its component along the maxmin code (*par*) and the remainder (*perp*). Both are taken from the norm-matched code and not renormalised.
+  - The maxmin code is also split along mm_cond.
+- **Eligible cells:** the same gates as RF-1, i.e. (Qwen-1.5B, mm_cond), (Qwen-3B, mm_cond), (Qwen-3B, mm_procf).
+- **Prediction P1, containment:** the procedural code's *perp* part keeps ≥ 0.5 of its own-code effect on its own target (α = 1).
+- **Prediction P2, shared readout:** the maxmin code → procedural target is ≥ 0.8 at α = 1 and rises monotonically over α 0.5 → 1 → 2.
+- **Rival (a), override:** unrelated codes override a weakly held rule. Supported if opswap and rand at α = 2 → procedural target ≥ 0.5.
+- **Verdict per cell:**
+  - H-069 supported if P1 and P2 hold and rival (a) fails;
+  - refuted in that cell if rival (a) holds, or if P1 fails (the procedural code works only through its maxmin component).
+  - Overall: supported if ≥ 2/3 cells are supported.
+- **Lean:** 45%. RF-1b's firstsec → mm_cond of 0.98 in Qwen-3B already hints at override.
+
+## 2026-12-14 22:55 UTC — Result: H-069 separating test (investigative). Containment holds in 1/3 cells; mostly the asymmetry is differential sensitivity along a shared direction
+
+**Run:** `runs/p2-code-fact-h069/` (`score.txt`). Ratios are to the target's own code at α = 1.
+
+| cell | perp (P1 ≥ 0.5) | par | maxmin dose α 0.5 / 1 / 2 | opswap α 2 | rand α 2 | verdict |
+|---|---|---|---|---|---|---|
+| Qwen-1.5B mm_cond | **0.23** | 0.75 | 1.03 / 1.91 / 3.18 | −0.07 | 0.07 | P1 fails |
+| Qwen-3B mm_cond | **0.36** | 0.40 | 1.02 / 2.32 / 4.49 | **0.86** | 0.05 | P1 fails |
+| Qwen-3B mm_procf | 0.90 | 0.12 | 0.75 / 0.98 / 1.02 | −0.77 | 0.37 | supported |
+
+- **H-069 → refuted as stated** (1/3 cells; pre-registered threshold 2/3). Rival (a), override by any code, is also not met as defined (rand ≈ 0). In Qwen-3B mm_cond an unrelated code (opswap) does reach 0.86 at α = 2.
+- **What explains the asymmetry instead, in the two mm_cond cells (hypothesis, post hoc):**
+  - The conditional rule's own code acts mostly through its component *along* the shared maxmin direction (par 0.40–0.75 vs perp 0.23–0.36).
+  - The conditional rule is far more *sensitive* to that direction than maxmin is: the maxmin code at half norm already gives about 1.0, and the effect rises to 3–4.5 at double norm.
+  - So the conditional rule's code is small along the shared direction. That is enough to switch a sensitive target, not the maxmin target. This is a **gain difference on a shared readout**, not a private code.
+- **In Qwen-3B mm_procf, containment fits:** the code acts through its own non-maxmin component (perp 0.90), and the maxmin code saturates near 1.
+- **Reading:** "same function, different implementation" questions need dose-response, not single-dose ratios. A single ratio confounds direction sharing with target sensitivity.
+- **Method consequence for item 3 (causal comparison of matched functions):** report sensitivity curves per target, not only ratios at one norm.

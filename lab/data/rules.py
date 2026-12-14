@@ -203,6 +203,22 @@ NEG_SPECS = (  # added 2026-12-14 for A-neg: max/min worded through the OPPOSITE
     ("mm_notmin", "♡", 28, lambda a, b: max(a, b), lambda a, b: min(a, b), "whichever of a and b is not the minimum", "whichever of a and b is not the maximum"))
 
 
+FACT_SPECS = (  # added 2026-12-14 for the rule-content factorial (D-041 item 2); opt-in
+    # same function as maxmin, other PROCEDURE, and the concept word REVERSED relative to the function contrast
+    ("mm_procw", "◇", 29, lambda a, b: max(a, b), lambda a, b: min(a, b), "a + b minus the smaller of a and b", "a + b minus the larger of a and b"),
+    ("mm_procf", "○", 30, lambda a, b: max(a, b), lambda a, b: min(a, b), "a + b - min(a, b)", "a + b - max(a, b)"),
+    # same OUTPUT SPACE as maxmin (one of the operands), different function (operand position)
+    ("firstsec", "△", 31, lambda a, b: a, lambda a, b: b, "the first of a and b", "the second of a and b"),
+    # RF-1b (added after RF-1, exploratory): conditional procedures; mm_condr pairs max with '<' (symbol reversed)
+    ("mm_cond", "□", 32, lambda a, b: max(a, b), lambda a, b: min(a, b), "a if a > b, else b", "a if a < b, else b"),
+    ("mm_condr", "▽", 33, lambda a, b: max(a, b), lambda a, b: min(a, b), "b if a < b, else a", "b if a > b, else a"))
+
+
+def operator_fact_items(seed=0):
+    """Rule-content factorial variants (2026-12-14), opt-in via all_items(fact=True)."""
+    return _contrast(FACT_SPECS, seed)
+
+
 def operator_neg_items(seed=0):
     """A-neg variants (2026-12-14), opt-in via all_items(neg=True)."""
     return _contrast(NEG_SPECS, seed)
@@ -213,11 +229,12 @@ def operator_para_items(seed=0):
     return _contrast(PARA_SPECS, seed)
 
 
-def all_items(seed=0, contrast=False, footprint=False, edit=False, para=False, neg=False):
+def all_items(seed=0, contrast=False, footprint=False, edit=False, para=False, neg=False, fact=False):
     return (classify_items(seed) + law_items(seed) + operator_items(seed)
             + classify_items(seed, LABELS_1TOK, "classify1") + operator_sibling_items(seed)
             + (operator_contrast_items(seed) if contrast else [])
             + (operator_footprint_items(seed) if footprint else [])
             + (operator_edit_items(seed) if edit else [])
             + (operator_para_items(seed) if para else [])
-            + (operator_neg_items(seed) if neg else []))
+            + (operator_neg_items(seed) if neg else [])
+            + (operator_fact_items(seed) if fact else []))
