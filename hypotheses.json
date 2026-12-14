@@ -587,6 +587,18 @@
    "findings_ref": "",
    "created": "2026-12-14T05:26:48",
    "updated": "2026-12-14T06:19:49"
+  },
+  {
+   "id": "H-050",
+   "statement": "Argument-swap rules (2a+b|a+2b, a*a+b|a+b*b, 10a+b|10b+a, ab+a|ab+b) share a code component that swaps a and b in OTHER swap rules' formulas (computational transfer within a model).",
+   "mode": "exploratory",
+   "prediction": "f0.75 a2: >= half of eligible swap->swap cells E >= 0.4, non-swap mean <= 0.15, random <= 0.1, in >= 2/3 models",
+   "kill_criterion": "median swap-source E <= 0.15 in >= 2/3 models",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T06:23:36",
+   "updated": "2026-12-14T06:23:36"
   }
  ],
  "hypothesis_runs": [
@@ -1534,6 +1546,12 @@
    "alive",
    "Not confirmed on held-out models (2/4). Plain-language effect is not size damage (noise 0.87-1.04 vs code 0.20-0.59); beyond a same-overlap direction only in Qwen (and OLMo maxmin).",
    "2026-12-14T06:19:49"
+  ],
+  [
+   "H-050",
+   "proposed",
+   "created",
+   "2026-12-14T06:23:36"
   ]
  ]
 }

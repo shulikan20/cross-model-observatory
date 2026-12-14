@@ -3630,3 +3630,37 @@ S1 holds in Qwen; S2 holds in OLMo and SmolLM. At f 0.75, matched is higher than
     instead: at the answer position, the notation-derived code is a quarter to a half of the plain-language rule
     difference, and removing that part removes most of the contrast.
   - This also explains S2 in OLMo and SmolLM: the matched direction removes the same large part at the last position.
+
+## 2026-12-14 06:23 UTC — Expectations: A-swap, does the code of one argument-swap rule swap the arguments of a different rule? (exploratory; H-050 proposed)
+
+- **Why:** every code result so far transfers rule *identity* between operations the model already has. Four of the
+  invented contrasts share one structural operation, swapping the roles of a and b:
+  - ordswap: 2a+b vs a+2b;
+  - sqswap: a·a+b vs a+b·b;
+  - tens: 10a+b vs 10b+a;
+  - abab: a·b+a vs a·b+b.
+
+  If a code carries "swap the arguments" rather than "this rule", it should switch a *different* swap rule's formula.
+  That would be a step toward computational transfer (the brief's third outcome): processing changes in a way that
+  generalises beyond the source rule.
+- **Prior hint:** A-cov saw tens switched by the sqswap code (0.69). That cell is partly seen data, so this test is
+  exploratory, not confirmatory.
+- **Design:**
+  - Within each model (Qwen-1.5B, SmolLM-1.7B, OLMo-1B). Target T is a swap rule, on its flipped val twin.
+  - Add α × (source code scaled to T's own code norm) at T's query positions, at f 0.75 (primary) and f 0.5; α 1 and 2.
+  - Sources: T's own code, the three other swap codes, four non-swap codes (opswap, pk5, off10, maxmin), and random
+    rows with T's norms.
+  - Script `experiments/p2_code_roleswap.py`; scorer `experiments/p2_code_roleswap_score.py RUN [frac] [alpha]`.
+
+**Expectations (f 0.75, α 2):**
+- **R0:** T is eligible if its own code gives E ≥ 0.5, with n ≥ 5 used items.
+- **R1 (shared swap operation):** in ≥ 2/3 models, ≥ half of eligible (swap source, swap target) cells reach E ≥ 0.4,
+  while the mean over non-swap sources is ≤ 0.15 and random ≤ 0.1.
+- **R2 (geometry, descriptive):** cosine between swap codes vs between non-swap and swap codes. It is reported but
+  decides nothing; similarity ≠ function.
+- **H-050 (proposed):** "Argument-swap rules share a code component that swaps a and b in other swap rules' formulas."
+  **Kill:** the median over swap-source cells is ≤ 0.15 in ≥ 2/3 models. The codes would then be rule-specific selectors.
+- **Lean:** weak, perhaps 40% for R1. Each formula's swap may be computed differently (×10 vs squaring vs doubling).
+- **Diagnoses:**
+  - If own codes fail R0 for most targets, the test is insensitive, not negative.
+  - If swap sources work but non-swap sources work about as well, the codes share a generic "other rule" push, not a swap.
