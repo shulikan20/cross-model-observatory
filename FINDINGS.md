@@ -5309,3 +5309,28 @@ Run `runs/p2-select-compute` (cloud), scorer `experiments/p2_select_compute_scor
 - Oracle on fit comparisons: 0.59 / 0.69 / 0.81 at 25 / 50 / 75% depth.
 - At α = 1: DINOv2 0.58, ViT 0.53, CLIP 0.71, random ViT 0.52, coordinates 0.48, random direction 0.53.
 - Not scored for H-066 (smoke model). The full explore run (4 LMs) has started on the cloud, one model per call.
+
+## 2026-12-14 15:31 UTC — Expectations: SC-2, does "select then compute" hold across families, without capture? (investigative; H-067)
+
+- **Why:** SC-1 needed capture, so only Qwen could be tested. A donor whose rule is worded the *other* way *and* whose
+  numbers differ separates the two transfers in any model that follows the rule.
+  - A band that carries only "which rule" gives the other wording's answer on the recipient's numbers (F).
+  - A band that carries the result gives the donor's answer (D).
+- **Design** (`experiments/p2_select_compute2.py`, `configs/p2_select_compute2.yaml`, val split):
+  - Rules: maxmin (larger/smaller) and opswap (+ / ×). 12 items each; the recipient's wording alternates.
+  - Attention or MLP outputs are patched per eighth of depth at post-operand positions (primary) and at question
+    positions.
+  - Candidates: own(x,y), other(x,y) = F, own(x',y'), other(x',y') = D.
+  - 7 models: Qwen-0.5B/1.5B/3B, SmolLM-360M/1.7B, OLMo-1B, Pythia-1.4B.
+- **Eligible cell** (model × rule): the recipient gives its own answer ≥ 0.6, and the donor run gives its own answer
+  ≥ 0.6.
+- **Per cell:**
+  - rule-only band = the shallowest band where a post-position patch (attention or MLP) gives F ≥ 0.3 and F > D;
+  - result band = the shallowest band giving D ≥ 0.5;
+  - the cell is *ordered* if a rule-only band exists and is shallower than the result band.
+- **H-067:** "Selecting a rule and computing its result happen at different depths, selection first, across
+  families." Supported if ≥ 75% of eligible cells are ordered and eligible cells come from ≥ 3 families.
+- **Kill:** no rule-only band in ≥ 50% of eligible cells, meaning rule and result only ever move together.
+- **Lean:** 55%. Qwen shows it, but other families may select and compute in one step.
+- **Machine:** the cloud, one model per call, after VR-1b. A smoke run (Qwen-0.5B, 1 item per rule) comes first; any
+  design change after it will be noted.
