@@ -569,11 +569,11 @@
   "evidence": "",
   "statement": "A one-dimension-per-position rule-code direction at the query positions is necessary for an in-context invented rule: swapping only that component to its flipped-rule value over the late layer band removes most of the rule.",
   "mode": "exploratory",
-  "status": "supported",
+  "status": "alive",
   "prediction": "band code-direction interchange median E <= 0.6 on in-format items in >=2/3 models, >=2/4 rules; random >= 0.9; other-rule clearly higher",
   "kill": "band code E >= 0.85 (median) in >=2/3 models",
   "family": "",
-  "updated": "2026-12-14T05:26:48"
+  "updated": "2026-12-14T06:00:24"
  },
  {
   "id": "H-049",
@@ -581,10 +581,10 @@
   "evidence": "",
   "statement": "Swapping only the in-notation rule-code direction over the late band at a plain-language prompt's differing positions removes most of the plain-language contrast, specifically (code <= 0.6, other >= code+0.3, random >= 0.9).",
   "mode": "confirmatory",
-  "status": "proposed",
+  "status": "alive",
   "prediction": "held-out (a,b): >=2/3 models pass (>=2 of maxmin/opswap/pk5 with n>=5); held-out models: >=2/3 of eligible models (>=2 eligible)",
   "kill": "nl band code median >= 0.85 in most eligible models in either test",
   "family": "",
-  "updated": "2026-12-14T05:26:48"
+  "updated": "2026-12-14T06:09:18"
  }
 ]

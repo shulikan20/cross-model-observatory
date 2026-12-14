@@ -46,8 +46,8 @@
   "question": "Does the model need the rule-code direction, or is it only one way to push the answer?",
   "could_show": "Necessity vs sufficiency; whether the invented-notation code is part of how plain-language comparisons are computed",
   "level": "causal",
-  "status": "explore done; held-out pairs and models running (H-049)",
-  "result": "Necessary in-format (E 0.0-0.3, random 1.0). In plain language the direction holds about 7% of the state difference but removing it takes away most of the contrast (0.18-0.59), in all 3 models."
+  "status": "explore done; control gap found, size-matched noise control running (A-nec2)",
+  "result": "Swapping the code direction removes the rule (in-format 0.0-0.3, plain language 0.18-0.59), but the random control moved the state much less; a same-share direction does as much in Qwen. Possibly a size effect; size-matched control running."
  },
  {
   "order": 5,

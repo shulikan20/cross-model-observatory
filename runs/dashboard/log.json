@@ -166,5 +166,9 @@
  {
   "at": "2026-12-14T05:27:00Z",
   "text": "The rule code is necessary, not only sufficient. Swapping just that one direction for its other-rule value removes the rule (random directions do nothing). In plain-language questions the direction is a small part of the internal difference (about 7%), yet removing it takes away most of larger-vs-smaller and add-vs-multiply in all three models. Now being checked on new number pairs and four new models (H-049)."
+ },
+ {
+  "at": "2026-12-14T06:09:00Z",
+  "text": "Correction to the last entry. The \"necessity\" test had a weak control: the random directions moved the internal state much less than the code swap did, and a same-share direction does as much in Qwen. So it may be a size effect. A size-matched noise control is running. Separately, the pre-registered held-out check (H-049) was not confirmed: new number pairs 3/3, new models 2/4 (needed 2/3)."
  }
 ]
