@@ -690,11 +690,11 @@
    "mode": "exploratory",
    "prediction": "report own-wording share >= 0.6 AND Tonly-direction decoding on the captured question exceeds the text-presence floor by >= 0.15 (layers >= 50%), in >= 3 of 4 eligible model x rule cells",
    "kill_criterion": "the Tonly-direction gap < 0.15 in most eligible cells (rule displaced, not unselected)",
-   "status": "refuted",
+   "status": "dropped",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T09:46:28",
-   "updated": "2026-12-14T10:04:23"
+   "updated": "2026-12-14T10:04:33"
   }
  ],
  "hypothesis_runs": [
@@ -1816,6 +1816,12 @@
    "refuted",
    "Dyn-3: R1+O1 in 1/4 cells (kill not reached; O1 insensitive, text-presence floor at ceiling). The 'statable' half fails in 3/4: Qwen-1.5B restates the ADJACENT rule (own 0.12, S 0.87). SmolLM-1.7B (S=maxmin) restates T (0.80) while applying S.",
    "2026-12-14T10:04:23"
+  ],
+  [
+   "H-058",
+   "dropped",
+   "Correction of the status set a minute earlier: not refuted, since the pre-registered kill (O1 gap < 0.15 in most cells) was not reached. Dropped because O1 cannot separate the explanations (floor at ceiling) and R1 fails in 3/4 cells; reformulated as a localisation test of symbol-to-rule lookup (next).",
+   "2026-12-14T10:04:33"
   ]
  ]
 }
