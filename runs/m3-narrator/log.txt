@@ -1,0 +1,22 @@
+03:04:47 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+03:06:51 [mem] footprint 3.7 GB (settled None, RAM 19 GB)
+03:07:26 [m3] doer qwen1.5b accuracy 0.305 (160s)
+03:07:55 [m3] self_mean auc 0.767 sel80 0.323
+03:07:55 [m3] self_first auc 0.493 sel80 0.287
+03:07:55 [m3] narr_q|0.25 auc 0.768 sel80 0.358
+03:07:55 [m3] narr_qa|0.25 auc 0.951 sel80 0.381
+03:07:55 [m3] doer_st|0.25 auc 0.766 sel80 0.365
+03:07:55 [m3] st+qa|0.25 auc 0.967 sel80 0.381
+03:07:55 [m3] narr_q|0.5 auc 0.757 sel80 0.360
+03:07:55 [m3] narr_qa|0.5 auc 0.976 sel80 0.381
+03:07:55 [m3] doer_st|0.5 auc 0.745 sel80 0.367
+03:07:55 [m3] st+qa|0.5 auc 0.985 sel80 0.381
+03:07:55 [m3] narr_q|0.75 auc 0.776 sel80 0.360
+03:07:55 [m3] narr_qa|0.75 auc 0.980 sel80 0.381
+03:07:55 [m3] doer_st|0.75 auc 0.774 sel80 0.365
+03:07:55 [m3] st+qa|0.75 auc 0.982 sel80 0.381
+03:07:55 [m3] narr_q|0.9 auc 0.765 sel80 0.362
+03:07:55 [m3] narr_qa|0.9 auc 0.983 sel80 0.381
+03:07:55 [m3] doer_st|0.9 auc 0.788 sel80 0.369
+03:07:55 [m3] st+qa|0.9 auc 0.976 sel80 0.381
+03:07:55 [m3] done
