@@ -706,5 +706,17 @@
   "kill": "no single attention band reaches 0.40 in either model",
   "family": "",
   "updated": "2026-12-14T10:05:48"
+ },
+ {
+  "id": "H-060",
+  "plain": "",
+  "evidence": "",
+  "statement": "Where a model follows max/min worded through the opposite concept ('whichever is not smaller'), its rule code points the way of the computation (max), not of the concept word.",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "prediction": "on held-out items and models that follow a negated wording (>= 50% of pairs pass): median ratio of negated-code E to own E on positive max/min targets >= 0.5 and mean cosine > +0.3, in >= 2/3 eligible models; kill: ratio <= 0 or cosine < 0 in >= 2/3",
+  "kill": "ratio <= 0 or cosine < 0 in >= 2/3 eligible models",
+  "family": "",
+  "updated": "2026-12-14T11:31:41"
  }
 ]

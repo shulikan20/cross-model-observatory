@@ -1,4 +1,4 @@
-updated: '2026-12-14T10:29:00Z'
+updated: '2026-12-14T11:31:00Z'
 eta_finish: 'Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel'
 items:
 - step: 1 Phase-1 close-out
@@ -489,28 +489,28 @@ items:
 - step: R Strengthen (D-036)
   title: 'A-neg: concept word vs computation ("whichever is not smaller")'
   why: Separates "concept of the operation" from "what is computed"
-  state: running
+  state: done
   machine: cloud
-  pct: 30
-  note: 'Running on Qwen-1.5B, SmolLM-1.7B, OLMo-1B'
+  pct: 100
+  note: 'The code follows the computation through negation (H-060 confirmed on held-out; 3 eligible models, others cannot follow negation)'
 - step: R Functional differentiation (D-036)
   title: 'Dyn-4: where does symbol capture happen? attention / MLP patching by band (H-059)'
   why: Localises rule selection as a function
-  state: queued
+  state: running
   machine: cloud
-  pct: 0
-  note: 'Smoke run found answer-prefix positions unpatched; fixed before the full run'
+  pct: 40
+  note: 'First run uninterpretable (new symbols weakened rule following); Dyn-4b with the original symbols queued'
 - step: R Observer / interpreter / self-monitor (D-036)
   title: 'Internal error signal beyond confidence; does the model report or use it?'
   why: Reopens the narrator idea inside one model, with three functions kept apart
-  state: planned
+  state: running
   machine: cloud
-  pct: 0
-  note: 'Needs a task where the model''s own confidence is a poor error signal; capture cases are a candidate'
+  pct: 10
+  note: 'SM-1 running: probe beyond confidence, Yes/No self-report, re-check'
 - step: R Internal communication (D-036)
   title: 'Latent vs text vs structured channels, same content and budget, by content type'
   why: Tests whether mapped states carry some kinds of information better than words
-  state: planned
+  state: queued
   machine: cloud
-  pct: 0
-  note: 'Budget-matched design: k positions of states vs k tokens of text'
+  pct: 5
+  note: 'COM-1 written: can one noun state carry two attributes (vs one word, two words, structured)?'
