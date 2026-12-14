@@ -4646,3 +4646,26 @@ Run: `runs/p2-code-neg/`; scores in `score.txt`.
 - **Leans:** K1 at about 45%. Phase 1 found the subject token carries identity rather than in-context facts, but
   prenominal adjectives may fold into the noun. C2 found about 0.4 of text through single positions. K2 at about 50%.
 - **Not assumed:** that latent beats text overall. text2 and struct are the reference with a larger budget.
+
+## 2026-12-14 10:55 UTC — Dyn-4, Qwen-1.5B: not interpretable (baseline premise failed), diagnosed
+
+`runs/p2-dyn-locus/qwen1.5b.json`.
+
+- **Application:** T's share is 0.23 with *only* T's rule in context (T-only) and 0.45 in the "captured" context. The
+  intervention presupposes T-only ≫ captured. Here there is no capture to repair, so the band profile (best gain
+  −0.01) says nothing about H-059.
+- **Report:** captured 0.64 vs T-only 0.87. That is weak capture, and controls reach +0.32, so it is also not
+  interpretable.
+- **Cause (named):** the design drew new symbols (※ ⊗ ♯ ⌘ ☆ ◆ ⊞ ♮) per item to vary items. With these symbols,
+  Qwen-1.5B does not follow "a + b" as T-only. Dyn-2 and Dyn-3 used the library symbols (| for opswap, ¶ for maxmin),
+  where T-only was followed (Tonly capture baseline 0.26 meant T share about 0.74) and capture was 0.96.
+- So capture, and rule following itself, depend on the symbol. I did not check the T-only baseline in the smoke run
+  (Qwen-0.5B showed T-only 0.68 for 2 items and I took that as a pass). Diagnosis category: the intervention did not
+  reach the intended state, because the state (capture) was absent.
+- **Decision:**
+  - SmolLM-1.7B's run continues as registered.
+  - A rerun with the library symbols (fixed; items vary by (x, y) and wording) follows as Dyn-4b, with an explicit
+    applicability gate: T-only share ≥ 0.6 and captured ≤ 0.3, median.
+  - SM-1 (queued) also draws these new symbols. Its pre-registered applicability gate (accuracy 0.2–0.8) still applies,
+    but a low accuracy there may reflect poor rule following, not capture. The capture rate it records separates the
+    two.
