@@ -514,7 +514,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-13T23:59:14",
-   "updated": "2026-12-14T02:40:57"
+   "updated": "2026-12-14T02:53:32"
   },
   {
    "id": "H-044",
@@ -730,6 +730,11 @@
   [
    "H-043",
    "runs/m3-narrator-v2",
+   "evidence"
+  ],
+  [
+   "H-043",
+   "runs/m3b-narrator",
    "evidence"
   ],
   [
@@ -1296,6 +1301,12 @@
    "running",
    "explore: K1,K2 met in 3/3 (thresholds set after explore); confirm on entities 12-23 running",
    "2026-12-14T02:47:51"
+  ],
+  [
+   "H-043",
+   "refuted",
+   "M3b: within difficulty, self 0.83 > state probe 0.73 > narrator 0.68; stacking adds nothing",
+   "2026-12-14T02:53:32"
   ]
  ]
 }

@@ -153,9 +153,9 @@
     the doer's own confidence (H-043)?
   could_show: Whether a separate interpretive component is grounded and useful, redundant, or just commentary
   level: functional, causal
-  status: done (refuted on first task); M3b difficulty-matched check running
+  status: done (refuted on first task, also with difficulty held fixed)
   result: Redundant here. Doer's own answer probability 0.95 AUROC; state probe 0.91; narrator reading text
-    0.89; question alone 0.88 (difficulty). Error detection on difficulty-matched items not yet tested.
+    0.89; question alone 0.88 (difficulty). Within a difficulty level, self 0.83 vs state 0.73 vs narrator 0.68.
 - order: 16
   block: M. Meaning-first × C
   experiment: 'M4 Channels by content type: discrete vs graded content through text, structured and latent

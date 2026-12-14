@@ -391,10 +391,10 @@ items:
 - step: M Meaning-first
   title: 'M3b: with item difficulty held fixed, does reading the doer''s state detect its errors?'
   why: In M3 the question alone predicted correctness (0.88), so every reader may only read difficulty
-  state: running
+  state: done
   machine: mac
-  pct: 30
-  note: Pre-registered (R1-R3); 1,200 fresh problems
+  pct: 100
+  note: 'No: within a difficulty level, own confidence 0.83 beats the state probe 0.73 and the narrator 0.68'
 - step: A Shared structure that works
   title: 'A-cov: are the late rules no map carried (max/min, squares, tens) a map-coverage problem?'
   why: Every difference map so far held the tested rule out; and is it A's state or just a fixed rule vector?

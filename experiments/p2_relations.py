@@ -140,6 +140,9 @@ def load_feats(S, log):
     idx1 = {(s["split"], s["pair"], s["rel"], s["jitter"]): k for k, s in enumerate(S1)}
     sel = np.array([idx1[(s["split"], s["pair"], s["rel"], s["jitter"] % 2)] for s in S])
     for m in LMS:
+        if m.startswith("enc:"):  # 2026-12-14 (M5): masked-LM encoder states, already at depth 0.5
+            F[m] = np.load(os.path.join(WCACHE, f"enc_{m[4:]}.npz"))["h"].astype(np.float64).reshape(len(S1), 2, -1).mean(1)[sel]
+            continue
         X, meta = load_cache(os.path.join(WCACHE, m.replace(":", "_")), "subj")
         L = X.shape[0] - 1; h = X[int(round(0.5 * L))].astype(np.float64)  # [n_facts, d], facts = scene x template
         F[m] = h.reshape(len(S1), 2, -1).mean(1)[sel]
@@ -260,8 +263,12 @@ def main():
     ap.add_argument("what", choices=["extract-vision", "extract-lm", "analyse", "sheet"])
     ap.add_argument("--split", default="explore")
     ap.add_argument("--v2", action="store_true", help="G3b scenes (render_v2), cache/relations_v2")
+    ap.add_argument("--lms", default=None, help="2026-12-14 (M5): comma-separated target LMs (enc:<name> = encoder)")
+    ap.add_argument("--tag", default="", help="suffix for the results file")
     a = ap.parse_args()
-    global V2, VCACHE
+    global V2, VCACHE, LMS
+    if a.lms:
+        LMS = a.lms.split(",")
     if a.v2:
         V2, VCACHE = True, os.path.join(ROOT, "cache", "relations_v2")
     run = os.path.join(ROOT, "runs", "p2-relations"); os.makedirs(run, exist_ok=True)
@@ -296,7 +303,7 @@ def main():
             sheet.paste(render_v2(s, distractors=pool[s["split"]]) if V2 else render(s), (224 * (i % 5), 224 * (i // 5)))
         sheet.save(os.path.join(run, f"contact_sheet{'_v2' if V2 else ''}.png"))
     else:
-        dump(analyse(a.split, log), os.path.join(run, f"results_{'v2_' if V2 else ''}{a.split}.json"))
+        dump(analyse(a.split, log), os.path.join(run, f"results_{'v2_' if V2 else ''}{a.split}{'_' + a.tag if a.tag else ''}.json"))
 
 
 if __name__ == "__main__":
