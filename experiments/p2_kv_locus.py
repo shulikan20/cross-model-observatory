@@ -29,6 +29,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 def comps(model, i):
     b = models.blocks(model)[i]
+    if hasattr(b, "attention") and not hasattr(b, "self_attn"):  # GPT-NeoX (Pythia): fused QKV, so no k/v hooks
+        return {"attn": b.attention.dense, "mlp": b.mlp}
     return {"k": b.self_attn.k_proj, "v": b.self_attn.v_proj, "attn": b.self_attn.o_proj, "mlp": b.mlp}
 
 
