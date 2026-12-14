@@ -209,6 +209,6 @@
   question: Through which component and at which depth does an in-context rule reach the question being answered?
   could_show: Whether models of different families read the rule in at the same relative depth, and whether reading and processing are staged
   level: causal
-  status: explore done; held-out items and models running (H-053)
+  status: done (H-053 not confirmed; holds in 4 of 5 models)
   result: Attention at the question reads the rule in one window at 50-75% depth in all three families; question MLPs just after are needed
     for most rules. Keys/values at the rule tokens were a flawed measure (they also feed the rest of the rule).

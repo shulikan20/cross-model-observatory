@@ -241,3 +241,8 @@
     codes swap rules that were reworded the same way (names swapped vs operator moved) far more than rules computing
     the same thing worded differently. Confirmed on held-out items in two Qwen models (H-051); other families could
     not be tested because they do not follow these rules.'
+- at: '2026-12-14T07:42:00Z'
+  text: 'First experiments on attention and MLP outputs instead of the residual stream. In four of five models
+    (three families) the rule enters the question through attention in one narrow window at 50-75% depth, then the
+    question MLPs right after it process it. The 3B model spreads the read-in over a wider stretch, so the general
+    claim (H-053) was not confirmed on held-out models.'

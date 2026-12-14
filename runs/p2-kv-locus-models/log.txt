@@ -1,0 +1,11 @@
+07:27:48 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+07:29:48 [mem] footprint 7.8 GB (settled None, RAM 16 GB)
+07:31:48 [mem] footprint 7.8 GB (settled None, RAM 16 GB)
+07:33:48 [mem] footprint 7.8 GB (settled None, RAM 16 GB)
+07:35:48 [mem] footprint 7.8 GB (settled None, RAM 16 GB)
+07:37:48 [mem] footprint 7.8 GB (settled 7.8, RAM 16 GB)
+07:38:10 [klocus] qwen3b done (622s), 39/48 used
+07:39:48 [mem] footprint 2.1 GB (settled 7.8, RAM 16 GB)
+07:40:17 [klocus] qwen0.5b done (127s), 28/48 used
+07:41:20 [klocus] smollm360m done (63s), 13/48 used
+07:41:20 [klocus] done

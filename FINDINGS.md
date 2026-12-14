@@ -3873,3 +3873,31 @@ into the query positions by attention in a window of two adjacent eighths of dep
 - **Outcome rule:** confirmed_heldout if both tests pass. **Kill:** in ≥ half of eligible models, most rules have no
   eighth with attn_q ≤ 0.5.
 - **MLP staging:** reported descriptively only; I could not fix a robust criterion for it from these data.
+
+## 2026-12-14 07:42 UTC — Result: H-053 (confirmatory). Test split passed (3/3); held-out models failed (1/2 eligible). Not confirmed: in Qwen-3B the read-in is spread out
+
+- **Runs:** `runs/p2-kv-locus-test` and `runs/p2-kv-locus-models`; scored with `python3 -m experiments.p2_kv_locus_h053 <run>`.
+- **Test 1, test split: passed in 3/3 models, 9/10 rules.**
+  - Qwen-1.5B 3/4; pk5 fails again (0.70–0.73, no window ≤ 0.5).
+  - SmolLM-1.7B 3/3, OLMo-1B 3/3. pk5 became eligible in both on test (n = 5) and passes.
+  - Minimum attn_q in the window: 0.07–0.43. Outside the window: ≥ 0.63.
+- **Test 2, held-out models: failed.**
+  - Qwen-0.5B passes 2/3 (opswap −0.01 and sqswap 0.20, both at b4). maxmin has two separate dips (b4 0.17, b6 0.41).
+  - Qwen-3B fails 0/3: maxmin b4 0.37 but b6 0.53 outside the window; opswap 0.85–0.90 in every eighth; pk5 0.78–0.80.
+  - SmolLM-360M is not eligible (1 rule with n ≥ 5; opswap there passes with b5 0.08).
+  - 1/2 eligible models < 2/3.
+- **Result:** H-053 is not confirmed. Its general cross-family form is refuted by Qwen-3B. By test 2 alone, the kill
+  condition is reached (Qwen-3B is half the eligible held-out models). Across all five eligible models it holds in four.
+- **Observation (Qwen-3B):** no single eighth of attention carries the rule, but the all-layer swap still flips it
+  (0.00). The read-in is spread over b4–b6, each eighth partial.
+  - The query MLP stage right after is as sharp as in the smaller models: opswap b6 0.04, pk5 b6 0.09, maxmin b5–b6 0.43–0.48.
+  - Size-matched noise stays 0.87–1.0 for attention.
+- **Observation (all four Qwen models):** the KV swap at the rule tokens in the *first* eighth flips the rule (−0.01 to
+  0.04). It never does in SmolLM or OLMo. Qwen's rule text spreads the changed word to the following rule tokens in its
+  first layers. This is a family difference in an early stage, not in the read-in.
+- **Reading:**
+  - In four of five evaluable models (1–2B, 3 families) the rule enters the query through attention in about one
+    eighth of depth at 50–75%.
+  - The 3B model spreads that over about three eighths. That fits a "redundancy grows with scale" story, but it is one
+    model, so this is a hypothesis.
+  - The MLP processing stage after the read-in looks more stable across models than the read-in itself.

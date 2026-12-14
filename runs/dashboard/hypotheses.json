@@ -610,5 +610,29 @@
   "kill": "mean difference <= 0",
   "family": "",
   "updated": "2026-12-14T06:51:16"
+ },
+ {
+  "id": "H-052",
+  "plain": "",
+  "evidence": "",
+  "statement": "An in-context invented rule is read from the rule tokens into the query positions by attention in a narrow band (one eighth of depth) at a similar relative depth across model families, then processed by the query positions' MLPs in the following layers.",
+  "mode": "exploratory",
+  "status": "dropped",
+  "prediction": "K1: one eighth b* with KV@rule E<=0.3, all others >=0.7, for >=2/3 rules in >=2/3 models (b* in 37.5-75% depth); K2 attn@query at b* <=0.3; K3 MLP@query after b* <=0.3 and >=0.7 before; noise at b* >=0.7",
+  "kill": "in >=2/3 models, >=2/3 rules have no single eighth below 0.7",
+  "family": "",
+  "updated": "2026-12-14T07:12:06"
+ },
+ {
+  "id": "H-053",
+  "plain": "",
+  "evidence": "",
+  "statement": "The in-context rule is read into the query positions by attention within a window of two adjacent eighths of depth located between 37.5% and 87.5%, across model families.",
+  "mode": "confirmatory",
+  "status": "refuted",
+  "prediction": "per rule: min attn@query E in window <=0.5, all outside >=0.6, window in b3-b6, size-matched noise in window >=0.7; >=2/3 rules per model; test split: all 3 main models pass; held-out models: >=2/3 of eligible pass",
+  "kill": "in >= half of eligible models, most rules have no eighth with attn@query <= 0.5",
+  "family": "",
+  "updated": "2026-12-14T07:42:18"
  }
 ]

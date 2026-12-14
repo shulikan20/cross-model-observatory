@@ -60,6 +60,16 @@
   "result": "No general swap code. Codes switch rules whose wording changed the same way (variables swapped vs operator moved) far more than rules computing the same thing worded differently; 8/8 on test items."
  },
  {
+  "order": 4.8,
+  "block": "D. Intervention targets beyond the residual stream",
+  "experiment": "K-locus, patch KV entries, attention outputs and MLP outputs by depth band (H-052, H-053)",
+  "question": "Through which component and at which depth does an in-context rule reach the question being answered?",
+  "could_show": "Whether models of different families read the rule in at the same relative depth, and whether reading and processing are staged",
+  "level": "causal",
+  "status": "done (H-053 not confirmed; holds in 4 of 5 models)",
+  "result": "Attention at the question reads the rule in one window at 50-75% depth in all three families; question MLPs just after are needed for most rules. Keys/values at the rule tokens were a flawed measure (they also feed the rest of the rule)."
+ },
+ {
   "order": 5,
   "block": "G3. Relations across modalities",
   "experiment": "Spatial relations: vision vs language models (H-032, then redesigned G3b / H-033)",

@@ -1,1 +1,12 @@
 07:12:04 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+07:14:04 [mem] footprint 4.5 GB (settled None, RAM 16 GB)
+07:16:04 [mem] footprint 4.5 GB (settled None, RAM 16 GB)
+07:18:04 [mem] footprint 4.5 GB (settled None, RAM 16 GB)
+07:18:44 [klocus] qwen1.5b done (400s), 43/48 used
+07:20:04 [mem] footprint 4.3 GB (settled None, RAM 16 GB)
+07:22:04 [mem] footprint 4.3 GB (settled 4.3, RAM 16 GB)
+07:24:00 [klocus] smollm1.7b done (316s), 32/48 used
+07:24:04 [mem] footprint 2.0 GB (settled 4.3, RAM 16 GB)
+07:26:04 [mem] footprint 4.3 GB (settled 4.3, RAM 16 GB)
+07:27:44 [klocus] olmo1b done (224s), 30/48 used
+07:27:44 [klocus] done

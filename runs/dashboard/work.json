@@ -647,5 +647,16 @@
   "note": "No general swap code (H-050 dropped). Code follows the textual edit, not the computation (H-051 confirmed on test items, 8/8; Qwen only)",
   "updated": "2026-12-14T01:40:00Z",
   "eta_finish": "Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel"
+ },
+ {
+  "step": "D Intervention targets",
+  "title": "K-locus: KV, attention-output and MLP-output patching by depth (H-053)",
+  "why": "The brief lists attention outputs and the KV cache as targets; nothing had used them",
+  "state": "done",
+  "machine": "cloud",
+  "pct": 100,
+  "note": "Attention read-in in one window at 50-75% depth in 4/5 models (test items too); Qwen-3B spreads it (H-053 not confirmed). MLP stage after it in all",
+  "updated": "2026-12-14T01:40:00Z",
+  "eta_finish": "Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel"
  }
 ]

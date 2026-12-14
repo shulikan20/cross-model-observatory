@@ -630,11 +630,11 @@
    "mode": "confirmatory",
    "prediction": "per rule: min attn@query E in window <=0.5, all outside >=0.6, window in b3-b6, size-matched noise in window >=0.7; >=2/3 rules per model; test split: all 3 main models pass; held-out models: >=2/3 of eligible pass",
    "kill_criterion": "in >= half of eligible models, most rules have no eighth with attn@query <= 0.5",
-   "status": "proposed",
+   "status": "refuted",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T07:11:59",
-   "updated": "2026-12-14T07:11:59"
+   "updated": "2026-12-14T07:42:18"
   }
  ],
  "hypothesis_runs": [
@@ -921,6 +921,16 @@
   [
    "H-052",
    "p2-kv-locus",
+   "evidence"
+  ],
+  [
+   "H-053",
+   "p2-kv-locus-models",
+   "evidence"
+  ],
+  [
+   "H-053",
+   "p2-kv-locus-test",
    "evidence"
   ]
  ],
@@ -1650,6 +1660,12 @@
    "dropped",
    "Correction: status 'dropped', not 'refuted'. The kill was not met; the strict K1 failed because the kv_rule target was not a clean measure of the query read-in (design flaw), so the data neither support nor refute it. Superseded by H-053.",
    "2026-12-14T07:12:06"
+  ],
+  [
+   "H-053",
+   "refuted",
+   "Test split 3/3 models (9/10 rules); held-out models 1/2 eligible (Qwen-0.5B pass, Qwen-3B 0/3: read-in spread over b4-b6, each eighth partial). General form refuted by Qwen-3B; holds in 4/5 eligible models (1-2B, 3 families).",
+   "2026-12-14T07:42:18"
   ]
  ]
 }

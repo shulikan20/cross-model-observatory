@@ -1,0 +1,19 @@
+name: p2-kv-locus-models
+date: 2026-12-14
+mode: confirmatory
+seed: 0
+contrast_items: true
+footprint_items: true
+rules:
+- maxmin
+- opswap
+- pk5
+- sqswap
+max_pairs_per_rule: 12
+n_bands: 8
+min_gap: 1.0
+models:
+- qwen3b
+- qwen0.5b
+- smollm360m
+eval_split: test
