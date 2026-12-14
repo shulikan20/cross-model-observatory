@@ -1,0 +1,7 @@
+{
+ "worker": "mac",
+ "host": "Nazars-MacBook-Pro.local",
+ "started": "2026-12-14T12:14:57+00:00",
+ "heartbeat": "2026-12-14T12:14:57+00:00",
+ "cmd": "python3 -m experiments.p2_dyn_distance && python3 experiments/p2_dyn_distance_score.py > runs/p2-dyn-distance/score.txt"
+}
