@@ -143,6 +143,8 @@ def main():
     rng = np.random.default_rng(cfg["seed"])
     res["shuffle_auc"] = cv_auc(DF[dl[cfg["fracs"][-1]]], rng.permutation(y), cfg["seed"])[0]
     res["rows"] = rows
+    if cfg.get("save_preds"):  # 2026-12-14, M3b: out-of-fold predictions for the difficulty-stratified analysis
+        res["preds"] = {nm: [float(v) for v in p] for nm, p in P.items()}
     dump(res, os.path.join(run, "result.json"))
     for nm, v in res["signals"].items():
         log(f"[m3] {nm} auc {v['auc']:.3f} sel80 {v['sel80']:.3f}")

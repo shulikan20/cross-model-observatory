@@ -304,3 +304,8 @@ jobs:
     deps: [m3-narrator-v2b-smoke]
     done: runs/m3-narrator-v2/result.json
     cmd: python3 -m experiments.m3_narrator
+  - id: m3b-narrator
+    where: mac   # Block M, M3b: difficulty held fixed (FINDINGS 2026-12-14 M3b expectations)
+    deps: [m3-narrator-v2]
+    done: runs/m3b-narrator/result.json
+    cmd: python3 -m experiments.m3_narrator --config configs/m3b_narrator.yaml

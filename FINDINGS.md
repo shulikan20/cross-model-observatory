@@ -2858,3 +2858,19 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - So the readers learn difficulty beyond magnitude. They do not detect the doer's *specific* errors better than the doer's own log-prob.
 - **Diagnosis category:** not "no structure". The structure exists (state probe 0.91), but it is not more informative than a cheaper signal.
 - **Caveats:** one task, one doer, linear probes. A difficulty-matched set, where the question alone is near chance, would test error detection proper. Recorded as a possible follow-up, not queued.
+
+## 2026-12-14 02:41 UTC — M3b expectations: error detection with difficulty held fixed (exploratory)
+- **Why:** in M3 v2 the question alone predicted correctness at 0.88, so every reader may only be reading difficulty. M3b asks whether the doer's state or the narrator carries information about *this* error that the doer's own answer probability lacks.
+- **Design:**
+  - fresh problems (seed 1, 1,200, same 3 × 2-digit range);
+  - layers f 0.5 and 0.9, chosen on v2;
+  - out-of-fold predictions saved.
+  - "Difficulty" is the question-only narrator probe (narr_q|0.5). Within-difficulty AUROC is the AUROC inside its quintiles, weighted by n.
+  - Stacking: a 5-fold logistic regression on [self, logit(probe)].
+- **Readings** (scorer `experiments/m3b_score.py`):
+  - **R1:** within-difficulty AUROC of doer_st|0.5 ≥ self + 0.03.
+  - **R2:** self + doer_st stacked ≥ self + 0.02 (overall AUROC).
+  - **R3:** self + narr_qa stacked ≥ self + 0.02.
+- **Kill (for "a state reader adds error knowledge"):** R1 and R2 both not met.
+- **Expectation:** none of R1–R3 is met. The doer's own probability already carries its error signal.
+- **Caveat:** the difficulty proxy is itself a learned probe; residual difficulty may remain within quintiles.
