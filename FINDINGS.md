@@ -2733,3 +2733,23 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **At 0.75:** same-form is still only 0.06–0.16.
 - **Geometry** does not predict which form pairs transfer (ρ −0.41 to 0.00).
 - **H-041 confirmed on held-out entities** (same 3 models; not replicated). Scope, as written in the M1 observation: content *after retrieval* onto the question tokens is form- and language-independent. Whether stored content is form-invariant is M1b's question.
+
+## 2026-12-14 01:35 UTC — M2 OBSERVATION (explore entities), scored against D1/D2
+`runs/m2-dissociation` (cloud), `experiments/m2_score.py` (committed before results). 36 contents per model.
+- **Instructed shift ΔS_instr** ("Antworte auf Deutsch."): Qwen 6.17, SmolLM 4.28, OLMo 0.87 nats. OLMo barely follows the instruction, which makes its D1 bar low.
+- **Style steering** (ΔS nats / English-frame content retention / German-frame retention / random ΔS):
+  - Qwen 0.9 ×1: 5.87 / 0.84 / 0.95 / 0.22. Qwen 0.9 ×2: 8.67 / 0.71 / 0.92 / 0.43.
+  - SmolLM 0.75 ×2: 7.13 / 0.82 / 0.90 / 0.10. SmolLM 0.9 ×2: 7.27 / 0.83 / 0.93 / 0.29.
+  - OLMo 0.75 ×2: 3.84 / 0.99 / 1.02 / 0.11. OLMo 0.9 ×2: 4.44 / 0.86 / 0.97 / 0.24.
+  - At 0.25–0.5 the style direction moves little and costs more content.
+- **Content patch** (question frame from the v1 twin; E / |ΔS|):
+  - at 0.9: Qwen 0.65 / 0.35, SmolLM 0.83 / 0.29, OLMo 0.73 / 0.44;
+  - below 0.75: no effect (as in M1).
+- **D1:** SmolLM met (0.75 ×2, 0.9 ×2); OLMo met (0.75 ×2/×4, 0.9 ×2/×4); Qwen not met (near miss: 5.87 < 6.17 at retention 0.84). **D2:** met in 3 of 3.
+- **H-042 supported (explore)** by the registered rule.
+- **Observations:**
+  - **Separability is graded, not absolute.** There is a range of doses where the output language moves by several nats with the answer intact (retention ≥ 0.8). Beyond it, retention falls faster under the style direction than under a random direction of the same size (Qwen 0.9 ×2: 0.71 vs 0.92). The style direction does touch content-relevant computation, but mildly.
+  - **Content survives into the target language.** Retention read with the German frame stays 0.90–0.97 where the English-frame retention falls to 0.7–0.8. Part of the apparent loss is a frame mismatch: the model is being asked for English while pushed toward German.
+  - **The reverse direction is clean:** swapping the retrieved content changes the answer and leaves the language nearly untouched (≤ 0.44 nats against shifts of 4–10).
+  - **Where:** language realisation is steerable late (0.75–0.9), at the same depth where retrieved content sits. The two share depth but use separable directions.
+- **Next:** confirm run on the confirm entities (one look), with the same criteria.

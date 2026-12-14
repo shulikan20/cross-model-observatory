@@ -30,3 +30,13 @@
 01:25:06 [mem] footprint 8.4 GB (settled 4.5, RAM 16 GB)
 01:25:26 [m2] olmo1b content 1/36
 01:26:59 [m2] olmo1b content 7/36
+01:27:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:28:35 [m2] olmo1b content 13/36
+01:29:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:30:22 [m2] olmo1b content 19/36
+01:31:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:32:08 [m2] olmo1b content 25/36
+01:33:06 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+01:33:45 [m2] olmo1b content 31/36
+01:35:05 [m2] olmo1b done 730s
+01:35:05 [m2] done
