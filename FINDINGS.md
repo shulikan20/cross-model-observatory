@@ -5616,3 +5616,56 @@ Script: `experiments/p2_geo_calib.py` (to be written after this entry); helpers 
 - **R3:** the null 95th percentile τ is ≥ 0.60 for the image-only cells. Lean 60%.
 
 **Script:** `experiments/p2_relations_calib.py`, run on the Mac, where the caches are.
+
+## 2026-12-14 22:13 UTC — Expectations: RF-1, what does the rule code track? A rule-content factorial (exploratory, val; D-041 item 2)
+**Question.** H-057 showed that synonyms share a code, and H-060 that the code follows the computation through a negation. Neither separates *mathematical function* from *procedure*, *wording*, or *output space*. Todd et al.'s function-vector work is the methodological reference:
+- a code averaged over many contexts;
+- transplanted into contexts that differ in one factor;
+- read by its causal effect, not its geometry.
+
+**New twins** (`lab/data/rules.py` FACT_SPECS, opt-in; symbols not used before):
+
+| rule | clean → flipped | function contrast | procedure | concept word | output space |
+|---|---|---|---|---|---|
+| mm_procw ◇ | "a + b minus the smaller of a and b" → "… the larger …" | max → min (same as maxmin) | arithmetic | **reversed** (smaller → larger) | operands |
+| mm_procf ○ | "a + b - min(a, b)" → "a + b - max(a, b)" | max → min | arithmetic | reversed (min → max) | operands |
+| firstsec △ | "the first of a and b" → "the second of a and b" | a → b (not max/min) | selection | none shared | **operands (same as maxmin)** |
+
+Existing rules: maxmin, mm_fn, mm_big (synonym controls, H-057), opswap (other computation).
+
+**Design.** `experiments/p2_code_roleswap.py` with `configs/p2_code_fact.yaml`, the same procedure as A-para:
+- codes at depth 0.75 from train twins, added norm-matched at alpha 1 at the target's flipped-twin query positions;
+- readout E per item; random-direction control;
+- targets maxmin, mm_procw, mm_procf, firstsec; val split, ≤ 24 pairs per target;
+- models Qwen-1.5B, Qwen-3B, SmolLM-1.7B, OLMo-1B.
+
+**Gates:**
+- **Competence:** a pair is used only if the model follows both twins (Mc − Mf ≥ 1, as before).
+- A target counts if it has ≥ 5 used pairs and own E ≥ 0.3.
+- A model enters a comparison only if both the source rule and the target pass the gate. A source that fails as a target still gets a code, so the source must pass too.
+
+**Measure.** ratio(s → t) = median E(source code) / median E(own code), over the target's used pairs.
+
+**Rival predictions for the key cell, procedure codes → maxmin target (and maxmin → procedure targets):**
+
+| account of the code | predicted ratio |
+|---|---|
+| **function** | ≥ 0.5 for both mm_procw and mm_procf |
+| **wording / concept word** | ≤ −0.25: the code points the opposite way, because the concept word is reversed |
+| **procedure-specific** | \|ratio\| < 0.25, while the synonyms (mm_fn, mm_big) give ≥ 0.5 |
+
+**Output-space / operand-position test (firstsec ↔ maxmin):**
+- maxmin targets are split by operand order. A code meaning "emit the other operand / the second position" moves max → min on items with a > b, and away from min on items with a < b.
+- **Position account:** E(firstsec → maxmin | a > b) − E(… | a < b) ≥ 0.5.
+- **Function account:** both near 0 (\|E\| < 0.2).
+- **Output-space account** ("pick the other operand" regardless of order): E ≥ 0.5 on both splits.
+
+**Interpretation** (descriptive only): for each new rule and model, which function the model's preferred twin answer matches. Where a model follows mm_procw while misreading it, codes are compared with the function the model computes.
+
+**Leans:**
+- function account for the procedure codes in ≥ 2 of the eligible models: about 50%;
+- wording account: about 25%;
+- firstsec: function account (no transfer), about 60%.
+- Competence risk: small models may not compute "a + b minus the smaller of a and b". If fewer than 2 models pass the gate for the procedure rules, the result is **inconclusive (competence)**, not negative.
+
+**Next step if the pattern is clear:** a one-look confirmation on the test split, with the same code and scorer.

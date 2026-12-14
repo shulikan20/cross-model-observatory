@@ -85,7 +85,7 @@ def main():
             T = p["key"].split("/")[1]
             pr = (p["a_c"], p["a_f"])
             Mc, Mf = margin(p["ic"], pr), margin(p["if_"], pr)
-            row = dict(target=T, Mc=Mc, Mf=Mf, used=Mc - Mf >= cfg["min_gap"])
+            row = dict(target=T, Mc=Mc, Mf=Mf, used=Mc - Mf >= cfg["min_gap"], item=p.get("item"))
             if not row["used"]:
                 rows.append(row); continue
             base_states = all_states(model, tok, [p["if_"]], sorted(set(lays.values())))[0]
