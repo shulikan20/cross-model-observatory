@@ -4798,3 +4798,36 @@ SmolLM-1.7B 0.32, OLMo-1B 0.23. E0 met in all three.
 - **Kill for the "independent route" speculation:** neither R1 nor R2 for any doer.
 - **Leans:** R2 at about 55%. Every model said Yes in 81–100% of items in SM-1, so a Yes bias may flatten all
   monitors. R1 at about 40%.
+
+## 2026-12-14 12:12 UTC — Result: SM-2 (exploratory; Mac). Monitors endorse captured answers; routing the check through a restatement moves every monitor up, and only one gets clearly above chance
+
+Run: `runs/p2-selfmon2/`; scores in `score.txt`. AUROC for the doer's correctness; 0.5 = chance, below 0.5 =
+inverted.
+
+| monitor → doer | Qwen-1.5B | SmolLM-1.7B | OLMo-1B |
+|---|---|---|---|
+| Qwen-1.5B, direct / restate | 0.35 / **0.58** | 0.51 / **0.70** | 0.48 / **0.67** |
+| SmolLM-1.7B, direct / restate | 0.04 / 0.07 | 0.29 / 0.41 | 0.16 / 0.19 |
+| OLMo-1B, direct / restate | 0.11 / 0.23 | 0.47 / 0.56 | 0.25 / 0.35 |
+
+**As pre-registered:**
+- R1 not met. Only SmolLM restates well enough (0.79), and its gain is +0.12.
+- R2 met by its letter (2/3: Qwen as monitor beats the SmolLM and OLMo self-reports by +0.22 and +0.23).
+- Kill not met.
+
+**Honest reading** (an interpretation after seeing the data; the pre-registered criterion did not distinguish this):
+- R2's gains run from *inverted* toward chance: 0.29 → 0.51, 0.25 → 0.48. A monitor at 0.5 catches nothing. R2 was
+  the wrong criterion: it should have required AUROC > 0.5 + margin. By that standard, no direct check catches errors
+  above chance.
+- **Observation:** direct checks are at or below chance for every monitor–doer pair (0.04–0.51). SmolLM judging Qwen
+  gives 0.04: it says Yes almost exactly when Qwen is wrong. Monitors in this task endorse the answer that the
+  adjacent-rule lookup produces, whoever gave it. That is SM-1's shared-lookup failure, now across models.
+- **Observation:** the restatement route raises every monitor (+0.03 to +0.23). Only Qwen with restatement is clearly
+  above chance (0.58–0.70), even though its restatement itself is right only 54% of the time.
+- **Reading (Hypothesis):** what separates monitors here is not access to the doer's states or being a different
+  model, but whether the check *re-derives the rule through a route that the capture bias does not control*.
+  Restating gives such a route, partly.
+- This supports the brief's distinction between interpreter and self-monitor: a report can be fully consistent with the
+  model's own process and still systematically wrong.
+- **Not shown:** any internal error signal beyond the inputs (SM-1), or any monitor that changes behaviour (re-check
+  copies the first answer).
