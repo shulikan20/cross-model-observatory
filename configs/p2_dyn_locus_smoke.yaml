@@ -1,0 +1,10 @@
+name: p2-dyn-locus-smoke
+date: 2026-12-14
+mode: exploratory        # Dyn-4: FINDINGS 2026-12-14 expectations (H-059)
+seed: 0
+S: maxmin                # stated last (captures)
+T: opswap                # queried
+tasks: [apply, report]
+n_items: 2
+n_bands: 8
+models: [qwen0.5b]

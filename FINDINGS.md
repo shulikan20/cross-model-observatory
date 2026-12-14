@@ -4442,3 +4442,30 @@ Run: `runs/p2-dyn-select/`; scores in `score.txt`.
   restores T for both report and application.
 - That is a test of selection as a localised function (D-036 item 4), with a functional readout instead of
   decodability.
+
+## 2026-12-14 10:05 UTC — Expectations: Dyn-4, where does symbol capture happen? (exploratory; H-059; D-036 item 4)
+
+- **Design** (`experiments/p2_dyn_locus.py`, `configs/p2_dyn_locus.yaml`):
+  - Captured context "T rule (opswap wording) + S rule (maxmin) + question". Symbols are drawn from 8 new ones, so the
+    items vary.
+  - Two questions:
+    - apply, " So x sT y =": readout is T's share of the four full answers;
+    - report, " In other words, a sT b means": readout is the share of T's given wording among four.
+  - Patching at the question's positions, per eighth of depth and for all layers:
+    - attn_T / mlp_T: attention or MLP outputs from a T-only context (T selected);
+    - controls: attention outputs from an S-only context (attn_S), and size-matched noise along a fixed random direction.
+  - Models: Qwen-1.5B and SmolLM-1.7B, the two with capture for S = maxmin. 16 items per question.
+  - Scorer: `experiments/p2_dyn_locus_score.py`.
+
+**Expectations:**
+- **S1 (capture happens at attention read-in):** for application, one attention band between 37.5% and 75% depth
+  raises T's share by ≥ 0.40 over the captured baseline, with both controls < 0.15, in both models.
+- **S2:** the same for report, in Qwen. In Dyn-3, Qwen's restatement was captured; SmolLM's mostly was not.
+- **S3 (localised):** the best single band gives ≥ 50% of the gain from patching all layers' attention outputs.
+- **H-059 (proposed):** "Symbol capture arises where the question reads in its rule through attention, in one
+  mid-to-late band." Supported if S1 and S3 hold in both models for application.
+- **Alternatives:**
+  - restoration needs many bands (distributed lookup);
+  - restoration works through MLP outputs (a computation-stage error);
+  - no attention patch restores T (capture fixed before the question, e.g. at the symbol token).
+- **Lean:** S1 about 50%. K-locus found the read-in window at 50–75%, but that was for a single rule.

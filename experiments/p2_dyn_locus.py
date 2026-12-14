@@ -1,0 +1,138 @@
+"""Dyn-4: where does symbol capture happen? Patch the question's attention / MLP outputs, band by band, from a context in
+which the queried rule T is the only rule (T selected) into the captured context "T rule + S rule + question".
+FINDINGS 2026-12-14 Dyn-4 expectations (H-059).
+
+Items: (x, y) and a symbol pair (sT, sS) drawn from SYMS (T and S keep their wordings; only symbols vary).
+Questions: apply " So x sT y ="  (candidates: T clean / T flipped / S X / S Y answers, full strings)
+           report " In other words, a sT b means"  (candidates: the four wordings)
+Readout: T share = softmax over the four candidates, mass on T's two candidates (apply) or T's given wording (report).
+Conditions per band (eighths of depth, plus all layers), at the question's positions (aligned from the end):
+  attn_T   o_proj output from the T-only donor        mlp_T   MLP output from the T-only donor
+  attn_S   o_proj output from an S-only donor (control: S rule alone, the same question)
+  noise    o_proj output + |donor_T - own| per position along a fixed random unit direction (size-matched)
+Baselines: captured (no patch), T-only, S-only.
+"""
+import argparse
+import os
+import time
+
+import numpy as np
+import torch
+import yaml
+
+from experiments.p2_dyn_conflict import SPEC
+from experiments.p2_kv_locus import comps
+from lab import models
+from lab.data.rules import _split
+from lab.runs import Logger, dump, make_run_dir
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SYMS = ["※", "⊗", "♯", "⌘", "☆", "◆", "⊞", "♮"]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="configs/p2_dyn_locus.yaml")
+    a = ap.parse_args()
+    torch.set_grad_enabled(False)
+    cfg = yaml.safe_load(open(a.config))
+    run = os.path.join(ROOT, "runs", cfg["name"]); make_run_dir(cfg, run)
+    log = Logger(os.path.join(run, "log.txt"))
+    rng = np.random.default_rng(cfg["seed"])
+    for m in cfg["models"]:
+        path = os.path.join(run, f"{m}.json")
+        if os.path.exists(path):
+            continue
+        t0 = time.time()
+        model, tok = models.load(m); dev = next(model.parameters()).device; L = models.n_layers(model)
+        nb = cfg["n_bands"]
+        bands = {f"b{j}": list(range(round(j * L / nb), round((j + 1) * L / nb))) for j in range(nb)}
+        bands["all"] = list(range(L))
+
+        def run_lp(prompt_ids, cont_ids, capture=None, patch=None):
+            """Sum log-prob of cont_ids after prompt_ids; capture {(i, nm): P} -> arrays; patch {(i, nm): (P, V)}."""
+            out, hs = {}, []
+            for (i, nm), P in (capture or {}).items():
+                def hk(mod, inp, o, key=(i, nm), P=P):
+                    out[key] = o[0, P].float().cpu().numpy().astype(np.float64)
+                hs.append(comps(model, i)[nm].register_forward_hook(hk))
+            for (i, nm), (P, V) in (patch or {}).items():
+                t = torch.tensor(V, dtype=torch.float32, device=dev)
+
+                def hk(mod, inp, o, P=P, t=t):
+                    o = o.clone(); o[0, P] = t.to(o.dtype); return o
+                hs.append(comps(model, i)[nm].register_forward_hook(hk))
+            try:
+                ids = prompt_ids + cont_ids
+                lp = torch.log_softmax(model(torch.tensor([ids], device=dev)).logits[0, len(prompt_ids) - 1:-1].float(), -1)
+                s = float(sum(lp[k, t] for k, t in enumerate(cont_ids)))
+            finally:
+                for h in hs:
+                    h.remove()
+            return s, out
+        S, T = SPEC[cfg["S"]], SPEC[cfg["T"]]
+        sp = _split([(x, y) for x in range(1, 10) for y in range(1, 10)], cfg["seed"] + T[2])
+        pool = [(x, y) for (x, y) in sp[cfg.get("eval_split", "val")]
+                if len({T[3](x, y), T[4](x, y), S[3](x, y), S[4](x, y)}) == 4 and min(T[4](x, y), S[4](x, y)) >= 0]
+        sympairs = [(s1, s2) for s1 in SYMS for s2 in SYMS if s1 != s2]
+        rows = []
+        for it in range(cfg["n_items"]):
+            sT, sS = sympairs[rng.integers(len(sympairs))]
+            x, y = pool[it % len(pool)]
+            v = "c" if it % 2 == 0 else "f"   # T's given wording alternates
+            tw = T[5] if v == "c" else T[6]
+            sent = lambda s, w: f"In Zeta arithmetic, a {s} b means {w}."
+            tctx, sctx = sent(sT, tw), sent(sS, S[5])
+            for task in cfg["tasks"]:
+                if task == "apply":
+                    q = f" So {x} {sT} {y} ="
+                    cands = [" " + str(T[3](x, y)), " " + str(T[4](x, y)), " " + str(S[3](x, y)), " " + str(S[4](x, y))]
+                    own = [0, 1]
+                else:
+                    q = f" In other words, a {sT} b means"
+                    cands = [" " + T[5] + ".", " " + T[6] + ".", " " + S[5] + ".", " " + S[6] + "."]
+                    own = [0] if v == "c" else [1]
+                ids = {k: models.encode(tok, c + q) for k, c in (("cap", tctx + " " + sctx), ("T", tctx), ("S", sctx))}
+                nq = len(models.encode(tok, tctx + q)) - len(models.encode(tok, tctx))
+                nq = min(nq, len(ids["S"]) - 1)
+                Pq = {k: list(range(len(i) - nq, len(i))) for k, i in ids.items()}
+                cid = [tok(c, add_special_tokens=False)["input_ids"] for c in cands]
+                share = lambda sc: float(np.exp(np.array(sc) - max(sc))[own].sum() / np.exp(np.array(sc) - max(sc)).sum())
+                cap = {(i, nm): Pq["T"] for i in range(L) for nm in ("attn", "mlp")}
+                capS = {(i, "attn"): Pq["S"] for i in range(L)}
+                capC = {(i, "attn"): Pq["cap"] for i in range(L)}
+                row = dict(task=task, ab=(x, y), syms=(sT, sS), v=v)
+                base = {}
+                for k in ("cap", "T", "S"):
+                    base[k] = [run_lp(ids[k], c)[0] for c in cid]
+                    row[f"base|{k}"] = share(base[k])
+                # donor component outputs at the question positions are the same for every candidate (causal model)
+                _, DT = run_lp(ids["T"], cid[0], capture=cap)
+                _, DS = run_lp(ids["S"], cid[0], capture=capS)
+                _, OWN = run_lp(ids["cap"], cid[0], capture=capC)
+                for bn, layers in bands.items():
+                    for cond in ("attn_T", "mlp_T", "attn_S", "noise"):
+                        patch = {}
+                        for i in layers:
+                            if cond == "attn_T":
+                                patch[(i, "attn")] = (Pq["cap"], DT[(i, "attn")])
+                            elif cond == "mlp_T":
+                                patch[(i, "mlp")] = (Pq["cap"], DT[(i, "mlp")])
+                            elif cond == "attn_S":
+                                patch[(i, "attn")] = (Pq["cap"], DS[(i, "attn")])
+                            else:
+                                u = np.random.default_rng(cfg["seed"] * 1000 + it).standard_normal(DT[(i, "attn")].shape[1])
+                                u /= np.linalg.norm(u)
+                                dn = np.linalg.norm(DT[(i, "attn")] - OWN[(i, "attn")], axis=1, keepdims=True)
+                                patch[(i, "attn")] = (Pq["cap"], OWN[(i, "attn")] + dn * u[None])
+                        row[f"{cond}|{bn}"] = share([run_lp(ids["cap"], c, patch=patch)[0] for c in cid])
+                rows.append(row)
+            if it % 4 == 3:
+                log(f"[dloc] {m} item {it + 1}/{cfg['n_items']} ({time.time() - t0:.0f}s)")
+        dump(dict(model=m, L=L, bands={k: v for k, v in bands.items()}, rows=rows), path)
+        del model
+    log("[dloc] done")
+
+
+if __name__ == "__main__":
+    main()

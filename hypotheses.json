@@ -695,6 +695,18 @@
    "findings_ref": "",
    "created": "2026-12-14T09:46:28",
    "updated": "2026-12-14T10:04:33"
+  },
+  {
+   "id": "H-059",
+   "statement": "Symbol capture (a question answered with the adjacent other rule) arises where the question reads in its rule through attention, in one mid-to-late band: patching that band's attention outputs from a T-only context restores T.",
+   "mode": "exploratory",
+   "prediction": "one attention band in 37.5-75% depth raises T share by >= 0.40 over captured (controls < 0.15) and gives >= 50% of the all-layer gain, in Qwen-1.5B and SmolLM-1.7B (application)",
+   "kill_criterion": "no single attention band reaches 0.40 in either model",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T10:05:48",
+   "updated": "2026-12-14T10:05:48"
   }
  ],
  "hypothesis_runs": [
@@ -1822,6 +1834,12 @@
    "dropped",
    "Correction of the status set a minute earlier: not refuted, since the pre-registered kill (O1 gap < 0.15 in most cells) was not reached. Dropped because O1 cannot separate the explanations (floor at ceiling) and R1 fails in 3/4 cells; reformulated as a localisation test of symbol-to-rule lookup (next).",
    "2026-12-14T10:04:33"
+  ],
+  [
+   "H-059",
+   "proposed",
+   "created",
+   "2026-12-14T10:05:48"
   ]
  ]
 }
