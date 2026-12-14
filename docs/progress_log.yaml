@@ -256,3 +256,9 @@
     uniforms, school buses, altars and similar classes match language-model geometry more than animals and plants do,
     in all three vision models (H-056 refuted). The flag result now looks like a property of flags (their look is
     arbitrary), not of conventional things in general.'
+- at: '2026-12-14T10:29:00Z'
+  text: 'Two results on the rule code and rule selection. (1) The code that marks "which rule" is the same for
+    different wordings of the same operation ("the larger of", "max(a, b)", "whichever is bigger"): confirmed on new
+    items and on 4 new models, 7 models in 4 families (H-057). (2) With two rules in context, small models often
+    answer a question about one symbol with the rule stated right next to it, and Qwen even restates the wrong rule
+    when asked. Where this happens inside the model is being tested now.'
