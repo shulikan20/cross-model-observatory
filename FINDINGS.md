@@ -5067,3 +5067,32 @@ Run `runs/p2-lang-stages` (Mac), scorer `experiments/p2_lang_stages_score.py`, 2
     own language as the readout.
 - **H-062:** the first half is supported (on explore contents, with the ceiling caveat). The second half fails at this
   position. Status: alive.
+
+## 2026-12-14 13:31 UTC — Expectations: LS-2, why does a foreign-frame donor move content earlier? (investigative; H-065)
+
+- **H-065 (proposed):** the last retrieval step writes the value *as worded in the recipient's own facts* (a
+  language-specific copy). A same-language donor's content is overwritten by that late copy. A donor whose output
+  language differs from the facts' language is not, because the copied word no longer fits.
+- **Alternative:** any language mismatch between the patched state and the recipient's frame helps the donor,
+  whatever language the facts are in. For example, the recipient's own later layers might be disrupted.
+- **Design** (`configs/p2_lang_stages2.yaml`, same script):
+  - Recipients:
+    - matched: all-EN and all-DE (as LS-1);
+    - mixed: facts in the *other* language from the question and frame (DE facts with EN question and frame; EN
+      facts with DE question and frame).
+  - Donors: same languages as the recipient, or frame flipped (for mixed recipients, the flipped frame matches the
+    recipient's facts).
+  - Layers fixed from LS-1: the "early" layer where the advantage appeared (Qwen-1.5B 22, Qwen-3B 32, OLMo 13,
+    SmolLM 19), plus its two neighbours.
+  - **Contents:** the 'confirm' entities, not used in LS-1.
+- **Measure:** advantage = CT(frame donor) − CT(same donor) at the early layer, averaged over the two recipients of a
+  kind.
+- **Gate:** each recipient gives its own answer in its frame's language ≥ 0.5. For mixed recipients this means
+  translating the fact.
+- **Eligible:** the gate passes, and the matched advantage replicates (≥ 0.15).
+- **Prediction (H-065):** in ≥ 3 eligible models, the mixed advantage ≤ 0.5 × the matched advantage. The facts
+  already being in the donor's output language should remove the advantage.
+- **Kill:** the mixed advantage ≥ 0.8 × the matched one in ≥ 3 eligible models (a mismatch effect, not a copy).
+- **Lean:** 45%.
+- Scorer: `experiments/p2_lang_stages2_score.py`. Runs on the cloud after COM-1's Qwen part, or on the Mac,
+  whichever is free first.

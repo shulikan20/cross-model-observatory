@@ -1,0 +1,13 @@
+name: p2-lang-stages2
+date: 2026-12-14
+mode: investigative      # LS-2 / H-065: FINDINGS 2026-12-14 LS-2 expectations
+seed: 0
+splits: [confirm]        # contents not used in LS-1
+recipients: [[en, en, en], [de, en, en], [de, de, de], [en, de, de]]
+donors: [same, frame]
+layers:                  # 'early' layer from LS-1 (fixed before LS-2), plus its neighbours
+  qwen1.5b: [20, 22, 25]
+  qwen3b: [29, 32, 35]
+  olmo1b: [11, 13, 14]
+  smollm1.7b: [17, 19, 22]
+models: [qwen1.5b, qwen3b, olmo1b, smollm1.7b]

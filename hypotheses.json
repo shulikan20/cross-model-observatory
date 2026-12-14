@@ -755,6 +755,18 @@
    "findings_ref": "",
    "created": "2026-12-14T12:26:48",
    "updated": "2026-12-14T12:26:48"
+  },
+  {
+   "id": "H-065",
+   "statement": "The last retrieval step writes the value as worded in the recipient's own facts (language-specific copy); a foreign-output-language donor escapes being overwritten by it.",
+   "mode": "investigative",
+   "prediction": "held-out contents, at the LS-1 early layer: frame-donor advantage over same-language donor with mixed recipients (facts in the donor frame's language) <= 0.5x the advantage with matched recipients, in >= 3 eligible models",
+   "kill_criterion": "mixed advantage >= 0.8x matched in >= 3 eligible models",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T13:31:50",
+   "updated": "2026-12-14T13:31:50"
   }
  ],
  "hypothesis_runs": [
@@ -1972,6 +1984,12 @@
    "alive",
    "LS-1: P1 met 4/4 at l* (near ceiling; fact-language 0.83-0.98x at first good layer), question language irrelevant; P2 0/4: output language moves with content and earlier; foreign-frame donors move content earlier (4/4, unexplained)",
    "2026-12-14T13:30:53"
+  ],
+  [
+   "H-065",
+   "proposed",
+   "created",
+   "2026-12-14T13:31:50"
   ]
  ]
 }
