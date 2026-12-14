@@ -259,3 +259,8 @@ jobs:
     deps: []
     done: runs/m1-forms-smoke/qwen0.5b.json
     cmd: python3 -m experiments.m1_forms --smoke
+  - id: m1-forms
+    where: mac   # Block M, M1 (H-041) explore entities, 3 families (FINDINGS 2026-12-14 M1 expectations)
+    deps: [m1-forms-smoke]
+    done: runs/m1-forms/olmo1b.json
+    cmd: python3 -m experiments.m1_forms
