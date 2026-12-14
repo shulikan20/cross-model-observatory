@@ -1,0 +1,40 @@
+20:21:23 [gc1] g1 explore: n=60 items, K=1000
+20:21:24 [mem] footprint 0.5 GB (settled None, RAM 19 GB)
+20:21:24 [gc1] dinov2s x qwen0.5b: rsa +0.445 cal 0.422 p 0.001 | cka 0.734 cal 0.476 | mknn5 0.377 cal 0.294 | i2c 0.321 cal 0.238
+20:21:25 [gc1] vit-sup x qwen0.5b: rsa +0.492 cal 0.472 p 0.001 | cka 0.732 cal 0.509 | mknn5 0.390 cal 0.307 | i2c 0.345 cal 0.266
+20:21:26 [gc1] clip-vis x qwen0.5b: rsa +0.535 cal 0.516 p 0.001 | cka 0.705 cal 0.530 | mknn5 0.390 cal 0.307 | i2c 0.323 cal 0.241
+20:21:27 [gc1] vit-rand x qwen0.5b: rsa +0.224 cal 0.189 p 0.001 | cka 0.284 cal 0.126 | mknn5 0.177 cal 0.068 | i2c 0.120 cal 0.029
+20:21:28 [gc1] dinov2s x qwen1.5b: rsa +0.419 cal 0.394 p 0.001 | cka 0.713 cal 0.432 | mknn5 0.370 cal 0.287 | i2c 0.316 cal 0.235
+20:21:29 [gc1] vit-sup x qwen1.5b: rsa +0.433 cal 0.408 p 0.001 | cka 0.695 cal 0.441 | mknn5 0.377 cal 0.294 | i2c 0.334 cal 0.254
+20:21:31 [gc1] clip-vis x qwen1.5b: rsa +0.471 cal 0.449 p 0.001 | cka 0.652 cal 0.446 | mknn5 0.397 cal 0.320 | i2c 0.311 cal 0.228
+20:21:31 [gc1] vit-rand x qwen1.5b: rsa +0.177 cal 0.137 p 0.001 | cka 0.249 cal 0.082 | mknn5 0.187 cal 0.079 | i2c 0.123 cal 0.031
+20:21:33 [gc1] dinov2s x qwen3b: rsa +0.441 cal 0.418 p 0.001 | cka 0.734 cal 0.447 | mknn5 0.390 cal 0.312 | i2c 0.314 cal 0.233
+20:21:35 [gc1] vit-sup x qwen3b: rsa +0.477 cal 0.454 p 0.001 | cka 0.727 cal 0.477 | mknn5 0.410 cal 0.332 | i2c 0.337 cal 0.258
+20:21:36 [gc1] clip-vis x qwen3b: rsa +0.513 cal 0.493 p 0.001 | cka 0.672 cal 0.461 | mknn5 0.400 cal 0.323 | i2c 0.313 cal 0.232
+20:21:37 [gc1] vit-rand x qwen3b: rsa +0.198 cal 0.164 p 0.001 | cka 0.260 cal 0.088 | mknn5 0.177 cal 0.068 | i2c 0.118 cal 0.027
+20:21:38 [gc1] dinov2s x smollm1.7b: rsa +0.482 cal 0.461 p 0.001 | cka 0.732 cal 0.467 | mknn5 0.393 cal 0.313 | i2c 0.329 cal 0.249
+20:21:39 [gc1] vit-sup x smollm1.7b: rsa +0.525 cal 0.504 p 0.001 | cka 0.735 cal 0.511 | mknn5 0.423 cal 0.347 | i2c 0.360 cal 0.284
+20:21:41 [gc1] clip-vis x smollm1.7b: rsa +0.552 cal 0.534 p 0.001 | cka 0.684 cal 0.493 | mknn5 0.403 cal 0.325 | i2c 0.325 cal 0.246
+20:21:41 [gc1] vit-rand x smollm1.7b: rsa +0.225 cal 0.189 p 0.001 | cka 0.263 cal 0.095 | mknn5 0.187 cal 0.083 | i2c 0.118 cal 0.025
+20:21:42 [gc1] dinov2s x olmo1b: rsa +0.476 cal 0.454 p 0.001 | cka 0.734 cal 0.456 | mknn5 0.390 cal 0.309 | i2c 0.327 cal 0.246
+20:21:43 [gc1] vit-sup x olmo1b: rsa +0.511 cal 0.490 p 0.001 | cka 0.726 cal 0.482 | mknn5 0.410 cal 0.332 | i2c 0.348 cal 0.269
+20:21:44 [gc1] clip-vis x olmo1b: rsa +0.551 cal 0.531 p 0.001 | cka 0.674 cal 0.468 | mknn5 0.427 cal 0.351 | i2c 0.327 cal 0.249
+20:21:44 [gc1] vit-rand x olmo1b: rsa +0.231 cal 0.196 p 0.001 | cka 0.264 cal 0.094 | mknn5 0.197 cal 0.091 | i2c 0.116 cal 0.024
+20:21:45 [gc1] dinov2s x rand:qwen1.5b: rsa -0.023 cal 0.000 p 0.816 | cka 0.641 cal 0.000 | mknn5 0.090 cal 0.000 | i2c 0.088 cal 0.000
+20:21:47 [gc1] vit-sup x rand:qwen1.5b: rsa -0.031 cal 0.000 p 0.893 | cka 0.579 cal 0.000 | mknn5 0.107 cal 0.000 | i2c 0.086 cal 0.000
+20:21:48 [gc1] clip-vis x rand:qwen1.5b: rsa -0.029 cal 0.000 p 0.872 | cka 0.465 cal 0.000 | mknn5 0.083 cal 0.000 | i2c 0.085 cal 0.000
+20:21:49 [gc1] vit-rand x rand:qwen1.5b: rsa -0.017 cal 0.000 p 0.756 | cka 0.199 cal 0.000 | mknn5 0.073 cal 0.000 | i2c 0.083 cal 0.000
+20:21:50 [gc1] ceiling lm|qwen0.5b|qwen1.5b: rsa cal 0.855 cka cal 0.864 mknn5 cal 0.596
+20:21:50 [gc1] ceiling lm|qwen0.5b|qwen3b: rsa cal 0.824 cka cal 0.832 mknn5 cal 0.585
+20:21:50 [gc1] ceiling lm|qwen0.5b|smollm1.7b: rsa cal 0.773 cka cal 0.795 mknn5 cal 0.555
+20:21:50 [gc1] ceiling lm|qwen0.5b|olmo1b: rsa cal 0.815 cka cal 0.816 mknn5 cal 0.585
+20:21:50 [gc1] ceiling lm|qwen1.5b|qwen3b: rsa cal 0.857 cka cal 0.873 mknn5 cal 0.583
+20:21:50 [gc1] ceiling lm|qwen1.5b|smollm1.7b: rsa cal 0.792 cka cal 0.824 mknn5 cal 0.536
+20:21:50 [gc1] ceiling lm|qwen1.5b|olmo1b: rsa cal 0.863 cka cal 0.879 mknn5 cal 0.608
+20:21:50 [gc1] ceiling lm|qwen3b|smollm1.7b: rsa cal 0.803 cka cal 0.831 mknn5 cal 0.580
+20:21:50 [gc1] ceiling lm|qwen3b|olmo1b: rsa cal 0.816 cka cal 0.843 mknn5 cal 0.525
+20:21:50 [gc1] ceiling lm|smollm1.7b|olmo1b: rsa cal 0.846 cka cal 0.864 mknn5 cal 0.625
+20:21:50 [gc1] ceiling vis|dinov2s|vit-sup: rsa cal 0.811 cka cal 0.852 mknn5 cal 0.721
+20:21:50 [gc1] ceiling vis|dinov2s|clip-vis: rsa cal 0.799 cka cal 0.801 mknn5 cal 0.762
+20:21:50 [gc1] ceiling vis|vit-sup|clip-vis: rsa cal 0.856 cka cal 0.841 mknn5 cal 0.727
+20:21:50 [gc1] summary {"rsa": {"holm_sig": 10, "mean_s": 0.4701088782550191, "mean_cal": 0.4475771367626451}, "partial": {"holm_sig": 10, "mean_s": 0.43292963288887815, "mean_cal": 0.4090129296975034}, "cka": {"holm_sig": 10, "mean_s": 0.7260730737746661, "mean_cal": 0.4697565211417808}, "mknn5": {"holm_sig": 10, "mean_s": 0.393, "mean_cal": 0.3128282219270303}, "i2c": {"holm_sig": 10, "mean_s": 0.3331066666666666, "mean_cal": 0.2531688810669013}, "rsa_max": {"holm_sig": 10, "mean_s": 0.5607756943978692, "mean_cal": 0.5329617183507794}, "cka_max": {"holm_sig": 10, "mean_s": 0.7872723033164655, "mean_cal": 0.5023852197748516}, "mknn5_max": {"holm_sig": 10, "mean_s": 0.4913333333333333, "mean_cal": 0.4133435064469547}, "ceiling_rsa": {"lm": 0.8244747663248567, "vis": 0.8111330867179908, "frac": [0.5160121242401057, 0.4813109918687401, 0.5109344216115808, 0.5637022055687534, 0.554782784180163, 0.5767781470933964, 0.498764735747069, 0.5552880801007892, 0.6162925336641144, 0.5992310495703875]}, "ceiling_cka": {"lm": 0.8420331618306076, "vis": 0.8517654460102176, "frac": [0.5619038576123796, 0.5101035885793663, 0.5280068849022702, 0.5513471726492188, 0.5380079866099279, 0.6013217845961639, 0.5204769859050383, 0.5635307848808606, 0.6031699212402107, 0.5690038852120923]}, "ceiling_mknn5": {"lm": 0.5775931466745766, "vis": 0.720754716981132, "frac": [0.45618811483542243, 0.44449098368579615, 0.48360601435343725, 0.48543094270948783, 0.4795823771346748, 0.4755282578157703, 0.45618811483542243, 0.5146737705835535, 0.5380680328828058, 0.5146737705835535]}, "rand_lm_rsa_cal": {"dinov2s": 0.0, "vit-sup": 0.0, "clip-vis": 0.0, "vit-rand": 0.0}, "c_rsa_gt_rand": 10, "clip_partial_cal": [0.47882459120508053, 0.41980321778689467, 0.46093373454687275, 0.4973556821831084, 0.4934349784219509], "image_only_partial_cal": 0.4090129296975034}
