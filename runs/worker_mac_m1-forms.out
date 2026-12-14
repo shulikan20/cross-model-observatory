@@ -1,0 +1,35 @@
+
+=== 2026-12-14T00:25:17+00:00 mac start: python3 -m experiments.m1_forms
+01:25:21 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7029.92it/s]
+/Users/nazar/Claude/Projects/cross-model-observatory/experiments/m1_forms.py:76: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return float(lp[pr[0]] - lp[pr[1]])
+01:25:38 [m1] qwen1.5b content 1/36 nq=17
+01:26:52 [m1] qwen1.5b content 7/36 nq=17
+01:27:25 [mem] footprint 4.8 GB (settled None, RAM 19 GB)
+01:28:08 [m1] qwen1.5b content 13/36 nq=20
+01:29:29 [m1] qwen1.5b content 19/36 nq=20
+01:29:30 [mem] footprint 4.6 GB (settled None, RAM 19 GB)
+01:30:49 [m1] qwen1.5b content 25/36 nq=18
+01:31:34 [mem] footprint 4.8 GB (settled None, RAM 19 GB)
+01:32:08 [m1] qwen1.5b content 31/36 nq=18
+01:33:13 [m1] qwen1.5b done 473s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 4790.13it/s]
+01:33:32 [m1] smollm1.7b content 1/36 nq=19
+01:33:38 [mem] footprint 4.9 GB (settled None, RAM 19 GB)
+01:34:53 [m1] smollm1.7b content 7/36 nq=19
+01:35:43 [mem] footprint 4.9 GB (settled 4.9, RAM 19 GB)
+01:36:14 [m1] smollm1.7b content 13/36 nq=22
+01:37:44 [m1] smollm1.7b content 19/36 nq=22
+01:37:47 [mem] footprint 4.8 GB (settled 4.9, RAM 19 GB)
+01:39:13 [m1] smollm1.7b content 25/36 nq=20
+01:39:51 [mem] footprint 4.9 GB (settled 4.9, RAM 19 GB)
+01:40:41 [m1] smollm1.7b content 31/36 nq=20
+01:41:53 [m1] smollm1.7b done 520s
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:01<05:26,  1.83s/it]01:41:56 [mem] footprint 3.0 GB (settled 4.9, RAM 19 GB)
+Loading weights:  39%|███▊      | 69/179 [00:02<00:02, 46.83it/s]Loading weights:  51%|█████     | 91/179 [00:02<00:01, 50.56it/s]Loading weights:  59%|█████▉    | 106/179 [00:02<00:01, 52.62it/s]Loading weights:  66%|██████▌   | 118/179 [00:02<00:01, 55.05it/s]Loading weights:  72%|███████▏  | 128/179 [00:03<00:00, 52.15it/s]Loading weights:  76%|███████▌  | 136/179 [00:03<00:00, 43.25it/s]Loading weights:  82%|████████▏ | 146/179 [00:03<00:00, 42.40it/s]Loading weights:  88%|████████▊ | 157/179 [00:03<00:00, 39.33it/s]Loading weights:  94%|█████████▍| 168/179 [00:04<00:00, 37.26it/s]Loading weights: 100%|██████████| 179/179 [00:04<00:00, 41.53it/s]
+01:42:10 [m1] olmo1b content 1/36 nq=17
+01:43:11 [m1] olmo1b content 7/36 nq=17
+01:44:00 [mem] footprint 5.8 GB (settled 4.9, RAM 19 GB)
+01:44:13 [m1] olmo1b content 13/36 nq=20
