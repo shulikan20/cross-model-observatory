@@ -1,0 +1,74 @@
+{
+ "per": {
+  "qwen1.5b": {
+   "cross": 0.88359375,
+   "pixel_floor": 0.5833333333333334,
+   "vitrand": 0.6515625,
+   "clip": 0.9401041666666666,
+   "text_layout4": 1.0
+  },
+  "qwen3b": {
+   "cross": 0.8617187500000001,
+   "pixel_floor": 0.5895833333333333,
+   "vitrand": 0.6458333333333333,
+   "clip": 0.90625,
+   "text_layout4": 1.0
+  },
+  "smollm1.7b": {
+   "cross": 0.86171875,
+   "pixel_floor": 0.5916666666666667,
+   "vitrand": 0.6479166666666666,
+   "clip": 0.91875,
+   "text_layout4": 1.0
+  },
+  "olmo1b": {
+   "cross": 0.8250000000000001,
+   "pixel_floor": 0.6,
+   "vitrand": 0.6432291666666666,
+   "clip": 0.8807291666666667,
+   "text_layout4": 1.0
+  },
+  "pythia160m": {
+   "cross": 0.8494791666666667,
+   "pixel_floor": 0.5864583333333333,
+   "vitrand": 0.6567708333333334,
+   "clip": 0.8984375,
+   "text_layout4": 1.0
+  },
+  "enc:bert": {
+   "cross": 0.7984375,
+   "pixel_floor": 0.59375,
+   "vitrand": 0.6666666666666666,
+   "clip": 0.8671875,
+   "text_layout4": 1.0
+  },
+  "enc:roberta": {
+   "cross": 0.84375,
+   "pixel_floor": 0.5604166666666667,
+   "vitrand": 0.6536458333333333,
+   "clip": 0.9041666666666668,
+   "text_layout4": 1.0
+  },
+  "enc:rand-bert": {
+   "cross": 0.6445312500000001,
+   "pixel_floor": 0.4604166666666667,
+   "vitrand": 0.5427083333333333,
+   "clip": 0.6885416666666667,
+   "text_layout4": 1.0
+  },
+  "rand:qwen1.5b": {
+   "cross": 0.6802083333333333,
+   "pixel_floor": 0.53125,
+   "vitrand": 0.6171875,
+   "clip": 0.7406249999999999,
+   "text_layout4": 1.0
+  }
+ },
+ "ar_big": 0.8580078125,
+ "ar_small": 0.8494791666666667,
+ "mlm": 0.82109375,
+ "floor": 0.6802083333333333,
+ "E1_same": true,
+ "E2_mlm_lower": false,
+ "E3_above_floor": true
+}

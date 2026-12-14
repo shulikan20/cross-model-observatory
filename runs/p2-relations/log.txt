@@ -54,3 +54,26 @@
 18:30:17 [relations] vision extract done
 18:36:35 [relations] analysed explore: 40 unseen-object pairs
 18:50:35 [relations] analysed confirm: 40 unseen-object pairs
+03:58:39 [mem] footprint 0.2 GB (settled None, RAM 19 GB)
+04:00:43 [mem] footprint 0.6 GB (settled None, RAM 19 GB)
+04:02:48 [mem] footprint 0.9 GB (settled None, RAM 19 GB)
+04:03:34 [m5] bert: 8160 facts, layer 6/12
+04:04:52 [mem] footprint 0.6 GB (settled None, RAM 19 GB)
+04:06:56 [mem] footprint 0.9 GB (settled None, RAM 19 GB)
+04:07:13 [m5] roberta: 8160 facts, layer 6/12
+04:09:00 [mem] footprint 0.9 GB (settled 0.9, RAM 19 GB)
+04:09:26 [m5] rand-bert: 8160 facts, layer 6/12
+04:09:28 [extract] pythia160m 64/8160  recall so far 0.000  1s
+04:09:29 [extract] pythia160m 1344/8160  recall so far 0.013  2s
+04:09:31 [extract] pythia160m 2624/8160  recall so far 0.009  3s
+04:09:32 [extract] pythia160m 3904/8160  recall so far 0.014  5s
+04:09:34 [extract] pythia160m 5184/8160  recall so far 0.023  7s
+04:09:36 [extract] pythia160m 6464/8160  recall so far 0.028  8s
+04:09:37 [extract] pythia160m 7744/8160  recall so far 0.038  10s
+04:09:38 [extract] pythia160m: recall 0.041, max|h| 27, 11s
+04:09:38 [m5] extract done
+04:09:44 [mem] footprint 1.8 GB (settled None, RAM 19 GB)
+04:11:49 [mem] footprint 2.9 GB (settled None, RAM 19 GB)
+04:13:53 [mem] footprint 2.8 GB (settled None, RAM 19 GB)
+04:15:57 [mem] footprint 3.3 GB (settled None, RAM 19 GB)
+04:17:46 [relations] analysed explore: 40 unseen-object pairs
