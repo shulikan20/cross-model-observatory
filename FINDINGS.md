@@ -4174,3 +4174,32 @@ Run: `runs/p2-tin-convention/spread.json`. Script: `experiments/p2_tin_spread.py
   (dog breeds, insects) agrees less.
 - For H-028 (flags) this leaves the domain explanation and the "look is arbitrary" explanation. Neither is tested here.
 - **Method note for G-block work:** sub-RSA comparisons between groups need spread-matched sets.
+
+## 2026-12-14 09:10 UTC — Expectations: Dyn-2, does contradicting one rule disturb an unrelated rule in the same context? (exploratory)
+
+- **Question (brief, Block C):** "does a contradiction cause a local change or a broad restructuring?" Dyn-1 measured
+  only the contradicted rule.
+- **Design** (`experiments/p2_dyn_collateral.py`, `configs/p2_dyn_collateral.yaml`):
+  - Context = bystander rule T + target rule S (wording X) + one addition: none / neutral (a third rule with its own
+    symbol) / repeat (S restated, X) / plain (S contradicted, Y) / corr ("Correction: …") / ign ("Ignore the previous
+    rule. …").
+  - Query either T or S.
+  - E_T: normalised margin for T's own answer, with references "T clean + S X" vs "T flipped + S X" (no addition).
+  - Internal coordinate on the T contrast, per layer (train-pair means).
+  - Triples (S/T/N): maxmin/opswap/pk5 and opswap/maxmin/pk5.
+  - Models: Qwen-1.5B, SmolLM-1.7B, OLMo-1B. 16 val items per rule (gap ≥ 1).
+- **Disclosure:** a smoke run on 6 val items in Qwen-1.5B and OLMo-1B was seen before writing this. In Qwen-1.5B with
+  T = opswap, contradicting maxmin dropped E_T to about 0 and "ignore" to −0.55; the neutral addition left it at 1.09.
+  Those 6 items are inside the full val set, so the val result is exploratory by construction. A test-split and
+  held-out-model check follows if anything holds.
+
+**Expectations:**
+- **C0 (sanity):** neutral addition leaves T intact: median |E_T(neutral) − 1| ≤ 0.25 in every model × triple.
+- **C1 (collateral):** contradiction of S lowers the bystander: median E_T(plain) ≤ median E_T(neutral) − 0.15 in
+  ≥ 2/3 models, in at least one triple.
+- **C2 (specific to conflict):** E_T(repeat) − E_T(plain) ≥ 0.15 in the same cells. If repeat hurts T as much, the
+  damage comes from re-stating S at all, not from the conflict.
+- **C3 (spill-over of "ignore"):** E_T(ign) ≤ E_T(plain) − 0.10 in ≥ 2/3 models: "ignore the previous rule" is applied
+  beyond its target.
+- **Internal, descriptive:** whether the late-layer T coordinate moves with E_T across conditions.
+- **Lean:** C1 about 60%, but only for opswap as bystander. In the smoke run, maxmin as bystander held in Qwen.

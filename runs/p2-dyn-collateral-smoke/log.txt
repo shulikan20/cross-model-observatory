@@ -1,0 +1,7 @@
+09:08:03 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+09:08:52 [dyn2] qwen1.5b maxmin/opswap/pk5 (50s)
+09:09:26 [dyn2] qwen1.5b opswap/maxmin/pk5 (83s)
+09:09:54 [dyn2] olmo1b maxmin/opswap/pk5 (28s)
+09:10:03 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+09:10:15 [dyn2] olmo1b opswap/maxmin/pk5 (48s)
+09:10:15 [dyn2] done

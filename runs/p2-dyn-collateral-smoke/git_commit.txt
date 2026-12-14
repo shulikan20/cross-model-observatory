@@ -1,0 +1,1 @@
+2026-12-14T09:08:02 44dd5fb0008ae7d83712df9d12784fc0920c6fb9 argv=/home/user/cross-model-observatory/experiments/p2_dyn_collateral.py --config configs/p2_dyn_collateral_smoke.yaml

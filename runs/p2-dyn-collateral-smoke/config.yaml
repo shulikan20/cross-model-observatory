@@ -1,0 +1,17 @@
+name: p2-dyn-collateral-smoke
+date: 2026-12-14
+mode: exploratory
+seed: 0
+triples:
+- - maxmin
+  - opswap
+  - pk5
+- - opswap
+  - maxmin
+  - pk5
+n_train: 4
+n_items: 6
+min_gap: 1.0
+models:
+- qwen1.5b
+- olmo1b
