@@ -172,7 +172,7 @@
     LMs?
   could_show: Differences that the training objective might cause (not proof of cause)
   level: geometric, semantic
-  status: first result (relations): masked encoders line up like causal LMs
+  status: first result on relations, masked encoders line up like causal LMs
   result: ''
 - order: 18
   block: M. Meaning-first (conceptual)
