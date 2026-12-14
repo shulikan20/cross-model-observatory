@@ -3822,3 +3822,54 @@ A 2×2 of computation × textual edit. Three new opt-in rule variants (`lab/data
   - If the all-layer kv_rule swap is not near 0, the rule also reaches the query some other way, for example through the
     tokens between the rule and the query. That would be a measurement gap, not a negative.
   - If noise at b* also breaks the rule, the band is fragile, not specific.
+
+## 2026-12-14 07:11 UTC — Result: K-locus (exploratory). H-052's strict form fails on a design flaw; the attention read-in at the query is one window at 50–75% depth in all three families. H-053 pre-registered
+
+- **Run:** `runs/p2-kv-locus`; scored with `python3 -m experiments.p2_kv_locus_score runs/p2-kv-locus`.
+- **Evaluable rules:** Qwen 4; SmolLM and OLMo 2 each (maxmin, opswap). pk5 and sqswap have n < 5 there.
+
+**K0: met.**
+- Sham is 1.00.
+- Size-matched noise at the critical band is ≥ 0.7. The exception is Qwen sqswap kv noise at b5, 0.42, with n = 6.
+- All-layer swaps give 0.00 for every target.
+
+**K1: met only in SmolLM (1/3); K2 the same; K3 met in none.** The kill is not met (no model is "distributed"). H-052 as
+pre-registered is not supported.
+
+**Why K1 fails: a flaw in the kv_rule target.**
+- In Qwen, the KV swap at the rule tokens in the first eighth already flips the rule (−0.03 to 0.04, 4/4 rules); SmolLM
+  and OLMo show no early effect.
+- **Diagnosis:** the KV at rule positions is also read by *later rule tokens*. In Qwen, the rest of the rule picks up the
+  changed word in the first layers and carries it forward. kv_rule therefore mixes "spread within the rule" with "read
+  into the query". It is not the clean query read-in measure I described. Design error, mine.
+
+**The clean measure, attention output at the query positions (attn_q, median E per eighth b0–b7):**
+
+| model | maxmin | opswap |
+|---|---|---|
+| Qwen-1.5B | b4 0.50, b5 0.19 | b5 0.31 |
+| SmolLM-1.7B | b5 0.11 | b5 0.05 |
+| OLMo-1B | b5 0.06 | b4 0.43, b5 0.62 |
+
+Qwen pk5 0.68 / 0.75 at b4–b5, and sqswap 0.40 at b5. Everything outside b4–b6 is 0.94–1.04.
+
+- **MLP at the query after the read-in** is necessary in b6 (Qwen 0.02–0.44; SmolLM opswap 0.15; OLMo 0.13–0.30), but
+  not in SmolLM maxmin (≥ 0.59).
+- **Observation (post hoc):** in three families the rule enters the query positions through attention inside one
+  quarter of the depth (50–75%; 62.5–75% for most cells). The query MLPs in the next eighth are then needed for most
+  rules. This matches A-nec: the query carries the rule at 75% depth but not at 50%.
+
+**H-053 (confirmatory; criterion fixed now; scorer `experiments/p2_kv_locus_h053.py`, 3/3 on val):** "The rule is read
+into the query positions by attention in a window of two adjacent eighths of depth, located between 37.5% and 87.5%."
+- **Per rule (n ≥ 5):** window = the two adjacent eighths with the lowest summed attn_q E.
+  - Min attn_q in the window ≤ 0.5.
+  - Every attn_q outside the window ≥ 0.6.
+  - The window lies within b3–b6.
+  - Size-matched noise attn_q in the window ≥ 0.7.
+- **Per model:** ≥ 2/3 of eligible rules pass, with ≥ 2 eligible.
+- **Test 1 (test split, one look):** Qwen-1.5B, SmolLM-1.7B, OLMo-1B. All eligible models must pass.
+- **Test 2 (held-out models, test split):** Qwen-3B, Qwen-0.5B, SmolLM-360M. ≥ 2/3 of eligible models must pass.
+  Pythia is excluded: its attention module names differ and the hook code does not cover them.
+- **Outcome rule:** confirmed_heldout if both tests pass. **Kill:** in ≥ half of eligible models, most rules have no
+  eighth with attn_q ≤ 0.5.
+- **MLP staging:** reported descriptively only; I could not fix a robust criterion for it from these data.

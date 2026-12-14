@@ -618,11 +618,23 @@
    "mode": "exploratory",
    "prediction": "K1: one eighth b* with KV@rule E<=0.3, all others >=0.7, for >=2/3 rules in >=2/3 models (b* in 37.5-75% depth); K2 attn@query at b* <=0.3; K3 MLP@query after b* <=0.3 and >=0.7 before; noise at b* >=0.7",
    "kill_criterion": "in >=2/3 models, >=2/3 rules have no single eighth below 0.7",
-   "status": "proposed",
+   "status": "refuted",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T06:53:46",
-   "updated": "2026-12-14T06:53:46"
+   "updated": "2026-12-14T07:11:59"
+  },
+  {
+   "id": "H-053",
+   "statement": "The in-context rule is read into the query positions by attention within a window of two adjacent eighths of depth located between 37.5% and 87.5%, across model families.",
+   "mode": "confirmatory",
+   "prediction": "per rule: min attn@query E in window <=0.5, all outside >=0.6, window in b3-b6, size-matched noise in window >=0.7; >=2/3 rules per model; test split: all 3 main models pass; held-out models: >=2/3 of eligible pass",
+   "kill_criterion": "in >= half of eligible models, most rules have no eighth with attn@query <= 0.5",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T07:11:59",
+   "updated": "2026-12-14T07:11:59"
   }
  ],
  "hypothesis_runs": [
@@ -904,6 +916,11 @@
   [
    "H-051",
    "p2-code-edit-test",
+   "evidence"
+  ],
+  [
+   "H-052",
+   "p2-kv-locus",
    "evidence"
   ]
  ],
@@ -1615,6 +1632,18 @@
    "proposed",
    "created",
    "2026-12-14T06:53:46"
+  ],
+  [
+   "H-052",
+   "refuted",
+   "Strict form not supported (K1 1/3); the kv_rule target mixes within-rule spreading (Qwen first eighth flips the rule) with query read-in (design flaw). Replaced by H-053 on attention output at the query.",
+   "2026-12-14T07:11:59"
+  ],
+  [
+   "H-053",
+   "proposed",
+   "created",
+   "2026-12-14T07:11:59"
   ]
  ]
 }
