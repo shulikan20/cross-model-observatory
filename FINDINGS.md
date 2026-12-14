@@ -5139,3 +5139,34 @@ Run `runs/p2-vision-roles` (Mac worker), `score_explore.json`. Unseen-object sce
   - jobs longer than a turn go to the Mac worker, which survives between turns;
   - the cloud runs only jobs that finish while I am working.
 - The Mac job now runs all three receivers (and recomputes donors). D-037.
+
+## 2026-12-14 13:35 UTC — Expectations: VR-1b, can a language model use the role bound in vision features? (investigative; H-066; explore, then confirm with one look)
+
+- **Design** (`experiments/p2_vision_roles_lm.py`):
+  - LM role vectors come from the object's last token in "Above the {y} there is a {x}." (top) or "Below the {y}
+    there is a {x}." (bottom), centred per object.
+  - Vision role vectors are VR-1a object rows, centred per object.
+  - A ridge map is fit on fit-object rows.
+  - Test prompt (unseen objects): "In the picture there is a {x} and a {y}. The one on top is the", candidates
+    " {x}" / " {y}".
+  - α·M(v) is added to the object's own token state at one layer.
+- **Location-blind comparisons:**
+  - For each object in a pair: its top-role row against its bottom-role row with the closest box height, kept only if
+    the heights are within 16 px.
+  - Correct if d = logp(object) − logp(other) is larger for the top row. Chance 0.5.
+- **Sources:**
+  - image-only: DINOv2-small, supervised ViT;
+  - CLIP, reported separately;
+  - floors: random ViT, box coordinates, and a random direction per row with the DINOv2 mapped norm;
+  - reference: oracle (the LM's own role vector).
+- **α and layer:**
+  - α ∈ {1, 3}, the best per source, chosen the same way for the floors (as in G4).
+  - Layer: the best oracle of 0.25 / 0.5 / 0.75 depth on 80 fit-object comparisons. If < 0.70, stop: insufficient
+    measurement sensitivity.
+- **LMs:** Qwen-1.5B, SmolLM-1.7B, OLMo-1B, Qwen-3B.
+- **P0 (sanity):** oracle on test ≥ 0.80 in ≥ 3/4 LMs. Otherwise P1 is uninterpretable.
+- **P1 (key):** image-only accuracy (mean of the 2 encoders, then of the LMs) ≥ 0.65 and ≥ max floor + 0.10. Also,
+  in ≥ 3/4 LMs separately, ≥ max floor + 0.05.
+- **Kill:** image-only ≤ max floor + 0.03, averaged over the LMs. The role is present in vision (VR-1a), but the
+  mapped vector does not reach what the LM uses.
+- **Lean:** 35%. The LM must link a vector at one token to an "on top" question that comes later.

@@ -767,6 +767,18 @@
    "findings_ref": "",
    "created": "2026-12-14T13:31:50",
    "updated": "2026-12-14T13:31:50"
+  },
+  {
+   "id": "H-066",
+   "statement": "Language models use the spatial role that image-only vision encoders bind to an object: mapped into the object's token, it decides which object the LM names as 'on top', at matched absolute height.",
+   "mode": "investigative",
+   "prediction": "explore then confirm (one look): image-only accuracy (mean dinov2s, vit-sup; mean over 4 LMs) >= 0.65 and >= max(vit-rand, coords, randdir) + 0.10; >= floor + 0.05 in >= 3/4 LMs; P0 oracle >= 0.80 in >= 3/4",
+   "kill_criterion": "image-only <= max floor + 0.03 (mean over LMs)",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T13:35:45",
+   "updated": "2026-12-14T13:35:45"
   }
  ],
  "hypothesis_runs": [
@@ -1990,6 +2002,12 @@
    "proposed",
    "created",
    "2026-12-14T13:31:50"
+  ],
+  [
+   "H-066",
+   "proposed",
+   "created",
+   "2026-12-14T13:35:45"
   ]
  ]
 }

@@ -12,3 +12,4 @@
 14:32:45 [roles] explore vit-sup   raw 0.980  height-binned 0.960 (gap 0.919, contact 0.980)  cv 0.986 C 0.01
 14:32:46 [roles] explore vit-rand  raw 0.790  height-binned 0.541 (gap 0.495, contact 0.572)  cv 0.776 C 0.1
 14:32:47 [roles] explore clip-vis  raw 0.971  height-binned 0.925 (gap 0.943, contact 0.957)  cv 0.983 C 0.01
+13:35:33 [mem] footprint 0.2 GB (settled None, RAM 16 GB)
