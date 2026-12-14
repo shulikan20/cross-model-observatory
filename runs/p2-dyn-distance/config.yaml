@@ -1,0 +1,23 @@
+name: p2-dyn-distance
+date: 2026-12-14
+mode: confirmatory
+seed: 0
+pairs:
+- - maxmin
+  - opswap
+- - opswap
+  - maxmin
+- - firstsecond
+  - plusminus
+- - plusminus
+  - firstsecond
+n_items: 16
+eval_split: test
+models:
+- qwen0.5b
+- qwen1.5b
+- qwen3b
+- smollm360m
+- smollm1.7b
+- olmo1b
+- pythia1.4b
