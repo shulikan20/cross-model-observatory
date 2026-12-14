@@ -1,0 +1,1 @@
+2026-12-14T02:16:30 7290d30c9e7942aa7a32d36ea487ee92038de706-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/m1b_stored.py --smoke
