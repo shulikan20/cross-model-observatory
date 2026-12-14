@@ -25,3 +25,18 @@
 00:21:14 [mem] footprint 7.5 GB (settled 6.6, RAM 16 GB)
 00:22:38 [lpatch] B=qwen1.5b f=0.75 A=qwen0.5b done
 00:23:14 [mem] footprint 7.8 GB (settled 6.6, RAM 16 GB)
+00:25:14 [mem] footprint 7.8 GB (settled 6.6, RAM 16 GB)
+00:27:14 [mem] footprint 7.9 GB (settled 6.6, RAM 16 GB)
+00:29:14 [mem] footprint 7.9 GB (settled 6.6, RAM 16 GB)
+00:30:20 [lpatch] B=qwen1.5b f=0.75 A=qwen3b done
+00:30:20 [lpatch] B=qwen1.5b 1214s
+00:30:44 [mem] footprint 12.0 GB (settled 6.6, RAM 16 GB)  WARNING: growing, possible leak
+00:32:44 [mem] footprint 10.3 GB (settled 6.6, RAM 16 GB)
+00:34:14 [mem] footprint 13.0 GB (settled 6.6, RAM 16 GB)  WARNING: growing, possible leak
+00:36:14 [mem] footprint 10.3 GB (settled 6.6, RAM 16 GB)
+00:37:14 [mem] footprint 13.0 GB (settled 6.6, RAM 16 GB)  WARNING: growing, possible leak
+00:39:14 [mem] footprint 10.3 GB (settled 6.6, RAM 16 GB)
+00:40:56 [lpatch] B=qwen3b f=0.75 A=qwen0.5b done
+00:41:14 [mem] footprint 10.5 GB (settled 6.6, RAM 16 GB)
+00:43:14 [mem] footprint 10.6 GB (settled 6.6, RAM 16 GB)
+00:43:44 [mem] footprint 12.1 GB (settled 6.6, RAM 16 GB)  WARNING: growing, possible leak
