@@ -1,0 +1,30 @@
+
+olmo1b: used {'maxmin': 16, 'mm_procw': 0, 'mm_procf': 0, 'firstsec': 7} own {maxmin: 0.90, mm_procw: nan, mm_procf: nan, firstsec: 0.66} gate {'maxmin': True, 'mm_procw': False, 'mm_procf': False, 'firstsec': True}
+  target maxmin: own +1.00 mm_fn +0.86 mm_big +0.68 mm_procw +0.09 mm_procf +0.06 firstsec +0.30 opswap -0.06 rand +0.01
+  target firstsec: own +1.00 maxmin -0.44 mm_fn -0.38 mm_big -0.54 mm_procw -0.35 mm_procf +0.06 opswap -0.20 rand -0.04
+  firstsec->maxmin by order: {'a_gt_b': 0.3595134973093659, 'n_gt': 9, 'a_lt_b': -0.5731284840041141, 'n_lt': 7}
+
+qwen1.5b: used {'maxmin': 17, 'mm_procw': 0, 'mm_procf': 1, 'firstsec': 19} own {maxmin: 0.98, mm_procw: nan, mm_procf: 0.72, firstsec: 0.96} gate {'maxmin': True, 'mm_procw': False, 'mm_procf': False, 'firstsec': True}
+  target maxmin: own +1.00 mm_fn +0.91 mm_big +0.86 mm_procw +0.66 mm_procf +0.53 firstsec +0.24 opswap +0.24 rand +0.01
+  target firstsec: own +1.00 maxmin -0.16 mm_fn -0.13 mm_big -0.22 mm_procw -0.10 mm_procf -0.08 opswap +0.25 rand +0.08
+  firstsec->maxmin by order: {'a_gt_b': 0.4296574083838701, 'n_gt': 9, 'a_lt_b': -0.267020136457363, 'n_lt': 8}
+
+qwen3b: used {'maxmin': 17, 'mm_procw': 3, 'mm_procf': 9, 'firstsec': 19} own {maxmin: 0.88, mm_procw: 0.43, mm_procf: 0.64, firstsec: 1.01} gate {'maxmin': True, 'mm_procw': False, 'mm_procf': True, 'firstsec': True}
+  target maxmin: own +1.00 mm_fn +0.98 mm_big +1.02 mm_procw +0.12 mm_procf +0.03 firstsec +0.63 opswap +0.01 rand +0.07
+  target mm_procf: own +1.00 maxmin +0.98 mm_fn +1.00 mm_big +0.35 mm_procw -0.21 firstsec -2.51 opswap -0.53 rand +0.12
+  target firstsec: own +1.00 maxmin -0.28 mm_fn -0.29 mm_big -0.36 mm_procw -0.13 mm_procf -0.06 opswap -0.07 rand +0.07
+  firstsec->maxmin by order: {'a_gt_b': 0.6793453555939971, 'n_gt': 9, 'a_lt_b': -0.13799292411581388, 'n_lt': 8}
+
+smollm1.7b: used {'maxmin': 17, 'mm_procw': 0, 'mm_procf': 0, 'firstsec': 10} own {maxmin: 0.88, mm_procw: nan, mm_procf: nan, firstsec: 0.58} gate {'maxmin': True, 'mm_procw': False, 'mm_procf': False, 'firstsec': True}
+  target maxmin: own +1.00 mm_fn +0.95 mm_big +0.86 mm_procw +0.69 mm_procf +0.55 firstsec +0.10 opswap +0.02 rand +0.01
+  target firstsec: own +1.00 maxmin -0.69 mm_fn -0.89 mm_big -0.46 mm_procw -0.76 mm_procf -0.50 opswap -0.20 rand +0.02
+  firstsec->maxmin by order: {'a_gt_b': 0.26766244690852764, 'n_gt': 9, 'a_lt_b': -0.7895328830735022, 'n_lt': 8}
+
+accounts: {
+ "qwen3b|mm_procf": {
+  "proc_to_maxmin": 0.03107119016951019,
+  "maxmin_to_proc": 0.9824057945214321,
+  "synonyms_min": 0.984344714862685,
+  "account": "procedure-specific"
+ }
+}

@@ -5669,3 +5669,66 @@ Existing rules: maxmin, mm_fn, mm_big (synonym controls, H-057), opswap (other c
 - Competence risk: small models may not compute "a + b minus the smaller of a and b". If fewer than 2 models pass the gate for the procedure rules, the result is **inconclusive (competence)**, not negative.
 
 **Next step if the pattern is clear:** a one-look confirmation on the test split, with the same code and scorer.
+
+## 2026-12-14 22:31 UTC — Result: RF-1, rule-content factorial (exploratory, val). Procedure test inconclusive (competence); the first/second code acts by operand position
+
+**Run:** `runs/p2-code-fact/`. **Scorer:** `experiments/p2_code_fact_score.py` → `score.txt` / `score.json`. All numbers are ratios to the target's own code (median E over used pairs).
+
+**Competence gate (used pairs; own E):**
+
+| model | maxmin | mm_procw | mm_procf | firstsec |
+|---|---|---|---|---|
+| Qwen-1.5B | 17; 0.98 | 0 | 1 | 19; 0.96 |
+| Qwen-3B | 17; 0.88 | 3 | **9; 0.64** | 19; 1.01 |
+| SmolLM-1.7B | 17; 0.88 | 0 | 0 | 10; 0.58 |
+| OLMo-1B | 16; 0.90 | 0 | 0 | 7; 0.66 |
+
+**1. Procedure codes → maxmin target: inconclusive (competence), as pre-registered.**
+- Only Qwen-3B passes the gate for a procedure rule (mm_procf). The others do not reliably compute "a + b minus the smaller of a and b". For Qwen-1.5B the median twin gap is 0.3–0.4, against 9.2 for maxmin.
+- **In Qwen-3B (one model, one rule):**
+  - procf → maxmin 0.03; synonyms 0.98–1.02. That is the procedure-specific pattern.
+  - In the other direction, maxmin → procf is 0.98 and mm_fn → procf 1.00.
+  - So the synonym codes switch the procedure rule fully, while the procedure rule's own code does nothing to maxmin.
+  - Cosine of the procedure code with the maxmin code: 0.07.
+- **Observation, not interpretable under the gate:**
+  - In the two models that *fail* the procedure rules behaviourally, Qwen-1.5B and SmolLM-1.7B, the procedure codes still push maxmin the *function* way: 0.53–0.69, cosine 0.21–0.33.
+  - The concept word is reversed in these rules ("smaller" in the max rule), so this is not a wording effect.
+  - In OLMo and Qwen-3B they do not (0.03–0.12).
+  - **Speculation:** these models represent which operand the rule selects but fail the arithmetic. Not tested.
+
+**2. Operand position vs function vs output space (firstsec ↔ maxmin): position account met in 4/4 models.**
+
+firstsec code → maxmin targets, split by operand order:
+
+| model | a > b | a < b | difference (≥ 0.5 = position) |
+|---|---|---|---|
+| Qwen-1.5B | +0.43 | −0.27 | 0.70 |
+| Qwen-3B | +0.68 | −0.14 | 0.82 |
+| SmolLM-1.7B | +0.27 | −0.79 | 1.06 |
+| OLMo-1B | +0.36 | −0.57 | 0.93 |
+
+- The function account (both \|E\| < 0.2) and the output-space account (≥ 0.5 on both splits) are each 0/4.
+- The first→second code carries "emit the second operand", not "switch to the other operand" and not "nothing". In a max/min context, it changes the answer exactly where position and function agree.
+
+**Reverse direction (exploratory; the split was not pre-registered):**
+- The maxmin code applied to first/second targets pushes toward the *smaller* operand on both orders:
+  - a > b: +0.25 to +0.68;
+  - a < b: −0.21 to −0.37, and for SmolLM, whose used items are all a < b, −0.40.
+- **Reading (hypothesis):** each code carries its own selection function (by size, or by position), and both act in a shared "which operand is emitted" readout. The codes are not output-space codes: the two near-orthogonal codes (cosine −0.09 to −0.18) have different, function-specific effects within the same output space.
+
+**Confound found (interpretation factor):**
+- Every model follows "first / second" more strongly when a < b. Twin gaps:
+
+  | model | a > b | a < b |
+  |---|---|---|
+  | Qwen-1.5B | 2.1 | 4.3 |
+  | Qwen-3B | 4.8 | 6.3 |
+  | SmolLM-1.7B | 0.75 | 1.4 |
+  | OLMo-1B | 0.41 | 1.0 |
+
+- So SmolLM's and OLMo's usable first/second items are almost all a < b, where "first" = min. These models partly read "first / second" as "smaller / larger": a misreading, and itself evidence for the interpretation factor.
+- This does not affect the firstsec → maxmin split above, whose maxmin items are balanced (9 vs 7–8).
+
+**Diagnosis.** For the procedure factor: the intervention could not be read because the model lacks competence. It is not a negative result.
+
+**Next (decided after seeing data, so exploratory):** procedure variants that small models do compute, e.g. conditional forms ("a if a > b, else b") or two-step wordings, screened for competence first. Then a one-look test-split confirmation of the position result.
