@@ -5843,3 +5843,11 @@ Random controls: 0.01–0.19.
 **Status:** H-033 is downgraded from "confirmed on held-out" to **alive**. The registry note carries this entry.
 
 **What would settle it:** a pooled test across cells, or a design with more relation kinds (≥ 16, which gives many more distinguishable relabellings), pre-registered with the calibrated rule. Not run now.
+
+## 2026-12-14 23:16 UTC — Pre-registration: H-070 (confirmatory, test split, one look)
+- **H-070:** the first → second rule code acts by operand position when added to max/min rules.
+- **Run:** `configs/p2_code_fact_test.yaml`, same code and scorer as RF-1, test split, one look; sources maxmin, mm_fn, firstsec, opswap; targets maxmin, firstsec; the same 4 models.
+- **Eligibility:** maxmin and firstsec both pass the gate (≥ 5 used pairs, own E ≥ 0.3), and each order split has ≥ 4 maxmin pairs.
+- **Confirmed** if E(firstsec → maxmin | a > b) − E(… | a < b) ≥ 0.5 in ≥ 3/4 models.
+- **Kill:** difference < 0.2 in ≥ 2 eligible models, or E ≥ 0.5 on both splits in ≥ 2 models (output space).
+- **Reported, no prediction:** maxmin → firstsec by order.

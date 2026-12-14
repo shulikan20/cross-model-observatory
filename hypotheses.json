@@ -827,6 +827,18 @@
    "findings_ref": "",
    "created": "2026-12-14T22:38:22",
    "updated": "2026-12-14T22:55:48"
+  },
+  {
+   "id": "H-070",
+   "statement": "A rule code that switches 'the first of a and b' to 'the second of a and b' acts by operand position when added to max/min rules: it moves max->min where a>b and away from min where a<b.",
+   "mode": "confirmatory",
+   "prediction": "On test pairs, E(firstsec code -> maxmin | a>b) - E(... | a<b) >= 0.5 in >= 3 of 4 models (Qwen-1.5B, Qwen-3B, SmolLM-1.7B, OLMo-1B), with both maxmin and firstsec passing the competence gate.",
+   "kill_criterion": "The difference is < 0.2 in >= 2 of 4 eligible models, or E >= 0.5 on both order splits in >= 2 models (output-space account).",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T23:16:40",
+   "updated": "2026-12-14T23:16:40"
   }
  ],
  "hypothesis_runs": [
@@ -2217,6 +2229,12 @@
    "alive",
    "Downgraded by GC-1b (permutation audit): did not survive the pre-registered calibrated rule (Holm 1/16), although every image-only cell beats the relation-label null uncorrected (p 0.002-0.026) and s_cal 0.42 >> floors 0.04-0.08. Diagnosis: 8 relations give low per-cell resolution (null 95th pct ~0.72, not 0.5).",
    "2026-12-14T23:16:14"
+  ],
+  [
+   "H-070",
+   "proposed",
+   "created",
+   "2026-12-14T23:16:40"
   ]
  ]
 }
