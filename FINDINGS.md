@@ -5814,3 +5814,32 @@ Random controls: 0.01–0.19.
 - **In Qwen-3B mm_procf, containment fits:** the code acts through its own non-maxmin component (perp 0.90), and the maxmin code saturates near 1.
 - **Reading:** "same function, different implementation" questions need dose-response, not single-dose ratios. A single ratio confounds direction sharing with target sensitivity.
 - **Method consequence for item 3 (causal comparison of matched functions):** report sensitivity curves per target, not only ratios at one norm.
+
+## 2026-12-14 23:16 UTC — Result: GC-1b, H-033 does NOT survive the pre-registered calibration rule (audit, confirm pairs)
+**Run:** `runs/p2-geo-calib/results_relations_confirm.json` (Mac), K = 500 relation-label permutations.
+
+**Pre-registered rules:**
+- **Rule 1 not met:** Holm-significant in **1/16** cells.
+- **Rule 2 met:** image-only mean s_cal is 0.42. The floors' s_cal are pixels 0.04, pixels-rgb 0.08, vit-rand 0.05 / 0.05, so 0.42 ≥ 0.08 + 0.10.
+- **H-033 → did not survive calibration**, as pre-registered.
+
+**Per cell:**
+- Every image-only cell is significant *uncorrected*: p 0.002–0.026, raw cross-type 2v2 0.78–0.91, s_cal 0.25–0.65.
+- The null is wide. Its mean is 0.50, as designed, but its 95th percentile is τ ≈ 0.70–0.75 (R3 met in 16/16).
+- With 8 relation labels, many relabellings keep much of the structure: swapping above↔below together with on↔under keeps the "gap vs contact vs side vs size" layout.
+- So each cell sits only in the top 0.2–2.6% of relabellings. Holm across 16 correlated cells then needs nearly every cell at the p floor (1/501), and that fails.
+
+**Other numbers:**
+- CLIP: mean s_cal 0.65.
+- Random-LM target: s_cal 0.00–0.05.
+- Ceilings, calibrated: LM↔LM 0.99, dinov2s↔vit-sup 0.94. Image-only vision→LM is therefore **0.44 of the ceiling**, close to GC-1's 0.41–0.57 for objects.
+- **R2 met:** floors are positive, but small (0.04–0.08).
+
+**Diagnosis: insufficient measurement sensitivity, not absence of structure.**
+- The effect is large relative to every floor, and every cell beats the label null uncorrected.
+- But 8 relations give too few distinguishable correspondences for per-cell confidence after correction.
+- In the original G3b analysis, chance 0.5 was the wrong reference: the relabelling null's upper tail is near 0.72.
+
+**Status:** H-033 is downgraded from "confirmed on held-out" to **alive**. The registry note carries this entry.
+
+**What would settle it:** a pooled test across cells, or a design with more relation kinds (≥ 16, which gives many more distinguishable relabellings), pre-registered with the calibrated rule. Not run now.
