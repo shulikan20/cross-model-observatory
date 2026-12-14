@@ -8,3 +8,20 @@
 15:29:55 [vr1b] done
 15:30:06 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 15:30:06 [vr1b] explore: 78 height-matched comparisons (fit sample 80)
+15:32:04 [vr1b] qwen1.5b: LM role states and maps ready (117s)
+15:32:06 [mem] footprint 4.3 GB (settled None, RAM 16 GB)
+15:34:06 [mem] footprint 4.3 GB (settled None, RAM 16 GB)
+15:34:49 [vr1b] qwen1.5b: oracle on fit comparisons {7: 0.5625, 14: 0.6625, 21: 0.74375} -> layer 21
+15:36:06 [mem] footprint 4.3 GB (settled None, RAM 16 GB)
+15:38:06 [mem] footprint 4.3 GB (settled None, RAM 16 GB)
+15:40:06 [mem] footprint 4.3 GB (settled 4.3, RAM 16 GB)
+15:42:06 [mem] footprint 4.3 GB (settled 4.3, RAM 16 GB)
+15:42:52 [vr1b] qwen1.5b a=1: dinov2s 0.67 vit-sup 0.60 clip-vis 0.65 vit-rand 0.47 coords 0.49 randdir 0.51
+15:44:06 [mem] footprint 4.3 GB (settled 4.3, RAM 16 GB)
+15:46:06 [mem] footprint 4.3 GB (settled 4.3, RAM 16 GB)
+15:48:06 [mem] footprint 4.3 GB (settled 4.3, RAM 16 GB)
+15:50:01 [vr1b] qwen1.5b a=3: dinov2s 0.65 vit-sup 0.62 clip-vis 0.67 vit-rand 0.54 coords 0.56 randdir 0.50
+15:50:01 [vr1b] done
+15:50:03 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+15:50:04 [vr1b] explore: 78 height-matched comparisons (fit sample 80)
+15:52:04 [mem] footprint 3.3 GB (settled None, RAM 16 GB)
