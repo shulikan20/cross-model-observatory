@@ -67,3 +67,5 @@
 2026-12-14T02:43:41+00:00 mac: running m3b-narrator
 2026-12-14T02:52:29+00:00 mac: m3b-narrator -> done
 2026-12-14T02:52:29+00:00 mac: running p2-coverage-xf-smoke
+2026-12-14T02:53:02+00:00 mac: p2-coverage-xf-smoke -> done
+2026-12-14T02:53:02+00:00 mac: running p2-coverage-xf

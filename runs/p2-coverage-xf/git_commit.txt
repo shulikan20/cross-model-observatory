@@ -1,0 +1,1 @@
+2026-12-14T03:53:06 a6a89537ef8c174af4f9556b86c04887236772e8-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_late_patch_xf.py --config configs/p2_coverage_xf.yaml

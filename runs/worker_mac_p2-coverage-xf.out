@@ -1,0 +1,24 @@
+
+=== 2026-12-14T02:53:04+00:00 mac start: python3 -m experiments.p2_late_patch_xf --config configs/p2_coverage_xf.yaml
+03:53:07 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 243/338 [00:00<00:00, 2426.36it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2979.26it/s]
+03:53:32 [xf] qwen1.5b: val twins 84, train twins 420, 26s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 188/218 [00:00<00:00, 1871.36it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 2078.71it/s]
+03:54:03 [xf] smollm1.7b: val twins 84, train twins 420, 31s
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:02<07:21,  2.48s/it]Loading weights:  39%|███▊      | 69/179 [00:02<00:03, 36.02it/s]Loading weights:  52%|█████▏    | 93/179 [00:03<00:02, 39.09it/s]Loading weights:  60%|██████    | 108/179 [00:03<00:01, 39.63it/s]Loading weights:  66%|██████▋   | 119/179 [00:03<00:01, 37.66it/s]Loading weights:  71%|███████   | 127/179 [00:04<00:01, 33.58it/s]Loading weights:  75%|███████▌  | 135/179 [00:04<00:01, 30.59it/s]Loading weights:  82%|████████▏ | 146/179 [00:04<00:01, 30.98it/s]Loading weights:  88%|████████▊ | 157/179 [00:05<00:00, 30.88it/s]Loading weights:  90%|████████▉ | 161/179 [00:05<00:00, 28.30it/s]Loading weights:  94%|█████████▍| 169/179 [00:05<00:00, 33.88it/s]Loading weights: 100%|██████████| 179/179 [00:05<00:00, 31.47it/s]
+03:54:29 [xf] olmo1b: val twins 84, train twins 420, 27s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7244.53it/s]
+/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_late_patch_xf.py:64: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return float(lp[pr[0]] - lp[pr[1]])
+03:55:11 [mem] footprint 6.7 GB (settled None, RAM 19 GB)
+03:55:18 [xf] B=qwen1.5b f=0.75 A=smollm1.7b done (54 used)
+03:56:08 [xf] B=qwen1.5b f=0.75 A=olmo1b done (63 used)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5010.57it/s]
+03:56:54 [xf] B=smollm1.7b f=0.75 A=qwen1.5b done (36 used)
+03:57:21 [mem] footprint 7.0 GB (settled None, RAM 19 GB)
+03:57:25 [xf] B=smollm1.7b f=0.75 A=olmo1b done (34 used)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:02<07:46,  2.62s/it]Loading weights:  32%|███▏      | 58/179 [00:02<00:04, 29.13it/s]Loading weights:  45%|████▌     | 81/179 [00:03<00:02, 34.35it/s]Loading weights:  54%|█████▎    | 96/179 [00:03<00:02, 38.17it/s]Loading weights:  60%|██████    | 108/179 [00:03<00:01, 39.51it/s]Loading weights:  65%|██████▌   | 117/179 [00:04<00:01, 35.32it/s]Loading weights:  69%|██████▉   | 124/179 [00:04<00:01, 32.75it/s]Loading weights:  75%|███████▍  | 134/179 [00:04<00:01, 39.02it/s]Loading weights:  79%|███████▉  | 141/179 [00:04<00:01, 33.30it/s]Loading weights:  82%|████████▏ | 146/179 [00:05<00:01, 29.58it/s]Loading weights:  88%|████████▊ | 157/179 [00:05<00:00, 30.76it/s]Loading weights:  94%|█████████▍| 168/179 [00:05<00:00, 32.66it/s]Loading weights: 100%|██████████| 179/179 [00:05<00:00, 30.95it/s]
+03:58:07 [xf] B=olmo1b f=0.75 A=qwen1.5b done (33 used)
+03:58:26 [xf] B=olmo1b f=0.75 A=smollm1.7b done (20 used)
+03:58:26 [xf] done
