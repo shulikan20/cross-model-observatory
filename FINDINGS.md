@@ -3133,3 +3133,22 @@ sqswap is mostly unfollowed outside its format (n < 5).
   - **Confirmed** if ≥ 2 rules pass in ≥ 2 of 3 models. **Kill:** otherwise.
   - Scorer `experiments/p2_code_h046.py`, committed before the run.
 - **Note:** codes come from the same train twins as before (by design: the code is the thing being tested). Only the targets are new.
+
+## 2026-12-14 03:42 UTC — M4 v1 result: inconclusive. The readout is too insensitive, and the patch site fails at 75% depth and in OLMo
+`runs/m4-graded` (cloud). Pearson r(R, q), 120 test records.
+
+| receiver | full | summary | counts | latent f 0.5 / 0.75 | self f 0.5 / 0.75 | shuffled / rand (0.5) |
+|---|---|---|---|---|---|---|
+| SmolLM-1.7B | 0.39 | 0.59 | 0.56 | 0.44 / 0.19 | 0.71 / 0.11 | −0.13 / −0.09 |
+| OLMo-1B | 0.65 | **−0.61** | −0.06 | −0.01 / −0.12 | −0.22 / −0.39 | 0.09 / −0.08 |
+| Qwen-1.5B (self) | 0.56 | 0.66 | 0.66 | 0.77 / −0.37 | 0.74 / −0.19 | 0.00 / −0.04 |
+
+- **Readings:** K0 met only barely (2 of 3 at ≥ 0.5). H1 not met in any receiver. Kill not triggered (1 of 3). H2 mixed.
+  - **R cannot be tested:** inside q ≥ 0.6, even B reading the full record has r −0.07 / 0.62 / 0.02.
+- **Diagnosis:**
+  - **(1) Insufficient measurement sensitivity.** The next-flip log-odds is a weak, saturating readout of the heads rate, with no resolution where it matters.
+  - **(2) The intervention did not reach the representation** at f 0.75 (B's *own* states patched in give r ≤ 0.11), nor in OLMo at either depth (self −0.22 / −0.39). Only f 0.5 in SmolLM and Qwen is a working patch site.
+  - **(3) The word channel is nearly constant.** A's summary is "the coin is biased towards heads" for 98 of 120 records, whatever the rate, and "towards tails" for 12. Its r comes from that split.
+- **Observation:** OLMo reads "biased towards heads" as predicting tails (summary r −0.61). Not followed up.
+- **H-044 untested by v1** (no verdict).
+- **v2** (flagged change of readout after seeing results; stays exploratory): B is asked "out of 100 more flips of this coin, about how many will land heads? About". The readout is the expected value over the candidates 10, 20, …, 90, scored by full-continuation likelihood. Pre-checked first on the full channel only, for sensitivity (r ≥ 0.6 and r(q ≥ 0.6) ≥ 0.3 in ≥ 2 receivers), before the channels are run.

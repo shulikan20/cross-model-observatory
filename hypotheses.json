@@ -522,11 +522,11 @@
    "mode": "exploratory",
    "prediction": "prediction set before the M4 run",
    "kill_criterion": "no content type where latent > verbal",
-   "status": "running",
+   "status": "proposed",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-13T23:59:14",
-   "updated": "2026-12-14T03:22:35"
+   "updated": "2026-12-14T03:42:02"
   },
   {
    "id": "H-045",
@@ -1358,6 +1358,12 @@
    "running",
    "explore: G1, G2 met in 3/3 models (cell selection); held-out run queued",
    "2026-12-14T03:33:39"
+  ],
+  [
+   "H-044",
+   "proposed",
+   "M4 v1 inconclusive: readout insensitive (no resolution in q>=0.6 even with full record), patch site fails at f0.75 and in OLMo, A summary near-constant. v2 readout being built.",
+   "2026-12-14T03:42:02"
   ]
  ]
 }

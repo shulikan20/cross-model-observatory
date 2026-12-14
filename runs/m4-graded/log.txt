@@ -6,3 +6,46 @@
 03:30:39 [mem] footprint 6.1 GB (settled None, RAM 16 GB)
 03:30:55 [m4] receiver smollm1.7b done (335s)
 03:32:39 [mem] footprint 6.1 GB (settled 6.1, RAM 16 GB)
+03:34:39 [mem] footprint 6.2 GB (settled 6.1, RAM 16 GB)
+03:35:33 [m4] receiver olmo1b done (277s)
+03:36:39 [mem] footprint 6.8 GB (settled 6.1, RAM 16 GB)
+03:38:39 [mem] footprint 6.9 GB (settled 6.1, RAM 16 GB)
+03:40:39 [mem] footprint 7.0 GB (settled 6.1, RAM 16 GB)
+03:41:12 [m4] receiver qwen1.5b done (339s)
+03:41:13 [m4] smollm1.7b full           r 0.391  r(q>=0.6) -0.068
+03:41:13 [m4] smollm1.7b summary        r 0.592  r(q>=0.6) 0.000
+03:41:13 [m4] smollm1.7b counts         r 0.560  r(q>=0.6) -0.339
+03:41:13 [m4] smollm1.7b none           r 0.000  r(q>=0.6) 0.000
+03:41:13 [m4] smollm1.7b latent|0.5     r 0.441  r(q>=0.6) 0.100
+03:41:13 [m4] smollm1.7b self|0.5       r 0.707  r(q>=0.6) 0.657
+03:41:13 [m4] smollm1.7b shuffled|0.5   r -0.128  r(q>=0.6) -0.201
+03:41:13 [m4] smollm1.7b rand|0.5       r -0.093  r(q>=0.6) 0.107
+03:41:13 [m4] smollm1.7b latent|0.75    r 0.190  r(q>=0.6) -0.141
+03:41:13 [m4] smollm1.7b self|0.75      r 0.106  r(q>=0.6) -0.049
+03:41:13 [m4] smollm1.7b shuffled|0.75  r -0.034  r(q>=0.6) -0.029
+03:41:13 [m4] smollm1.7b rand|0.75      r 0.037  r(q>=0.6) 0.151
+03:41:13 [m4] olmo1b full           r 0.651  r(q>=0.6) 0.618
+03:41:13 [m4] olmo1b summary        r -0.611  r(q>=0.6) 0.000
+03:41:13 [m4] olmo1b counts         r -0.064  r(q>=0.6) 0.395
+03:41:13 [m4] olmo1b none           r 0.000  r(q>=0.6) 0.000
+03:41:13 [m4] olmo1b latent|0.5     r -0.010  r(q>=0.6) 0.044
+03:41:13 [m4] olmo1b self|0.5       r -0.217  r(q>=0.6) -0.115
+03:41:13 [m4] olmo1b shuffled|0.5   r 0.087  r(q>=0.6) -0.141
+03:41:13 [m4] olmo1b rand|0.5       r -0.082  r(q>=0.6) -0.146
+03:41:13 [m4] olmo1b latent|0.75    r -0.120  r(q>=0.6) -0.545
+03:41:13 [m4] olmo1b self|0.75      r -0.393  r(q>=0.6) -0.639
+03:41:13 [m4] olmo1b shuffled|0.75  r -0.078  r(q>=0.6) 0.012
+03:41:13 [m4] olmo1b rand|0.75      r 0.070  r(q>=0.6) 0.010
+03:41:13 [m4] qwen1.5b full           r 0.563  r(q>=0.6) 0.024
+03:41:13 [m4] qwen1.5b summary        r 0.657  r(q>=0.6) 0.000
+03:41:13 [m4] qwen1.5b counts         r 0.658  r(q>=0.6) -0.477
+03:41:13 [m4] qwen1.5b none           r 0.000  r(q>=0.6) 0.000
+03:41:13 [m4] qwen1.5b latent|0.5     r 0.768  r(q>=0.6) 0.249
+03:41:13 [m4] qwen1.5b self|0.5       r 0.739  r(q>=0.6) 0.341
+03:41:13 [m4] qwen1.5b shuffled|0.5   r 0.001  r(q>=0.6) 0.003
+03:41:13 [m4] qwen1.5b rand|0.5       r -0.039  r(q>=0.6) -0.053
+03:41:13 [m4] qwen1.5b latent|0.75    r -0.365  r(q>=0.6) -0.410
+03:41:13 [m4] qwen1.5b self|0.75      r -0.186  r(q>=0.6) -0.340
+03:41:13 [m4] qwen1.5b shuffled|0.75  r 0.044  r(q>=0.6) 0.203
+03:41:13 [m4] qwen1.5b rand|0.75      r -0.148  r(q>=0.6) -0.016
+03:41:13 [m4] done
