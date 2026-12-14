@@ -815,6 +815,18 @@
    "findings_ref": "",
    "created": "2026-12-14T16:30:21",
    "updated": "2026-12-14T17:52:01"
+  },
+  {
+   "id": "H-069",
+   "statement": "Asymmetric containment of rule codes: concept-worded max/min codes switch procedurally worded max/min rules (ratio 0.98-2.7), but the procedural rules' own codes barely switch the concept-worded rule (0.03-0.20).",
+   "mode": "exploratory",
+   "prediction": "Projecting the maxmin direction out of the procedural code leaves its own-target effect; maxmin->procedural stays >= 0.8 with dose-matched controls.",
+   "kill_criterion": "Asymmetry disappears when the target's behavioural margin is matched (rival a) or when codes are not norm-matched (rival b).",
+   "status": "alive",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T22:38:22",
+   "updated": "2026-12-14T22:38:22"
   }
  ],
  "hypothesis_runs": [
@@ -1216,6 +1228,16 @@
   [
    "H-068",
    "runs/p2-select-necessity",
+   "evidence"
+  ],
+  [
+   "H-069",
+   "runs/p2-code-fact",
+   "evidence"
+  ],
+  [
+   "H-069",
+   "runs/p2-code-fact-b",
    "evidence"
   ]
  ],
@@ -2161,6 +2183,18 @@
    "refuted",
    "GC-1 audit: refutation stands after calibration (natural - convention = -0.12 RSA s_cal); local measures (mKNN, I2C) show no group difference, consistent with G5b spread reading.",
    "2026-12-14T19:26:49"
+  ],
+  [
+   "H-069",
+   "proposed",
+   "created",
+   "2026-12-14T22:38:22"
+  ],
+  [
+   "H-069",
+   "alive",
+   "RF-1/RF-1b: 3 eligible Qwen cells (Qwen-1.5B mm_cond, Qwen-3B mm_cond, Qwen-3B mm_procf); SmolLM/OLMo not competent on procedural rules.",
+   "2026-12-14T22:38:22"
   ]
  ]
 }

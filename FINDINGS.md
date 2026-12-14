@@ -5751,3 +5751,33 @@ firstsec code → maxmin targets, split by operand order:
   - competence is fine for mm_cond in ≥ 2 models (60%) and lower for mm_condr (40%);
   - the function account where testable: 45%;
   - procedure-specific (as in Qwen-3B for RF-1): 35%.
+
+## 2026-12-14 22:38 UTC — Result: RF-1b, conditional procedures (exploratory). Inconclusive as pre-registered; an asymmetry repeats in Qwen
+
+**Run:** `runs/p2-code-fact-b/` (`score.txt`).
+
+**Competence:**
+- mm_condr (symbol reversed) passes in **0/4** models. The pre-registered condition for inconclusive is met: fewer than 2 models pass both conditional rules.
+- mm_cond passes in Qwen-1.5B (11 pairs, own E 0.81) and Qwen-3B (10 pairs, 0.40). It fails in SmolLM-1.7B and OLMo-1B (0 pairs).
+- The function vs symbol/wording question therefore stays open. In these small models, every procedural wording that reverses the concept or comparison word fails competence (mm_procw, mm_condr, and mm_procf except in Qwen-3B).
+
+**Observation, repeated in 3 eligible model × rule cells (Qwen-1.5B mm_cond, Qwen-3B mm_cond, Qwen-3B mm_procf from RF-1):**
+
+| direction | ratio |
+|---|---|
+| concept-worded codes (maxmin, mm_fn, mm_big) → procedural rule | **0.98–2.69**, often stronger than the rule's own code |
+| procedural rule's own code → maxmin | **0.03–0.20** |
+
+Random controls: 0.01–0.19.
+
+**Hypothesis H-069 (exploratory, Qwen only, 3 cells):** codes are **asymmetrically contained**.
+- A procedurally worded max/min rule is read out through the same direction as the concept-worded rule, so concept codes switch it.
+- But that rule's own clean − flipped difference is dominated by components specific to its wording or procedure, which the concept-worded rule does not read.
+
+**Rival explanations, not yet excluded:**
+- **(a) Weaker behavioural control:** the procedural rules are followed less firmly (own E 0.40–0.81, twin gaps smaller), so any strong code overrides them.
+- **(b) Norm matching:** codes are scaled to the target's own code norm. A large maxmin code shrunk to a small procedural norm may still be "denser" in the shared direction.
+
+**Test that separates them:** project out the maxmin direction from the procedural code and re-test, and run a dose-response on maxmin → procedural.
+
+**Diagnosis of the inconclusive part:** the models lack competence on reversed-concept procedural wordings. The intervention can't be read; this is not a negative result.

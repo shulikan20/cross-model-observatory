@@ -1,0 +1,220 @@
+{
+ "per_model": {
+  "olmo1b": {
+   "n_used": {
+    "maxmin": 16,
+    "mm_cond": 0,
+    "mm_condr": 0
+   },
+   "own": {
+    "maxmin": 0.8989871655340702,
+    "mm_cond": NaN,
+    "mm_condr": NaN
+   },
+   "ratio": {
+    "maxmin": {
+     "own": 1.0,
+     "mm_fn": 0.8628634299821878,
+     "mm_big": 0.6826950455540955,
+     "mm_cond": 0.14284147188184076,
+     "mm_condr": -0.07377963961982435,
+     "firstsec": 0.2962270812044977,
+     "opswap": -0.061152414248269414,
+     "rand": -0.0030363296267254362
+    },
+    "mm_cond": {},
+    "mm_condr": {}
+   },
+   "gate": {
+    "maxmin": true,
+    "mm_cond": false,
+    "mm_condr": false
+   },
+   "firstsec_to_maxmin_by_order": {
+    "a_gt_b": 0.35918452453203564,
+    "n_gt": 9,
+    "a_lt_b": -0.5500498355504824,
+    "n_lt": 7
+   },
+   "geo": {
+    "0.75|maxmin|maxmin": 0.9999999999999715,
+    "0.75|mm_fn|maxmin": 0.7155712142669286,
+    "0.75|mm_big|maxmin": 0.74694297350786,
+    "0.75|mm_cond|maxmin": 0.3707479127884028,
+    "0.75|mm_condr|maxmin": -0.44973253038491906,
+    "0.75|firstsec|maxmin": -0.11928237101236917,
+    "0.75|opswap|maxmin": 0.03554679688246249
+   }
+  },
+  "qwen1.5b": {
+   "n_used": {
+    "maxmin": 17,
+    "mm_cond": 11,
+    "mm_condr": 0
+   },
+   "own": {
+    "maxmin": 0.9826934309536596,
+    "mm_cond": 0.8135534791546718,
+    "mm_condr": NaN
+   },
+   "ratio": {
+    "maxmin": {
+     "own": 1.0,
+     "mm_fn": 0.912237564446122,
+     "mm_big": 0.8567925013582636,
+     "mm_cond": 0.20318031678394605,
+     "mm_condr": -0.17971377832877972,
+     "firstsec": 0.24711442613062662,
+     "opswap": 0.24084249965691007,
+     "rand": 0.009366109964208927
+    },
+    "mm_cond": {
+     "own": 1.0,
+     "maxmin": 1.8753766561029854,
+     "mm_fn": 1.8981891962073516,
+     "mm_big": 1.9036071520956501,
+     "mm_condr": -1.1531381272718804,
+     "firstsec": 0.2597884156056605,
+     "opswap": -0.047418918534543206,
+     "rand": 0.015540652977504291
+    },
+    "mm_condr": {}
+   },
+   "gate": {
+    "maxmin": true,
+    "mm_cond": true,
+    "mm_condr": false
+   },
+   "firstsec_to_maxmin_by_order": {
+    "a_gt_b": 0.42809152021807295,
+    "n_gt": 9,
+    "a_lt_b": -0.2671068866777708,
+    "n_lt": 8
+   },
+   "geo": {
+    "0.75|maxmin|maxmin": 0.9999999999999996,
+    "0.75|mm_fn|maxmin": 0.786074711826195,
+    "0.75|mm_big|maxmin": 0.7492193741118649,
+    "0.75|mm_cond|maxmin": 0.3339986048388652,
+    "0.75|mm_condr|maxmin": -0.4657394045294146,
+    "0.75|firstsec|maxmin": -0.1592203050084949,
+    "0.75|opswap|maxmin": 0.019717129767318566
+   }
+  },
+  "qwen3b": {
+   "n_used": {
+    "maxmin": 17,
+    "mm_cond": 10,
+    "mm_condr": 0
+   },
+   "own": {
+    "maxmin": 0.8826752278940652,
+    "mm_cond": 0.39665792350577234,
+    "mm_condr": NaN
+   },
+   "ratio": {
+    "maxmin": {
+     "own": 1.0,
+     "mm_fn": 0.984344714862685,
+     "mm_big": 1.0150290960577668,
+     "mm_cond": 0.1888544938973588,
+     "mm_condr": -0.03346867133206758,
+     "firstsec": 0.6311459353147281,
+     "opswap": 0.011999833105303071,
+     "rand": 0.04941593036508246
+    },
+    "mm_cond": {
+     "own": 1.0,
+     "maxmin": 2.4043895774466786,
+     "mm_fn": 2.244403464402465,
+     "mm_big": 2.6853127083774737,
+     "mm_condr": -0.13808474880850088,
+     "firstsec": 0.978441478261401,
+     "opswap": 0.3268889660238952,
+     "rand": 0.19444251710003385
+    },
+    "mm_condr": {}
+   },
+   "gate": {
+    "maxmin": true,
+    "mm_cond": true,
+    "mm_condr": false
+   },
+   "firstsec_to_maxmin_by_order": {
+    "a_gt_b": 0.6780098096514514,
+    "n_gt": 9,
+    "a_lt_b": -0.1397512496370415,
+    "n_lt": 8
+   },
+   "geo": {
+    "0.75|maxmin|maxmin": 0.9999999999999998,
+    "0.75|mm_fn|maxmin": 0.756056302965107,
+    "0.75|mm_big|maxmin": 0.6775785433483621,
+    "0.75|mm_cond|maxmin": 0.21345573721226915,
+    "0.75|mm_condr|maxmin": -0.12841708994120732,
+    "0.75|firstsec|maxmin": -0.18155298736355108,
+    "0.75|opswap|maxmin": 0.08130582384643671
+   }
+  },
+  "smollm1.7b": {
+   "n_used": {
+    "maxmin": 17,
+    "mm_cond": 0,
+    "mm_condr": 0
+   },
+   "own": {
+    "maxmin": 0.8815308533885697,
+    "mm_cond": NaN,
+    "mm_condr": NaN
+   },
+   "ratio": {
+    "maxmin": {
+     "own": 1.0,
+     "mm_fn": 0.9545734046204951,
+     "mm_big": 0.8623509492566814,
+     "mm_cond": -0.03006633626571284,
+     "mm_condr": -0.14942848818013665,
+     "firstsec": 0.08518373050171997,
+     "opswap": 0.021224458718669504,
+     "rand": -0.009676687473714638
+    },
+    "mm_cond": {},
+    "mm_condr": {}
+   },
+   "gate": {
+    "maxmin": true,
+    "mm_cond": false,
+    "mm_condr": false
+   },
+   "firstsec_to_maxmin_by_order": {
+    "a_gt_b": 0.264152995671256,
+    "n_gt": 9,
+    "a_lt_b": -0.7879339545897017,
+    "n_lt": 8
+   },
+   "geo": {
+    "0.75|maxmin|maxmin": 1.0000000000000002,
+    "0.75|mm_fn|maxmin": 0.7571554458540207,
+    "0.75|mm_big|maxmin": 0.445412742511318,
+    "0.75|mm_cond|maxmin": 0.08140937014929557,
+    "0.75|mm_condr|maxmin": -0.28082375328571224,
+    "0.75|firstsec|maxmin": -0.09549256665589657,
+    "0.75|opswap|maxmin": 0.06494488513471315
+   }
+  }
+ },
+ "accounts": {
+  "qwen1.5b|mm_cond": {
+   "proc_to_maxmin": 0.20318031678394605,
+   "maxmin_to_proc": 1.8753766561029854,
+   "synonyms_min": 0.8567925013582636,
+   "account": "procedure-specific"
+  },
+  "qwen3b|mm_cond": {
+   "proc_to_maxmin": 0.1888544938973588,
+   "maxmin_to_proc": 2.4043895774466786,
+   "synonyms_min": 0.984344714862685,
+   "account": "procedure-specific"
+  }
+ }
+}

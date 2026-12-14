@@ -7,8 +7,10 @@ import sys
 import numpy as np
 
 run = sys.argv[1] if len(sys.argv) > 1 else "runs/p2-code-fact"
-TG = ["maxmin", "mm_procw", "mm_procf", "firstsec"]
-SRC = ["own", "maxmin", "mm_fn", "mm_big", "mm_procw", "mm_procf", "firstsec", "opswap", "rand"]
+_cfg = __import__("yaml").safe_load(open(os.path.join(run, "config.yaml")))
+TG = _cfg["targets"]
+SRC = ["own"] + _cfg["sources"] + ["rand"]
+PROC = [t for t in TG if t not in ("maxmin", "firstsec")]
 out = {}
 for fn in sorted(os.listdir(run)):
     if not fn.endswith(".json") or fn.startswith(("config", "results", "score")):
@@ -24,7 +26,7 @@ for fn in sorted(os.listdir(run)):
         res["ratio"][t] = {s: float(np.median([r[f"{s}|0.75|1"] for r in R]) / own) for s in SRC
                            if R and f"{s}|0.75|1" in R[0] and own > 0}
     # operand-order split for firstsec -> maxmin
-    R = [r for r in rows if r["target"] == "maxmin" and r["used"] and "firstsec|0.75|1" in r]
+    R = [r for r in rows if r["target"] == "maxmin" and r["used"] and "firstsec|0.75|1" in r] if "firstsec" in SRC else []
     def ab(r):
         a, b = map(int, re.findall(r"So (\d+) \S+ (\d+) =", r["item"])[0]); return a, b
     gt = [r["firstsec|0.75|1"] for r in R if ab(r)[0] > ab(r)[1]]
@@ -42,7 +44,7 @@ for fn in sorted(os.listdir(run)):
 # accounts per eligible model (procedure codes <-> maxmin)
 acc = {}
 for m, r in out.items():
-    for p in ("mm_procw", "mm_procf"):
+    for p in PROC:
         if r["gate"]["maxmin"] and r["gate"][p]:
             x, y = r["ratio"]["maxmin"].get(p), r["ratio"][p].get("maxmin")
             syn = min(r["ratio"]["maxmin"].get("mm_fn", -9), r["ratio"]["maxmin"].get("mm_big", -9))
