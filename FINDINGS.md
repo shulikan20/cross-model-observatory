@@ -4236,3 +4236,29 @@ held-out check):**
 - **Neutral controls replaced:** a non-rule sentence of similar length ("fact"), and a third rule with no shared
   operation (tens, "10 * a + b").
 - The S query is still scored as before.
+
+## 2026-12-14 09:22 UTC — Expectations: Dyn-2 v2, symbol capture (exploratory; new metric, written before the full run)
+
+- **Script and config:** `experiments/p2_dyn_capture.py`, `configs/p2_dyn_capture.yaml`.
+- **Readout:** full-answer log-probabilities for four candidates on the query's own (a, b): T clean, T flipped, S X,
+  S Y. Only items where all four differ.
+- **Capture** = share of S answers among the four.
+- **Baseline "Tonly":** the same query with only the queried rule in context. It measures, for example, a prior to copy
+  an operand, which max and min answers share.
+- **Triples:**
+  - S = maxmin, T = opswap: T is stated first, S last.
+  - S = opswap, T = maxmin.
+  - Neutral rule: "a ∆ b means three times a".
+- **Models:** Qwen-1.5B, SmolLM-1.7B, OLMo-1B, 16 val items. A 2-item smoke run in Qwen-0.5B was seen (it showed
+  capture).
+
+**Expectations:**
+- **V1 (capture):** with no addition, T-query capture exceeds its Tonly baseline by ≥ 0.20 in ≥ 2/3 models, in at least
+  one triple.
+- **V2 (capture follows the latest S):** after the plain contradiction, the T query's S mass moves to Y: share(Sy) >
+  share(Sx) in every model where V1 holds for that triple.
+- **V3 (additions as such):** capture with the fact sentence stays within 0.10 of none (median).
+- **Descriptive:**
+  - whether rule3, now the latest rule, takes over;
+  - the asymmetry between triples;
+  - the S query itself, as a check against Dyn-1.

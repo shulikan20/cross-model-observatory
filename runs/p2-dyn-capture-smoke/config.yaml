@@ -1,0 +1,14 @@
+name: p2-dyn-capture-smoke
+date: 2026-12-14
+mode: exploratory
+seed: 0
+triples:
+- - maxmin
+  - opswap
+  - triple
+- - opswap
+  - maxmin
+  - triple
+n_items: 2
+models:
+- qwen0.5b

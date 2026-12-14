@@ -1,0 +1,7 @@
+name: p2-dyn-capture-smoke
+date: 2026-12-14
+mode: exploratory        # Dyn-2 v2: FINDINGS 2026-12-14
+seed: 0
+triples: [[maxmin, opswap, triple], [opswap, maxmin, triple]]   # [S (stated last), T (bystander, stated first), neutral rule]
+n_items: 2
+models: [qwen0.5b]

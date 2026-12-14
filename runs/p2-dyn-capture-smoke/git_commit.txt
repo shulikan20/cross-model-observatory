@@ -1,0 +1,1 @@
+2026-12-14T09:21:22 fc223bcf89330262b1c28fc82ad021f5c4a76710 argv=/home/user/cross-model-observatory/experiments/p2_dyn_capture.py --config configs/p2_dyn_capture_smoke.yaml

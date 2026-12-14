@@ -1,0 +1,4 @@
+09:21:23 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+09:21:53 [cap] qwen0.5b maxmin/opswap/triple (30s)
+09:22:09 [cap] qwen0.5b opswap/maxmin/triple (46s)
+09:22:09 [cap] done
