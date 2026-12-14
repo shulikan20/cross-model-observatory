@@ -37,7 +37,7 @@
   "could_show": "Where functional correspondence lives, beyond geometric similarity",
   "level": "functional",
   "status": "late depth resolved within and across families (H-037, H-038)",
-  "result": "Mid depth: general maps work through the rule tokens. Late depth: only a map trained on rule differences carries the small rule part (0.84 within Qwen, 0.86 across families, held-out; random 0.13). At 50% depth both maps work equally (0.97 vs 0.98)."
+  "result": "Mid depth: general maps work through the rule tokens. Late depth: only a map trained on rule differences carries the small rule part (0.84 within Qwen, 0.86 across families, held-out; random 0.13). At 50% depth both maps work equally (0.97 vs 0.98). H-040: a map carries only the contrast types it was trained on; no general late rule channel."
  },
  {
   "order": 5,
@@ -136,8 +136,8 @@
   "question": "Is there a layer band where content is the same whatever form expressed it, both geometrically and when patched across forms (H-041)?",
   "could_show": "Whether meaning and its linguistic form are separable inside these models, or only look separable geometrically",
   "level": "geometric, semantic, functional, causal",
-  "status": "planned: next on the cloud",
-  "result": ""
+  "status": "retrieved content confirmed (H-041); stored content (M1b) running",
+  "result": "After retrieval, the internal answer state is the same for sentence, list, JSON, German and story input (3 families, held-out entities). Geometry does not predict which forms transfer."
  },
  {
   "order": 14,
@@ -146,8 +146,8 @@
   "question": "Can output language or register be steered without hurting the answer, and the answer changed without changing the style (H-042)?",
   "could_show": "Whether \"realisation\" is a separable function inside one Transformer, or entangled with reasoning",
   "level": "functional, causal",
-  "status": "planned",
-  "result": ""
+  "status": "supported on explore; confirm running",
+  "result": "Output language moves 4-7 nats with the answer kept (>=0.8) in 2 of 3 models; swapping content leaves language nearly unchanged; separation is graded."
  },
  {
   "order": 15,
