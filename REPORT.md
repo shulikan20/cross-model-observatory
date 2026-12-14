@@ -21,6 +21,7 @@
    *What it is.*
    - Late in the network (75% depth), at the question being answered, the state difference between two rule versions is nearly the same vector for every item of a rule. The model's own average of it switches the rule on new items as well as anything from another model does (A-cov).
    - It records the *textual contrast*, not the computation. Some rule pairs differ by swapping the variable names ("10·a+b" vs "10·b+a"), others by moving an operator ("2·a+b" vs "a+2·b"). Codes switch rules that were reworded the same way far more than rules computing the same thing worded differently. **Confirmed on held-out items (H-051; 8/8 comparisons; two Qwen models only, since the other families don't follow these rules).** There is no general "swap the arguments" code (H-050 dropped).
+   - **But synonyms share one code, in all three families (A-para, H-057 supported on val; held-out check running).** The code from "the larger / smaller of a and b" switches "max(a, b) / min(a, b)" and "whichever is bigger / less" as fully as their own codes do (ratio 0.98–1.00). The same holds for "a + b" / "a plus b" / "the sum of a and b". Codes for the other computation do almost nothing. So it is not surface wording. My current reading (hypothesis): the code represents the *described* operation at the level of its concepts. Synonyms converge on it; a formula keeps its term order. A test that separates "concept" from "computation" is next.
 
    *Where it reaches.*
    - It works wherever the same contrast appears in words. The code from "a ¶ b means the larger / smaller of a and b" flips "Which number is smaller, 7 or 3?". **Confirmed on held-out items (H-046)** in SmolLM and OLMo, but **not on four new models (1 of 4)**. By rule: add-vs-multiply works in all 7 models tested, larger-vs-smaller wherever a model can compare numbers at all, and ±5 never.
@@ -46,6 +47,19 @@
    - In five of seven models, an internal readout of "which rule" at the question agrees with the answer (r 0.65–0.87). In Pythia-1.4B and SmolLM-360M it doesn't (r ≈ 0.2), so the combined claim failed on held-out models.
    - Explicit "Correction:" helps only Qwen. Read word by word, the switch comes mostly at the content word ("smaller", "*"), not gradually.
    - Hearsay ("Some say that…", "Rumour has it…") is clearly discounted by one model, SmolLM-1.7B, and barely by the others. A size trend seen after the fact did not hold up with new rules and wordings (H-055 refuted).
+   - **With two rules in context, the question often goes to the wrong one (Dyn-2, exploratory).** Asked about a ※ b right after the max/min rule for another symbol, Qwen-1.5B puts 96% of its answer mass on max/min. SmolLM-1.7B shows the same in both directions.
+     - One neutral sentence between rule and question cuts this sharply in Qwen (to 31%).
+     - So *selecting* a rule by its symbol is a weak, separate step from representing the rule.
+     - Running now (Dyn-3): is the ignored rule still represented, and can the model still state it?
+   - **Method note:** comparing only two candidate answers can hide that a model follows neither. OLMo, given only "a ※ b means a + b", mostly answers with one of the operands.
+**Direction refined (D-036, after your message).** The working frame is now how networks represent, transform, interpret, use and communicate information. Five lines:
+- functional differentiation: selection vs computation vs expression;
+- observer / interpreter / self-monitor inside one model;
+- latent vs text vs structured channels by content type;
+- language dependence of encoding vs retrieval vs expression;
+- strengthening the rule-code, meaning/form and vision-relation results.
+Doer/narrator and an internal protocol stay hypotheses.
+
 3. **Meaning-first (Block M), first round complete:**
    - Retrieved content is form-independent (H-041), and output language is separable from answer content (H-042).
    - Before retrieval, the stored fact depends on which word holds it and where. German "wohnt in Berlin" behaves like English; "wohnt in Rom" doesn't (H-045 narrowed; its "language-specific" reading failed).
