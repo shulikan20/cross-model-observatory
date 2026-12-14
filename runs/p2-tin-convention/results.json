@@ -1,0 +1,386 @@
+{
+ "convention|dinov2s|qwen0.5b": {
+  "rsa": 0.30108340857003957,
+  "rsa_sd": 0.0,
+  "partial": 0.3286927623759206,
+  "p": 0.002997002997002997
+ },
+ "convention|dinov2s|qwen1.5b": {
+  "rsa": 0.3822348774220431,
+  "rsa_sd": 0.0,
+  "partial": 0.4018338012040156,
+  "p": 0.000999000999000999
+ },
+ "convention|dinov2s|qwen3b": {
+  "rsa": 0.3653864851725814,
+  "rsa_sd": 0.0,
+  "partial": 0.39691347271141747,
+  "p": 0.000999000999000999
+ },
+ "convention|dinov2s|smollm1.7b": {
+  "rsa": 0.39291617473435647,
+  "rsa_sd": 0.0,
+  "partial": 0.42278646457362573,
+  "p": 0.000999000999000999
+ },
+ "convention|dinov2s|olmo1b": {
+  "rsa": 0.38160288908952006,
+  "rsa_sd": 0.0,
+  "partial": 0.3990465281764241,
+  "p": 0.000999000999000999
+ },
+ "convention|dinov2s|rand:qwen1.5b": {
+  "rsa": -0.05601083408570039,
+  "rsa_sd": 0.0,
+  "partial": -0.06900922472622321,
+  "p": 0.7342657342657343
+ },
+ "convention|vit-sup|qwen0.5b": {
+  "rsa": 0.37336620598652676,
+  "rsa_sd": 0.0,
+  "partial": 0.4212513758190419,
+  "p": 0.001998001998001998
+ },
+ "convention|vit-sup|qwen1.5b": {
+  "rsa": 0.4611361900131952,
+  "rsa_sd": 0.0,
+  "partial": 0.4992184513211895,
+  "p": 0.000999000999000999
+ },
+ "convention|vit-sup|qwen3b": {
+  "rsa": 0.41350093756510864,
+  "rsa_sd": 0.0,
+  "partial": 0.4664901712442388,
+  "p": 0.000999000999000999
+ },
+ "convention|vit-sup|smollm1.7b": {
+  "rsa": 0.43131467463018264,
+  "rsa_sd": 0.0,
+  "partial": 0.4818525648824488,
+  "p": 0.000999000999000999
+ },
+ "convention|vit-sup|olmo1b": {
+  "rsa": 0.43435655253837063,
+  "rsa_sd": 0.0,
+  "partial": 0.4679786161072695,
+  "p": 0.000999000999000999
+ },
+ "convention|vit-sup|rand:qwen1.5b": {
+  "rsa": -0.07578998541565385,
+  "rsa_sd": 0.0,
+  "partial": -0.09634761683550402,
+  "p": 0.7872127872127872
+ },
+ "convention|clip-vis|qwen0.5b": {
+  "rsa": 0.3360788943676644,
+  "rsa_sd": 0.0,
+  "partial": 0.3847817114004206,
+  "p": 0.002997002997002997
+ },
+ "convention|clip-vis|qwen1.5b": {
+  "rsa": 0.41217445655948326,
+  "rsa_sd": 0.0,
+  "partial": 0.4502906980337938,
+  "p": 0.000999000999000999
+ },
+ "convention|clip-vis|qwen3b": {
+  "rsa": 0.39148551982776575,
+  "rsa_sd": 0.0,
+  "partial": 0.44652065027470056,
+  "p": 0.000999000999000999
+ },
+ "convention|clip-vis|smollm1.7b": {
+  "rsa": 0.41478574901034787,
+  "rsa_sd": 0.0,
+  "partial": 0.46766145584092056,
+  "p": 0.000999000999000999
+ },
+ "convention|clip-vis|olmo1b": {
+  "rsa": 0.40893117577609556,
+  "rsa_sd": 0.0,
+  "partial": 0.4436959317917349,
+  "p": 0.000999000999000999
+ },
+ "convention|clip-vis|rand:qwen1.5b": {
+  "rsa": -0.11970275713591219,
+  "rsa_sd": 0.0,
+  "partial": -0.14396565598124075,
+  "p": 0.9020979020979021
+ },
+ "convention|vit-rand|qwen0.5b": {
+  "rsa": -0.08228349190916036,
+  "rsa_sd": 0.0,
+  "partial": null,
+  "p": 0.8191808191808192
+ },
+ "convention|vit-rand|qwen1.5b": {
+  "rsa": -0.04139870824362803,
+  "rsa_sd": 0.0,
+  "partial": null,
+  "p": 0.6633366633366633
+ },
+ "convention|vit-rand|qwen3b": {
+  "rsa": -0.09004097506771302,
+  "rsa_sd": 0.0,
+  "partial": null,
+  "p": 0.7972027972027972
+ },
+ "convention|vit-rand|smollm1.7b": {
+  "rsa": -0.08070004861448711,
+  "rsa_sd": 0.0,
+  "partial": null,
+  "p": 0.7742257742257742
+ },
+ "convention|vit-rand|olmo1b": {
+  "rsa": -0.0325994860754219,
+  "rsa_sd": 0.0,
+  "partial": null,
+  "p": 0.6113886113886113
+ },
+ "convention|vit-rand|rand:qwen1.5b": {
+  "rsa": 0.050309049239530515,
+  "rsa_sd": 0.0,
+  "partial": null,
+  "p": 0.27672327672327673
+ },
+ "natural|dinov2s|qwen0.5b": {
+  "rsa": 0.24536252517535936,
+  "rsa_sd": 0.1089682903164128,
+  "partial": 0.2162996264341129
+ },
+ "natural|dinov2s|qwen1.5b": {
+  "rsa": 0.23880616709493713,
+  "rsa_sd": 0.07251144138731115,
+  "partial": 0.21015024021555187
+ },
+ "natural|dinov2s|qwen3b": {
+  "rsa": 0.28530731300784773,
+  "rsa_sd": 0.08711534204279282,
+  "partial": 0.252274403951887
+ },
+ "natural|dinov2s|smollm1.7b": {
+  "rsa": 0.23372039724980898,
+  "rsa_sd": 0.07946684165752896,
+  "partial": 0.2065083632734642
+ },
+ "natural|dinov2s|olmo1b": {
+  "rsa": 0.27732516146954644,
+  "rsa_sd": 0.09271166148057991,
+  "partial": 0.23879961693008736
+ },
+ "natural|dinov2s|rand:qwen1.5b": {
+  "rsa": -0.038763108549204804,
+  "rsa_sd": 0.09113312322183725,
+  "partial": -0.029344094340913278
+ },
+ "natural|vit-sup|qwen0.5b": {
+  "rsa": 0.339277380373637,
+  "rsa_sd": 0.09891391244231991,
+  "partial": 0.3213854611784702
+ },
+ "natural|vit-sup|qwen1.5b": {
+  "rsa": 0.29397249809014514,
+  "rsa_sd": 0.0755614141154655,
+  "partial": 0.2716388827739221
+ },
+ "natural|vit-sup|qwen3b": {
+  "rsa": 0.3419786096256684,
+  "rsa_sd": 0.09075523177205698,
+  "partial": 0.3157347237798123
+ },
+ "natural|vit-sup|smollm1.7b": {
+  "rsa": 0.3087082436280297,
+  "rsa_sd": 0.09594051428049834,
+  "partial": 0.28938796163912206
+ },
+ "natural|vit-sup|olmo1b": {
+  "rsa": 0.3534554482950204,
+  "rsa_sd": 0.09490734881871501,
+  "partial": 0.32582201561770396
+ },
+ "natural|vit-sup|rand:qwen1.5b": {
+  "rsa": -0.024191263282172366,
+  "rsa_sd": 0.11391866235182466,
+  "partial": -0.015317655383928522
+ },
+ "natural|clip-vis|qwen0.5b": {
+  "rsa": 0.32665567053267586,
+  "rsa_sd": 0.1097959609952327,
+  "partial": 0.30679454685056445
+ },
+ "natural|clip-vis|qwen1.5b": {
+  "rsa": 0.29557295645530934,
+  "rsa_sd": 0.08034502659929481,
+  "partial": 0.27248391810971434
+ },
+ "natural|clip-vis|qwen3b": {
+  "rsa": 0.3468025557330369,
+  "rsa_sd": 0.09233867758564727,
+  "partial": 0.31860727963246127
+ },
+ "natural|clip-vis|smollm1.7b": {
+  "rsa": 0.2952739773595388,
+  "rsa_sd": 0.09979450237337384,
+  "partial": 0.2732976846377791
+ },
+ "natural|clip-vis|olmo1b": {
+  "rsa": 0.3405358010972984,
+  "rsa_sd": 0.1074744985821164,
+  "partial": 0.3076117014761912
+ },
+ "natural|clip-vis|rand:qwen1.5b": {
+  "rsa": -0.02808806167094937,
+  "rsa_sd": 0.10347121573702574,
+  "partial": -0.018724859629870142
+ },
+ "natural|vit-rand|qwen0.5b": {
+  "rsa": 0.11812035558024862,
+  "rsa_sd": 0.07803595042011086,
+  "partial": null
+ },
+ "natural|vit-rand|qwen1.5b": {
+  "rsa": 0.1152125147579693,
+  "rsa_sd": 0.08060108289543863,
+  "partial": null
+ },
+ "natural|vit-rand|qwen3b": {
+  "rsa": 0.13347489408986735,
+  "rsa_sd": 0.09225303105776243,
+  "partial": null
+ },
+ "natural|vit-rand|smollm1.7b": {
+  "rsa": 0.10764705882352939,
+  "rsa_sd": 0.08613399613468353,
+  "partial": null
+ },
+ "natural|vit-rand|olmo1b": {
+  "rsa": 0.15214424612820338,
+  "rsa_sd": 0.10021804108376405,
+  "partial": null
+ },
+ "natural|vit-rand|rand:qwen1.5b": {
+  "rsa": -0.035109729842350154,
+  "rsa_sd": 0.07417661146067925,
+  "partial": null
+ },
+ "functional|dinov2s|qwen0.5b": {
+  "rsa": 0.2718088061670949,
+  "rsa_sd": 0.07586476885387627,
+  "partial": 0.2708827288020523
+ },
+ "functional|dinov2s|qwen1.5b": {
+  "rsa": 0.24640600041669555,
+  "rsa_sd": 0.08351051200475117,
+  "partial": 0.2474605346734783
+ },
+ "functional|dinov2s|qwen3b": {
+  "rsa": 0.3420859087436626,
+  "rsa_sd": 0.07891486929996847,
+  "partial": 0.34385818404634844
+ },
+ "functional|dinov2s|smollm1.7b": {
+  "rsa": 0.26749913188415864,
+  "rsa_sd": 0.08169188804093235,
+  "partial": 0.26501008160281164
+ },
+ "functional|dinov2s|olmo1b": {
+  "rsa": 0.28345301757066454,
+  "rsa_sd": 0.06792981259168322,
+  "partial": 0.28564064954622115
+ },
+ "functional|dinov2s|rand:qwen1.5b": {
+  "rsa": 0.04531946662962706,
+  "rsa_sd": 0.08983169807098793,
+  "partial": 0.044026563608408335
+ },
+ "functional|vit-sup|qwen0.5b": {
+  "rsa": 0.2756746996319189,
+  "rsa_sd": 0.07392132174302289,
+  "partial": 0.2733776291933555
+ },
+ "functional|vit-sup|qwen1.5b": {
+  "rsa": 0.2638846447669977,
+  "rsa_sd": 0.08413044537786217,
+  "partial": 0.2627305792743993
+ },
+ "functional|vit-sup|qwen3b": {
+  "rsa": 0.3637974859365233,
+  "rsa_sd": 0.0835395906930597,
+  "partial": 0.36374199017913067
+ },
+ "functional|vit-sup|smollm1.7b": {
+  "rsa": 0.2966567122716855,
+  "rsa_sd": 0.08845760997363265,
+  "partial": 0.29343507618232756
+ },
+ "functional|vit-sup|olmo1b": {
+  "rsa": 0.3102014028751996,
+  "rsa_sd": 0.06636786491069528,
+  "partial": 0.31086295950066795
+ },
+ "functional|vit-sup|rand:qwen1.5b": {
+  "rsa": 0.047332453642614056,
+  "rsa_sd": 0.06669224857140128,
+  "partial": 0.045224304932508994
+ },
+ "functional|clip-vis|qwen0.5b": {
+  "rsa": 0.2342989096465032,
+  "rsa_sd": 0.08828619589101458,
+  "partial": 0.2358091195570219
+ },
+ "functional|clip-vis|qwen1.5b": {
+  "rsa": 0.21515799708313077,
+  "rsa_sd": 0.09917013037519887,
+  "partial": 0.21713411182019335
+ },
+ "functional|clip-vis|qwen3b": {
+  "rsa": 0.3121456351135494,
+  "rsa_sd": 0.09612410611650528,
+  "partial": 0.3186930044525826
+ },
+ "functional|clip-vis|smollm1.7b": {
+  "rsa": 0.26871241058406825,
+  "rsa_sd": 0.09014749402537867,
+  "partial": 0.2664549671606816
+ },
+ "functional|clip-vis|olmo1b": {
+  "rsa": 0.25316445586499053,
+  "rsa_sd": 0.08466905389823721,
+  "partial": 0.25932593852090136
+ },
+ "functional|clip-vis|rand:qwen1.5b": {
+  "rsa": 0.08764705882352941,
+  "rsa_sd": 0.07831998143101669,
+  "partial": 0.08527371412483756
+ },
+ "functional|vit-rand|qwen0.5b": {
+  "rsa": 0.009540245850406276,
+  "rsa_sd": 0.09422260587861923,
+  "partial": null
+ },
+ "functional|vit-rand|qwen1.5b": {
+  "rsa": 0.012461282033474547,
+  "rsa_sd": 0.0913102999964167,
+  "partial": null
+ },
+ "functional|vit-rand|qwen3b": {
+  "rsa": -0.005399680533370374,
+  "rsa_sd": 0.07970616519609823,
+  "partial": null
+ },
+ "functional|vit-rand|smollm1.7b": {
+  "rsa": 0.04445273977359539,
+  "rsa_sd": 0.08029540374314521,
+  "partial": null
+ },
+ "functional|vit-rand|olmo1b": {
+  "rsa": -0.00874366275435794,
+  "rsa_sd": 0.0829595033401075,
+  "partial": null
+ },
+ "functional|vit-rand|rand:qwen1.5b": {
+  "rsa": 0.010530245155913599,
+  "rsa_sd": 0.07977783345749477,
+  "partial": null
+ }
+}

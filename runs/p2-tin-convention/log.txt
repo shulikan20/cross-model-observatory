@@ -1,0 +1,36 @@
+08:35:34 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+08:37:34 [mem] footprint 2.1 GB (settled None, RAM 16 GB)
+08:39:34 [mem] footprint 2.9 GB (settled None, RAM 16 GB)
+08:39:54 [g5] dinov2s: 5050 images
+08:41:34 [mem] footprint 2.6 GB (settled None, RAM 16 GB)
+08:43:34 [mem] footprint 2.9 GB (settled None, RAM 16 GB)
+08:45:34 [mem] footprint 3.5 GB (settled 3.5, RAM 16 GB)
+08:47:34 [mem] footprint 4.1 GB (settled 3.5, RAM 16 GB)
+08:49:34 [mem] footprint 4.6 GB (settled 3.5, RAM 16 GB)
+08:50:00 [g5] vit-sup: 5050 images
+08:51:34 [mem] footprint 2.5 GB (settled 3.5, RAM 16 GB)
+08:52:13 [g5] clip-vis: 5050 images
+08:53:34 [mem] footprint 2.2 GB (settled 3.5, RAM 16 GB)
+08:55:34 [mem] footprint 2.9 GB (settled 3.5, RAM 16 GB)
+08:57:34 [mem] footprint 3.4 GB (settled 3.5, RAM 16 GB)
+08:59:34 [mem] footprint 4.0 GB (settled 3.5, RAM 16 GB)
+09:01:34 [mem] footprint 4.2 GB (settled 3.5, RAM 16 GB)
+09:01:57 [g5] vit-rand: 5050 images
+09:02:00 [extract] qwen0.5b 64/101  recall so far 0.047  1s
+09:02:01 [extract] qwen0.5b: recall 0.030, max|h| 199, 2s
+09:02:16 [extract] qwen1.5b 64/101  recall so far 0.016  14s
+09:02:18 [extract] qwen1.5b: recall 0.020, max|h| 179, 16s
+09:02:28 [extract] qwen3b 64/101  recall so far 0.984  9s
+09:02:31 [extract] qwen3b: recall 0.990, max|h| 290, 12s
+09:02:44 [extract] smollm1.7b 64/101  recall so far 0.984  12s
+09:02:46 [extract] smollm1.7b: recall 0.990, max|h| 1200, 14s
+09:03:04 [mem] footprint 10.2 GB (settled 3.5, RAM 16 GB)  WARNING: growing, possible leak
+09:03:06 [extract] olmo1b 64/101  recall so far 0.984  1s
+09:03:08 [extract] olmo1b: recall 0.980, max|h| 76, 3s
+09:03:29 [extract] rand:qwen1.5b 64/101  recall so far 0.000  2s
+09:03:31 [extract] rand:qwen1.5b: recall 0.000, max|h| 19, 3s
+09:03:31 [g5] extract done
+09:03:46 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+09:03:55 [g5] analysed convention
+09:03:56 [g5] analysed natural
+09:03:56 [g5] analysed functional

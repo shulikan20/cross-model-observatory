@@ -4101,3 +4101,39 @@ wins (XY_plain median E ≤ 0.35 and YX_plain ≥ 0.65), and the final-layer int
 - **Lean:** C1 at about 55%. Convention classes here (uniforms, buses, buildings) look distinctive and their visual
   similarity may track meaning anyway.
 - **Mode:** exploratory. There is no held-out set: 16 convention classes is all this dataset offers.
+
+## 2026-12-14 09:04 UTC — Result: G5, nature vs convention inside one photo domain (H-056 refuted, exploratory)
+
+Run: `runs/p2-tin-convention/`. Scorer: `experiments/p2_tin_convention_score.py`.
+
+**Result.** Partial sub-RSA (vision vs LM, controlling for the random ViT), mean over 5 trained LMs:
+
+| vision model | natural | functional | convention |
+|---|---|---|---|
+| DINOv2-small | +0.22 | +0.28 | **+0.39** |
+| supervised ViT | +0.30 | +0.30 | **+0.47** |
+| CLIP-vision | +0.30 | +0.26 | **+0.44** |
+
+- Convention permutation p = 0.001 in every trained cell.
+- **C1 not met, kill met:** natural − convention = −0.16. The sign is the reverse of the prediction: the convention
+  classes are where image-only models agree *most* with LMs.
+- **C2 not met:** −0.02, so CLIP has no extra advantage on convention.
+- **C3 marginal:** max |random-LM sub-RSA| = 0.12, but that cell is CLIP × convention at **−0.12**, a negative
+  correlation. The cells relevant to C1 are ≤ 0.08. A surface-word match would push C1's direction up, not explain a
+  reversal.
+- The random ViT has its own small natural-group agreement with the LMs (+0.13). The partials remove it.
+- **H-056 refuted** (exploratory).
+
+**Diagnosis (exploratory, after seeing the result).** The convention group is more heterogeneous: clothing, vehicles,
+buildings, shops, furniture of ritual. Its pairwise vision distances have a larger coefficient of variation
+(DINOv2 0.148 vs natural 0.126; supervised ViT 0.137 vs 0.124).
+- **Hypothesis:** sub-RSA here mostly measures agreement on coarse superordinate splits (garment vs vehicle vs
+  building), which both modalities capture. Natural draws are dominated by fine-grained animal pairs, where geometry
+  disagrees more.
+- So this design cannot separate "convention" from "superordinate spread". It does rule out the simple reading of
+  H-028, that conventional kinds are invisible to image-only geometry; within one photo domain, they are not.
+- Earlier H-028 (rendered flags) is better explained by the domain confound that G5 was built to remove.
+  **Hypothesis**, not tested here: flags fail because each flag's visual form is arbitrary relative to its meaning
+  (a country), whereas uniform, police van, altar carry their function in their look.
+- A clean follow-up would need convention classes whose look is arbitrary (flags, banknotes, logos) *and* matched
+  photographic controls. Tiny-ImageNet has none; I'm not pursuing it now.

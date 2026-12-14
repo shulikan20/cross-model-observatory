@@ -666,11 +666,11 @@
    "mode": "exploratory",
    "prediction": "image-only partial sub-RSA natural minus convention >= 0.10 (16-class groups, size-matched); CLIP advantage larger on convention by >= 0.05; random LM |sub-RSA| < 0.1",
    "kill_criterion": "natural minus convention <= 0",
-   "status": "proposed",
+   "status": "refuted",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T08:35:28",
-   "updated": "2026-12-14T08:35:28"
+   "updated": "2026-12-14T09:04:22"
   }
  ],
  "hypothesis_runs": [
@@ -982,6 +982,11 @@
   [
    "H-055",
    "p2-dyn-hearsay",
+   "evidence"
+  ],
+  [
+   "H-056",
+   "p2-tin-convention",
    "evidence"
   ]
  ],
@@ -1747,6 +1752,12 @@
    "proposed",
    "created",
    "2026-12-14T08:35:28"
+  ],
+  [
+   "H-056",
+   "refuted",
+   "G5 Tiny-ImageNet: convention classes have the HIGHEST vision-LM partial sub-RSA (+0.39..+0.47 vs natural +0.22..+0.30); natural-convention -0.16. Likely superordinate heterogeneity of the convention group.",
+   "2026-12-14T09:04:22"
   ]
  ]
 }
