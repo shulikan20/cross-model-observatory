@@ -98,6 +98,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/p2_com_budget.yaml")
     ap.add_argument("--stage", choices=["donor", "recipient"], required=True)
+    ap.add_argument("--only", default=None, help="recipient stage: comma-separated subset of models to run (2026-12-14: split across machines)")
     a = ap.parse_args()
     torch.set_grad_enabled(False)
     cfg = yaml.safe_load(open(a.config))
@@ -106,6 +107,8 @@ def main():
     fit, items, wrong = stimuli(cfg["seed"])
     items, wrong = items[: cfg.get("n_eval", len(items))], wrong[: cfg.get("n_eval", len(items))]  # smoke runs
     for m in cfg["models"]:
+        if a.stage == "recipient" and a.only and m not in a.only.split(","):
+            continue
         t0 = time.time()
         if a.stage == "donor":
             out = os.path.join(run, f"donor_{m}.npz")
