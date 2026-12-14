@@ -1,0 +1,19 @@
+04:43:27 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 121/338 [00:00<00:00, 1192.96it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1873.77it/s]
+/home/user/cross-model-observatory/experiments/p2_code_generalise.py:168: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(lp[pr[0]] - lp[pr[1]])
+04:44:40 [agen] qwen1.5b maxmin done (73s)
+04:44:55 [agen] qwen1.5b opswap done (88s)
+04:45:10 [agen] qwen1.5b pk5 done (103s)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  51%|█████▏    | 112/218 [00:00<00:00, 1117.79it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 1934.34it/s]
+04:45:27 [mem] footprint 4.6 GB (settled None, RAM 16 GB)
+04:46:16 [agen] smollm1.7b maxmin done (66s)
+04:46:31 [agen] smollm1.7b opswap done (81s)
+04:46:38 [agen] smollm1.7b pk5 done (88s)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:01<03:13,  1.09s/it]Loading weights:   1%|          | 2/179 [00:01<02:19,  1.27it/s]Loading weights:  39%|███▊      | 69/179 [00:01<00:01, 64.37it/s]Loading weights:  53%|█████▎    | 95/179 [00:02<00:01, 61.90it/s]Loading weights:  63%|██████▎   | 113/179 [00:02<00:01, 62.94it/s]Loading weights:  71%|███████   | 127/179 [00:02<00:00, 70.62it/s]Loading weights:  79%|███████▉  | 141/179 [00:02<00:00, 78.76it/s]Loading weights:  86%|████████▌ | 154/179 [00:02<00:00, 85.07it/s]Loading weights:  93%|█████████▎| 167/179 [00:02<00:00, 90.09it/s]Loading weights: 100%|██████████| 179/179 [00:03<00:00, 58.56it/s]
+04:47:27 [mem] footprint 4.5 GB (settled None, RAM 16 GB)
+04:47:28 [agen] olmo1b maxmin done (50s)
+04:47:40 [agen] olmo1b opswap done (62s)
+04:47:45 [agen] olmo1b pk5 done (68s)
+04:47:45 [agen] done

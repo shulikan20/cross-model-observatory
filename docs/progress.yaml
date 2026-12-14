@@ -423,3 +423,10 @@ items:
   machine: cloud
   pct: 100
   note: 'Untestable here: the receivers cannot use graded information even from the original record (only which side is ahead)'
+- step: A Shared structure that works
+  title: 'A-gen2: does the numeric larger/smaller code also decide everyday comparisons (mouse vs elephant)?'
+  why: Is the rule code about numbers, or a general "which way the comparison goes" component?
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'H-047 confirmed on new object pairs in Qwen and SmolLM; OLMo unspecific. H-046 on 4 held-out models queued (Mac)'

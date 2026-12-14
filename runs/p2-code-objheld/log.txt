@@ -1,0 +1,13 @@
+04:43:27 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+04:44:40 [agen] qwen1.5b maxmin done (73s)
+04:44:55 [agen] qwen1.5b opswap done (88s)
+04:45:10 [agen] qwen1.5b pk5 done (103s)
+04:45:27 [mem] footprint 4.6 GB (settled None, RAM 16 GB)
+04:46:16 [agen] smollm1.7b maxmin done (66s)
+04:46:31 [agen] smollm1.7b opswap done (81s)
+04:46:38 [agen] smollm1.7b pk5 done (88s)
+04:47:27 [mem] footprint 4.5 GB (settled None, RAM 16 GB)
+04:47:28 [agen] olmo1b maxmin done (50s)
+04:47:40 [agen] olmo1b opswap done (62s)
+04:47:45 [agen] olmo1b pk5 done (68s)
+04:47:45 [agen] done

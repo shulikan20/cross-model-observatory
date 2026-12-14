@@ -275,3 +275,8 @@ H-046:
   evidence: 'Confirmed on held-out number pairs with fixed settings (all 3 rules in SmolLM and OLMo; in Qwen
     only larger/smaller is specific). Another family''s code, mapped across, works too when the map has
     seen the rule.'
+H-047:
+  plain: The same internal "larger vs smaller" code a model uses for numbers (learned from a made-up symbol)
+    also decides everyday comparisons, like which is smaller, a mouse or an elephant.
+  evidence: 'Confirmed on new object pairs in Qwen and SmolLM; in OLMo other codes push the same way, so
+    it is not specific there.'

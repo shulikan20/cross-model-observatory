@@ -558,11 +558,11 @@
    "mode": "confirmatory",
    "prediction": "18 new object pairs, 2-shot, f0.75 a2: code >= 0.3 and >= max(other, rand)+0.2 (>=10 items) in >= 2 of 3 models",
    "kill_criterion": "fewer than 2 models pass",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T04:43:22",
-   "updated": "2026-12-14T04:43:22"
+   "updated": "2026-12-14T04:48:07"
   }
  ],
  "hypothesis_runs": [
@@ -794,6 +794,11 @@
   [
    "H-047",
    "runs/p2-code-obj2",
+   "evidence"
+  ],
+  [
+   "H-047",
+   "runs/p2-code-objheld",
    "evidence"
   ]
  ],
@@ -1415,6 +1420,12 @@
    "running",
    "explore (v2): Qwen 0.91, SmolLM 0.76 pass; OLMo unspecific",
    "2026-12-14T04:43:22"
+  ],
+  [
+   "H-047",
+   "confirmed_heldout",
+   "held-out objects: Qwen 1.07 (ctrl<=0.17), SmolLM 0.95 (ctrl<=0.08); OLMo unspecific (other 0.53)",
+   "2026-12-14T04:48:07"
   ]
  ]
 }

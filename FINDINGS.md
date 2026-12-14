@@ -3264,3 +3264,20 @@ sqswap is mostly unfollowed outside its format (n < 5).
   - 18 new object pairs (none shared with the explore pairs or the shots), both orders, same 2-shot prefix, f 0.75 and α 2 fixed.
   - **Pass per model:** code ≥ 0.3 and ≥ max(other, rand) + 0.2 with ≥ 10 followed items. **Confirmed** if 2 of 3 models pass.
   - Scorer: `python3 -m experiments.p2_code_obj_score runs/p2-code-objheld objheld` (same code as v2).
+
+## 2026-12-14 04:48 UTC — H-047 RESULT (held-out object pairs, one look): confirmed on held-out
+`runs/p2-code-objheld` (cloud). f 0.75, α 2, 2-shot, 18 new pairs × 2 orders.
+
+| model | n followed | code | other | rand | pass |
+|---|---|---|---|---|---|
+| Qwen-1.5B | 29 | **1.07** | 0.03 | 0.17 | ✓ |
+| SmolLM-1.7B | 18 | **0.95** | 0.08 | −0.05 | ✓ |
+| OLMo-1B | 18 | 0.42 | 0.53 | −0.10 | ✗ (unspecific) |
+
+- **H-047 confirmed on held-out items** (2 of 3 models). Same models and codes; not replicated.
+- **Plain words:**
+  - Inside Qwen and SmolLM, the state that makes "a ¶ b" mean "the larger number" rather than "the smaller number" is the same state that makes the model pick the elephant over the mouse when asked which is *smaller*.
+  - The "more vs less" selection is shared between numbers and everyday sizes, heights, speeds, weights and durations.
+  - In OLMo, other arithmetic codes push the same way, so its code is not specific.
+- **Interpretation (Hypothesis):** these models compute comparisons with a shared direction-of-comparison component at ~75% depth. The invented-rule code points at it.
+- **Caveat:** E is measured on the first answer token of the object name. Steering might also favour the second-mentioned item in general. Both orders are included, and the random and other controls stay low in Qwen and SmolLM, which argues against a position bias.
