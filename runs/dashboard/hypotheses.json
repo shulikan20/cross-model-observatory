@@ -506,14 +506,14 @@
  {
   "id": "H-043",
   "plain": "A second component that reads the first model's internal state can predict when it will be wrong better than the model's own confidence.",
-  "evidence": "Refuted on the first task (exploratory): for multi-digit multiplication, a probe on the doer's state (0.91) or a second model reading question and answer (0.89) predicts errors no better than the doer's own answer probability (0.95). Most of what they read is item difficulty.",
+  "evidence": "Refuted on the first task (exploratory): for multi-digit multiplication, a probe on the doer's state (0.91) or a second model reading question and answer (0.89) predicts errors no better than the doer's own answer probability (0.95). With difficulty held fixed the doer still wins (0.83 vs 0.73 and 0.68).",
   "statement": "A narrator with access to the doer's internal state predicts the doer's correctness better than the doer's own confidence and better than a text-only narrator.",
   "mode": "exploratory",
   "status": "refuted",
   "prediction": "prediction set before the M3 run",
   "kill": "state-access narrator <= doer self-confidence",
   "family": "",
-  "updated": "2026-12-14T02:40:57"
+  "updated": "2026-12-14T02:53:32"
  },
  {
   "id": "H-044",
@@ -530,13 +530,13 @@
  {
   "id": "H-045",
   "plain": "Before a fact is needed, a model stores it the same way whatever format it came in (sentence, list, JSON, story), but differently when it came in German; the language difference disappears only when the fact is pulled out to answer.",
-  "evidence": "Seen on explore entities in 3 model families once donor signals are size-matched; held-out test running.",
+  "evidence": "Criterion met on held-out entities (2 of 3 models), but the language reading failed: an English paraphrase that puts the value word first is as different as German. What holds is narrower: before retrieval the stored fact looks the same only across forms that use the same word in the same position.",
   "statement": "Stored fact differences are form-independent across formats within English but language-specific (German) before retrieval",
   "mode": "confirmatory",
-  "status": "running",
+  "status": "confirmed_heldout",
   "prediction": "Held-out entities, norm-matched: JSON/story >= 0.8 of prose level (K1); German < 0.6 with cos <= min(json,story,list)-0.15 (K2), in >= 2 of 3 models",
   "kill": "K2 fails in >= 2 of 3 models",
   "family": "",
-  "updated": "2026-12-14T02:47:51"
+  "updated": "2026-12-14T03:18:11"
  }
 ]

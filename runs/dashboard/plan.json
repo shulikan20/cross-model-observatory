@@ -36,7 +36,7 @@
   "question": "Is the 'deep donor to shallow recipient' offset general across tasks and pairs?",
   "could_show": "Where functional correspondence lives, beyond geometric similarity",
   "level": "functional",
-  "status": "late depth resolved within and across families (H-037, H-038)",
+  "status": "late depth resolved; what crosses is a rule-identity code (A-cov)",
   "result": "Mid depth: general maps work through the rule tokens. Late depth: only a map trained on rule differences carries the small rule part (0.84 within Qwen, 0.86 across families, held-out; random 0.13). At 50% depth both maps work equally (0.97 vs 0.98). H-040: a map carries only the contrast types it was trained on; no general late rule channel."
  },
  {
@@ -136,8 +136,8 @@
   "question": "Is there a layer band where content is the same whatever form expressed it, both geometrically and when patched across forms (H-041)?",
   "could_show": "Whether meaning and its linguistic form are separable inside these models, or only look separable geometrically",
   "level": "geometric, semantic, functional, causal",
-  "status": "retrieved content confirmed (H-041); stored content explored, held-out test running (H-045)",
-  "result": "After retrieval, the internal answer state is the same for sentence, list, JSON, German and story input (3 families, held-out entities). Geometry does not predict which forms transfer. Stored before retrieval, same direction across English formats once size-matched; German differs."
+  "status": "retrieved content confirmed (H-041); stored content H-045 confirmed but narrowed",
+  "result": "After retrieval, the internal answer state is the same for sentence, list, JSON, German and story input (3 families, held-out entities). Geometry does not predict which forms transfer. Stored before retrieval, alike only with the same word in the same position (German and a value-first paraphrase differ)."
  },
  {
   "order": 14,
@@ -156,8 +156,8 @@
   "question": "Does a narrator with access to the doer's internal state predict and improve the doer beyond the doer's own confidence (H-043)?",
   "could_show": "Whether a separate interpretive component is grounded and useful, redundant, or just commentary",
   "level": "functional, causal",
-  "status": "done (refuted on first task); M3b difficulty-matched check running",
-  "result": "Redundant here. Doer's own answer probability 0.95 AUROC; state probe 0.91; narrator reading text 0.89; question alone 0.88 (difficulty). Error detection on difficulty-matched items not yet tested."
+  "status": "done (refuted on first task, also with difficulty held fixed)",
+  "result": "Redundant here. Doer's own answer probability 0.95 AUROC; state probe 0.91; narrator reading text 0.89; question alone 0.88 (difficulty). Within a difficulty level, self 0.83 vs state 0.73 vs narrator 0.68."
  },
  {
   "order": 16,
@@ -176,7 +176,7 @@
   "question": "Do masked-LM encoders organise translations, relations and role binding like autoregressive LMs?",
   "could_show": "Differences that the training objective might cause (not proof of cause)",
   "level": "geometric, semantic",
-  "status": "planned (low cost)",
+  "status": "first result on relations, masked encoders line up like causal LMs",
   "result": ""
  },
  {
