@@ -1,0 +1,8 @@
+name: p2-com-budget-smoke
+date: 2026-12-14
+mode: exploratory        # COM-1: FINDINGS 2026-12-14 expectations (D-036 item 3)
+seed: 0
+fracs: [0.25, 0.5]
+ridge: 0.1
+models: [qwen0.5b, smollm360m]
+n_eval: 8

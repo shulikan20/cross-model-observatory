@@ -104,6 +104,7 @@ def main():
     run = os.path.join(ROOT, "runs", cfg["name"]); make_run_dir(cfg, run)
     log = Logger(os.path.join(run, "log.txt"))
     fit, items, wrong = stimuli(cfg["seed"])
+    items, wrong = items[: cfg.get("n_eval", len(items))], wrong[: cfg.get("n_eval", len(items))]  # smoke runs
     for m in cfg["models"]:
         t0 = time.time()
         if a.stage == "donor":
