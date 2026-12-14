@@ -239,7 +239,10 @@ H-040:
 H-041:
   plain: Inside a model, the same content has the same working form whether it was given as a sentence,
     a list, JSON, another language or a story.
-  evidence: Proposed; M1 running.
+  evidence: 'Confirmed on held-out entities, in a narrow form: once a model has pulled the answer out
+    to respond, its internal state is the same whether the fact came as a sentence, list, JSON, German
+    or a story (3 model families). Whether the stored fact itself is form-independent is being tested
+    (M1b).'
 H-042:
   plain: A model's output language or style can be changed without changing its answer, and its answer
     without changing its style.
