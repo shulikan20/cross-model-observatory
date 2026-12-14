@@ -260,7 +260,8 @@ H-043:
 H-044:
   plain: Passing internal states between models beats passing words only for graded information (degrees,
     uncertainty), not for plain facts.
-  evidence: 'Untested: the first coin-flip test was too insensitive (diagnosed); a better readout is being checked.'
+  evidence: 'Untestable so far: even reading the original coin-flip record, these models say little about how
+    biased the coin is, only which side is ahead, so no channel can show an advantage. Parked.'
 H-045:
   plain: Before a fact is needed, a model stores it the same way whatever format it came in (sentence, list,
     JSON, story), but differently when it came in German; the language difference disappears only when

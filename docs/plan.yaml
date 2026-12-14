@@ -163,7 +163,7 @@
   question: Does latent communication beat language only for hard-to-verbalise (graded) content (H-044)?
   could_show: Whether there is any case for a non-linguistic protocol between components
   level: functional
-  status: v1 inconclusive (diagnosed); v2 readout in check
+  status: parked; receivers lack graded resolution even with full information
   result: ''
 - order: 17
   block: M. Meaning-first (parallel, cheap)

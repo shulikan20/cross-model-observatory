@@ -1,2 +1,14 @@
 03:42:22 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 03:43:13 [m4] sender qwen1.5b states + 120 summaries (51s); e.g. 'these results show that the coin'
+03:44:22 [mem] footprint 5.2 GB (settled None, RAM 16 GB)
+03:46:17 [m4] receiver smollm1.7b precheck done (184s)
+03:46:22 [mem] footprint 5.1 GB (settled None, RAM 16 GB)
+03:48:22 [mem] footprint 5.3 GB (settled None, RAM 16 GB)
+03:49:11 [m4] receiver olmo1b precheck done (174s)
+03:50:22 [mem] footprint 5.5 GB (settled None, RAM 16 GB)
+03:52:22 [mem] footprint 5.5 GB (settled 5.5, RAM 16 GB)
+03:52:42 [m4] receiver qwen1.5b precheck done (210s)
+03:52:42 [m4] smollm1.7b full           r 0.486  r(q>=0.6) -0.692
+03:52:42 [m4] olmo1b full           r 0.844  r(q>=0.6) 0.553
+03:52:42 [m4] qwen1.5b full           r 0.870  r(q>=0.6) -0.052
+03:52:42 [m4] done

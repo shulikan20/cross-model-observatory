@@ -419,7 +419,7 @@ items:
 - step: M Meaning-first
   title: 'M4: does passing internal states beat words for graded content (how biased is a coin)? (H-044)'
   why: The one case where a non-linguistic channel could plausibly win
-  state: running
+  state: parked
   machine: cloud
-  pct: 30
-  note: 'v1 inconclusive (readout too insensitive; A''s summary nearly constant); v2 readout pre-check running'
+  pct: 100
+  note: 'Untestable here: the receivers cannot use graded information even from the original record (only which side is ahead)'

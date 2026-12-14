@@ -3152,3 +3152,22 @@ sqswap is mostly unfollowed outside its format (n < 5).
 - **Observation:** OLMo reads "biased towards heads" as predicting tails (summary r −0.61). Not followed up.
 - **H-044 untested by v1** (no verdict).
 - **v2** (flagged change of readout after seeing results; stays exploratory): B is asked "out of 100 more flips of this coin, about how many will land heads? About". The readout is the expected value over the candidates 10, 20, …, 90, scored by full-continuation likelihood. Pre-checked first on the full channel only, for sensitivity (r ≥ 0.6 and r(q ≥ 0.6) ≥ 0.3 in ≥ 2 receivers), before the channels are run.
+
+## 2026-12-14 03:53 UTC — M4 v2 pre-check: receivers cannot resolve degrees even with the full record. M4 parked; H-044 untestable at this scale
+`runs/m4-graded-v2-check` (cloud). Full channel only; readout = expected count out of 100 over candidates 10–90.
+
+| receiver | r (all) | r (q ≥ 0.6) |
+|---|---|---|
+| SmolLM-1.7B | 0.49 | −0.69 |
+| OLMo-1B | 0.84 | 0.55 |
+| Qwen-1.5B | 0.87 | −0.05 |
+
+- **Pre-check not met** (r ≥ 0.6 *and* r(q ≥ 0.6) ≥ 0.3 in only 1 of 3). The new readout orders records far better overall (0.84–0.87 in two models, vs 0.56–0.65 in v1).
+- **But inside "mostly heads",** reading the whole record gives no graded resolution in 2 of 3 models (SmolLM even inverts).
+- **Diagnosis:** no detectable graded structure in the receivers' behaviour.
+  - With full information, these 1–2B models mostly report "more heads than tails" and little about *how much* more.
+  - No channel can beat words on graded content that the receiver cannot use even when given the original.
+- **Decision:**
+  - M4 is parked. H-044 stays *proposed*, marked untestable with these receivers and this task.
+  - A graded task the receivers demonstrably resolve is the precondition. Candidates are spatial distance or brightness from image-only vision vectors (Block G), where a probe on the receiver could replace behaviour. That moves the claim from functional to decodable, and would have to be labelled so.
+- **Observation:** OLMo-1B, the smallest receiver, is the only one with resolution in the upper range (0.55).

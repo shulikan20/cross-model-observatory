@@ -2,3 +2,17 @@
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3532.43it/s]
 03:43:13 [m4] sender qwen1.5b states + 120 summaries (51s); e.g. 'these results show that the coin'
 Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  50%|█████     | 109/218 [00:00<00:00, 1086.20it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 2088.23it/s]
+03:44:22 [mem] footprint 5.2 GB (settled None, RAM 16 GB)
+03:46:17 [m4] receiver smollm1.7b precheck done (184s)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:00<02:05,  1.42it/s]Loading weights:  32%|███▏      | 58/179 [00:00<00:01, 95.48it/s]Loading weights:  50%|████▉     | 89/179 [00:00<00:00, 131.24it/s]Loading weights:  66%|██████▌   | 118/179 [00:01<00:00, 145.89it/s]Loading weights:  80%|███████▉  | 143/179 [00:01<00:00, 158.75it/s]Loading weights:  93%|█████████▎| 166/179 [00:01<00:00, 162.04it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 126.45it/s]
+03:46:22 [mem] footprint 5.1 GB (settled None, RAM 16 GB)
+03:48:22 [mem] footprint 5.3 GB (settled None, RAM 16 GB)
+03:49:11 [m4] receiver olmo1b precheck done (174s)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3973.52it/s]
+03:50:22 [mem] footprint 5.5 GB (settled None, RAM 16 GB)
+03:52:22 [mem] footprint 5.5 GB (settled 5.5, RAM 16 GB)
+03:52:42 [m4] receiver qwen1.5b precheck done (210s)
+03:52:42 [m4] smollm1.7b full           r 0.486  r(q>=0.6) -0.692
+03:52:42 [m4] olmo1b full           r 0.844  r(q>=0.6) 0.553
+03:52:42 [m4] qwen1.5b full           r 0.870  r(q>=0.6) -0.052
+03:52:42 [m4] done
