@@ -264,3 +264,8 @@ jobs:
     deps: [m1-forms-smoke]
     done: runs/m1-forms/olmo1b.json
     cmd: python3 -m experiments.m1_forms
+  - id: m1-forms-confirm
+    where: mac   # Block M, M1 confirm entities, one look (FINDINGS 2026-12-14 M1)
+    deps: [m1-forms]
+    done: runs/m1-forms-confirm/olmo1b.json
+    cmd: python3 -m experiments.m1_forms --config configs/m1_forms_confirm.yaml

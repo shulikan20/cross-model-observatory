@@ -2634,3 +2634,25 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - (b) geometric invariance without functional cross-form transfer → form-specific use;
   - (c) neither → entangled.
 - **If K1 holds:** a confirm run on the confirm entities (one look).
+
+## 2026-12-14 00:49 UTC — M1 OBSERVATION (explore entities), scored against K0–K4
+`runs/m1-forms` (Mac), `experiments/m1_forms_score.py` (committed before results). 36 contents × 6 forms per model.
+- **K0:** every form is followed in every model (100% of twins with gap ≥ 1 nat).
+- **Same-form / cross-form E on the question-frame positions:**
+
+| model | f 0.25 | f 0.5 | f 0.75 | f 0.9 |
+|---|---|---|---|---|
+| Qwen-1.5B | 0.00 / 0.00 | 0.01 / 0.01 | 0.10 / 0.11 | **0.66 / 0.68** |
+| SmolLM-1.7B | 0.00 / 0.03 | 0.01 / 0.03 | 0.17 / 0.21 | **0.84 / 0.83** |
+| OLMo-1B | 0.00 / 0.00 | 0.01 / 0.02 | 0.07 / 0.10 | **0.72 / 0.74** |
+
+- **Controls** (sameval, noise): ≤ 0.03 everywhere.
+- **K1 met** at f 0.9 in 3 of 3 models (cross/same 0.99–1.03). **K2 met.**
+- **K3:** geometric invariance (twin-difference cosine above baseline) rises with depth (0.24–0.39 at 0.25–0.5, 0.77–0.81 at 0.9). It does not predict which form pairs transfer functionally (ρ −0.28 to 0.13).
+- **K4:** at 0.9, every donor form works about equally (0.63–0.90), including German, whose fact named the value in German.
+- **Observation:** once the model has pulled the answer onto the question tokens, the state is the same whatever form the fact came in, across three families. The state from a German fact makes the model answer in English as well as the state from an English fact does.
+- **Limit (important):**
+  - Before 0.75 the question tokens carry almost nothing (same-form ≤ 0.17), so this design only sees content *after retrieval*, close to the output.
+  - It does not test whether the *stored* content at the fact tokens is form-invariant. The fact tokens differ in number and position across forms, so this patch cannot reach them.
+  - So K1 supports a narrow claim: "retrieved content is form-independent". It is not evidence that a form-independent meaning exists before it is needed. That needs a different design (M1b).
+- **Per pre-registration:** a confirm run on the confirm entities follows.
