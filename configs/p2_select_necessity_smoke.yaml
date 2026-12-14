@@ -1,0 +1,11 @@
+name: p2-select-necessity-smoke
+date: 2026-12-14
+mode: investigative      # SC-3 / H-068 design check (1 item per rule, Qwen-0.5B; no predictions read from it)
+seed: 0
+rules: [opswap, maxmin]
+others: [ordswap, pk5, off10, sqswap, tens, abab, firstsecond, plusminus, opswap, maxmin]
+K: 6
+eval_split: val
+n_items: 1
+n_bands: 8
+models: [qwen0.5b]
