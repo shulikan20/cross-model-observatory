@@ -166,8 +166,8 @@
   "question": "Does functional transfer appear as models become geometrically more alike?",
   "could_show": "Whether geometric convergence and functional compatibility go together",
   "level": "geometric, functional",
-  "status": "low priority",
-  "result": ""
+  "status": "partly done",
+  "result": "Geometric half done (step 6, H-019 replicated on Pythia and OLMo): similarity to other models rises from ~0.33 to ~0.90 within the first 1-6% of training. The functional half (transfer over checkpoints) was not run."
  },
  {
   "order": 12,
@@ -176,8 +176,8 @@
   "question": "Do models arrange emotion words like people rate them?",
   "could_show": "Agreement with human valence/arousal ratings (construct validity is a concern)",
   "level": "geometric, semantic",
-  "status": "low priority",
-  "result": ""
+  "status": "done",
+  "result": "H-021 confirmed held-out (step 7): valence decodable (probe 0.69-0.77, random ~0); models agree with each other on affect words far more than with the NRC VAD human space."
  },
  {
   "order": 13,

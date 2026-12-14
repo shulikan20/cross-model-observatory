@@ -785,11 +785,11 @@
   "evidence": "",
   "statement": "Language models use the spatial role that image-only vision encoders bind to an object: mapped into the object's token, it decides which object the LM names as 'on top', at matched absolute height.",
   "mode": "investigative",
-  "status": "proposed",
+  "status": "dropped",
   "prediction": "explore then confirm (one look): image-only accuracy (mean dinov2s, vit-sup; mean over 4 LMs) >= 0.65 and >= max(vit-rand, coords, randdir) + 0.10; >= floor + 0.05 in >= 3/4 LMs; P0 oracle >= 0.80 in >= 3/4",
   "kill": "image-only <= max floor + 0.03 (mean over LMs)",
   "family": "",
-  "updated": "2026-12-14T13:35:45"
+  "updated": "2026-12-14T16:46:47"
  },
  {
   "id": "H-067",
@@ -802,5 +802,17 @@
   "kill": "no rule-only band in >= 50% of eligible cells",
   "family": "",
   "updated": "2026-12-14T15:31:51"
+ },
+ {
+  "id": "H-068",
+  "plain": "",
+  "evidence": "",
+  "statement": "The b4 attention (selection) and b6 MLP (computation) bands found sufficient in SC-1 are also necessary in uncaptured runs: mean-ablating them at post positions removes the rule's answer beyond norm-matched noise.",
+  "mode": "investigative",
+  "status": "alive",
+  "prediction": "P1 attn b4 drop>=0.25 & >=0.15 beyond noise in >=3/4 eligible primary (Qwen-0.5B/1.5B) cells; P2 same for MLP b6; P3 b4 drop > b0-b2",
+  "kill": "no single band drops R >=0.15 beyond noise in any eligible primary cell",
+  "family": "",
+  "updated": "2026-12-14T17:52:01"
  }
 ]

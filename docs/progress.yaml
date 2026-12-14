@@ -1,4 +1,4 @@
-updated: '2026-12-14T15:33:00Z'
+updated: '2026-12-14T18:00:00Z'
 eta_finish: 'Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel'
 items:
 - step: 1 Phase-1 close-out
@@ -507,10 +507,11 @@ items:
 - step: R Internal communication (D-036)
   title: Latent vs text vs structured channels, same content and budget, by content type
   why: Tests whether mapped states carry some kinds of information better than words
-  state: running
+  state: done
   machine: mac
-  pct: 35
-  note: Receivers running on the Mac worker since 14:50 UTC; ETA this evening
+  pct: 100
+  note: 'COM-1: one-position latent channel carries nothing a receiver uses, even its own state (info 0.0 vs text1 0.5, struct
+    1.0); receivers read attributes at the attribute words'
 - step: R Functional differentiation (D-036)
   title: 'Dyn-5: is symbol capture an adjacency effect? Distance dose curve, 7 models (H-061)'
   why: Tests the 'adjacency' part of the selection-stage picture
@@ -544,10 +545,11 @@ items:
 - step: 'R Strengthen: vision role binding (D-036)'
   title: 'VR-1b: can an LM use the vision role? (H-066)'
   why: Cross-modal transfer of who-is-where, not just relation kind
-  state: running
+  state: done
   machine: cloud
-  pct: 20
-  note: Smoke ok; explore run on 4 LMs on the cloud, ETA about 17:00 UTC
+  pct: 100
+  note: 'H-066 dropped: the LM-side precondition held in 1/4 LMs (Qwen-1.5B); design cannot test vision role use; confirm
+    look unspent'
 - step: R Functional differentiation (D-036)
   title: 'SC-1: does the repairing band carry the rule or the result? (H-064)'
   why: Separates selection from computation with donor operands that differ
@@ -563,3 +565,25 @@ items:
   machine: mac
   pct: 100
   note: UI built on the Mac (bash ui/start.sh); worker restarted by you from Terminal
+- step: R Functional differentiation (D-036)
+  title: 'SC-2: select-then-compute across families without capture (H-067)'
+  why: Is the select/compute order a Qwen property or general?
+  state: running
+  machine: mac
+  pct: 45
+  note: 3 of 7 models done (Qwen-1.5B, SmolLM-1.7B, OLMo-1B); Pythia hooks fixed and job resumed
+- step: R Functional differentiation (D-036)
+  title: 'SC-3: are the selection and computation bands necessary? (H-068)'
+  why: SC-1 showed sufficiency only
+  state: done
+  machine: cloud
+  pct: 100
+  note: MLP ~80% band necessary 3/3 Qwen cells; attention necessary overall but not localised to one band (2/3); design amended
+    after smoke
+- step: Next phase (D-039)
+  title: 'Literature investigation: shared vs system-specific organisation'
+  why: Your 14 Dec direction; separate from the Phase 2 schedule
+  state: running
+  machine: cloud
+  pct: 60
+  note: 'docs/literature_next_phase.md: ~35 sources checked, connections and candidate experiments; re-rank after SC-2'
