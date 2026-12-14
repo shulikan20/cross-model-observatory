@@ -1,0 +1,11 @@
+name: m3b-narrator
+date: 2026-12-14
+mode: exploratory
+seed: 1
+n_problems: 1200
+doer: qwen1.5b
+narrator: smollm1.7b
+fracs:
+- 0.5
+- 0.9
+save_preds: true

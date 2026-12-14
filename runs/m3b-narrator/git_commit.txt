@@ -1,0 +1,1 @@
+2026-12-14T03:43:45 9800fe509c26a833367fa742fcb63c6d5b926686-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/m3_narrator.py --config configs/m3b_narrator.yaml
