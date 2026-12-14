@@ -25,3 +25,10 @@
 01:43:11 [m1] olmo1b content 7/36 nq=17
 01:44:00 [mem] footprint 5.8 GB (settled 4.9, RAM 19 GB)
 01:44:13 [m1] olmo1b content 13/36 nq=20
+01:45:20 [m1] olmo1b content 19/36 nq=20
+01:46:04 [mem] footprint 5.8 GB (settled 4.9, RAM 19 GB)
+01:46:26 [m1] olmo1b content 25/36 nq=18
+01:47:31 [m1] olmo1b content 31/36 nq=18
+01:48:08 [mem] footprint 5.8 GB (settled 4.9, RAM 19 GB)
+01:48:24 [m1] olmo1b done 391s
+01:48:24 [m1] done
