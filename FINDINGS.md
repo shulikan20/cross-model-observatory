@@ -5877,3 +5877,32 @@ firstsec code → maxmin targets, by operand order:
 - Both are read through a shared "which operand is emitted" stage, and each keeps its own function when moved into the other rule's context.
 - This argues against the H-057/H-060 code being an output-space code. It is evidence for function-specific codes over a shared readout.
 - It does not settle procedure vs function (RF-1/RF-1b were inconclusive on that).
+
+## 2026-12-14 23:28 UTC — Expectations: COM-2, latent channel in Ramesh & Li's form (exploratory; D-041 item 5)
+**Why.** COM-1 wrote one state at the receiver's noun position and found that nothing was carried, not even the receiver's own state. Ramesh & Li (ICML 2025) instead replace or average the receiver's *last-token* activation at an intermediate layer with the sender's last-token activation. COM-1 did not test that.
+
+**Design** (`experiments/p2_com2.py`, `configs/p2_com2.yaml`):
+- **Stimuli:** COM-1's, 96 eval items.
+- **Sender state:** the final token (the period) of "There is a {colour} {material} {noun}.".
+- **Receiver positions:**
+  - *last*: the final prompt token, as in Ramesh & Li;
+  - *ctxend*: the period of the receiver's context "There is a {noun}.", role-matched to the sender's period.
+- **Combination:** replace, or mean ((r + s) / 2).
+- **Depth:** 0.25, 0.5, 0.75.
+- **Senders:**
+  - self;
+  - same family (Qwen-0.5B → Qwen-1.5B);
+  - cross family, through ridge maps fit on train-noun sentences.
+- **Controls:** wrong-attribute state; norm-matched noise; text channels none / text1 / text2 / struct.
+- **Receivers:** Qwen-1.5B, SmolLM-1.7B, OLMo-1B. Senders: those three plus Qwen-0.5B.
+- **Measure:** info = (acc − 1/8) / (acc_text2 − 1/8), mean over the two attributes.
+- **Specificity:** wrong-state answers follow the wrong attributes.
+
+**Expectations:**
+- **E1:** self at ctxend reaches info ≥ 0.5 at some depth (replace or mean) in ≥ 2/3 receivers. The sentence-final state may integrate the attributes, unlike the noun state. Lean 50%.
+- **E2:** at *last*, mean beats replace in ≥ 2/3 receivers, because replacing the question's final state removes the question. Lean 65%.
+- **E3:** some latent condition at *last* reaches info ≥ 0.25 with self in ≥ 2/3 receivers (the Ramesh-like channel works at all). Lean 40%.
+- **E4:** where self works (≥ 0.25), cross-family keeps ≥ 0.5 of self, and same-family (Qwen-0.5B → Qwen-1.5B) ≥ cross-family into Qwen-1.5B. Lean 45%.
+- **E5:** noise and none ≤ 0.1 throughout (control).
+
+**Decision rule:** if every latent condition stays ≤ 0.1 while text1 ≥ 0.4, then for these models and this task a single-state channel carries no attribute information at the Ramesh-like positions either. If E1 or E3 holds, COM-1's null was a position effect.
