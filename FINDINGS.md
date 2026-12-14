@@ -3664,3 +3664,38 @@ S1 holds in Qwen; S2 holds in OLMo and SmolLM. At f 0.75, matched is higher than
 - **Diagnoses:**
   - If own codes fail R0 for most targets, the test is insensitive, not negative.
   - If swap sources work but non-swap sources work about as well, the codes share a generic "other rule" push, not a swap.
+
+## 2026-12-14 06:31 UTC — Result: A-swap (exploratory). No general "swap the arguments" code (H-050 not supported); one reciprocal pair, ordswap ↔ sqswap
+
+- **Run:** `runs/p2-code-roleswap`; scored with `python3 -m experiments.p2_code_roleswap_score runs/p2-code-roleswap [frac] [alpha]`.
+
+**Sensitivity:**
+- OLMo-1B follows almost none of the swap rules: 0–4 usable items per target, so it is not evaluable.
+- abab is usable in no model (n ≤ 1).
+- The evaluable cells have only 5–14 items, so this is low power.
+
+**Primary reading (f 0.75, α 2):**
+- **Qwen:** 5/9 swap→swap cells ≥ 0.4, but the non-swap sources average 0.22 (> 0.15). R1 not met.
+- **SmolLM:** 2/9 cells ≥ 0.4. R1 not met.
+- **Kill:** the median over swap-source cells is 0.40 (Qwen) and 0.16 (SmolLM), so the kill is not met at α 2. At α 1 it
+  would be met (both ≤ 0.15). Stated as pre-registered: primary α 2, kill not met. In substance H-050 is not supported.
+- **Observation:** norm-matched codes from unrelated rules at α 2 often push hard either way (SmolLM opswap → ordswap
+  −1.21, pk5 → ordswap 0.83). Random rows reach 0.42. Effects at this size are loosely specific in this family, so
+  α 2 is a poor primary choice here. Noted, not changed.
+
+**The one consistent link:**
+- **Observation:** ordswap ↔ sqswap switch each other in both evaluable models at α 2:
+  - Qwen: sqswap code → ordswap 0.79; ordswap code → sqswap 0.40.
+  - SmolLM: 0.89 and 0.93.
+  - At α 1 the link is weaker but still present: 0.35 / 0.60 in Qwen; 0.36 into sqswap in SmolLM.
+- **Observation:** tens (10a+b vs 10b+a), the same shape of computation, does not join this pair in SmolLM (−0.71 to 0.26).
+  In Qwen tens is switched by almost anything, including opswap (0.74).
+- **Geometry:** ordswap–sqswap is the only code pair with cosine > 0.15 in all three models (0.36, 0.38, 0.27, at f 0.75).
+  Others are all ≤ 0.15, except pk5–maxmin in SmolLM and OLMo (0.26, 0.31). Geometry and function agree on this pair.
+- **Hypothesis (untested):** what ordswap and sqswap share may be the *textual edit*, not the computation. In both, the
+  flipped rule text moves an operator from a to b ("2 * a + b" → "a + 2 * b"; "a * a + b" → "a + b * b"). In tens the
+  variable names swap places instead ("10 * a + b" → "10 * b + a"). This design cannot separate the two.
+  - **Test that could:** same computation written two ways, e.g. "b + 2 * a" vs "a + 2 * b". Not run.
+
+**Result:** no evidence for a shared argument-swap operation across rules. The code remains best described as rule
+identity, with a pairwise shared component between two rules whose texts change the same way.

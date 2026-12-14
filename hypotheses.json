@@ -594,11 +594,11 @@
    "mode": "exploratory",
    "prediction": "f0.75 a2: >= half of eligible swap->swap cells E >= 0.4, non-swap mean <= 0.15, random <= 0.1, in >= 2/3 models",
    "kill_criterion": "median swap-source E <= 0.15 in >= 2/3 models",
-   "status": "proposed",
+   "status": "dropped",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T06:23:36",
-   "updated": "2026-12-14T06:23:36"
+   "updated": "2026-12-14T06:31:55"
   }
  ],
  "hypothesis_runs": [
@@ -865,6 +865,11 @@
   [
    "H-049",
    "p2-code-necessity-models",
+   "evidence"
+  ],
+  [
+   "H-050",
+   "p2-code-roleswap",
    "evidence"
   ]
  ],
@@ -1552,6 +1557,12 @@
    "proposed",
    "created",
    "2026-12-14T06:23:36"
+  ],
+  [
+   "H-050",
+   "dropped",
+   "Not supported: R1 not met (Qwen 5/9 cells but non-swap 0.22; SmolLM 2/9); kill not met at the primary alpha 2 (met at alpha 1); OLMo not evaluable. One reciprocal pair (ordswap<->sqswap, 0.79/0.40 Qwen, 0.89/0.93 SmolLM; cos 0.27-0.38 in all 3), possibly a shared textual edit.",
+   "2026-12-14T06:31:55"
   ]
  ]
 }
