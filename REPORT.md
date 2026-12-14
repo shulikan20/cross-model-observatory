@@ -340,6 +340,7 @@ Predictions that failed, all logged:
   - The Mac worker once started without its Python environment.
   - A variable-shadowing bug broke one view file.
   - All three were fixed at the cause. No result was affected (re-runs were bit-identical).
+  - 14 Dec: a cloud container restart killed a long run, and a git merge conflict crashed the Mac worker. Long jobs now run only on the Mac worker, which you start from Terminal (D-037, D-038). No result was affected.
 
 ## Most surprising
 - The early dip in training: models first move *away* from other models, then converge.
