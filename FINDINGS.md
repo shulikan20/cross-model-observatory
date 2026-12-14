@@ -3186,3 +3186,34 @@ sqswap is mostly unfollowed outside its format (n < 5).
   - **X1:** map_in passes for ≥ 2 of 3 rules in ≥ 4 of 6 ordered pairs.
   - **X2:** map_out passes likewise. This means a map that never saw the rule carries a code that works on B's plain questions.
 - **Expectation:** X1 met. X2 not met (A-cov: without type coverage only some rules crossed: diff_out 0.11–0.60, pk5 1.23).
+
+## 2026-12-14 04:21 UTC — H-046 RESULT (held-out (a, b) items, one look; Mac, finished ~03:38 UTC): confirmed on held-out
+`runs/p2-code-generalise-confirm`, `experiments/p2_code_h046.py`. Fixed f 0.75, α 2, plain-language targets.
+
+| model | maxmin code / other / rand | opswap | pk5 | rules passing |
+|---|---|---|---|---|
+| Qwen-1.5B | **2.08** / 0.07 / 0.27 | 0.71 / 0.72 / 0.48 ✗ | 0.71 / 0.87 / 0.42 ✗ | 1 |
+| SmolLM-1.7B | **1.15** / 0.34 / −0.02 | **1.26** / 0.72 / 0.31 | **0.73** / 0.33 / 0.14 | 3 |
+| OLMo-1B | **2.44** / −0.20 / 0.03 | **0.97** / 0.47 / 0.51 | **0.38** / −0.01 / 0.02 | 3 |
+
+- **H-046 confirmed on held-out items** (≥ 2 rules in 2 of 3 models). Same models and codes; not replicated.
+- **Qwen-1.5B fails on specificity, not effect:** its opswap and pk5 codes work (0.71), but so do other rules' codes (0.72–0.87). In Qwen, arithmetic codes partly share one push.
+- **Plain words:** the internal "which rule" code a model forms for a made-up symbol is the same code it uses for the plain-language operation ("larger", "times", "minus 5"). This holds on new number pairs with settings fixed in advance.
+
+## 2026-12-14 04:21 UTC — A-gen-xf result: another family's rule code switches B's plain-language questions when the map has seen the rule (X1 met), not otherwise (X2 not met)
+`runs/p2-code-xf` (cloud), `python3 -m experiments.p2_code_xf_score`. Plain-language targets, α 2.
+- **X1 met:** map_in passes for ≥ 2 of 3 rules in 5 of 6 ordered pairs.
+  - Examples: Qwen → OLMo maxmin 2.34 (own 2.35); OLMo → SmolLM opswap 1.20 (own 1.29); SmolLM → Qwen pk5 0.86 (own 0.87).
+- **X2 not met** (1 of 6 pairs). With the rule left out of the map, codes still cross in some cells:
+  - pk5 in 4 of 6 pairs;
+  - Qwen → OLMo maxmin 0.63;
+  - SmolLM → Qwen opswap 0.79.
+  - Mostly they do not.
+- **Diagnosis of the SmolLM cells:** where SmolLM is involved for maxmin, map_in = map_out exactly (0.11, 0.28, 0.52). No SmolLM maxmin twin had matching query lengths with the other model, so no map ever saw maxmin for those pairs. Those cells are coverage failures, not evidence against transfer.
+- **Result (exploratory):**
+  - A rule code formed by model A on an invented symbol, mapped into model B of another family, makes B answer a *plain-language* question by A's rule (e.g. "Which number is smaller?" → the larger).
+  - It needs a map that has seen that rule's type, consistent with A-cov's "rule selector" reading.
+  - As in A-cov, map_in ≈ own throughout. What crosses is the identity of the rule, which B then executes in its own terms, including in ordinary language.
+- **Brief's categories:**
+  - This is rule transfer that generalises beyond the source format, across families.
+  - It is still not computational transfer: the operations (larger, times, minus 5) are ones B already has.

@@ -546,11 +546,11 @@
    "mode": "confirmatory",
    "prediction": "Held-out (a,b), f 0.75 alpha 2 fixed: nl code E >= 0.3 and >= max(other, rand)+0.2 for >= 2 of maxmin/opswap/pk5 in >= 2 of 3 models",
    "kill_criterion": "Criterion not met",
-   "status": "running",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T03:33:39",
-   "updated": "2026-12-14T03:33:39"
+   "updated": "2026-12-14T04:21:34"
   }
  ],
  "hypothesis_runs": [
@@ -772,6 +772,11 @@
   [
    "H-046",
    "runs/p2-code-generalise",
+   "evidence"
+  ],
+  [
+   "H-046",
+   "runs/p2-code-generalise-confirm",
    "evidence"
   ]
  ],
@@ -1375,6 +1380,12 @@
    "proposed",
    "Untestable at this scale: receivers lack graded resolution even with the full record (M4 v2 pre-check: r(q>=0.6) -0.69 / 0.55 / -0.05). M4 parked.",
    "2026-12-14T03:53:06"
+  ],
+  [
+   "H-046",
+   "confirmed_heldout",
+   "held-out (a,b), fixed f0.75 a2: maxmin/opswap/pk5 pass in SmolLM and OLMo (3/3); Qwen 1/3 (other codes also push: specificity)",
+   "2026-12-14T04:21:34"
   ]
  ]
 }

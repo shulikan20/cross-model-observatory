@@ -272,5 +272,6 @@ H-045:
 H-046:
   plain: Inside a model, the internal code for "which rule applies" (taken from prompts with a made-up symbol)
     also switches the same operation when it is asked in plain words, like "Which number is smaller?".
-  evidence: 'Seen in all 3 model families on exploratory items (best layer and strength chosen per cell);
-    held-out test with fixed settings queued.'
+  evidence: 'Confirmed on held-out number pairs with fixed settings (all 3 rules in SmolLM and OLMo; in Qwen
+    only larger/smaller is specific). Another family''s code, mapped across, works too when the map has
+    seen the rule.'
