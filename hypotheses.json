@@ -671,6 +671,18 @@
    "findings_ref": "",
    "created": "2026-12-14T08:35:28",
    "updated": "2026-12-14T09:04:22"
+  },
+  {
+   "id": "H-057",
+   "statement": "Across model families, an in-context rule's code (late query-position direction) transfers to other wordings of the same computation (max/min, sum/product paraphrases).",
+   "mode": "exploratory",
+   "prediction": "same-computation paraphrase code / own code >= 0.5 and exceeds other-computation codes by >= 0.20 in >= 2 of 3 models (Qwen-1.5B, SmolLM-1.7B, OLMo-1B)",
+   "kill_criterion": "surface-wording pattern (ratio <= 0.25 or margin < 0.10) in >= 2 of 3 models",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T09:29:25",
+   "updated": "2026-12-14T09:29:25"
   }
  ],
  "hypothesis_runs": [
@@ -1758,6 +1770,12 @@
    "refuted",
    "G5 Tiny-ImageNet: convention classes have the HIGHEST vision-LM partial sub-RSA (+0.39..+0.47 vs natural +0.22..+0.30); natural-convention -0.16. Likely superordinate heterogeneity of the convention group.",
    "2026-12-14T09:04:22"
+  ],
+  [
+   "H-057",
+   "proposed",
+   "created",
+   "2026-12-14T09:29:25"
   ]
  ]
 }

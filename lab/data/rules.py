@@ -191,9 +191,22 @@ def operator_edit_items(seed=0):
     return _contrast(EDIT_SPECS, seed)
 
 
-def all_items(seed=0, contrast=False, footprint=False, edit=False):
+PARA_SPECS = (  # added 2026-12-14 for A-para (D-036 item 5): other wordings of the maxmin and opswap computations; opt-in
+    ("mm_fn", "♦", 23, lambda a, b: max(a, b), lambda a, b: min(a, b), "max(a, b)", "min(a, b)"),
+    ("mm_big", "♣", 24, lambda a, b: max(a, b), lambda a, b: min(a, b), "whichever of a and b is bigger", "whichever of a and b is less"),
+    ("op_word", "♠", 25, lambda a, b: a + b, lambda a, b: a * b, "a plus b", "a times b"),
+    ("op_noun", "♥", 26, lambda a, b: a + b, lambda a, b: a * b, "the sum of a and b", "the product of a and b"))
+
+
+def operator_para_items(seed=0):
+    """A-para paraphrases (2026-12-14), opt-in via all_items(para=True)."""
+    return _contrast(PARA_SPECS, seed)
+
+
+def all_items(seed=0, contrast=False, footprint=False, edit=False, para=False):
     return (classify_items(seed) + law_items(seed) + operator_items(seed)
             + classify_items(seed, LABELS_1TOK, "classify1") + operator_sibling_items(seed)
             + (operator_contrast_items(seed) if contrast else [])
             + (operator_footprint_items(seed) if footprint else [])
-            + (operator_edit_items(seed) if edit else []))
+            + (operator_edit_items(seed) if edit else [])
+            + (operator_para_items(seed) if para else []))

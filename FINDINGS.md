@@ -4262,3 +4262,30 @@ held-out check):**
   - whether rule3, now the latest rule, takes over;
   - the asymmetry between triples;
   - the S query itself, as a check against Dyn-1.
+
+## 2026-12-14 09:29 UTC — Expectations: A-para, is the rule code shared across paraphrases of the same computation? (exploratory; H-057 proposed; D-036 item 5)
+
+- **Why:** H-051 (the code follows the wording edit, not the computation) was testable only in Qwen; other families did
+  not follow those rules. maxmin and opswap are followed by all 7 models (Dyn-1).
+- **New paraphrases** (`lab/data/rules.py` PARA_SPECS, opt-in):
+  - max / min: "max(a, b)" / "min(a, b)", and "whichever of a and b is bigger" / "… is less";
+  - sum / product: "a plus b" / "a times b", and "the sum of a and b" / "the product of a and b";
+  - each with its own symbol.
+  - The paraphrases change the words of the edit (larger → smaller vs max → min vs bigger → less) while keeping the
+    computation. So the test separates *surface wording* from *computation or meaning of the edit*. It cannot separate
+    the latter two.
+- **Design** (`experiments/p2_code_roleswap.py` with `configs/p2_code_para.yaml`):
+  - Codes at depth 0.75: each rule's code is added (norm-matched to the target's own code, alpha 1) at the target's
+    flipped-twin query positions.
+  - Readout E as in A-swap.
+  - For each target: own code; same-computation paraphrases (2); other computation (3); random.
+  - Models: Qwen-1.5B, SmolLM-1.7B, OLMo-1B. 16 val pairs per rule. Scorer `experiments/p2_code_para_score.py`.
+
+**Expectations** (targets with own E ≥ 0.3):
+- **P1 (computation / semantic):** median same/own ≥ 0.5 and median (same − other) ≥ 0.20.
+- **P2 (surface wording):** same/own ≤ 0.25, or same − other < 0.10.
+- **H-057 (proposed):** "Across families, a rule's code transfers to other wordings of the same computation." It
+  counts as supported if P1 holds in ≥ 2/3 models. **Kill:** P2 in ≥ 2/3 models.
+- **Lean:** P1 at about 55%. These synonym edits are closer in meaning than A-edit's syntactic edits, so H-051 does not
+  predict P2 here.
+- **Geometry, descriptive:** code cosines, same vs other computation.
