@@ -3328,3 +3328,20 @@ maxmin, plain-language targets, f 0.75, α 2, median E by order; held-out (explo
   - Larger-vs-smaller works wherever the model can do the comparison at all.
   - The ±5 code does not generalise well.
   - So "the rule code is notation-independent" holds for some rules, not as a general law.
+
+## 2026-12-14 04:51 UTC — Expectations: A-persist, does an injected rule code persist to a later, unpatched question? (exploratory; Block A × C3)
+- **Why:** the brief asks whether an intervention's effect stays local, and C3 asks what persists once the channel is gone. The rule code is the cleanest intervention we have.
+- **Design:** `experiments/p2_code_persist.py`, `configs/p2_code_persist.yaml`. Qwen-1.5B, SmolLM-1.7B, OLMo-1B; maxmin / opswap / pk5; own codes at f 0.75; α 1, 2; 20 items per rule.
+  - Prompt under the *flipped* rule text with two questions: "<rule> So a1 ¶ b1 = <ans1>. So a2 ¶ b2 =".
+  - ans1 is written per the stated rule ("text context") or per the code's rule ("code context", visible counter-evidence).
+  - Read E at question 2 against the same two-question prompts under each rule.
+- **Conditions:**
+  - patch_q1: code at question 1's positions only;
+  - patch_q2: code at question 2 (local positive control);
+  - rand_q1: random directions with the code's norms at question 1.
+- **Readings** (`experiments/p2_code_persist_score.py`, α 2, ≥ 5 followed items):
+  - **P0 (control):** text-context patch_q2 ≥ 0.5 for ≥ 2 rules in ≥ 2 models.
+  - **P1 (persistence through internal states):** text-context patch_q1 ≥ 0.2 and ≥ rand_q1 + 0.2 for ≥ 2 rules in ≥ 2 models.
+  - Also reported: code-context none, the effect of a written counter-example alone.
+- **Expectation:** P0 met. **P1 not met:** the later question recomputes the rule from the rule text, so the injected code stays local. A written counter-example moves question 2 by itself.
+- **Smoke** (Qwen-0.5B, 3 items per rule): runs. Text-context patch_q1 ≈ 0.

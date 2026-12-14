@@ -1,0 +1,5 @@
+04:50:47 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+04:50:59 [persist] qwen0.5b maxmin: 3 items (11s)
+04:51:02 [persist] qwen0.5b opswap: 3 items (15s)
+04:51:06 [persist] qwen0.5b pk5: 3 items (19s)
+04:51:06 [persist] done
