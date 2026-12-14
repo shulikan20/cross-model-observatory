@@ -344,3 +344,8 @@ jobs:
     deps: []
     done: runs/p2-selfmon/olmo1b.json
     cmd: python3 -m experiments.p2_selfmon --config configs/p2_selfmon_smoke.yaml && python3 -m experiments.p2_selfmon && python3 experiments/p2_selfmon_score.py > runs/p2-selfmon/score.txt
+  - id: p2-selfmon2
+    where: mac   # SM-2 (FINDINGS 2026-12-14 SM-2 expectations)
+    deps: [p2-selfmon]
+    done: runs/p2-selfmon2/olmo1b.json
+    cmd: python3 -m experiments.p2_selfmon2 && python3 experiments/p2_selfmon2_score.py > runs/p2-selfmon2/score.txt

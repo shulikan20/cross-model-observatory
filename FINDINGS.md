@@ -4777,3 +4777,24 @@ SmolLM-1.7B 0.32, OLMo-1B 0.23. E0 met in all three.
   idea, but for a reason H-043 could not test.
 - **Re-check:** with its first answer in context, the model copies it. Persistence of the written answer dominates (as
   in A-persist, where one written example carried over).
+
+## 2026-12-14 12:01 UTC — Expectations: SM-2, does a check through a different route catch what the self-report misses? (exploratory)
+
+- **From SM-1:** the self-report shares the doer's faulty lookup. The *Speculation* there predicts that checks taking
+  another route do better.
+- **Design** (`experiments/p2_selfmon2.py`, `configs/p2_selfmon2.yaml`): on SM-1's items and answers (240 per doer),
+  each of Qwen-1.5B, SmolLM-1.7B and OLMo-1B acts as a monitor for every doer, itself included:
+  - **direct:** the SM-1 Yes/No question;
+  - **restate:** the monitor first restates the rule for ※ (forced choice among the four wordings), and its own
+    restatement is put in context before the Yes/No question.
+  - Readout: AUROC for the doer's correctness.
+  - Runs on the Mac worker. Scorer `experiments/p2_selfmon2_score.py`.
+
+**Expectations:**
+- **R1 (own restatement route):** in a doer whose restatement is mostly right (≥ 0.7; from Dyn-3, likely SmolLM),
+  AUROC(restate) ≥ AUROC(direct) + 0.15 when it checks itself.
+- **R2 (another model):** for ≥ 2 of 3 doers, the best *other* monitor's direct AUROC ≥ the self-report + 0.15. The
+  models are captured in different directions, so their failures differ.
+- **Kill for the "independent route" speculation:** neither R1 nor R2 for any doer.
+- **Leans:** R2 at about 55%. Every model said Yes in 81–100% of items in SM-1, so a Yes bias may flatten all
+  monitors. R1 at about 40%.

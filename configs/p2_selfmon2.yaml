@@ -1,0 +1,6 @@
+name: p2-selfmon2
+date: 2026-12-14
+mode: exploratory        # SM-2: FINDINGS 2026-12-14 expectations
+source: runs/p2-selfmon
+doers: [qwen1.5b, smollm1.7b, olmo1b]
+monitors: [qwen1.5b, smollm1.7b, olmo1b]
