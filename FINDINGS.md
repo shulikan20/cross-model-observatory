@@ -3614,3 +3614,19 @@ S1 holds in Qwen; S2 holds in OLMo and SmolLM. At f 0.75, matched is higher than
   the code holds 84–91% of the difference, so code ≈ matched ≈ dfull by construction.
 - **H-049** stays not confirmed (held-out models 2/4). Its plain-language effect is real, not damage. Its specificity
   beyond a generic overlap direction holds clearly only in Qwen.
+
+## 2026-12-14 06:21 UTC — A-nec2 follow-up (exploratory): the "small share" was an average; at the last position the code holds a quarter to a half of the difference
+
+- **Run:** `runs/p2-code-share-positions` (`python3 -m experiments.p2_code_share_positions qwen1.5b smollm1.7b olmo1b`).
+  Plain-language items, f 0.75, medians per position counted from the end. No interventions.
+- **Observation:** at the last position, share along the code is 0.35 / 0.41 / 0.24 (Qwen; maxmin / opswap / pk5),
+  0.38 / 0.41 / 0.34 (SmolLM) and 0.45 / 0.51 / 0.22 (OLMo).
+- **Observation:** the second-to-last position holds 0.03–0.15. Every earlier position, including the differing word
+  itself, holds ≤ 0.04.
+- **Result:** the hypothesis from the previous entry holds. The 3–6% averages came from many positions with near-zero
+  share. Where the answer is produced, the code direction is a large part of the plain-language difference.
+- **What this changes:**
+  - "A tenth of the difference, yet necessary" (the A-nec plain-language framing) was misleading and is withdrawn. Read
+    instead: at the answer position, the notation-derived code is a quarter to a half of the plain-language rule
+    difference, and removing that part removes most of the contrast.
+  - This also explains S2 in OLMo and SmolLM: the matched direction removes the same large part at the last position.
