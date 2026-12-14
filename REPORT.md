@@ -307,13 +307,15 @@ Predictions that failed, all logged:
 - The early dip in training: models first move *away* from other models, then converge.
 - How little of the shared affect-word geometry is affect.
 - In-context rules are consulted at the last moment, not compiled. Label assignments then transplant across families almost perfectly.
+- The rule code tracks how the rule's *wording* changed, not what it computes. Two rules that compute the same thing but were reworded differently share less than two rules that compute different things but were reworded the same way (H-051).
+- One narrow window of attention, at about the same relative depth in three families, carries a rule into the question (4 of 5 models); everything before and after it can be swapped with no effect.
 
 ## What I'd explore next
-1. **Which part of a state a map has to get right.** Late transfer worked for a small rule offset only with difference maps, and for a large rule change with ordinary maps (H-037–H-039). A map fit on a mix of differences *and* whole states could cover both; test on held-out rule types.
-2. **C3, persistence and loss:** does B keep using A's information once the channel is gone, and does B's own rule survive the integration?
-3. **Role binding across modalities:** neither geometry (G3b) nor function (G4) carries which object is on top. Is that information absent from the vision vectors, or present but not linear? Probe within each vision model first.
-4. **Coverage maps (Block A):** which positions and layers of A drive B, now that "the part that matters" can be fitted directly.
-5. **Vision follow-ups:** a controlled nature/convention test inside one image domain, e.g. photos of animals vs photos of banknotes or buildings, with matched counts.
+1. **Scale and the read-in.** Qwen 0.5B and 1.5B read the rule in through one narrow window; Qwen 3B spreads it out. Is that a scale trend? This needs more sizes in one family (Pythia needs its own hook names; SmolLM-360M follows too few rules).
+2. **What the post-read-in MLPs do.** They are needed in every model. Do they turn the textual contrast into the operation? A test: patch only those MLP outputs from a rule worded the same way but computing something else, and see whether the answer follows the wording or the computation.
+3. **Computational transfer is still not shown.** Every transfer so far carries "which contrast applies", and the receiver computes with operations it already has. A real test needs an operation the receiver doesn't know.
+4. **C3, persistence and loss:** latent injections don't persist (A-persist); does anything integrate between models beyond a text relay?
+5. **Vision follow-up:** a controlled nature/convention test inside one image domain, e.g. photos of animals vs photos of banknotes or buildings, with matched counts.
 6. **Emergence:** not testable with the formation worlds (D-022), because every model solves the concatenated text. It needs a task no single model can do even with all the text.
 7. **Nature vs convention** (dropped as H-016): only worth retesting with about 20+ categories per side.
 
