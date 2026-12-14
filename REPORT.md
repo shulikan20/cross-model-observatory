@@ -57,10 +57,9 @@ Can meaning be formed and organised without depending on producing sentences? A 
     - The separation is graded: at high doses the style direction costs more of the answer than a random direction does.
     - Read in German, the answer survives better, so part of the loss is just a language mismatch.
     - Qwen-1.5B was a near miss twice (it reached 6.0 of the 6.3 nats its own German instruction gives).
-  - **M3, the narrator: H-043 refuted on the first task (exploratory).** For three-digit × two-digit multiplication (doer Qwen-1.5B, 31% correct), the doer's own answer probability predicts its errors best (AUROC 0.95). A probe on its internal state reaches 0.91; a second model (SmolLM) reading the question and answer reaches 0.89, and the question alone 0.88. So a separate reader is redundant here, and mostly reads item difficulty. Untested: items matched for difficulty, where only real error detection would help.
+  - **M3, the narrator: H-043 refuted on the first task (exploratory).** For three-digit × two-digit multiplication (doer Qwen-1.5B, 31% correct), the doer's own answer probability predicts its errors best (AUROC 0.95). A probe on its internal state reaches 0.91; a second model (SmolLM) reading the question and answer reaches 0.89, and the question alone 0.88. So a separate reader is redundant here, and mostly reads item difficulty. With difficulty held fixed (M3b, 1,200 new problems), the doer's own probability still detects its errors best (0.83, vs 0.73 for the state probe and 0.68 for the narrator).
 - **Next:**
   - M1b size-matched check (running);
-  - M3 follow-up only if cheap: difficulty-matched items.
 - **Later:**
   - M4: latent vs text for graded content, after Block C;
   - M5: masked-LM encoders.
@@ -76,7 +75,7 @@ Can meaning be formed and organised without depending on producing sentences? A 
 | **alive** | H-002 |
 | **dropped** | H-032 relations with the first scenes: untestable, since pixels did as well as any model · H-016 nature > convention agreement: direction held on new words (+0.04) but the category-level CI touched 0 (kill rule) |
 | **refuted** | **H-043 a narrator reading the doer's state predicts errors better than the doer's own confidence (0.91 vs 0.95; exploratory, one task)** · **H-039 difference maps carry rules that differ in kind (held-out 0.45 < 0.5; ordinary maps do better here)** · H-003 · H-004 · **H-026 convergence built on a near-unchanged embedding (true in Pythia, fails in OLMo)** |
-| **testing now** | H-045 stored facts: same across English formats, different in German (held-out) · M3b narrator with difficulty held fixed · A-cov map coverage for uncarried rules |
+| **testing now** | H-045 stored facts: same across English formats, different in German (held-out) · A-cov map coverage for uncarried rules |
 | **proposed** | H-044 latent beats words only for graded content |
 
 Predictions that failed, all logged:

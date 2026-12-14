@@ -255,7 +255,8 @@ H-043:
     better than the model's own confidence.
   evidence: 'Refuted on the first task (exploratory): for multi-digit multiplication, a probe on the doer''s
     state (0.91) or a second model reading question and answer (0.89) predicts errors no better than
-    the doer''s own answer probability (0.95). Most of what they read is item difficulty.'
+    the doer''s own answer probability (0.95). With difficulty held fixed the doer still wins (0.83 vs 0.73
+    and 0.68).'
 H-044:
   plain: Passing internal states between models beats passing words only for graded information (degrees,
     uncertainty), not for plain facts.

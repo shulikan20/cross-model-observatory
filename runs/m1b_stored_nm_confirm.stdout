@@ -1,2 +1,11 @@
 02:47:59 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3933.81it/s]
+/home/user/cross-model-observatory/experiments/m1b_stored.py:78: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(lp[pr[0]] - lp[pr[1]])
+02:48:58 [m1b] qwen1.5b content 1/36
+02:49:59 [mem] footprint 4.6 GB (settled None, RAM 16 GB)
+02:50:10 [m1b] qwen1.5b content 7/36
+02:51:23 [m1b] qwen1.5b content 13/36
+02:51:59 [mem] footprint 4.7 GB (settled None, RAM 16 GB)
+02:52:41 [m1b] qwen1.5b content 19/36

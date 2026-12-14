@@ -2918,3 +2918,24 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **Confirmed** if K1 and K2 both hold in ≥ 2 of 3 models.
   - **Kill:** K2 fails in ≥ 2 models.
   - Note: these thresholds were set after seeing the explore numbers (all 3 models pass on explore), so only the held-out run counts.
+
+## 2026-12-14 02:53 UTC — M3b result: with difficulty held fixed, the doer's own confidence still wins (kill met)
+`runs/m3b-narrator` (Mac), `python3 -m experiments.m3b_score`. 1,200 fresh problems, accuracy 0.339. Accuracy by difficulty quintile: 0.05 / 0.07 / 0.14 / 0.53 / 0.90.
+
+| signal | AUROC | within-difficulty AUROC |
+|---|---|---|
+| doer's own answer log-prob | **0.941** | **0.833** |
+| doer state probe f 0.5 / 0.9 | 0.914 / 0.905 | 0.734 / 0.676 |
+| narrator, question only | 0.899 | 0.609 |
+| narrator, question + answer f 0.5 / 0.9 | 0.897 / 0.898 | 0.678 / 0.668 |
+| self + state probe (stacked) | 0.935 | 0.816 |
+| self + narrator (stacked) | 0.935 | 0.804 |
+
+- **R1, R2, R3 all not met; kill met.** As expected.
+  - Within a difficulty level, the doer's own probability detects its errors (0.83) better than a linear probe on its state (0.73) or a second model reading its text (0.68).
+  - Stacking adds nothing (slightly worse, from fitting noise).
+- **Observation:**
+  - The narrator reading the answer does carry some error information beyond difficulty (0.68 vs 0.61 question-only). It is a subset of what the doer's probability already has.
+  - So a separate reader is redundant on this task, for difficulty and for specific errors alike.
+- **Diagnosis:** not insufficient sensitivity; the probes find real signal. The doer's output distribution is the more complete readout of its own error. Linear probes on a single position may be weaker readers than the model's own unembedding; a nonlinear reader is untested.
+- **H-043 stays refuted** (exploratory, one task, one doer).
