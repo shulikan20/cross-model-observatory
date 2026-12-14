@@ -659,6 +659,18 @@
    "findings_ref": "",
    "created": "2026-12-14T08:23:03",
    "updated": "2026-12-14T08:32:47"
+  },
+  {
+   "id": "H-056",
+   "statement": "Within one photo domain (Tiny-ImageNet), image-only vision models share less class geometry with language models for convention-defined classes (uniforms, role vehicles, monuments, shops) than for natural kinds.",
+   "mode": "exploratory",
+   "prediction": "image-only partial sub-RSA natural minus convention >= 0.10 (16-class groups, size-matched); CLIP advantage larger on convention by >= 0.05; random LM |sub-RSA| < 0.1",
+   "kill_criterion": "natural minus convention <= 0",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T08:35:28",
+   "updated": "2026-12-14T08:35:28"
   }
  ],
  "hypothesis_runs": [
@@ -1729,6 +1741,12 @@
    "refuted",
    "Not confirmed: 3/4 eligible size pairs ordered (all 4 needed), Qwen-3B minus Qwen-0.5B +0.06 (needed 0.15); discounts small (-0.09 to +0.10) except SmolLM-1.7B +0.24. Kill not met; the scale ordering does not hold up, SmolLM-1.7B's habit does.",
    "2026-12-14T08:32:47"
+  ],
+  [
+   "H-056",
+   "proposed",
+   "created",
+   "2026-12-14T08:35:28"
   ]
  ]
 }

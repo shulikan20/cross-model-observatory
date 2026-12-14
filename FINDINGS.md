@@ -4069,3 +4069,35 @@ wins (XY_plain median E ≤ 0.35 and YX_plain ≥ 0.65), and the final-layer int
   - The size ordering seen post hoc does not survive new rules and wordings, except as a small trend in Qwen.
   - What does replicate is that **SmolLM-1.7B discounts hearsay**: 0.68 / 0.69 on the old rules, 0.24 on the new ones.
   - Treat this as a model-specific habit, not a scale law.
+
+## 2026-12-14 08:35 UTC — Expectations: G5, nature vs convention inside one photo domain (exploratory; H-056 proposed)
+
+- **Why:** H-028 (flags vs object photos) confounded convention with image domain: rendered flags vs CIFAR photos.
+  Here every class is a photo from one set, Tiny-ImageNet (valid split, 50 images per class).
+- **Groups** (`lab/data/tinyimagenet.py`, fixed from class names before any model saw the images):
+  - convention (16): membership defined by a social or institutional role or custom, e.g. academic gown, military
+    uniform, police van, school bus, altar, triumphal arch, barbershop, kimono.
+  - natural (47): animals, plants, fungi, natural scenes.
+  - functional (38): tools, containers, furniture, appliances.
+  - This grouping is mine, an external classification (kind 3), not a claim about the models.
+- **Measure** (`experiments/p2_tin_convention.py`): for each group, vision RDM (CLS; CLIP pooler) vs LM word RDM at
+  depth 0.5.
+  - Sub-RSA over the group's pairs, and partial RSA controlling for the random ViT.
+  - Natural and functional are subsampled to 16 classes (20 seeded draws, averaged) to match the convention group.
+  - Vision models: DINOv2-small, supervised ViT, CLIP-vision, random ViT.
+  - LMs: Qwen 0.5 / 1.5 / 3B, SmolLM-1.7B, OLMo-1B, random-init Qwen-1.5B.
+  - Scorer: `experiments/p2_tin_convention_score.py`.
+
+**Expectations:**
+- **C1:** image-only models (DINOv2, supervised ViT) agree with the LMs less on convention classes than on natural ones.
+  Mean partial sub-RSA, natural − convention ≥ 0.10.
+- **C2:** CLIP, trained against text, recovers relatively more on convention: (CLIP − image-only) on convention minus
+  the same on natural ≥ 0.05.
+- **C3 (control):** random-LM |sub-RSA| < 0.1 for every trained vision model and group. G1 found that the random LM
+  matched the artifact subset, a surface-word confound. If C3 fails, C1 is read with that caveat.
+- **Functional:** descriptive only, expected between the other two.
+- **H-056 (proposed):** "Within one photo domain, image-only vision models share less class geometry with LMs for
+  convention-defined classes than for natural kinds." **Kill:** natural − convention ≤ 0.
+- **Lean:** C1 at about 55%. Convention classes here (uniforms, buses, buildings) look distinctive and their visual
+  similarity may track meaning anyway.
+- **Mode:** exploratory. There is no held-out set: 16 convention classes is all this dataset offers.
