@@ -2671,3 +2671,35 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **B2:** random and wrong-content ≤ 0.15 at that (f, α).
   - **B3:** per-donor ratios, with German and JSON reported separately.
 - **Speculation:** stored content is less form-invariant than retrieved content (ratio 0.5–0.8).
+
+## 2026-12-14 00:52 UTC — H-040 RESULT (test twins, one look): criterion met, but fragile
+`runs/p2-footprint-patch`, `experiments/p2_footprint_h040.py` (committed before results).
+
+| rule | n | footprint rel | own | ridge ×1 | ridge ×2 | diff_out ×2 | rand ×2 |
+|---|---|---|---|---|---|---|---|
+| opswap | 84 | 0.30 | 1.00 | 0.52 | 0.75 | 0.41 | 0.14 |
+| ordswap | 50 | 0.24 | 0.88 | 0.14 | 0.40 | 0.31 | 0.05 |
+| maxmin (new) | 76 | 0.22 | 0.97 | 0.06 | 0.16 | 0.12 | 0.04 |
+| sqswap (new) | 42 | 0.21 | 0.98 | 0.12 | 0.28 | 0.10 | 0.01 |
+| plus2 | 64 | 0.19 | 0.97 | 0.14 | 0.34 | 0.78 | 0.18 |
+| pk5 (new) | 56 | 0.17 | 0.94 | 0.11 | 0.25 | 0.96 | 0.16 |
+| plusk | 64 | 0.16 | 0.94 | 0.11 | 0.23 | 0.94 | 0.17 |
+| tens (new) | 50 | 0.15 | 1.00 | 0.12 | 0.28 | 0.20 | 0.07 |
+| times1 | 48 | 0.15 | 0.88 | 0.05 | 0.16 | 0.66 | 0.06 |
+| off10 (new; excluded, own 0.18) | 32 | 0.12 | 0.18 | 0.09 | 0.11 | 0.13 | 0.02 |
+| abab (new; excluded, n 12, own 0.55) | 12 | 0.12 | 0.55 | 0.03 | 0.22 | 0.48 | 0.13 |
+
+- **F0 met** (9 rules). **F1 met:** ρ(footprint, ridge ×1) = 0.62. **F2 met:** ρ(footprint, diff − ridge) = −0.68.
+- **H-040 confirmed by its registered criterion** on test twins; not replicated.
+- **But fragile** (post-hoc sensitivity, exploratory):
+  - Leaving out one rule gives ρ 0.45–0.81; without opswap 0.45.
+  - Over the 4 included new rules alone ρ = −0.80 (n 4).
+  - Apart from opswap, ridge ×1 sits at 0.05–0.14 for every rule whatever its footprint. maxmin and sqswap have large footprints but neither map carries them (≤ 0.16 at ×1, ≤ 0.12 by diff ×2).
+- **What the table shows more clearly than the correlation:**
+  - **The difference map carries offset-type rules,** and only them: plusk / plus2 / times1 / pk5 at 0.66–0.96, vs 0.10–0.41 for maxmin, sqswap, tens, ordswap, opswap.
+    - It was fit mostly on offset rules, so it carries "an offset of ± size".
+    - This is the shared-component reading flagged for H-037/H-038, now with a new offset rule (pk5, 0.96) it never saw.
+  - **The ordinary map carries only add vs multiply.**
+  - **Several rules with large footprints carry with neither map.**
+- **Revised picture (Hypothesis):** late cross-model transfer works where the fitted map has seen the *type* of contrast (offsets for difference maps; large changes of operation for ordinary maps). Footprint size alone is a weak predictor.
+- **Not confirmed:** a general late "rule channel" between models. maxmin, sqswap and tens are followed well (own ≥ 0.97) and are not carried.

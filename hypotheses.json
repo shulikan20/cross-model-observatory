@@ -474,11 +474,11 @@
    "mode": "confirmatory",
    "prediction": "F1: Spearman(footprint, ridge x1) >= 0.5 over >=7 rules (test twins)",
    "kill_criterion": "Spearman < 0.2",
-   "status": "proposed",
+   "status": "supported",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-13T23:47:06",
-   "updated": "2026-12-13T23:47:06"
+   "updated": "2026-12-14T00:52:27"
   },
   {
    "id": "H-041",
@@ -693,6 +693,11 @@
   [
    "H-039",
    "runs/p2-contrast-patch-test",
+   "evidence"
+  ],
+  [
+   "H-040",
+   "runs/p2-footprint-patch",
    "evidence"
   ]
  ],
@@ -1212,6 +1217,12 @@
    "proposed",
    "created",
    "2026-12-13T23:59:14"
+  ],
+  [
+   "H-040",
+   "supported",
+   "Test: Spearman 0.62 (criterion met) but fragile: leave-one-out 0.45-0.81, new rules only -0.80 (n 4); only add-vs-multiply carried by ordinary maps; difference maps carry offset-type rules only. FINDINGS 2026-12-14 H-040 RESULT",
+   "2026-12-14T00:52:27"
   ]
  ]
 }

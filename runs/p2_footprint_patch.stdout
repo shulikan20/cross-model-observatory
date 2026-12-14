@@ -53,3 +53,6 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
 00:47:44 [mem] footprint 10.5 GB (settled 6.6, RAM 16 GB)
 00:48:14 [mem] footprint 13.8 GB (settled 6.6, RAM 16 GB)  WARNING: growing, possible leak
 00:50:14 [mem] footprint 10.5 GB (settled 6.6, RAM 16 GB)
+00:51:56 [lpatch] B=qwen3b f=0.75 A=qwen1.5b done
+00:51:56 [lpatch] B=qwen3b 1296s
+00:51:57 [lpatch] done
