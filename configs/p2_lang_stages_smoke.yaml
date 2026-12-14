@@ -1,0 +1,9 @@
+name: p2-lang-stages-smoke
+date: 2026-12-14
+mode: exploratory
+seed: 0
+splits: [explore]
+fracs: [0.5, 0.9]
+max_contents: 2
+n_note: smoke
+models: [qwen0.5b]
