@@ -41,7 +41,7 @@ for f in sorted(glob.glob(os.path.join(run, "*.json"))):
         print(f"   {l:5d}  " + "  ".join(f"{CT[(k, l)]:9.2f}" for k in DON + ["sham", "noise"]) + f"   |  {LF[('frame', l)]:+.2f}  {LF[('all', l)]:+.2f}")
     ls = max(layers, key=lambda l: CT[("same", l)]); top = layers[-1]
     p1 = all(CT[(k, ls)] >= 0.8 * CT[("same", ls)] for k in ("fact", "question"))
-    p2 = CT[("frame", ls)] >= 0.5 * CT[("same", ls)] and LF[("frame", ls)] <= 0.2 and LF[("frame", top)] >= 0.3
+    p2 = any(CT[("frame", l)] >= 0.5 * CT[("same", ls)] and LF[("frame", l)] <= 0.2 for l in layers)  # separable expression
     good = [l for l in layers if CT[("same", l)] >= 0.5]
     kill = bool(good) and all(CT[("fact", l)] < 0.5 * CT[("same", l)] and CT[("question", l)] < 0.5 * CT[("same", l)] for l in good)
     ctrl = all(abs(CT[("sham", l)] - base) <= 0.05 and CT[("noise", l)] <= 0.1 for l in layers)

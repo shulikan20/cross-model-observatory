@@ -4888,3 +4888,88 @@ depth (b0 shallowest). T share is T's share of the four full answers.
 - **Observation for the stage picture (D-036 item 4):** in Qwen, rule selection (attention at about 55%) and rule
   computation (MLP at about 80%) sit about 3 layers apart, and each is separately sufficient to repair the answer when
   given clean activations. That matches the order in the working hypothesis: select, then compute.
+
+## 2026-12-14 12:24 UTC — Dyn-5 result: H-061 killed. Capture is not generally an adjacency effect; the strong adjacency pattern is specific to Qwen-1.5B's original case
+
+Run `runs/p2-dyn-distance` (Mac), scorer `experiments/p2_dyn_distance_score.py`, test split, 16 items per cell. The
+"capture" columns give the S share; the T-only column is the model's S share without the S rule stated.
+
+- **Verdict:**
+  - Capture cells: 6, in 5 models.
+  - C1 (T adjacent removes capture) holds in 3/6, so **the kill (≥ 50% of cells fail C1) is met**.
+  - C2 (two neutral sentences lower capture) holds in 2/6.
+  - **H-061 refuted.**
+- **Capture cells:**
+
+| model | S/T | T-only | ST_0 (T adjacent) | TS_0 | TS_1 | TS_2 | C1 | C2 |
+|---|---|---|---|---|---|---|---|---|
+| Qwen-1.5B | maxmin/opswap | 0.23 | 0.35 | **0.92** | 0.30 | 0.38 | no (by 0.02) | yes |
+| SmolLM-1.7B | opswap/maxmin | 0.04 | 0.01 | 0.44 | **0.78** | 0.70 | yes | no (rises) |
+| OLMo-1B | opswap/maxmin | 0.01 | 0.10 | 0.24 | 0.21 | 0.20 | yes | no |
+| Qwen-0.5B | plusminus/firstsecond | 0.15 | 0.26 | 0.37 | 0.07 | 0.24 | no | no |
+| SmolLM-360M | firstsecond/plusminus | 0.17 | 0.39 | 0.39 | 0.25 | 0.26 | no | no |
+| SmolLM-360M | plusminus/firstsecond | 0.35 | 0.43 | 0.57 | 0.37 | 0.40 | yes | no |
+
+- **Results:**
+  - The large capture that motivated H-061 (Qwen-1.5B, S = maxmin) looks like adjacency, and C1 failed there only
+    narrowly:
+    - with S adjacent, capture is 0.92;
+    - with T adjacent, 0.35;
+    - after one neutral sentence, 0.30.
+  - This repeats Dyn-2 v2 (0.96; 0.31 after a fact sentence).
+  - Elsewhere, capture is small (TS_0 is +0.2 to +0.4 over the T-only baseline) and has no common shape:
+    - in SmolLM-360M fs/pm, S raises its own share just as much when T is adjacent (0.39 vs 0.39): a presence effect;
+    - in SmolLM-1.7B (S = opswap), neutral sentences *raise* capture (0.44 → 0.78), as Dyn-2 v2 saw in one direction;
+    - in OLMo, capture does not change with distance.
+  - Qwen-3B shows no capture in any eligible cell (all S shares ≤ 0.37, and 0.00 for opswap/maxmin and
+    plusminus/firstsecond). Pythia shows none for its eligible cells.
+- **Eligibility:** many models do not follow opswap (a | b means a + b) alone with this symbol: OLMo 0.05, Pythia
+  0.08, SmolLM-360M 0.04 T share. So the maxmin/opswap direction is uninformative there. firstsecond/plusminus (the
+  held-out pair) gave 3 capture cells.
+- **Diagnosis:** the measurement worked: controls are internal (T-only and ST_0), and the effects are visible where
+  they exist. The hypothesis is wrong as a general claim.
+- **Consequence for the working hypothesis:** "selection is adjacency-biased" was generalised from one model and one
+  rule pair. It holds for Qwen-1.5B with maxmin. Across models, interference from a second rule depends on model and
+  pair, in size and in sign of the distance effect. The stage picture keeps "selection by attention can fail" (Dyn-4b)
+  but drops "adjacency" as its general cause.
+
+## 2026-12-14 12:24 UTC — Expectations: LS-1, which processing stage depends on language? (investigative; H-062; plan 15.5, D-036 item 1)
+
+- **Design** (`experiments/p2_lang_stages.py`, `configs/p2_lang_stages.yaml`):
+  - Prompts = two in-context facts + question + answer frame, each part English or German.
+  - Contents: invented entities with colour or material values (from `lab/data/meaning_forms.py`, 'explore'
+    entities, 24 contents).
+  - Recipient: value v2, all-EN or all-DE.
+  - Donor: value v1, differing from the recipient in no part (same), only the facts' language (fact), only the
+    question's (question), only the answer frame's (frame), or all three (all).
+  - Intervention: the recipient's final-prompt-position residual at one layer (fractions 0.25 to 0.97) is replaced by
+    the donor's.
+  - Controls: sham (own state written back) and norm-matched noise.
+  - Readout: shares of v1/v2 × EN/DE full answers.
+    - CT (content transfer) is the v1 share.
+    - The language shift is the share of the donor frame's language, minus baseline.
+  - Gate: the recipient's own answer in its own language ≥ 0.5.
+  - Models: Qwen-1.5B, Qwen-3B, OLMo-1B, SmolLM-1.7B.
+- **Already seen:** a smoke run (Qwen-0.5B, 2 contents, layers 12 and 22 of 24; `runs/p2-lang-stages-smoke`).
+  - At 50%: the frame donor moves the output language (+0.75) with no content (CT 0.23).
+  - At 90%:
+    - content transfers (same 0.91, question 0.98, fact 0.49);
+    - the donor's language comes along (+0.92).
+  - Because of this, **P2 below was reworded after seeing the smoke**: the original asked for a language shift ≥ 0.3
+    at the deepest layer, which the smoke made trivial. P2 is exploratory. Qwen-0.5B is excluded from the full run.
+- **P1 (retrieved content is free of input language):** at l*, the layer of maximal same-language CT, both CT(fact)
+  and CT(question) ≥ 0.8 × CT(same).
+  - Lean: question yes; fact uncertain (smoke 0.49 vs 0.91).
+- **P2 (expression is separable at the final position, exploratory):** some layer has CT(frame) ≥ 0.5 × CT(same at l*)
+  with a donor-language shift ≤ 0.2.
+  - That is, content can be moved without moving the output language.
+  - Lean: no (the smoke shows language arriving at this position before content).
+- **Kill for "retrieval is language-free":** CT(fact) and CT(question) both < 0.5 × CT(same) at every layer where
+  CT(same) ≥ 0.5.
+- **Controls must hold:** sham within 0.05 of baseline; noise CT ≤ 0.1.
+- **Readings:**
+  - P1 true and P2 false: the language of the input is gone by the time the answer is assembled, but the output
+    language is fixed early at the answer position. Encoding and retrieval are language-free; expression is not
+    separable there.
+  - P1 false for fact: the retrieved content keeps a trace of the language it was stored in.
+- Scorer: `experiments/p2_lang_stages_score.py`. Runs on the Mac.

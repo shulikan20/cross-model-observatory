@@ -359,3 +359,8 @@ jobs:
     deps: [p2-dyn-distance]
     done: runs/p2-lang-stages-smoke/qwen0.5b.json
     cmd: python3 -m experiments.p2_lang_stages --config configs/p2_lang_stages_smoke.yaml && python3 experiments/p2_lang_stages_score.py runs/p2-lang-stages-smoke > runs/p2-lang-stages-smoke/score.txt
+  - id: p2-lang-stages
+    where: mac   # LS-1 / H-062 (FINDINGS 2026-12-14 LS-1 expectations)
+    deps: [p2-lang-stages-smoke]
+    done: runs/p2-lang-stages/smollm1.7b.json
+    cmd: python3 -m experiments.p2_lang_stages && python3 experiments/p2_lang_stages_score.py > runs/p2-lang-stages/score.txt

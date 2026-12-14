@@ -726,11 +726,23 @@
    "mode": "confirmatory",
    "prediction": "in >= 75% of capture cells (eligible model x rule pair, test split, 7 models, 4 rule pairs incl. a held-out pair): capture with T adjacent <= baseline + 0.1 AND capture after 2 neutral sentences < adjacent capture - 0.15; capture cells in >= 3 models",
    "kill_criterion": "capture persists with T adjacent in >= 50% of capture cells",
-   "status": "proposed",
+   "status": "refuted",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T12:13:03",
-   "updated": "2026-12-14T12:13:03"
+   "updated": "2026-12-14T12:24:05"
+  },
+  {
+   "id": "H-062",
+   "statement": "Retrieved content at the answer position is free of the input's language (facts, question); the output language is a separate component of that state.",
+   "mode": "investigative",
+   "prediction": "P1: at the layer of max same-language content transfer, cross-fact-language and cross-question-language transfer >= 0.8x same; P2 (exploratory): some layer moves content without moving output language (shift <= 0.2)",
+   "kill_criterion": "cross-language transfer < 0.5x same-language at every layer where same >= 0.5",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T12:24:05",
+   "updated": "2026-12-14T12:24:05"
   }
  ],
  "hypothesis_runs": [
@@ -1077,6 +1089,11 @@
   [
    "H-060",
    "p2-code-neg-test",
+   "evidence"
+  ],
+  [
+   "H-061",
+   "p2-dyn-distance",
    "evidence"
   ]
  ],
@@ -1914,6 +1931,18 @@
    "alive",
    "Dyn-4b: Qwen-1.5B S1+S3 met (attn b4 0.53/all 0.70, controls<=0.02) but MLP b6 equally restores (0.54); SmolLM fails the applicability gate -> criterion (both models) not met; one-model evidence",
    "2026-12-14T12:22:55"
+  ],
+  [
+   "H-061",
+   "refuted",
+   "Dyn-5: kill met (C1 failed in 3/6 capture cells); strong adjacency pattern only in Qwen-1.5B maxmin; elsewhere small, model/pair-specific, SmolLM-1.7B rises with distance",
+   "2026-12-14T12:24:05"
+  ],
+  [
+   "H-062",
+   "proposed",
+   "created",
+   "2026-12-14T12:24:05"
   ]
  ]
 }
