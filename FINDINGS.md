@@ -5302,3 +5302,10 @@ Run `runs/p2-select-compute` (cloud), scorer `experiments/p2_select_compute_scor
   - the plain reference needs no capture, so "where does the result first appear" can be measured in all 7 models
     (cross-family);
   - whether the selection band's content (the rule code, A-cov) and this band are the same thing is open.
+
+## 2026-12-14 15:30 UTC — VR-1b smoke run (Qwen-0.5B, not a pre-registered model): the code works
+
+- 78 height-matched comparisons on explore.
+- Oracle on fit comparisons: 0.59 / 0.69 / 0.81 at 25 / 50 / 75% depth.
+- At α = 1: DINOv2 0.58, ViT 0.53, CLIP 0.71, random ViT 0.52, coordinates 0.48, random direction 0.53.
+- Not scored for H-066 (smoke model). The full explore run (4 LMs) has started on the cloud, one model per call.
