@@ -299,3 +299,8 @@ jobs:
     deps: [m3-narrator-v2-smoke]
     done: runs/m3-narrator-v2-smoke/result.json
     cmd: python3 -m experiments.m3_narrator --smoke
+  - id: m3-narrator-v2
+    where: mac   # Block M, M3 v2 (H-043), 600 three-digit x two-digit problems (FINDINGS 2026-12-14)
+    deps: [m3-narrator-v2b-smoke]
+    done: runs/m3-narrator-v2/result.json
+    cmd: python3 -m experiments.m3_narrator

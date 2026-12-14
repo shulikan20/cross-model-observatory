@@ -2829,3 +2829,5 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 ## 2026-12-14 02:23 UTC — M3 v2 smoke: format fixed, task too easy → three-digit × two-digit
 - **2-shot smoke** (40 two-digit problems): 40/40 well-formed, 36/40 correct (0.90). This fails Q0's balance range (0.2–0.8).
 - **Change (seen: accuracy only, no signal AUROCs):** problems become three-digit × two-digit (a 100–999, b 11–99), with the shots changed to 123 × 13 = 1599 and 407 × 21 = 8547. Readings unchanged.
+
+## 2026-12-14 02:29 UTC — M3 v2 smoke (3 × 2 digits): 40/40 well-formed, accuracy 0.33; errors are arithmetic near-misses (e.g. 21311 for 21331). Full v2 queued (600 problems).
