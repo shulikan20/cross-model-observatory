@@ -2893,3 +2893,28 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **C2 (A adds item information):** for a rule, diff_in ×2 ≥ max(mean_in ×1, ×2) + 0.10.
   - **Kill (not mappable even in-type):** diff_in ×2 ≤ 0.3 for all three.
 - **Expectation:** C1 met. But C2 is mostly not met: a fixed rule vector in B does about as well. That would mean the "transfer" is rule identity, not A's processed state.
+
+## 2026-12-14 02:47 UTC — M1b size-matched result: JSON and story were only smaller; German is a different direction
+`runs/m1b-stored-nm`, `python3 -m experiments.m1b_nm_score`. f 0.5, α 4. Each donor's difference is rescaled to the recipient's own size. Explore entities.
+
+| model | prose level (nm) | JSON nm / un / norm / cos | story nm / un / norm / cos | German nm / un / norm / cos |
+|---|---|---|---|---|
+| Qwen-1.5B | 0.47 | 0.60 / 0.39 / 0.60 / 0.76 | 0.60 / 0.17 / 0.35 / 0.80 | 0.27 / 0.53 / 1.70 / 0.46 |
+| SmolLM-1.7B | 0.51 | 0.58 / 0.38 / 0.60 / 0.67 | 0.64 / 0.15 / 0.33 / 0.69 | 0.20 / 0.51 / 1.86 / 0.27 |
+| OLMo-1B | 0.53 | 0.62 / 0.37 / 0.60 / 0.62 | 0.60 / 0.17 / 0.39 / 0.65 | 0.21 / 0.46 / 1.70 / 0.27 |
+
+- **Readings:**
+  - **N-a met for JSON and story in 3 of 3 models.** Size-matched, they steer as well as prose donors. Their earlier weakness was size (norm 0.33–0.60 of the recipient's), not direction (cos 0.62–0.80).
+  - **N-b met for German in 3 of 3.** Size-matched, German drops to 0.20–0.27 (below the prose level of 0.47–0.53). Its direction is the least aligned (cos 0.27–0.46). Its earlier, partial success came from its *larger* size (1.7–1.9×).
+- **Side observation:** paraphrase also loses when shrunk (0.26–0.33 nm vs 0.69–0.77 unmatched; norm 1.7–2.6). Part of every unmatched result was size. The "prose level" here is therefore lower than the unmatched one.
+- **Picture (Hypothesis, explore entities only):**
+  - Before it is needed, the stored fact is coded the same way across *formats* in one language: sentence, list, JSON, story.
+  - It is coded differently across *languages*.
+  - M1 found that once the fact is retrieved for an answer, German and English sources give the same state.
+  - So language-independence would appear at retrieval, not at storage.
+- **Caveat:** the German content uses German value words ("rot"), so part of the different direction can be lexical identity. That is not separable from "language-specific storage" in this design.
+- **H-045 registered** (confirmatory, held-out entities 12–23, one look), scorer committed before the run:
+  - "Stored fact differences are form-independent across formats within English but language-specific: norm-matched, JSON and story donors reach ≥ 0.8 of the prose level (K1), while German stays < 0.6 of it with cosine ≤ min(JSON, story, list) − 0.15 (K2)."
+  - **Confirmed** if K1 and K2 both hold in ≥ 2 of 3 models.
+  - **Kill:** K2 fails in ≥ 2 models.
+  - Note: these thresholds were set after seeing the explore numbers (all 3 models pass on explore), so only the held-out run counts.
