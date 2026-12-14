@@ -1,0 +1,16 @@
+name: m1-forms-confirm
+date: 2026-12-14
+mode: confirmatory
+seed: 0
+splits:
+- confirm
+fracs:
+- 0.25
+- 0.5
+- 0.75
+- 0.9
+models:
+- qwen1.5b
+- smollm1.7b
+- olmo1b
+min_gap: 1.0
