@@ -260,3 +260,12 @@ The user reviewed the big-picture plan and asked for adjustments; the plan is no
   - full architecture, trained narrator, persistent narrative, latent protocol design: until M2/M3/M4 say which functions separate and whether a narrator is grounded;
   - training anything new needs cloud compute and goes on the ask-list.
 - **Order:** M1 (cheapest, uses existing patching) → M2 → M3 → M5; M4 after Block C controls. Each gets dated predictions and kill criteria before running.
+
+## D-034 · 2026-12-14 · Narrator line closed for now; patch-level role binding not pursued; M5 via relations
+- **Narrator (M3/M3b):** a separate reader of the doer, whether a state probe or a second LM reading the text, was redundant with the doer's own answer probability, overall and with difficulty held fixed.
+  - Further narrator variants (nonlinear readers, other tasks) are deferred until there is a task where the doer's own probability is known to be a poor error signal.
+  - A narrator that can only re-derive the doer's confidence is not worth building.
+- **Patch-level role binding (pending since G4):** not pursued.
+  - With object boxes known from the renderer, "which object is on top" is trivially readable from local patch tokens: each patch encodes its own object. A probe would do the binding for the model, mixing an external task description (3) with internal states (1).
+  - The informative version needs a readout that does not know where the objects are. That is a larger design, parked until a question needs it.
+- **M5** is run through the G3b relation test (encoders as extra target LMs), connecting Block M with G, rather than through the translation band first.
