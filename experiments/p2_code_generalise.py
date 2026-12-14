@@ -52,13 +52,20 @@ FN = {"maxmin": (max, min), "opswap": (lambda a, b: a + b, lambda a, b: a * b),
       "sqswap": (lambda a, b: a * a + b, lambda a, b: a + b * b)}
 
 
+# 2026-12-14 (H-047 held-out): new pairs, none shared with OBJ or the shots
+OBJ_HELD = [("hamster", "bear", "bigger", "smaller"), ("button", "table", "bigger", "smaller"), ("grape", "pumpkin", "bigger", "smaller"),
+            ("fly", "cow", "bigger", "smaller"), ("spoon", "boat", "bigger", "smaller"), ("bead", "wardrobe", "bigger", "smaller"),
+            ("sock", "anvil", "heavier", "lighter"), ("balloon", "bus", "heavier", "lighter"), ("tissue", "sofa", "heavier", "lighter"),
+            ("egg", "tractor", "heavier", "lighter"), ("worm", "horse", "faster", "slower"), ("sloth", "train", "faster", "slower"),
+            ("boat", "rocket", "faster", "slower"), ("puppy", "lamppost", "taller", "shorter"), ("flower", "tower", "taller", "shorter"),
+            ("toddler", "basketball player", "taller", "shorter"), ("second", "month", "longer", "shorter"), ("hour", "decade", "longer", "shorter")]
 OBJ_SHOTS = "Q: Which is bigger, the dog or the bee? A: the dog\nQ: Which is lighter, the stone or the paper? A: the paper\n"
 
 
-def obj_targets(tok, shots=False):
+def obj_targets(tok, shots=False, pairs=None):
     """maxmin only: clean = 'Which is <more>, the X or the Y?' (answer: the high item), flipped = <less>."""
     out = []
-    for lo, hi, more, less in OBJ:
+    for lo, hi, more, less in (pairs or OBJ):
         for x, y in ((lo, hi), (hi, lo)):
             if shots:  # 2026-12-14 (A-gen2 v2): 2-shot prefix, because only 2-7 of 36 bare twins were followed
                 pc = OBJ_SHOTS + f"Q: Which is {more}, the {x} or the {y}? A: the"
@@ -79,8 +86,8 @@ def obj_targets(tok, shots=False):
 
 
 def targets(tok, rule, kind, pairs_ab):
-    if kind in ("obj", "obj2"):
-        return obj_targets(tok, kind == "obj2") if rule == "maxmin" else []
+    if kind in ("obj", "obj2", "objheld"):
+        return obj_targets(tok, kind != "obj", OBJ_HELD if kind == "objheld" else None) if rule == "maxmin" else []
     out = []
     fc, ff = FN[rule]
     for a, b in pairs_ab:

@@ -3243,3 +3243,24 @@ sqswap is mostly unfollowed outside its format (n < 5).
 - **Change (flagged, after seeing follow rates and the small-n medians):**
   - The same twins with a 2-shot prefix ("Q: Which is bigger, the dog or the bee? A: the dog\nQ: Which is lighter, the stone or the paper? A: the paper\n"). Shot items are not in the test set.
   - Same D1 criterion. Stays exploratory.
+
+## 2026-12-14 04:43 UTC — A-gen2 v2 result: the numeric larger/smaller code flips everyday comparisons in 2 of 3 models; H-047 registered
+`runs/p2-code-obj2`. 2-shot prefix; followed twins: Qwen 34, SmolLM 20, OLMo 18 of 36.
+
+| model | code / other / rand (f 0.75, α 2) | f 0.5 code | by dimension (code) |
+|---|---|---|---|
+| Qwen-1.5B | **0.91** / 0.01 / 0.11 | 0.08 | bigger 1.37, taller 1.12, longer 1.18, faster 0.30, heavier 0.26 |
+| SmolLM-1.7B | **0.76** / −0.32 / −0.09 | −0.02 | bigger 1.05, taller 1.06, faster 0.38, heavier 0.18 |
+| OLMo-1B | 0.36 / **0.70** / 0.03 | 0.04 | longer 0.89, faster 0.46, bigger 0.29, heavier −0.18, taller −0.15 |
+
+- **D1 met** (Qwen, SmolLM). Exploratory, after the v1 design change.
+- **Observation:**
+  - In two families, the code a model forms for "the larger/smaller of a and b" (numbers, invented symbol) also turns "Which is smaller, the mouse or the elephant?" toward the elephant.
+  - It is strongest for size, height and duration, weak for weight and speed.
+  - In OLMo, the add/multiply and ±5 codes push the same way (0.70), so the effect there is not specific.
+  - Only at 75% depth, as before.
+- **H-047 (confirmatory, one look):**
+  - "The late larger/smaller code from invented-operator number twins switches everyday comparison questions."
+  - 18 new object pairs (none shared with the explore pairs or the shots), both orders, same 2-shot prefix, f 0.75 and α 2 fixed.
+  - **Pass per model:** code ≥ 0.3 and ≥ max(other, rand) + 0.2 with ≥ 10 followed items. **Confirmed** if 2 of 3 models pass.
+  - Scorer: `python3 -m experiments.p2_code_obj_score runs/p2-code-objheld objheld` (same code as v2).

@@ -1,0 +1,15 @@
+name: p2-code-objheld
+date: 2026-12-14
+mode: confirmatory     # H-047 held-out object pairs, f 0.75 alpha 2 fixed; FINDINGS 2026-12-14
+seed: 0
+contrast_items: true
+footprint_items: true
+rules: [maxmin, opswap, pk5]
+kinds: [objheld]
+max_pairs_per_rule: 14
+max_train_pairs_per_rule: 30
+n_ab: 24
+fracs: [0.75]
+alphas: [2]
+min_gap: 1.0
+models: [qwen1.5b, smollm1.7b, olmo1b]
