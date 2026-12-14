@@ -4695,3 +4695,20 @@ Scores in `runs/p2-dyn-locus/score.txt`.
   - Other bands: mostly near baseline.
   - This repeats K-locus (the read-in window at 50–75%) with a different readout and new symbols. Whatever rule the
     question reads there is the rule it uses.
+
+## 2026-12-14 11:31 UTC — Result: H-060 confirmed on held-out (one look). Through negation, the code follows the computation
+
+Run: `runs/p2-code-neg-test/`; scores in `score.txt`. Test-split pairs.
+
+**Eligible models (follow a negated wording):**
+
+| model | median ratio | mean cosine | verdict |
+|---|---|---|---|
+| Qwen-1.5B | 0.76 | +0.45 | N1 |
+| Qwen-3B (held-out model) | 0.66 | +0.42 | N1 |
+| SmolLM-1.7B | 0.80 | +0.40 | N1 |
+
+- **Not eligible:** Qwen-0.5B and SmolLM-360M follow neither negated wording (0/16).
+- **N1 in 3/3 eligible; kill (N2) in 0/3. H-060 → confirmed on held-out.**
+- **Scope:** held-out items in two models and one held-out model, Qwen-3B. All eligible models are ≥ 1.5B. The
+  smaller ones cannot follow the negation, so they are no evidence either way. Not independently replicated.

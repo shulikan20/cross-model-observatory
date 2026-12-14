@@ -1,0 +1,13 @@
+name: p2-selfmon-smoke
+date: 2026-12-14
+mode: exploratory
+seed: 0
+pairs:
+- - maxmin
+  - opswap
+- - opswap
+  - maxmin
+n_items: 6
+models:
+- qwen0.5b
+library_syms: true

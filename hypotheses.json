@@ -714,11 +714,11 @@
    "mode": "confirmatory",
    "prediction": "on held-out items and models that follow a negated wording (>= 50% of pairs pass): median ratio of negated-code E to own E on positive max/min targets >= 0.5 and mean cosine > +0.3, in >= 2/3 eligible models; kill: ratio <= 0 or cosine < 0 in >= 2/3",
    "kill_criterion": "ratio <= 0 or cosine < 0 in >= 2/3 eligible models",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T10:34:44",
-   "updated": "2026-12-14T10:34:44"
+   "updated": "2026-12-14T11:31:41"
   }
  ],
  "hypothesis_runs": [
@@ -1055,6 +1055,11 @@
   [
    "H-058",
    "p2-dyn-select",
+   "evidence"
+  ],
+  [
+   "H-060",
+   "p2-code-neg-test",
    "evidence"
   ]
  ],
@@ -1874,6 +1879,12 @@
    "proposed",
    "created",
    "2026-12-14T10:34:44"
+  ],
+  [
+   "H-060",
+   "confirmed_heldout",
+   "Test split: N1 in 3/3 eligible (Qwen-1.5B 0.76/+0.45, Qwen-3B 0.66/+0.42, SmolLM-1.7B 0.80/+0.40); Qwen-0.5B and SmolLM-360M do not follow negated wordings",
+   "2026-12-14T11:31:41"
   ]
  ]
 }
