@@ -269,3 +269,6 @@
 - at: '2026-12-14T17:55:00Z'
   text: 'SC-3: the ~80% MLP band is necessary in every eligible Qwen cell; attention is necessary overall but not confined
     to one band (redundant in Qwen-1.5B opswap). SC-2 resumed after a Pythia hook fix.'
+- at: '2026-12-14T18:55:00Z'
+  text: 'SC-2 done (7 models): selection-before-computation in Qwen and OLMo, not SmolLM (components swapped). All Phase 2
+    runs complete; updated research picture and ranked next-phase trajectory written.'

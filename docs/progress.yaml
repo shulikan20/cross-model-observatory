@@ -1,5 +1,5 @@
-updated: '2026-12-14T18:00:00Z'
-eta_finish: 'Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel'
+updated: '2026-12-14T19:00:00Z'
+eta_finish: Phase 2 runs complete; next phase awaits your read of docs/next_phase_picture.md
 items:
 - step: 1 Phase-1 close-out
   title: B1-B4 (shared vs remainder, pooling, in-context facts, latent vs text)
@@ -568,10 +568,11 @@ items:
 - step: R Functional differentiation (D-036)
   title: 'SC-2: select-then-compute across families without capture (H-067)'
   why: Is the select/compute order a Qwen property or general?
-  state: running
+  state: done
   machine: mac
-  pct: 45
-  note: 3 of 7 models done (Qwen-1.5B, SmolLM-1.7B, OLMo-1B); Pythia hooks fixed and job resumed
+  pct: 100
+  note: 'Select-then-compute in Qwen (4/5) and OLMo (1/1); SmolLM-1.7B swaps components (attention carries the result). 5/8
+    strict: H-067 not supported as stated'
 - step: R Functional differentiation (D-036)
   title: 'SC-3: are the selection and computation bands necessary? (H-068)'
   why: SC-1 showed sufficiency only
@@ -583,7 +584,7 @@ items:
 - step: Next phase (D-039)
   title: 'Literature investigation: shared vs system-specific organisation'
   why: Your 14 Dec direction; separate from the Phase 2 schedule
-  state: running
+  state: done
   machine: cloud
-  pct: 60
-  note: 'docs/literature_next_phase.md: ~35 sources checked, connections and candidate experiments; re-rank after SC-2'
+  pct: 100
+  note: docs/literature_next_phase.md + docs/next_phase_picture.md (updated picture and ranked trajectory)

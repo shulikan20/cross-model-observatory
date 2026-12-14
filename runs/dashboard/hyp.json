@@ -797,11 +797,11 @@
   "evidence": "",
   "statement": "Selecting an in-context rule and computing its result happen at different depths, selection first, across model families (no capture needed).",
   "mode": "investigative",
-  "status": "proposed",
+  "status": "alive",
   "prediction": ">= 75% of eligible model x rule cells have a band moving only the rule (other-wording answer on own numbers >= 0.3) shallower than the band moving the donor's result (>= 0.5); eligible cells from >= 3 families",
   "kill": "no rule-only band in >= 50% of eligible cells",
   "family": "",
-  "updated": "2026-12-14T15:31:51"
+  "updated": "2026-12-14T18:47:30"
  },
  {
   "id": "H-068",
