@@ -1,0 +1,1 @@
+2026-12-14T16:52:43 4a0a7d655c1cb534e72c332d3d372298412525bd-dirty argv=/home/user/cross-model-observatory/experiments/p2_select_necessity.py --config configs/p2_select_necessity_smoke.yaml

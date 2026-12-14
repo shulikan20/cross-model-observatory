@@ -1,0 +1,7 @@
+16:52:44 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+16:53:19 [sn] qwen0.5b opswap item 1/2 (35s)
+16:53:50 [sn] qwen0.5b opswap item 2/2 (66s)
+16:54:23 [sn] qwen0.5b maxmin item 1/2 (99s)
+16:54:44 [mem] footprint 1.5 GB (settled None, RAM 16 GB)
+16:54:54 [sn] qwen0.5b maxmin item 2/2 (130s)
+16:54:54 [sn] done

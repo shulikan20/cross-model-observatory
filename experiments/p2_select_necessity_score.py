@@ -1,6 +1,7 @@
 """Score SC-3 / H-068 (FINDINGS 2026-12-14 SC-3 expectations).
 Per model x rule: R = share of the recipient's own answer. Drop(band) = R_base - R_mean(band);
-excess(band) = R_noise(band) - R_mean(band). Gate: R_base >= 0.6 and |R_sham - R_base| <= 0.02.
+excess(band) = R_noise(band) - R_mean(band). Gate: R_base >= 0.6 and |R_sham - R_base| <= 0.02 and >= 4 informative items.
+Amendments (after the smokes): only items where the ablation sources' preferred answer differs from the recipient's own.
 """
 import glob, json, os, sys
 
@@ -14,11 +15,17 @@ for f in sorted(glob.glob(os.path.join(run, "*.json"))):
         continue
     d = json.load(open(f)); B = [b for b in d["bands"] if b != "all"]
     for rule in sorted({r["rule"] for r in d["rows"]}):
-        R = [r for r in d["rows"] if r["rule"] == rule]
+        A = [r for r in d["rows"] if r["rule"] == rule]
+        # amendment: only items whose own answer differs from the no-rule default answer
+        # amendment 2: informative = the ablation sources' (mean) preferred answer is not the recipient's own
+        src = lambda r: np.mean([r[k] for k in r if k.startswith("src")], 0)
+        R = [r for r in A if int(np.argmax(src(r))) != 0]
+        if not R:
+            print(f"\n== {d['model']} {rule}: no informative items ({len(A)} total)"); continue
         M = lambda k: float(np.mean([r[k][0] for r in R]))
         base, sham = M("base"), M("sham")
-        gate = base >= 0.6 and abs(sham - base) <= 0.02
-        print(f"\n== {d['model']} {rule} n={len(R)} R base {base:.2f} sham {sham:.2f} -> {'eligible' if gate else 'not eligible'}")
+        gate = base >= 0.6 and abs(sham - base) <= 0.02 and len(R) >= 4
+        print(f"\n== {d['model']} {rule} informative n={len(R)}/{len(A)} R base {base:.2f} sham {sham:.2f} -> {'eligible' if gate else 'not eligible'}")
         cell = {}
         for comp in ("attn", "mlp"):
             dr = {b: base - M(f"{comp}|mean|{b}") for b in B + ["all"]}
