@@ -1,0 +1,12 @@
+08:11:51 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+08:13:42 [dyn] qwen3b maxmin: 16 items (111s)
+08:13:51 [mem] footprint 6.6 GB (settled None, RAM 16 GB)
+08:14:57 [dyn] qwen3b opswap: 16 items (185s)
+08:15:15 [dyn] qwen0.5b maxmin: 11 items (19s)
+08:15:34 [dyn] qwen0.5b opswap: 16 items (37s)
+08:15:50 [dyn] smollm360m maxmin: 9 items (15s)
+08:15:51 [mem] footprint 1.3 GB (settled None, RAM 16 GB)
+08:16:10 [dyn] smollm360m opswap: 16 items (36s)
+08:16:31 [dyn] pythia1.4b maxmin: 1 items (20s)
+08:17:04 [dyn] pythia1.4b opswap: 16 items (54s)
+08:17:04 [dyn] done

@@ -642,11 +642,11 @@
    "mode": "confirmatory",
    "prediction": "XY_plain median E <= 0.35 and YX_plain >= 0.65, and corr(final-layer coordinate, E) >= 0.6; test split: all 3 main models; held-out models: >= 3/4 of those with >= 8 usable items",
    "kill_criterion": "in either test, a majority of eligible models show primacy (XY_plain >= 0.65 and YX_plain <= 0.35)",
-   "status": "proposed",
+   "status": "alive",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T08:07:23",
-   "updated": "2026-12-14T08:07:23"
+   "updated": "2026-12-14T08:22:00"
   }
  ],
  "hypothesis_runs": [
@@ -943,6 +943,16 @@
   [
    "H-053",
    "p2-kv-locus-test",
+   "evidence"
+  ],
+  [
+   "H-054",
+   "p2-dyn-conflict-models",
+   "evidence"
+  ],
+  [
+   "H-054",
+   "p2-dyn-conflict-test",
    "evidence"
   ]
  ],
@@ -1684,6 +1694,12 @@
    "proposed",
    "created",
    "2026-12-14T08:07:23"
+  ],
+  [
+   "H-054",
+   "alive",
+   "Not confirmed: test split 3/3; held-out models 2/4 (needed 3/4). Recency holds in 7/7 models; internal tracking fails in Pythia-1.4B (r 0.23) and SmolLM-360M (0.22). Kill not met.",
+   "2026-12-14T08:22:00"
   ]
  ]
 }

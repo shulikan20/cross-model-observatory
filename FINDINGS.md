@@ -3989,3 +3989,39 @@ wins (XY_plain median E ≤ 0.35 and YX_plain ≥ 0.65), and the final-layer int
   test split): ≥ 3/4 of models with ≥ 8 usable items must meet both parts.
 - **Outcome rule:** confirmed_heldout if both tests pass. **Kill:** in either test, a majority of eligible models show
   primacy (XY_plain ≥ 0.65 and YX_plain ≤ 0.35).
+
+## 2026-12-14 08:22 UTC — Result: H-054 (confirmatory). Test split 3/3; held-out models 2/4. Not confirmed: recency holds in 7/7 models, internal tracking fails in two
+
+- **Runs:** `runs/p2-dyn-conflict-test` and `runs/p2-dyn-conflict-models`; scored with `python3 -m experiments.p2_dyn_h054 <run>`.
+- **Test 1 (test split): 3/3.**
+
+  | model | XY plain | YX plain | r |
+  |---|---|---|---|
+  | OLMo-1B | 0.04 | 0.95 | 0.65 |
+  | Qwen-1.5B | 0.23 | 0.67 | 0.82 |
+  | SmolLM-1.7B | 0.07 | 0.84 | 0.78 |
+
+- **Test 2 (held-out models): 2/4 (needed 3/4).**
+
+  | model | XY plain | YX plain | r | passes |
+  |---|---|---|---|---|
+  | Qwen-3B | 0.22 | 0.75 | 0.76 | yes |
+  | Qwen-0.5B | 0.04 | 0.93 | 0.66 | yes |
+  | Pythia-1.4B | 0.29 | 0.66 | 0.23 | no |
+  | SmolLM-360M | 0.35 | 0.76 | 0.22 | no |
+
+  Pythia has only 17 usable items (maxmin 1). The kill is not met: no model shows primacy.
+- **Result:** H-054 is not confirmed.
+  - The recency part holds in every model tested (7/7, three families plus Pythia).
+  - The internal-tracking part fails in Pythia-1.4B and SmolLM-360M.
+  - **Diagnosis, open:** in those two the final-layer coordinate (μX − μY from train pairs) may be a poor readout, so
+    this is either insensitive measurement or a real decoupling. Not separable here.
+
+**Observation (post hoc, not pre-registered): hearsay discounting grows with size within each family.**
+- Distance from adopting a "Some say that …" rule (0 = adopted, 1 = ignored):
+  - Qwen: 0.5B 0.08, 1.5B 0.35 (val) / 0.35 (test), 3B 0.58.
+  - SmolLM: 360M 0.27, 1.7B 0.68 (val) / 0.69 (test).
+  - OLMo-1B 0.23, Pythia-1.4B 0.41.
+- Within each family the order follows size.
+- **Hypothesis H-055** (to be tested with new wordings and more sizes before any claim): larger models within a family
+  discount a rule attributed to hearsay more.
