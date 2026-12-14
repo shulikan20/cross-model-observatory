@@ -1,0 +1,8 @@
+name: m2-dissociation
+date: 2026-12-14
+mode: exploratory        # Block M, H-042; explore entities. FINDINGS 2026-12-14 M2 expectations
+seed: 0
+splits: [explore]
+fracs: [0.25, 0.5, 0.75, 0.9]
+alphas: [0.5, 1, 2, 4]
+models: [qwen1.5b, smollm1.7b, olmo1b]

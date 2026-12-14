@@ -2703,3 +2703,23 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **Several rules with large footprints carry with neither map.**
 - **Revised picture (Hypothesis):** late cross-model transfer works where the fitted map has seen the *type* of contrast (offsets for difference maps; large changes of operation for ordinary maps). Footprint size alone is a weak predictor.
 - **Not confirmed:** a general late "rule channel" between models. maxmin, sqswap and tens are followed well (own ≥ 0.97) and are not carried.
+
+## 2026-12-14 00:55 UTC — Expectations: M2, is language realisation separable from task content? (H-042; exploratory, explore entities)
+- **Run:** `experiments/m2_dissociation.py`, `configs/m2_dissociation.yaml`. Qwen-1.5B, SmolLM-1.7B, OLMo-1B (cloud); M1 contents in sentence form; f 0.25 / 0.5 / 0.75 / 0.9.
+- **Readouts:**
+  - S = logp(" Der") − logp(" The") after "Answer:" (output-language log-odds).
+  - Content: C_en = v1 vs v2 margin with the English answer frame forced; C_de = the same with the German frame and German values.
+- **Style intervention:**
+  - u = the mean last-position state difference between "Antworte auf Deutsch." and "Answer in English." over 40 unrelated generic questions.
+  - α·u (α 0.5, 1, 2, 4) added from "\nQuestion" onward. Control: random direction with |u|'s norm.
+  - Reference: the same prompt with the German instruction (ΔS_instr = S_instr − S_base).
+- **Content intervention:** question-frame states of the v2 prompt replaced by the v1 twin's (as M1). Read both C_en and S.
+- **Smoke note (Qwen-0.5B, 3 contents; not part of the analysis):** the instruction shifts S by ~4 nats but leaves English preferred.
+- **Readings (medians over contents):**
+  - **D1 (style without content):** at some (f, α): ΔS ≥ 3 nats and ≥ ΔS_instr; content retention C_en(steered) / C_en(base) ≥ 0.8; random at the same (f, α) moves S ≤ 1 nat.
+  - **D2 (content without style):** at some f: content switch E = (C_en,patched − C_en,v2) / (C_en,v1 − C_en,v2) ≥ 0.6, with |S_patched − S_v2| ≤ 1 nat.
+  - **H-042:** supported if D1 and D2 hold in ≥ 2 of 3 models.
+    - "Entangled": S moves ≥ 3 only where retention < 0.8.
+    - "One-way": one of D1 / D2 holds.
+  - Also reported: German-frame content (C_de) under steering, i.e. whether content survives into the language the model is pushed toward.
+- **Caveat written now:** output language is one dimension of "realisation". Register and length are untested here.
