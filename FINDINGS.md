@@ -3049,3 +3049,25 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
 - **Observation:** every target LM, random ones included, decodes the 4 layout types from its own sentence states perfectly (1.00). The sentences differ in their relation words, so that probe says nothing about the LMs. The cross-modal 2v2 and its floors are the informative part.
 - **Limit:** one split (explore), one layer (50%). Objective, architecture and data differ together, but the main contrast came out null, so there is nothing to attribute.
 - **For Block M:** within this test, organisation of relation kinds is not tied to the generation objective.
+
+## 2026-12-14 03:19 UTC — M1b post hoc: German donors align when the city name is the same word in both languages (Observation, exploratory)
+- **Why:** H-045's misaligned donors confound language, word identity and word order. The city values give a natural split with no new run.
+  - Some cities have the same name in German and English (Paris, London, Berlin, Madrid); others differ (Rom, Tokio, Kairo, Wien).
+  - Paraphrase city facts keep the value's token unchanged ("Paris is where …") but put it first. Colour and material paraphrases also capitalise it ("Brown").
+- **Data:** the existing norm-matched runs, f 0.5, α 4, medians over donor rows.
+
+| | Qwen E / cos | SmolLM E / cos | OLMo E / cos |
+|---|---|---|---|
+| German donor, city, same name (explore; confirm) | 0.48 / 0.88; 0.39 / 0.89 | 0.55 / 0.75; 0.50 / 0.79 | 0.50 / 0.76; 0.50 / 0.81 |
+| German donor, city, both names differ | 0.17 / 0.14; 0.31 / 0.63 | 0.19 / 0.47; 0.23 / 0.34 | 0.19 / 0.40; 0.16 / 0.32 |
+| German donor, colour/material (words differ) | 0.27 / 0.44; 0.27 / 0.42 | 0.20 / 0.27; 0.20 / 0.28 | 0.18 / 0.21; 0.24 / 0.22 |
+| sentence donor, city | 0.48 / 0.78; 0.50 / 0.78 | 0.58 / 0.73; 0.54 / 0.70 | 0.52 / 0.65; 0.49 / 0.63 |
+| paraphrase donor, city (same token, value first) | 0.12 / 0.31; 0.12 / 0.58 | 0.08 / 0.13; 0.11 / 0.52 | 0.28 / 0.48; 0.27 / 0.47 |
+
+- **Observation:**
+  - A German sentence storing "lives in Berlin" steers like an English sentence (E ≈ 0.5, cos 0.75–0.89). One storing "wohnt in Rom" does not (E 0.16–0.31).
+  - An English paraphrase with the same token but the value first does not steer either (0.08–0.28).
+  - So before retrieval, the stored difference depends on **which token carries the value and where it sits**, not on the language of the surrounding frame.
+- **Small n:** the same-name cells are 10 donor rows each (2 contents × 5 recipient forms). The pattern repeats in 6 of 6 model × split cells.
+- **Reading (Hypothesis):** the stored fact is coded largely token-locally, at the value token and the positions it influences. Equivalence across languages and word orders is produced at retrieval (M1), not at storage.
+- Supersedes the "language-specific" wording of H-045. The registry note already says the reading was narrowed.
