@@ -70,7 +70,7 @@ def fit_map(XA, XB, lam, perm=None):
 
 
 def build_pairs(cfg, tok):
-    items = [i for i in all_items(cfg["seed"], cfg.get("contrast_items", False), cfg.get("footprint_items", False), cfg.get("edit_items", False), cfg.get("para_items", False))
+    items = [i for i in all_items(cfg["seed"], cfg.get("contrast_items", False), cfg.get("footprint_items", False), cfg.get("edit_items", False), cfg.get("para_items", False), cfg.get("neg_items", False))
              if i["split"] in cfg["splits"] and f"{i['family']}/{i['rule']}" in cfg["rules"]]
     pairs, k = [], defaultdict(int)
     for c, f in pair_items(items):

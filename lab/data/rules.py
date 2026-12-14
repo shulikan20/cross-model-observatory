@@ -198,15 +198,26 @@ PARA_SPECS = (  # added 2026-12-14 for A-para (D-036 item 5): other wordings of 
     ("op_noun", "♥", 26, lambda a, b: a + b, lambda a, b: a * b, "the sum of a and b", "the product of a and b"))
 
 
+NEG_SPECS = (  # added 2026-12-14 for A-neg: max/min worded through the OPPOSITE concept word; opt-in
+    ("mm_not", "♤", 27, lambda a, b: max(a, b), lambda a, b: min(a, b), "whichever of a and b is not smaller", "whichever of a and b is not larger"),
+    ("mm_notmin", "♡", 28, lambda a, b: max(a, b), lambda a, b: min(a, b), "whichever of a and b is not the minimum", "whichever of a and b is not the maximum"))
+
+
+def operator_neg_items(seed=0):
+    """A-neg variants (2026-12-14), opt-in via all_items(neg=True)."""
+    return _contrast(NEG_SPECS, seed)
+
+
 def operator_para_items(seed=0):
     """A-para paraphrases (2026-12-14), opt-in via all_items(para=True)."""
     return _contrast(PARA_SPECS, seed)
 
 
-def all_items(seed=0, contrast=False, footprint=False, edit=False, para=False):
+def all_items(seed=0, contrast=False, footprint=False, edit=False, para=False, neg=False):
     return (classify_items(seed) + law_items(seed) + operator_items(seed)
             + classify_items(seed, LABELS_1TOK, "classify1") + operator_sibling_items(seed)
             + (operator_contrast_items(seed) if contrast else [])
             + (operator_footprint_items(seed) if footprint else [])
             + (operator_edit_items(seed) if edit else [])
-            + (operator_para_items(seed) if para else []))
+            + (operator_para_items(seed) if para else [])
+            + (operator_neg_items(seed) if neg else []))

@@ -4469,3 +4469,28 @@ Run: `runs/p2-dyn-select/`; scores in `score.txt`.
   - restoration works through MLP outputs (a computation-stage error);
   - no attention patch restores T (capture fixed before the question, e.g. at the symbol token).
 - **Lean:** S1 about 50%. K-locus found the read-in window at 50–75%, but that was for a single rule.
+
+## 2026-12-14 10:16 UTC — Expectations: A-neg, does the code follow the concept word or the computation? (exploratory)
+
+- **Why:** A-para showed that synonyms share a code. That fits both "concept of the operation" and "computation". This
+  test separates them.
+- **New rules** (`lab/data/rules.py` NEG_SPECS, opt-in) compute max / min through the *opposite* concept word:
+  - mm_not: "whichever of a and b is not smaller" (max) / "… is not larger" (min);
+  - mm_notmin: "… is not the minimum" (max) / "… is not the maximum" (min).
+- **Design:** `configs/p2_code_neg.yaml`, with the A-swap machinery as in A-para. Codes are clean − flipped, so for
+  both new rules clean = max.
+- **Scorer:** `experiments/p2_code_neg_score.py`.
+
+**Expectations:**
+- **N0 (models follow the negated wording):** ≥ 50% of a negated rule's val pairs pass the gap filter. A model with
+  no eligible negated rule is out (the test is not possible there), and how often each model follows these rules is
+  reported.
+- **N1 (computation):** the negated codes on the positive max/min targets give median E ≥ 0.5 × own, and code cosine
+  with the positive codes > +0.3.
+- **N2 (concept word):** median ratio ≤ 0, or cosine < 0. The code tracks the content word ("smaller") and points the
+  min way.
+- Anything else counts as intermediate.
+- **Lean:** in models that follow the negation, N1 at about 60%. Following a negated rule requires computing through
+  it, and the late code is read out at the question, after the read-in.
+- **Caveat:** only items the model follows are used. That selects for the cases where it computes correctly, which
+  favours N1. The fraction followed is the check on this.

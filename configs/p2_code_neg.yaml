@@ -1,0 +1,16 @@
+name: p2-code-neg
+date: 2026-12-14
+mode: exploratory        # A-neg: FINDINGS 2026-12-14 expectations
+seed: 0
+contrast_items: true
+footprint_items: true
+para_items: true
+neg_items: true
+sources: [maxmin, mm_fn, mm_big, mm_not, mm_notmin, opswap]
+targets: [maxmin, mm_fn, mm_big, mm_not, mm_notmin]
+max_pairs_per_rule: 16
+max_train_pairs_per_rule: 30
+fracs: [0.75]
+alphas: [1]
+min_gap: 1.0
+models: [qwen1.5b, smollm1.7b, olmo1b]

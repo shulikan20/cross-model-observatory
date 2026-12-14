@@ -1,0 +1,22 @@
+olmo1b      maxmin   n=16 own +0.86 same-comp +0.66 other-comp -0.06 rand +0.05
+olmo1b      mm_fn    n=14 own +0.82 same-comp +0.85 other-comp -0.07 rand -0.08
+olmo1b      mm_big   n=16 own +0.97 same-comp +1.20 other-comp +0.05 rand +0.04
+olmo1b      opswap   n=16 own +0.90 same-comp +0.88 other-comp +0.23 rand +0.16
+olmo1b      op_word  n=16 own +0.88 same-comp +0.93 other-comp +0.23 rand +0.03
+olmo1b      op_noun  n=16 own +0.89 same-comp +0.89 other-comp +0.24 rand +0.11
+olmo1b      same/own median 1.01, same-other +0.71 over 6 targets; cos same 0.67 other 0.02
+qwen1.5b    maxmin   n=16 own +0.99 same-comp +0.88 other-comp +0.21 rand +0.02
+qwen1.5b    mm_fn    n=16 own +0.99 same-comp +1.01 other-comp +0.26 rand +0.00
+qwen1.5b    mm_big   n=16 own +0.98 same-comp +0.91 other-comp +0.21 rand +0.04
+qwen1.5b    opswap   n=16 own +0.95 same-comp +0.90 other-comp +0.11 rand +0.06
+qwen1.5b    op_word  n=16 own +0.90 same-comp +0.89 other-comp +0.11 rand +0.05
+qwen1.5b    op_noun  n=16 own +0.92 same-comp +0.93 other-comp +0.05 rand +0.03
+qwen1.5b    same/own median 0.97, same-other +0.77 over 6 targets; cos same 0.76 other 0.01
+smollm1.7b  maxmin   n=16 own +0.85 same-comp +0.76 other-comp +0.01 rand -0.01
+smollm1.7b  mm_fn    n=16 own +0.89 same-comp +0.84 other-comp +0.03 rand +0.11
+smollm1.7b  mm_big   n=12 own +0.63 same-comp +0.65 other-comp +0.02 rand -0.02
+smollm1.7b  opswap   n=16 own +0.84 same-comp +0.79 other-comp +0.12 rand +0.08
+smollm1.7b  op_word  n=16 own +0.85 same-comp +0.78 other-comp +0.16 rand +0.04
+smollm1.7b  op_noun  n=16 own +0.79 same-comp +0.83 other-comp +0.25 rand +0.06
+smollm1.7b  same/own median 0.94, same-other +0.65 over 6 targets; cos same 0.65 other 0.07
+P1 computation/semantic pattern in 3/3 models; P2 surface-wording pattern in 0/3
