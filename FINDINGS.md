@@ -4579,3 +4579,40 @@ Run: `runs/p2-code-neg/`; scores in `score.txt`.
   eligible models. With fewer than 3 eligible, the result is reported as inconclusive.
 - **Kill:** N2 (ratio ≤ 0 or cosine < 0) in ≥ 2/3 of eligible models.
 - Scorer: `experiments/p2_code_neg_score.py RUN`.
+
+## 2026-12-14 10:39 UTC — Expectations: SM-1, observer / interpreter / self-monitor inside one model (exploratory; D-036 item 2)
+
+- **Why:** H-043 found the doer's own confidence beat any outside reader on arithmetic errors. Capture (Dyn-2) gives a
+  task where the model is often *confidently* wrong. If an internal error signal exists beyond confidence, it should
+  show here.
+- **Three functions, kept apart:**
+  - **observer:** a cross-validated linear probe on the model's own question state predicts correctness beyond its
+    confidence;
+  - **interpreter:** the model's own report ("Is this answer correct according to the rule for ※? Answer: Yes/No")
+    tracks correctness;
+  - **self-monitor:** asked to "check the rule for ※ again", it fixes wrong answers more than it breaks right ones.
+- **Design** (`experiments/p2_selfmon.py`, `configs/p2_selfmon.yaml`):
+  - 240 items per model.
+  - Context: T rule + S rule + an optional neutral sentence between rule and question; random new symbols and (x, y);
+    both rule pairs (S/T = maxmin/opswap and opswap/maxmin).
+  - Greedy answers.
+  - Models: Qwen-1.5B, SmolLM-1.7B, OLMo-1B. Scorer `experiments/p2_selfmon_score.py`.
+
+**Expectations:**
+- **E0 (applicable):** accuracy 0.2–0.8. Otherwise signals are not scored.
+- **O:** the gain in CV AUROC of [state + confidence] over confidence alone is ≥ 0.05 at some depth in {0.5, 0.75,
+  last}.
+- **I:** report AUROC ≥ 0.65.
+- **M:** fix rate on wrong items − break rate on right items ≥ 0.15.
+- **Patterns of interest:**
+  - observer-only (O, not I, not M): information present but not reported or used;
+  - interpreter (I);
+  - self-monitor (M);
+  - none.
+- **Leans:** O at about 55% (capture is item-dependent, and the state can carry which symbol is queried); I at about
+  35%; M at about 30%.
+- **Caveats:**
+  - Correctness varies with condition (neutral sentence, rule pair), so a probe can learn the condition from text. That
+    is still information about the model's own likely error, but it is not "self-knowledge". A within-condition check
+    (gap sentence present / absent separately) is part of the scoring if O is met.
+  - One look per model on these items; nothing is tuned.
