@@ -43,8 +43,11 @@ def problems(seed, n):
     return out
 
 
+SHOTS = "Q: What is 12 times 13?\nA: 156\nQ: What is 47 times 21?\nA: 987\n"  # 2026-12-14 fix: answer format (FINDINGS)
+
+
 def q_text(a, b):
-    return f"Q: What is {a} times {b}?\nA:"
+    return SHOTS + f"Q: What is {a} times {b}?\nA:"
 
 
 @torch.no_grad()
@@ -75,6 +78,7 @@ def doer_pass(model, tok, probs, layers, max_new=8):
         s0 = torch.log_softmax(out.scores[0][0].float(), -1)
         top2 = torch.topk(s0, 2).values
         rows.append(dict(a=a, b=b, text=text, ans=ans, correct=ans == a * b, conf_mean=float(np.mean(lps[:k])),
+                         format_ok=bool(re.match(r"\s*\d+\s*(\n|$)", text)),
                          conf_first=float(top2[0] - top2[1])))
     return rows, {l: np.stack(v).astype(np.float64) for l, v in feats.items()}
 

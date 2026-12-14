@@ -2812,3 +2812,16 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - Inside these small Transformers, which language the answer comes out in and what the answer is can be changed independently, over a range of strengths.
   - At high doses the language push starts to cost the answer more than a random push of the same size does, so the separation is real but not perfect.
   - Only output language was tested, not register or length.
+
+## 2026-12-14 02:22 UTC — M3 v1: invalid measurement, diagnosed (not a result)
+`runs/m3-narrator` (Mac).
+- **Raw numbers:** doer accuracy 0.305. AUROC: self 0.77; narrator reading the question 0.76–0.78; doer state 0.75–0.79; **narrator reading the answer text 0.95–0.98**; shuffle 0.50.
+- **Diagnosis: the measured "correctness" was mostly answer *format*.**
+  - The doer often restates the question ("80 times 72 is…") and the 8-token budget ends before the number. The parser then reads the first operand as the answer.
+  - The text-reading narrator detects the restatement trivially. The state probe and the doer's confidence partly predict the *format decision*.
+- **Cause:** I did not check greedy continuations before running. Phase 1 lesson ("check greedy continuations before trusting a stimulus set") not followed.
+- **Fix of the cause** (a definition change after seeing results, flagged; M3 stays exploratory):
+  - a 2-shot prefix ("Q: What is 12 times 13?\nA: 156", "47 times 21 → 987") so the doer answers with the number;
+  - a `format_ok` field per item.
+  - v2 (`runs/m3-narrator-v2`) is analysed only if ≥ 90% of answers are well-formed. Readings Q0–Q3 unchanged.
+  - Additional analysis for v2: the same AUROCs restricted to well-formed answers.

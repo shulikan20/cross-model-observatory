@@ -289,3 +289,8 @@ jobs:
     deps: [m3-narrator-smoke]
     done: runs/m3-narrator/result.json
     cmd: python3 -m experiments.m3_narrator
+  - id: m3-narrator-v2-smoke
+    where: mac   # Block M, M3 v2 smoke: check answer format first (FINDINGS 2026-12-14 M3 v1 diagnosis)
+    deps: [m3-narrator]
+    done: runs/m3-narrator-v2-smoke/result.json
+    cmd: python3 -m experiments.m3_narrator --smoke
