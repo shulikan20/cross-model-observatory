@@ -322,7 +322,7 @@
    "family": "G",
    "findings_ref": "FINDINGS 2026-12-13 05:58",
    "created": "2026-12-13T05:58:19",
-   "updated": "2026-12-13T06:04:23"
+   "updated": "2026-12-14T19:26:49"
   },
   {
    "id": "H-028",
@@ -334,7 +334,7 @@
    "family": "G",
    "findings_ref": "FINDINGS 2026-12-13 06:33",
    "created": "2026-12-13T06:33:33",
-   "updated": "2026-12-13T06:35:20"
+   "updated": "2026-12-14T19:26:49"
   },
   {
    "id": "H-029",
@@ -670,7 +670,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T08:35:28",
-   "updated": "2026-12-14T09:04:22"
+   "updated": "2026-12-14T19:26:49"
   },
   {
    "id": "H-057",
@@ -919,8 +919,18 @@
    "evidence"
   ],
   [
+   "H-027",
+   "runs/p2-geo-calib",
+   "evidence"
+  ],
+  [
    "H-028",
    "p2-flags",
+   "evidence"
+  ],
+  [
+   "H-028",
+   "runs/p2-geo-calib",
    "evidence"
   ],
   [
@@ -1131,6 +1141,11 @@
   [
    "H-056",
    "p2-tin-convention",
+   "evidence"
+  ],
+  [
+   "H-056",
+   "runs/p2-geo-calib",
    "evidence"
   ],
   [
@@ -2128,6 +2143,24 @@
    "alive",
    "SC-2: ordered 5/8 eligible cells under the written criterion (62%; Qwen 4/5, OLMo 1/1, SmolLM-1.7B 0/2) -> not supported as stated; scorer's lenient reading 6/8 (75%) flagged as a pre-reg/scorer discrepancy. Kill not met (1/8). SmolLM opswap: attention b5 carries the result (D 0.81), MLP b5 the rule-only change: roles swapped.",
    "2026-12-14T18:47:30"
+  ],
+  [
+   "H-027",
+   "confirmed_heldout",
+   "GC-1 audit (permutation null-calibration, Gr\u00f6ger et al.): survives on RSA, partial, CKA, mKNN k=5 and non-bijective I2C, Holm 10/10 on test and explore; cross-modal = 0.41-0.57 of same-modality ceiling. Audit, not a new confirmation.",
+   "2026-12-14T19:26:49"
+  ],
+  [
+   "H-028",
+   "confirmed_heldout",
+   "GC-1 audit: survives calibration (flags image-only s_cal 0.08 vs objects 0.38; CLIP partial s_cal 0.17-0.20 > image-only 0.06 in 5/5 LMs). Domain confound (G5) still applies.",
+   "2026-12-14T19:26:49"
+  ],
+  [
+   "H-056",
+   "refuted",
+   "GC-1 audit: refutation stands after calibration (natural - convention = -0.12 RSA s_cal); local measures (mKNN, I2C) show no group difference, consistent with G5b spread reading.",
+   "2026-12-14T19:26:49"
   ]
  ]
 }

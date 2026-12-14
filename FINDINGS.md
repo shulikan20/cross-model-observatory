@@ -5520,3 +5520,70 @@ Values below are the drop in R under mean-ablation; noise-excess is within 0.15 
 - **E6:** cross-modal fraction of ceiling for objects lies in 0.2–0.6 (lean 60%). A value near 1 would mean the vision–LM agreement is as strong as agreement between LMs.
 
 Script: `experiments/p2_geo_calib.py` (to be written after this entry); helpers in `lab/calib.py` with unit tests.
+
+## 2026-12-14 19:26 UTC — Result: GC-1, the vision–language geometry claims survive permutation calibration (investigative audit)
+
+**Runs:** `runs/p2-geo-calib/`. G1 (CIFAR) ran on the Mac, flags and Tiny-ImageNet on the cloud. K = 1000 permutations, α = 0.05.
+**Scorer:** `experiments/p2_geo_calib_score.py` → `score.json`.
+**Status:** this is an audit on test states that had already been looked at once. It does not upgrade any claim.
+
+**Survival rules:**
+
+| claim | rule | test | explore | verdict |
+|---|---|---|---|---|
+| **H-027** (objects) | (a) calibrated RSA, Holm | 10/10 | 10/10 | **survives** |
+| | (b) calibrated partial vs vit-rand, Holm | 10/10 | 10/10 | |
+| | (c) cross-modal s_cal > random-LM s_cal | 10/10 (random LM s_cal = 0 everywhere) | 10/10 | |
+| | global (CKA), Holm | 10/10 | 10/10 | survives globally |
+| | local (mKNN k = 5), Holm | 10/10 | 10/10 | survives locally |
+| **H-028** (flags) | (i) image-only calibrated RSA ≤ half of objects | flags 0.078 vs objects 0.376 | 0.036 vs 0.448 | **survives** |
+| | (ii) CLIP calibrated partial > image-only mean (0.061), in ≥ 4/5 LMs | 5/5 (0.17–0.20) | 5/5 | |
+| **H-056 / G5b** (Tiny-ImageNet) | refutation stands unless natural − convention ≥ +0.10 | −0.12 (RSA s_cal) | (no split) | **refutation stands** |
+
+**Calibrated sizes, test, mean over the 10 image-only cells:**
+
+| metric | raw | calibrated (s_cal) | null threshold τ |
+|---|---|---|---|
+| RSA | 0.41 | 0.38 | ≈ 0.06 |
+| partial RSA | 0.34 | 0.30 | |
+| linear CKA | 0.78 | **0.43** | **≈ 0.61–0.63** |
+| mKNN k = 5 | 0.41 | 0.28 | ≈ 0.17 |
+| I2C (non-bijective) | 0.35 | 0.22 | ≈ 0.16; Holm 10/10 (E4 met) |
+
+**Observation.** Raw linear CKA is the inflated metric here. With 40 prototypes, permuted pairings already give CKA ≈ 0.6, so a raw 0.78 is mostly chance level. Calibrated, it is still significant in every cell. Rank-based RSA, our original metric, loses only about 0.04.
+
+**Expectations:**
+- **E1 met.**
+- **E2 not met** (0/10 on both splits). As a fraction of the same-modality ceiling, CKA (0.47–0.58) is *higher* than mKNN k = 5 (0.37–0.52), the opposite of Gröger et al.'s pattern. Possible causes:
+  - n = 40 items (they use far larger sets);
+  - prototypes rather than instances;
+  - our ceilings are computed with the same metric, so the scale confound may already be divided out.
+  This is not a contradiction of their result at their scale.
+- **E3, met for RSA and CKA, not for mKNN:**
+  - test: RSA 10/10, CKA 10/10, mKNN 6/10;
+  - explore: RSA 7/10, CKA 10/10, mKNN 4/10.
+  - Local agreement peaks earlier in the LM, e.g. layer 3–8 of 16–28, and is higher there than at depth 0.5. This matches G1's best-layer observation (relative depth 0.17–0.43).
+- **E5 met** (both parts of H-028).
+- **E6 met on test:** cross-modal RSA is 0.41–0.57 of the geometric-mean same-modality ceiling. On explore it is 0.48–0.62, so one cell exceeds 0.6. The ceilings: LM↔LM RSA s_cal 0.79; dinov2s↔vit-sup 0.80.
+
+**Other observations:**
+- **Flags, local neighbourhoods.** For flags, image-only calibrated mKNN is almost nil at k = 1 (0.01) and small at k = 10 (0.05), though still Holm-significant. Flag–name agreement is diffuse: there are no shared nearest neighbours.
+- **k-sweep for objects is unstable with n = 40.** On test, calibrated mKNN falls with k (k = 1: 0.41 → k = 10: 0.24). On explore it rises (0.23 → 0.32). No k-dependence claim is made.
+- **Tiny-ImageNet groups:**
+
+  | measure | convention > natural? |
+  |---|---|
+  | RSA, partial, CKA (global) | yes, by 0.12–0.19 |
+  | mKNN k = 5 (local) | no difference (−0.01) |
+  | I2C | no difference (−0.04) |
+
+  Local measures show no group difference. That fits the G5b reading: group differences in global measures come from coarse superordinate spread (garment vs vehicle vs building), not from the classes' nature or convention. This is exploratory: the comparison was chosen after G5b.
+
+**Reading:**
+- **Result (audit):** the vision–language claims we hold, H-027 and H-028, are not artefacts of uncalibrated metrics, chance pairing or best-layer selection at our sample sizes. They hold under global, local and non-bijective measures, with Holm correction.
+- **What the audit does not address:**
+  - **Koepke et al.'s other concern, small curated concept sets.** The concept sets are unchanged (CIFAR's 40 test classes, 114 flags).
+  - **Model scale.** Our models span only 0.5–3B LMs and small ViTs, so Gröger et al.'s scale confound is not tested across sizes.
+  - **Independent replication.** None.
+- The cross-modal agreement is about half the agreement between two LMs, or between two vision models, on the same items.
+- **H-033** (relation kinds; a 2v2 map-decoding measure) still needs its own relation-label permutation audit.
