@@ -412,10 +412,10 @@ items:
 - step: A Shared structure that works
   title: 'A-gen: does the late rule code still work when the rule is written differently or in plain words?'
   why: Is the rule-identity code abstract, or bound to the notation it came from?
-  state: running
+  state: done
   machine: mac
-  pct: 60
-  note: 'Explore: yes, in all 3 models the code taken from invented-operator prompts also flips plain questions ("Which number is smaller?"); held-out test H-046 queued'
+  pct: 100
+  note: 'H-046 confirmed on held-out items; across families too, when the map has seen the rule (A-gen-xf)'
 - step: M Meaning-first
   title: 'M4: does passing internal states beat words for graded content (how biased is a coin)? (H-044)'
   why: The one case where a non-linguistic channel could plausibly win

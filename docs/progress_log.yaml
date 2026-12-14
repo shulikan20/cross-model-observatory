@@ -212,3 +212,9 @@
     the model answer the larger number; the add/multiply code turns "7 times 3" into 10. Another rule''s code
     or a random push of the same size does much less. Held-out test (H-046) queued. Block M: M4 (passing
     states vs words for graded content) v1 was too insensitive to decide; a better readout is being checked.'
+- at: '2026-12-14T04:30:00Z'
+  text: 'Confirmed on held-out items (H-046): the internal "which rule" code a model forms for a made-up symbol
+    also switches the same operation asked in plain words. Mapped from another model family, it still works
+    when the map has seen that kind of rule. What crosses is rule identity, executed by the receiver itself.
+    M4 (states vs words for graded content) is parked: the models cannot use graded information even from
+    the original record.'

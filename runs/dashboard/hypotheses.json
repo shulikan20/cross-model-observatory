@@ -518,14 +518,14 @@
  {
   "id": "H-044",
   "plain": "Passing internal states between models beats passing words only for graded information (degrees, uncertainty), not for plain facts.",
-  "evidence": "Untested: the first coin-flip test was too insensitive (diagnosed); a better readout is being checked.",
+  "evidence": "Untestable so far: even reading the original coin-flip record, these models say little about how biased the coin is, only which side is ahead, so no channel can show an advantage. Parked.",
   "statement": "Latent communication beats verbal reports only for graded content, not for discrete facts.",
   "mode": "exploratory",
   "status": "proposed",
   "prediction": "prediction set before the M4 run",
   "kill": "no content type where latent > verbal",
   "family": "",
-  "updated": "2026-12-14T03:42:02"
+  "updated": "2026-12-14T03:53:06"
  },
  {
   "id": "H-045",
@@ -542,13 +542,13 @@
  {
   "id": "H-046",
   "plain": "Inside a model, the internal code for \"which rule applies\" (taken from prompts with a made-up symbol) also switches the same operation when it is asked in plain words, like \"Which number is smaller?\".",
-  "evidence": "Seen in all 3 model families on exploratory items (best layer and strength chosen per cell); held-out test with fixed settings queued.",
+  "evidence": "Confirmed on held-out number pairs with fixed settings (all 3 rules in SmolLM and OLMo; in Qwen only larger/smaller is specific). Another family's code, mapped across, works too when the map has seen the rule.",
   "statement": "Within a model, the late (f 0.75) rule-identity code from invented-operator twins switches the same contrast stated in plain language",
   "mode": "confirmatory",
-  "status": "running",
+  "status": "confirmed_heldout",
   "prediction": "Held-out (a,b), f 0.75 alpha 2 fixed: nl code E >= 0.3 and >= max(other, rand)+0.2 for >= 2 of maxmin/opswap/pk5 in >= 2 of 3 models",
   "kill": "Criterion not met",
   "family": "",
-  "updated": "2026-12-14T03:33:39"
+  "updated": "2026-12-14T04:21:34"
  }
 ]

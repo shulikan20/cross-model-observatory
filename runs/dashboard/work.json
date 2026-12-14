@@ -586,10 +586,10 @@
   "step": "A Shared structure that works",
   "title": "A-gen: does the late rule code still work when the rule is written differently or in plain words?",
   "why": "Is the rule-identity code abstract, or bound to the notation it came from?",
-  "state": "running",
+  "state": "done",
   "machine": "mac",
-  "pct": 60,
-  "note": "Explore: yes, in all 3 models the code taken from invented-operator prompts also flips plain questions (\"Which number is smaller?\"); held-out test H-046 queued",
+  "pct": 100,
+  "note": "H-046 confirmed on held-out items; across families too, when the map has seen the rule (A-gen-xf)",
   "updated": "2026-12-14T01:40:00Z",
   "eta_finish": "Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel"
  },
@@ -597,10 +597,10 @@
   "step": "M Meaning-first",
   "title": "M4: does passing internal states beat words for graded content (how biased is a coin)? (H-044)",
   "why": "The one case where a non-linguistic channel could plausibly win",
-  "state": "running",
+  "state": "parked",
   "machine": "cloud",
-  "pct": 30,
-  "note": "v1 inconclusive (readout too insensitive; A's summary nearly constant); v2 readout pre-check running",
+  "pct": 100,
+  "note": "Untestable here: the receivers cannot use graded information even from the original record (only which side is ahead)",
   "updated": "2026-12-14T01:40:00Z",
   "eta_finish": "Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel"
  }
