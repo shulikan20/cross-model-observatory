@@ -3217,3 +3217,13 @@ sqswap is mostly unfollowed outside its format (n < 5).
 - **Brief's categories:**
   - This is rule transfer that generalises beyond the source format, across families.
   - It is still not computational transfer: the operations (larger, times, minus 5) are ones B already has.
+
+## 2026-12-14 04:22 UTC — Expectations: A-gen2, is the numeric larger/smaller code a general comparison selector? (exploratory)
+- **Why:** H-046 showed that the maxmin code from "a ¶ b means the larger/smaller of a and b" flips "Which number is smaller?". Does it also flip comparisons of *things*?
+- **Targets:** 18 everyday pairs × 2 mention orders.
+  - Example: "Which is smaller, the mouse or the elephant? The answer is the" (flipped) vs "Which is bigger, …" (clean).
+  - Dimensions: bigger/smaller (6 pairs), heavier/lighter (4), faster/slower (3), taller/shorter (3), longer/shorter for durations (2).
+  - The code pushes toward the "more" answer.
+- **Run:** `experiments/p2_code_generalise.py` (new kind "obj"), `configs/p2_code_obj.yaml`. Qwen-1.5B, SmolLM-1.7B, OLMo-1B, each with its own codes. f 0.5 / 0.75, α 1 / 2. Controls: opswap/pk5 codes norm-matched, random.
+- **Reading D1** (fixed in advance, f 0.75, α 2, as H-046): code E ≥ 0.3 and ≥ max(other, rand) + 0.2, ≥ 10 followed items, in ≥ 2 of 3 models.
+- **Expectation:** uncertain, about 50/50. If met, the code is a "more vs less" selector beyond numbers. If not, it is a numeric operation code.

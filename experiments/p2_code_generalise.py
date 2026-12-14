@@ -40,12 +40,40 @@ NL = {"maxmin": ("Which number is larger, {a} or {b}? The answer is", "Which num
       "opswap": ("{a} plus {b} equals", "{a} times {b} equals"),
       "pk5": ("{a} plus {b} plus 5 equals", "{a} plus {b} minus 5 equals"),
       "sqswap": ("{a} squared plus {b} equals", "{a} plus {b} squared equals")}
+# 2026-12-14 (A-gen2): everyday comparisons for the maxmin code; (low item, high item, "more" word, "less" word)
+OBJ = [("mouse", "elephant", "bigger", "smaller"), ("ant", "horse", "bigger", "smaller"), ("cat", "whale", "bigger", "smaller"),
+       ("pebble", "mountain", "bigger", "smaller"), ("cup", "bathtub", "bigger", "smaller"), ("coin", "car", "bigger", "smaller"),
+       ("feather", "brick", "heavier", "lighter"), ("leaf", "piano", "heavier", "lighter"), ("pencil", "fridge", "heavier", "lighter"),
+       ("apple", "truck", "heavier", "lighter"), ("snail", "cheetah", "faster", "slower"), ("turtle", "rabbit", "faster", "slower"),
+       ("bicycle", "airplane", "faster", "slower"), ("child", "giraffe", "taller", "shorter"), ("bush", "tree", "taller", "shorter"),
+       ("chair", "skyscraper", "taller", "shorter"), ("minute", "year", "longer", "shorter"), ("day", "century", "longer", "shorter")]
 FN = {"maxmin": (max, min), "opswap": (lambda a, b: a + b, lambda a, b: a * b),
       "pk5": (lambda a, b: a + b + 5, lambda a, b: a + b - 5),
       "sqswap": (lambda a, b: a * a + b, lambda a, b: a + b * b)}
 
 
+def obj_targets(tok):
+    """maxmin only: clean = 'Which is <more>, the X or the Y?' (answer: the high item), flipped = <less>."""
+    out = []
+    for lo, hi, more, less in OBJ:
+        for x, y in ((lo, hi), (hi, lo)):
+            pc = f"Which is {more}, the {x} or the {y}? The answer is the"
+            pf = f"Which is {less}, the {x} or the {y}? The answer is the"
+            sp = answer_split(tok, hi, lo)
+            if sp is None:
+                continue
+            pre, ac, af = sp
+            ic, if_ = models.encode(tok, pc) + pre, models.encode(tok, pf) + pre
+            if len(ic) != len(if_):
+                continue
+            d0 = min(t for t in range(len(ic)) if ic[t] != if_[t])
+            out.append(dict(ic=ic, if_=if_, a_c=ac, a_f=af, nseg=len(ic) - d0, ab=(x, y)))
+    return out
+
+
 def targets(tok, rule, kind, pairs_ab):
+    if kind == "obj":
+        return obj_targets(tok) if rule == "maxmin" else []
     out = []
     fc, ff = FN[rule]
     for a, b in pairs_ab:
@@ -112,7 +140,7 @@ def main():
                 code[(f, r)] = np.mean(D, 0).astype(np.float64)  # [n_pos, d], aligned from the end
         T = {r: dict(**{"in": [dict(ic=p["ic"], if_=p["if_"], a_c=p["a_c"], a_f=p["a_f"], nseg=len(qpos(p)), ab=None)
                                 for p in vp if p["key"] == f"operator/{r}"]},
-                     new=targets(tok, r, "new", ab), nl=targets(tok, r, "nl", ab)) for r in rules}
+                     **{k: targets(tok, r, k, ab) for k in cfg.get("kinds", ["new", "nl"])}) for r in rules}
 
         def margin(ids, pr, layer=None, P=None, vecs=None):
             x = torch.tensor([ids], device=dev)
