@@ -1,4 +1,4 @@
-updated: '2026-12-14T01:40:00Z'
+updated: '2026-12-14T10:30:00Z'
 eta_finish: 'Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel'
 items:
 - step: 1 Phase-1 close-out
@@ -465,3 +465,52 @@ items:
   machine: cloud
   pct: 100
   note: 'Later statement wins in 7/7 models; internal readout agrees in 5/7 (H-054 not confirmed); hearsay discounted clearly only by SmolLM-1.7B (H-055 refuted)'
+- step: G Across modalities
+  title: 'G5/G5b: nature vs convention inside one photo set (Tiny-ImageNet; H-056)'
+  why: The flags result compared rendered flags with photos; this holds the image domain fixed
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'Reversed: convention classes agree most with LMs (H-056 refuted). Agreement tracks how coarse a class set is, not convention (G5b)'
+- step: R Functional differentiation (D-036)
+  title: 'Dyn-2/3: symbol capture by the adjacent rule; is the captured rule still statable? (H-058)'
+  why: Is selecting a rule separable from representing and computing it?
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'Questions about one symbol go to the adjacent rule (Qwen 96%). Qwen also restates the wrong rule; SmolLM restates right but computes wrong. H-058 dropped (observer test insensitive)'
+- step: R Strengthen (D-036)
+  title: 'A-para: one rule code across wordings of the same computation (H-057)'
+  why: Is the rule code surface wording (H-051) or something deeper, in all families?
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'Synonym wordings share the code (ratio 0.9-1.07); confirmed on held-out items and 4 new models (7 models, 4 families)'
+- step: R Strengthen (D-036)
+  title: 'A-neg: concept word vs computation ("whichever is not smaller")'
+  why: Separates "concept of the operation" from "what is computed"
+  state: running
+  machine: cloud
+  pct: 30
+  note: 'Running on Qwen-1.5B, SmolLM-1.7B, OLMo-1B'
+- step: R Functional differentiation (D-036)
+  title: 'Dyn-4: where does symbol capture happen? attention / MLP patching by band (H-059)'
+  why: Localises rule selection as a function
+  state: queued
+  machine: cloud
+  pct: 0
+  note: 'Smoke run found answer-prefix positions unpatched; fixed before the full run'
+- step: R Observer / interpreter / self-monitor (D-036)
+  title: 'Internal error signal beyond confidence; does the model report or use it?'
+  why: Reopens the narrator idea inside one model, with three functions kept apart
+  state: planned
+  machine: cloud
+  pct: 0
+  note: 'Needs a task where the model''s own confidence is a poor error signal; capture cases are a candidate'
+- step: R Internal communication (D-036)
+  title: 'Latent vs text vs structured channels, same content and budget, by content type'
+  why: Tests whether mapped states carry some kinds of information better than words
+  state: planned
+  machine: cloud
+  pct: 0
+  note: 'Budget-matched design: k positions of states vs k tokens of text'
