@@ -349,3 +349,8 @@ jobs:
     deps: [p2-selfmon]
     done: runs/p2-selfmon2/olmo1b.json
     cmd: python3 -m experiments.p2_selfmon2 && python3 experiments/p2_selfmon2_score.py > runs/p2-selfmon2/score.txt
+  - id: p2-dyn-distance
+    where: mac   # Dyn-5 / H-061 (FINDINGS 2026-12-14 pre-registration)
+    deps: []
+    done: runs/p2-dyn-distance/pythia1.4b.json
+    cmd: python3 -m experiments.p2_dyn_distance && python3 experiments/p2_dyn_distance_score.py > runs/p2-dyn-distance/score.txt

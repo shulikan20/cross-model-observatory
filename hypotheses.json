@@ -719,6 +719,18 @@
    "findings_ref": "",
    "created": "2026-12-14T10:34:44",
    "updated": "2026-12-14T11:31:41"
+  },
+  {
+   "id": "H-061",
+   "statement": "Symbol capture is an adjacency effect: a question about symbol T is captured by the rule stated right before it; it disappears when T's rule is adjacent and falls with inserted neutral sentences.",
+   "mode": "confirmatory",
+   "prediction": "in >= 75% of capture cells (eligible model x rule pair, test split, 7 models, 4 rule pairs incl. a held-out pair): capture with T adjacent <= baseline + 0.1 AND capture after 2 neutral sentences < adjacent capture - 0.15; capture cells in >= 3 models",
+   "kill_criterion": "capture persists with T adjacent in >= 50% of capture cells",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T12:13:03",
+   "updated": "2026-12-14T12:13:03"
   }
  ],
  "hypothesis_runs": [
@@ -1885,6 +1897,12 @@
    "confirmed_heldout",
    "Test split: N1 in 3/3 eligible (Qwen-1.5B 0.76/+0.45, Qwen-3B 0.66/+0.42, SmolLM-1.7B 0.80/+0.40); Qwen-0.5B and SmolLM-360M do not follow negated wordings",
    "2026-12-14T11:31:41"
+  ],
+  [
+   "H-061",
+   "proposed",
+   "created",
+   "2026-12-14T12:13:03"
   ]
  ]
 }

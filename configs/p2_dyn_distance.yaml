@@ -1,0 +1,8 @@
+name: p2-dyn-distance
+date: 2026-12-14
+mode: confirmatory       # H-061: FINDINGS 2026-12-14 Dyn-5 pre-registration
+seed: 0
+pairs: [[maxmin, opswap], [opswap, maxmin], [firstsecond, plusminus], [plusminus, firstsecond]]   # [S, T]
+n_items: 16
+eval_split: test
+models: [qwen0.5b, qwen1.5b, qwen3b, smollm360m, smollm1.7b, olmo1b, pythia1.4b]

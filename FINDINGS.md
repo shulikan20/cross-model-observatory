@@ -4831,3 +4831,27 @@ inverted.
   model's own process and still systematically wrong.
 - **Not shown:** any internal error signal beyond the inputs (SM-1), or any monitor that changes behaviour (re-check
   copies the first answer).
+
+## 2026-12-14 12:13 UTC — Pre-registration: Dyn-5 / H-061, symbol capture is an adjacency effect (confirmatory; held-out rules, items and models)
+
+- **H-061:** when a question about one symbol is captured by another rule, it is because that rule is the one adjacent
+  to the question. Capture disappears when the queried rule is adjacent instead, and falls as neutral sentences are
+  inserted between the other rule and the question.
+- **Design** (`experiments/p2_dyn_distance.py`, `configs/p2_dyn_distance.yaml`, test split):
+  - Contexts: T-only; S then T (T adjacent); T then S with 0, 1 or 2 neutral sentences before the question.
+  - Readout: forced-choice shares of the four answers.
+  - Rule pairs: maxmin/opswap in both directions, plus the held-out pair firstsecond/plusminus in both directions (not
+    used in any capture experiment).
+  - Models: Qwen-0.5B/1.5B/3B, SmolLM-360M/1.7B, OLMo-1B, Pythia-1.4B.
+- **Cells:**
+  - Eligible: the model follows T alone (median T share ≥ 0.6).
+  - Capture cell: eligible, and capture at TS_0 ≥ T-only baseline + 0.2.
+- **C1:** in ≥ 75% of capture cells, capture with T adjacent (ST_0) ≤ baseline + 0.1.
+- **C2:** in ≥ 75% of capture cells, capture at TS_2 < TS_0 − 0.15.
+- **Confirmed** if C1 and C2 hold and capture cells exist in ≥ 3 models.
+  - Fewer than 3 models → inconclusive.
+  - **Kill:** C1 fails in ≥ 50% of capture cells (capture persists with T adjacent: a dominant-rule effect, not
+    adjacency).
+- **Prior evidence:** Dyn-2 v2 showed one inserted sentence cut Qwen's capture from 0.96 to 0.31, but raised SmolLM's
+  in one direction (0.49 → 0.77). So C2 is genuinely uncertain. Lean: C1 70%, C2 50%.
+- Scorer: `experiments/p2_dyn_distance_score.py`. Runs on the Mac worker.
