@@ -3471,3 +3471,25 @@ removes most of the plain-language contrast, specifically."
 - **Outcome rule:** confirmed_heldout if both tests pass. **Kill:** nl band code median ≥ 0.85 in most eligible models in either test.
 - **Mode switch:** the scorer's H-049 lines were written after seeing the explore run (3/3 pass there). The held-out runs
   are the first look at their data.
+
+## 2026-12-14 05:37 UTC — Expectations: A-nec2, is the code direction special, or does any direction with the same share of the difference do? (investigative)
+
+A-nec found that the Zeta-notation code direction holds about 7% of the plain-language clean−flipped difference, yet
+swapping it removes most of the contrast. One explanation: *any* swap of that size inside the item's difference would
+do the same, so the effect is the amount removed, not the direction.
+
+- **Control:** a matched direction w = √s·d̂ + √(1−s)·r̂.
+  - d is the item's own clean−flipped difference at that layer and position, s is the code's share of it, and r̂ is a
+    random unit vector orthogonal to d and u.
+  - The swap along w removes the same share and moves the state by the same amount.
+  - It is generous to the control: w uses the item's own difference, which the code never sees.
+- **Conditions:** two matched draws; the code swap (repeats A-nec); and dfull, a one-dimensional swap along d itself as the upper reference.
+- **Items:** nl, band site, maxmin / opswap / pk5, the three main models, the explore pairs. Rules with n ≥ 5.
+- **Script:** `experiments/p2_code_necessity_matched.py`; scorer `experiments/p2_code_necessity_matched_score.py`.
+
+**Expectations:**
+- **S1 (direction is special):** mean matched E ≥ code E + 0.3 in ≥ 2 rules, in ≥ 2/3 models.
+- **S2 (only the share matters):** matched within 0.15 of code in ≥ 2 rules, in ≥ 2/3 models.
+- **Lean:** S1, at maybe 60%. A share of 7% removed in random-ish directions usually does little.
+- **If S2:** the A-nec plain-language result is mostly about how much of the difference is removed. The code then marks
+  a part of the difference, not a privileged direction. H-049's wording would need narrowing even if it is confirmed.
