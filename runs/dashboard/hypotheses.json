@@ -569,11 +569,11 @@
   "evidence": "",
   "statement": "A one-dimension-per-position rule-code direction at the query positions is necessary for an in-context invented rule: swapping only that component to its flipped-rule value over the late layer band removes most of the rule.",
   "mode": "exploratory",
-  "status": "alive",
+  "status": "supported",
   "prediction": "band code-direction interchange median E <= 0.6 on in-format items in >=2/3 models, >=2/4 rules; random >= 0.9; other-rule clearly higher",
   "kill": "band code E >= 0.85 (median) in >=2/3 models",
   "family": "",
-  "updated": "2026-12-14T06:00:24"
+  "updated": "2026-12-14T06:19:49"
  },
  {
   "id": "H-049",
@@ -585,6 +585,30 @@
   "prediction": "held-out (a,b): >=2/3 models pass (>=2 of maxmin/opswap/pk5 with n>=5); held-out models: >=2/3 of eligible models (>=2 eligible)",
   "kill": "nl band code median >= 0.85 in most eligible models in either test",
   "family": "",
-  "updated": "2026-12-14T06:09:18"
+  "updated": "2026-12-14T06:19:49"
+ },
+ {
+  "id": "H-050",
+  "plain": "",
+  "evidence": "",
+  "statement": "Argument-swap rules (2a+b|a+2b, a*a+b|a+b*b, 10a+b|10b+a, ab+a|ab+b) share a code component that swaps a and b in OTHER swap rules' formulas (computational transfer within a model).",
+  "mode": "exploratory",
+  "status": "dropped",
+  "prediction": "f0.75 a2: >= half of eligible swap->swap cells E >= 0.4, non-swap mean <= 0.15, random <= 0.1, in >= 2/3 models",
+  "kill": "median swap-source E <= 0.15 in >= 2/3 models",
+  "family": "",
+  "updated": "2026-12-14T06:31:55"
+ },
+ {
+  "id": "H-051",
+  "plain": "",
+  "evidence": "",
+  "statement": "A rule code carries the rule's textual edit more than its computation: codes from rules whose flipped text changes the same way (operator moves vs variables swap) switch each other more than codes of the same computation edited differently.",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "prediction": "test twins, qwen1.5b {ordswap,tens}, qwen3b {ordvar,tens}, f0.75 a1: same-edit minus other-edit source E > 0 in >= 6/8 comparisons, mean >= 0.2",
+  "kill": "mean difference <= 0",
+  "family": "",
+  "updated": "2026-12-14T06:51:16"
  }
 ]

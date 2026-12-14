@@ -606,11 +606,11 @@
    "mode": "confirmatory",
    "prediction": "test twins, qwen1.5b {ordswap,tens}, qwen3b {ordvar,tens}, f0.75 a1: same-edit minus other-edit source E > 0 in >= 6/8 comparisons, mean >= 0.2",
    "kill_criterion": "mean difference <= 0",
-   "status": "proposed",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T06:45:18",
-   "updated": "2026-12-14T06:45:18"
+   "updated": "2026-12-14T06:51:16"
   }
  ],
  "hypothesis_runs": [
@@ -882,6 +882,16 @@
   [
    "H-050",
    "p2-code-roleswap",
+   "evidence"
+  ],
+  [
+   "H-051",
+   "p2-code-edit",
+   "evidence"
+  ],
+  [
+   "H-051",
+   "p2-code-edit-test",
    "evidence"
   ]
  ],
@@ -1581,6 +1591,12 @@
    "proposed",
    "created",
    "2026-12-14T06:45:18"
+  ],
+  [
+   "H-051",
+   "confirmed_heldout",
+   "Test split, one look: same-edit minus other-edit source E > 0 in 8/8 comparisons, mean 0.46 (qwen1.5b, qwen3b). Same models (Qwen family only); not replicated. Qwen-3B ordvar own code weak on test (0.23); without it 6/6, mean 0.55.",
+   "2026-12-14T06:51:16"
   ]
  ]
 }

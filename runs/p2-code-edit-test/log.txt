@@ -1,0 +1,6 @@
+06:45:23 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+06:47:06 [aswap] qwen1.5b done (103s); train twins {'ordswap': 30, 'ordvar': 30, 'tens': 30, 'tenmove': 30, 'sqswap': 30, 'sqvar': 30, 'opswap': 30, 'pk5': 30}
+06:47:23 [mem] footprint 7.3 GB (settled None, RAM 16 GB)
+06:49:23 [mem] footprint 8.2 GB (settled None, RAM 16 GB)
+06:50:47 [aswap] qwen3b done (221s); train twins {'ordswap': 30, 'ordvar': 30, 'tens': 30, 'tenmove': 30, 'sqswap': 30, 'sqvar': 30, 'opswap': 30, 'pk5': 30}
+06:50:47 [aswap] done

@@ -3754,3 +3754,31 @@ A 2×2 of computation × textual edit. Three new opt-in rule variants (`lab/data
   - **Confirmed if** d > 0 in ≥ 6 of the 8 comparisons and mean d ≥ 0.2. **Kill:** mean d ≤ 0.
   - **Scorer:** `experiments/p2_code_edit_confirm_score.py`. On val it gives 7/8, mean 0.42.
   - **Caveat, written in advance:** same models, new items only. Not a held-out-model test, so not a replication.
+
+## 2026-12-14 06:51 UTC — Result: H-051 confirmed on held-out items (test split, one look). The code follows the textual edit, not the computation
+
+- **Run:** `runs/p2-code-edit-test`; scored with `python3 -m experiments.p2_code_edit_confirm_score runs/p2-code-edit-test`.
+- **Observation:** d > 0 in 8/8 comparisons, mean d 0.46. Criterion: ≥ 6/8 and mean ≥ 0.2.
+
+  | model, target | same-edit source | other-edit source |
+  |---|---|---|
+  | Qwen-3B, tens | ordvar 0.99, sqvar 1.09 | ordswap 0.22, sqswap 0.29 |
+  | Qwen-1.5B, tens | ordvar 0.31, sqvar 1.13 | ordswap −0.12, sqswap 0.42 |
+  | Qwen-1.5B, ordswap | tenmove 0.50, sqswap 0.10 | tens −0.00, sqvar −0.01 |
+  | Qwen-3B, ordvar | tens 0.15, sqvar 0.44 | tenmove 0.14, sqswap 0.10 |
+
+  Random rows give 0.00–0.07.
+- **Result:** H-051 confirmed_heldout (new items, same models). The kill is not met.
+- **Caveats:**
+  - Both models are Qwen-family; SmolLM had no eligible target and OLMo follows too few of these rules. So this is not
+    cross-family and not replicated.
+  - In Qwen-3B the ordvar target's own code is only 0.23 on test (0.65 on val), so its two comparisons rest on a weak
+    positive control. The criterion is still met without them (6/6, mean 0.55).
+- **What this means (interpretation):**
+  - The late "which rule" code at the query positions behaves like a record of *how the rule text differs*, not of the
+    function computed. A code from "a·a+b vs b·b+a" switches "10·a+b vs 10·b+a" (both swap the variable names) far
+    better than "2·a+b vs a+2·b" does, though the latter computes the same as a sibling of the target.
+  - This fits A-cov (the code is near-constant per rule) and A-gen (it reaches plain language for add/multiply and
+    larger/smaller, where the text differs in one word).
+  - It argues against reading the code as a transferable *computation*: here it transfers the text-level contrast, and
+    the model then recomputes with that contrast in place.

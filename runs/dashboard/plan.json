@@ -46,8 +46,18 @@
   "question": "Does the model need the rule-code direction, or is it only one way to push the answer?",
   "could_show": "Necessity vs sufficiency; whether the invented-notation code is part of how plain-language comparisons are computed",
   "level": "causal",
-  "status": "explore done; control gap found, size-matched noise control running (A-nec2)",
-  "result": "Swapping the code direction removes the rule (in-format 0.0-0.3, plain language 0.18-0.59), but the random control moved the state much less; a same-share direction does as much in Qwen. Possibly a size effect; size-matched control running."
+  "status": "done (H-048 supported; H-049 not confirmed on held-out models)",
+  "result": "Swapping the code direction removes the rule (in-format about 0, plain language 0.2-0.6) while size-matched noise does nothing, so it is not damage. In plain language the code is special beyond its overlap with the question's own difference only in Qwen; held-out models 2/4."
+ },
+ {
+  "order": 4.7,
+  "block": "A. Shared structure that works",
+  "experiment": "A-swap and A-edit, what does the rule code encode? Shared operation vs textual edit (H-050, H-051)",
+  "question": "Does a code carry a computation (swap the arguments) that works in other rules, or the way the rule text changed?",
+  "could_show": "Computational transfer vs transfer of a text-level contrast",
+  "level": "causal",
+  "status": "done (H-050 dropped; H-051 confirmed on held-out items, Qwen only)",
+  "result": "No general swap code. Codes switch rules whose wording changed the same way (variables swapped vs operator moved) far more than rules computing the same thing worded differently; 8/8 on test items."
  },
  {
   "order": 5,

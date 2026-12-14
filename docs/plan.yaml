@@ -194,3 +194,12 @@
   result: Swapping the code direction removes the rule (in-format about 0, plain language 0.2-0.6) while size-matched noise does
     nothing, so it is not damage. In plain language the code is special beyond its overlap with the question's own difference
     only in Qwen; held-out models 2/4.
+- order: 4.7
+  block: A. Shared structure that works
+  experiment: A-swap and A-edit, what does the rule code encode? Shared operation vs textual edit (H-050, H-051)
+  question: Does a code carry a computation (swap the arguments) that works in other rules, or the way the rule text changed?
+  could_show: Computational transfer vs transfer of a text-level contrast
+  level: causal
+  status: done (H-050 dropped; H-051 confirmed on held-out items, Qwen only)
+  result: No general swap code. Codes switch rules whose wording changed the same way (variables swapped vs operator moved)
+    far more than rules computing the same thing worded differently; 8/8 on test items.

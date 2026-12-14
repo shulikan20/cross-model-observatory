@@ -630,10 +630,21 @@
   "step": "A Shared structure that works",
   "title": "A-nec: is the rule code necessary? Swap only its direction for the flipped value (H-048, H-049)",
   "why": "Sufficiency alone could mean the code is one way to push the answer; necessity says the model uses it",
-  "state": "running",
+  "state": "done",
   "machine": "cloud",
-  "pct": 50,
-  "note": "Explore looked like necessity, but the random control was not size-matched and a same-share direction does as much (Qwen). Size-matched control (A-nec2 v2) and H-049 held-out runs going",
+  "pct": 100,
+  "note": "Necessary and not size damage (noise of the same size does nothing). Plain language: special beyond overlap only in Qwen; H-049 held-out models 2/4",
+  "updated": "2026-12-14T01:40:00Z",
+  "eta_finish": "Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel"
+ },
+ {
+  "step": "A Shared structure that works",
+  "title": "A-swap / A-edit: does the rule code carry a computation or the way the rule text changed? (H-050, H-051)",
+  "why": "Separates computational transfer from transfer of a text-level contrast",
+  "state": "done",
+  "machine": "cloud",
+  "pct": 100,
+  "note": "No general swap code (H-050 dropped). Code follows the textual edit, not the computation (H-051 confirmed on test items, 8/8; Qwen only)",
   "updated": "2026-12-14T01:40:00Z",
   "eta_finish": "Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel"
  }

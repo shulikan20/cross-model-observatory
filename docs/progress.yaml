@@ -444,3 +444,10 @@ items:
   machine: cloud
   pct: 100
   note: 'Necessary and not size damage (noise of the same size does nothing). Plain language: special beyond overlap only in Qwen; H-049 held-out models 2/4'
+- step: A Shared structure that works
+  title: 'A-swap / A-edit: does the rule code carry a computation or the way the rule text changed? (H-050, H-051)'
+  why: Separates computational transfer from transfer of a text-level contrast
+  state: done
+  machine: cloud
+  pct: 100
+  note: 'No general swap code (H-050 dropped). Code follows the textual edit, not the computation (H-051 confirmed on test items, 8/8; Qwen only)'
