@@ -4973,3 +4973,38 @@ Run `runs/p2-dyn-distance` (Mac), scorer `experiments/p2_dyn_distance_score.py`,
     separable there.
   - P1 false for fact: the retrieved content keeps a trace of the language it was stored in.
 - Scorer: `experiments/p2_lang_stages_score.py`. Runs on the Mac.
+
+## 2026-12-14 12:26 UTC — Expectations: VR-1a, do image-only vision encoders bind role to an object? (investigative; H-063; plan 15.6, D-036 item 5)
+
+- **Why:**
+  - H-035: relation kind transfers from image-only encoders to LMs.
+  - "Which object is on top" did not transfer, either geometrically (G3b) or functionally (G4 antonyms 0.51).
+  - Both used mean-pooled features, which can hide binding. Before any cross-modal transfer of roles, the question is
+    whether the vision side carries role at the object at all.
+- **Design** (`experiments/p2_vision_roles.py`):
+  - Scenes:
+    - G3b renderer (random position, scale, background, distractor);
+    - vertical relations only (above, below; on, under), 4 jitters;
+    - 2,560 fit, 640 explore, 640 confirm scenes;
+    - fed at 224 px without resizing or cropping.
+  - Object vector: mean final-layer patch token over patches ≥ 50% inside the object's box. Identity is removed by
+    centring on each object name's mean within the split.
+  - Probe: logistic, C chosen by 4-fold CV on fit-object scenes. Test is on unseen-object scenes: explore now,
+    confirm once.
+  - **Location-blind score:** AUROC for "top role", computed within 8 equal-count bins of the object's absolute
+    vertical centre, averaged and weighted by bin size.
+  - Floors:
+    - vit-rand (position embeddings, no training);
+    - coords (the same probe on the box's x, y, w, h).
+  - CLIP is reported separately.
+  - Rendering check: boxes overlaid on 8 scenes match the objects.
+- **Prediction P1 (gap scenes, above and below; primary):**
+  - For both DINOv2-small and supervised ViT: height-binned AUROC ≥ 0.75 and ≥ max(vit-rand, coords) + 0.15.
+  - Contact scenes (on, under) are secondary. There, the object's edge patches can include the partner's pixels,
+    which is a local-pixel confound. vit-rand is the control for it.
+- **Kill:** both trained encoders ≤ max floor + 0.05 in gap scenes. Diagnosis would be no detectable role
+  information at the object, and the cross-modal step would not be run.
+- **Lean:** P1 60%. Self-attention lets an object's patches see the scene, but nothing in training asks for
+  relative position.
+- **Next if P1 holds (VR-1b, separate pre-registration):** map role-bound object vectors into an LM and test
+  whether its "which one is on top" answer follows.

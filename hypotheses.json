@@ -743,6 +743,18 @@
    "findings_ref": "",
    "created": "2026-12-14T12:24:05",
    "updated": "2026-12-14T12:24:05"
+  },
+  {
+   "id": "H-063",
+   "statement": "Image-only vision encoders bind spatial role to the object: an object's own patch features carry whether it is the top or the bottom one, beyond its absolute height.",
+   "mode": "investigative",
+   "prediction": "gap scenes, unseen objects: height-binned AUROC >= 0.75 and >= max(vit-rand, box-coords) + 0.15, for DINOv2-small and supervised ViT",
+   "kill_criterion": "both trained encoders <= max floor + 0.05 in gap scenes",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T12:26:48",
+   "updated": "2026-12-14T12:26:48"
   }
  ],
  "hypothesis_runs": [
@@ -1943,6 +1955,12 @@
    "proposed",
    "created",
    "2026-12-14T12:24:05"
+  ],
+  [
+   "H-063",
+   "proposed",
+   "created",
+   "2026-12-14T12:26:48"
   ]
  ]
 }
