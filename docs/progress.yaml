@@ -386,8 +386,8 @@ items:
   why: M1 only saw content after retrieval
   state: running
   machine: mac
-  pct: 90
-  note: 'Size-matched: JSON and story were only weaker; German stores in a different direction (H-045, held-out test running on cloud)'
+  pct: 100
+  note: 'H-045 criterion met (2/3) but narrowed: an English value-first paraphrase is as different as German; same word in same position is what aligns'
 - step: M Meaning-first
   title: 'M3b: with item difficulty held fixed, does reading the doer''s state detect its errors?'
   why: In M3 the question alone predicted correctness (0.88), so every reader may only read difficulty

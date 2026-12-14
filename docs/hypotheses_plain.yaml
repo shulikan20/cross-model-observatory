@@ -265,5 +265,6 @@ H-045:
   plain: Before a fact is needed, a model stores it the same way whatever format it came in (sentence, list,
     JSON, story), but differently when it came in German; the language difference disappears only when
     the fact is pulled out to answer.
-  evidence: 'Seen on explore entities in 3 model families once donor signals are size-matched; held-out
-    test running.'
+  evidence: 'Criterion met on held-out entities (2 of 3 models), but the language reading failed: an English
+    paraphrase that puts the value word first is as different as German. What holds is narrower: before
+    retrieval the stored fact looks the same only across forms that use the same word in the same position.'

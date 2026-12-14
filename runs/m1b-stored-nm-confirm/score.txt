@@ -1,0 +1,25 @@
+olmo1b prose 0.52
+   sentence nm 0.59 un 0.59 norm 1.12 cos 0.68 
+   paraphrase nm 0.29 un 0.29 norm 1.75 cos 0.43 
+   list nm 0.68 un 0.68 norm 0.94 cos 0.67 
+   json nm 0.63 un 0.63 norm 0.63 cos 0.59 N-a smaller, same direction
+   german nm 0.25 un 0.25 norm 1.69 cos 0.27 N-b different direction
+   story nm 0.61 un 0.61 norm 0.41 cos 0.6 N-a smaller, same direction
+qwen1.5b prose 0.46
+   sentence nm 0.56 un 0.56 norm 1.04 cos 0.81 
+   paraphrase nm 0.2 un 0.2 norm 4.31 cos 0.42 
+   list nm 0.62 un 0.62 norm 0.91 cos 0.81 
+   json nm 0.48 un 0.48 norm 0.61 cos 0.72 N-a smaller, same direction
+   german nm 0.31 un 0.31 norm 1.75 cos 0.51 intermediate
+   story nm 0.62 un 0.62 norm 0.34 cos 0.78 N-a smaller, same direction
+smollm1.7b prose 0.48
+   sentence nm 0.58 un 0.58 norm 1.1 cos 0.7 
+   paraphrase nm 0.16 un 0.16 norm 3.55 cos 0.36 
+   list nm 0.7 un 0.7 norm 0.84 cos 0.72 
+   json nm 0.57 un 0.57 norm 0.62 cos 0.62 N-a smaller, same direction
+   german nm 0.25 un 0.25 norm 1.93 cos 0.31 N-b different direction
+   story nm 0.68 un 0.68 norm 0.32 cos 0.68 N-a smaller, same direction
+olmo1b K1 True K2 True
+qwen1.5b K1 True K2 False
+smollm1.7b K1 True K2 True
+H-045 (K1 and K2 in >= 2 of 3 models): True

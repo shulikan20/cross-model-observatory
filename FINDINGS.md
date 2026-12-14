@@ -3009,3 +3009,25 @@ Per recipient at f 0.75, diff_out ×2 is 0.73 / 0.82 / 0.89 (Qwen 0.5B / 1.5B / 
   - **Kill for "abstract code":** G1 not met. The code is then notation-bound.
 - **Expectation:** G0 and G1 met, G2 not met.
 - **Smoke** (Qwen-0.5B, 3 items; pipeline check only): runs. Few new/nl items pass the follow filter at 0.5B.
+
+## 2026-12-14 03:18 UTC — H-045 RESULT (held-out entities, one look): criterion met in 2 of 3 models, but the "language" reading does not survive
+`runs/m1b-stored-nm-confirm` (cloud), `python3 -m experiments.m1b_nm_score runs/m1b-stored-nm-confirm none`. Entities 12–23. No unmatched run here, so the "un" column repeats nm.
+
+| model | prose level | JSON nm / cos | story nm / cos | German nm / cos | paraphrase nm / cos / norm | K1 | K2 |
+|---|---|---|---|---|---|---|---|
+| Qwen-1.5B | 0.46 | 0.48 / 0.72 | 0.62 / 0.78 | 0.31 / 0.51 | 0.20 / 0.42 / 4.31 | ✓ | ✗ (0.31 ≥ 0.6 × 0.46) |
+| SmolLM-1.7B | 0.48 | 0.57 / 0.62 | 0.68 / 0.68 | 0.25 / 0.31 | 0.16 / 0.36 / 3.55 | ✓ | ✓ |
+| OLMo-1B | 0.52 | 0.63 / 0.59 | 0.61 / 0.60 | 0.25 / 0.27 | 0.29 / 0.43 / 1.75 | ✓ | ✓ |
+
+- **H-045 confirmed by its registered criterion** (K1 and K2 in 2 of 3 models; Qwen fails K2 on size by 0.03). Same models; not replicated.
+- **But the hypothesis as worded ("language-specific") is not supported. I should have caught this from the explore numbers.**
+  - The English *paraphrase* donor ("Brown is the colour of the zorbel") is at least as misaligned as German: nm 0.16–0.29, cos 0.36–0.43.
+  - I noted paraphrase's drop in the explore entry but left it out of H-045's criteria, which tested only JSON and story against German.
+  - So the data separate donors where the value word is the clause-final element *and* the same word (sentence, list, JSON, story: aligned) from donors where it is a different word (German) or comes first, with the rest of the clause after it (paraphrase): misaligned.
+- **Narrowed reading (Result):** the stored fact difference, measured as a span mean on the fact tokens, is shared across formats that put the same value word in the same clause position. Changing the word (German) or the word order (paraphrase) changes its direction.
+  - This is compatible with a largely token-local stored code. It does not show storage that is specific to a language.
+- **Measurement diagnosis:** the span mean mixes the value token with every later token in the clause that it influences. Word order therefore changes the measured direction. A cleaner test would restrict to the value token itself, or to the tokens after the value in a fixed frame. Not run.
+- **What remains of the M1 + M1b picture:**
+  - After retrieval (M1), content is the same for all forms including German and paraphrase.
+  - Before retrieval, it is not, in this measure.
+  - "Language-independence appears at retrieval" is narrowed to "form-independence appears at retrieval". Word identity and position matter before it.
