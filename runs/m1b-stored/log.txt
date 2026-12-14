@@ -35,3 +35,11 @@
 02:54:33 [mem] footprint 7.2 GB (settled 4.7, RAM 19 GB)
 02:55:49 [m1b] olmo1b content 13/36
 02:56:37 [mem] footprint 7.2 GB (settled 4.7, RAM 19 GB)
+02:58:01 [m1b] olmo1b content 19/36
+02:58:41 [mem] footprint 7.2 GB (settled 4.7, RAM 19 GB)
+03:00:14 [m1b] olmo1b content 25/36
+03:00:46 [mem] footprint 7.2 GB (settled 4.7, RAM 19 GB)
+03:02:23 [m1b] olmo1b content 31/36
+03:02:50 [mem] footprint 7.2 GB (settled 4.7, RAM 19 GB)
+03:04:09 [m1b] olmo1b done 795s
+03:04:09 [m1b] done
