@@ -658,5 +658,16 @@
   "note": "Attention read-in in one window at 50-75% depth in 4/5 models (test items too); Qwen-3B spreads it (H-053 not confirmed). MLP stage after it in all",
   "updated": "2026-12-14T01:40:00Z",
   "eta_finish": "Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel"
+ },
+ {
+  "step": "C' Dynamics",
+  "title": "Dyn-1: contradiction, correction and hearsay of an in-context rule (H-054, H-055)",
+  "why": "The brief's dynamics block had not been run",
+  "state": "done",
+  "machine": "cloud",
+  "pct": 100,
+  "note": "Later statement wins in 7/7 models; internal readout agrees in 5/7 (H-054 not confirmed); hearsay discounted clearly only by SmolLM-1.7B (H-055 refuted)",
+  "updated": "2026-12-14T01:40:00Z",
+  "eta_finish": "Core A/B/G: Wed 16 - Thu 17 Dec; Block M runs in parallel"
  }
 ]

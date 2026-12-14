@@ -634,5 +634,29 @@
   "kill": "in >= half of eligible models, most rules have no eighth with attn@query <= 0.5",
   "family": "",
   "updated": "2026-12-14T07:42:18"
+ },
+ {
+  "id": "H-054",
+  "plain": "",
+  "evidence": "",
+  "statement": "When two conflicting in-context rule statements precede a question, the later one wins, and the final-layer internal rule coordinate at the question tracks the answer.",
+  "mode": "confirmatory",
+  "status": "alive",
+  "prediction": "XY_plain median E <= 0.35 and YX_plain >= 0.65, and corr(final-layer coordinate, E) >= 0.6; test split: all 3 main models; held-out models: >= 3/4 of those with >= 8 usable items",
+  "kill": "in either test, a majority of eligible models show primacy (XY_plain >= 0.65 and YX_plain <= 0.35)",
+  "family": "",
+  "updated": "2026-12-14T08:22:00"
+ },
+ {
+  "id": "H-055",
+  "plain": "",
+  "evidence": "",
+  "statement": "Within a model family, larger models discount a conflicting rule attributed to hearsay ('Rumour has it', 'Someone claimed') more than smaller ones do.",
+  "mode": "confirmatory",
+  "status": "refuted",
+  "prediction": "new rules (firstsecond, plusminus), new wordings; >= 4 of 5 within-family size pairs ordered and qwen3b - qwen0.5b discount >= 0.15",
+  "kill": "<= 2 of the pairs ordered",
+  "family": "",
+  "updated": "2026-12-14T08:32:47"
  }
 ]

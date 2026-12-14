@@ -461,7 +461,7 @@ items:
 - step: C' Dynamics
   title: 'Dyn-1: contradiction, correction and hearsay of an in-context rule (H-054, H-055)'
   why: The brief's dynamics block had not been run
-  state: running
+  state: done
   machine: cloud
-  pct: 70
-  note: 'Later statement wins in 7/7 models; internal readout agrees in 5/7 (H-054 not confirmed); hearsay-by-scale test running'
+  pct: 100
+  note: 'Later statement wins in 7/7 models; internal readout agrees in 5/7 (H-054 not confirmed); hearsay discounted clearly only by SmolLM-1.7B (H-055 refuted)'

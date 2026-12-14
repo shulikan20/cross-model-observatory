@@ -130,6 +130,16 @@
   "result": "H-034 confirmed on test worlds: shallow states carry the missing word across families as well as the receiver's own (~0.37 of text), object-specific for 3 of 4 receivers; nothing from mid depth."
  },
  {
+  "order": 9.5,
+  "block": "C'. Dynamics (brief's block C)",
+  "experiment": "Dyn-1, contradiction, correction and hearsay of an in-context rule; word-by-word reveal (H-054, H-055)",
+  "question": "When a rule is contradicted, which wins, does the internal state follow, is the switch gradual or abrupt?",
+  "could_show": "Recency vs primacy, how framing (correction, hearsay) is weighed, and whether that changes with scale",
+  "level": "functional, internal",
+  "status": "done (H-054 not confirmed; H-055 refuted)",
+  "result": "Later statement wins in 7/7 models; internal readout tracks the answer in 5/7; switch mostly at the content word; hearsay discounted clearly only by SmolLM-1.7B; no size trend on new rules (H-055 refuted)."
+ },
+ {
   "order": 10,
   "block": "C. Integration between models",
   "experiment": "C3: rounds, persistence and loss",

@@ -218,6 +218,6 @@
   question: When a rule is contradicted, which wins, does the internal state follow, is the switch gradual or abrupt?
   could_show: Recency vs primacy, how framing (correction, hearsay) is weighed, and whether that changes with scale
   level: functional, internal
-  status: first round done; hearsay-by-scale test running (H-055)
+  status: done (H-054 not confirmed; H-055 refuted)
   result: Later statement wins in 7/7 models; internal readout tracks the answer in 5/7; switch mostly at the content word;
-    hearsay discounted more by larger models (post hoc, being tested).
+    hearsay discounted clearly only by SmolLM-1.7B; no size trend on new rules (H-055 refuted).

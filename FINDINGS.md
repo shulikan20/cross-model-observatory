@@ -4044,3 +4044,28 @@ wins (XY_plain median E ≤ 0.35 and YX_plain ≥ 0.65), and the final-layer int
   - **Kill:** ≤ 2 ordered.
 - **Caveat, in advance:** three families, at most three sizes each. Size is confounded with anything else that differs
   between checkpoints of a family (data, training length). This tests an ordering, not a cause.
+
+## 2026-12-14 08:32 UTC — Result: H-055 not confirmed. Hearsay discounting is weak with new rules and wordings, except in SmolLM-1.7B
+
+- **Run:** `runs/p2-dyn-hearsay`; scored with `python3 -m experiments.p2_dyn_h055 runs/p2-dyn-hearsay`.
+- **Eligibility:** Pythia-410M has 6 usable items and is not eligible. Pythia models follow firstsecond on no item.
+- **Observation (discount = new-wording distance − plain):**
+
+  | model | discount |
+  |---|---|
+  | Qwen 0.5B | +0.04 |
+  | Qwen 1.5B | +0.02 |
+  | Qwen 3B | +0.10 |
+  | SmolLM 360M | −0.09 |
+  | SmolLM 1.7B | +0.24 |
+  | Pythia 1.4B | +0.03 |
+
+  The old wording "Some say" on the new rules gives similar small gaps, except SmolLM-1.7B (0.61 vs plain 0.22).
+- **Result:** 3 of 4 eligible pairs ordered (all needed, since only 4 were eligible), and Qwen-3B − Qwen-0.5B is +0.06
+  (needed 0.15). H-055 is not confirmed. The kill is not met.
+- **Observation:** the plain conflict is less clean with these rules. Distance from the second rule is 0.22–0.48,
+  against 0.04–0.35 for maxmin and opswap, so recency is weaker for "first / second" and "plus / minus".
+- **Reading:**
+  - The size ordering seen post hoc does not survive new rules and wordings, except as a small trend in Qwen.
+  - What does replicate is that **SmolLM-1.7B discounts hearsay**: 0.68 / 0.69 on the old rules, 0.24 on the new ones.
+  - Treat this as a model-specific habit, not a scale law.

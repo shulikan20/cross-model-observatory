@@ -178,5 +178,9 @@
  {
   "at": "2026-12-14T07:42:00Z",
   "text": "First experiments on attention and MLP outputs instead of the residual stream. In four of five models (three families) the rule enters the question through attention in one narrow window at 50-75% depth, then the question MLPs right after it process it. The 3B model spreads the read-in over a wider stretch, so the general claim (H-053) was not confirmed on held-out models."
+ },
+ {
+  "at": "2026-12-14T08:32:00Z",
+  "text": "New block: what happens when an in-context rule is contradicted. In all 7 models the later statement wins, whichever order; an internal readout of the rule agrees with the answer in 5 of 7. Correction words help only one model, and only SmolLM-1.7B clearly discounts hearsay (\"Rumour has it\"). A size trend for hearsay that appeared at first did not hold up on new rules (H-055 refuted)."
  }
 ]

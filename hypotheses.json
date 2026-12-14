@@ -654,11 +654,11 @@
    "mode": "confirmatory",
    "prediction": "new rules (firstsecond, plusminus), new wordings; >= 4 of 5 within-family size pairs ordered and qwen3b - qwen0.5b discount >= 0.15",
    "kill_criterion": "<= 2 of the pairs ordered",
-   "status": "proposed",
+   "status": "refuted",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T08:23:03",
-   "updated": "2026-12-14T08:23:03"
+   "updated": "2026-12-14T08:32:47"
   }
  ],
  "hypothesis_runs": [
@@ -965,6 +965,11 @@
   [
    "H-054",
    "p2-dyn-conflict-test",
+   "evidence"
+  ],
+  [
+   "H-055",
+   "p2-dyn-hearsay",
    "evidence"
   ]
  ],
@@ -1718,6 +1723,12 @@
    "proposed",
    "created",
    "2026-12-14T08:23:03"
+  ],
+  [
+   "H-055",
+   "refuted",
+   "Not confirmed: 3/4 eligible size pairs ordered (all 4 needed), Qwen-3B minus Qwen-0.5B +0.06 (needed 0.15); discounts small (-0.09 to +0.10) except SmolLM-1.7B +0.24. Kill not met; the scale ordering does not hold up, SmolLM-1.7B's habit does.",
+   "2026-12-14T08:32:47"
   ]
  ]
 }
