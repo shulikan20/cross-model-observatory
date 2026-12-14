@@ -550,7 +550,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T03:33:39",
-   "updated": "2026-12-14T04:21:34"
+   "updated": "2026-12-14T04:49:48"
   },
   {
    "id": "H-047",
@@ -789,6 +789,11 @@
   [
    "H-046",
    "runs/p2-code-generalise-confirm",
+   "evidence"
+  ],
+  [
+   "H-046",
+   "runs/p2-code-generalise-models",
    "evidence"
   ],
   [
@@ -1432,6 +1437,12 @@
    "confirmed_heldout",
    "criterion met (Qwen, SmolLM) BUT post hoc order split: SmolLM effect mostly when the larger item is mentioned second (0.39 vs 1.51); order-independent only in Qwen",
    "2026-12-14T04:48:33"
+  ],
+  [
+   "H-046",
+   "confirmed_heldout",
+   "held-out items: confirmed (2/3). Held-out MODELS: NOT confirmed (1/4: Qwen-3B). opswap passes in 4/4 new models (7/7 overall); maxmin untestable in small models (not followed); pk5 fails in all",
+   "2026-12-14T04:49:48"
   ]
  ]
 }

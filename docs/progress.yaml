@@ -429,4 +429,4 @@ items:
   state: done
   machine: cloud
   pct: 100
-  note: 'H-047 confirmed on new object pairs in Qwen and SmolLM; OLMo unspecific. H-046 on 4 held-out models queued (Mac)'
+  note: 'H-047 met (Qwen clearly; SmolLM order-dependent). H-046 on 4 new models: not confirmed (1/4), add/multiply works in 7/7'

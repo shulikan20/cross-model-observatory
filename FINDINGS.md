@@ -3307,3 +3307,24 @@ maxmin, plain-language targets, f 0.75, α 2, median E by order; held-out (explo
   - OLMo does not distinguish "larger" from "smaller" questions when the larger number comes first. Its baseline comparison behaviour is order-biased, so its H-046 maxmin pass rests on one order.
   - Qwen's effect is order-independent for numbers and for objects (H-047), the clearest case.
   - The other rules (opswap, pk5) have no comparable order confound.
+
+## 2026-12-14 04:49 UTC — H-046 on held-out models (one look; Mac, finished 04:26 UTC): not confirmed (1 of 4 models)
+`runs/p2-code-generalise-models`, `python3 -m experiments.p2_code_h046 runs/p2-code-generalise-models`. Same fixed settings.
+
+| model | maxmin (n; code / other / rand) | opswap | pk5 | rules passing |
+|---|---|---|---|---|
+| Qwen-3B | 24; **0.67** / 0.39 / 0.24 | 24; **1.64** / 0.62 / 0.40 | 20; 0.66 / 0.63 / 0.45 ✗ | 2 ✓ |
+| Qwen-0.5B | 0 followed | 22; **1.81** / 1.19 / 0.42 | 7; 0.20 ✗ | 1 |
+| SmolLM-360M | 1 followed | 18; **0.61** / 0.30 / 0.34 | 12; 0.21 ✗ | 1 |
+| Pythia-1.4B | 0 followed | 19; **0.77** / 0.15 / 0.07 | 21; 0.19 ✗ | 1 |
+
+- **H-046 not confirmed on held-out models** (criterion: 2 of 4; met only by Qwen-3B). Status: confirmed on held-out *items* (3 models), failed on held-out *models*.
+- **Diagnosis, per rule:**
+  - **maxmin:** behaviour doesn't generalise *for lack of the behaviour*. The three smaller or other models do not answer "Which number is smaller?" differently from "larger?" (0–1 followed twins), so the test cannot run there. In Qwen-3B, the one where it can, it passes.
+  - **opswap (add vs multiply):** passes in all 4 new models, including Pythia, a fourth family. With the 3 original models, the add/multiply code acts on "7 plus 3" / "7 times 3" in 7 of 7 models.
+  - **pk5 (+5 vs −5):** fails in all 4 (code 0.19–0.66, controls close behind). The plain-language "plus 5 / minus 5" targets are switched weakly or unspecifically, as already in OLMo and Qwen-1.5B.
+- **Plain words:**
+  - The add-vs-multiply code works in plain language in every model tested.
+  - Larger-vs-smaller works wherever the model can do the comparison at all.
+  - The ±5 code does not generalise well.
+  - So "the rule code is notation-independent" holds for some rules, not as a general law.
