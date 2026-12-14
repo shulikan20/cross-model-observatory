@@ -1,0 +1,39 @@
+name: p2-code-xf-smoke
+date: 2026-12-14
+mode: exploratory
+seed: 0
+contrast_items: true
+footprint_items: true
+rules:
+- maxmin
+- opswap
+- pk5
+fit_rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+- operator/opswap
+- operator/ordswap
+- operator/pk5
+- operator/maxmin
+- operator/sqswap
+- operator/tens
+- classify1/euro
+- classify1/eurocap
+- classify1/fly
+- classify1/metal
+- classify1/water
+max_train_pairs_per_rule: 8
+n_ab: 3
+kinds:
+- nl
+- new
+frac: 0.75
+alphas:
+- 1
+- 2
+ridge: 0.1
+min_gap: 1.0
+models:
+- qwen0.5b
+- smollm360m

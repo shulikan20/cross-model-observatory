@@ -1,0 +1,6 @@
+03:55:24 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+03:55:31 [cxf] qwen0.5b: 112 train twins, layer 18 (7s)
+03:55:36 [cxf] smollm360m: 112 train twins, layer 24 (5s)
+03:55:47 [cxf] B=qwen0.5b A=smollm360m done (11s)
+03:55:57 [cxf] B=smollm360m A=qwen0.5b done (10s)
+03:55:58 [cxf] done

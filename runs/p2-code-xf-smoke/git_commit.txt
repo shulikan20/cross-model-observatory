@@ -1,0 +1,1 @@
+2026-12-14T03:55:24 ec696b691a7bd4211f4cfa979042a0596d23a4d5 argv=/home/user/cross-model-observatory/experiments/p2_code_xf.py --config configs/p2_code_xf_smoke.yaml

@@ -3171,3 +3171,18 @@ sqswap is mostly unfollowed outside its format (n < 5).
   - M4 is parked. H-044 stays *proposed*, marked untestable with these receivers and this task.
   - A graded task the receivers demonstrably resolve is the precondition. Candidates are spatial distance or brightness from image-only vision vectors (Block G), where a probe on the receiver could replace behaviour. That moves the claim from functional to decodable, and would have to be labelled so.
 - **Observation:** OLMo-1B, the smallest receiver, is the only one with resolution in the upper range (0.55).
+
+## 2026-12-14 03:56 UTC — Expectations: A-gen-xf, does A's rule code switch B (another family) on plain-language questions? (exploratory)
+- **Why:** A-gen showed that a model's own late rule code acts on plain-language versions of the operation. Combined with A-cov (codes cross families through in-type maps), the open question is whether the code *sent by another family* acts on B's plain-language questions.
+- **Run:** `experiments/p2_code_xf.py`, `configs/p2_code_xf.yaml`. Qwen-1.5B, SmolLM-1.7B, OLMo-1B, all 6 ordered pairs. f 0.75; rules maxmin / opswap / pk5; plain-language (nl) and new-notation targets; the explore (a, b) pairs of A-gen; α 1, 2.
+- **Leak found in the smoke and fixed before the run:**
+  - A's code was first the mean of the very train twins the map is fit on, and mapped onto B's code by construction (cos 0.99999).
+  - A's sent code is now the mean over A's *val* twins, which no map sees.
+  - Even so, the mapped code is near B's own (cos 0.98–0.995 in the smoke), because codes are nearly constant per rule (A-cov).
+  - **So map_in mostly tests "the map has learned which rule"**, and the informative conditions are:
+    - **map_out:** map fit with the rule left out;
+    - **other_in:** another rule's code through the same map, norm-matched.
+- **Readings** (`experiments/p2_code_xf_score.py`, nl targets, α 2, cells with ≥ 5 items; pass = E ≥ 0.3 and ≥ max(other_in, rand) + 0.2):
+  - **X1:** map_in passes for ≥ 2 of 3 rules in ≥ 4 of 6 ordered pairs.
+  - **X2:** map_out passes likewise. This means a map that never saw the rule carries a code that works on B's plain questions.
+- **Expectation:** X1 met. X2 not met (A-cov: without type coverage only some rules crossed: diff_out 0.11–0.60, pk5 1.23).
