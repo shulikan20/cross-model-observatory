@@ -2,42 +2,51 @@
  "split": "confirm",
  "n_fit": 5120,
  "n_test": 1280,
- "machine": "mac (copied by hand into the repo)",
  "per": {
   "coords": {
+   "cv_fit": 0.8805346679687499,
+   "C": 0.01,
    "auroc_raw": 0.8876977539062499,
    "auroc_binned": 0.5531338124656489,
+   "n_binned": 960,
    "auroc_binned_gap": 0.599733679204311,
-   "auroc_binned_contact": 0.5395901701759477,
-   "C": 0.01
+   "auroc_binned_contact": 0.5395901701759477
   },
   "dinov2s": {
+   "cv_fit": 0.9934490966796875,
+   "C": 0.1,
    "auroc_raw": 0.9899731445312501,
    "auroc_binned": 0.9785354447838296,
+   "n_binned": 960,
    "auroc_binned_gap": 0.9185098857514155,
-   "auroc_binned_contact": 0.996477316098036,
-   "C": 0.1
+   "auroc_binned_contact": 0.996477316098036
   },
   "vit-sup": {
+   "cv_fit": 0.9858233642578125,
+   "C": 0.01,
    "auroc_raw": 0.976640625,
    "auroc_binned": 0.9518198885746074,
+   "n_binned": 960,
    "auroc_binned_gap": 0.8978633904395905,
-   "auroc_binned_contact": 0.9665913378190085,
-   "C": 0.01
+   "auroc_binned_contact": 0.9665913378190085
   },
   "vit-rand": {
+   "cv_fit": 0.7756085205078125,
+   "C": 0.1,
    "auroc_raw": 0.812802734375,
    "auroc_binned": 0.6232792269042162,
+   "n_binned": 960,
    "auroc_binned_gap": 0.5162643278567929,
-   "auroc_binned_contact": 0.6569427057274962,
-   "C": 0.1
+   "auroc_binned_contact": 0.6569427057274962
   },
   "clip-vis": {
+   "cv_fit": 0.9834130859375,
+   "C": 0.01,
    "auroc_raw": 0.9739160156250001,
    "auroc_binned": 0.94982039884173,
+   "n_binned": 960,
    "auroc_binned_gap": 0.8939332870567337,
-   "auroc_binned_contact": 0.9856923172187655,
-   "C": 0.01
+   "auroc_binned_contact": 0.9856923172187655
   }
  }
 }
