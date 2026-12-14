@@ -690,11 +690,11 @@
    "mode": "exploratory",
    "prediction": "report own-wording share >= 0.6 AND Tonly-direction decoding on the captured question exceeds the text-presence floor by >= 0.15 (layers >= 50%), in >= 3 of 4 eligible model x rule cells",
    "kill_criterion": "the Tonly-direction gap < 0.15 in most eligible cells (rule displaced, not unselected)",
-   "status": "proposed",
+   "status": "refuted",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-14T09:46:28",
-   "updated": "2026-12-14T09:46:28"
+   "updated": "2026-12-14T10:04:23"
   }
  ],
  "hypothesis_runs": [
@@ -1016,6 +1016,11 @@
   [
    "H-057",
    "p2-code-para",
+   "evidence"
+  ],
+  [
+   "H-058",
+   "p2-dyn-select",
    "evidence"
   ]
  ],
@@ -1805,6 +1810,12 @@
    "supported",
    "A-para val: same-computation paraphrase codes transfer ~fully (same/own 0.98-1.00, margin +0.75..+0.80) in Qwen-1.5B, SmolLM-1.7B, OLMo-1B; code cosine 0.65-0.76 vs 0.01-0.07",
    "2026-12-14T09:58:37"
+  ],
+  [
+   "H-058",
+   "refuted",
+   "Dyn-3: R1+O1 in 1/4 cells (kill not reached; O1 insensitive, text-presence floor at ceiling). The 'statable' half fails in 3/4: Qwen-1.5B restates the ADJACENT rule (own 0.12, S 0.87). SmolLM-1.7B (S=maxmin) restates T (0.80) while applying S.",
+   "2026-12-14T10:04:23"
   ]
  ]
 }
