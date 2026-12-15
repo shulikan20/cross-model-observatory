@@ -232,3 +232,5 @@
 17:42:06 [mem] footprint 4.0 GB (settled None, RAM 16 GB)
 17:42:11 [g3c] confirm obj:dinov2s|cls -> qwen1.5b: 2v2 0.739 | label tau 0.610 p 0.0020 | layout tau 0.718 p 0.0259 | pRSA +0.442
 17:43:21 [g3c] confirm obj:dinov2s|cls -> qwen3b: 2v2 0.758 | label tau 0.613 p 0.0020 | layout tau 0.740 p 0.0180 | pRSA +0.356
+17:44:06 [mem] footprint 4.0 GB (settled None, RAM 16 GB)
+17:44:34 [g3c] confirm obj:dinov2s|cls -> smollm1.7b: 2v2 0.730 | label tau 0.610 p 0.0020 | layout tau 0.722 p 0.0279 | pRSA +0.371
