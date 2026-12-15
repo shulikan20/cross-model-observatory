@@ -4,6 +4,7 @@ mode: investigative    # RQ1 development run (val); docs/rq1_design.md; FINDINGS
 seed: 0
 contrast_items: true
 footprint_items: true
+fact_items: true
 order_items: true
 example_items: true
 sources: [maxmin, firstsec, ex_mm, ex_fs, cx_size, cx_pos, opswap]

@@ -6638,3 +6638,86 @@ Whether the size code moves a **size rule over stated quantities** (nm_more) has
   - The partial-RSA positives show some relation-level structure beyond the layout RDM.
   - That structure does not survive the layout-matched permutation null, and objects do not beat boxes.
 - **Next:** the confirm split is the verdict (one look), launched now. The rules are unchanged.
+
+## 2026-12-15 17:51 UTC — Observation (RQ1 competence pilot, TRAIN split only): max/min is not learned from examples; first/second is
+`experiments/p2_rq1_pilot.py` → `runs/p2-rq1-pilot/{competence_k,competence_rest}.json`.
+
+**Measure:** twins shown only by k order-balanced demonstrations ("3 ◇ 7 = 7. 8 ◇ 2 = 8. …"); 36 train pairs per cell. "Used" means both twins prefer their own answer.
+
+**Results:**
+
+| model | ex_mm (max/min), k = 4–16 | ex_fs (first/second), k = 4 |
+|---|---|---|
+| Qwen-1.5B | used 0.11–0.47 in each order; per-twin accuracy 0.56–0.81 | used ≥ 0.94 |
+| Qwen-3B | as above | used 1.0 |
+| SmolLM-1.7B | as above | used 0.90 / 0.82 |
+| Pythia-1.4B | as above | used ≥ 0.94 |
+| OLMo-1B | as above | fails (0.63 / 0.29) |
+
+**Reading:**
+- **Observation:** none of these 1–3B base models induces max/min from up to 16 examples. Four of five induce first/second from 4 examples.
+- **Hypothesis (not tested):** selecting by an operand's *value* is not induced in context at this scale, while copying by *position* is (induction-style copying).
+
+**Design consequence, fixed before any effect is measured:**
+- k = 4 for the example rules (most models competent on ex_fs).
+- The size question in RQ1 can only be read as "concept injection or not" (S3 vs S1), unless a model passes the S2 gate on val.
+- The position question keeps all three sources.
+- The example and concept rules now use unused symbols (✦ ✧ ✶) instead of ◇/◆, which collided with mm_procw.
+
+## 2026-12-15 17:51 UTC — Pre-registration: RQ1 (computed criterion vs injected concept) — investigative dev run (val), then confirmatory
+**Design:** `docs/rq1_design.md`. Code: `experiments/p2_rq1.py`, config `configs/p2_rq1.yaml`. Scoring, fixed now: `experiments/p2_rq1_score.py`, whose docstring states all gates and verdict rules verbatim.
+
+**Models:**
+- **Development, val split:** Qwen-1.5B, Qwen-3B, SmolLM-1.7B.
+- **Confirmation, later, test split, one look:** the same 3 models, plus the held-out families Pythia-1.4B and OLMo-1B, plus the independently written stimuli (`data/indep_rq1`, separate-author, same environment).
+
+**Sources** (code = mean clean − flipped train difference at the query positions, depth 0.75):
+
+| criterion | S1 stated | S2 examples only | S3 concept before a neutral rule |
+|---|---|---|---|
+| size | maxmin | ex_mm | cx_size |
+| position | firstsec | ex_fs | cx_pos |
+
+Controls: opswap, random, sham.
+
+**Targets:**
+- size: mm2, an_big, nm_more;
+- position: fs2, nm_first;
+- ties: nm_ftie;
+- the neutral rule.
+
+**Estimands:**
+- dose E at α = 1, directional;
+- for cross-criterion cells, the order-signed "toward larger" or "toward first";
+- interchange flip fraction (rank 1 and rank 3), on-distribution;
+- the neutral-rule shift.
+
+All estimands are reported with 95% item-bootstrap CIs; null claims use TOST ±0.15.
+
+**Gates:**
+- **Target:** used ≥ 80% and ≥ 5 used; for size targets, ≥ 3 used in each operand order.
+- **S2 source:** used ≥ 80% in each operand order on val.
+- **Reach:** the S1 code moves the target with E ≥ 0.3 and CI lower bound > 0.
+
+**Predictions per model and criterion** (verdict rules exactly as in the scorer):
+- **C (computed criterion):** S2/S1 ≥ 0.5 and S3/S1 ≤ 0.5, each on ≥ 2/3 of reach targets.
+- **K (concept injection):** S3/S1 ≥ 0.7 on ≥ 2/3 of reach targets.
+- **MIXED:** S2/S1 ≥ 0.5 and S3/S1 ≥ 0.7.
+- **If S2 is ineligible:** only K vs NOT_K. NOT_K requires S3/S1 ≤ 0.5 on ≥ 2/3, and S3 interchange < 0.2 wherever S1 interchange ≥ 0.5.
+
+**Prior expectation (mine, stated so it can be wrong):**
+- size: K or MIXED;
+- position: C for S2, with S3_pos weak.
+
+I give "size code = concept injection" about 55%.
+
+**H-078 (stated quantities):** R = E_S1(nm_more) / E_S1(mm2).
+- **Killed** if R ≥ 0.5.
+- **Supported** if R < 0.25 with nm_more eligible.
+- Otherwise open.
+
+**Family-level claim (dev):** a verdict counts if it holds in ≥ 2/3 dev models. Confirmation requires the same verdict on the test split in ≥ 2/3 dev models **and** in ≥ 1 held-out family that passes the gates.
+
+**Kill and stopping rules (D-044):**
+- If size = K in dev and confirmation, the criterion vocabulary is retired and line-A mechanism work stops.
+- If every criterion is UNREADABLE, RQ1 is diagnosed as insufficient sensitivity or competence, not as a negative result, and no variant is designed until that is written up.

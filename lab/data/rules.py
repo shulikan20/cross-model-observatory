@@ -336,14 +336,14 @@ def _concept_twins(rid, sym, pool, adjs, rng):
     return out
 
 
-def operator_example_items(seed=0, k=6):
+def operator_example_items(seed=0, k=4):  # k fixed 2026-12-15 from the TRAIN competence pilot (runs/p2-rq1-pilot)
     rng = random.Random(seed + 50)
     pairs = [(a, b) for a in range(1, 10) for b in range(1, 10) if a != b]
     sp = _split(pairs, seed + 51)
-    out = _demo_twins("ex_mm", "◇", sp, max, min, k, rng)
-    out += _demo_twins("ex_fs", "◆", sp, lambda a, b: a, lambda a, b: b, k, rng)
-    out += _concept_twins("cx_size", "◇", sp, SIZE_ADJ, rng)
-    out += _concept_twins("cx_pos", "◇", sp, POS_ADJ, rng)
+    out = _demo_twins("ex_mm", "✦", sp, max, min, k, rng)
+    out += _demo_twins("ex_fs", "✧", sp, lambda a, b: a, lambda a, b: b, k, rng)
+    out += _concept_twins("cx_size", "✶", sp, SIZE_ADJ, rng)
+    out += _concept_twins("cx_pos", "✶", sp, POS_ADJ, rng)
     return out
 
 

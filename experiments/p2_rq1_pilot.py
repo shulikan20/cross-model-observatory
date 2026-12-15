@@ -40,7 +40,7 @@ def main(ms, ks=(4, 6, 8), n=40, rids=("ex_mm", "ex_fs"), tag="competence"):
                         ids = torch.tensor([models.encode(tok, it["rule_text"] + it["query"]) + pre], device=dev)
                         lp = last_logprobs(model, ids)[0]
                         ok.append(bool(lp[want[0]] > lp[want[1]]))
-                    x, y = key[1].split("◇" if rid == "ex_mm" else "◆")
+                    x, y = key[1].split("✦" if rid == "ex_mm" else "✧")
                     o = "lf" if int(x) > int(y) else "sf"
                     st[o][0] += all(ok); st[o][1] += 1; cf[0] += ok[0]; cf[1] += ok[1]; cf[2] += 1
                 res[f"{m}/k{k}/{rid}"] = {o: round(v[0] / max(v[1], 1), 3) for o, v in st.items()} | {"n": sum(v[1] for v in st.values()), "clean_ok": round(cf[0] / max(cf[2], 1), 3), "flip_ok": round(cf[1] / max(cf[2], 1), 3)}
