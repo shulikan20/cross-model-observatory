@@ -390,11 +390,11 @@
    "mode": "confirmatory",
    "prediction": "B2: cross-type 2v2 vision->LM >= 0.75, >= pixel floor + 0.10, >= vit-rand + 0.10; trained LMs >= rand LM + 0.10 (FINDINGS 2026-12-13 G3b).",
    "kill_criterion": "B2 fails on the confirm pairs.",
-   "status": "alive",
+   "status": "refuted",
    "family": "G3 vision-language relations",
    "findings_ref": "FINDINGS 2026-12-13 G3b expectations",
    "created": "2026-12-13T17:12:44",
-   "updated": "2026-12-14T23:16:14"
+   "updated": "2026-12-15T19:19:57"
   },
   {
    "id": "H-034",
@@ -1095,6 +1095,11 @@
   [
    "H-032",
    "p2-relations",
+   "evidence"
+  ],
+  [
+   "H-033",
+   "p2-g3c",
    "evidence"
   ],
   [
@@ -2554,6 +2559,12 @@
    "proposed",
    "created",
    "2026-12-15T18:57:53"
+  ],
+  [
+   "H-033",
+   "refuted",
+   "G3c confirm (one look): stimulus-induced. Holm vs layout-matched null 1/16; box-only beats object images (-0.091); label null 16/16.",
+   "2026-12-15T19:19:57"
   ]
  ]
 }

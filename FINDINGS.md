@@ -6861,3 +6861,36 @@ H-079 is **killed** if ex_fs x1 ≥ 0.7 · S1 x1 on ≥ 2/3 position reach targe
 The size → SECOND shift asks whether the LLM pattern, where the size code moves position targets toward the larger candidate, also appears where we know the world is purely positional.
 
 **My expectation:** H-080 supported (60%). The magnitude latent is the same across halves, and the tiny models have little else to encode. The interesting failure would be data-specific coordinates despite an identical world.
+
+## 2026-12-15 19:19 UTC — Result (G3c confirm split, one look): stimulus-induced structure, not relational correspondence
+`python3 -m experiments.p2_g3c analyse --split confirm` → `runs/p2-g3c/results_confirm.json`, `log.txt`.
+
+**Summary:**
+
+| measure | value |
+|---|---|
+| layout-matched permutations | 1829 visited, 452 sampled (≥ 200, so the layout null is interpretable) |
+| Holm-significant vs the label null | 16/16 cells |
+| Holm-significant vs the layout-matched null | **1/16** cells |
+| object 2v2 / box-only 2v2 | 0.734 / 0.825, so object − box = **−0.091** |
+| partial RSA after the layout RDM | > 0 in 16/16 cells (mean +0.35) |
+| floors (object images) | pixels 0.58; random-init LM target 0.64; CLIP (reported separately) 0.75 |
+
+**Pre-registered rules:** genuine = False (fails the layout-null and object − box clauses); **stimulus-induced = True** (both of its clauses hold); underpowered-only = False.
+
+**Result (confirmatory, held-out pairs):** the vision → LM correspondence over 16 spatial relations is explained by layout geometry.
+- It survives the label null everywhere.
+- It survives the layout-matched null in 1/16 cells.
+- Coloured boxes in the same positions align with the LMs *better* than the object images do.
+- This matches the explore split (holm_layout 2/16; object − box −0.094). It matches my lean (stimulus-induced 45%), but not my "box within 0.02" guess: boxes were clearly better.
+
+**Diagnosis:**
+- There is detectable structure. It is the layout structure that both the images and the relation words encode.
+- The test had power: label-null significance was 16/16, and the layout null had 1829 distinct permutations.
+- This is not insufficient sensitivity.
+- **Observation:** partial RSA stays positive after removing the layout RDM (16/16). Some shared variance is not captured by our 12 layout descriptors. Under the frozen rules that is not enough to claim genuine correspondence. It may reflect descriptors we did not include.
+
+**Consequence:**
+- H-033 (vision encoders and LMs share relational organisation beyond pixel layout) → **refuted** for this design.
+- Line C (vision → LM) keeps its object-level results (G3/G3b identity alignment). The relational claim is withdrawn.
+- No further variant is designed unless a new question motivates it (D-044).
