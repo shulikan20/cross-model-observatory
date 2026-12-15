@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
+*Top section "New on 15 December" added 2026-12-15 ~03:45 UTC. Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in every planned family.
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
@@ -14,7 +14,87 @@
 
 ---
 
-## New on 14 December (read this first)
+---
+
+## New on 15 December (read this first; D-042, your "next-round adjustments")
+
+**1. H-070 follow-up (RF-2): the two rule codes select by different criteria over the same candidates.**
+*Observation: pre-registered, val split, 4 models, competence-gated. Not yet confirmed on held-out items. The test-split run (H-071) is pre-registered.*
+
+- **Design.** New rules, each tested only where the model can actually do it (D-042 item 2):
+  - names with coin counts ("whichever has more coins"; "the first of a and b"), including **tied** coin counts;
+  - animals ordered by size, with no numbers anywhere;
+  - two-digit numbers.
+
+  The codes are "larger/smaller" (max/min) and "first/second", built as before.
+- **The max/min code acts as a size criterion:**
+  - it works on two-digit numbers (4/4 models);
+  - it works on animals ordered by real-world size (3/3 eligible), and the animal-size code works back on numbers (4/4);
+  - it does nothing when the two candidates are tied (3/3; |E| ≤ 0.10);
+  - it does nothing inside a first/second rule (3/3).
+
+  So it is not a procedure on number tokens, and not tied to the 1–9 frame.
+- **The first/second code acts by position:**
+  - it works on names, animals and two-digit numbers (both Qwen models; weak in SmolLM);
+  - it still works on tied candidates;
+  - on every size rule it pushes toward whichever candidate comes first. In Qwen-3B on "more coins" that is +2.42 when the first person is richer, −2.07 when the second is.
+- **Wording, per your note:** *different internal codes control distinct selection criteria over a shared set of candidate outputs.* I have **not** shown a shared output-selection stage. My earlier phrase "a shared 'which operand' readout" is withdrawn as an interpretation (D-042).
+- **Unexplained asymmetry:** the position code moves size rules, but the size code does not move position rules. A guess to test causally: a first/second rule leaves no size comparison active for the size code to act on.
+- **Competence decides a lot:**
+  - OLMo ignores the rule on names and animals, so it is ineligible there. SmolLM cannot do "more coins".
+  - Qwen-1.5B passes "more coins" only when the richer person is named first, so it may be answering by position. That check (order balance) was added after looking and is flagged. It is fixed in advance for the test run.
+  - None of these failures is read as a difference in representation.
+
+**2. COM-2 (the Ramesh & Li-style latent channel) is negative in all 3 receivers.**
+- Text carries the attributes almost perfectly (0.98–1.02).
+- The receiver's own sentence-final state, written at the last token or the context end (replace or mean, 3 depths), carries ≤ 0.12, and OLMo carries 0.
+- One faint specificity signal: 23–26% wrong-attribute answers against 12.5% chance.
+- **Scope:** these methods, this task, these models.
+- The cross-depth variant (COM-2b) is running now under a stopping rule fixed in advance: if it is also negative, this line stops and the next communication test uses a graded-information or reasoning task.
+
+**3. H-033 stays alive and unconfirmed.** A redesign is written (`docs/h033_redesign.md`) to separate relational correspondence from stimulus-induced structure:
+- 16+ relation kinds, several of which share a layout but differ in meaning;
+- independent object pairs per relation;
+- balanced figure/ground roles;
+- a null that permutes relation labels only among layout-equivalent relations;
+- box-only control images.
+
+It is not run yet.
+
+**4. H-069, phrased narrowly:** the procedural asymmetry is explained by target sensitivity along a shared direction. That does not establish that private components are absent.
+
+### Your four questions
+**Which experiments most sharply separate the explanations?**
+- **Ties and inside-position-rule tests (RF-2 P6/P7):**
+  - a size criterion predicts zero effect on tied candidates and inside a first/second rule;
+  - a hidden position component predicts an effect;
+  - an output-space code predicts an effect everywhere.
+
+  They gave zeros (3/3), and the first/second code moved tied candidates.
+- **Animals by size (P3):** no numbers anywhere, so a number-token procedure predicts nothing. Transfer was 0.58–0.72.
+- **The order split of the first/second code on size rules (P5):** a position code predicts opposite signs by order. It held in 4/4 models on two-digit numbers.
+- **Next, for the asymmetry:** add the size code to a first/second rule in a context that also poses a size comparison. If the code then acts, the "needs an active comparison" reading gains support. If it does not, the size code is simply inert outside size rules.
+
+**What would falsify each interpretation?**
+- **Size criterion:** the size code moves tied candidates (|E| ≥ 0.3 in ≥ 2 models), or animal ↔ number transfer collapses (< 0.2) on held-out items. These are H-071's kill criteria.
+- **Position criterion:** the first/second code moves both orders the same way on size rules, or fails on tied candidates.
+- **A shared selection stage** (not claimed): would be supported if ablating one component removes both codes' effects, and contradicted if the two codes need disjoint components. That test is not designed yet.
+- **COM latent channel:** COM-2b positive (self ≥ 0.25 in the same cross-depth condition in ≥ 2/3 receivers, with the wrong and noise controls behaving) would reopen it.
+- **H-033 as genuine correspondence:** fails if it does not beat the layout-matched null, or if box-only images align as well as object images.
+
+**Redundant or low-value:**
+- More position or depth variants of the single-state attribute channel (COM-1/2/2b).
+- More procedural max/min wordings: small models cannot execute them, so they say nothing about representation.
+- Rerunning raw-similarity metrics without calibration.
+- Testing OLMo on rules it ignores.
+
+**What to stop rather than extend:**
+- The discrete-attribute latent-channel line, if COM-2b is negative, as pre-registered.
+- Procedure-variant max/min rules below 3B.
+- Uncalibrated vision–language similarity claims.
+- Further H-069-style direction-splitting without a competence-matched target.
+
+## New on 14 December
 
 1. **Models mark "which of two rules applies" with a compact code; it records how the rule's wording differs, and it is used** (Block A).
 
@@ -370,7 +450,7 @@ Predictions that failed, all logged:
 **Revised order:**
 1. geometry recalibration (**done**: H-027 and H-028 survive; H-033 downgraded to alive);
 2. rule-content factorial (what the H-057/H-060 code tracks: function, procedure, interpretation, wording or output space; Todd et al. as reference). **First results, RF-1 and RF-1b:**
-   - A "first → second" code moves max/min answers by operand position in all 4 models; **confirmed on held-out items (H-070; 3/3 eligible models, 2 families; OLMo ineligible)**. The max/min code moves first/second answers by size. Each code carries its own function within a shared "which operand" readout, so the codes are not output-space codes.
+   - A "first → second" code moves max/min answers by operand position in all 4 models; **confirmed on held-out items (H-070; 3/3 eligible models, 2 families; OLMo ineligible)**. The max/min code moves first/second answers by size. Each code keeps its own selection criterion when moved into the other rule, so the codes are not output-space codes. (A shared readout stage is *not* shown; see 15 December.)
    - The procedure factor is still open: small models fail max/min rules worded through a reversed concept ("a + b minus the smaller…").
    - In Qwen, the max/min code switches procedural wordings strongly, but not the reverse. A dose test traced this to differential *sensitivity* along a shared direction (H-069 refuted).
    - Some models partly read "first/second" as "smaller/larger".
