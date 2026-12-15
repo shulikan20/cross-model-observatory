@@ -3,6 +3,16 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-rq1-screen
+    where: mac   # competence screen, TRAIN only, of candidate held-out families (StableLM-2, Falcon3) for RQ1; no effects measured
+    deps: []
+    done: runs/p2-rq1-screen/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_screen.yaml && python3 experiments/p2_rq1_score.py p2-rq1-screen
+  - id: p2-rq1-indep-screen
+    where: mac   # same screen on the independent stimuli' TRAIN split
+    deps: [p2-rq1-screen]
+    done: runs/p2-rq1-indep-screen/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_indep_screen.yaml && python3 experiments/p2_rq1_score.py p2-rq1-indep-screen
   - id: p2-org1
     where: cloud   # (moved to the container: Mac busy with RQ1) ORG-1 model organisms (FINDINGS 2026-12-15 "Pre-registration: ORG-1"); CPU, no HF downloads
     deps: []

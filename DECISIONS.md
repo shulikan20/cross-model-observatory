@@ -440,3 +440,11 @@ Full reasoning: `docs/strategic_review_2026-12-15.md` (written at the user's req
   - after a failed prediction, write which hypothesis loses support before designing any follow-up.
 - **Stopping rule:** if RQ1 finds concept injection, the criterion vocabulary is retired and line-A mechanism work stops.
 - **G3c:** finishes its single pre-registered look unchanged.
+
+## D-045 (2026-12-15): new held-out families for RQ1, screened before use
+RQ1 confirmation could not be read in Pythia-1.4B or OLMo-1B: they fail even the stated rules on the test items. Choosing them on an S2-only pilot was a design error.
+- **Decision:** screen ungated, hook-compatible families on the TRAIN split for competence on every RQ1 rule before any effect is measured.
+  - Candidates: StableLM-2-1.6B, Falcon3-1B, Falcon3-3B (Llama-architecture).
+  - Excluded: Llama and Gemma (gated; ask-list), Phi-2 (lm_head bias; our log-prob readout ignores it), Granite (logit scaling).
+- **Next:** pre-register a held-out-family confirmation of H-081 on the test split (lab and independent stimuli) in the families that pass the size gates.
+- **Note:** this is a new test chosen after seeing RQ1, aimed at the one clause that could not be read. It is not a re-run of a failed test.

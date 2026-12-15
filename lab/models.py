@@ -22,6 +22,10 @@ MODELS = {
     "pythia160m": ("EleutherAI/pythia-160m", "50f5173d932e8e61f858120bcb800b97af589f46"),
     "pythia410m": ("EleutherAI/pythia-410m", "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f"),
     "pythia1.4b": ("EleutherAI/pythia-1.4b", "fedc38a16eea3bd36a96b906d78d11d2ce18ed79"),
+    # added 2026-12-15: candidate held-out families for RQ1 (ungated; screened for competence before use)
+    "stablelm1.6b": ("stabilityai/stablelm-2-1_6b", "f499ead74c53749bd93cebc6ce8bc0d7bdf1eaef"),
+    "falcon1b": ("tiiuae/Falcon3-1B-Base", "cb37ef3559b157b5c9d9226296ba01a5162da1f7"),
+    "falcon3b": ("tiiuae/Falcon3-3B-Base", "092c29e3114ff551bd06b93b85424cdb525d227c"),
 }
 # random-initialisation floor: same architecture and tokenizer as the base model, weights from config only
 # (seeded). Name "rand:<base>". Pythia checkpoints: "<pythia name>@step<N>" (revision = that branch).
