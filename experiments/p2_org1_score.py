@@ -19,7 +19,8 @@ import numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 
-def main(name="p2-org1"):
+def main(name="p2-org1", pkey="p4"):
+    """pkey: position key of the edit set (ORG-1: p4; ORG-2: p2-3-4, cross rows carry the same key)."""
     run = os.path.join(ROOT, "runs", name)
     r = json.load(open(os.path.join(run, "results.json")))
     M = r["models"]
@@ -28,12 +29,14 @@ def main(name="p2-org1"):
     cond_ok = {}
     for c in "AB":
         ks = [k for k in M if k.startswith(c)]
-        cond_ok[c] = sum(comp[k] for k in ks) >= 4
+        cond_ok[c] = sum(comp[k] for k in ks) >= 4 if "analysed" not in r else sum(k.startswith(c) for k in r["analysed"]) >= r.get("_use_seeds", 5)
         lines.append(f"condition {c}: competent {sum(comp[k] for k in ks)}/{len(ks)} -> counts={cond_ok[c]}; "
                      + ", ".join(f"{k}:{min(M[k]['acc_eval'].values()):.2f}" for k in ks))
     out["cond_ok"] = cond_ok
     alphas = sorted({float(k.split("|")[1]) for row in r["cross"] for k in row if k.startswith("size|")})
-    rows = [x for x in r["cross"] if x["pos"] == 4 and comp.get(x["Y"]) and (x["kind"] == "floor" or comp.get(x["X"]))]
+    cpos = 4 if pkey == "p4" else pkey
+    use = set(r.get("analysed", [k for k in M if comp[k]]))
+    rows = [x for x in r["cross"] if x["pos"] == cpos and x["Y"] in use and (x["kind"] == "floor" or x["X"] in use)]
     out["h080"] = {}
     for crit in ("size", "pos"):
         astar = None
@@ -46,10 +49,12 @@ def main(name="p2-org1"):
             lines.append(f"H-080 {crit}: UNREADABLE"); continue
         rho = {}
         for kind in ("same", "disjoint", "floor"):
-            v = [x[f"{crit}|{astar:g}"]["mapped"] / x[f"{crit}|{astar:g}"]["own"] for x in rows
-                 if x["kind"] == kind and x[f"{crit}|{astar:g}"]["own"] > 0]
+            # rho above sham (defined 2026-12-15 before ORG-2 results; ORG-1 had no readable rho): (mapped-sham)/(own-sham)
+            sh = lambda y: M[y].get(f"sham:{crit}|{pkey}", 0.0)  # noqa: E731
+            v = [(x[f"{crit}|{astar:g}"]["mapped"] - sh(x["Y"])) / (x[f"{crit}|{astar:g}"]["own"] - sh(x["Y"])) for x in rows
+                 if x["kind"] == kind and x[f"{crit}|{astar:g}"]["own"] - sh(x["Y"]) > 0.05]
             cos = [x[f"{crit}|{astar:g}"]["cos"] for x in rows if x["kind"] == kind]
-            r2 = [x["map_r2"] for x in rows if x["kind"] == kind]
+            r2 = [x.get(f"map_r2|{crit}", x.get("map_r2")) for x in rows if x["kind"] == kind]
             rho[kind] = dict(n=len(v), mean=float(np.mean(v)) if v else float("nan"),
                              lo=float(np.min(v)) if v else float("nan"), hi=float(np.max(v)) if v else float("nan"),
                              cos=float(np.mean(cos)) if cos else float("nan"), map_r2=float(np.mean(r2)) if r2 else float("nan"))
@@ -68,13 +73,13 @@ def main(name="p2-org1"):
             for k, x in rho.items()))
     m3a = {}
     for c in "AB":
-        ks = [k for k in M if k.startswith(c) and comp[k]]
+        ks = [k for k in M if k.startswith(c) and k in use]
         for crit in ("size", "pos"):
-            diffs = [M[k][f"dose:{crit}|p4|1"] - M[k][f"rand:{crit}|p4|1"] for k in ks]
+            diffs = [M[k][f"dose:{crit}|{pkey}|1"] - M[k][f"rand:{crit}|{pkey}|1"] for k in ks]
             m3a[f"{c}|{crit}"] = dict(n_pass=int(sum(x >= 0.4 for x in diffs)), n=len(diffs), diffs=[round(x, 3) for x in diffs])
     out["m3a"] = dict(cells=m3a, passes=bool(all(v["n_pass"] >= min(4, v["n"]) and v["n"] >= 4 for v in m3a.values())))
     lines.append(f"M3-a: passes={out['m3a']['passes']}  " + "; ".join(f"{k} {v['n_pass']}/{v['n']} {v['diffs']}" for k, v in m3a.items()))
-    tr = [M[k]["mag_r2"] for k in M if k[0] in "AB" and comp[k]]
+    tr = [M[k]["mag_r2"] for k in M if k[0] in "AB" and k in use]
     rd = [M[k]["mag_r2"] for k in M if k.startswith("rand")]
     out["m3b"] = dict(trained=tr, rand=rd, passes=bool(tr and min(tr) >= 0.5 and max(rd) <= 0.2))
     lines.append(f"M3-b: passes={out['m3b']['passes']}  trained {[round(x, 2) for x in tr]}  rand {[round(x, 2) for x in rd]}")

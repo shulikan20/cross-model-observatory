@@ -75,6 +75,8 @@ def score_model(d):
         if not out["elig"].get(T, {}).get("eligible") or T in ("maxmin", "firstsec", "ex_mm", "ex_fs"):
             continue
         U = [r for r in R if r["used"]]
+        if "x_full" not in U[0]:  # competence-only rows (screens): no intervention data
+            continue
         crit = "size" if T in SIZE_T else "pos"
         for kind, srcs in SRC.items():
             for s in srcs + ("opswap", "rand0", "own"):

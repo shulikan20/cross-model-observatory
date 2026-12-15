@@ -1,0 +1,302 @@
+19:21:24 [mem] footprint 0.2 GB (settled None, RAM 16 GB)
+19:21:25 [org] A seed 0 step 0 loss 3.2481
+19:22:08 [org] A seed 0 step 1000 loss 0.0006
+19:22:54 [org] A seed 0 step 2000 loss 0.0002
+19:23:24 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+19:24:13 [org] A seed 0 step 3000 loss 0.0006
+19:25:02 [org] A seed 0 step 4000 loss 0.0004
+19:25:24 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+19:25:43 [org] A seed 0 step 5000 loss 0.0003
+19:26:27 [org] A seed 0 step 6000 loss 0.0001
+19:27:17 [org] A seed 0 step 7000 loss 0.0001
+19:27:24 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+19:28:04 [org] A seed 0 step 8000 loss 0.0000
+19:28:54 [org] A seed 0 step 9000 loss 0.0000
+19:29:24 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+19:29:38 [org] A seed 0 step 10000 loss 0.0000
+19:30:26 [org] A seed 0 step 11000 loss 0.0000
+19:31:14 [org] A seed 0 step 11999 loss 0.0000
+19:31:14 [org1] trained A0 (590s)
+19:31:14 [org] A seed 1000 step 0 loss 3.1518
+19:31:24 [mem] footprint 0.3 GB (settled 0.3, RAM 16 GB)
+19:32:02 [org] A seed 1000 step 1000 loss 0.0006
+19:32:55 [org] A seed 1000 step 2000 loss 0.0002
+19:33:24 [mem] footprint 0.3 GB (settled 0.3, RAM 16 GB)
+19:34:24 [org] A seed 1000 step 3000 loss 0.0006
+19:35:20 [org] A seed 1000 step 4000 loss 0.0004
+19:35:24 [mem] footprint 0.3 GB (settled 0.3, RAM 16 GB)
+19:36:08 [org] A seed 1000 step 5000 loss 0.0002
+19:36:50 [org] A seed 1000 step 6000 loss 0.0001
+19:37:24 [mem] footprint 0.3 GB (settled 0.3, RAM 16 GB)
+19:37:34 [org] A seed 1000 step 7000 loss 0.0001
+19:38:24 [org] A seed 1000 step 8000 loss 0.0000
+19:39:11 [org] A seed 1000 step 9000 loss 0.0000
+19:39:24 [mem] footprint 0.3 GB (settled 0.3, RAM 16 GB)
+19:40:04 [org] A seed 1000 step 10000 loss 0.0000
+19:40:54 [org] A seed 1000 step 11000 loss 0.0000
+19:41:24 [mem] footprint 0.3 GB (settled 0.3, RAM 16 GB)
+19:41:40 [org] A seed 1000 step 11999 loss 0.0000
+19:41:40 [org1] trained A1 (626s)
+19:41:40 [org] A seed 2000 step 0 loss 3.3267
+19:42:21 [org] A seed 2000 step 1000 loss 0.0006
+19:43:08 [org] A seed 2000 step 2000 loss 0.0002
+19:43:24 [mem] footprint 0.3 GB (settled 0.3, RAM 16 GB)
+19:43:51 [org] A seed 2000 step 3000 loss 0.0001
+19:44:48 [org] A seed 2000 step 4000 loss 0.0006
+19:45:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+19:45:37 [org] A seed 2000 step 5000 loss 0.0004
+19:46:22 [org] A seed 2000 step 6000 loss 0.0003
+19:47:10 [org] A seed 2000 step 7000 loss 0.0002
+19:47:24 [mem] footprint 0.3 GB (settled 0.3, RAM 16 GB)
+19:47:58 [org] A seed 2000 step 8000 loss 0.0001
+19:48:47 [org] A seed 2000 step 9000 loss 0.0001
+19:49:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+19:49:34 [org] A seed 2000 step 10000 loss 0.0000
+19:50:15 [org] A seed 2000 step 11000 loss 0.0000
+19:51:00 [org] A seed 2000 step 11999 loss 0.0000
+19:51:00 [org1] trained A2 (561s)
+19:51:01 [org] A seed 3000 step 0 loss 3.4912
+19:51:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+19:51:49 [org] A seed 3000 step 1000 loss 0.0007
+19:52:35 [org] A seed 3000 step 2000 loss 0.0002
+19:53:22 [org] A seed 3000 step 3000 loss 0.0001
+19:53:24 [mem] footprint 0.3 GB (settled 0.3, RAM 16 GB)
+19:54:08 [org] A seed 3000 step 4000 loss 0.0006
+19:54:56 [org] A seed 3000 step 5000 loss 0.0004
+19:55:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+19:55:39 [org] A seed 3000 step 6000 loss 0.0002
+19:56:23 [org] A seed 3000 step 7000 loss 0.0001
+19:57:08 [org] A seed 3000 step 8000 loss 0.0001
+19:57:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+19:57:53 [org] A seed 3000 step 9000 loss 0.0000
+19:58:36 [org] A seed 3000 step 10000 loss 0.0000
+19:59:19 [org] A seed 3000 step 11000 loss 0.0000
+19:59:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:00:04 [org] A seed 3000 step 11999 loss 0.0000
+20:00:04 [org1] trained A3 (543s)
+20:00:04 [org] A seed 4000 step 0 loss 3.3774
+20:00:48 [org] A seed 4000 step 1000 loss 0.0006
+20:01:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:01:32 [org] A seed 4000 step 2000 loss 0.0002
+20:02:17 [org] A seed 4000 step 3000 loss 0.0001
+20:03:01 [org] A seed 4000 step 4000 loss 2.4579
+20:03:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:03:43 [org] A seed 4000 step 5000 loss 0.0008
+20:04:28 [org] A seed 4000 step 6000 loss 0.0005
+20:05:15 [org] A seed 4000 step 7000 loss 0.0003
+20:05:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:05:54 [org] A seed 4000 step 8000 loss 0.0002
+20:06:35 [org] A seed 4000 step 9000 loss 0.0001
+20:07:17 [org] A seed 4000 step 10000 loss 0.0001
+20:07:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:08:00 [org] A seed 4000 step 11000 loss 0.0001
+20:08:44 [org] A seed 4000 step 11999 loss 0.0001
+20:08:44 [org1] trained A4 (520s)
+20:08:44 [org] B seed 1 step 0 loss 3.1613
+20:09:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:09:35 [org] B seed 1 step 1000 loss 0.0006
+20:10:20 [org] B seed 1 step 2000 loss 0.0002
+20:11:06 [org] B seed 1 step 3000 loss 0.0001
+20:11:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:11:52 [org] B seed 1 step 4000 loss 0.0017
+20:12:38 [org] B seed 1 step 5000 loss 0.0009
+20:13:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:13:25 [org] B seed 1 step 6000 loss 0.0004
+20:14:11 [org] B seed 1 step 7000 loss 0.0002
+20:14:57 [org] B seed 1 step 8000 loss 0.0001
+20:15:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:15:42 [org] B seed 1 step 9000 loss 0.0001
+20:16:27 [org] B seed 1 step 10000 loss 0.0000
+20:17:12 [org] B seed 1 step 11000 loss 0.0000
+20:17:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:18:05 [org] B seed 1 step 11999 loss 0.0000
+20:18:05 [org1] trained B0 (561s)
+20:18:05 [org] B seed 1001 step 0 loss 3.2847
+20:18:56 [org] B seed 1001 step 1000 loss 0.0007
+20:19:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:19:47 [org] B seed 1001 step 2000 loss 0.0003
+20:21:02 [org] B seed 1001 step 3000 loss 0.0005
+20:21:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:22:11 [org] B seed 1001 step 4000 loss 0.0005
+20:22:57 [org] B seed 1001 step 5000 loss 0.0003
+20:23:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:23:45 [org] B seed 1001 step 6000 loss 0.0002
+20:24:33 [org] B seed 1001 step 7000 loss 0.0001
+20:25:23 [org] B seed 1001 step 8000 loss 0.0000
+20:25:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:26:07 [org] B seed 1001 step 9000 loss 0.0000
+20:26:55 [org] B seed 1001 step 10000 loss 0.0000
+20:27:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:27:44 [org] B seed 1001 step 11000 loss 0.0000
+20:28:28 [org] B seed 1001 step 11999 loss 0.0000
+20:28:28 [org1] trained B1 (623s)
+20:28:28 [org] B seed 2001 step 0 loss 3.1690
+20:29:16 [org] B seed 2001 step 1000 loss 0.0006
+20:29:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:30:02 [org] B seed 2001 step 2000 loss 0.0002
+20:30:52 [org] B seed 2001 step 3000 loss 0.0001
+20:31:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:31:47 [org] B seed 2001 step 4000 loss 0.0000
+20:33:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:33:28 [org] B seed 2001 step 5000 loss 0.0005
+20:34:30 [org] B seed 2001 step 6000 loss 0.0004
+20:35:21 [org] B seed 2001 step 7000 loss 0.0003
+20:35:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:36:15 [org] B seed 2001 step 8000 loss 0.0002
+20:37:04 [org] B seed 2001 step 9000 loss 0.0001
+20:37:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:37:51 [org] B seed 2001 step 10000 loss 0.0001
+20:38:40 [org] B seed 2001 step 11000 loss 0.0001
+20:39:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:39:27 [org] B seed 2001 step 11999 loss 0.0001
+20:39:27 [org1] trained B2 (659s)
+20:39:27 [org] B seed 3001 step 0 loss 3.2292
+20:40:09 [org] B seed 3001 step 1000 loss 0.0006
+20:40:55 [org] B seed 3001 step 2000 loss 0.0002
+20:41:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:41:42 [org] B seed 3001 step 3000 loss 0.3578
+20:42:40 [org] B seed 3001 step 4000 loss 0.0014
+20:43:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:43:28 [org] B seed 3001 step 5000 loss 0.0006
+20:44:15 [org] B seed 3001 step 6000 loss 0.0003
+20:45:00 [org] B seed 3001 step 7000 loss 0.0002
+20:45:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:45:47 [org] B seed 3001 step 8000 loss 0.0001
+20:46:38 [org] B seed 3001 step 9000 loss 0.0001
+20:47:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:47:30 [org] B seed 3001 step 10000 loss 0.0001
+20:48:15 [org] B seed 3001 step 11000 loss 0.0000
+20:49:01 [org] B seed 3001 step 11999 loss 0.0000
+20:49:01 [org1] trained B3 (574s)
+20:49:01 [org] B seed 4001 step 0 loss 3.3239
+20:49:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:49:46 [org] B seed 4001 step 1000 loss 0.0006
+20:50:29 [org] B seed 4001 step 2000 loss 0.0002
+20:51:16 [org] B seed 4001 step 3000 loss 0.0001
+20:51:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:52:01 [org] B seed 4001 step 4000 loss 0.0000
+20:53:17 [org] B seed 4001 step 5000 loss 0.0006
+20:53:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:54:05 [org] B seed 4001 step 6000 loss 0.0005
+20:54:54 [org] B seed 4001 step 7000 loss 0.0003
+20:55:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:55:41 [org] B seed 4001 step 8000 loss 0.0002
+20:56:27 [org] B seed 4001 step 9000 loss 0.0001
+20:57:12 [org] B seed 4001 step 10000 loss 0.0001
+20:57:24 [mem] footprint 0.4 GB (settled 0.3, RAM 16 GB)
+20:57:57 [org] B seed 4001 step 11000 loss 0.0001
+20:58:42 [org] B seed 4001 step 11999 loss 0.0001
+20:58:42 [org1] trained B4 (581s)
+20:58:42 [org1] A0: eval acc {'MAX': 0.98, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.43
+20:58:42 [org1] A1: eval acc {'MAX': 0.97, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.57
+20:58:42 [org1] A2: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.43
+20:58:43 [org1] A3: eval acc {'MAX': 0.88, 'MIN': 0.89, 'FIRST': 1.0, 'SECOND': 1.0} competent=False mag_r2=0.19
+20:58:43 [org1] A4: eval acc {'MAX': 0.79, 'MIN': 0.82, 'FIRST': 0.97, 'SECOND': 0.94} competent=False mag_r2=0.35
+20:58:43 [org1] B0: eval acc {'MAX': 0.86, 'MIN': 0.85, 'FIRST': 0.98, 'SECOND': 0.92} competent=False mag_r2=-0.39
+20:58:43 [org1] B1: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.67
+20:58:44 [org1] B2: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.55
+20:58:44 [org1] B3: eval acc {'MAX': 0.94, 'MIN': 0.88, 'FIRST': 0.95, 'SECOND': 0.97} competent=False mag_r2=0.47
+20:58:44 [org1] B4: eval acc {'MAX': 1.0, 'MIN': 0.92, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.53
+20:58:44 [org1] rand0: eval acc {'MAX': 0.0, 'MIN': 0.15, 'FIRST': 0.02, 'SECOND': 0.05} competent=False mag_r2=-0.41
+20:58:44 [org1] rand1: eval acc {'MAX': 0.0, 'MIN': 0.0, 'FIRST': 0.0, 'SECOND': 0.0} competent=False mag_r2=0.07
+20:58:45 [org1] cross A0->A1 (same) done
+20:58:45 [org1] cross A0->A2 (same) done
+20:58:45 [org1] cross A0->A3 (same) done
+20:58:45 [org1] cross A0->A4 (same) done
+20:58:45 [org1] cross A0->B0 (disjoint) done
+20:58:45 [org1] cross A0->B1 (disjoint) done
+20:58:45 [org1] cross A0->B2 (disjoint) done
+20:58:45 [org1] cross A0->B3 (disjoint) done
+20:58:45 [org1] cross A0->B4 (disjoint) done
+20:58:46 [org1] cross A1->A0 (same) done
+20:58:46 [org1] cross A1->A2 (same) done
+20:58:46 [org1] cross A1->A3 (same) done
+20:58:46 [org1] cross A1->A4 (same) done
+20:58:46 [org1] cross A1->B0 (disjoint) done
+20:58:46 [org1] cross A1->B1 (disjoint) done
+20:58:46 [org1] cross A1->B2 (disjoint) done
+20:58:46 [org1] cross A1->B3 (disjoint) done
+20:58:46 [org1] cross A1->B4 (disjoint) done
+20:58:46 [org1] cross A2->A0 (same) done
+20:58:46 [org1] cross A2->A1 (same) done
+20:58:47 [org1] cross A2->A3 (same) done
+20:58:47 [org1] cross A2->A4 (same) done
+20:58:47 [org1] cross A2->B0 (disjoint) done
+20:58:47 [org1] cross A2->B1 (disjoint) done
+20:58:47 [org1] cross A2->B2 (disjoint) done
+20:58:47 [org1] cross A2->B3 (disjoint) done
+20:58:47 [org1] cross A2->B4 (disjoint) done
+20:58:47 [org1] cross A3->A0 (same) done
+20:58:47 [org1] cross A3->A1 (same) done
+20:58:47 [org1] cross A3->A2 (same) done
+20:58:48 [org1] cross A3->A4 (same) done
+20:58:48 [org1] cross A3->B0 (disjoint) done
+20:58:48 [org1] cross A3->B1 (disjoint) done
+20:58:48 [org1] cross A3->B2 (disjoint) done
+20:58:48 [org1] cross A3->B3 (disjoint) done
+20:58:48 [org1] cross A3->B4 (disjoint) done
+20:58:48 [org1] cross A4->A0 (same) done
+20:58:48 [org1] cross A4->A1 (same) done
+20:58:48 [org1] cross A4->A2 (same) done
+20:58:48 [org1] cross A4->A3 (same) done
+20:58:49 [org1] cross A4->B0 (disjoint) done
+20:58:49 [org1] cross A4->B1 (disjoint) done
+20:58:49 [org1] cross A4->B2 (disjoint) done
+20:58:49 [org1] cross A4->B3 (disjoint) done
+20:58:49 [org1] cross A4->B4 (disjoint) done
+20:58:49 [org1] cross B0->A0 (disjoint) done
+20:58:49 [org1] cross B0->A1 (disjoint) done
+20:58:49 [org1] cross B0->A2 (disjoint) done
+20:58:49 [org1] cross B0->A3 (disjoint) done
+20:58:49 [org1] cross B0->A4 (disjoint) done
+20:58:49 [org1] cross B0->B1 (same) done
+20:58:50 [org1] cross B0->B2 (same) done
+20:58:50 [org1] cross B0->B3 (same) done
+20:58:50 [org1] cross B0->B4 (same) done
+20:58:50 [org1] cross B1->A0 (disjoint) done
+20:58:50 [org1] cross B1->A1 (disjoint) done
+20:58:50 [org1] cross B1->A2 (disjoint) done
+20:58:50 [org1] cross B1->A3 (disjoint) done
+20:58:50 [org1] cross B1->A4 (disjoint) done
+20:58:50 [org1] cross B1->B0 (same) done
+20:58:50 [org1] cross B1->B2 (same) done
+20:58:51 [org1] cross B1->B3 (same) done
+20:58:51 [org1] cross B1->B4 (same) done
+20:58:51 [org1] cross B2->A0 (disjoint) done
+20:58:51 [org1] cross B2->A1 (disjoint) done
+20:58:51 [org1] cross B2->A2 (disjoint) done
+20:58:51 [org1] cross B2->A3 (disjoint) done
+20:58:51 [org1] cross B2->A4 (disjoint) done
+20:58:51 [org1] cross B2->B0 (same) done
+20:58:51 [org1] cross B2->B1 (same) done
+20:58:51 [org1] cross B2->B3 (same) done
+20:58:51 [org1] cross B2->B4 (same) done
+20:58:52 [org1] cross B3->A0 (disjoint) done
+20:58:52 [org1] cross B3->A1 (disjoint) done
+20:58:52 [org1] cross B3->A2 (disjoint) done
+20:58:52 [org1] cross B3->A3 (disjoint) done
+20:58:52 [org1] cross B3->A4 (disjoint) done
+20:58:52 [org1] cross B3->B0 (same) done
+20:58:52 [org1] cross B3->B1 (same) done
+20:58:52 [org1] cross B3->B2 (same) done
+20:58:53 [org1] cross B3->B4 (same) done
+20:58:53 [org1] cross B4->A0 (disjoint) done
+20:58:53 [org1] cross B4->A1 (disjoint) done
+20:58:53 [org1] cross B4->A2 (disjoint) done
+20:58:53 [org1] cross B4->A3 (disjoint) done
+20:58:53 [org1] cross B4->A4 (disjoint) done
+20:58:54 [org1] cross B4->B0 (same) done
+20:58:54 [org1] cross B4->B1 (same) done
+20:58:54 [org1] cross B4->B2 (same) done
+20:58:54 [org1] cross B4->B3 (same) done
+20:58:54 [org1] cross rand0->A0 (floor) done
+20:58:54 [org1] cross rand0->A1 (floor) done
+20:58:54 [org1] cross rand0->A2 (floor) done
+20:58:55 [org1] cross rand0->A3 (floor) done
+20:58:55 [org1] cross rand0->A4 (floor) done
+20:58:55 [org1] cross rand0->B0 (floor) done
+20:58:55 [org1] cross rand0->B1 (floor) done
+20:58:55 [org1] cross rand0->B2 (floor) done
+20:58:55 [org1] cross rand0->B3 (floor) done
+20:58:55 [org1] cross rand0->B4 (floor) done
+20:58:55 [org1] done

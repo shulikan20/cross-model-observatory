@@ -54,11 +54,15 @@
 - **Diagnosis:** the agreement comes from layout geometry that both the pictures and the relation words encode, not from shared relational concepts.
 - The object-level vision → language results (G1, G2) stand.
 
-**5. Model organisms (ORG-1), pre-registered and queued on your Mac.**
-- Tiny transformers learn max/min/first/second over 16 entities with hidden magnitudes.
-- Two groups of 5 seeds each are trained on disjoint halves of the data.
-- Question (H-080): does a rule code transfer between models trained on *different* data from the same world as well as between models trained on the *same* data?
-- This is the first test where the ground truth is known and shared data is controlled.
+**5. Model organisms: ORG-1 gave no verdict; the diagnosis led to ORG-2 (running).**
+- These are tiny transformers that learn max/min/first/second over 16 entities with hidden magnitudes, 5 seeds on each of two disjoint halves of the data.
+- **Pre-registered outcome:** only 3/5 seeds per half met the competence bar (4/5 needed), so there is no verdict on H-080.
+- **The more useful finding (exploratory):** the rule is *not* held at the rule token or the prediction position, where I had placed the edits.
+  - After the first layer it is held at the two operand positions, as a "this one is selected" tag.
+  - Swapping those positions flips 0.77–1.00 of decisions; swapping where I had edited flips about 0.
+  - This was caught by the full-swap ceiling control.
+- **A second flaw, found before ORG-2:** the cross-model map was fit on inputs containing the very contrast being transferred, which makes transfer nearly automatic.
+- **ORG-2** fixes both (edits at the operand positions; maps fit without the tested contrast) and uses 10 seeds per half. It was pre-registered before running.
 
 **What is alive and what is dead now:**
 

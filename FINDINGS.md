@@ -6964,3 +6964,54 @@ I made two numerical slips in the summary sentence:
 - Its interchange flip is **not** ≤ 0.13 everywhere. In Qwen-1.5B it is 0.36 (dev) and 0.33 (test), which is why that model was UNDECIDED there. The other 7 readings are 0.04–0.16.
 
 The verdicts are unchanged.
+
+## 2026-12-15 21:06 UTC — Result (ORG-1): no H-080 verdict (competence 3/5 per condition); diagnosis: the edit sites missed where the rule is held
+`experiments/p2_org1.py` (container) → `runs/p2-org1/{results.json,score.txt}`. Scored with `experiments/p2_org1_score.py`, written before the results.
+
+**Pre-registered outcomes:**
+- **Competence:** A 3/5 (A3 0.88, A4 0.79 fail on MAX/MIN), B 3/5 (B0 0.85, B3 0.88 fail). Neither condition reaches 4/5, so **H-080 gets no verdict** (competence failure).
+- **M3-a fails:** code − random ≥ 0.4 in only 1/12 model × criterion cells.
+- **M3-b fails narrowly:** magnitude R² from the embeddings is 0.43–0.67 in competent models (two at 0.43 < 0.5); random-init −0.41 / 0.07.
+
+**Diagnosis 1 (competence):** settings were chosen on one seed per condition and 13–20 unseen far pairs. Seed-to-seed variance on MAX/MIN is larger than that check could show (0.79–1.00).
+
+**Diagnosis 2 (the intervention did not reach the representation):**
+- Even the full-state swap at the pre-registered sites (rule token p1, prediction position p4, after block 0) flips 0.00–0.03 of decisions in 5/6 competent models. Only A0 reaches 0.65 at p4.
+- Exploratory follow-up on the saved models (full-state swap from the MIN or SECOND input, after block 0):
+
+| criterion | p1 | p2 (first operand) | p3 (second operand) | p4 | p2–4 jointly | p1–4 jointly |
+|---|---|---|---|---|---|---|
+| size | 0.00–0.03 | 0.33–0.62 | 0.33–0.53 | 0 (A0 0.65) | 0.61–1.00 | 0.92–1.00 |
+| position | 0.00–0.02 | **0.97–1.00** | **0.00** | 0.00–0.02 | 0.77–1.00 | 1.00 |
+
+- **Observation:** after block 0 these organisms hold the rule at the **operand positions**, as something like a "this operand is selected" tag. They do not hold it at the rule token or the prediction position.
+  - For first/second, the first operand's slot alone decides.
+  - For max/min, the decision is split across both operand slots.
+- Block 1 then reads the tag from position 4.
+- **Speculation:** this resembles the LLM finding that late rule-code effects become answer identity (H-077).
+
+**What this means for the method:** the full-swap ceiling worked as a control. Without it, M3-a's failure would have read as "codes do nothing". The lesson carries to the LLM work: find where a variable is held (full swaps over position sets) before testing a direction inside it.
+
+**Next: ORG-2** (pre-registered separately):
+- edit at the operand positions (p2–4 jointly);
+- 10 seeds per condition, with the first 5 competent seeds used (the competence gate is fixed in advance and measures no effect);
+- the same H-080 rule.
+
+## 2026-12-15 21:09 UTC — Pre-registration: ORG-2 (H-080 retest with the ORG-1 diagnosis applied) — investigative
+`experiments/p2_org2.py`, `configs/p2_org2.yaml`, scored by `experiments/p2_org1_score.py p2-org2 p2-3-4`.
+
+**Changes from ORG-1** (all fixed before any ORG-2 result):
+1. **Edit site:** the operand and prediction positions jointly (p2–4), after block 0. Codes, unit directions and the random control are per position. p1, p4 and p2–3 are reported descriptively.
+2. **Seeds:** 10 per condition. The first 5 competent seeds per condition are analysed, using the same gate (≥ 0.9 eval accuracy on all rules). The gate measures no effect.
+   - Seeds 0–4 are the ORG-1 models (identical training seeds; weights reused).
+   - A condition with fewer than 5 competent seeds gets no verdict.
+3. **Circularity fix in the cross-model map** (found in the ORG-2 smoke test): a least-squares map fit on inputs of both rules reproduces their mean difference almost by construction whenever X's states encode the rule token. Random-init models do too (smoke: cos 0.99).
+   - The map for the size code is now fit on FIRST/SECOND inputs only, and the map for the position code on MAX/MIN inputs only.
+   - With this fix, smoke-test cosines dropped to 0.1–0.3.
+   - The ORG-1 cross design had the same flaw, but ORG-1 gave no verdict.
+4. **ρ above sham:** ρ = (mapped − sham) / (own − sham), with pairs with own − sham ≤ 0.05 dropped. α* is chosen as before.
+
+**Predictions:**
+- **H-080:** the rule is unchanged (supported if ρ_disjoint ≥ 0.8 · ρ_same and ρ_disjoint ≥ ρ_floor + 0.3; killed if ρ_disjoint < 0.5 · ρ_same).
+- **M3-a and M3-b:** unchanged, M3-a now at p2–4.
+- **Expectation, revised:** H-080 supported 45%. With the circularity removed, transfer now needs shared geometry of the rule code. That is less certain, and "no transfer even between same-data seeds" is a real possibility. The rule would then give PARTIAL or no clear verdict, and the diagnosis would be "codes are seed-specific", not "data-specific".
