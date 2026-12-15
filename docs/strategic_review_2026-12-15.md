@@ -1,6 +1,14 @@
 # Strategic research review — where the project actually stands
 
-*Written 2026-12-15, ~16:00 UTC, in answer to the user's "Strategic research review" request. This is my own assessment. It does not adopt the user's or ChatGPT's framing by default; where I disagree, I say so.*
+*Written 2026-12-15, ~16:00 UTC, in answer to the user's "Strategic research review" request.*
+
+> **Correction, ~16:15 UTC.** The first version gave two counts I hadn't computed; the evidence ledger (`docs/evidence_ledger.md`) computes them:
+> - **Line A's share:** 19 of 44 confirmed or supported hypotheses (≈ 43%), not "about 60%".
+> - **Number of lines:** seven, not six. Affect words are a line of their own.
+>
+> The conclusion is unchanged: line A is still by far the largest single line, and its confirmations are not independent of each other.
+
+* This is my own assessment. It does not adopt the user's or ChatGPT's framing by default; where I disagree, I say so.*
 
 **Labels:**
 - **Result:** pre-registered, one look at held-out items.
@@ -14,7 +22,7 @@
 ## 0. The short version
 
 1. **Count by independent lines of evidence, not by hypotheses.** We have about 77 hypotheses and about 20 marked "confirmed on held-out". Grouped by shared models, shared stimulus generators and shared intervention methods, they reduce to roughly **six lines of evidence**.
-   - One line (in-context "rule codes") holds about 60% of the confirmations.
+   - One line (in-context "rule codes") holds about 43% of the confirmations [corrected; see note above].
    - Within that line, the held-out tests check that effects are not tied to the particular items. They do **not** check that effects survive a change of generator, method or model family.
 2. **The strongest finding is not yet a scientific claim about criteria.** It is this:
    - a contrastive steering vector, built from two prompts that differ only in a stated rule, has a specific and reproducible *profile* of effects;
@@ -143,7 +151,7 @@ Three questions survive my filter. Each could come out negative, and each change
    - **Computed criterion confirmed:** S2 reproduces S1's profile (transfer to animals, null on ties, neutral-rule effect), with CIs overlapping S1, and the S2 interchange flip rate is ≥ 0.5. S3 fails at least two signature tests (e.g. it acts on ties, or doesn't act under the neutral rule) where S1 and S2 pass.
    - **Concept injection:** S3 reproduces S1's profile as well as S2 does or better, or S2 has no profile.
    - **Mixed (qualified):** S2 works but S3 also does. Rule codes then reuse the concept direction; the "criterion" is the concept itself. Quite interesting, and a clean, publishable clarification of what function and steering vectors carry. Todd et al. (2024 ✓) leave this open.
-7. **Worth it?** Yes. This one experiment decides what all of line A means, about 60% of our confirmations. Every outcome is reportable. It's CPU-cheap: the generators exist; S2 needs a new generator, S3 a sentence set.
+7. **Worth it?** Yes. This one experiment decides what all of line A means, about 43% of our confirmations [corrected]. Every outcome is reportable. It's CPU-cheap: the generators exist; S2 needs a new generator, S3 a sentence set.
 
 ### RQ2. Is cross-model transfer of a causally used variable more than generic linear mappability?
 

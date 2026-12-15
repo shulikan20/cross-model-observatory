@@ -288,7 +288,67 @@ def operator_order_items(seed=0):
     return out
 
 
-def all_items(seed=0, contrast=False, footprint=False, edit=False, para=False, neg=False, fact=False, order=False):
+# ---- RQ1 (D-044, 2026-12-15): example-induced rules (no criterion word) and concept contrasts (no rule). opt-in ----
+NOUNS = ["whale", "house", "stone", "tree", "box", "ship", "tower", "rock"]
+SIZE_ADJ = [("big", "small"), ("large", "small"), ("huge", "tiny"), ("enormous", "tiny"), ("giant", "little")]
+POS_ADJ = [("first", "second"), ("first", "last")]
+
+
+def _demo_twins(rid, sym, pool, fc, ff, k, rng):
+    """Twins whose rule is shown only by k order-balanced demonstrations (half larger-first): the clean twin's
+    demos are answered by fc, the flipped twin's by ff; the demo pairs are identical, so the twins differ only at
+    the demo answers. No word in the context names the criterion."""
+    out = []
+    lf = [p for p in pool["train"] if p[0] > p[1]]
+    sf = [p for p in pool["train"] if p[0] < p[1]]
+    for split, xs in pool.items():
+        for x, y in xs:
+            demos = rng.sample([p for p in lf if p != (x, y)], k // 2) + rng.sample([p for p in sf if p != (x, y)], k // 2)
+            rng.shuffle(demos)
+            for flipped in (False, True):
+                f = ff if flipped else fc
+                rule = "In Zeta notation: " + " ".join(f"{a} {sym} {b} = {f(a, b)}." for a, b in demos)
+                c_, f_ = fc(x, y), ff(x, y)
+                a_, b_ = (f_, c_) if flipped else (c_, f_)
+                out.append(dict(family="operator", rule=rid, basis="convention", labels=0, flipped=flipped,
+                                split=split, entity=f"{x}{sym}{y}", positive=True, rule_text=rule,
+                                query=f" So {x} {sym} {y} =", answer=str(a_), alt=str(b_)))
+    return out
+
+
+def _concept_twins(rid, sym, pool, adjs, rng):
+    """Twins that differ only in a descriptive adjective before a NEUTRAL rule ('one of a and b'): a concept
+    contrast at the same query positions, with no comparison rule. Nominal answers (max / min) only so that the
+    pair builder can align answers; these twins are code sources, never scored targets."""
+    out = []
+    for split, xs in pool.items():
+        for x, y in xs:
+            n, (wc, wf) = rng.choice(NOUNS), rng.choice(adjs)
+            verb = "came" if adjs is POS_ADJ else "was"
+            for flipped in (False, True):
+                rule = (f"The {n} {verb} {wf if flipped else wc}. "
+                        f"In Zeta notation, a {sym} b means one of a and b.")
+                c_, f_ = max(x, y), min(x, y)
+                a_, b_ = (f_, c_) if flipped else (c_, f_)
+                out.append(dict(family="operator", rule=rid, basis="convention", labels=0, flipped=flipped,
+                                split=split, entity=f"{x}{sym}{y}", positive=True, rule_text=rule,
+                                query=f" So {x} {sym} {y} =", answer=str(a_), alt=str(b_)))
+    return out
+
+
+def operator_example_items(seed=0, k=6):
+    rng = random.Random(seed + 50)
+    pairs = [(a, b) for a in range(1, 10) for b in range(1, 10) if a != b]
+    sp = _split(pairs, seed + 51)
+    out = _demo_twins("ex_mm", "◇", sp, max, min, k, rng)
+    out += _demo_twins("ex_fs", "◆", sp, lambda a, b: a, lambda a, b: b, k, rng)
+    out += _concept_twins("cx_size", "◇", sp, SIZE_ADJ, rng)
+    out += _concept_twins("cx_pos", "◇", sp, POS_ADJ, rng)
+    return out
+
+
+def all_items(seed=0, contrast=False, footprint=False, edit=False, para=False, neg=False, fact=False, order=False,
+              example=False):
     return (classify_items(seed) + law_items(seed) + operator_items(seed)
             + classify_items(seed, LABELS_1TOK, "classify1") + operator_sibling_items(seed)
             + (operator_contrast_items(seed) if contrast else [])
@@ -297,4 +357,5 @@ def all_items(seed=0, contrast=False, footprint=False, edit=False, para=False, n
             + (operator_para_items(seed) if para else [])
             + (operator_neg_items(seed) if neg else [])
             + (operator_fact_items(seed) if fact else [])
-            + (operator_order_items(seed) if order else []))
+            + (operator_order_items(seed) if order else [])
+            + (operator_example_items(seed) if example else []))

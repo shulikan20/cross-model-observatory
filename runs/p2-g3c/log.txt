@@ -83,3 +83,7 @@
 15:45:54 [mem] footprint 6.1 GB (settled 9.2, RAM 16 GB)
 15:46:01 [extract] rand:qwen1.5b 3904/6400  recall so far 0.001  108s
 15:46:47 [extract] rand:qwen1.5b 5184/6400  recall so far 0.001  154s
+15:47:30 [extract] rand:qwen1.5b: recall 0.001, max|h| 22, 198s
+15:47:42 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+15:47:58 [g3c] layout-matched permutations: 1829 distinct visited, 452 distinct in the sample of 500
+15:49:42 [mem] footprint 2.3 GB (settled None, RAM 16 GB)
