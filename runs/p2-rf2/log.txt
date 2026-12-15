@@ -41,3 +41,4 @@
 03:11:53 [mem] footprint 5.1 GB (settled 4.8, RAM 16 GB)
 03:13:53 [mem] footprint 5.1 GB (settled 4.8, RAM 16 GB)
 03:15:18 [aswap] smollm1.7b done (1129s); train twins {'maxmin': 30, 'firstsec': 30, 'opswap': 30, 'nm_more': 30, 'nm_first': 30, 'nm_ftie': 30, 'an_big': 30, 'an_first': 30, 'mm2': 30, 'fs2': 30}
+03:15:53 [mem] footprint 5.1 GB (settled 4.8, RAM 16 GB)
