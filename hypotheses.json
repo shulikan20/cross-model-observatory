@@ -978,11 +978,11 @@
    "mode": "investigative",
    "prediction": "Secondary criterion pre-registered in ORG-1/ORG-2 (H-080 rule applied to the position code): rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3.",
    "kill_criterion": "rho_disjoint < 0.5*rho_same.",
-   "status": "supported",
+   "status": "alive",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T21:47:05",
-   "updated": "2026-12-15T21:47:05"
+   "updated": "2026-12-15T23:38:23"
   },
   {
    "id": "H-083",
@@ -995,6 +995,18 @@
    "findings_ref": "",
    "created": "2026-12-15T23:04:59",
    "updated": "2026-12-15T23:06:25"
+  },
+  {
+   "id": "H-084",
+   "statement": "A single random-init seed is not a valid floor for map-based code transfer when the recipient's target subspace is low-dimensional: across random donors the floor ranges ~0-1 with arbitrary sign.",
+   "mode": "exploratory",
+   "prediction": "20 random nets: |cos|>=0.5, sign fraction 0.25-0.75, wide rho spread",
+   "kill_criterion": "sign consistent (>=0.9) or |cos|<0.3",
+   "status": "supported",
+   "family": "methods",
+   "findings_ref": "",
+   "created": "2026-12-15T23:38:23",
+   "updated": "2026-12-15T23:38:23"
   }
  ],
  "hypothesis_runs": [
@@ -1534,8 +1546,23 @@
    "evidence"
   ],
   [
+   "H-082",
+   "p2-org4-w1",
+   "evidence"
+  ],
+  [
+   "H-082",
+   "p2-org4-w2",
+   "evidence"
+  ],
+  [
    "H-083",
    "p2-org3",
+   "evidence"
+  ],
+  [
+   "H-084",
+   "p2-org2",
    "evidence"
   ]
  ],
@@ -2733,6 +2760,24 @@
    "alive",
    "ORG-3: PARTIAL. M3-a prime passes (per-order code causal). rho same 0.34, disjoint 0.44, floor 0.14; supported clause missed by 0.002 (0.438 < 0.440). Disjoint >= same: shared data do not help; transfer weak (cos 0.08-0.20).",
    "2026-12-15T23:06:25"
+  ],
+  [
+   "H-082",
+   "alive",
+   "Downgraded (exploratory floor diag, FINDINGS 2026-12-15): one-net floor was sign luck; 20 random nets give floor rho 0.00-0.99 (mean ~0.48). ORG-2 still passes vs the 20-net mean (0.84 vs 0.48) and trained maps are consistently signed (97-100% vs 62%). ORG-4 w1/w2 PARTIAL (floor 0.86/0.65).",
+   "2026-12-15T23:38:23"
+  ],
+  [
+   "H-084",
+   "supported",
+   "created",
+   "2026-12-15T23:38:23"
+  ],
+  [
+   "H-084",
+   "supported",
+   "ORG-2 floor diag: |cos| 0.60, positive 0.62, per-net rho 0.00-0.99; ARROW state PC1 explains 0.42-0.98 of variance.",
+   "2026-12-15T23:38:23"
   ]
  ]
 }
