@@ -91,3 +91,5 @@
 15:53:42 [mem] footprint 2.3 GB (settled None, RAM 16 GB)
 15:55:42 [mem] footprint 2.3 GB (settled None, RAM 16 GB)
 15:57:42 [mem] footprint 2.3 GB (settled 2.3, RAM 16 GB)
+16:00:34 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+16:00:46 [g3c] layout-matched permutations: 1829 distinct visited, 452 distinct in the sample of 500
