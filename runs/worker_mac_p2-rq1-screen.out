@@ -24,3 +24,41 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 21:15:26 [mem] footprint 5.8 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
 21:15:57 [mem] footprint 5.8 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
 21:16:29 [mem] footprint 5.9 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:17:00 [mem] footprint 6.0 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:17:31 [mem] footprint 6.0 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:18:03 [mem] footprint 6.1 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:18:34 [mem] footprint 6.2 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:19:05 [mem] footprint 6.3 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:19:37 [mem] footprint 6.4 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:20:08 [mem] footprint 6.5 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:20:39 [mem] footprint 6.6 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:21:11 [mem] footprint 6.7 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:21:43 [mem] footprint 6.8 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:22:14 [mem] footprint 6.9 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:22:46 [mem] footprint 6.5 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:23:17 [mem] footprint 5.9 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:23:48 [mem] footprint 5.9 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:24:20 [mem] footprint 6.0 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:24:51 [mem] footprint 6.0 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:25:22 [mem] footprint 6.1 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:25:54 [mem] footprint 5.7 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:26:25 [mem] footprint 5.7 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:26:57 [mem] footprint 5.8 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+Loading weights:   0%|          | 0/165 [00:00<?, ?it/s]Loading weights: 100%|██████████| 165/165 [00:00<00:00, 5806.80it/s]
+21:27:34 [mem] footprint 5.8 GB (settled 0.5, RAM 19 GB)  WARNING: growing, possible leak
+21:27:38 [rq1] falcon1b: train pairs {'operator/opswap': 30, 'operator/maxmin': 30, 'operator/firstsec': 30, 'operator/nm_more': 30, 'operator/nm_first': 30, 'operator/nm_ftie': 30, 'operator/an_big': 30, 'operator/mm2': 30, 'operator/fs2': 30, 'operator/ex_mm': 30, 'operator/ex_fs': 30, 'operator/cx_size': 30, 'operator/cx_pos': 30}; eval pairs {'operator/maxmin': 20, 'operator/firstsec': 20, 'operator/nm_more': 20, 'operator/nm_first': 20, 'operator/nm_ftie': 20, 'operator/an_big': 20, 'operator/mm2': 20, 'operator/fs2': 20, 'operator/ex_mm': 20, 'operator/ex_fs': 20}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rq1.py", line 267, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rq1.py", line 161, in main
+    sub[(f, r)] = np.linalg.svd(D.reshape(-1, D.shape[-1]), full_matrices=False)[2][: cfg["rank"]]
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py", line 1840, in svd
+    u, s, vh = gufunc(a, signature=signature)
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py", line 153, in _raise_linalgerror_svd_nonconvergence
+    raise LinAlgError("SVD did not converge")
+numpy.linalg.LinAlgError: SVD did not converge
