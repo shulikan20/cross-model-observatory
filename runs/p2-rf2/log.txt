@@ -1,1 +1,12 @@
 01:55:50 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+01:57:50 [mem] footprint 4.8 GB (settled None, RAM 16 GB)
+01:59:50 [mem] footprint 4.8 GB (settled None, RAM 16 GB)
+02:01:50 [mem] footprint 4.8 GB (settled None, RAM 16 GB)
+02:03:50 [mem] footprint 4.8 GB (settled None, RAM 16 GB)
+02:05:50 [mem] footprint 4.8 GB (settled 4.8, RAM 16 GB)
+02:07:50 [mem] footprint 4.8 GB (settled 4.8, RAM 16 GB)
+02:09:50 [mem] footprint 4.8 GB (settled 4.8, RAM 16 GB)
+02:11:50 [mem] footprint 4.8 GB (settled 4.8, RAM 16 GB)
+02:13:50 [mem] footprint 4.8 GB (settled 4.8, RAM 16 GB)
+02:15:26 [aswap] qwen1.5b done (1176s); train twins {'maxmin': 30, 'firstsec': 30, 'opswap': 30, 'nm_more': 30, 'nm_first': 30, 'nm_ftie': 30, 'an_big': 30, 'an_first': 30, 'mm2': 30, 'fs2': 30}
+02:15:50 [mem] footprint 1.8 GB (settled 4.8, RAM 16 GB)

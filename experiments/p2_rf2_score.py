@@ -46,6 +46,12 @@ def main():
             elig = len(used) >= 5 and own1 >= 0.3
             srcs = sorted({k.split("|")[0] for r in used for k in r if k.count("|") == 2})
             e = dict(n_used=len(used), n=len(rows), own1=own1, eligible=bool(elig), src={})
+            # POST-HOC (added 2026-12-15 after seeing qwen1.5b, flagged in FINDINGS): competence by operand order.
+            # For criterion targets, a gate passed only on one order means the model may be answering by position.
+            oc = {o: sum(first_higher(T, r["item"]) == o for r in used) for o in (1, -1)}
+            oa = {o: sum(first_higher(T, r["item"]) == o for r in rows) for o in (1, -1)}
+            e["order_used"] = {"hi_first": f"{oc[1]}/{oa[1]}", "hi_second": f"{oc[-1]}/{oa[-1]}"}
+            e["order_balanced"] = bool(min(oc.values()) >= 3) if T in ("maxmin", "nm_more", "an_big", "mm2") else None
             for s in srcs:
                 ks = [k for k in used[0] if k.startswith(s + "|")]
                 dose = {k.split("|")[2]: med([r[k] for r in used]) for k in ks}
@@ -100,7 +106,8 @@ def main():
     for m in out:
         lines.append(f"== {m}")
         for T, e in out[m]["targets"].items():
-            lines.append(f"  {T:9s} used {e['n_used']:2d}/{e['n']:2d} own1 {e['own1']:+.2f} {'ELIG' if e['eligible'] else 'inelig'}")
+            lines.append(f"  {T:9s} used {e['n_used']:2d}/{e['n']:2d} own1 {e['own1']:+.2f} {'ELIG' if e['eligible'] else 'inelig'}"
+                         + (f"  [post-hoc order competence {e['order_used']} balanced={e['order_balanced']}]" if e["order_balanced"] is not None else ""))
             if not e["eligible"]:
                 continue
             for s, v in e["src"].items():
