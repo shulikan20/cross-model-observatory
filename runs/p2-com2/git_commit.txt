@@ -1,1 +1,2 @@
 2026-12-14T23:34:06 43709459e787f5a721414c8a082f54fa60d4c857 argv=/home/user/cross-model-observatory/experiments/p2_com2.py --stage donor
+2026-12-14T23:40:15 43c120fa0f387c4743e662becbc4ae5cbd7da969-dirty argv=/home/user/cross-model-observatory/experiments/p2_com2.py --stage recipient

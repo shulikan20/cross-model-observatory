@@ -5906,3 +5906,9 @@ firstsec code → maxmin targets, by operand order:
 - **E5:** noise and none ≤ 0.1 throughout (control).
 
 **Decision rule:** if every latent condition stays ≤ 0.1 while text1 ≥ 0.4, then for these models and this task a single-state channel carries no attribute information at the Ramesh-like positions either. If E1 or E3 holds, COM-1's null was a position effect.
+
+## 2026-12-15 00:28 UTC — GC-1b explore split (same code): the same pattern as confirm
+- Holm-significant in 7/16 cells (rule 1 not met).
+- Image-only s_cal 0.46 vs floors 0.00–0.05 (rule 2 met).
+- τ for the image-only cells is 0.72–0.76.
+- H-033's downgrade to *alive* stands: the effect is large relative to the floors, but per-cell resolution with 8 relations is too low for corrected significance.
