@@ -1,0 +1,1 @@
+2026-12-16T00:46:57 d710bdfd22be991a9a80c2fdd2a6befad0a3b186 argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_org2.py --config configs/p2_org4_w3.yaml
