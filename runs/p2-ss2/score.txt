@@ -1,0 +1,64 @@
+== qwen1.5b  late layers {'0.8': 22, '0.85': 24, '0.95': 27}
+  firstsec  competent=True used 16/16  patch +0.93  pk1/4/16 +0.20 +0.28 +0.57
+     @0.8 F +0.80 O +0.20 pd +0.37 pdx -0.00 pu -0.03 pu2 -0.04 purand +0.00 prand +0.00 dnorm +0.28 dcos +0.99 ucos -0.00
+     @0.85 F +0.99 O +0.01 pd +0.21 pdx +0.03 pu +0.50 pu2 +0.46 purand -0.00 prand -0.00 dnorm +0.32 dcos +0.75 ucos +0.36
+     @0.95 F +1.00 O +0.00 pd +0.58 pdx +0.02 pu +0.64 pu2 +0.75 purand +0.00 prand +0.00 dnorm +0.21 dcos +0.73 ucos +0.35
+  fs2       competent=True used 16/16  patch +1.02  pk1/4/16 +0.08 +0.17 +0.27
+     @0.8 F +0.73 O +0.21 pd +0.39 pdx +0.01 pu +0.01 pu2 +0.01 purand -0.00 prand -0.01 dnorm +0.30 dcos +0.99 ucos -0.01
+     @0.85 F +0.99 O +0.01 pd +0.08 pdx +0.01 pu +0.34 pu2 +0.26 purand -0.00 prand -0.00 dnorm +0.34 dcos +0.64 ucos +0.45
+     @0.95 F +1.01 O -0.00 pd +0.42 pdx +0.00 pu +0.44 pu2 +0.33 purand -0.00 prand +0.00 dnorm +0.20 dcos +0.64 ucos +0.38
+  maxmin    competent=True used 16/16  patch +0.99  pk1/4/16 +0.19 +0.30 +0.45
+     @0.8 F +0.92 O +0.10 pd +0.53 pdx +0.02 pu +0.01 pu2 +0.01 purand +0.00 prand -0.00 dnorm +0.52 dcos +0.98 ucos +0.04
+     @0.85 F +0.97 O +0.02 pd +0.20 pdx -0.00 pu +0.24 pu2 +0.28 purand +0.00 prand -0.00 dnorm +0.51 dcos +0.83 ucos +0.32
+     @0.95 F +0.99 O -0.00 pd +0.13 pdx +0.00 pu +0.43 pu2 +0.51 purand -0.00 prand -0.00 dnorm +0.36 dcos +0.71 ucos +0.42
+  mm2       competent=True used 16/16  patch +0.93  pk1/4/16 +0.33 +0.45 +0.50
+     @0.8 F +0.89 O +0.00 pd +0.40 pdx +0.13 pu +0.04 pu2 +0.04 purand +0.00 prand -0.01 dnorm +0.56 dcos +0.97 ucos +0.03
+     @0.85 F +1.00 O +0.00 pd +0.34 pdx +0.02 pu +0.35 pu2 +0.37 purand +0.00 prand -0.00 dnorm +0.53 dcos +0.83 ucos +0.22
+     @0.95 F +1.00 O +0.00 pd +0.13 pdx -0.12 pu +0.49 pu2 +0.68 purand +0.00 prand -0.00 dnorm +0.35 dcos +0.75 ucos +0.27
+  nm_first  competent=True used 16/16  patch +1.01  pk1/4/16 +0.16 +0.28 +0.43
+     @0.8 F +1.00 O +0.01 pd +0.70 pdx -0.04 pu +0.03 pu2 +0.02 purand -0.00 prand +0.00 dnorm +0.39 dcos +0.98 ucos +0.01
+     @0.85 F +1.00 O +0.01 pd +0.16 pdx +0.03 pu +0.22 pu2 +0.18 purand +0.00 prand -0.00 dnorm +0.36 dcos +0.69 ucos +0.18
+     @0.95 F +1.00 O -0.00 pd +0.25 pdx +0.00 pu +0.41 pu2 +0.33 purand +0.00 prand +0.01 dnorm +0.25 dcos +0.70 ucos +0.19
+  tests {"P1@0.8": false, "P2@0.8": true, "revive@0.8": false, "P1@0.85": true, "P2@0.85": true, "revive@0.85": false, "P1@0.95": true, "P2@0.95": true, "revive@0.95": false, "P3": true, "P3_targets": ["firstsec", "fs2", "maxmin", "mm2", "nm_first"], "P4": true, "kill_O": false, "kill_pu2": false}
+== qwen3b  late layers {'0.8': 29, '0.85': 31, '0.95': 34}
+  firstsec  competent=True used 16/16  patch +1.02  pk1/4/16 +0.20 +0.03 +0.06
+     @0.8 F +0.72 O +0.34 pd +0.08 pdx +0.06 pu +0.02 pu2 +0.01 purand +0.00 prand +0.00 dnorm +0.44 dcos +0.94 ucos +0.04
+     @0.85 F +0.72 O +0.31 pd +0.20 pdx +0.04 pu +0.02 pu2 +0.02 purand -0.00 prand +0.00 dnorm +0.39 dcos +0.93 ucos +0.07
+     @0.95 F +0.72 O +0.34 pd +0.06 pdx +0.06 pu +0.12 pu2 +0.20 purand +0.00 prand +0.00 dnorm +0.34 dcos +0.63 ucos +0.34
+  fs2       competent=True used 16/16  patch +0.97  pk1/4/16 +0.36 +0.36 +0.38
+     @0.8 F +0.77 O +0.41 pd +0.33 pdx +0.01 pu +0.01 pu2 +0.01 purand +0.00 prand -0.00 dnorm +0.40 dcos +0.95 ucos +0.03
+     @0.85 F +0.77 O +0.38 pd +0.36 pdx +0.02 pu +0.01 pu2 +0.01 purand +0.00 prand -0.00 dnorm +0.36 dcos +0.94 ucos +0.07
+     @0.95 F +0.79 O +0.36 pd +0.01 pdx +0.02 pu +0.03 pu2 +0.05 purand +0.00 prand +0.00 dnorm +0.33 dcos +0.59 ucos +0.38
+  maxmin    competent=True used 16/16  patch +0.89  pk1/4/16 +0.20 +0.37 +0.40
+     @0.8 F +0.82 O +0.22 pd +0.16 pdx +0.11 pu +0.01 pu2 +0.01 purand -0.00 prand -0.00 dnorm +0.51 dcos +0.89 ucos +0.07
+     @0.85 F +0.82 O +0.22 pd +0.20 pdx +0.04 pu +0.02 pu2 +0.03 purand -0.00 prand -0.00 dnorm +0.51 dcos +0.88 ucos +0.12
+     @0.95 F +0.83 O +0.19 pd +0.08 pdx +0.00 pu +0.15 pu2 +0.22 purand -0.00 prand +0.00 dnorm +0.48 dcos +0.68 ucos +0.35
+  mm2       competent=True used 16/16  patch +0.91  pk1/4/16 +0.08 +0.34 +0.41
+     @0.8 F +0.82 O +0.13 pd +0.05 pdx +0.16 pu +0.01 pu2 +0.01 purand -0.00 prand -0.00 dnorm +0.51 dcos +0.86 ucos +0.02
+     @0.85 F +0.84 O +0.13 pd +0.08 pdx +0.09 pu +0.03 pu2 +0.02 purand -0.00 prand -0.00 dnorm +0.53 dcos +0.84 ucos +0.05
+     @0.95 F +0.86 O +0.13 pd +0.18 pdx +0.00 pu +0.27 pu2 +0.38 purand -0.00 prand +0.00 dnorm +0.52 dcos +0.64 ucos +0.28
+  nm_first  competent=True used 16/16  patch +1.00  pk1/4/16 +0.57 +0.53 +0.36
+     @0.8 F +0.97 O +0.04 pd +0.71 pdx +0.01 pu -0.01 pu2 -0.01 purand -0.00 prand -0.00 dnorm +0.28 dcos +0.97 ucos +0.00
+     @0.85 F +0.97 O +0.03 pd +0.57 pdx -0.00 pu -0.03 pu2 -0.04 purand +0.00 prand -0.00 dnorm +0.25 dcos +0.95 ucos +0.00
+     @0.95 F +1.00 O -0.01 pd -0.02 pdx +0.00 pu +0.24 pu2 +0.23 purand +0.00 prand +0.00 dnorm +0.22 dcos +0.51 ucos +0.31
+  tests {"P1@0.8": false, "P2@0.8": false, "revive@0.8": false, "P1@0.85": false, "P2@0.85": true, "revive@0.85": false, "P1@0.95": false, "P2@0.95": true, "revive@0.95": false, "P3": false, "P3_targets": ["mm2"], "P4": true, "kill_O": false, "kill_pu2": false}
+== smollm1.7b  late layers {'0.8': 19, '0.85': 20, '0.95': 23}
+  firstsec  competent=False used 10/16
+  fs2       competent=True used 13/16  patch +0.40  pk1/4/16 -0.04 +0.04 -0.19
+     @0.8 F +0.81 O +0.25 pd -0.22 pdx -0.06 pu -0.13 pu2 -0.17 purand +0.01 prand +0.01 dnorm +0.32 dcos +0.88 ucos +0.12
+     @0.85 F +0.82 O +0.25 pd -0.04 pdx +0.00 pu -0.23 pu2 -0.30 purand +0.00 prand -0.00 dnorm +0.29 dcos +0.80 ucos +0.15
+     @0.95 F +0.98 O +0.01 pd -0.00 pdx -0.03 pu -0.33 pu2 -0.33 purand +0.01 prand +0.00 dnorm +0.23 dcos +0.69 ucos +0.10
+  maxmin    competent=True used 16/16  patch +0.89  pk1/4/16 +0.20 +0.35 +0.38
+     @0.8 F +0.77 O +0.32 pd +0.30 pdx -0.01 pu +0.11 pu2 +0.04 purand -0.00 prand -0.00 dnorm +0.32 dcos +0.97 ucos +0.08
+     @0.85 F +0.83 O +0.24 pd +0.21 pdx -0.01 pu +0.18 pu2 +0.11 purand -0.00 prand +0.00 dnorm +0.33 dcos +0.87 ucos +0.13
+     @0.95 F +0.97 O +0.05 pd +0.29 pdx +0.04 pu +0.58 pu2 +0.68 purand +0.00 prand +0.00 dnorm +0.28 dcos +0.74 ucos +0.16
+  mm2       competent=True used 13/16  patch +0.79  pk1/4/16 +0.38 +0.40 +0.48
+     @0.8 F +0.87 O +0.09 pd +0.51 pdx +0.00 pu +0.15 pu2 +0.12 purand -0.00 prand -0.01 dnorm +0.34 dcos +0.97 ucos +0.07
+     @0.85 F +0.91 O +0.06 pd +0.38 pdx -0.01 pu +0.19 pu2 +0.17 purand -0.00 prand -0.00 dnorm +0.36 dcos +0.86 ucos +0.11
+     @0.95 F +0.99 O +0.01 pd +0.12 pdx +0.00 pu +0.44 pu2 +0.61 purand -0.00 prand +0.00 dnorm +0.31 dcos +0.71 ucos +0.12
+  nm_first  competent=True used 16/16  patch +0.53  pk1/4/16 +0.69 +0.38 +0.06
+     @0.8 F +0.99 O +0.01 pd +0.85 pdx -0.01 pu -0.06 pu2 -0.02 purand -0.00 prand +0.01 dnorm +0.11 dcos +0.87 ucos +0.04
+     @0.85 F +0.98 O +0.02 pd +0.69 pdx +0.00 pu -0.07 pu2 +0.00 purand +0.01 prand +0.01 dnorm +0.09 dcos +0.82 ucos +0.05
+     @0.95 F +0.98 O +0.02 pd -0.03 pdx -0.03 pu -0.51 pu2 -0.71 purand +0.01 prand -0.00 dnorm +0.09 dcos +0.68 ucos +0.10
+  tests {"P1@0.8": false, "P2@0.8": true, "revive@0.8": false, "P1@0.85": false, "P2@0.85": true, "revive@0.85": false, "P1@0.95": true, "P2@0.95": true, "revive@0.95": false, "P3": false, "P3_targets": ["maxmin", "mm2"], "P4": true, "kill_O": false, "kill_pu2": false}
+== aggregate {"P1_085_095": 1, "P2_all": false, "P3": 1, "P4": 3, "kill_O": 0, "kill_pu2": 0, "revive": 0, "n": 3, "H076": "partial"}

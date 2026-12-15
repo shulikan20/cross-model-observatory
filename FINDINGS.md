@@ -6485,3 +6485,39 @@ So the pattern of the val result is present in all three models on test. But the
 - **A shared stage would be revived** if pdx removal ≥ 0.5 on both criteria in ≥ 2 models.
 
 **Stopping rule:** after SS-2 the shared-stage line pauses unless that revival condition is met.
+
+## 2026-12-15 11:52 UTC — Result: SS-2, H-076 partial; no shared stage (cross-criterion removal ≈ 0 in 3/3); the late carrier shifts from a family-consistent direction to answer identity (investigative, val)
+**Verdict:** H-076 partial. Score: `runs/p2-ss2/score.txt`. Competent targets as in SS-1 (SmolLM firstsec excluded).
+- P1 (locus) holds at both 0.85 and 0.95 in 1/3 models (Qwen-1.5B); SmolLM only at 0.95.
+- P2 fails on one cell: Qwen-3B mm2 at 0.8, pdx 0.16 vs 0.15. Everywhere else pdx ≤ 0.13.
+- P3 holds in 1/3 models (Qwen-1.5B).
+- P4 holds in 3/3 models.
+- No kill: O ≥ 0.5 never occurs, and pu2 removal is never ≤ 0.05 on all targets.
+- The shared-stage revival condition is met in 0/3 models, so under the stopping rule that line pauses.
+
+**Result 1, locus:** after depth 0.75 the effect is carried mainly at the final position.
+- Qwen-1.5B: F 0.97–1.00 and O ≤ 0.02 from 0.85 on.
+- SmolLM: F 0.97–0.99 at 0.95.
+- Qwen-3B: other positions keep a share at every late depth. Position targets have O 0.31–0.38 even at 0.95 (F 0.72–0.79). F + O > 1 there, so both copies are sufficient on their own (redundant carriage), and neither restore alone removes the effect.
+
+**Result 2, no cross-criterion mediation (3/3 models).** Projecting out the other criterion's train-mean patch delta removes −0.12 to +0.16 (median ≈ 0.01) on every target at every depth. Together with SS-1, the size and position codes do not share a late final-position direction, whether it is defined from the output contrast (SS-1) or from the code-induced change (SS-2).
+
+**Result 3, the form changes with depth** (observation; it was predicted only in part by P3). At the final position:
+- **Depth 0.8:**
+  - the code-induced delta is nearly the same direction across items (cosine with the train mean 0.86–0.99);
+  - projecting out that one family direction removes up to 0.85 (nm_first) and 0.3–0.5 on the size targets in Qwen-1.5B and SmolLM;
+  - it is unrelated to the answer token (ucos ≈ 0; projecting out the answer direction removes ≈ 0).
+- **Depth 0.95:**
+  - the delta is less consistent (0.51–0.75);
+  - it is partly aligned with the specific answer's unembedding direction (ucos 0.10–0.42);
+  - **on the size targets**, projecting out the item's rank-2 answer span removes 0.51 / 0.68 (Qwen-1.5B), 0.22 / 0.38 (Qwen-3B) and 0.68 / 0.61 (SmolLM), with random-token spans ≈ 0;
+  - **on the position targets** the picture is mixed: 0.33–0.75 in Qwen-1.5B, 0.05–0.23 in Qwen-3B, and negative in SmolLM (−0.33 / −0.71), where the patch effects are weak (0.40 / 0.53).
+- **Reading (hypothesis):** around 0.8 the code acts through a family-specific abstract direction at the final position. By 0.95 that has been converted into "this specific token". That is why SS-1's single pooled late direction found nothing for size: it was measured where the effect is already answer-specific. The size codes complete this conversion more consistently than the position codes.
+
+**Result 4, rank:** even 16 train-derived directions at 0.85 remove ≤ 0.57 (≤ 0.48 on the size targets), well below what restoring the whole final position removes (≈ 1 in Qwen-1.5B). Part of the carried change is item-specific.
+
+**Diagnoses:**
+- **P1 failing in Qwen-3B** is "the representation is carried redundantly", not a measurement failure: both restores leave ≥ 0.2.
+- **SmolLM's negative answer-direction removals on the position targets** are in cells with weak patch effects (E 0.40–0.53). I don't interpret them.
+
+**Status:** H-076 alive (partial). The D-042 wording is unchanged, and the "separate codes" side is strengthened: no cross-mediation in 3/3 models, two ways of defining the direction.

@@ -898,5 +898,17 @@
   "kill": "Neither S in >=2 models -> not supported",
   "family": "",
   "updated": "2026-12-15T10:42:37"
+ },
+ {
+  "id": "H-076",
+  "plain": "",
+  "evidence": "",
+  "statement": "By depth 0.85 each rule code effect is carried in the final-position state as an item-specific change partly aligned with the answer token unembedding, not a shared low-rank selection direction.",
+  "mode": "investigative",
+  "status": "alive",
+  "prediction": "P1 F>=0.8,O<=0.15 at 0.85/0.95; P3 pu2 removal>=0.25 at 0.95 rising from 0.8; P2 pdx<=0.15; in >=2/3 models",
+  "kill": "O>=0.5 at 0.85 in >=2 models, or pu2 removal <= random+0.05 in >=2 models",
+  "family": "",
+  "updated": "2026-12-15T11:52:35"
  }
 ]

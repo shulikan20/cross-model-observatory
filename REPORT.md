@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b) and 05:47 UTC (H-071 result), 05:58 UTC (DP-1), 07:46 UTC (CC-1), 10:43 UTC (SS-1). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
+*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b) and 05:47 UTC (H-071 result), 05:58 UTC (DP-1), 07:46 UTC (CC-1), 10:43 UTC (SS-1), 11:52 UTC (SS-2). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in every planned family.
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
@@ -85,6 +85,17 @@ The val-split description below is unchanged:
 - **What it means for your D-042 question:** the wording "distinct internal codes control distinct selection criteria over a shared set of candidate outputs" stays. A shared output-selection mechanism is still not shown, and its most natural low-rank form has now been tested and not found.
 - **Not tested:** higher rank, other positions, attention outputs.
 
+**1d. SS-2: what carries a rule code's effect late in the network, and it is not shared between the two criteria.**
+*Investigative, val split, 3 models. H-076 partial; no kill criterion met.*
+- **Where:** after depth 0.75, the effect sits almost entirely in the final token's state in Qwen-1.5B (from 0.85) and SmolLM (by 0.95). Qwen-3B keeps a second, redundant copy at other positions.
+- **No overlap between the criteria (3/3 models):** removing the direction the *position* code induces does nothing to the size code's effect, and vice versa (median ≈ 0.01). That's now shown with two different ways of defining the late direction (SS-1 and SS-2).
+- **The form changes with depth:**
+  - At depth 0.8 the code's effect at the final token is one consistent direction per rule family, unrelated to which answer word comes out.
+  - By 0.95 it has partly turned into "this specific answer token": for the size rules, removing the answer word's own output direction takes away 22–68% of the effect in all 3 models (random words: 0%).
+  - That explains why SS-1's single late direction found nothing for size: it looked where the effect is already answer-specific.
+- **Not shared, not low-rank:** even 16 learned directions remove at most ~half of the effect late, so part of it is item-specific.
+- **Line status:** the shared-selection-stage question pauses here. The pre-registered revival condition (cross-removal ≥ 0.5 on both criteria) wasn't met in any model.
+
 **2. COM-2 (the Ramesh & Li-style latent channel) is negative in all 3 receivers.**
 - Text carries the attributes almost perfectly (0.98–1.02).
 - The receiver's own sentence-final state, written at the last token or the context end (replace or mean, 3 depths), carries ≤ 0.12, and OLMo carries 0.
@@ -129,7 +140,7 @@ It is not run yet.
 **What would falsify each interpretation?**
 - **Size criterion:** the size code moves tied candidates (|E| ≥ 0.3 in ≥ 2 models), or animal ↔ number transfer collapses (< 0.2) on held-out items. These are H-071's kill criteria.
 - **Position criterion:** the first/second code moves both orders the same way on size rules, or fails on tied candidates.
-- **A shared selection stage** (not claimed): would be supported if ablating one component removes both codes' effects, and contradicted if the two codes need disjoint components. SS-1 tested the low-rank late final-position version: not found (H-075 refuted at that scope). Still open: a stage at higher rank, at other positions, or in attention outputs.
+- **A shared selection stage** (not claimed): would be supported if ablating one component removes both codes' effects, and contradicted if the two codes need disjoint components. SS-1 tested the low-rank late final-position version: not found (H-075 refuted at that scope). SS-2 added restore-path and code-induced-direction tests: cross-criterion mediation ≈ 0 in 3/3 models. The line pauses.
 - **H-033 as genuine correspondence:** fails if it does not beat the layout-matched null, or if box-only images align as well as object images.
 
 **Redundant or low-value:**
