@@ -7117,3 +7117,30 @@ The scorer is unchanged since the RQ1 confirmation.
 - **Position:** one target only, and the position line remains exploratory.
 
 **Neutral rule:** maxmin +0.57, concept +0.16, random ≈ 0.
+
+## 2026-12-15 23:04 UTC — Pre-registration: ORG-3 (per-order size codes in the ORG-2 organisms) — investigative
+`experiments/p2_org3.py`, `configs/p2_org3.yaml`. It uses the ORG-2 models and ORG-2's analysed seeds (A0, A1, A2, A5, A6; B1, B2, B4, B5, B6) plus 2 random-init floors. No training.
+- **Disclosure:** a pipeline smoke test ran on 3 of these models (A0–A2). I saw only its completion lines; its output was deleted unread.
+
+**Change from ORG-2** (motivated by the ORG-2 diagnosis):
+- The size code is defined **per operand order**: code_o = mean(MAX) − mean(MIN) over non-evaluation inputs with order o (larger first or larger second), after block 0, at positions P ∈ {p2–3, p2–4}.
+- Dose, the random control and the interchange direction are all order-matched per input.
+- Cross-model maps: one per position, fit on FIRST/SECOND inputs only (no size contrast in the fit). Both per-order codes are mapped and rescaled per position to Y's own code norm.
+- The position code is re-run the same way, as a replication of ORG-2 inside the same script.
+
+**Predictions** (scored on P = p2–4; α* and ρ defined as in ORG-2, ρ above sham, pairs with own − sham ≤ 0.05 dropped):
+
+| test | criterion | outcome |
+|---|---|---|
+| **M3-a′ (method)** | per-order size code − random ≥ 0.4 at α = 1 in ≥ 4/5 analysed models per condition | passes |
+| | | if it fails even per order, a direction-level dose cannot express the size variable here; H-083 is then unreadable, not refuted |
+| **H-083** (new): the per-order size code transfers across disjoint-data organisms as well as across same-data ones | ρ_disjoint ≥ 0.8 · ρ_same **and** ρ_disjoint ≥ ρ_floor + 0.3 | supported |
+| | ρ_disjoint < 0.5 · ρ_same | **killed** |
+| | in between | partial |
+| | own-code switch < 0.5 at all α | unreadable |
+| **Position replication** | the ORG-2 verdict (supported) repeats under the same rule | reported |
+
+**Expectation:**
+- M3-a′ passes: 65%.
+- H-083 supported: 45%. Size needs magnitude knowledge, which each half learns from different pairs, so its geometry may be less shared than position's.
+- Killed: 25%.

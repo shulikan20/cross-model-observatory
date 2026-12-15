@@ -983,6 +983,18 @@
    "findings_ref": "",
    "created": "2026-12-15T21:47:05",
    "updated": "2026-12-15T21:47:05"
+  },
+  {
+   "id": "H-083",
+   "statement": "In model organisms trained on disjoint halves of the same world, the per-operand-order size (max/min) code transfers across models via a linear map fit without the size contrast as well as between same-data models, and not from random-init models.",
+   "mode": "investigative",
+   "prediction": "rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3 (p2-4, alpha*, per-order codes); method check M3-a prime must pass.",
+   "kill_criterion": "rho_disjoint < 0.5*rho_same.",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T23:04:59",
+   "updated": "2026-12-15T23:04:59"
   }
  ],
  "hypothesis_runs": [
@@ -2704,6 +2716,12 @@
    "confirmed_heldout",
    "Held-out family Falcon3-3B: NOT_K on lab test (S3/S1 0.39) and on independent stimuli (0.17). Dev: test 2/3, indep 3/3. Not replicated.",
    "2026-12-15T23:02:34"
+  ],
+  [
+   "H-083",
+   "proposed",
+   "created",
+   "2026-12-15T23:04:59"
   ]
  ]
 }
