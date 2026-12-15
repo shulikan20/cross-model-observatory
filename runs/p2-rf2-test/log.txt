@@ -2,3 +2,6 @@
 05:23:35 [mem] footprint 4.7 GB (settled None, RAM 16 GB)
 05:24:55 [aswap] restart after config fix: nm_ftie missing from sources (KeyError on own code before any model finished; nothing written)
 05:24:58 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+05:26:58 [mem] footprint 4.8 GB (settled None, RAM 16 GB)
+05:28:58 [mem] footprint 4.8 GB (settled None, RAM 16 GB)
+05:29:53 [aswap] qwen1.5b done (295s); train twins {'maxmin': 30, 'firstsec': 30, 'opswap': 30, 'an_big': 30, 'mm2': 30, 'nm_first': 30, 'nm_ftie': 30}
