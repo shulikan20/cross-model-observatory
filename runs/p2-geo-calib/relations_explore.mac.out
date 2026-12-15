@@ -1,0 +1,84 @@
+00:15:56 [mem] footprint 1.5 GB (settled None, RAM 19 GB)
+00:16:58 [gc1b] explore dinov2s|cls -> qwen1.5b: cross 0.886 tau 0.733 null mean 0.505 p 0.0040 s_cal 0.574
+00:18:01 [mem] footprint 1.9 GB (settled None, RAM 19 GB)
+00:18:14 [gc1b] explore dinov2s|cls -> qwen3b: cross 0.865 tau 0.735 null mean 0.506 p 0.0060 s_cal 0.488
+00:19:31 [gc1b] explore dinov2s|cls -> smollm1.7b: cross 0.875 tau 0.740 null mean 0.507 p 0.0040 s_cal 0.520
+00:20:06 [mem] footprint 2.0 GB (settled None, RAM 19 GB)
+00:20:49 [gc1b] explore dinov2s|cls -> olmo1b: cross 0.830 tau 0.738 null mean 0.506 p 0.0140 s_cal 0.353
+00:21:44 [gc1b] explore dinov2s|mean -> qwen1.5b: cross 0.929 tau 0.758 null mean 0.505 p 0.0020 s_cal 0.707
+00:22:11 [mem] footprint 2.0 GB (settled None, RAM 19 GB)
+00:23:02 [gc1b] explore dinov2s|mean -> qwen3b: cross 0.888 tau 0.753 null mean 0.505 p 0.0060 s_cal 0.544
+00:24:17 [mem] footprint 2.0 GB (settled None, RAM 19 GB)
+00:24:20 [gc1b] explore dinov2s|mean -> smollm1.7b: cross 0.894 tau 0.752 null mean 0.507 p 0.0140 s_cal 0.571
+00:25:38 [gc1b] explore dinov2s|mean -> olmo1b: cross 0.848 tau 0.747 null mean 0.506 p 0.0259 s_cal 0.399
+00:26:22 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+00:26:34 [gc1b] explore vit-sup|cls -> qwen1.5b: cross 0.848 tau 0.718 null mean 0.502 p 0.0020 s_cal 0.461
+00:27:51 [gc1b] explore vit-sup|cls -> qwen3b: cross 0.831 tau 0.724 null mean 0.502 p 0.0020 s_cal 0.389
+00:28:27 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+00:29:09 [gc1b] explore vit-sup|cls -> smollm1.7b: cross 0.827 tau 0.723 null mean 0.504 p 0.0060 s_cal 0.376
+00:30:26 [gc1b] explore vit-sup|cls -> olmo1b: cross 0.800 tau 0.728 null mean 0.502 p 0.0140 s_cal 0.264
+00:30:32 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+00:31:22 [gc1b] explore vit-sup|mean -> qwen1.5b: cross 0.871 tau 0.742 null mean 0.504 p 0.0020 s_cal 0.500
+00:32:37 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+00:32:40 [gc1b] explore vit-sup|mean -> qwen3b: cross 0.864 tau 0.730 null mean 0.504 p 0.0020 s_cal 0.494
+00:33:58 [gc1b] explore vit-sup|mean -> smollm1.7b: cross 0.851 tau 0.728 null mean 0.504 p 0.0080 s_cal 0.452
+00:34:42 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+00:35:16 [gc1b] explore vit-sup|mean -> olmo1b: cross 0.822 tau 0.737 null mean 0.504 p 0.0100 s_cal 0.321
+00:36:12 [gc1b] explore pixels -> qwen1.5b: cross 0.539 tau 0.547 null mean 0.500 p 0.0978 s_cal 0.000
+00:36:47 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+00:37:30 [gc1b] explore pixels -> qwen3b: cross 0.543 tau 0.550 null mean 0.499 p 0.0858 s_cal 0.000
+00:38:48 [gc1b] explore pixels -> smollm1.7b: cross 0.544 tau 0.545 null mean 0.499 p 0.0579 s_cal 0.000
+00:38:52 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+00:40:06 [gc1b] explore pixels -> olmo1b: cross 0.546 tau 0.549 null mean 0.500 p 0.0659 s_cal 0.000
+00:40:57 [mem] footprint 1.9 GB (settled 2.1, RAM 19 GB)
+00:41:09 [gc1b] explore pixels-rgb -> qwen1.5b: cross 0.583 tau 0.571 null mean 0.501 p 0.0200 s_cal 0.029
+00:42:27 [gc1b] explore pixels-rgb -> qwen3b: cross 0.590 tau 0.567 null mean 0.500 p 0.0180 s_cal 0.053
+00:43:02 [mem] footprint 2.0 GB (settled 2.1, RAM 19 GB)
+00:43:45 [gc1b] explore pixels-rgb -> smollm1.7b: cross 0.592 tau 0.569 null mean 0.501 p 0.0120 s_cal 0.053
+00:45:02 [gc1b] explore pixels-rgb -> olmo1b: cross 0.600 tau 0.569 null mean 0.500 p 0.0080 s_cal 0.072
+00:45:07 [mem] footprint 2.0 GB (settled 2.1, RAM 19 GB)
+00:49:08 [mem] footprint 1.5 GB (settled None, RAM 19 GB)
+00:50:11 [gc1b] explore vit-rand|cls -> qwen1.5b: cross 0.651 tau 0.650 null mean 0.502 p 0.0459 s_cal 0.003
+00:51:13 [mem] footprint 2.0 GB (settled None, RAM 19 GB)
+00:51:28 [gc1b] explore vit-rand|cls -> qwen3b: cross 0.649 tau 0.644 null mean 0.502 p 0.0439 s_cal 0.015
+00:52:45 [gc1b] explore vit-rand|cls -> smollm1.7b: cross 0.651 tau 0.641 null mean 0.502 p 0.0220 s_cal 0.029
+00:53:18 [mem] footprint 2.0 GB (settled None, RAM 19 GB)
+00:54:03 [gc1b] explore vit-rand|cls -> olmo1b: cross 0.643 tau 0.639 null mean 0.501 p 0.0379 s_cal 0.012
+00:54:59 [gc1b] explore vit-rand|mean -> qwen1.5b: cross 0.652 tau 0.650 null mean 0.502 p 0.0419 s_cal 0.006
+00:55:23 [mem] footprint 2.0 GB (settled None, RAM 19 GB)
+00:56:16 [gc1b] explore vit-rand|mean -> qwen3b: cross 0.643 tau 0.643 null mean 0.502 p 0.0559 s_cal 0.000
+00:57:28 [mem] footprint 2.1 GB (settled None, RAM 19 GB)
+00:57:33 [gc1b] explore vit-rand|mean -> smollm1.7b: cross 0.645 tau 0.646 null mean 0.502 p 0.0539 s_cal 0.000
+00:58:51 [gc1b] explore vit-rand|mean -> olmo1b: cross 0.644 tau 0.644 null mean 0.501 p 0.0539 s_cal 0.000
+00:59:33 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+00:59:47 [gc1b] explore clip-vis|cls -> qwen1.5b: cross 0.929 tau 0.763 null mean 0.506 p 0.0080 s_cal 0.702
+01:01:04 [gc1b] explore clip-vis|cls -> qwen3b: cross 0.898 tau 0.769 null mean 0.506 p 0.0160 s_cal 0.559
+01:01:38 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+01:02:21 [gc1b] explore clip-vis|cls -> smollm1.7b: cross 0.905 tau 0.752 null mean 0.508 p 0.0120 s_cal 0.618
+01:03:39 [gc1b] explore clip-vis|cls -> olmo1b: cross 0.870 tau 0.765 null mean 0.507 p 0.0240 s_cal 0.447
+01:03:43 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+01:04:35 [gc1b] explore clip-vis|mean -> qwen1.5b: cross 0.951 tau 0.783 null mean 0.506 p 0.0060 s_cal 0.774
+01:05:48 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+01:05:52 [gc1b] explore clip-vis|mean -> qwen3b: cross 0.915 tau 0.776 null mean 0.506 p 0.0100 s_cal 0.619
+01:07:10 [gc1b] explore clip-vis|mean -> smollm1.7b: cross 0.932 tau 0.765 null mean 0.508 p 0.0160 s_cal 0.712
+01:07:53 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+01:08:27 [gc1b] explore clip-vis|mean -> olmo1b: cross 0.892 tau 0.775 null mean 0.507 p 0.0240 s_cal 0.519
+01:09:23 [gc1b] explore dinov2s|cls -> rand:qwen1.5b: cross 0.659 tau 0.695 null mean 0.502 p 0.0878 s_cal 0.000
+01:09:58 [mem] footprint 2.1 GB (settled 2.1, RAM 19 GB)
+01:10:18 [gc1b] explore dinov2s|mean -> rand:qwen1.5b: cross 0.708 tau 0.713 null mean 0.502 p 0.0619 s_cal 0.000
+01:11:14 [gc1b] explore vit-sup|cls -> rand:qwen1.5b: cross 0.672 tau 0.669 null mean 0.500 p 0.0479 s_cal 0.009
+01:12:03 [mem] footprint 2.2 GB (settled 2.1, RAM 19 GB)
+01:12:11 [gc1b] explore vit-sup|mean -> rand:qwen1.5b: cross 0.681 tau 0.681 null mean 0.501 p 0.0519 s_cal 0.000
+01:13:30 [gc1b] explore qwen1.5b -> smollm1.7b: cross 1.000 tau 0.829 null mean 0.511 p 0.0020 s_cal 1.000
+01:14:08 [mem] footprint 2.2 GB (settled 2.1, RAM 19 GB)
+01:14:47 [gc1b] explore qwen1.5b -> olmo1b: cross 0.999 tau 0.834 null mean 0.511 p 0.0020 s_cal 0.994
+01:15:46 [gc1b] explore smollm1.7b -> qwen1.5b: cross 1.000 tau 0.817 null mean 0.507 p 0.0020 s_cal 1.000
+01:16:13 [mem] footprint 2.4 GB (settled 2.1, RAM 19 GB)
+01:17:04 [gc1b] explore smollm1.7b -> olmo1b: cross 0.999 tau 0.828 null mean 0.511 p 0.0020 s_cal 0.994
+01:18:03 [gc1b] explore olmo1b -> qwen1.5b: cross 0.999 tau 0.820 null mean 0.511 p 0.0020 s_cal 0.994
+01:18:18 [mem] footprint 2.4 GB (settled 2.1, RAM 19 GB)
+01:26:31 [mem] footprint 1.5 GB (settled None, RAM 19 GB)
+01:27:59 [gc1b] explore olmo1b -> smollm1.7b: cross 0.999 tau 0.821 null mean 0.513 p 0.0020 s_cal 0.994
+01:28:23 [gc1b] explore dinov2s|cls -> vit-sup|cls: cross 0.965 tau 0.618 null mean 0.504 p 0.0020 s_cal 0.907
+01:28:35 [gc1b] explore vit-sup|cls -> dinov2s|cls: cross 0.972 tau 0.626 null mean 0.501 p 0.0020 s_cal 0.925
+01:28:35 [gc1b] summary {"holm_sig": 7, "image_only_mean_s": 0.8580078125, "image_only_mean_cal": 0.4634608796113652, "floors_mean_cal": {"pixels": 0.0, "pixels-rgb": 0.05190367342778705, "vit-rand|cls": 0.01452723957127915, "vit-rand|mean": 0.0014880952380951537}, "rule1": false, "rule2": true, "tau_image_only": [0.7333333333333334, 0.7354166666666666, 0.7395833333333334, 0.7375000000000002, 0.7583333333333334, 0.7531249999999999, 0.7520833333333333, 0.7468749999999998, 0.7177083333333334, 0.7239583333333334, 0.7229166666666665, 0.7281249999999999, 0.7416666666666667, 0.7302083333333332, 0.728125, 0.7374999999999999], "rand_lm_cal": [0.0, 0.0, 0.009433962264151408, 0.0], "clip_mean_cal": 0.6185517087456252, "lm_ceiling_cal": 0.9960092975756855, "vis_ceiling_cal": 0.9160740172899287, "frac_of_ceiling": 0.4851947607607142, "survives": false, "R2_floor_positive": true, "R3_tau_ge_0.60": 16}
