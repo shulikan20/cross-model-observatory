@@ -22,8 +22,10 @@ def main():
             continue
         d = json.load(open(os.path.join(run, fn)))
         m, rows = d["model"], d["rows"]
-        ss1 = json.load(open(os.path.join(ROOT, "runs", "p2-ss1", fn)))["rows"]
-        first = {r["item"]: r.get("first") for r in ss1}
+        if all("first" in r for r in rows):
+            first = {r["item"]: r["first"] for r in rows}
+        else:  # the val run predates the in-run flag: take it from SS-1 (same items)
+            first = {r["item"]: r.get("first") for r in json.load(open(os.path.join(ROOT, "runs", "p2-ss1", fn)))["rows"]}
         gs = list(d["late_layers"])
         lines.append(f"== {m}  late layers {d['late_layers']}")
         res = {}
@@ -82,6 +84,21 @@ def main():
     sup = agg["P1_085_095"] >= 2 and agg["P3"] >= 2 and agg["P2_all"]
     ref = agg["kill_O"] >= 2 or agg["kill_pu2"] >= 2
     agg["H076"] = "refuted" if ref else ("supported" if sup else "partial")
+    if name.endswith("-test"):  # H-077 confirmatory criteria (FINDINGS pre-registration "H-077")
+        c = {}
+        for m_, o in out.items():
+            R = o["targets"]; sz = [T for T in R if T in SIZE]
+            c[m_] = dict(
+                C1=all(R[T][g]["pdx"] <= 0.15 for T in R for g in ("0.8", "0.85", "0.95")),
+                C2=len(sz) == 2 and all(R[T]["0.95"]["pu2"] >= 0.2 and R[T]["0.95"]["purand"] <= 0.05 for T in sz),
+                C3=len(sz) == 2 and all(R[T]["0.8"]["ucos"] < R[T]["0.95"]["ucos"] and R[T]["0.8"]["pu2"] <= 0.1 for T in sz),
+                C4=len(sz) == 2 and all(R[T]["0.95"]["F"] >= 0.8 for T in sz),
+                kill_pdx=any(R[T][g]["pdx"] >= 0.3 for T in sz for g in ("0.8", "0.85", "0.95")),
+                kill_pu2=len(sz) == 2 and all(R[T]["0.95"]["pu2"] < 0.1 for T in sz))
+        cnt = {k: sum(v[k] for v in c.values()) for k in ("C1", "C2", "C3", "C4", "kill_pdx", "kill_pu2")}
+        met = all(cnt[k] >= 2 for k in ("C1", "C2", "C3", "C4"))
+        kill = cnt["kill_pdx"] >= 2 or cnt["kill_pu2"] >= 2
+        agg["H077"] = dict(per_model=c, counts=cnt, verdict="refuted" if kill else ("confirmed" if met else "partial"))
     lines.append("== aggregate " + json.dumps(agg))
     out["aggregate"] = agg
     json.dump(out, open(os.path.join(run, "score.json"), "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))

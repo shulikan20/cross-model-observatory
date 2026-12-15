@@ -1,0 +1,22 @@
+name: p2-ss2-test
+date: 2026-12-15
+mode: confirmatory    # H-077, FINDINGS pre-registration; one look at test
+seed: 0
+contrast_items: true
+footprint_items: true
+fact_items: true
+order_items: true
+targets: [maxmin, mm2, firstsec, fs2, nm_first]
+ref_size: maxmin
+ref_position: firstsec
+max_pairs_per_rule: 16
+max_train_pairs_per_rule: 30
+n_delta_items: 16
+code_frac: 0.75
+late_fracs: [0.8, 0.85, 0.95]
+n_rand: 3
+min_gap: 1.0
+eval_split: test
+models: [qwen1.5b, qwen3b, smollm1.7b]
+rank_frac: 0.85
+ranks: [1, 4, 16]

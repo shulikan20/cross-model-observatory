@@ -6521,3 +6521,25 @@ So the pattern of the val result is present in all three models on test. But the
 - **SmolLM's negative answer-direction removals on the position targets** are in cells with weak patch effects (E 0.40–0.53). I don't interpret them.
 
 **Status:** H-076 alive (partial). The D-042 wording is unchanged, and the "separate codes" side is strengthened: no cross-mediation in 3/3 models, two ways of defining the direction.
+
+## 2026-12-15 11:53 UTC — Pre-registration: H-077, held-out test of SS-2's late-carrier pattern (confirmatory, test split, one look)
+**Claim under test (H-077):** after depth 0.75, the size codes (maxmin, mm2):
+- are never mediated by the position code's induced late direction;
+- by depth 0.95 are carried at the final position, partly as the specific answer token's output direction;
+- are not answer-aligned at 0.8.
+
+**Run:** `configs/p2_ss2_test.yaml`. This is `experiments/p2_ss2.py` unchanged, except that it now records the operand-order flag itself (the val score is identical with the flag sourced either way). Test split, same 3 models, same targets, same competence screen. Scorer: `experiments/p2_ss2_score.py` (H-077 block, written before the run).
+
+**Criteria (each must hold in ≥ 2/3 models):**
+- **C1:** pdx removal ≤ 0.15 on every competent target at 0.8, 0.85 and 0.95.
+- **C2:** on both size targets, pu2 removal at 0.95 ≥ 0.2, with the random-token span ≤ 0.05.
+- **C3:** on both size targets, ucos(0.8) < ucos(0.95) and pu2 removal at 0.8 ≤ 0.1.
+- **C4:** on both size targets, F at 0.95 ≥ 0.8.
+
+**Kill:**
+- pdx removal ≥ 0.3 on a size target in ≥ 2 models; or
+- pu2 removal at 0.95 < 0.1 on both size targets in ≥ 2 models.
+
+**Verdict:** confirmed if C1–C4 hold and there is no kill; refuted on a kill; otherwise partial.
+
+**Basis:** val held C1 in 2/3 (Qwen-3B had one cell at 0.16) and C2–C4 in 3/3, so this is a fair test of a val pattern. It is not a replication: same models and generator. Position targets enter only through C1.

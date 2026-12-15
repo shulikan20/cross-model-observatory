@@ -911,6 +911,18 @@
    "findings_ref": "",
    "created": "2026-12-15T11:52:35",
    "updated": "2026-12-15T11:52:35"
+  },
+  {
+   "id": "H-077",
+   "statement": "After depth 0.75 the size codes are never mediated by the position code late direction, and by 0.95 are carried at the final position partly as the specific answer token output direction (not at 0.8).",
+   "mode": "confirmatory",
+   "prediction": "C1 pdx<=0.15 all targets/depths; C2 size pu2 removal at 0.95>=0.2, random<=0.05; C3 ucos rises 0.8->0.95, pu2 at 0.8<=0.1; C4 F at 0.95>=0.8; each in >=2/3 models (test split)",
+   "kill_criterion": "pdx>=0.3 on a size target in >=2 models, or pu2 at 0.95<0.1 on both size targets in >=2 models",
+   "status": "running",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T11:53:41",
+   "updated": "2026-12-15T11:53:41"
   }
  ],
  "hypothesis_runs": [
@@ -1377,6 +1389,11 @@
   [
    "H-076",
    "p2-ss2",
+   "evidence"
+  ],
+  [
+   "H-077",
+   "p2-ss2-test",
    "evidence"
   ]
  ],
@@ -2442,6 +2459,18 @@
    "alive",
    "SS-2 val partial: final-position locus 1/3 strict (Qwen-3B redundant), answer-identity at 0.95 on size targets 3/3 (0.22-0.68) but P3 strict 1/3; cross-criterion mediation ~0 in 3/3; family-consistent direction at 0.8.",
    "2026-12-15T11:52:35"
+  ],
+  [
+   "H-077",
+   "proposed",
+   "created",
+   "2026-12-15T11:53:41"
+  ],
+  [
+   "H-077",
+   "running",
+   "SS-2 test run launched",
+   "2026-12-15T11:53:41"
   ]
  ]
 }

@@ -24,7 +24,7 @@ import yaml
 
 from experiments.p2_code_generalise import qpos
 from experiments.p2_rule_locus import last_logprobs
-from experiments.p2_ss1 import edit
+from experiments.p2_ss1 import _first, edit
 from experiments.p2_stitch import all_states, build_pairs, layer_for
 from lab import models
 from lab.runs import Logger, dump, make_run_dir
@@ -159,7 +159,8 @@ def main():
             pr = (p["a_c"], p["a_f"])
             mg = lambda lp: float(lp[pr[0]] - lp[pr[1]])  # noqa: E731
             Mc, Mf = mg(run_lp(p["ic"], [])), mg(run_lp(p["if_"], []))
-            row = dict(target=T, Mc=Mc, Mf=Mf, used=Mc - Mf >= cfg["min_gap"], item=p.get("item"))
+            q = p["item"].split("||")[1].replace(" So ", "").rstrip(" =").split(" ")
+            row = dict(target=T, Mc=Mc, Mf=Mf, used=Mc - Mf >= cfg["min_gap"], item=p.get("item"), first=_first(p, tok, q[0], q[2]))
             if not row["used"]:
                 rows.append(row); continue
             E = lambda M: (M - Mf) / (Mc - Mf)  # noqa: E731
