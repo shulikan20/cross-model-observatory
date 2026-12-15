@@ -1,0 +1,11 @@
+
+=== 2026-12-15T17:37:38+00:00 mac start: python3 -u -m experiments.p2_rq1_pilot qwen1.5b smollm1.7b qwen3b --ks 12,16 --rids ex_mm --tag competence_k
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7326.48it/s]
+qwen1.5b 12 ex_mm {'lf': 0.316, 'sf': 0.353, 'n': 36, 'clean_ok': 0.583, 'flip_ok': 0.611}
+qwen1.5b 16 ex_mm {'lf': 0.263, 'sf': 0.353, 'n': 36, 'clean_ok': 0.611, 'flip_ok': 0.556}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5012.74it/s]
+smollm1.7b 12 ex_mm {'lf': 0.421, 'sf': 0.294, 'n': 36, 'clean_ok': 0.611, 'flip_ok': 0.639}
+smollm1.7b 16 ex_mm {'lf': 0.474, 'sf': 0.588, 'n': 36, 'clean_ok': 0.75, 'flip_ok': 0.722}
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6369.44it/s]
+qwen3b 12 ex_mm {'lf': 0.579, 'sf': 0.706, 'n': 36, 'clean_ok': 0.806, 'flip_ok': 0.75}
+qwen3b 16 ex_mm {'lf': 0.526, 'sf': 0.588, 'n': 36, 'clean_ok': 0.806, 'flip_ok': 0.722}

@@ -1,0 +1,44 @@
+{
+ "qwen1.5b/k12/ex_mm": {
+  "lf": 0.316,
+  "sf": 0.353,
+  "n": 36,
+  "clean_ok": 0.583,
+  "flip_ok": 0.611
+ },
+ "qwen1.5b/k16/ex_mm": {
+  "lf": 0.263,
+  "sf": 0.353,
+  "n": 36,
+  "clean_ok": 0.611,
+  "flip_ok": 0.556
+ },
+ "smollm1.7b/k12/ex_mm": {
+  "lf": 0.421,
+  "sf": 0.294,
+  "n": 36,
+  "clean_ok": 0.611,
+  "flip_ok": 0.639
+ },
+ "smollm1.7b/k16/ex_mm": {
+  "lf": 0.474,
+  "sf": 0.588,
+  "n": 36,
+  "clean_ok": 0.75,
+  "flip_ok": 0.722
+ },
+ "qwen3b/k12/ex_mm": {
+  "lf": 0.579,
+  "sf": 0.706,
+  "n": 36,
+  "clean_ok": 0.806,
+  "flip_ok": 0.75
+ },
+ "qwen3b/k16/ex_mm": {
+  "lf": 0.526,
+  "sf": 0.588,
+  "n": 36,
+  "clean_ok": 0.806,
+  "flip_ok": 0.722
+ }
+}

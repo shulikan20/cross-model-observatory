@@ -1,7 +1,0 @@
-{
- "worker": "mac",
- "host": "Nazars-MacBook-Pro.local",
- "started": "2026-12-15T17:37:36+00:00",
- "heartbeat": "2026-12-15T17:37:36+00:00",
- "cmd": "python3 -u -m experiments.p2_rq1_pilot qwen1.5b smollm1.7b qwen3b --ks 12,16 --rids ex_mm --tag competence_k"
-}
