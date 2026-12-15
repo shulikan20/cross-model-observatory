@@ -6143,3 +6143,29 @@ The condition is picked per receiver as the one with the highest self info. 24 c
   - the maxmin → an_big or an_big → mm2 ratio < 0.2 in ≥ 2 eligible models.
 - **Otherwise:** partial; each criterion is reported.
 - Runs after COM-2b (same CPU).
+
+## 2026-12-15 05:21 UTC — Result: COM-2b negative; the discrete-attribute latent-channel line stops (investigative; 2/3 receivers run, verdict fixed)
+**Result:** negative under the pre-registered rule. Best cross-depth self info per receiver:
+- Qwen-1.5B: 0.11 (0.5 → 0.75 | last | replace).
+- SmolLM-1.7B: 0.05 (0.5 → 0.75 | last | replace).
+
+Both are far below 0.25. Positive needed ≥ 2/3 receivers, so once these two failed, OLMo could not change the verdict.
+- The first OLMo run was stopped by the 30-min background-task limit (16/96 items done).
+- I stopped the restart myself to free the CPU for H-071 (D-043).
+- OLMo was also the weakest receiver in COM-2 (all self info ≤ 0).
+- **This is a deviation from the planned 3 receivers; it is stated here openly.**
+
+**Controls:**
+- Noise ≤ 0.05 everywhere.
+- The cross sender (ridge map) is ≤ 0.04 on Qwen.
+- On SmolLM the cross sender reached 0.13 in 0.5 → 0.75 | last | replace, above self (0.05). That is 1 cell of 24, after selection, so not interpreted.
+
+**Observation:** a small directional effect survives, as in COM-2.
+- Patching a *wrong* item's state at 0.75/0.5 | last | replace makes the receiver name that item's attribute at 0.20–0.21 (Qwen) and 0.16–0.18 (SmolLM).
+- Its own true attribute comes out at 0.11. Chance is 0.125.
+- So the patched state shifts the answer toward its source item by ~8 points. That is far too weak to call a channel.
+
+**Diagnosis:** the intervention reached the representation and changed behaviour slightly, but the sentence-final state carries little of the attribute in a form the receiver reads at the patched position.
+- This is the "representation reached, weak behavioural effect" case, not "no structure": text2 ≈ 1.0 shows the receiver can use the information when it arrives as text.
+
+**Decision (stopping rule, as pre-registered):** COM-1/2/2b stop. The next communication experiment will be a graded-information or multi-step reasoning task, designed fresh. It is not scheduled before H-071 and the causal comparison (D-042 priority order).

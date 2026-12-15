@@ -417,3 +417,6 @@ The user's "Next-round adjustments" (advisory; my judgment applies):
 5. COM-2b once, then move on.
 
 COM-2b runs after RF-2 on the same CPU, because only one model may be loaded at a time.
+
+## D-043 (2026-12-15): stop COM-2b at 2/3 receivers once the verdict could not change
+The pre-registered positive criterion needs ≥ 2/3 receivers. Qwen-1.5B (best 0.11) and SmolLM (best 0.05) both failed, so the OLMo result could not flip the verdict. Its first run was killed by the 30-min background limit. A rerun would cost ~1 h of the only CPU, and H-071 (priority 1) was waiting. I stopped it and recorded the deviation in FINDINGS. Also killed a stale wait-loop of mine whose `pgrep -f` matched its own command line, so it would never have exited. Lesson: chain runs through a script file, not `bash -c "...pattern..."`.

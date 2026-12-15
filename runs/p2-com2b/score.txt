@@ -1,0 +1,17 @@
+== qwen1.5b (cross sender smollm1.7b) text2 {'colour': 1.0, 'material': 0.9895833333333334} none -0.03
+  0.5>0.75|last|replace        self +0.11 cross +0.02 wrong -0.01 noise -0.01  wrong->wrongattr 0.21 / true 0.11
+  0.75>0.5|last|replace        self +0.08 cross +0.01 wrong -0.02 noise -0.02  wrong->wrongattr 0.20 / true 0.11
+  0.75>0.25|last|replace       self +0.07 cross +0.03 wrong -0.01 noise +0.01  wrong->wrongattr 0.14 / true 0.12
+  0.5>0.25|last|replace        self +0.05 cross +0.04 wrong +0.04 noise -0.04  wrong->wrongattr 0.10 / true 0.16
+  0.75>0.5|last|mean           self +0.01 cross -0.01 wrong -0.03 noise -0.04  wrong->wrongattr 0.15 / true 0.10
+  0.25>0.5|last|replace        self +0.01 cross +0.01 wrong +0.01 noise -0.01  wrong->wrongattr 0.12 / true 0.13
+  max noise +0.01; max cross +0.04
+== smollm1.7b (cross sender qwen1.5b) text2 {'colour': 0.9791666666666666, 'material': 1.0} none -0.02
+  0.5>0.75|last|replace        self +0.05 cross +0.13 wrong +0.01 noise -0.02  wrong->wrongattr 0.16 / true 0.14
+  0.25>0.75|last|mean          self +0.04 cross +0.04 wrong +0.04 noise +0.04  wrong->wrongattr 0.16 / true 0.16
+  0.25>0.75|last|replace       self +0.04 cross +0.10 wrong +0.02 noise +0.02  wrong->wrongattr 0.17 / true 0.15
+  0.25>0.5|last|replace        self +0.01 cross +0.01 wrong -0.01 noise +0.00  wrong->wrongattr 0.18 / true 0.11
+  0.25>0.5|last|mean           self +0.01 cross -0.03 wrong +0.01 noise -0.04  wrong->wrongattr 0.15 / true 0.13
+  0.75>0.5|last|replace        self +0.01 cross +0.01 wrong -0.02 noise +0.05  wrong->wrongattr 0.16 / true 0.11
+  max noise +0.05; max cross +0.13
+== qualifying {}; same condition in >=2: {}; VERDICT negative
