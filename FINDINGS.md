@@ -6593,3 +6593,34 @@ So the pattern of the val result is present in all three models on test. But the
 - **Where the verdict comes from:** the confirm split, one look. Explore is analysed first to catch pipeline faults; the thresholds stay as written.
 
 **Lean:** genuine 25%, stimulus-induced 45%, underpowered-only 15%, none or mixed 15%. I expect box-only images to align with the LMs nearly as well as object images (within 0.02): 50%.
+
+## 2026-12-15 16:45 UTC — Correction (exploratory re-analysis of existing held-out runs): the "asymmetry/hierarchy" is an artefact of averaging over operand order
+**Why I looked:** the D-044 statistics retrofit (`scripts/retrofit_ci.py` → `docs/retrofit_ci.md`) restates the held-out RF-2 and CC-1 results as item-level means with 95% bootstrap CIs and TOST (±0.15).
+- This is a **post-hoc** re-analysis of p2-rf2-test and p2-cc1-test. The estimand "toward larger / toward first" was defined **after** seeing the order splits.
+- It is therefore exploratory. It changes no verdict retroactively, but it changes how those verdicts must be read.
+
+**Observation 1: on digit position rules, the size code is not inert.**
+- Adding the size code to the flipped (second) twin of a first/second rule pushes toward the **larger** operand in both operand orders. Averaging E over orders cancels this.
+- Order-signed "toward larger" effect, α = 1, depth 0.75, mean [95% CI]:
+
+| model | firstsec (digits) | fs2 (two-digit) | nm_first (names, coin counts) |
+|---|---|---|---|
+| Qwen-1.5B | +0.49 to +0.57 | +0.26 to +0.33 | +0.02 to +0.06 (TOST equivalent to 0) |
+| Qwen-3B | +0.28 to +0.41 | +0.35 to +0.41 | +0.05 to +0.14 (equivalent to 0 except an_big +0.14) |
+| SmolLM-1.7B | not eligible | +0.22 to +0.33 | +0.01 to +0.02 (equivalent to 0) |
+
+- All digit cells have CIs clear of 0.
+- For comparison, the position code's "toward first" effect on size rules is +0.34 to +0.72 in 3/3 models, the same order of magnitude.
+
+**Consequences:**
+1. **H-071, clause "inert inside first/second rules":** it holds only for first/second rules over **named candidates whose quantities are stated** (coins). It does **not** hold for digit operands. The pre-registered test used order-averaged E on nm_first, so the confirmation stands as tested, but the clause cannot be generalised.
+2. **H-073, parenthetical "the position criterion overrides it when both are present":** not supported. On digits the two codes push symmetrically, each toward its own criterion. The "asymmetry" in REPORT 1b/1c (hierarchy, override) is withdrawn.
+3. **The averaged-null diagnosis:** the earlier null was caused by insufficient measurement sensitivity (order cancellation) together with a target choice (names, coins). It was not an absence of the effect.
+
+**Observation 2 (new candidate pattern, H-078):** across these runs, the size code moves candidates that are **themselves magnitudes** (digits, two-digit numbers, animals). It does not move named candidates whose magnitude is a **stated attribute** (coins). Under the RQ1 accounts:
+- **Concept injection** acting on the candidate representations predicts this.
+- **A computed criterion** applied to whatever quantity the rule compares predicts an effect on stated coins as well.
+
+Whether the size code moves a **size rule over stated quantities** (nm_more) has not been measured in a competent model (nm_more failed competence in RF-2). RQ1 includes nm_more and the independent T_stated set, so it tests this directly.
+
+**Process lesson:** for criterion codes, order-averaged E is the wrong estimand whenever the criterion is defined relative to operand order. From now on, all RQ1 readouts report E split by operand order and the order-signed estimand alongside the average.

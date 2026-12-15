@@ -146,3 +146,9 @@
 16:39:35 [g3c] explore obj:vit-rand|cls -> olmo1b: 2v2 0.587 | label tau 0.593 p 0.0679 | layout tau 0.589 p 0.0719
 16:40:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
 16:40:53 [g3c] explore obj:vit-rand|mean -> qwen1.5b: 2v2 0.621 | label tau 0.593 p 0.0120 | layout tau 0.613 p 0.0180
+16:41:50 [g3c] explore obj:vit-rand|mean -> qwen3b: 2v2 0.597 | label tau 0.585 p 0.0279 | layout tau 0.595 p 0.0459
+16:42:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:42:50 [g3c] explore obj:vit-rand|mean -> smollm1.7b: 2v2 0.611 | label tau 0.587 p 0.0180 | layout tau 0.600 p 0.0200
+16:43:50 [g3c] explore obj:vit-rand|mean -> olmo1b: 2v2 0.579 | label tau 0.592 p 0.0838 | layout tau 0.589 p 0.0978
+16:44:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:44:56 [g3c] explore obj:clip-vis|cls -> qwen1.5b: 2v2 0.734 | label tau 0.614 p 0.0020 | layout tau 0.716 p 0.0220

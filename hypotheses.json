@@ -850,7 +850,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T03:20:42",
-   "updated": "2026-12-15T05:47:36"
+   "updated": "2026-12-15T16:45:09"
   },
   {
    "id": "H-072",
@@ -874,7 +874,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T07:45:13",
-   "updated": "2026-12-15T08:31:21"
+   "updated": "2026-12-15T16:45:10"
   },
   {
    "id": "H-074",
@@ -923,6 +923,18 @@
    "findings_ref": "",
    "created": "2026-12-15T11:53:41",
    "updated": "2026-12-15T12:51:19"
+  },
+  {
+   "id": "H-078",
+   "statement": "The size code acts on candidates that are themselves magnitudes (digits, animals) but not on stated attributes of non-magnitude candidates (e.g. coin counts of named people); a computed criterion would act on both.",
+   "mode": "investigative",
+   "prediction": "Tested inside RQ1: S1/S2 size codes on nm_more (stated coins) and independent T_stated vs mm2/an_big/T_num2/T_known; order-signed estimand.",
+   "kill_criterion": "Kill: S1 size code moves competent stated-quantity size rules by >= 0.5 x its effect on mm2 (order-signed), in >= 2/3 models.",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T16:45:10",
+   "updated": "2026-12-15T16:45:10"
   }
  ],
  "hypothesis_runs": [
@@ -2477,6 +2489,24 @@
    "alive",
    "Test (one look): C2-C4 confirmed 3/3 (answer-identity transition 0.8->0.95, final-position locus); C1 not met 1/3: mm2 at depth 0.8 cross-removal 0.17/0.22 (reproducible from val). No kill.",
    "2026-12-15T12:51:19"
+  ],
+  [
+   "H-071",
+   "confirmed_heldout",
+   "2026-12-15 retrofit (FINDINGS 'Correction ... artefact of averaging over operand order'): clause 'inert inside first/second rules' holds only for named candidates with stated quantities (nm_first); on digit first/second rules the size code pushes toward the larger operand (+0.22..+0.57, CIs clear of 0, 3/3). Read the confirmation narrowly.",
+   "2026-12-15T16:45:09"
+  ],
+  [
+   "H-073",
+   "supported",
+   "2026-12-15 retrofit: parenthetical 'position criterion overrides it when both are present' not supported on digits (symmetric order-signed effects, 3/3); holds only for names-with-coins targets. The double-dissociation part is unaffected.",
+   "2026-12-15T16:45:10"
+  ],
+  [
+   "H-078",
+   "proposed",
+   "created",
+   "2026-12-15T16:45:10"
   ]
  ]
 }
