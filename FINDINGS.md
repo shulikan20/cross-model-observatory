@@ -6029,3 +6029,95 @@ The condition is picked per receiver as the one with the highest self info. 24 c
 - What is missing is the receiver *reading* attribute content from one foreign or self state at these positions.
 - **Scope (D-042):** these methods, this task, these models. It is not a general negative about latent communication.
 - COM-2b (cross-depth, run once) is the last variant before the stopping rule applies.
+
+## 2026-12-15 03:20 UTC — Result: RF-2, size codes and position codes select by different criteria over the same candidates (investigative, val; 4 models)
+**Run:** `runs/p2-rf2/` (`score.txt`, `score.json`), scored by `experiments/p2_rf2_score.py` against "Pre-registration: RF-2". E values are at α = 1. Full dose curves are in `score.txt`.
+
+**Competence (D-042 item 2) decides which models count:**
+
+| target | Qwen-1.5B | Qwen-3B | SmolLM-1.7B | OLMo-1B |
+|---|---|---|---|---|
+| maxmin, mm2 | ✓ | ✓ | ✓ | ✓ |
+| firstsec | ✓ | ✓ | ✓ (only items where b > a pass) | ✓ (7/19, 6 of them b > a) |
+| fs2, nm_first, nm_ftie, an_first | ✓ | ✓ | ✓ (own E 0.37–0.83) | ✗ (0–2 used) |
+| an_big | ✓ | ✓ | ✓ (6 used, order-unbalanced) | ✗ |
+| nm_more | ✓ (9 used, *all* first-is-richer) | ✓ (balanced 8/8) | ✗ | ✗ |
+
+- OLMo ignores the rule on names and animals: the median clean − flipped margin is 0.3–0.6, below the 1.0 gate. It answers from a prior, not the rule. That is a competence failure, not a different representation.
+- **Post-hoc flag:** the order-competence column (`order_balanced`) was added after seeing Qwen-1.5B. Qwen-1.5B passes nm_more only when the richer person is named first, so it may answer nm_more by position.
+
+**Key cells (E at α = 1; "--" = target ineligible):**
+
+| source → target | Qwen-1.5B | Qwen-3B | SmolLM | OLMo |
+|---|---|---|---|---|
+| maxmin → mm2 (other values) | +0.76 | +0.84 | +0.67 | +0.99 |
+| an_big → mm2 (animal size → number size) | +0.71 | +0.56 | +0.48 | +0.54 |
+| nm_more → mm2 | +0.41 | +0.39 | +0.60 | +0.54 |
+| maxmin → an_big (no numbers in target) | +0.58 | +0.71 | +0.72 | -- |
+| maxmin → nm_more | +0.09 | +1.02 | -- | -- |
+| firstsec → fs2 / nm_first / an_first | +1.13 / +0.65 / +0.70 | +0.99 / +1.03 / +0.92 | +0.14 / +0.19 / +0.16 | -- |
+| maxmin → nm_first / an_first (size code on position rules) | −0.05 / −0.02 | +0.02 / +0.02 | −0.10 / −0.05 | -- |
+| **ties:** maxmin / an_big / firstsec → nm_ftie | −0.08 / −0.05 / +0.67 | −0.01 / −0.01 / +1.04 | −0.10 / −0.11 / +0.22 | -- |
+
+**firstsec code on size targets, by order** (first higher / second higher):
+- **nm_more:** Qwen-3B +2.42 / −2.07.
+- **an_big:**
+  - Qwen-1.5B +1.57 / −0.84;
+  - Qwen-3B +1.59 / −1.13;
+  - SmolLM +0.36 / −0.58.
+- **mm2:**
+  - Qwen-1.5B +0.63 / −0.88;
+  - Qwen-3B +0.67 / −0.62;
+  - SmolLM +0.26 / −0.37;
+  - OLMo +0.40 / −0.66.
+
+**Pre-registered tests:**
+- **P1 (changed values):**
+  - maxmin → mm2: met, 4/4 models.
+  - firstsec → fs2: met, 2/3 eligible (SmolLM 0.14).
+- **P2 (non-numeric candidates, numeric criterion):** met formally, 1/2 eligible (Qwen-3B 1.02; Qwen-1.5B 0.09). Qwen-1.5B's nm_more competence is order-confounded (post-hoc), so the only clean model is Qwen-3B.
+- **P3 (world-knowledge order):** met, 3/3. SmolLM's an_big has 6 order-unbalanced items.
+- **P4 (position code across candidate types):** met, 2/3 (SmolLM 0.19 / 0.16).
+- **P5 (H-070 beyond 1–9):**
+  - mm2: met, 4/4.
+  - an_big: met, 3/3.
+  - nm_more: met, 1/2 eligible (Qwen-3B; Qwen-1.5B's used items are one order only).
+- **P6 (ties):** met formally, 1/2 eligible: only Qwen-3B has every target the test reads.
+  - **Part read without nm_more** (my reading, not the pre-registered verdict): the size code does nothing on tied candidates in 3/3 eligible models (|E| ≤ 0.10), while firstsec moves them (0.22–1.04).
+  - Qwen-1.5B's nm_more → nm_ftie is +0.25. That is the model where nm_more is answered by position.
+- **P6 kill (size code acts on ties, |E| ≥ 0.3):** not met, 0/3. The "size criterion" reading of C_mm survives.
+- **P7 (size code picks the richer name inside a first/second rule):** not met, 0/3 (all |E| ≤ 0.10 in both orders).
+
+**Controls:**
+- rand exceeds 0.15 at α = 2 in Qwen-1.5B (up to 0.25), and at α = 1 for Qwen-3B firstsec and OLMo mm2.
+- opswap at α = 1 gives 0.18–0.30 in Qwen-1.5B on several targets.
+- These cells carry "control failed" in `score.json`. The key effects (0.5–1.0, and order splits of 1–4 units) are well above them.
+
+**Readings (hypotheses; D-042 wording):**
+1. In the competent models, the max/min code behaves as **a size criterion over whatever candidates are present**:
+   - it carries over to two-digit numbers (4/4) and to animals ordered by world knowledge (3/3);
+   - the animal-size code carries back to numbers (4/4);
+   - it does nothing when candidates are tied (3/3);
+   - it does nothing inside a first/second rule (3/3).
+
+   This rules out "a procedure on number tokens" and "computation specific to the 1–9 frame" for these models.
+2. The first/second code behaves as **a position criterion**:
+   - it carries over to names, animals and two-digit numbers in the two Qwen models;
+   - it splits by order on every size target (4/4 models on mm2);
+   - it works on ties.
+
+   SmolLM's position code is weak, as is its competence on first/second.
+3. Together: **different internal codes control distinct selection criteria over a shared set of candidate outputs.** This is a double dissociation in Qwen-3B, and partly in the others:
+   - size codes act on size rules and are inert on position rules;
+   - position codes act on position rules and act by position on size rules.
+4. **Not shown:**
+   - a shared output-selection stage;
+   - that the criteria are computed in the same component;
+   - any cross-model claim.
+
+   The asymmetry needs explaining: position codes act on size rules, but size codes are inert on position rules. One candidate is that a first/second rule leaves no size comparison active for the size code to steer. That is a hypothesis.
+5. **Scope:** val split, one generator, 2 families with clean competence (Qwen; SmolLM partly). Not confirmed on held-out items, and not replicated.
+
+**Next (decided):**
+- **H-071**, to be confirmed on the test split with one look: the size-criterion pattern (P1 mm2, P3, P5 mm2, the ties part of P6, P7) on a new item seed.
+- The asymmetry in reading 4 becomes a causal question. Add the size code to a first/second rule *whose context also asks a size question*.

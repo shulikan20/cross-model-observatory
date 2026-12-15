@@ -1,3 +1,46 @@
+== olmo1b
+  maxmin    used 16/17 own1 +0.90 ELIG  [post-hoc order competence {'hi_first': '9/9', 'hi_second': '7/8'} balanced=True]
+     an_big    0.5:+0.22 1:+0.53 2:+0.93  ratio +0.59  | hi_first(9):+0.44 hi_second(7):+0.71
+     an_first  0.5:+0.23 1:+0.45 2:+0.84  ratio +0.50  | hi_first(9):+0.61 hi_second(7):-0.86
+     firstsec  0.5:+0.14 1:+0.26 2:+0.46  ratio +0.29  | hi_first(9):+0.36 hi_second(7):-0.54
+     fs2       0.5:+0.23 1:+0.43 2:+0.77  ratio +0.48  | hi_first(9):+0.59 hi_second(7):-0.95
+     mm2       0.5:+0.32 1:+0.90 2:+1.80  ratio +1.00  | hi_first(9):+0.97 hi_second(7):+0.79
+     nm_first  0.5:+0.22 1:+0.45 2:+0.89  ratio +0.50  | hi_first(9):+0.62 hi_second(7):-0.88
+     nm_ftie   0.5:+0.23 1:+0.47 2:+0.92  ratio +0.52  | hi_first(9):+0.61 hi_second(7):-0.87
+     nm_more   0.5:+0.20 1:+0.49 2:+0.81  ratio +0.54  | hi_first(9):+0.41 hi_second(7):+0.50
+     opswap    0.5:-0.04 1:-0.05 2:+0.03  ratio -0.06  | hi_first(9):+0.03 hi_second(7):-0.07
+     own       0.5:+0.34 1:+0.90 2:+1.59  ratio +1.00  | hi_first(9):+0.87 hi_second(7):+0.92
+     rand      0.5:+0.01 1:+0.02 2:+0.01  ratio +0.03  | hi_first(9):+0.11 hi_second(7):-0.17
+  firstsec  used  7/19 own1 +0.66 ELIG
+     an_big    0.5:-0.25 1:-0.38 2:-0.43  ratio -0.57  | hi_first(1):+0.41 hi_second(6):-0.44
+     an_first  0.5:+0.38 1:+0.83 2:+1.74  ratio +1.25  | hi_first(1):+0.62 hi_second(6):+0.91
+     fs2       0.5:+0.45 1:+0.91 2:+1.92  ratio +1.37  | hi_first(1):+0.80 hi_second(6):+0.93
+     maxmin    0.5:-0.20 1:-0.29 2:-0.14  ratio -0.43  | hi_first(1):+0.71 hi_second(6):-0.31
+     mm2       0.5:-0.23 1:-0.30 2:-0.17  ratio -0.46  | hi_first(1):+0.67 hi_second(6):-0.31
+     nm_first  0.5:+0.34 1:+0.70 2:+1.45  ratio +1.06  | hi_first(1):+0.69 hi_second(6):+0.72
+     nm_ftie   0.5:+0.32 1:+0.63 2:+1.31  ratio +0.95  | hi_first(1):+0.58 hi_second(6):+0.63
+     nm_more   0.5:-0.15 1:-0.20 2:-0.31  ratio -0.31  | hi_first(1):+0.39 hi_second(6):-0.22
+     opswap    0.5:-0.03 1:-0.13 2:-0.29  ratio -0.19  | hi_first(1):-0.05 hi_second(6):-0.15
+     own       0.5:+0.32 1:+0.66 2:+1.35  ratio +1.00  | hi_first(1):+0.51 hi_second(6):+0.67
+     rand      0.5:-0.07 1:-0.13 2:-0.26  ratio -0.20  | hi_first(1):-0.33 hi_second(6):-0.10
+  nm_more   used  0/24 own1 +nan inelig  [post-hoc order competence {'hi_first': '0/11', 'hi_second': '0/13'} balanced=False]
+  nm_first  used  0/24 own1 +nan inelig
+  nm_ftie   used  0/24 own1 +nan inelig
+  an_big    used  0/24 own1 +nan inelig  [post-hoc order competence {'hi_first': '0/14', 'hi_second': '0/10'} balanced=False]
+  an_first  used  0/24 own1 +nan inelig
+  mm2       used 12/18 own1 +0.95 ELIG  [post-hoc order competence {'hi_first': '8/9', 'hi_second': '4/9'} balanced=True]
+     an_big    0.5:+0.21 1:+0.54 2:+1.13  ratio +0.56  | hi_first(8):+0.51 hi_second(4):+0.86
+     an_first  0.5:+0.24 1:+0.52 2:+1.04  ratio +0.55  | hi_first(8):+0.67 hi_second(4):-1.46
+     firstsec  0.5:+0.16 1:+0.24 2:+0.56  ratio +0.25  | hi_first(8):+0.40 hi_second(4):-0.66
+     fs2       0.5:+0.14 1:+0.34 2:+0.75  ratio +0.35  | hi_first(8):+0.56 hi_second(4):-1.12
+     maxmin    0.5:+0.41 1:+0.99 2:+1.97  ratio +1.04  | hi_first(8):+0.98 hi_second(4):+1.09
+     nm_first  0.5:+0.15 1:+0.35 2:+0.73  ratio +0.37  | hi_first(8):+0.41 hi_second(4):-0.88
+     nm_ftie   0.5:+0.17 1:+0.37 2:+0.77  ratio +0.38  | hi_first(8):+0.44 hi_second(4):-0.93
+     nm_more   0.5:+0.23 1:+0.54 2:+1.06  ratio +0.56  | hi_first(8):+0.47 hi_second(4):+0.56
+     opswap    0.5:-0.06 1:-0.04 2:+0.13  ratio -0.04  | hi_first(8):-0.02 hi_second(4):-0.37
+     own       0.5:+0.38 1:+0.95 2:+1.97  ratio +1.00  | hi_first(8):+0.92 hi_second(4):+1.02
+     rand      0.5:-0.10 1:-0.16 2:-0.07  ratio -0.17  | hi_first(8):-0.08 hi_second(4):-0.26
+  fs2       used  2/18 own1 +0.95 inelig
 == qwen1.5b
   maxmin    used 17/17 own1 +0.98 ELIG  [post-hoc order competence {'hi_first': '9/9', 'hi_second': '8/8'} balanced=True]
      an_big    0.5:+0.51 1:+0.85 2:+0.91  ratio +0.86  | hi_first(9):+0.87 hi_second(8):+0.84
@@ -315,7 +358,7 @@
      own       0.5:+0.12 1:+0.37 2:+0.73  ratio +1.00  | hi_first(9):+0.54 hi_second(6):+0.20
      rand      0.5:+0.01 1:+0.01 2:+0.03  ratio +0.02  | hi_first(9):-0.04 hi_second(6):+0.03
 == tests
-  P1_mm2       met        passing ['qwen1.5b', 'qwen3b', 'smollm1.7b'] of eligible ['qwen1.5b', 'qwen3b', 'smollm1.7b'] (need 2)
+  P1_mm2       met        passing ['olmo1b', 'qwen1.5b', 'qwen3b', 'smollm1.7b'] of eligible ['olmo1b', 'qwen1.5b', 'qwen3b', 'smollm1.7b'] (need 3)
   P1_fs2       met        passing ['qwen1.5b', 'qwen3b'] of eligible ['qwen1.5b', 'qwen3b', 'smollm1.7b'] (need 2)
   P2           met        passing ['qwen3b'] of eligible ['qwen1.5b', 'qwen3b'] (need 1)
   P3           met        passing ['qwen1.5b', 'qwen3b', 'smollm1.7b'] of eligible ['qwen1.5b', 'qwen3b', 'smollm1.7b'] (need 2)
@@ -325,5 +368,5 @@
   P7           not met    passing [] of eligible ['qwen1.5b', 'qwen3b', 'smollm1.7b'] (need 2)
   P5_nm_more   met        passing ['qwen3b'] of eligible ['qwen1.5b', 'qwen3b'] (need 1)
   P5_an_big    met        passing ['qwen1.5b', 'qwen3b', 'smollm1.7b'] of eligible ['qwen1.5b', 'qwen3b', 'smollm1.7b'] (need 2)
-  P5_mm2       met        passing ['qwen1.5b', 'qwen3b', 'smollm1.7b'] of eligible ['qwen1.5b', 'qwen3b', 'smollm1.7b'] (need 2)
-== control failures: {'qwen1.5b/maxmin': ['opswap@1'], 'qwen1.5b/firstsec': ['rand@2', 'opswap@1'], 'qwen1.5b/nm_more': ['opswap@1'], 'qwen1.5b/nm_first': ['rand@2', 'opswap@1'], 'qwen1.5b/nm_ftie': ['rand@2', 'opswap@1'], 'qwen1.5b/an_big': ['rand@2'], 'qwen1.5b/an_first': ['rand@2', 'opswap@1'], 'qwen1.5b/mm2': ['rand@2'], 'qwen1.5b/fs2': ['opswap@1'], 'qwen3b/firstsec': ['rand@1', 'rand@2'], 'qwen3b/mm2': ['rand@2']}
+  P5_mm2       met        passing ['olmo1b', 'qwen1.5b', 'qwen3b', 'smollm1.7b'] of eligible ['olmo1b', 'qwen1.5b', 'qwen3b', 'smollm1.7b'] (need 2)
+== control failures: {'olmo1b/firstsec': ['rand@2'], 'olmo1b/mm2': ['rand@1'], 'qwen1.5b/maxmin': ['opswap@1'], 'qwen1.5b/firstsec': ['rand@2', 'opswap@1'], 'qwen1.5b/nm_more': ['opswap@1'], 'qwen1.5b/nm_first': ['rand@2', 'opswap@1'], 'qwen1.5b/nm_ftie': ['rand@2', 'opswap@1'], 'qwen1.5b/an_big': ['rand@2'], 'qwen1.5b/an_first': ['rand@2', 'opswap@1'], 'qwen1.5b/mm2': ['rand@2'], 'qwen1.5b/fs2': ['opswap@1'], 'qwen3b/firstsec': ['rand@1', 'rand@2'], 'qwen3b/mm2': ['rand@2']}
