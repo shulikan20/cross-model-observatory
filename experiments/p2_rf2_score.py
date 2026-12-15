@@ -8,7 +8,8 @@ import numpy as np
 from lab.data.rules import ANIMAL_TIERS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-RUN = os.path.join(ROOT, "runs", "p2-rf2")
+import sys
+RUN = os.path.join(ROOT, "runs", sys.argv[1] if len(sys.argv) > 1 else "p2-rf2")
 RANK = {w: i for i, t in enumerate(ANIMAL_TIERS) for w in t}
 F = "0.75"
 
@@ -90,7 +91,28 @@ def main():
         "P7": test("P7", ["maxmin", "nm_first"],
                    lambda m: sp(m, "maxmin", "nm_first", "hi_first") - sp(m, "maxmin", "nm_first", "hi_second") >= 0.5, 0.5),
     }
-    for T in ("nm_more", "an_big", "mm2"):
+    if os.path.basename(RUN) == "p2-rf2-test":  # H-071 criteria (FINDINGS 2026-12-15 "Pre-registration: H-071")
+        bal = lambda m, *Ts: el(m, *Ts) and all(out[m]["targets"][T]["order_balanced"] is not False for T in Ts)  # noqa: E731
+
+        def t2(Ts, cond, frac):
+            ms = [m for m in out if bal(m, *Ts)]
+            ok = [m for m in ms if cond(m)]
+            need = int(np.ceil(frac * len(ms))) if ms else 1
+            return dict(eligible=ms, passing=ok, need=need,
+                        verdict="ineligible" if len(ms) < 2 else ("met" if len(ok) >= need else "not met"))
+        tests = {
+            "C1": t2(["maxmin", "mm2"], lambda m: R(m, "maxmin", "mm2") >= 0.5, 3 / 4),
+            "C2": t2(["maxmin", "an_big", "mm2"], lambda m: R(m, "maxmin", "an_big") >= 0.5 and R(m, "an_big", "mm2") >= 0.5, 2 / 3),
+            "C3": t2(["maxmin", "firstsec", "nm_ftie"], lambda m: abs(E1(m, "maxmin", "nm_ftie")) <= 0.15 and E1(m, "firstsec", "nm_ftie") >= 0.2, 2 / 3),
+            "C4": t2(["maxmin", "nm_first"], lambda m: abs(sp(m, "maxmin", "nm_first", "hi_first")) <= 0.15 and abs(sp(m, "maxmin", "nm_first", "hi_second")) <= 0.15, 2 / 3),
+            "C5": t2(["firstsec", "mm2"], lambda m: sp(m, "firstsec", "mm2", "hi_first") - sp(m, "firstsec", "mm2", "hi_second") >= 0.5, 3 / 4),
+            "kill_ties": t2(["maxmin", "nm_ftie"], lambda m: abs(E1(m, "maxmin", "nm_ftie")) >= 0.3, 0),
+            "kill_size": t2(["maxmin", "an_big", "mm2"], lambda m: R(m, "maxmin", "an_big") < 0.2 or R(m, "an_big", "mm2") < 0.2, 0),
+        }
+        kill = len(tests["kill_ties"]["passing"]) >= 2 or len(tests["kill_size"]["passing"]) >= 2
+        allmet = all(tests[c]["verdict"] == "met" for c in ("C1", "C2", "C3", "C4", "C5"))
+        tests["H-071"] = dict(verdict="killed" if kill else ("confirmed" if allmet else "partial"))
+    for T in (() if os.path.basename(RUN) == "p2-rf2-test" else ("nm_more", "an_big", "mm2")):
         tests[f"P5_{T}"] = test("P5", ["firstsec", T],
                                 lambda m, T=T: sp(m, "firstsec", T, "hi_first") - sp(m, "firstsec", T, "hi_second") >= 0.5, 0.5)
     ctrl = {}
@@ -116,7 +138,7 @@ def main():
                 lines.append(f"     {s:9s} {dz}  ratio {v['ratio']:+.2f}  | {sl}")
     lines.append("== tests")
     for k, v in tests.items():
-        lines.append(f"  {k:12s} {v['verdict']:10s} passing {v['passing']} of eligible {v['eligible']} (need {v['need']})")
+        lines.append(f"  {k:12s} {v['verdict']:10s} passing {v.get('passing')} of eligible {v.get('eligible')} (need {v.get('need')})")
     lines.append(f"== control failures: {ctrl}")
     open(os.path.join(RUN, "score.txt"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
