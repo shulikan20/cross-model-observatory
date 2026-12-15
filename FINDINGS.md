@@ -5912,3 +5912,89 @@ firstsec code → maxmin targets, by operand order:
 - Image-only s_cal 0.46 vs floors 0.00–0.05 (rule 2 met).
 - τ for the image-only cells is 0.72–0.76.
 - H-033's downgrade to *alive* stands: the effect is large relative to the floors, but per-cell resolution with 8 relations is too low for corrected significance.
+
+## 2026-12-15 01:26 UTC — Pre-registration: RF-2, what the max/min and first/second codes select by (investigative, val split; D-042 item 1)
+**Wording note (D-042).** The H-070 result entry read the effect as a "shared 'which operand is emitted' stage". That was an interpretation, not a demonstrated mechanism, and it is withdrawn. RF-2 tests only *which candidate each code selects, and by what criterion*.
+
+**Run:** `configs/p2_rf2.yaml`.
+- Same code as RF-1 (`experiments/p2_code_roleswap.py`); depth 0.75; α 0.5 / 1 / 2; val split.
+- Models: Qwen-1.5B, Qwen-3B, SmolLM-1.7B, OLMo-1B.
+- Codes are built on train twins. New rules (`lab/data/rules.py`, `operator_order_items`) are below.
+
+| rule | candidates | criterion |
+|---|---|---|
+| **nm_more** | two names; the context states their coin counts ("Tom has 7 coins and Ann has 3 coins.") | "whichever of a and b has more / fewer coins" |
+| **nm_first** | the same names and contexts | "the first / the second of a and b" |
+| **nm_ftie** | as nm_first, but the coin counts are equal | "the first / the second of a and b" |
+| **an_big** | two animals, size tiers ≥ 2 apart, no numbers | "whichever of a and b is bigger / smaller" |
+| **an_first** | the same animal pairs | "the first / the second of a and b" |
+| **mm2** | two-digit numbers with different tens digits | "the larger / smaller of a and b" |
+| **fs2** | the same two-digit pairs | "the first / the second of a and b" |
+
+maxmin and firstsec (1–9) as before. opswap is the different-rule control; rand is the norm-matched random control.
+
+**Eligibility:**
+- A target is eligible in a model if it has ≥ 5 used pairs (Mc − Mf ≥ 1) and own E(α = 1) ≥ 0.3.
+- A test counts a model only if every target the test reads is eligible there.
+- Ratio = median E(source) / median E(own), at α = 1.
+
+**Accounts of the max/min code C_mm:**
+- **Abstract ordering criterion:** selects the candidate ranking higher on whatever order the context defines.
+- **Numeric procedure:** selects the larger *number* token only.
+- **Frame-specific:** works only within the 1–9 frame it was built in.
+
+C_fs (first/second): a **position criterion** versus something frame-specific.
+
+**Tests, each with an outcome of met / not met / ineligible:**
+- **P1 (changed values):** C_mm → mm2 has ratio ≥ 0.5 in ≥ 2/3 of eligible models, *and* C_fs → fs2 likewise. Lean 75%.
+  - Not met → both codes are frame-specific.
+- **P2 (non-numeric candidates, numeric criterion in context):** C_mm → nm_more ratio ≥ 0.5 in ≥ half of eligible models. Lean 45%.
+- **P3 (non-numeric, world-knowledge order):** C_mm → an_big ratio ≥ 0.5 in ≥ half of eligible models. Lean 30%.
+- **P4 (position over candidate types):** C_fs → nm_first *and* C_fs → an_first ratio ≥ 0.5 in ≥ half of eligible models. Lean 60%.
+- **P5 (H-070 beyond 1–9 digits, reversed order):** E(C_fs → T | first is higher) − E(… | second is higher) ≥ 0.5 for T in {nm_more, an_big, mm2}, each in ≥ half of eligible models. Reported per T. Lean 60%.
+- **P6 (equal operands):**
+  - On nm_ftie, |median E(C_mm)| ≤ 0.15 and |median E(C_nm_more)| ≤ 0.15, while C_fs → nm_ftie ratio ≥ 0.5, in ≥ half of eligible models.
+  - Read: a size code has nothing to select between tied candidates, while a position code still works. Lean 55%.
+  - **Kill for the "pure criterion" reading of C_mm:** |median E(C_mm → nm_ftie)| ≥ 0.3 in ≥ half of eligible models. That would mean C_mm carries a positional (or other non-size) component.
+- **P7 (mirror of H-070):** E(C_mm → nm_first | first is richer) − E(… | second is richer) ≥ 0.5 in ≥ half of eligible models. Lean 35%: maxmin → firstsec was negative overall on 1–9.
+
+**Controls:** |median E| ≤ 0.15 for rand at all α, and for opswap at α ≤ 1, on every eligible target. If this fails, the test is reported but labelled "control failed".
+
+**Dose (D-042 item 3):** E is reported at α 0.5 / 1 / 2 for own, each cross and the controls.
+- **Functional equivalence** of two codes on a target: the cross curve stays within 0.2 of own at every α.
+- **Direction alignment:** cosine between codes, reported separately.
+- One does not imply the other.
+
+**What each outcome would mean (hypotheses, not claims):**
+- P1 ∧ P2 ∧ P3 met, P6 met → C_mm behaves as an ordering criterion over whatever candidates are present.
+- P1 met, P2/P3 not → a numeric-comparison procedure.
+- P1 not met → frame-specific computation.
+- P4 ∧ P5 ∧ P6's C_fs part met → C_fs behaves as a position criterion over candidates.
+
+None of these establishes a shared output-selection stage. That would need a causal test of a common component (e.g. ablating one candidate-selection component removes both effects). It is not part of RF-2.
+
+**Procedure (D-042 item 2):** RF-1/RF-1b showed that procedural variants (mm_procf, mm_cond, mm_condr) are executed competently in at most 2 models. They are not re-tested here. The procedure-vs-function question stays open where competence is lacking. It is not read as a representational difference.
+
+## 2026-12-15 01:26 UTC — Pre-registration: COM-2b, cross-depth latent channel, run once with a stopping rule (investigative; D-042 item 5)
+**Why:** phase 1's transfer worked from a deep donor layer into a shallower recipient layer. COM-2 paired equal depths only.
+
+**Run:** `experiments/p2_com2b.py`, `configs/p2_com2b.yaml`.
+- Reuses COM-2's donor states and stimuli (96 eval items).
+- All 6 off-diagonal depth pairs (sender 0.25 / 0.5 / 0.75 → receiver 0.25 / 0.5 / 0.75, sender ≠ receiver).
+- Positions: last and ctxend. Modes: replace and mean.
+- Senders:
+  - self;
+  - wrong;
+  - one cross-family sender through a ridge map fit on train-noun sentences (Qwen-1.5B ← SmolLM; SmolLM ← Qwen-1.5B; OLMo ← Qwen-1.5B);
+  - norm-matched noise.
+- Info as COM-2: (acc − 1/8) / (acc_text2 − 1/8), mean over colour and material.
+
+**Positive** if self reaches info ≥ 0.25 in some cross-depth condition in ≥ 2/3 receivers, *and*:
+- wrong in that same condition follows its own attributes (wrong-attribute accuracy ≥ that of the true attributes);
+- noise stays ≤ 0.1 in that condition.
+
+The condition is picked per receiver as the one with the highest self info. 24 conditions per receiver means the best one is selection-inflated, so a positive needs that same condition to be ≥ 0.25 in ≥ 2 receivers.
+
+**Stopping rule (fixed now):** if not positive, the single-state, discrete-attribute latent-channel line (COM-1, COM-2, COM-2b) stops. The next communication experiment is then a graded-information or multi-step reasoning task, designed fresh. It is not another position or depth variant of this one. If positive, the only follow-up is the cross-family sender in that one condition. Lean 25% positive.
+
+**Ordering:** COM-2b runs after RF-2 on the same CPU.

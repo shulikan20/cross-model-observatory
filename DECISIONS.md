@@ -385,3 +385,35 @@ The user approved the trajectory in `docs/next_phase_picture.md` with eight adju
    - distinguish persistent parameter change from external memory and retained state.
 
 **Not now:** large-scale training, crosscoder/USAE, 7–8B scaling.
+
+## D-042 (2026-12-15, user direction): next-round adjustments; H-070 becomes the main line
+The user's "Next-round adjustments" (advisory; my judgment applies):
+1. **H-070 is the main priority.** What do the codes encode: mathematical function, abstract decision criterion, procedure, or task-specific computation? New tests:
+   - reversed operand order;
+   - changed values that preserve order;
+   - non-numeric ordered candidates;
+   - equal operands;
+   - procedurally different, equivalent rules.
+
+   No "shared output-selection mechanism" until it is causally shown. Working phrase: *different internal codes can control distinct selection criteria over a shared set of candidate outputs.* The "shared 'which operand is emitted' stage" reading in the H-070 result entry (2026-12-14 23:26) is withdrawn as an interpretation. The entry itself stays unedited.
+2. **Procedure vs function:** competence-screen every target rule first. A model that cannot execute a rule tells us nothing about its representation.
+3. **Dose-response is standard** (α 0.5 / 1 / 2) for every cross-transfer comparison. Direction alignment (cosine) is kept apart from functional equivalence (same effect across dose). H-069 is phrased narrowly: the asymmetry is explained by target sensitivity, which does not establish that private components are absent.
+4. **H-033 stays alive, unconfirmed.** A redesign is to be specified:
+   - more relation kinds;
+   - independent examples;
+   - balanced object-role combinations;
+   - a null that keeps low-level layout but breaks semantic correspondence.
+
+   The aim is to tell relational correspondence from stimulus-induced structure, not to win significance.
+5. **COM-2:** run the cross-layer sender → receiver pairing once, with a stopping rule written beforehand. If it is negative, stop the discrete-attribute latent-channel line and move to a reasoning or graded-information task.
+6. Representational and computational correspondence are separate, possibly related phenomena: a hypothesis, not a frame.
+7. No scaling yet.
+
+**Order:**
+1. RF-2 (the H-070 factorial, with equal-operand and non-numeric tests).
+2. Competence-controlled causal comparison with dose curves.
+3. H-033 redesign.
+4. Decomposition pilot.
+5. COM-2b once, then move on.
+
+COM-2b runs after RF-2 on the same CPU, because only one model may be loaded at a time.

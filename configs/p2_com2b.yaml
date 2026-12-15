@@ -1,0 +1,10 @@
+name: p2-com2b
+date: 2026-12-15
+mode: investigative      # COM-2b: FINDINGS 2026-12-15 "Pre-registration: COM-2b" (D-042 item 5), run once
+seed: 0
+donor_run: p2-com2
+fracs: [0.25, 0.5, 0.75]
+modes: [replace, mean]
+ridge: 0.1
+n_eval: 96
+receivers: {qwen1.5b: smollm1.7b, smollm1.7b: qwen1.5b, olmo1b: qwen1.5b}

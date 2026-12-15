@@ -229,7 +229,66 @@ def operator_para_items(seed=0):
     return _contrast(PARA_SPECS, seed)
 
 
-def all_items(seed=0, contrast=False, footprint=False, edit=False, para=False, neg=False, fact=False):
+# ---- RF-2 (D-042, 2026-12-15): what do the maxmin / firstsec codes encode? opt-in via all_items(order=True) ----
+NAMES = ["Tom", "Ann", "Bob", "Sue", "Max", "Kim", "Joe", "Amy", "Dan", "Eve", "Sam", "Ben", "Meg", "Tim"]
+# single-token as " word" in qwen1.5b/3b, smollm1.7b, olmo1b (checked 2026-12-15); size tiers, compared only if >= 2 apart
+ANIMAL_TIERS = [["ant", "bee"], ["mouse", "rat", "frog"], ["cat", "fox"], ["dog", "pig", "sheep", "goat"],
+                ["deer", "lion", "tiger"], ["horse", "cow", "bear", "camel"], ["elephant", "whale"]]
+
+
+def _twins(rid, sym, items, wc, wf, ctx=lambda x: "", ans=None):
+    """items: dict split -> list of (x, y, clean_answer, flipped_answer). Rule worded wc (clean) / wf (flipped)."""
+    out = []
+    for flipped in (False, True):
+        for split, xs in items.items():
+            for x, y, c, f in xs:
+                rule = ctx((x, y)) + f"In Zeta notation, a {sym} b means {wf if flipped else wc}."
+                a_, b_ = (f, c) if flipped else (c, f)
+                out.append(dict(family="operator", rule=rid, basis="convention", labels=0, flipped=flipped, split=split,
+                                entity=f"{x}{sym}{y}", positive=True, rule_text=rule, query=f" So {x} {sym} {y} =",
+                                answer=str(a_), alt=str(b_)))
+    return out
+
+
+def operator_order_items(seed=0):
+    rng = random.Random(seed + 40)
+    out = []
+    # names with coin counts stated in context (non-numeric candidates, numeric criterion)
+    pairs = [(x, y) for x in NAMES for y in NAMES if x != y]
+    rng.shuffle(pairs)
+    coins, ties = {}, {}
+    for i, (x, y) in enumerate(pairs):
+        u, v = rng.sample(range(2, 10), 2)
+        coins[(x, y)] = (u, v)
+        ties[(x, y)] = (u, u)
+    ctx_c = lambda xy: f"{xy[0]} has {coins[xy][0]} coins and {xy[1]} has {coins[xy][1]} coins. "  # noqa: E731
+    ctx_t = lambda xy: f"{xy[0]} has {ties[xy][0]} coins and {xy[1]} has {ties[xy][1]} coins. "  # noqa: E731
+    sp = _split(pairs, seed + 41)
+    more = {k: [(x, y, x if coins[(x, y)][0] > coins[(x, y)][1] else y, y if coins[(x, y)][0] > coins[(x, y)][1] else x)
+                for x, y in v] for k, v in sp.items()}
+    first = {k: [(x, y, x, y) for x, y in v] for k, v in sp.items()}
+    out += _twins("nm_more", "⊕", more, "whichever of a and b has more coins", "whichever of a and b has fewer coins", ctx_c)
+    out += _twins("nm_first", "⊗", first, "the first of a and b", "the second of a and b", ctx_c)
+    out += _twins("nm_ftie", "⊗", first, "the first of a and b", "the second of a and b", ctx_t)
+    # animals: order from world knowledge, no numbers anywhere
+    rank = {w: i for i, t in enumerate(ANIMAL_TIERS) for w in t}
+    ap = [(x, y) for x in rank for y in rank if abs(rank[x] - rank[y]) >= 2]
+    sp = _split(ap, seed + 42)
+    big = {k: [(x, y, x if rank[x] > rank[y] else y, y if rank[x] > rank[y] else x) for x, y in v] for k, v in sp.items()}
+    out += _twins("an_big", "⊙", big, "whichever of a and b is bigger", "whichever of a and b is smaller")
+    out += _twins("an_first", "⊘", {k: [(x, y, x, y) for x, y in v] for k, v in sp.items()},
+                  "the first of a and b", "the second of a and b")
+    # two-digit operands, different tens digits (changed values, same order structure as maxmin / firstsec)
+    tp = [(10 * i + rng.randrange(10), 10 * j + rng.randrange(10)) for i in range(1, 10) for j in range(1, 10) if i != j]
+    sp = _split(tp, seed + 43)
+    out += _twins("mm2", "⊞", {k: [(x, y, max(x, y), min(x, y)) for x, y in v] for k, v in sp.items()},
+                  "the larger of a and b", "the smaller of a and b")
+    out += _twins("fs2", "⊟", {k: [(x, y, x, y) for x, y in v] for k, v in sp.items()},
+                  "the first of a and b", "the second of a and b")
+    return out
+
+
+def all_items(seed=0, contrast=False, footprint=False, edit=False, para=False, neg=False, fact=False, order=False):
     return (classify_items(seed) + law_items(seed) + operator_items(seed)
             + classify_items(seed, LABELS_1TOK, "classify1") + operator_sibling_items(seed)
             + (operator_contrast_items(seed) if contrast else [])
@@ -237,4 +296,5 @@ def all_items(seed=0, contrast=False, footprint=False, edit=False, para=False, n
             + (operator_edit_items(seed) if edit else [])
             + (operator_para_items(seed) if para else [])
             + (operator_neg_items(seed) if neg else [])
-            + (operator_fact_items(seed) if fact else []))
+            + (operator_fact_items(seed) if fact else [])
+            + (operator_order_items(seed) if order else []))
