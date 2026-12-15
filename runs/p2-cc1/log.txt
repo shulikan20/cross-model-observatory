@@ -127,3 +127,4 @@
 07:16:52 [mem] footprint 8.6 GB (settled 4.4, RAM 16 GB)  WARNING: growing, possible leak
 07:17:22 [mem] footprint 8.6 GB (settled 4.4, RAM 16 GB)  WARNING: growing, possible leak
 07:17:28 [cc1] qwen3b done (3254s); neutral items {'nm_more': 20, 'an_big': 20, 'mm2': 18}
+07:19:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
