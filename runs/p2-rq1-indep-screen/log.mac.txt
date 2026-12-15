@@ -1,0 +1,12 @@
+22:40:02 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+22:40:05 [rq1] stablelm1.6b: train pairs {'operator/firstsec': 28, 'operator/maxmin': 28, 'operator/ex_fs': 28, 'operator/ex_mm': 28, 'operator/cx_pos': 28, 'operator/cx_size': 28, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29}; eval pairs {'operator/firstsec': 22, 'operator/maxmin': 22, 'operator/ex_fs': 22, 'operator/ex_mm': 22, 'operator/an_big': 22, 'operator/mm2': 22, 'operator/fs2': 22, 'operator/nm_more': 22, 'operator/nm_ftie': 22}
+22:40:48 [rq1] stablelm1.6b dose+interchange done (48s)
+22:40:48 [rq1] stablelm1.6b done (48s); neutral items {}
+22:40:53 [rq1] falcon1b: train pairs {'operator/firstsec': 28, 'operator/maxmin': 28, 'operator/ex_fs': 28, 'operator/ex_mm': 28, 'operator/cx_pos': 28, 'operator/cx_size': 28, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29}; eval pairs {'operator/firstsec': 22, 'operator/maxmin': 22, 'operator/ex_fs': 22, 'operator/ex_mm': 22, 'operator/an_big': 22, 'operator/mm2': 22, 'operator/fs2': 22, 'operator/nm_more': 22, 'operator/nm_ftie': 22}
+22:41:34 [rq1] falcon1b dose+interchange done (46s)
+22:41:34 [rq1] falcon1b done (46s); neutral items {}
+22:41:42 [rq1] falcon3b: train pairs {'operator/firstsec': 28, 'operator/maxmin': 28, 'operator/ex_fs': 28, 'operator/ex_mm': 28, 'operator/cx_pos': 28, 'operator/cx_size': 28, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29}; eval pairs {'operator/firstsec': 22, 'operator/maxmin': 22, 'operator/ex_fs': 22, 'operator/ex_mm': 22, 'operator/an_big': 22, 'operator/mm2': 22, 'operator/fs2': 22, 'operator/nm_more': 22, 'operator/nm_ftie': 22}
+22:42:08 [mem] footprint 8.8 GB (settled None, RAM 19 GB)
+22:43:02 [rq1] falcon3b dose+interchange done (89s)
+22:43:02 [rq1] falcon3b done (89s); neutral items {}
+22:43:02 [rq1] done

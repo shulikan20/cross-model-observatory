@@ -1,0 +1,18 @@
+== falcon1b
+  eligibility: firstsec:n(14/22), maxmin:Y(20/22), ex_fs:Y(22/22), ex_mm:n(4/22), an_big:n(6/22), mm2:n(17/22), fs2:n(11/22), nm_more:n(0/22), nm_ftie:n(4/22)
+  S2 source eligible: {'ex_fs': True, 'ex_mm': False}
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
+== falcon3b
+  eligibility: firstsec:Y(20/22), maxmin:Y(22/22), ex_fs:Y(22/22), ex_mm:n(7/22), an_big:n(9/22), mm2:Y(22/22), fs2:Y(19/22), nm_more:n(15/22), nm_ftie:n(14/22)
+  S2 source eligible: {'ex_fs': True, 'ex_mm': False}
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
+== stablelm1.6b
+  eligibility: firstsec:n(9/22), maxmin:n(8/22), ex_fs:Y(21/22), ex_mm:n(6/22), an_big:n(1/22), mm2:n(6/22), fs2:n(2/22), nm_more:n(0/22), nm_ftie:n(0/22)
+  S2 source eligible: {'ex_fs': True, 'ex_mm': False}
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
