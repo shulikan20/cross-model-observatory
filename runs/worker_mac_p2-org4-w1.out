@@ -1,0 +1,294 @@
+
+=== 2026-12-15T23:12:19+00:00 mac start: python3 scripts/train_organisms.py configs/p2_org4_w1.yaml --procs 8 && python3 -u -m experiments.p2_org2 --config configs/p2_org4_w1.yaml && python3 experiments/p2_org1_score.py p2-org4-w1 p2-3-4 && python3 -u -m experiments.p2_org3 --config configs/p2_org4_w1_size.yaml && python3 experiments/p2_org3_score.py p2-org4-w1-size
+A0 trained
+B2 trained
+B1 trained
+A1 trained
+A3 trained
+B3 trained
+B0 trained
+A2 trained
+B4 trained
+A4 trained
+A5 trained
+B5 trained
+A6 trained
+B7 trained
+B6 trained
+A7 trained
+B8 trained
+A8 trained
+A9 trained
+B9 trained
+00:23:44 [org2] A0: eval acc {'MAX': 0.97, 'MIN': 0.91, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.33
+00:23:44 [org2] A1: eval acc {'MAX': 0.53, 'MIN': 0.79, 'FIRST': 0.77, 'SECOND': 0.7} competent=False mag_r2=0.31
+00:23:44 [org2] A2: eval acc {'MAX': 0.97, 'MIN': 0.97, 'FIRST': 1.0, 'SECOND': 0.98} competent=True mag_r2=0.44
+00:23:44 [org2] A3: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.55
+00:23:45 [org2] A4: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 0.97} competent=True mag_r2=0.47
+00:23:45 [org2] A5: eval acc {'MAX': 0.98, 'MIN': 0.86, 'FIRST': 0.95, 'SECOND': 1.0} competent=False mag_r2=0.34
+00:23:45 [org2] A6: eval acc {'MAX': 1.0, 'MIN': 0.95, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.53
+00:23:45 [org2] A7: eval acc {'MAX': 0.89, 'MIN': 0.92, 'FIRST': 0.95, 'SECOND': 0.89} competent=False mag_r2=0.01
+00:23:45 [org2] A8: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.45
+00:23:45 [org2] A9: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.47
+00:23:45 [org2] B0: eval acc {'MAX': 0.89, 'MIN': 0.68, 'FIRST': 0.94, 'SECOND': 0.88} competent=False mag_r2=0.35
+00:23:45 [org2] B1: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.45
+00:23:45 [mem] footprint 0.2 GB (settled None, RAM 19 GB)
+00:23:46 [org2] B2: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.45
+00:23:46 [org2] B3: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.36
+00:23:46 [org2] B4: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.48
+00:23:46 [org2] B5: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.38
+00:23:46 [org2] B6: eval acc {'MAX': 1.0, 'MIN': 0.94, 'FIRST': 1.0, 'SECOND': 0.97} competent=True mag_r2=0.39
+00:23:46 [org2] B7: eval acc {'MAX': 0.76, 'MIN': 0.91, 'FIRST': 0.85, 'SECOND': 0.92} competent=False mag_r2=0.39
+00:23:46 [org2] B8: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.42
+00:23:46 [org2] B9: eval acc {'MAX': 0.91, 'MIN': 0.76, 'FIRST': 0.91, 'SECOND': 0.95} competent=False mag_r2=0.12
+00:23:46 [org2] rand0: eval acc {'MAX': 0.0, 'MIN': 0.15, 'FIRST': 0.05, 'SECOND': 0.03} competent=False mag_r2=-0.20
+00:23:47 [org2] rand1: eval acc {'MAX': 0.0, 'MIN': 0.0, 'FIRST': 0.0, 'SECOND': 0.0} competent=False mag_r2=-0.14
+00:23:47 [org2] condition A: competent 7/10; analysed ['A0', 'A2', 'A3', 'A4', 'A6']
+00:23:47 [org2] condition B: competent 7/10; analysed ['B1', 'B2', 'B3', 'B4', 'B5']
+00:23:47 [org2] cross A0->A2 (same) done
+00:23:47 [org2] cross A0->A3 (same) done
+00:23:47 [org2] cross A0->A4 (same) done
+00:23:47 [org2] cross A0->A6 (same) done
+00:23:47 [org2] cross A0->B1 (disjoint) done
+00:23:47 [org2] cross A0->B2 (disjoint) done
+00:23:47 [org2] cross A0->B3 (disjoint) done
+00:23:47 [org2] cross A0->B4 (disjoint) done
+00:23:47 [org2] cross A0->B5 (disjoint) done
+00:23:47 [org2] cross A2->A0 (same) done
+00:23:47 [org2] cross A2->A3 (same) done
+00:23:47 [org2] cross A2->A4 (same) done
+00:23:47 [org2] cross A2->A6 (same) done
+00:23:47 [org2] cross A2->B1 (disjoint) done
+00:23:48 [org2] cross A2->B2 (disjoint) done
+00:23:48 [org2] cross A2->B3 (disjoint) done
+00:23:48 [org2] cross A2->B4 (disjoint) done
+00:23:48 [org2] cross A2->B5 (disjoint) done
+00:23:48 [org2] cross A3->A0 (same) done
+00:23:48 [org2] cross A3->A2 (same) done
+00:23:48 [org2] cross A3->A4 (same) done
+00:23:48 [org2] cross A3->A6 (same) done
+00:23:48 [org2] cross A3->B1 (disjoint) done
+00:23:48 [org2] cross A3->B2 (disjoint) done
+00:23:48 [org2] cross A3->B3 (disjoint) done
+00:23:48 [org2] cross A3->B4 (disjoint) done
+00:23:48 [org2] cross A3->B5 (disjoint) done
+00:23:48 [org2] cross A4->A0 (same) done
+00:23:48 [org2] cross A4->A2 (same) done
+00:23:48 [org2] cross A4->A3 (same) done
+00:23:49 [org2] cross A4->A6 (same) done
+00:23:49 [org2] cross A4->B1 (disjoint) done
+00:23:49 [org2] cross A4->B2 (disjoint) done
+00:23:49 [org2] cross A4->B3 (disjoint) done
+00:23:49 [org2] cross A4->B4 (disjoint) done
+00:23:49 [org2] cross A4->B5 (disjoint) done
+00:23:49 [org2] cross A6->A0 (same) done
+00:23:49 [org2] cross A6->A2 (same) done
+00:23:49 [org2] cross A6->A3 (same) done
+00:23:49 [org2] cross A6->A4 (same) done
+00:23:49 [org2] cross A6->B1 (disjoint) done
+00:23:49 [org2] cross A6->B2 (disjoint) done
+00:23:49 [org2] cross A6->B3 (disjoint) done
+00:23:49 [org2] cross A6->B4 (disjoint) done
+00:23:49 [org2] cross A6->B5 (disjoint) done
+00:23:50 [org2] cross B1->A0 (disjoint) done
+00:23:50 [org2] cross B1->A2 (disjoint) done
+00:23:50 [org2] cross B1->A3 (disjoint) done
+00:23:50 [org2] cross B1->A4 (disjoint) done
+00:23:50 [org2] cross B1->A6 (disjoint) done
+00:23:50 [org2] cross B1->B2 (same) done
+00:23:50 [org2] cross B1->B3 (same) done
+00:23:50 [org2] cross B1->B4 (same) done
+00:23:50 [org2] cross B1->B5 (same) done
+00:23:50 [org2] cross B2->A0 (disjoint) done
+00:23:50 [org2] cross B2->A2 (disjoint) done
+00:23:50 [org2] cross B2->A3 (disjoint) done
+00:23:50 [org2] cross B2->A4 (disjoint) done
+00:23:50 [org2] cross B2->A6 (disjoint) done
+00:23:50 [org2] cross B2->B1 (same) done
+00:23:51 [org2] cross B2->B3 (same) done
+00:23:51 [org2] cross B2->B4 (same) done
+00:23:51 [org2] cross B2->B5 (same) done
+00:23:51 [org2] cross B3->A0 (disjoint) done
+00:23:51 [org2] cross B3->A2 (disjoint) done
+00:23:51 [org2] cross B3->A3 (disjoint) done
+00:23:51 [org2] cross B3->A4 (disjoint) done
+00:23:51 [org2] cross B3->A6 (disjoint) done
+00:23:51 [org2] cross B3->B1 (same) done
+00:23:51 [org2] cross B3->B2 (same) done
+00:23:51 [org2] cross B3->B4 (same) done
+00:23:51 [org2] cross B3->B5 (same) done
+00:23:51 [org2] cross B4->A0 (disjoint) done
+00:23:51 [org2] cross B4->A2 (disjoint) done
+00:23:51 [org2] cross B4->A3 (disjoint) done
+00:23:52 [org2] cross B4->A4 (disjoint) done
+00:23:52 [org2] cross B4->A6 (disjoint) done
+00:23:52 [org2] cross B4->B1 (same) done
+00:23:52 [org2] cross B4->B2 (same) done
+00:23:52 [org2] cross B4->B3 (same) done
+00:23:52 [org2] cross B4->B5 (same) done
+00:23:52 [org2] cross B5->A0 (disjoint) done
+00:23:52 [org2] cross B5->A2 (disjoint) done
+00:23:52 [org2] cross B5->A3 (disjoint) done
+00:23:52 [org2] cross B5->A4 (disjoint) done
+00:23:52 [org2] cross B5->A6 (disjoint) done
+00:23:52 [org2] cross B5->B1 (same) done
+00:23:52 [org2] cross B5->B2 (same) done
+00:23:52 [org2] cross B5->B3 (same) done
+00:23:52 [org2] cross B5->B4 (same) done
+00:23:52 [org2] cross rand0->A0 (floor) done
+00:23:53 [org2] cross rand0->A2 (floor) done
+00:23:53 [org2] cross rand0->A3 (floor) done
+00:23:53 [org2] cross rand0->A4 (floor) done
+00:23:53 [org2] cross rand0->A6 (floor) done
+00:23:53 [org2] cross rand0->B1 (floor) done
+00:23:53 [org2] cross rand0->B2 (floor) done
+00:23:53 [org2] cross rand0->B3 (floor) done
+00:23:53 [org2] cross rand0->B4 (floor) done
+00:23:53 [org2] cross rand0->B5 (floor) done
+00:23:53 [org2] done
+condition A: competent 7/10 -> counts=True; A0:0.91, A1:0.53, A2:0.97, A3:1.00, A4:0.97, A5:0.86, A6:0.95, A7:0.89, A8:1.00, A9:1.00
+condition B: competent 7/10 -> counts=True; B0:0.68, B1:1.00, B2:1.00, B3:1.00, B4:1.00, B5:1.00, B6:0.94, B7:0.76, B8:1.00, B9:0.76
+H-080 size: UNREADABLE
+H-080 pos: PARTIAL  alpha*=0.5  same: rho 0.94 [0.00,2.31] n40 cos 0.74 mapR2 0.98  disjoint: rho 0.91 [0.00,1.83] n50 cos 0.75 mapR2 0.97  floor: rho 0.86 [0.37,1.10] n10 cos 0.85 mapR2 0.97
+M3-a: passes=False  A|size 0/5 [0.045, -0.015, -0.015, 0.0, 0.136]; A|pos 5/5 [0.955, 1.0, 0.985, 0.879, 0.985]; B|size 0/5 [0.0, 0.0, 0.0, 0.0, 0.0]; B|pos 5/5 [0.955, 1.0, 1.0, 1.0, 1.0]
+M3-b: passes=False  trained [0.33, 0.44, 0.55, 0.47, 0.53, 0.45, 0.45, 0.36, 0.48, 0.38]  rand [-0.2, -0.14]
+  A0: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=0.05 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.03 sham:size|p4=0.03 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.06 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.05
+  A1: cross:size->SECOND|p1|0.5=0.03 cross:size->SECOND|p1|1=0.02 cross:size->SECOND|p1|2=-0.05 cross:size->SECOND|p4|0.5=0.08 cross:size->SECOND|p4|1=0.09 cross:size->SECOND|p4|2=0.00 sham:pos|p1=0.08 sham:pos|p4=0.08 sham:size|p1=0.03 sham:size|p4=0.03 x1:pos|p1=0.14 x1:pos|p4=0.14 x1:size|p1=0.26 x1:size|p4=0.15 xfull:pos|p1=0.14 xfull:pos|p4=0.11 xfull:size|p1=0.26 xfull:size|p4=0.11
+  A2: cross:size->SECOND|p1|0.5=0.02 cross:size->SECOND|p1|1=0.02 cross:size->SECOND|p1|2=0.02 cross:size->SECOND|p4|0.5=0.02 cross:size->SECOND|p4|1=0.02 cross:size->SECOND|p4|2=-0.02 sham:pos|p1=0.02 sham:pos|p4=0.02 sham:size|p1=0.03 sham:size|p4=0.03 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.03 x1:size|p4=0.03 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.03 xfull:size|p4=0.03
+  A3: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=-0.03 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=0.05 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.03 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.03
+  A4: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.02 cross:size->SECOND|p4|1=0.02 cross:size->SECOND|p4|2=0.00 sham:pos|p1=0.03 sham:pos|p4=0.03 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.00 x1:pos|p4=0.02 x1:size|p1=0.00 x1:size|p4=0.00 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.00
+  A5: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=-0.02 cross:size->SECOND|p1|2=-0.06 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.03 cross:size->SECOND|p4|2=-0.08 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.09 sham:size|p4=0.09 x1:pos|p1=0.02 x1:pos|p4=0.03 x1:size|p1=0.05 x1:size|p4=0.09 xfull:pos|p1=0.02 xfull:pos|p4=0.03 xfull:size|p1=0.05 xfull:size|p4=0.09
+  A6: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=-0.02 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=-0.02 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.05 sham:size|p4=0.05 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.00 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.00
+  A7: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=-0.03 cross:size->SECOND|p1|2=-0.08 cross:size->SECOND|p4|0.5=0.02 cross:size->SECOND|p4|1=0.09 cross:size->SECOND|p4|2=-0.06 sham:pos|p1=0.06 sham:pos|p4=0.06 sham:size|p1=0.03 sham:size|p4=0.03 x1:pos|p1=0.06 x1:pos|p4=0.06 x1:size|p1=0.06 x1:size|p4=0.27 xfull:pos|p1=0.06 xfull:pos|p4=0.06 xfull:size|p1=0.06 xfull:size|p4=0.33
+  A8: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.03 cross:size->SECOND|p4|1=0.05 cross:size->SECOND|p4|2=0.08 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.02 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.02
+  A9: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.02 cross:size->SECOND|p4|1=0.08 cross:size->SECOND|p4|2=0.09 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.06 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.06
+  B0: cross:size->SECOND|p1|0.5=-0.02 cross:size->SECOND|p1|1=-0.02 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=-0.02 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=0.05 sham:pos|p1=0.05 sham:pos|p4=0.05 sham:size|p1=0.14 sham:size|p4=0.14 x1:pos|p1=0.02 x1:pos|p4=0.02 x1:size|p1=0.03 x1:size|p4=0.05 xfull:pos|p1=0.02 xfull:pos|p4=0.03 xfull:size|p1=0.03 xfull:size|p4=0.12
+  B1: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=-0.26 cross:size->SECOND|p1|2=-0.44 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=-0.30 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.00 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.00
+  B2: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=0.00 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.00 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.00
+  B3: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=0.00 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.00 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.00
+  B4: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=0.00 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.00 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.00
+  B5: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=0.00 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.00 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.00
+  B6: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=-0.03 sham:pos|p1=0.03 sham:pos|p4=0.03 sham:size|p1=0.03 sham:size|p4=0.03 x1:pos|p1=0.09 x1:pos|p4=0.00 x1:size|p1=0.12 x1:size|p4=0.02 xfull:pos|p1=0.09 xfull:pos|p4=0.02 xfull:size|p1=0.12 xfull:size|p4=0.06
+  B7: cross:size->SECOND|p1|0.5=0.02 cross:size->SECOND|p1|1=0.02 cross:size->SECOND|p1|2=0.02 cross:size->SECOND|p4|0.5=-0.02 cross:size->SECOND|p4|1=-0.02 cross:size->SECOND|p4|2=-0.06 sham:pos|p1=0.03 sham:pos|p4=0.03 sham:size|p1=0.03 sham:size|p4=0.03 x1:pos|p1=0.06 x1:pos|p4=0.08 x1:size|p1=0.35 x1:size|p4=0.08 xfull:pos|p1=0.06 xfull:pos|p4=0.12 xfull:size|p1=0.35 xfull:size|p4=0.12
+  B8: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.06 cross:size->SECOND|p4|2=0.18 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.03 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.03
+  B9: cross:size->SECOND|p1|0.5=0.03 cross:size->SECOND|p1|1=0.03 cross:size->SECOND|p1|2=0.03 cross:size->SECOND|p4|0.5=-0.11 cross:size->SECOND|p4|1=-0.14 cross:size->SECOND|p4|2=-0.23 sham:pos|p1=0.03 sham:pos|p4=0.03 sham:size|p1=0.05 sham:size|p4=0.05 x1:pos|p1=0.03 x1:pos|p4=0.03 x1:size|p1=0.05 x1:size|p4=0.26 xfull:pos|p1=0.03 xfull:pos|p4=0.03 xfull:size|p1=0.05 xfull:size|p4=0.38
+  rand0: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=0.00 sham:pos|p1=0.03 sham:pos|p4=0.03 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.05 x1:pos|p4=0.03 x1:size|p1=0.09 x1:size|p4=0.06 xfull:pos|p1=0.05 xfull:pos|p4=0.03 xfull:size|p1=0.09 xfull:size|p4=0.06
+  rand1: cross:size->SECOND|p1|0.5=0.00 cross:size->SECOND|p1|1=0.00 cross:size->SECOND|p1|2=0.00 cross:size->SECOND|p4|0.5=0.00 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=0.00 sham:pos|p1=0.00 sham:pos|p4=0.00 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.00 x1:pos|p4=0.00 x1:size|p1=0.00 x1:size|p4=0.00 xfull:pos|p1=0.00 xfull:pos|p4=0.00 xfull:size|p1=0.00 xfull:size|p4=0.00
+00:23:54 [org3] A0: sham:size|p2-3=0.03 dose:size|p2-3|1=0.68 rand:size|p2-3|1=0.02 x1:size|p2-3=0.64 xfull:size|p2-3=0.91 sham:size|p2-3-4=0.03 dose:size|p2-3-4|1=0.68 rand:size|p2-3-4|1=0.03 x1:size|p2-3-4=0.65 xfull:size|p2-3-4=0.92
+00:23:54 [org3] A2: sham:size|p2-3=0.03 dose:size|p2-3|1=0.53 rand:size|p2-3|1=0.03 x1:size|p2-3=0.68 xfull:size|p2-3=0.97 sham:size|p2-3-4=0.03 dose:size|p2-3-4|1=0.59 rand:size|p2-3-4|1=0.03 x1:size|p2-3-4=0.71 xfull:size|p2-3-4=0.97
+00:23:54 [org3] A3: sham:size|p2-3=0.00 dose:size|p2-3|1=0.47 rand:size|p2-3|1=0.00 x1:size|p2-3=0.68 xfull:size|p2-3=0.97 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.67 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.88 xfull:size|p2-3-4=1.00
+00:23:54 [org3] A4: sham:size|p2-3=0.00 dose:size|p2-3|1=0.65 rand:size|p2-3|1=0.03 x1:size|p2-3=0.74 xfull:size|p2-3=0.94 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.65 rand:size|p2-3-4|1=0.02 x1:size|p2-3-4=0.77 xfull:size|p2-3-4=1.00
+00:23:54 [org3] A6: sham:size|p2-3=0.05 dose:size|p2-3|1=0.58 rand:size|p2-3|1=0.08 x1:size|p2-3=0.94 xfull:size|p2-3=0.83 sham:size|p2-3-4=0.05 dose:size|p2-3-4|1=0.58 rand:size|p2-3-4|1=0.03 x1:size|p2-3-4=1.00 xfull:size|p2-3-4=0.94
+00:23:54 [org3] B1: sham:size|p2-3=0.00 dose:size|p2-3|1=0.70 rand:size|p2-3|1=0.00 x1:size|p2-3=0.85 xfull:size|p2-3=0.86 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.79 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.88 xfull:size|p2-3-4=0.91
+00:23:54 [org3] B2: sham:size|p2-3=0.00 dose:size|p2-3|1=0.68 rand:size|p2-3|1=0.00 x1:size|p2-3=1.00 xfull:size|p2-3=1.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.71 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=1.00 xfull:size|p2-3-4=1.00
+00:23:54 [org3] B3: sham:size|p2-3=0.00 dose:size|p2-3|1=0.62 rand:size|p2-3|1=0.00 x1:size|p2-3=0.76 xfull:size|p2-3=1.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.65 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.79 xfull:size|p2-3-4=1.00
+00:23:54 [org3] B4: sham:size|p2-3=0.00 dose:size|p2-3|1=0.48 rand:size|p2-3|1=0.00 x1:size|p2-3=0.98 xfull:size|p2-3=1.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.52 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.98 xfull:size|p2-3-4=1.00
+00:23:54 [org3] B5: sham:size|p2-3=0.00 dose:size|p2-3|1=0.59 rand:size|p2-3|1=0.00 x1:size|p2-3=0.88 xfull:size|p2-3=1.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.59 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.86 xfull:size|p2-3-4=1.00
+00:23:54 [org3] rand0: sham:size|p2-3=0.00 dose:size|p2-3|1=0.00 rand:size|p2-3|1=0.00 x1:size|p2-3=0.06 xfull:size|p2-3=0.06 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.00 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.06 xfull:size|p2-3-4=0.06
+00:23:54 [org3] rand1: sham:size|p2-3=0.00 dose:size|p2-3|1=0.00 rand:size|p2-3|1=0.00 x1:size|p2-3=0.00 xfull:size|p2-3=0.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.00 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.00 xfull:size|p2-3-4=0.00
+00:23:55 [org3] cross A0->A2 (same) done
+00:23:55 [org3] cross A0->A3 (same) done
+00:23:55 [org3] cross A0->A4 (same) done
+00:23:55 [org3] cross A0->A6 (same) done
+00:23:55 [org3] cross A0->B1 (disjoint) done
+00:23:55 [org3] cross A0->B2 (disjoint) done
+00:23:55 [org3] cross A0->B3 (disjoint) done
+00:23:55 [org3] cross A0->B4 (disjoint) done
+00:23:55 [org3] cross A0->B5 (disjoint) done
+00:23:55 [org3] cross A2->A0 (same) done
+00:23:55 [org3] cross A2->A3 (same) done
+00:23:55 [org3] cross A2->A4 (same) done
+00:23:55 [org3] cross A2->A6 (same) done
+00:23:55 [org3] cross A2->B1 (disjoint) done
+00:23:56 [org3] cross A2->B2 (disjoint) done
+00:23:56 [mem] footprint 0.2 GB (settled None, RAM 19 GB)
+00:23:56 [org3] cross A2->B3 (disjoint) done
+00:23:56 [org3] cross A2->B4 (disjoint) done
+00:23:56 [org3] cross A2->B5 (disjoint) done
+00:23:56 [org3] cross A3->A0 (same) done
+00:23:56 [org3] cross A3->A2 (same) done
+00:23:56 [org3] cross A3->A4 (same) done
+00:23:56 [org3] cross A3->A6 (same) done
+00:23:56 [org3] cross A3->B1 (disjoint) done
+00:23:56 [org3] cross A3->B2 (disjoint) done
+00:23:56 [org3] cross A3->B3 (disjoint) done
+00:23:56 [org3] cross A3->B4 (disjoint) done
+00:23:56 [org3] cross A3->B5 (disjoint) done
+00:23:56 [org3] cross A4->A0 (same) done
+00:23:56 [org3] cross A4->A2 (same) done
+00:23:57 [org3] cross A4->A3 (same) done
+00:23:57 [org3] cross A4->A6 (same) done
+00:23:57 [org3] cross A4->B1 (disjoint) done
+00:23:57 [org3] cross A4->B2 (disjoint) done
+00:23:57 [org3] cross A4->B3 (disjoint) done
+00:23:57 [org3] cross A4->B4 (disjoint) done
+00:23:57 [org3] cross A4->B5 (disjoint) done
+00:23:57 [org3] cross A6->A0 (same) done
+00:23:57 [org3] cross A6->A2 (same) done
+00:23:57 [org3] cross A6->A3 (same) done
+00:23:57 [org3] cross A6->A4 (same) done
+00:23:57 [org3] cross A6->B1 (disjoint) done
+00:23:57 [org3] cross A6->B2 (disjoint) done
+00:23:57 [org3] cross A6->B3 (disjoint) done
+00:23:57 [org3] cross A6->B4 (disjoint) done
+00:23:58 [org3] cross A6->B5 (disjoint) done
+00:23:58 [org3] cross B1->A0 (disjoint) done
+00:23:58 [org3] cross B1->A2 (disjoint) done
+00:23:58 [org3] cross B1->A3 (disjoint) done
+00:23:58 [org3] cross B1->A4 (disjoint) done
+00:23:58 [org3] cross B1->A6 (disjoint) done
+00:23:58 [org3] cross B1->B2 (same) done
+00:23:58 [org3] cross B1->B3 (same) done
+00:23:58 [org3] cross B1->B4 (same) done
+00:23:58 [org3] cross B1->B5 (same) done
+00:23:58 [org3] cross B2->A0 (disjoint) done
+00:23:58 [org3] cross B2->A2 (disjoint) done
+00:23:58 [org3] cross B2->A3 (disjoint) done
+00:23:58 [org3] cross B2->A4 (disjoint) done
+00:23:58 [org3] cross B2->A6 (disjoint) done
+00:23:59 [org3] cross B2->B1 (same) done
+00:23:59 [org3] cross B2->B3 (same) done
+00:23:59 [org3] cross B2->B4 (same) done
+00:23:59 [org3] cross B2->B5 (same) done
+00:23:59 [org3] cross B3->A0 (disjoint) done
+00:23:59 [org3] cross B3->A2 (disjoint) done
+00:23:59 [org3] cross B3->A3 (disjoint) done
+00:23:59 [org3] cross B3->A4 (disjoint) done
+00:23:59 [org3] cross B3->A6 (disjoint) done
+00:23:59 [org3] cross B3->B1 (same) done
+00:23:59 [org3] cross B3->B2 (same) done
+00:23:59 [org3] cross B3->B4 (same) done
+00:23:59 [org3] cross B3->B5 (same) done
+00:23:59 [org3] cross B4->A0 (disjoint) done
+00:23:59 [org3] cross B4->A2 (disjoint) done
+00:24:00 [org3] cross B4->A3 (disjoint) done
+00:24:00 [org3] cross B4->A4 (disjoint) done
+00:24:00 [org3] cross B4->A6 (disjoint) done
+00:24:00 [org3] cross B4->B1 (same) done
+00:24:00 [org3] cross B4->B2 (same) done
+00:24:00 [org3] cross B4->B3 (same) done
+00:24:00 [org3] cross B4->B5 (same) done
+00:24:00 [org3] cross B5->A0 (disjoint) done
+00:24:00 [org3] cross B5->A2 (disjoint) done
+00:24:00 [org3] cross B5->A3 (disjoint) done
+00:24:00 [org3] cross B5->A4 (disjoint) done
+00:24:00 [org3] cross B5->A6 (disjoint) done
+00:24:00 [org3] cross B5->B1 (same) done
+00:24:00 [org3] cross B5->B2 (same) done
+00:24:00 [org3] cross B5->B3 (same) done
+00:24:01 [org3] cross B5->B4 (same) done
+00:24:01 [org3] cross rand0->A0 (floor) done
+00:24:01 [org3] cross rand0->A2 (floor) done
+00:24:01 [org3] cross rand0->A3 (floor) done
+00:24:01 [org3] cross rand0->A4 (floor) done
+00:24:01 [org3] cross rand0->A6 (floor) done
+00:24:01 [org3] cross rand0->B1 (floor) done
+00:24:01 [org3] cross rand0->B2 (floor) done
+00:24:01 [org3] cross rand0->B3 (floor) done
+00:24:01 [org3] cross rand0->B4 (floor) done
+00:24:01 [org3] cross rand0->B5 (floor) done
+00:24:01 [org3] done
+M3-a' (per-order size): passes=True  A 5/5 [0.652, 0.561, 0.667, 0.636, 0.545]; B 5/5 [0.788, 0.712, 0.652, 0.515, 0.591]
+  per model (alpha 1): A0: dose 0.68 rand 0.03 x1 0.65 xfull 0.92 ordcos +0.62  A2: dose 0.59 rand 0.03 x1 0.71 xfull 0.97 ordcos +0.65  A3: dose 0.67 rand 0.00 x1 0.88 xfull 1.00 ordcos +0.73  A4: dose 0.65 rand 0.02 x1 0.77 xfull 1.00 ordcos +0.37  A6: dose 0.58 rand 0.03 x1 1.00 xfull 0.94 ordcos +0.73  B1: dose 0.79 rand 0.00 x1 0.88 xfull 0.91 ordcos +0.94  B2: dose 0.71 rand 0.00 x1 1.00 xfull 1.00 ordcos +0.04  B3: dose 0.65 rand 0.00 x1 0.79 xfull 1.00 ordcos +0.48  B4: dose 0.52 rand 0.00 x1 0.98 xfull 1.00 ordcos +0.18  B5: dose 0.59 rand 0.00 x1 0.86 xfull 1.00 ordcos +0.63
+H-083 size: SUPPORTED  alpha*=1  same: rho 0.42 n40 cos 0.11 mapR2 0.99  disjoint: rho 0.48 n50 cos 0.15 mapR2 0.99  floor: rho 0.17 n10 cos 0.00 mapR2 0.99
+position replication: PARTIAL  alpha*=0.5  same: rho 0.94 n40 cos 0.74 mapR2 0.98  disjoint: rho 0.91 n50 cos 0.75 mapR2 0.97  floor: rho 0.86 n10 cos 0.85 mapR2 0.97
