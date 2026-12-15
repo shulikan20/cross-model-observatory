@@ -1,0 +1,25 @@
+21:08:52 [mem] footprint 0.2 GB (settled None, RAM 16 GB)
+21:08:53 [org] A seed 0 step 0 loss 3.1072
+21:08:56 [org] A seed 0 step 199 loss 0.5768
+21:08:56 [org2] trained A0 (4s)
+21:08:56 [org] A seed 1000 step 0 loss 3.3741
+21:09:00 [org] A seed 1000 step 199 loss 0.5988
+21:09:00 [org2] trained A1 (4s)
+21:09:00 [org] B seed 1 step 0 loss 3.1185
+21:09:04 [org] B seed 1 step 199 loss 0.6463
+21:09:04 [org2] trained B0 (4s)
+21:09:04 [org] B seed 1001 step 0 loss 3.1716
+21:09:08 [org] B seed 1001 step 199 loss 0.6196
+21:09:08 [org2] trained B1 (4s)
+21:09:08 [org2] A0: eval acc {'MAX': 0.92, 'MIN': 1.0, 'FIRST': 0.64, 'SECOND': 0.68} competent=True mag_r2=-0.62
+21:09:08 [org2] A1: eval acc {'MAX': 0.88, 'MIN': 0.94, 'FIRST': 0.61, 'SECOND': 0.76} competent=True mag_r2=-0.97
+21:09:08 [org2] B0: eval acc {'MAX': 1.0, 'MIN': 0.94, 'FIRST': 0.47, 'SECOND': 0.52} competent=True mag_r2=-1.57
+21:09:09 [org2] B1: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 0.53, 'SECOND': 0.62} competent=True mag_r2=0.30
+21:09:09 [org2] rand0: eval acc {'MAX': 0.03, 'MIN': 0.12, 'FIRST': 0.08, 'SECOND': 0.09} competent=True mag_r2=-0.32
+21:09:09 [org2] condition A: competent 2/2; analysed ['A0']
+21:09:09 [org2] condition B: competent 2/2; analysed ['B0']
+21:09:09 [org2] cross A0->B0 (disjoint) done
+21:09:09 [org2] cross B0->A0 (disjoint) done
+21:09:09 [org2] cross rand0->A0 (floor) done
+21:09:09 [org2] cross rand0->B0 (floor) done
+21:09:09 [org2] done

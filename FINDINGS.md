@@ -6996,3 +6996,22 @@ The verdicts are unchanged.
 - edit at the operand positions (p2–4 jointly);
 - 10 seeds per condition, with the first 5 competent seeds used (the competence gate is fixed in advance and measures no effect);
 - the same H-080 rule.
+
+## 2026-12-15 21:09 UTC — Pre-registration: ORG-2 (H-080 retest with the ORG-1 diagnosis applied) — investigative
+`experiments/p2_org2.py`, `configs/p2_org2.yaml`, scored by `experiments/p2_org1_score.py p2-org2 p2-3-4`.
+
+**Changes from ORG-1** (all fixed before any ORG-2 result):
+1. **Edit site:** the operand and prediction positions jointly (p2–4), after block 0. Codes, unit directions and the random control are per position. p1, p4 and p2–3 are reported descriptively.
+2. **Seeds:** 10 per condition. The first 5 competent seeds per condition are analysed, using the same gate (≥ 0.9 eval accuracy on all rules). The gate measures no effect.
+   - Seeds 0–4 are the ORG-1 models (identical training seeds; weights reused).
+   - A condition with fewer than 5 competent seeds gets no verdict.
+3. **Circularity fix in the cross-model map** (found in the ORG-2 smoke test): a least-squares map fit on inputs of both rules reproduces their mean difference almost by construction whenever X's states encode the rule token. Random-init models do too (smoke: cos 0.99).
+   - The map for the size code is now fit on FIRST/SECOND inputs only, and the map for the position code on MAX/MIN inputs only.
+   - With this fix, smoke-test cosines dropped to 0.1–0.3.
+   - The ORG-1 cross design had the same flaw, but ORG-1 gave no verdict.
+4. **ρ above sham:** ρ = (mapped − sham) / (own − sham), with pairs with own − sham ≤ 0.05 dropped. α* is chosen as before.
+
+**Predictions:**
+- **H-080:** the rule is unchanged (supported if ρ_disjoint ≥ 0.8 · ρ_same and ρ_disjoint ≥ ρ_floor + 0.3; killed if ρ_disjoint < 0.5 · ρ_same).
+- **M3-a and M3-b:** unchanged, M3-a now at p2–4.
+- **Expectation, revised:** H-080 supported 45%. With the circularity removed, transfer now needs shared geometry of the rule code. That is less certain, and "no transfer even between same-data seeds" is a real possibility. The rule would then give PARTIAL or no clear verdict, and the diagnosis would be "codes are seed-specific", not "data-specific".

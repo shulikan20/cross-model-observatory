@@ -1,0 +1,32 @@
+name: p2-org2-smoke
+date: 2026-12-15
+mode: smoke
+n_entities: 16
+world_seed: 0
+seeds: 2
+n_rand: 1
+steps: 200
+d: 32
+layers: 2
+wd: 0.1
+layer: 0
+positions:
+- - 1
+- - 4
+- - 2
+  - 3
+- - 2
+  - 3
+  - 4
+alphas:
+- 0.5
+- 1
+- 2
+ridge: 0.01
+gate: 0.0
+threads: 1
+cross_positions:
+- - 2
+  - 3
+  - 4
+use_seeds: 1

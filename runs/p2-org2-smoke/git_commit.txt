@@ -1,0 +1,1 @@
+2026-12-15T21:08:51 2556cf37cce4eb63e78a7fd35c7369400cf942af-dirty argv=/home/user/cross-model-observatory/experiments/p2_org2.py --config configs/p2_org2_smoke.yaml
