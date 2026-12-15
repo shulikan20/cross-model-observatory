@@ -6239,3 +6239,10 @@ Both are far below 0.25. Positive needed ≥ 2/3 receivers, so once these two fa
 - The first/second code acts by operand position, including on size rules, where its effect on the answer flips with operand order.
 
 **What this does not show:** that these codes feed a shared output-selection stage, or that they are necessary. CC-1 (pre-registered above) tests necessity and the dose shape.
+
+## 2026-12-15 05:49 UTC — Note: CC-1 T4 random bound clarified before the real run
+A smoke test of the code path ran on OLMo (not a CC-1 model): 2 pairs per rule, 6 neutral items. Its output is deleted and was not analysed.
+
+It showed the scorer comparing the α = 1 code shift with the largest random shift at *any* α. The pre-registration text ("2 × the random |shift|" at α = 1) means the random shift at the same α. The scorer now uses that.
+
+No CC-1 model data had been produced when this was changed.

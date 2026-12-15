@@ -174,7 +174,7 @@ def tests(out, lines):
         if not n:
             continue
         i1 = 1  # alphas [0.5, 1, 2, 4] -> index of alpha 1
-        rm = n["rand_max_size"]
+        rm = max(abs(n["src"][k]["size_shift"][i1]) for k in n["src"] if k.startswith("rand"))  # same alpha (clarified before the real run)
         r[m] = dict(maxmin=n["src"]["maxmin"]["size_shift"][i1], mm2=n["src"]["mm2"]["size_shift"][i1], rand_max=rm,
                     acts=bool(n["src"]["maxmin"]["size_shift"][i1] > max(2 * rm, 0.3) and n["src"]["mm2"]["size_shift"][i1] > max(2 * rm, 0.3)),
                     pos_firstsec=n["src"]["firstsec"]["pos_shift"][i1], pos_rand_max=n["rand_max_pos"])
