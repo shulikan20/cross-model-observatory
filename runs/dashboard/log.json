@@ -230,5 +230,9 @@
  {
   "at": "2026-12-14T22:56:00Z",
   "text": "Your adjustments recorded (D-041); plan reordered. Geometry audit: the vision-language claims survive permutation calibration on every metric, with agreement about half that between two LMs. Rule-code factorial: a first/second code moves max/min answers by operand position in all 4 models. Procedure-worded rules are too hard for most small models, so that factor is still open; in Qwen the max/min code switches them through a shared direction they are very sensitive to."
+ },
+ {
+  "at": "2026-12-15T03:25:00Z",
+  "text": "Your next-round adjustments recorded (D-042). RF-2: the max/min code behaves as a size criterion (works on two-digit numbers and animals by size, does nothing on tied candidates or inside first/second rules); the first/second code behaves as a position criterion. COM-2 negative in all 3 receivers; cross-depth variant running once under a stopping rule."
  }
 ]

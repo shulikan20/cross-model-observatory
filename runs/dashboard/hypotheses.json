@@ -389,11 +389,11 @@
   "evidence": "Confirmed on held-out object pairs (same models). A map from vision to language space places held-out relation kinds correctly 84% of the time, vs 57-62% for pixels and a random network; CLIP (saw text) 92%. Which object is where does not transfer. No intervention yet, so \"the models use it\" is not shown.",
   "statement": "Image-only vision encoders and language models share relational organisation (layout types: vertical-gap, contact, horizontal, size) beyond what pixel layout gives, generalising to unseen objects.",
   "mode": "confirmatory",
-  "status": "confirmed_heldout",
+  "status": "alive",
   "prediction": "B2: cross-type 2v2 vision->LM >= 0.75, >= pixel floor + 0.10, >= vit-rand + 0.10; trained LMs >= rand LM + 0.10 (FINDINGS 2026-12-13 G3b).",
   "kill": "B2 fails on the confirm pairs.",
   "family": "G3 vision-language relations",
-  "updated": "2026-12-13T17:57:19"
+  "updated": "2026-12-14T23:16:14"
  },
  {
   "id": "H-034",
@@ -826,5 +826,29 @@
   "kill": "Asymmetry disappears when the target's behavioural margin is matched (rival a) or when codes are not norm-matched (rival b).",
   "family": "",
   "updated": "2026-12-14T22:55:48"
+ },
+ {
+  "id": "H-070",
+  "plain": "",
+  "evidence": "",
+  "statement": "A rule code that switches 'the first of a and b' to 'the second of a and b' acts by operand position when added to max/min rules: it moves max->min where a>b and away from min where a<b.",
+  "mode": "confirmatory",
+  "status": "confirmed_heldout",
+  "prediction": "On test pairs, E(firstsec code -> maxmin | a>b) - E(... | a<b) >= 0.5 in >= 3 of 4 models (Qwen-1.5B, Qwen-3B, SmolLM-1.7B, OLMo-1B), with both maxmin and firstsec passing the competence gate.",
+  "kill": "The difference is < 0.2 in >= 2 of 4 eligible models, or E >= 0.5 on both order splits in >= 2 models (output-space account).",
+  "family": "",
+  "updated": "2026-12-14T23:26:53"
+ },
+ {
+  "id": "H-071",
+  "plain": "",
+  "evidence": "",
+  "statement": "In competent models, the max/min rule code acts as a size criterion over the candidates present: it transfers to two-digit numbers and to animals ordered by world knowledge (and back), is inert on tied candidates and inside first/second rules, while the first/second code acts by position on size rules.",
+  "mode": "investigative",
+  "status": "alive",
+  "prediction": "RF-2 val pattern holds on held-out test items",
+  "kill": "size code moves tied candidates (|E|>=0.3) in >=2 models, or animal<->number size transfer ratio <0.2 in >=2 models",
+  "family": "",
+  "updated": "2026-12-15T03:20:43"
  }
 ]

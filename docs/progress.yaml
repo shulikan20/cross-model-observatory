@@ -591,17 +591,25 @@ items:
 - step: N1 Next phase
   title: 'GC-1: permutation calibration of vision-language geometry (Gröger et al.)'
   why: Which similarity claims survive calibration, k-sweeps, non-bijective pairing and ceilings?
-  state: running
+  state: done
   machine: mac
-  pct: 80
-  note: H-027 and H-028 survive on all metrics (Holm 10/10); raw CKA was inflated; H-056 refutation stands. H-033 audit running
-    on the Mac.
+  pct: 100
+  note: H-027 and H-028 survive on all metrics (Holm 10/10); raw CKA was inflated; H-056 refutation stands. H-033 does not survive
+    (Holm 1/16); redesign written (docs/h033_redesign.md).
 - step: N2 Next phase
   title: 'RF-1/RF-1b: what does the rule code track? (factorial)'
   why: Function vs procedure vs wording vs output space vs interpretation
   state: running
   machine: cloud
-  pct: 50
-  note: 'Procedure factor inconclusive (small models fail reversed-wording procedures). The first/second code acts by operand
-    position in 4/4 models; codes are function-specific within a shared operand readout. H-069 refuted: the asymmetry is target
-    sensitivity.'
+  pct: 75
+  note: 'RF-2 (val): the max/min code acts as a size criterion (two-digit numbers 4/4, animals by size 3/3, inert on ties
+    and inside first/second rules 3/3); the first/second code acts by position. Distinct criteria over shared candidates; no
+    shared selection stage shown. H-071 test run pre-registered.'
+- step: N3 Next phase
+  title: 'COM-2 / COM-2b: Ramesh & Li-style latent channel'
+  why: Was COM-1's null a position effect? (D-041 item 6, D-042 item 5)
+  state: running
+  machine: cloud
+  pct: 60
+  note: 'COM-2 negative in 3/3 receivers (latent <= 0.12, text ~1.0). COM-2b (cross-depth) running once; if negative this line
+    stops.'
