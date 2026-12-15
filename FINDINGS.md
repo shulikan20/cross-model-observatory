@@ -6453,3 +6453,35 @@ So the pattern of the val result is present in all three models on test. But the
 - The asymmetry (position has a shared low-rank late direction; size does not) is new. It is an observation, not a test result.
 
 **Not done** (each would be a new design, not a re-score): higher rank; ablation at non-final positions; attention-output-level mediation.
+
+## 2026-12-15 10:51 UTC — Pre-registration: SS-2, where and in what form is a rule code's effect carried after depth 0.75? (investigative, val)
+**Why:** SS-1 found no shared rank-1–3 late "which operand" direction, and the size code wasn't mediated late at all. Two explanations remain:
+- the effect travels through other positions and only reaches the final position through attention; or
+- it is at the final position in a form no pooled direction captures, for example item-specific answer identity.
+
+**Run:** `experiments/p2_ss2.py`, `configs/p2_ss2.yaml`. Same models, targets, val pairs (≤ 16), code construction and competence screen as SS-1. Own code added at depth 0.75, α = 1.
+
+**Conditions, at late depths g ∈ {0.8, 0.85, 0.95}:**
+- **rf:** restore the final-position state at g to its unpatched value. The effect that remains = carried by other positions (O).
+- **rnf:** restore every non-final position at g. The effect that remains = carried by the final position (F). With causal attention, this removes all non-final carriage after g.
+- **pd / pdx:** project out the unit train-mean patch-induced delta (final position) of the target's own family / of the other criterion's reference code (maxmin for position targets, firstsec for size targets).
+- **pu / pu2:** project out the item's own answer direction (final-norm-gain-scaled W_U[a_clean] − W_U[a_flipped]), or the rank-2 span of both rows.
+- **pk:k** (g = 0.85 only): project out the top-k singular directions of the target's 16 train deltas, k ∈ {1, 4, 16}.
+- **Controls:** random unit and rank-k directions (prand, pkrand) and random-token unembedding differences (purand), 3 each.
+
+**Removed fraction** = (mean matching-random E − E)/E(patch), averaged over used items.
+
+**Declared peek:** while debugging I saw smoke output for Qwen-1.5B on 1–2 val pairs per target (rf ≈ 0 and rnf ≈ patch at 0.85+; pu removed ~0.25–0.4). Qwen-3B and SmolLM are blind.
+
+**Predictions:**
+- **P1 (locus):** at 0.85 and 0.95, F ≥ 0.8 and O ≤ 0.15 for every competent target, in 3/3 models. At 0.8, O is larger.
+- **P2 (no shared stage, consistent with SS-1):** pdx removal ≤ 0.15 for every target in 3/3 models.
+- **P3 (answer identity):** at 0.95, pu2 removal ≥ 0.25 on a majority of targets and larger than at 0.8, in ≥ 2/3 models; purand ≤ 0.05.
+- **P4 (rank, lean 60%):** pk:16 removal < 0.6 on the size targets. The train subspace misses an item-specific part.
+
+**H-076:** by depth 0.85, each rule code's effect is carried entirely in the final-position state, as an item-specific change partly aligned with the answer token's unembedding direction, not as a shared low-rank selection direction.
+- **Supported** if P1 and P3 hold in ≥ 2/3 models and P2 holds.
+- **Refuted** if O ≥ 0.5 at 0.85 in ≥ 2 models (other positions carry it), or if pu2 removal ≤ purand + 0.05 at 0.95 in ≥ 2 models.
+- **A shared stage would be revived** if pdx removal ≥ 0.5 on both criteria in ≥ 2 models.
+
+**Stopping rule:** after SS-2 the shared-stage line pauses unless that revival condition is met.
