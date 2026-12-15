@@ -26,6 +26,9 @@ MODELS = {
     "stablelm1.6b": ("stabilityai/stablelm-2-1_6b", "f499ead74c53749bd93cebc6ce8bc0d7bdf1eaef"),
     "falcon1b": ("tiiuae/Falcon3-1B-Base", "cb37ef3559b157b5c9d9226296ba01a5162da1f7"),
     "falcon3b": ("tiiuae/Falcon3-3B-Base", "092c29e3114ff551bd06b93b85424cdb525d227c"),
+    # gated (user granted access on the Mac, 2026-12-15; D-046). Llama pending licence approval.
+    "gemma2b": ("google/gemma-2-2b", "c5ebcd40d208330abc697524c919956e692655cf"),
+    "llama3b": ("meta-llama/Llama-3.2-3B", "13afe5124825b4f3751f836b40dafda64c1ed062"),
 }
 # random-initialisation floor: same architecture and tokenizer as the base model, weights from config only
 # (seeded). Name "rand:<base>". Pythia checkpoints: "<pythia name>@step<N>" (revision = that branch).

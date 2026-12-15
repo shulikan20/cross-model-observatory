@@ -61,7 +61,21 @@ def last_logprobs(model, ids):
     """Log-probs at the last position with the unembedding in float32 (bf16 logits are quantised at
     ~0.1 nats for |logit|~16, which is the size of the effects being measured)."""
     h = model.base_model(input_ids=ids).last_hidden_state[:, -1].float()  # final norm already applied
-    return torch.log_softmax(h @ w32(model).T, -1)
+    return torch.log_softmax(_logit_transform(model, h @ w32(model).T), -1)
+
+
+def _logit_transform(model, z):
+    """Apply the model's own post-unembedding transform, which the plain h @ W^T skips (D-046):
+    Gemma-2 final-logit soft-capping (cap * tanh(z / cap)); Granite logits_scaling (z / s).
+    No-op for models without these config fields (all models used before 2026-12-15)."""
+    cfg = model.config
+    cap = getattr(cfg, "final_logit_softcapping", None)
+    if cap:
+        z = cap * torch.tanh(z / cap)
+    s = getattr(cfg, "logits_scaling", None)
+    if s and s != 1:
+        z = z / s
+    return z
 
 
 _W32 = {}

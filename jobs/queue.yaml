@@ -3,6 +3,16 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-rq1-screen-gemma
+    where: mac   # D-046: Gemma-2-2B (gated; HF login only on the Mac). Readout check, then TRAIN-only competence screen; no effects measured
+    deps: []
+    done: runs/p2-rq1-screen-gemma/score.txt
+    cmd: python3 scripts/check_readout.py gemma2b && python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_screen_gemma.yaml && python3 experiments/p2_rq1_score.py p2-rq1-screen-gemma
+  - id: p2-rq1-indep-screen-gemma
+    where: mac   # same screen on the independent stimuli' TRAIN split
+    deps: [p2-rq1-screen-gemma]
+    done: runs/p2-rq1-indep-screen-gemma/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_indep_screen_gemma.yaml && python3 experiments/p2_rq1_score.py p2-rq1-indep-screen-gemma
   - id: p2-org4-w1
     where: mac   # ORG-4 world seed 1 (FINDINGS 2026-12-15 "Pre-registration: ORG-4"); CPU only, no downloads
     deps: []
@@ -13,8 +23,13 @@ jobs:
     deps: []
     done: runs/p2-org4-w2-size/score.txt
     cmd: python3 scripts/train_organisms.py configs/p2_org4_w2.yaml --procs 8 && python3 -u -m experiments.p2_org2 --config configs/p2_org4_w2.yaml && python3 experiments/p2_org1_score.py p2-org4-w2 p2-3-4 && python3 -u -m experiments.p2_org3 --config configs/p2_org4_w2_size.yaml && python3 experiments/p2_org3_score.py p2-org4-w2-size
+  - id: p2-org-floor-diag
+    where: mac   # EXPLORATORY floor diagnostic (FINDINGS 2026-12-15 "is the position-code floor a coin flip?"); needs ORG-4 weights (Mac only)
+    deps: [p2-org4-w2, p2-org4-w3]
+    done: runs/p2-org4-w3/floor_diag/summary.txt
+    cmd: python3 experiments/p2_org_floor.py p2-org4-w1 20 && python3 experiments/p2_org_floor.py p2-org4-w2 20 && python3 experiments/p2_org_floor.py p2-org4-w3 20
   - id: p2-org4-w3
-    where: cloud   # (run in the container in parallel with the Mac) ORG-4 world seed 3 (FINDINGS 2026-12-15 "Pre-registration: ORG-4"); CPU only, no downloads
+    where: mac   # (also running in the container; first to finish counts, runs are deterministic) ORG-4 world seed 3 (FINDINGS 2026-12-15 "Pre-registration: ORG-4"); CPU only, no downloads
     deps: []
     done: runs/p2-org4-w3-size/score.txt
     cmd: python3 scripts/train_organisms.py configs/p2_org4_w3.yaml --procs 8 && python3 -u -m experiments.p2_org2 --config configs/p2_org4_w3.yaml && python3 experiments/p2_org1_score.py p2-org4-w3 p2-3-4 && python3 -u -m experiments.p2_org3 --config configs/p2_org4_w3_size.yaml && python3 experiments/p2_org3_score.py p2-org4-w3-size
