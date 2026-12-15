@@ -7075,3 +7075,28 @@ The scorer is unchanged since the RQ1 confirmation.
 **Consequences:**
 - For criteria whose variable depends on operand order (size), codes must be defined per order (or as the selected-operand tag) before transfer can be tested.
 - **ORG-3** (if pursued): per-order size codes at p2–3, with maps fit on position-rule inputs only. Pre-registered separately.
+
+## 2026-12-15 21:47 UTC — Result (RQ1 in a held-out family, Falcon3-3B, lab test split, one look): H-081 confirmed on a held-out family; H-078 supported narrowly
+`configs/p2_rq1_falcon_test.yaml` → `runs/p2-rq1-falcon-test/score.txt` (Mac).
+
+**Gates:** maxmin, firstsec, mm2, fs2, nm_first and nm_ftie pass; **nm_more passes (19/20)**. an_big fails (15/20), ex_mm fails (3/18), ex_fs fails (14/18 = 0.78 < 0.8).
+
+**Size (H-081): NOT_K.**
+- S3/S1 on mm2 = 0.39 (concept dose +0.18 [0.15, 0.20] vs stated +0.45 [0.41, 0.50]).
+- Interchange x1: stated 0.57, concept 0.08 (TOST-equivalent to 0).
+- With the dev-model clause already met (lab test 2/3, independent stimuli 3/3), the pre-registered rule gives **confirmed on a held-out family** (one family; not an independent replication).
+- **Observation:** the concept dose here (0.39 of the stated) is larger than in the dev models (≤ 0.22). Its neutral-rule shift is +0.29 [0.15, 0.43], half of maxmin's +0.59. The concept is not inert in Falcon, but it does not reproduce the criterion: it stays below the 0.5 dose ratio and is near zero under interchange.
+
+**Position:** S2 is ineligible (ex_fs 0.78), so only K vs NOT_K can be read: **NOT_K** (S3/S1 0.16–0.23; concept x1 0.07–0.09). "Computed" (C) cannot be read here.
+
+**H-078 (stated quantities):** R = E_S1(nm_more) / E_S1(mm2) = **0.23**, with nm_more eligible → **supported** under the pre-registered rule (< 0.25).
+- The stated max/min code moves a "more coins wins" rule by +0.10 [0.01, 0.20] vs +0.45 on two-digit max/min.
+- **Caveats, stated plainly:**
+  1. 0.23 is close to the 0.25 threshold.
+  2. One model.
+  3. The rank-3 subspace interchange flips nm_more decisions 0.50 [0.47, 0.53], while rank 1 flips 0.04. The size *direction* barely acts on stated quantities, but the 3-D subspace spanned by max/min differences does carry part of the stated-quantity decision.
+- So "the size code acts on candidates that are themselves magnitudes, not on stated attributes" holds for the code direction, not for its subspace.
+
+**H-079:** not applicable (ex_fs ineligible).
+
+**Pending:** independent stimuli for Falcon3-3B (Mac, running).
