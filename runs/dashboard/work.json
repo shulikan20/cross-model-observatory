@@ -939,9 +939,9 @@
   "title": "Tiny transformers trained on synthetic worlds (shared vs disjoint vocabulary)",
   "why": "Only route to ground truth, many models, and control of shared data",
   "state": "running",
-  "machine": "cloud",
-  "pct": 80,
-  "note": "ORG-2/3: position code transfers across disjoint-data organisms as well as same-data (0.84 = 0.84; H-082). Per-order size code is causal but transfers weakly (0.34 same, 0.44 disjoint, 0.14 floor; H-083 partial). Shared data never helped. Next: more world seeds (ORG-4).",
+  "machine": "mac",
+  "pct": 88,
+  "note": "ORG-4 (3 new worlds): size code transfers in 2/3 worlds (H-083 supported); position prediction failed only via the one-seed random floor, which turned out to be sign luck (H-084; H-082 back to alive). Shared data never matter (3/3, both codes). ORG-5 (20-net floors, top-PC-projected edits) queued on the Mac.",
   "updated": "2026-12-14T22:56:00Z",
   "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  }
