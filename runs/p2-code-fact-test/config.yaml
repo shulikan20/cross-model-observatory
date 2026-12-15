@@ -1,0 +1,29 @@
+name: p2-code-fact-test
+date: 2026-12-14
+mode: confirmatory
+seed: 0
+contrast_items: true
+footprint_items: true
+para_items: true
+fact_items: true
+sources:
+- maxmin
+- mm_fn
+- firstsec
+- opswap
+targets:
+- maxmin
+- firstsec
+max_pairs_per_rule: 24
+max_train_pairs_per_rule: 30
+fracs:
+- 0.75
+alphas:
+- 1
+min_gap: 1.0
+eval_split: test
+models:
+- qwen1.5b
+- qwen3b
+- smollm1.7b
+- olmo1b

@@ -1,0 +1,2 @@
+2026-12-14T23:28:22 ae68320e2a71c7fc666ad68a50c58fdba9f3252e-dirty argv=/home/user/cross-model-observatory/experiments/p2_com2.py --config configs/p2_com2_smoke.yaml --stage donor
+2026-12-14T23:33:11 ae68320e2a71c7fc666ad68a50c58fdba9f3252e-dirty argv=/home/user/cross-model-observatory/experiments/p2_com2.py --config configs/p2_com2_smoke.yaml --stage recipient

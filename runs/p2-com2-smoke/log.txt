@@ -1,0 +1,11 @@
+23:28:22 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+23:29:32 [com2] donor qwen0.5b (70s)
+23:30:22 [mem] footprint 3.1 GB (settled None, RAM 16 GB)
+23:30:47 [com2] donor qwen1.5b (74s)
+23:32:09 [com2] donor smollm1.7b (82s)
+23:32:22 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+23:33:04 [com2] donor olmo1b (55s)
+23:33:04 [com2] donor done
+23:33:12 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+23:33:53 [com2] qwen0.5b done (41s)
+23:33:53 [com2] recipient done

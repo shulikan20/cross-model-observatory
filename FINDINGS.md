@@ -5814,3 +5814,95 @@ Random controls: 0.01–0.19.
 - **In Qwen-3B mm_procf, containment fits:** the code acts through its own non-maxmin component (perp 0.90), and the maxmin code saturates near 1.
 - **Reading:** "same function, different implementation" questions need dose-response, not single-dose ratios. A single ratio confounds direction sharing with target sensitivity.
 - **Method consequence for item 3 (causal comparison of matched functions):** report sensitivity curves per target, not only ratios at one norm.
+
+## 2026-12-14 23:16 UTC — Result: GC-1b, H-033 does NOT survive the pre-registered calibration rule (audit, confirm pairs)
+**Run:** `runs/p2-geo-calib/results_relations_confirm.json` (Mac), K = 500 relation-label permutations.
+
+**Pre-registered rules:**
+- **Rule 1 not met:** Holm-significant in **1/16** cells.
+- **Rule 2 met:** image-only mean s_cal is 0.42. The floors' s_cal are pixels 0.04, pixels-rgb 0.08, vit-rand 0.05 / 0.05, so 0.42 ≥ 0.08 + 0.10.
+- **H-033 → did not survive calibration**, as pre-registered.
+
+**Per cell:**
+- Every image-only cell is significant *uncorrected*: p 0.002–0.026, raw cross-type 2v2 0.78–0.91, s_cal 0.25–0.65.
+- The null is wide. Its mean is 0.50, as designed, but its 95th percentile is τ ≈ 0.70–0.75 (R3 met in 16/16).
+- With 8 relation labels, many relabellings keep much of the structure: swapping above↔below together with on↔under keeps the "gap vs contact vs side vs size" layout.
+- So each cell sits only in the top 0.2–2.6% of relabellings. Holm across 16 correlated cells then needs nearly every cell at the p floor (1/501), and that fails.
+
+**Other numbers:**
+- CLIP: mean s_cal 0.65.
+- Random-LM target: s_cal 0.00–0.05.
+- Ceilings, calibrated: LM↔LM 0.99, dinov2s↔vit-sup 0.94. Image-only vision→LM is therefore **0.44 of the ceiling**, close to GC-1's 0.41–0.57 for objects.
+- **R2 met:** floors are positive, but small (0.04–0.08).
+
+**Diagnosis: insufficient measurement sensitivity, not absence of structure.**
+- The effect is large relative to every floor, and every cell beats the label null uncorrected.
+- But 8 relations give too few distinguishable correspondences for per-cell confidence after correction.
+- In the original G3b analysis, chance 0.5 was the wrong reference: the relabelling null's upper tail is near 0.72.
+
+**Status:** H-033 is downgraded from "confirmed on held-out" to **alive**. The registry note carries this entry.
+
+**What would settle it:** a pooled test across cells, or a design with more relation kinds (≥ 16, which gives many more distinguishable relabellings), pre-registered with the calibrated rule. Not run now.
+
+## 2026-12-14 23:16 UTC — Pre-registration: H-070 (confirmatory, test split, one look)
+- **H-070:** the first → second rule code acts by operand position when added to max/min rules.
+- **Run:** `configs/p2_code_fact_test.yaml`, same code and scorer as RF-1, test split, one look; sources maxmin, mm_fn, firstsec, opswap; targets maxmin, firstsec; the same 4 models.
+- **Eligibility:** maxmin and firstsec both pass the gate (≥ 5 used pairs, own E ≥ 0.3), and each order split has ≥ 4 maxmin pairs.
+- **Confirmed** if E(firstsec → maxmin | a > b) − E(… | a < b) ≥ 0.5 in ≥ 3/4 models.
+- **Kill:** difference < 0.2 in ≥ 2 eligible models, or E ≥ 0.5 on both splits in ≥ 2 models (output space).
+- **Reported, no prediction:** maxmin → firstsec by order.
+
+## 2026-12-14 23:26 UTC — Result: H-070 confirmed on held-out items (test split, one look; 3/3 eligible models, 2 families)
+**Run:** `runs/p2-code-fact-test/` (`score.txt`).
+
+firstsec code → maxmin targets, by operand order:
+
+| model | a > b | a < b | difference |
+|---|---|---|---|
+| Qwen-1.5B | +0.44 | −0.31 | 0.74 |
+| Qwen-3B | +0.64 | −0.20 | 0.84 |
+| SmolLM-1.7B | +0.14 | −0.57 | 0.71 |
+| OLMo-1B (*ineligible*: only 3 first/second pairs pass the gate) | +0.38 | −0.68 | 1.05 |
+
+- The criterion (≥ 0.5 in ≥ 3/4 models) is met by all 3 eligible models.
+- Kill not met: no model is below 0.2, and none has ≥ 0.5 on both splits.
+- **H-070 → confirmed on held-out items.**
+  - Not independently replicated: same code and generator.
+  - Families: Qwen and SmolLM. OLMo, the third family, failed competence on "first / second", as on val.
+- **Reported, no prediction:** maxmin → firstsec is again negative overall (−0.13 to −0.45).
+- **Asymmetry in SmolLM:** the effect there is carried mostly by the a < b side (+0.14 vs −0.57).
+
+**Reading (hypothesis):**
+- Two codes with near-orthogonal directions carry *different* selection functions: by position (first/second) and by size (larger/smaller).
+- Both are read through a shared "which operand is emitted" stage, and each keeps its own function when moved into the other rule's context.
+- This argues against the H-057/H-060 code being an output-space code. It is evidence for function-specific codes over a shared readout.
+- It does not settle procedure vs function (RF-1/RF-1b were inconclusive on that).
+
+## 2026-12-14 23:28 UTC — Expectations: COM-2, latent channel in Ramesh & Li's form (exploratory; D-041 item 5)
+**Why.** COM-1 wrote one state at the receiver's noun position and found that nothing was carried, not even the receiver's own state. Ramesh & Li (ICML 2025) instead replace or average the receiver's *last-token* activation at an intermediate layer with the sender's last-token activation. COM-1 did not test that.
+
+**Design** (`experiments/p2_com2.py`, `configs/p2_com2.yaml`):
+- **Stimuli:** COM-1's, 96 eval items.
+- **Sender state:** the final token (the period) of "There is a {colour} {material} {noun}.".
+- **Receiver positions:**
+  - *last*: the final prompt token, as in Ramesh & Li;
+  - *ctxend*: the period of the receiver's context "There is a {noun}.", role-matched to the sender's period.
+- **Combination:** replace, or mean ((r + s) / 2).
+- **Depth:** 0.25, 0.5, 0.75.
+- **Senders:**
+  - self;
+  - same family (Qwen-0.5B → Qwen-1.5B);
+  - cross family, through ridge maps fit on train-noun sentences.
+- **Controls:** wrong-attribute state; norm-matched noise; text channels none / text1 / text2 / struct.
+- **Receivers:** Qwen-1.5B, SmolLM-1.7B, OLMo-1B. Senders: those three plus Qwen-0.5B.
+- **Measure:** info = (acc − 1/8) / (acc_text2 − 1/8), mean over the two attributes.
+- **Specificity:** wrong-state answers follow the wrong attributes.
+
+**Expectations:**
+- **E1:** self at ctxend reaches info ≥ 0.5 at some depth (replace or mean) in ≥ 2/3 receivers. The sentence-final state may integrate the attributes, unlike the noun state. Lean 50%.
+- **E2:** at *last*, mean beats replace in ≥ 2/3 receivers, because replacing the question's final state removes the question. Lean 65%.
+- **E3:** some latent condition at *last* reaches info ≥ 0.25 with self in ≥ 2/3 receivers (the Ramesh-like channel works at all). Lean 40%.
+- **E4:** where self works (≥ 0.25), cross-family keeps ≥ 0.5 of self, and same-family (Qwen-0.5B → Qwen-1.5B) ≥ cross-family into Qwen-1.5B. Lean 45%.
+- **E5:** noise and none ≤ 0.1 throughout (control).
+
+**Decision rule:** if every latent condition stays ≤ 0.1 while text1 ≥ 0.4, then for these models and this task a single-state channel carries no attribute information at the Ramesh-like positions either. If E1 or E3 holds, COM-1's null was a position effect.

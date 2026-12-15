@@ -368,8 +368,12 @@ Predictions that failed, all logged:
 - We have not yet shown that the high-level function is equivalent across the models compared.
 
 **Revised order:**
-1. geometry recalibration (**done for H-027/H-028/H-056; H-033 running**);
-2. rule-content factorial (what the H-057/H-060 code tracks: function, procedure, interpretation, wording or output space; Todd et al. as reference);
+1. geometry recalibration (**done**: H-027 and H-028 survive; H-033 downgraded to alive);
+2. rule-content factorial (what the H-057/H-060 code tracks: function, procedure, interpretation, wording or output space; Todd et al. as reference). **First results, RF-1 and RF-1b:**
+   - A "first → second" code moves max/min answers by operand position in all 4 models; **confirmed on held-out items (H-070; 3/3 eligible models, 2 families; OLMo ineligible)**. The max/min code moves first/second answers by size. Each code carries its own function within a shared "which operand" readout, so the codes are not output-space codes.
+   - The procedure factor is still open: small models fail max/min rules worded through a reversed concept ("a + b minus the smaller…").
+   - In Qwen, the max/min code switches procedural wordings strongly, but not the reverse. A dose test traced this to differential *sensitivity* along a shared direction (H-069 refuted).
+   - Some models partly read "first/second" as "smaller/larger".
 3. competence-controlled necessity + sufficiency comparison of *matched* functions;
 4. shared/specific decomposition as a pilot (reliability and held-out relevance of residuals);
 5. COM-1 revisited against Ramesh & Li (last-token / receiver-relevant positions, replace vs add, same- vs cross-family);
@@ -385,6 +389,10 @@ The reorganisation criteria now separate three kinds of novelty: functional, rep
 - **H-027 (objects):** survives on rank similarity, partial similarity, CKA, nearest-neighbour overlap and a many-images-to-one-word measure. Holm-corrected, 10/10 cells on both splits.
 - **H-028 (flags):** survives. Flag–name agreement is small (calibrated 0.08 vs 0.38 for objects); CLIP recovers more (0.17–0.20).
 - **H-056:** the refutation stands.
+- **H-033 (spatial relation kinds) did not survive.** By the pre-registered calibrated rule it is downgraded to *alive*: only 1/16 cells are significant after Holm correction.
+  - Every image-only cell still beats the relabelling null uncorrected, and the calibrated effect is far above pixel and random-network floors (0.42 vs ≤ 0.08).
+  - With only 8 relations, a random relabelling often scores 0.70–0.75, not 0.5, so per-cell evidence is weak. The original "chance 0.5" was the wrong reference.
+  - A test with more relation kinds would settle it.
 - Raw CKA was the inflated metric: chance pairings already score about 0.6 with 40 items. Calibrated, it is still significant.
 - Vision–language agreement is about half the agreement between two LMs, or between two vision models, on the same items.
 - This is an audit of already-seen test data, not a new confirmation. Small concept sets and model scale remain untested.

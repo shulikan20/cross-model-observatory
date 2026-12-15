@@ -390,11 +390,11 @@
    "mode": "confirmatory",
    "prediction": "B2: cross-type 2v2 vision->LM >= 0.75, >= pixel floor + 0.10, >= vit-rand + 0.10; trained LMs >= rand LM + 0.10 (FINDINGS 2026-12-13 G3b).",
    "kill_criterion": "B2 fails on the confirm pairs.",
-   "status": "confirmed_heldout",
+   "status": "alive",
    "family": "G3 vision-language relations",
    "findings_ref": "FINDINGS 2026-12-13 G3b expectations",
    "created": "2026-12-13T17:12:44",
-   "updated": "2026-12-13T17:57:19"
+   "updated": "2026-12-14T23:16:14"
   },
   {
    "id": "H-034",
@@ -827,6 +827,18 @@
    "findings_ref": "",
    "created": "2026-12-14T22:38:22",
    "updated": "2026-12-14T22:55:48"
+  },
+  {
+   "id": "H-070",
+   "statement": "A rule code that switches 'the first of a and b' to 'the second of a and b' acts by operand position when added to max/min rules: it moves max->min where a>b and away from min where a<b.",
+   "mode": "confirmatory",
+   "prediction": "On test pairs, E(firstsec code -> maxmin | a>b) - E(... | a<b) >= 0.5 in >= 3 of 4 models (Qwen-1.5B, Qwen-3B, SmolLM-1.7B, OLMo-1B), with both maxmin and firstsec passing the competence gate.",
+   "kill_criterion": "The difference is < 0.2 in >= 2 of 4 eligible models, or E >= 0.5 on both order splits in >= 2 models (output-space account).",
+   "status": "confirmed_heldout",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-14T23:16:40",
+   "updated": "2026-12-14T23:26:53"
   }
  ],
  "hypothesis_runs": [
@@ -963,6 +975,11 @@
   [
    "H-032",
    "p2-relations",
+   "evidence"
+  ],
+  [
+   "H-033",
+   "runs/p2-geo-calib",
    "evidence"
   ],
   [
@@ -1243,6 +1260,11 @@
   [
    "H-069",
    "runs/p2-code-fact-h069",
+   "evidence"
+  ],
+  [
+   "H-070",
+   "runs/p2-code-fact-test",
    "evidence"
   ]
  ],
@@ -2206,6 +2228,24 @@
    "refuted",
    "Separating test: containment (perp >= 0.5) in 1/3 cells (Qwen-3B mm_procf). In both mm_cond cells the procedural code acts mainly along the shared maxmin direction, and the asymmetry is target sensitivity (steep maxmin dose-response), not private components.",
    "2026-12-14T22:55:48"
+  ],
+  [
+   "H-033",
+   "alive",
+   "Downgraded by GC-1b (permutation audit): did not survive the pre-registered calibrated rule (Holm 1/16), although every image-only cell beats the relation-label null uncorrected (p 0.002-0.026) and s_cal 0.42 >> floors 0.04-0.08. Diagnosis: 8 relations give low per-cell resolution (null 95th pct ~0.72, not 0.5).",
+   "2026-12-14T23:16:14"
+  ],
+  [
+   "H-070",
+   "proposed",
+   "created",
+   "2026-12-14T23:16:40"
+  ],
+  [
+   "H-070",
+   "confirmed_heldout",
+   "Test split, one look: difference 0.74 / 0.84 / 0.71 in Qwen-1.5B, Qwen-3B, SmolLM-1.7B (3/3 eligible; OLMo ineligible, 3 pairs). Not independently replicated.",
+   "2026-12-14T23:26:53"
   ]
  ]
 }
