@@ -16,6 +16,55 @@
 
 ---
 
+## Latest (15 December, evening; read this first)
+
+**1. An earlier claim is withdrawn.**
+- I re-analysed the held-out runs with confidence intervals and an equivalence test (exploratory; \`docs/retrofit_ci.md\`).
+- On digit first/second rules the size code *does* push the answer, toward the larger operand (+0.22 to +0.57, 3/3 models).
+- Averaging over operand order had hidden this. So the "size code is inert in position rules / position overrides size" reading below (items 1–2 of "New on 15 December") is **withdrawn**.
+- What survives: the size code moves candidates that are themselves magnitudes (digits, numbers, animals). It does not move names whose quantity is stated ("Ana has 5 coins"). This is hypothesis H-078, untested so far because the models fail the stated-quantity task itself.
+
+**2. Strategic review (D-044):** \`docs/strategic_review_2026-12-15.md\`, \`docs/evidence_ledger.md\`.
+- 44 confirmed or supported hypotheses reduce to 7 independent lines of evidence. The rule-code line holds 43% of them.
+- Its main untested rival was "concept injection": the code is just the word *big* or *first* pushed into the model.
+
+**3. RQ1: is a rule code a computed criterion or an injected concept?**
+*Development run on val, 3 models; investigative.*
+- **Size: not concept injection** (2/3 models).
+  - A code built from the bare adjective ("the big one") does not reproduce the stated max/min code's effect on a new max/min task, although it shares part of its subspace.
+  - This went against my prior (55% for concept injection).
+  - Weak point: only one target task was readable.
+- **Position: looks computed** (Qwen-1.5B, Qwen-3B; SmolLM unreadable).
+  - Exploratory, because the verdict needed an openly flagged scoring-script fix.
+- **New observation (H-079):** a code learned from examples alone moves the answer as strongly as the stated code when added. But swapping it into the model's own state barely changes the decision.
+  - "Same effect as a dose" is therefore not "same variable", and future claims need both tests.
+- **Confirmation is running on your Mac:** test split, 5 models including two held-out families, plus stimuli written independently by a separate agent from a frozen spec. One look, predictions written in advance.
+
+**4. Vision ↔ language relations (G3c, the H-033 redesign): Result, held-out, one look. H-033 is refuted.**
+- Vision encoders and LMs agree on how 16 spatial relations are organised, far above a label-shuffle null (16/16 cells).
+- Against a null that keeps the picture layouts, only 1/16 cells survive.
+- Plain coloured boxes in the same positions match the LMs *better* than the real object images (0.83 vs 0.73).
+- **Diagnosis:** the agreement comes from layout geometry that both the pictures and the relation words encode, not from shared relational concepts.
+- The object-level vision → language results (G1, G2) stand.
+
+**5. Model organisms (ORG-1), pre-registered and queued on your Mac.**
+- Tiny transformers learn max/min/first/second over 16 entities with hidden magnitudes.
+- Two groups of 5 seeds each are trained on disjoint halves of the data.
+- Question (H-080): does a rule code transfer between models trained on *different* data from the same world as well as between models trained on the *same* data?
+- This is the first test where the ground truth is known and shared data is controlled.
+
+**What is alive and what is dead now:**
+
+| line | status |
+|---|---|
+| Rule codes: criterion-specific | survives the concept-injection test in dev; confirmation pending |
+| "Hierarchy/override" reading | withdrawn |
+| Shared late selection stage | refuted earlier |
+| Vision–LM relational structure | refuted |
+| Vision–LM object identity, shared/private facts, affect geometry, convergence over training | unchanged (see below) |
+
+---
+
 ## New on 15 December (read this first; D-042, your "next-round adjustments")
 
 **1. H-070 follow-up (RF-2): the two rule codes select by different criteria over the same candidates.**
