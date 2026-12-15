@@ -7207,3 +7207,14 @@ The scorer is unchanged since the RQ1 confirmation.
 - **What decides use:** the same gates as the D-045 screen (target used ≥ 80% and ≥ 5; size targets ≥ 3 per order; S2 ≥ 80% per order). If Gemma passes the size gates, a test-split confirmation (lab + independent stimuli) is pre-registered before it runs, with the same verdict rules as the Falcon tests.
 - **Readout:** a pre-check compares our fp32 readout (now applying Gemma-2's logit softcap) with HF forward logits. A mismatch aborts the job.
 - **Also access:** Llama-3.2-3B is still gated for this account (licence pending).
+
+## 2026-12-15 23:27 — Exploratory: is the position-code floor a coin flip? (prompted by ORG-4 world 1)
+- **Observation (ORG-4 world 1, scored by the Mac job):**
+  - Position-code transfer: same 0.94, disjoint 0.91, floor **0.86** (one random net, rand0) → H-082 verdict PARTIAL in this world.
+  - Size: H-083 SUPPORTED in this world (same 0.42, disjoint 0.48, floor 0.17).
+  - The floor's cos(mapped, own) is **+0.71..+0.93** here, but it was **−0.70..−0.92** (signs flipped) in ORG-2/3, where the floor was 0.03.
+- **Hypothesis:** a map from a random net transports the position code to an axis almost collinear with the recipient's own code, with an arbitrary sign. Then the low ORG-2/3 floor was sign luck.
+  - Proposed mechanism: the ridge map is fit on MAX/MIN inputs, so it carries the rule-token contrast. The floor's sign then follows sign(cos(pos code, size code)) in donor × recipient.
+- **Prediction, written before running:** over 20 random nets, the floor has |cos| ≥ 0.5 with roughly half of the signs positive (0.25–0.75), and floor ρ varies widely across nets. Sign agreement with s_X·s_Y ≥ 0.8.
+- **Kill:** the floor sign is consistent across nets (≥ 0.9 one way), or |cos| < 0.3 → the "sign luck" story is wrong.
+- **Mode:** exploratory, defined after looking. It cannot change the pre-registered ORG-4 verdicts, but it can change how they are interpreted.
