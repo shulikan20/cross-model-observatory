@@ -14,9 +14,11 @@ Blocks per model, on competent target pairs (Mc - Mf >= min_gap):
 Source competence (S2): the source rule's own val pairs, per operand order, recorded as rows of target = source.
 """
 import argparse
+import json
 import os
+import re
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 
 import numpy as np
 import torch
@@ -39,6 +41,83 @@ def clean_first(p, tok):
     return q[0].startswith(tok.decode([p["a_c"]]).strip())
 
 
+# Independent stimuli (data/indep_rq1, separate author from the frozen spec): set -> lab rule name, so that the
+# frozen scorer applies unchanged. T_pos mixes names and two-digit numbers; it stands in for fs2 (no nm_first).
+INDEP_MAP = dict(S1_size="maxmin", S2_size="ex_mm", S3_size="cx_size", S1_pos="firstsec", S2_pos="ex_fs",
+                 S3_pos="cx_pos", T_num2="mm2", T_stated="nm_more", T_known="an_big", T_pos="fs2", T_tie="nm_ftie")
+
+
+def first_hi_indep(x):
+    """+1 if the first candidate is the larger one, -1 if smaller, 0 if tied; None if unknown."""
+    if x["larger"] is not None:
+        return 1 if x["first"] == x["larger"] else -1
+    m = re.match(r"(\w+) has (\d+) \w+ and (\w+) has (\d+)", x["context"])
+    if m:
+        return int(np.sign(int(m.group(2)) - int(m.group(4))))
+    m = re.search(r"(\d+)\D+?(\d+)\D*$", x["query"])
+    return int(np.sign(int(m.group(1)) - int(m.group(2)))) if m else None
+
+
+def first_hi_lab(T, item):
+    try:
+        from experiments.p2_rf2_score import first_higher
+        return first_higher(T, item)
+    except Exception:
+        return None
+
+
+def pair_from(tok, c_rule, c_q, c_ans, f_rule, f_q, f_ans):
+    """Token-aligned twin pair (same checks as p2_stitch.build_pairs)."""
+    from experiments.p2_rule_locus import answer_split
+    sp = answer_split(tok, c_ans, f_ans)
+    if sp is None:
+        return None
+    pre, a_c, a_f = sp
+    rc, rf = models.encode(tok, c_rule), models.encode(tok, f_rule)
+    ic, if_ = models.encode(tok, c_rule + c_q) + pre, models.encode(tok, f_rule + f_q) + pre
+    if len(ic) != len(if_) or len(rc) != len(rf) or ic[:len(rc)] != rc or if_[:len(rf)] != rf:
+        return None
+    dif = [t for t in range(len(ic)) if ic[t] != if_[t]]
+    if not dif or max(dif) >= len(rc):
+        return None
+    nr = len(rc)
+    rest = [t for t in range(dif[0] + 1, nr) if t not in dif]
+    return dict(ic=ic, if_=if_, a_c=a_c, a_f=a_f, rest=rest, after=rest + list(range(nr, len(ic))), diff=dif)
+
+
+def indep_pairs(cfg, tok, split, names, maxn):
+    inv = {v: k for k, v in INDEP_MAP.items()}
+    sets = {inv[n] for n in names if n in inv}
+    by = defaultdict(dict)
+    for line in open(os.path.join(ROOT, cfg["indep_path"])):
+        x = json.loads(line)
+        if x["split"] == split and x["set"] in sets:
+            by[(x["set"], x["id"])][x["flipped"]] = x
+    out, k = [], Counter()
+    for (st, _), tw in sorted(by.items()):
+        name = INDEP_MAP[st]
+        if k[name] >= maxn or len(tw) != 2:
+            continue
+        c, f = tw[False], tw[True]
+        d = pair_from(tok, c["context"], c["query"], c["answer"], f["context"], f["query"], f["answer"])
+        if d is None:
+            continue
+        d.update(key=f"operator/{name}", item=c["context"] + "||" + c["query"], fam="operator",
+                 clean_first=c["answer"] == c["first"], first_hi=first_hi_indep(c))
+        out.append(d); k[name] += 1
+    return out
+
+
+def indep_neutral(cfg, split):
+    out = []
+    for line in open(os.path.join(ROOT, cfg["indep_path"])):
+        x = json.loads(line)
+        if x["set"] == "T_neutral" and x["split"] == split and not x["flipped"]:
+            out.append(dict(src="T_neutral", text=x["context"] + x["query"], larger=x["answer"], smaller=x["alt"],
+                            first_larger=x["first"] == x["answer"]))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/p2_rq1.yaml")
@@ -59,7 +138,11 @@ def main():
         rng = np.random.default_rng(cfg["seed"])
         t0 = time.time()
         model, tok = models.load(m); dev = next(model.parameters()).device; L = models.n_layers(model)
-        tp, vp = build_pairs(tcfg, tok), build_pairs(vcfg, tok)
+        if cfg.get("stimuli") == "indep":
+            tp = indep_pairs(cfg, tok, "train", allr, cfg["max_train_pairs_per_rule"])
+            vp = indep_pairs(cfg, tok, cfg["eval_split"], cfg["targets"], cfg["max_pairs_per_rule"])
+        else:
+            tp, vp = build_pairs(tcfg, tok), build_pairs(vcfg, tok)
         log(f"[rq1] {m}: train pairs {dict(Counter(p['key'] for p in tp))}; eval pairs {dict(Counter(p['key'] for p in vp))}")
         lays = {f: layer_for(L, f) for f in cfg["fracs"]}
         ls = sorted(set(lays.values()))
@@ -107,7 +190,8 @@ def main():
             mg = lambda lp: float(lp[pr[0]] - lp[pr[1]])  # noqa: E731
             Mc, Mf = mg(lp_at(p["ic"])), mg(lp_at(p["if_"]))
             row = dict(target=T, Mc=Mc, Mf=Mf, used=Mc - Mf >= cfg["min_gap"], clean_ok=Mc > 0, flip_ok=Mf < 0,
-                       clean_first=clean_first(p, tok), item=p.get("item"))
+                       clean_first=p["clean_first"] if "clean_first" in p else clean_first(p, tok), item=p.get("item"),
+                       first_hi=p["first_hi"] if "first_hi" in p else first_hi_lab(T, p.get("item") or ""))
             if not row["used"] or T in cfg.get("competence_only", []):
                 rows.append(row); continue
             S = all_states(model, tok, [p["if_"], p["ic"]], [l])
@@ -144,7 +228,8 @@ def main():
         log(f"[rq1] {m} dose+interchange done ({time.time() - t0:.0f}s)")
         nrows = []
         cnt = Counter()
-        for it in neutral_items(cfg, cfg["eval_split"]):
+        for it in (indep_neutral(cfg, cfg["eval_split"]) if cfg.get("stimuli") == "indep"
+                   else neutral_items(cfg, cfg["eval_split"])):
             if cnt[it["src"]] >= cfg["max_neutral_per_src"]:
                 continue
             from experiments.p2_rule_locus import answer_split

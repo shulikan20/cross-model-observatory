@@ -4,16 +4,16 @@
   fs2|cx_pos|dose              n 18 +0.22 [+0.19,+0.25] direct
   fs2|cx_pos|x1                n 18 +0.27 [+0.24,+0.30] 
   fs2|cx_pos|xk                n 18 +0.29 [+0.25,+0.33] 
-  fs2|cx_size|dose             n 18 +0.01 [-0.02,+0.05] equiv toward larger
+  fs2|cx_size|dose             n 18 +0.06 [+0.04,+0.08] equiv toward larger
   fs2|ex_fs|dose               n 18 +1.09 [+1.02,+1.16] direct
   fs2|ex_fs|x1                 n 18 +0.11 [+0.10,+0.12] equiv 
   fs2|ex_fs|xk                 n 18 +0.14 [+0.12,+0.15] equiv 
-  fs2|ex_mm|dose               n 18 -0.16 [-0.22,-0.10] toward larger
+  fs2|ex_mm|dose               n 18 +0.10 [+0.01,+0.18] toward larger
   fs2|firstsec|dose            n 18 +1.14 [+1.10,+1.17] direct
   fs2|firstsec|x1              n 18 +0.90 [+0.88,+0.93] 
   fs2|firstsec|xk              n 18 +0.93 [+0.90,+0.96] 
   fs2|full|x                   n 18 +1.02 [+1.01,+1.02] 
-  fs2|maxmin|dose              n 18 +0.20 [+0.05,+0.36] toward larger
+  fs2|maxmin|dose              n 18 +0.32 [+0.20,+0.43] toward larger
   fs2|opswap|dose              n 18 +0.26 [+0.22,+0.30] direct
   fs2|opswap|x1                n 18 +0.02 [+0.01,+0.03] equiv 
   fs2|opswap|xk                n 18 +0.04 [+0.03,+0.05] equiv 
@@ -48,16 +48,16 @@
   nm_first|cx_pos|dose         n 20 +0.17 [+0.14,+0.20] direct
   nm_first|cx_pos|x1           n 20 +0.21 [+0.19,+0.23] 
   nm_first|cx_pos|xk           n 20 +0.22 [+0.19,+0.24] 
-  nm_first|cx_size|dose        n 20 +0.01 [-0.00,+0.03] equiv toward larger
+  nm_first|cx_size|dose        n 20 +0.02 [+0.01,+0.04] equiv toward larger
   nm_first|ex_fs|dose          n 20 +0.39 [+0.33,+0.45] direct
   nm_first|ex_fs|x1            n 20 +0.01 [+0.01,+0.02] equiv 
   nm_first|ex_fs|xk            n 20 +0.04 [+0.03,+0.05] equiv 
-  nm_first|ex_mm|dose          n 20 -0.09 [-0.11,-0.06] equiv toward larger
+  nm_first|ex_mm|dose          n 20 +0.01 [-0.04,+0.05] equiv toward larger
   nm_first|firstsec|dose       n 20 +0.67 [+0.64,+0.70] direct
   nm_first|firstsec|x1         n 20 +0.58 [+0.55,+0.60] 
   nm_first|firstsec|xk         n 20 +0.67 [+0.64,+0.70] 
   nm_first|full|x              n 20 +1.00 [+0.99,+1.00] 
-  nm_first|maxmin|dose         n 20 -0.04 [-0.07,-0.02] equiv toward larger
+  nm_first|maxmin|dose         n 20 +0.02 [-0.02,+0.05] equiv toward larger
   nm_first|opswap|dose         n 20 +0.18 [+0.15,+0.22] direct
   nm_first|opswap|x1           n 20 +0.00 [+0.00,+0.01] equiv 
   nm_first|opswap|xk           n 20 +0.01 [+0.01,+0.02] equiv 
@@ -104,16 +104,16 @@
   fs2|cx_pos|dose              n 18 +0.45 [+0.43,+0.49] direct
   fs2|cx_pos|x1                n 18 +0.15 [+0.12,+0.17] 
   fs2|cx_pos|xk                n 18 +0.12 [+0.10,+0.14] equiv 
-  fs2|cx_size|dose             n 18 +0.24 [+0.14,+0.34] toward larger
+  fs2|cx_size|dose             n 18 +0.21 [+0.09,+0.32] toward larger
   fs2|ex_fs|dose               n 18 +1.25 [+1.16,+1.36] direct
   fs2|ex_fs|x1                 n 18 +0.27 [+0.23,+0.30] 
   fs2|ex_fs|xk                 n 18 +0.32 [+0.29,+0.35] 
-  fs2|ex_mm|dose               n 18 +0.02 [-0.14,+0.18] toward larger
+  fs2|ex_mm|dose               n 18 +0.33 [+0.27,+0.39] toward larger
   fs2|firstsec|dose            n 18 +1.00 [+0.96,+1.05] direct
   fs2|firstsec|x1              n 18 +0.75 [+0.71,+0.80] 
   fs2|firstsec|xk              n 18 +0.73 [+0.68,+0.77] 
   fs2|full|x                   n 18 +0.97 [+0.96,+0.98] 
-  fs2|maxmin|dose              n 18 -0.01 [-0.16,+0.13] equiv toward larger
+  fs2|maxmin|dose              n 18 +0.30 [+0.27,+0.35] toward larger
   fs2|opswap|dose              n 18 +0.11 [+0.07,+0.15] equiv direct
   fs2|opswap|x1                n 18 -0.00 [-0.01,+0.00] equiv 
   fs2|opswap|xk                n 18 +0.02 [+0.01,+0.03] equiv 
@@ -148,16 +148,16 @@
   nm_first|cx_pos|dose         n 20 +0.46 [+0.43,+0.49] direct
   nm_first|cx_pos|x1           n 20 +0.22 [+0.20,+0.23] 
   nm_first|cx_pos|xk           n 20 +0.19 [+0.17,+0.21] 
-  nm_first|cx_size|dose        n 20 -0.18 [-0.23,-0.12] toward larger
+  nm_first|cx_size|dose        n 20 +0.01 [-0.08,+0.10] equiv toward larger
   nm_first|ex_fs|dose          n 20 +0.99 [+0.90,+1.09] direct
   nm_first|ex_fs|x1            n 20 +0.19 [+0.17,+0.21] 
   nm_first|ex_fs|xk            n 20 +0.24 [+0.21,+0.26] 
-  nm_first|ex_mm|dose          n 20 +0.02 [-0.02,+0.06] equiv toward larger
+  nm_first|ex_mm|dose          n 20 -0.03 [-0.07,+0.01] equiv toward larger
   nm_first|firstsec|dose       n 20 +1.04 [+1.00,+1.08] direct
   nm_first|firstsec|x1         n 20 +0.52 [+0.50,+0.55] 
   nm_first|firstsec|xk         n 20 +0.74 [+0.71,+0.77] 
   nm_first|full|x              n 20 +0.99 [+0.98,+1.00] 
-  nm_first|maxmin|dose         n 20 +0.02 [-0.02,+0.07] equiv toward larger
+  nm_first|maxmin|dose         n 20 +0.05 [+0.01,+0.09] equiv toward larger
   nm_first|opswap|dose         n 20 +0.11 [+0.09,+0.13] equiv direct
   nm_first|opswap|x1           n 20 -0.00 [-0.01,-0.00] equiv 
   nm_first|opswap|xk           n 20 +0.01 [+0.00,+0.01] equiv 
@@ -204,16 +204,16 @@
   fs2|cx_pos|dose              n 15 +0.15 [+0.12,+0.18] direct
   fs2|cx_pos|x1                n 15 +0.17 [+0.15,+0.19] 
   fs2|cx_pos|xk                n 15 +0.11 [+0.10,+0.13] equiv 
-  fs2|cx_size|dose             n 15 +0.08 [+0.04,+0.13] equiv toward larger
+  fs2|cx_size|dose             n 15 +0.02 [-0.04,+0.08] equiv toward larger
   fs2|ex_fs|dose               n 15 +0.91 [+0.82,+0.99] direct
   fs2|ex_fs|x1                 n 15 +0.07 [+0.05,+0.09] equiv 
   fs2|ex_fs|xk                 n 15 +0.09 [+0.04,+0.16] equiv 
-  fs2|ex_mm|dose               n 15 -0.25 [-0.37,-0.15] toward larger
+  fs2|ex_mm|dose               n 15 -0.15 [-0.31,-0.00] toward larger
   fs2|firstsec|dose            n 15 +0.10 [-0.01,+0.22] direct
   fs2|firstsec|x1              n 15 +0.39 [+0.35,+0.43] 
   fs2|firstsec|xk              n 15 +0.43 [+0.38,+0.48] 
   fs2|full|x                   n 15 +1.00 [+0.99,+1.01] 
-  fs2|maxmin|dose              n 15 +0.18 [+0.00,+0.36] toward larger
+  fs2|maxmin|dose              n 15 +0.29 [+0.15,+0.42] toward larger
   fs2|opswap|dose              n 15 -0.06 [-0.14,+0.02] equiv direct
   fs2|opswap|x1                n 15 +0.01 [-0.00,+0.02] equiv 
   fs2|opswap|xk                n 15 +0.01 [-0.00,+0.02] equiv 
@@ -248,16 +248,16 @@
   nm_first|cx_pos|dose         n 20 +0.06 [+0.04,+0.08] equiv direct
   nm_first|cx_pos|x1           n 20 +0.04 [+0.03,+0.05] equiv 
   nm_first|cx_pos|xk           n 20 +0.04 [+0.03,+0.06] equiv 
-  nm_first|cx_size|dose        n 20 +0.09 [+0.06,+0.11] equiv toward larger
+  nm_first|cx_size|dose        n 20 -0.01 [-0.06,+0.03] equiv toward larger
   nm_first|ex_fs|dose          n 20 +0.25 [+0.21,+0.28] direct
   nm_first|ex_fs|x1            n 20 +0.03 [+0.02,+0.04] equiv 
   nm_first|ex_fs|xk            n 20 +0.03 [+0.02,+0.05] equiv 
-  nm_first|ex_mm|dose          n 20 -0.16 [-0.20,-0.13] toward larger
+  nm_first|ex_mm|dose          n 20 -0.03 [-0.11,+0.06] equiv toward larger
   nm_first|firstsec|dose       n 20 +0.19 [+0.16,+0.21] direct
   nm_first|firstsec|x1         n 20 +0.05 [+0.04,+0.06] equiv 
   nm_first|firstsec|xk         n 20 +0.09 [+0.08,+0.11] equiv 
   nm_first|full|x              n 20 +1.00 [+0.99,+1.02] 
-  nm_first|maxmin|dose         n 20 -0.11 [-0.14,-0.08] equiv toward larger
+  nm_first|maxmin|dose         n 20 -0.02 [-0.07,+0.04] equiv toward larger
   nm_first|opswap|dose         n 20 +0.01 [-0.02,+0.04] equiv direct
   nm_first|opswap|x1           n 20 +0.00 [-0.01,+0.01] equiv 
   nm_first|opswap|xk           n 20 -0.00 [-0.01,+0.01] equiv 

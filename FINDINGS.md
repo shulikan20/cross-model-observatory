@@ -6794,3 +6794,32 @@ I give "size code = concept injection" about 55%.
 - Confirmation on the test split (dev models plus Pythia-1.4B and OLMo-1B, plus the independent stimuli) with the fixed scorer, one look.
 - Prediction for confirmation, written now: size NOT_K in ≥ 2/3 dev models and in ≥ 1 held-out family that passes the gates; position C in ≥ 2/3 dev models.
 - D-044's stopping rule (retire the criterion vocabulary if size = K) is **not** triggered by dev.
+
+## 2026-12-15 18:52 UTC — Pre-registration: RQ1 confirmation (test split, one look) — written before either run
+**Runs:**
+- **(a)** `configs/p2_rq1_test.yaml`: lab stimuli, test split, models Qwen-1.5B, Qwen-3B, SmolLM-1.7B, Pythia-1.4B, OLMo-1B → `runs/p2-rq1-test`.
+- **(b)** `configs/p2_rq1_indep.yaml`: the independently written stimuli (`data/indep_rq1`, test split, codes from its own train split), the same 5 models → `runs/p2-rq1-indep`.
+
+**Adapter** (written after the dev run, before any test look): `experiments/p2_rq1.py` maps the indep sets onto the lab rule names so the scorer is unchanged.
+- S1/S2/S3 × size/position map to maxmin/ex_mm/cx_size and firstsec/ex_fs/cx_pos.
+- Targets: T_num2→mm2, T_stated→nm_more, T_known→an_big, T_pos→fs2, T_tie→nm_ftie; T_neutral is the neutral set.
+- There is no opswap and no nm_first in (b).
+- All 11 sets align in all 4 tokenizers: train 28–29, test 21–22 pairs per set.
+
+**Scorer:** `experiments/p2_rq1_score.py` with the two flagged fixes from the dev entry: empty operand orders skipped in the S2 gate; cross cells on position targets signed by `first_hi`. Gates and verdict rules are otherwise unchanged.
+
+**Predictions** (from the dev result; confirmation needs the same verdict in ≥ 2/3 dev models **and** in ≥ 1 held-out family that passes the gates):
+
+| claim | prediction | status if met |
+|---|---|---|
+| (a) size | NOT_K | confirmed on held-out |
+| (a) position | C | confirmed on held-out, carrying the exploratory flag from the fix |
+| (b) size and position | same verdicts, reported separately | independent-stimulus confirmation (separate author, same environment; not an independent replication) |
+| H-079 | ex_fs dose/S1 ≥ 0.5 while ex_fs x1 ≤ 0.5 · S1 x1 on ≥ 2/3 position reach targets, in ≥ 2/3 readable dev models | supported |
+| H-078 | R = E_S1(nm_more)/E_S1(mm2) < 0.25 | supported; killed if R ≥ 0.5 |
+
+H-079 is **killed** if ex_fs x1 ≥ 0.7 · S1 x1 on ≥ 2/3 position reach targets in ≥ 2/3 readable models. H-078 is probably unreadable again: nm_more failed competence in dev. T_stated in (b) is a fresh chance.
+
+**Kill (D-044):** if size = K in (a) under the confirmation rule, the criterion vocabulary is retired and line-A mechanism work stops.
+
+**If unreadable:** if size or position is UNREADABLE in the held-out families, confirmation for that criterion is "not tested on held-out families", not failed.

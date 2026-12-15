@@ -3,6 +3,16 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-rq1-test
+    where: mac   # RQ1 CONFIRMATION, test split, one look (FINDINGS 2026-12-15 "Pre-registration: RQ1 confirmation")
+    deps: []
+    done: runs/p2-rq1-test/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_test.yaml && python3 experiments/p2_rq1_score.py p2-rq1-test
+  - id: p2-rq1-indep
+    where: mac   # RQ1 confirmation on independently written stimuli (data/indep_rq1), test split, one look
+    deps: []
+    done: runs/p2-rq1-indep/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_indep.yaml && python3 experiments/p2_rq1_score.py p2-rq1-indep
   - id: p2-rq1
     where: mac   # RQ1 development run (val; FINDINGS 2026-12-15 "Pre-registration: RQ1")
     deps: []

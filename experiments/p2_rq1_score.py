@@ -43,6 +43,16 @@ def ci(xs):
                 equiv=bool(np.quantile(m, .05) > -MARGIN and np.quantile(m, .95) < MARGIN))
 
 
+def _first_hi(T, r):
+    if r.get("first_hi") is not None:
+        return r["first_hi"]
+    try:
+        from experiments.p2_rf2_score import first_higher
+        return first_higher(T, r["item"])
+    except Exception:
+        return None
+
+
 def score_model(d):
     rows = d["rows"]
     by = {}
@@ -75,8 +85,11 @@ def score_model(d):
                     xs = [r[k] for r in U]
                     est = "direct"
                 else:  # cross-criterion: order-signed
+                    # FIX 2026-12-15 (post-look, flagged; no verdict uses these cells): on position targets the
+                    # frozen code signed by clean_first, which is constant there, so 'toward larger' was really
+                    # 'toward first'. Now signed by first_hi (+1 first larger, -1 smaller); ties/unknown dropped.
                     xs = [r[k] * (1 if r["clean_first"] else -1) for r in U] if crit == "size" else \
-                         [r[k] * (1 if r["clean_first"] else -1) for r in U]
+                         [r[k] * fh for r in U for fh in [_first_hi(T, r)] if fh]
                     est = "toward first" if kind == "pos" else "toward larger"
                     if T == "nm_ftie":
                         continue
