@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b) and 05:47 UTC (H-071 result), 05:58 UTC (DP-1). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
+*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b) and 05:47 UTC (H-071 result), 05:58 UTC (DP-1), 07:46 UTC (CC-1). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in every planned family.
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
@@ -54,6 +54,20 @@ The val-split description below is unchanged:
   - OLMo ignores the rule on names and animals, so it is ineligible there. SmolLM cannot do "more coins".
   - Qwen-1.5B passes "more coins" only when the richer person is named first, so it may be answering by position. That check (order balance) was added after looking and is flagged. It is fixed in advance for the test run.
   - None of these failures is read as a difference in representation.
+
+**1b. CC-1: the size and position codes are separately necessary, and the size code works on a neutral rule.**
+*Investigative, val split, 3 models, competence-screened. All four pre-registered tests passed; the kill condition was not met. The held-out confirmation (H-074) is running.*
+- **Necessity, by removing a code (rank-3 ablation at depth 0.75):**
+  - Removing the size code breaks size rules (two-digit max/min) and leaves first/second rules intact.
+  - Removing the position code breaks first/second rules and leaves size rules intact.
+  - This double dissociation holds in both Qwen models. SmolLM shows it on two-digit numbers. On the names rule, removing SmolLM's own code does nothing, so that cell can't be read.
+- **Where:** the codes are necessary at depth 0.75 but not at 0.5, although the rule information is present at 0.5 in other directions.
+- **The asymmetry is explained as a hierarchy.** Under a neutral rule ("a S b means one of a and b"), adding the size code pushes the answer toward the larger candidate in all 3 models (+0.3 to +0.8 nats; random ≤ 0.1). So the size code doesn't need a comparison rule to act. Inside a first/second rule it is overridden.
+- **Dose curves:** the max/min code and the two-digit size code are one direction with different strength: rescaled copies in 3/3 models. The animal-size code reaches a lower ceiling in the Qwens.
+- **Caveats:**
+  - Animal size failed the competence screen in all 3 models here.
+  - At α = 4, unrelated codes also move outputs (the damage range), so α = 4 isn't interpreted.
+- **Still not shown:** where the two criteria meet, i.e. any shared selection stage.
 
 **2. COM-2 (the Ramesh & Li-style latent channel) is negative in all 3 receivers.**
 - Text carries the attributes almost perfectly (0.98–1.02).

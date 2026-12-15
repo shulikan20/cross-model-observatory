@@ -1,0 +1,1 @@
+2026-12-15T07:46:03 5367a8f13dea836270750202c611cd31da6a2c54 argv=/home/user/cross-model-observatory/experiments/p2_cc1.py --config configs/p2_cc1_test.yaml

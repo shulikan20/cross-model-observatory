@@ -616,5 +616,6 @@ items:
   why: Necessity and dose shape for the rule codes; the size/position asymmetry (D-042 priority 2)
   state: running
   machine: cloud
-  pct: 10
-  note: 'Pre-registered (T1-T4). Running on Qwen-1.5B, Qwen-3B, SmolLM; ~2.5 h.'
+  pct: 75
+  note: 'Val: T1 (numeric size codes = one direction, different gain) 3/3; T3 double dissociation 2/3 (+SmolLM one-way);
+    T4 size code acts on a neutral rule 3/3 (position overrides size). H-074 held-out test running.'
