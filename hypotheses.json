@@ -887,6 +887,18 @@
    "findings_ref": "",
    "created": "2026-12-15T08:31:21",
    "updated": "2026-12-15T08:31:21"
+  },
+  {
+   "id": "H-075",
+   "statement": "The size and position rule codes converge on a shared low-rank (rank 1-3) late final-position selection stage that mediates both.",
+   "mode": "investigative",
+   "prediction": "S: late ablation removes >=50% of own-code effect on every competent size and position target, plus pool1 dose moves all; in >=2/3 models with the same depth x basis",
+   "kill_criterion": "Neither S in >=2 models -> not supported",
+   "status": "refuted",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T10:42:37",
+   "updated": "2026-12-15T10:42:37"
   }
  ],
  "hypothesis_runs": [
@@ -1343,6 +1355,11 @@
   [
    "H-074",
    "p2-cc1-test",
+   "evidence"
+  ],
+  [
+   "H-075",
+   "p2-ss1",
    "evidence"
   ]
  ],
@@ -2384,6 +2401,18 @@
    "alive",
    "Partial on test (one look): C3 neutral-rule effect confirmed 3/3; C1/C2 readable only in Qwen-1.5B (met there) because the own-code reach gate excluded mm2 in Qwen-3B/SmolLM. Post-hoc: dissociation pattern visible in all 3 via the ablated code.",
    "2026-12-15T08:31:21"
+  ],
+  [
+   "H-075",
+   "proposed",
+   "created",
+   "2026-12-15T10:42:37"
+  ],
+  [
+   "H-075",
+   "refuted",
+   "SS-1 val: 0/3 models S, 0/3 P. Size code effect is not mediated by any rank-1-3 late final-position direction (<=0.13 removed); position partly (<=0.47, some damage).",
+   "2026-12-15T10:42:37"
   ]
  ]
 }

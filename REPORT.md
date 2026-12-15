@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b) and 05:47 UTC (H-071 result), 05:58 UTC (DP-1), 07:46 UTC (CC-1). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
+*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b) and 05:47 UTC (H-071 result), 05:58 UTC (DP-1), 07:46 UTC (CC-1), 10:43 UTC (SS-1). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in every planned family.
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
@@ -70,7 +70,20 @@ The val-split description below is unchanged:
 - **Caveats:**
   - Animal size failed the competence screen in all 3 models here.
   - At α = 4, unrelated codes also move outputs (the damage range), so α = 4 isn't interpreted.
-- **Still not shown:** where the two criteria meet, i.e. any shared selection stage.
+- **Still not shown:** where the two criteria meet, i.e. any shared selection stage. SS-1 (1c) looked for one and did not find it.
+
+**1c. SS-1: no shared late selection stage was found; size and position behave differently late in the network.**
+*Investigative, val split, 3 models. Pre-registered read-outs: shared stage (S) or parallel routes (P). Result: neither, in all 3 models.*
+- **The question:** do the size code and the position code both act through one late "operand 1 vs operand 2" direction at the final position (depths 0.85 and 0.95, rank 1–3)?
+- **Size rules:** removing that late direction takes away almost none of the size code's effect (≤ 13%, in all 3 models). Removing the size rules' *own* late direction does nothing either. Whatever carries the size code to the output is not a low-rank direction at the final position.
+- **Position rules:** removal is partial and inconsistent (up to ~47% in Qwen-1.5B, where the same removal also damages the normal answer; up to 66% for one target in SmolLM).
+- **Geometry:**
+  - The position rules share one late direction across families (cosine 0.75–0.87).
+  - The size rules barely share one (0.28–0.65).
+  - Size and position are near-orthogonal in 2 of 3 models.
+- **Diagnosis:** for size, no detectable mediation at this rank and position. The method does detect position-route mediation, so this isn't a sensitivity failure.
+- **What it means for your D-042 question:** the wording "distinct internal codes control distinct selection criteria over a shared set of candidate outputs" stays. A shared output-selection mechanism is still not shown, and its most natural low-rank form has now been tested and not found.
+- **Not tested:** higher rank, other positions, attention outputs.
 
 **2. COM-2 (the Ramesh & Li-style latent channel) is negative in all 3 receivers.**
 - Text carries the attributes almost perfectly (0.98–1.02).

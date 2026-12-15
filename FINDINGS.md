@@ -6418,3 +6418,38 @@ The first/second code moves the position measure (+2.56 / +3.97 / +0.72) and not
 So the pattern of the val result is present in all three models on test. But the pre-registered gate excludes two of them, and switching the gate after seeing this would be a post-hoc change. **This stays an observation.** A new confirmatory test would need its gate defined on the ablated code, and fresh items.
 
 **Lesson:** I gated readability on the target's own code because that mirrored the CC-1 T2 check. The better gate is the reach of the code being ablated, which is what T3 actually reads. A design error, not a change in what the data says.
+
+## 2026-12-15 10:42 UTC — Result: SS-1, no shared late selection stage at rank 1–3; neither S nor P (investigative, val)
+**Verdict:** neither S nor P passed in any model at any depth × basis combination (0/3 and 0/3). Score: `runs/p2-ss1/score.txt`. It falls in my 30% "neither" lean.
+
+**Competence:** all five targets passed in both Qwens. In SmolLM, firstsec failed the screen (10/16 used); the other four passed.
+
+**Size targets (maxmin, mm2):** the late ablation removes almost nothing, in all 3 models:
+- −0.03 to +0.13 removed, at both depths and with both bases;
+- even the size family's *own* late direction removes nothing (Qwen-1.5B maxmin: E 0.96 with fam:maxmin vs 0.99 with random).
+
+**Position targets (firstsec, fs2, nm_first):** partial and inconsistent removal:
+- Qwen-1.5B at 0.95 with pool1: 0.42 / 0.42 / 0.47. But that ablation alone also lowers the clean twin to 0.53–0.56 (pool3 fails the clean check), so part of this is damage.
+- Qwen-3B at 0.85 with pool1: 0.30 / 0.32 / 0.05.
+- SmolLM at 0.85: nm_first 0.44 (pool1) and 0.66 (pool3), fs2 ≤ 0.
+- No combination reaches ≥ 0.5 on every target of one criterion, so P fails too.
+
+**Dose (adding pool1 at β = 0.1):**
+- Moves position targets in Qwen-3B at 0.85 (up to +0.42 for nm_first; random 0.00) and size targets weakly (+0.13 / +0.14).
+- Little effect in Qwen-1.5B and SmolLM, except nm_first (+0.17 / +0.16).
+- So dose_both fails everywhere. Where the late direction steers, it isn't necessary for the code's effect. A sufficiency-without-necessity pattern like this points to a redundant route rather than a bottleneck.
+
+**Geometry** (cosines of the per-family late directions):
+- **Position families share a direction:** firstsec–fs2 0.82 / 0.87 / 0.75 at 0.85.
+- **Size families barely do:** maxmin–mm2 0.34 / 0.65 / 0.28.
+- **Size vs position is near-orthogonal** in Qwen-1.5B and SmolLM (|cos| ≤ 0.15), with a modest overlap in Qwen-3B (0.25–0.39). So pool1 is mostly the position direction. This is an imbalance in the design: the pooled basis under-represents size.
+
+**Diagnosis:**
+- **For size, "no detectable mediation" at a rank-1–3 final-position bottleneck.** This isn't insufficient sensitivity: the same procedure detects up to ~0.5 removal for position targets, and a random rank-matched basis is the baseline. The size code's effect does not pass through any low-rank late final-position direction, even the size family's own. Untested alternatives: it is distributed across many directions, or it enters the final position later through attention from other positions.
+- **For position,** a partial low-rank late route (≤ 0.5), confounded in Qwen-1.5B by damage to the clean answer.
+
+**What this changes:**
+- The D-042 wording stands: "different internal codes control distinct selection criteria over a shared set of candidate outputs". No shared output-selection stage has been shown, and the most natural low-rank version of one is now tested and not found.
+- The asymmetry (position has a shared low-rank late direction; size does not) is new. It is an observation, not a test result.
+
+**Not done** (each would be a new design, not a re-score): higher rank; ablation at non-final positions; attention-output-level mediation.
