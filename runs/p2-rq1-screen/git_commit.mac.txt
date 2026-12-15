@@ -1,1 +1,2 @@
 2026-12-15T20:56:38 dc614ff62ac3c183e894164171bca66fc5f2ce5d argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rq1.py --config configs/p2_rq1_screen.yaml
+2026-12-15T21:43:11 d87661ab7d290f1f6ba4a19223bd12e2b7681659-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rq1.py --config configs/p2_rq1_screen.yaml
