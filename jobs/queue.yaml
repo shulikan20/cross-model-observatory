@@ -3,6 +3,16 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-rq1-screen-gemma
+    where: mac   # D-046: Gemma-2-2B (gated; HF login only on the Mac). Readout check, then TRAIN-only competence screen; no effects measured
+    deps: []
+    done: runs/p2-rq1-screen-gemma/score.txt
+    cmd: python3 scripts/check_readout.py gemma2b && python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_screen_gemma.yaml && python3 experiments/p2_rq1_score.py p2-rq1-screen-gemma
+  - id: p2-rq1-indep-screen-gemma
+    where: mac   # same screen on the independent stimuli' TRAIN split
+    deps: [p2-rq1-screen-gemma]
+    done: runs/p2-rq1-indep-screen-gemma/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_indep_screen_gemma.yaml && python3 experiments/p2_rq1_score.py p2-rq1-indep-screen-gemma
   - id: p2-org4-w1
     where: mac   # ORG-4 world seed 1 (FINDINGS 2026-12-15 "Pre-registration: ORG-4"); CPU only, no downloads
     deps: []

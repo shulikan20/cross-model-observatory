@@ -448,3 +448,12 @@ RQ1 confirmation could not be read in Pythia-1.4B or OLMo-1B: they fail even the
   - Excluded: Llama and Gemma (gated; ask-list), Phi-2 (lm_head bias; our log-prob readout ignores it), Granite (logit scaling).
 - **Next:** pre-register a held-out-family confirmation of H-081 on the test split (lab and independent stimuli) in the families that pass the size gates.
 - **Note:** this is a new test chosen after seeing RQ1, aimed at the one clause that could not be read. It is not a re-run of a failed test.
+
+## D-046 (2026-12-15): gated families Gemma-2 and Llama-3.2 join the held-out-family screen
+The user granted gated access on the Mac (HF login there only; the token is never read by this session). Gemma-2-2B downloads; Llama-3.2-3B is still awaiting Meta's licence approval.
+- **Readout fix, model-aware:** `last_logprobs` computes log-probs as fp32 `h @ W^T`, which skips any post-unembedding transform. That was why Granite was excluded (D-045). It would also skip Gemma-2's final-logit soft-capping (`30·tanh(z/30)`).
+  - `_logit_transform` now applies `final_logit_softcapping` and `logits_scaling` when the config has them. It is a no-op for every model used so far, whose configs lack both fields; unit test `tests/test_logit_transform.py`.
+  - `scripts/check_readout.py` compares our readout with the model's own forward logits before any Gemma run. The job aborts on a mismatch (> 0.15 nat on the reference top-20).
+- **Procedure:** same as D-045. Screen on TRAIN for competence on every RQ1 rule (lab and independent stimuli). No effects are measured. Only families passing the size gates get a pre-registered test-split confirmation of H-081 / H-078.
+- **Llama-3.2-3B** (sha pinned) is registered in `lab/models.py` and is screened once access is granted.
+- Phi-2 stays excluded: the lm_head bias is a different readout gap, and we have enough families.

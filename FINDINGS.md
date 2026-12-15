@@ -7201,3 +7201,9 @@ The scorer is unchanged since the RQ1 confirmation.
 | **Data-independence** (both criteria) | ρ_disjoint ≥ 0.8 · ρ_same in ≥ 2/3 readable worlds, separately for each criterion | this is the "shared data are not needed" part, separate from transfer strength |
 
 **Expectations:** H-082 supported in ≥ 2/3: 70%. H-083 supported in ≥ 2/3: 25%. Data-independence for size: 60%.
+
+## 2026-12-15 23:25 — Exploratory screen: Gemma-2-2B (D-046)
+- **Mode:** exploratory competence screen on TRAIN only. No intervention effects are computed, so nothing here can bear on H-081 / H-078.
+- **What decides use:** the same gates as the D-045 screen (target used ≥ 80% and ≥ 5; size targets ≥ 3 per order; S2 ≥ 80% per order). If Gemma passes the size gates, a test-split confirmation (lab + independent stimuli) is pre-registered before it runs, with the same verdict rules as the Falcon tests.
+- **Readout:** a pre-check compares our fp32 readout (now applying Gemma-2's logit softcap) with HF forward logits. A mismatch aborts the job.
+- **Also access:** Llama-3.2-3B is still gated for this account (licence pending).
