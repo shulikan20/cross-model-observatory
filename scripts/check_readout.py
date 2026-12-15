@@ -1,6 +1,9 @@
 """Sanity check (D-046): last_logprobs (fp32 unembedding + model's logit transform) must agree with the
 model's own forward logits. Usage: python3 scripts/check_readout.py <model>. Exits 1 on mismatch."""
+import os
 import sys
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import torch
 
