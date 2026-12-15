@@ -56,7 +56,10 @@ The val-split description below is unchanged:
   - None of these failures is read as a difference in representation.
 
 **1b. CC-1: the size and position codes are separately necessary, and the size code works on a neutral rule.**
-*Investigative, val split, 3 models, competence-screened. All four pre-registered tests passed; the kill condition was not met. The held-out confirmation (H-074) is running.*
+*Investigative, val split, 3 models, competence-screened. All four pre-registered tests passed; the kill condition was not met.*
+*Held-out check (H-074, one look):*
+- *The neutral-rule effect is **confirmed** in 3/3 models.*
+- *The double dissociation is confirmed only in Qwen-1.5B. In the other two, a reach gate I designed badly excluded the two-digit target. Read post hoc, the same pattern is visible in all 3 (see FINDINGS).*
 - **Necessity, by removing a code (rank-3 ablation at depth 0.75):**
   - Removing the size code breaks size rules (two-digit max/min) and leaves first/second rules intact.
   - Removing the position code breaks first/second rules and leaves size rules intact.
