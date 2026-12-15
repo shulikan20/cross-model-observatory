@@ -631,9 +631,9 @@ items:
   title: 'RQ1: computed criterion or injected concept? (stated vs example-only vs concept codes, interchange)'
   why: Decides what the rule-code line means; tests H-078 (stated quantities)
   state: running
-  machine: cloud
-  pct: 25
-  note: 'Generators + script done; independent stimuli written by a separate agent from a frozen spec (data/indep_rq1). Competence pilot running; pre-registration next.'
+  machine: mac
+  pct: 60
+  note: 'Dev (val, 3 models): size = NOT_K (2/3; concept code does not reproduce the stated max/min code; one readable target). Position = C (exploratory: needed a flagged scorer fix). New: example-only code works as a dose but not under interchange (H-079). Confirmation (test, 5 models) + independent stimuli queued on the Mac.'
 - step: N7 G3c
   title: 'G3c (H-033 redesign): vision vs LM relational organisation against a layout-matched null'
   why: The most independent evidence line; pre-registered, one look
@@ -645,6 +645,6 @@ items:
   title: 'Tiny transformers trained on synthetic worlds (shared vs disjoint vocabulary)'
   why: Only route to ground truth, many models, and control of shared data
   state: queued
-  machine: cloud
-  pct: 0
-  note: 'Pilot with kill rule after RQ1 dev run frees CPU.'
+  machine: mac
+  pct: 20
+  note: 'Settings chosen on non-eval pairs (d=128, wd 0.1, 12k steps: 100% on unseen far pairs). ORG-1 pre-registered (H-080: does code transfer need shared data?) with random/sham controls; queued on the Mac.'

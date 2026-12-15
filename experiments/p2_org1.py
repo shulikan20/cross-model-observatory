@@ -113,9 +113,14 @@ def main():
             for crit, (r_to, r_from) in (("size", ("MAX", "MIN")), ("pos", ("FIRST", "SECOND"))):
                 c = torch.tensor(code[crit][L + 1][pos])  # states index: 0 = embeddings, l+1 = after block l
                 tgt = ans(r_to, Xev[r_to])
+                g = torch.Generator().manual_seed(7 + pos)
+                rnd = torch.randn(c.shape, generator=g, dtype=torch.float64); rnd = rnd / rnd.norm() * c.norm()
+                out[f"sham:{crit}|p{pos}"] = float(np.mean(answers(m, Xev[r_from], make_edit(L, pos, lambda h: h + 0.0)) == tgt))
                 for al in cfg["alphas"]:
                     a_ = answers(m, Xev[r_from], make_edit(L, pos, lambda h, c=c, al=al: h + al * c.float()))
                     out[f"dose:{crit}|p{pos}|{al:g}"] = float(np.mean(a_ == tgt))
+                    a_ = answers(m, Xev[r_from], make_edit(L, pos, lambda h, c=rnd, al=al: h + al * c.float()))
+                    out[f"rand:{crit}|p{pos}|{al:g}"] = float(np.mean(a_ == tgt))  # norm-matched random direction
                 u = c / (c.norm() + 1e-12)
                 Sto, Sfrom = states(m, Xev[r_to]), states(m, Xev[r_from])
                 hf = torch.tensor(Sfrom[L + 1][:, pos]).float()

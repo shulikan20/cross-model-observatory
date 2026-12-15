@@ -310,3 +310,8 @@
 - at: '2026-12-15T16:45:00Z'
   text: 'Retrofit with CIs/TOST: on digit first/second rules the size code pushes toward the larger operand (+0.22..+0.57,
     3/3); the earlier "inert / hierarchy" claim came from averaging over operand order. Corrected in FINDINGS; H-078 proposed.'
+- at: '2026-12-15T19:05:00Z'
+  text: 'RQ1 dev (val, 3 models): the size code is not concept injection on the readable target (NOT_K 2/3, against my 55%
+    prior); position looks like a computed criterion (exploratory, after a flagged scorer fix). The example-only position
+    code moves outputs as a dose but barely flips decisions under interchange (H-079). Confirmation + independent stimuli
+    queued on the Mac; ORG-1 model organisms pre-registered (H-080).'

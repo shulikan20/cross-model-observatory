@@ -933,6 +933,30 @@
   "prediction": "Tested inside RQ1: S1/S2 size codes on nm_more (stated coins) and independent T_stated vs mm2/an_big/T_num2/T_known; order-signed estimand.",
   "kill": "Kill: S1 size code moves competent stated-quantity size rules by >= 0.5 x its effect on mm2 (order-signed), in >= 2/3 models.",
   "family": "",
-  "updated": "2026-12-15T16:45:10"
+  "updated": "2026-12-15T18:35:40"
+ },
+ {
+  "id": "H-079",
+  "plain": "",
+  "evidence": "",
+  "statement": "Dose equivalence between rule-code sources does not imply a shared variable: example-only and concept codes move outputs as doses but do not flip decisions under interchange, while the stated code does.",
+  "mode": "investigative",
+  "status": "proposed",
+  "prediction": "On test split: ex_fs dose/S1 >= 0.5 while ex_fs x1 <= 0.5*S1 x1 on >= 2/3 position reach targets in >= 2/3 readable dev models.",
+  "kill": "Killed if ex_fs x1 >= 0.7*S1 x1 on >= 2/3 reach targets in >= 2/3 readable models.",
+  "family": "",
+  "updated": "2026-12-15T18:35:34"
+ },
+ {
+  "id": "H-080",
+  "plain": "",
+  "evidence": "",
+  "statement": "In model organisms trained on disjoint data from the same world, a criterion (size) code transfers across models via a learned linear map as well as between same-data models: a shared world, not shared data, suffices.",
+  "mode": "investigative",
+  "status": "proposed",
+  "prediction": "rho_disjoint >= 0.8*rho_same and rho_disjoint >= rho_floor+0.3 (size code, position 4, alpha*).",
+  "kill": "Killed if rho_disjoint < 0.5*rho_same.",
+  "family": "",
+  "updated": "2026-12-15T18:57:53"
  }
 ]

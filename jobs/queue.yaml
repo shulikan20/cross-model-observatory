@@ -3,6 +3,11 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-org1
+    where: mac   # ORG-1 model organisms (FINDINGS 2026-12-15 "Pre-registration: ORG-1"); CPU, no HF downloads
+    deps: []
+    done: runs/p2-org1/results.json
+    cmd: python3 -u -m experiments.p2_org1 --config configs/p2_org1.yaml
   - id: p2-rq1-test
     where: mac   # RQ1 CONFIRMATION, test split, one look (FINDINGS 2026-12-15 "Pre-registration: RQ1 confirmation")
     deps: []
