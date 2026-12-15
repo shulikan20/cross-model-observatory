@@ -69,3 +69,4 @@
 01:08:15 [mem] footprint 3.5 GB (settled 3.6, RAM 16 GB)
 01:09:14 [com2] olmo1b 32/96 (554s)
 01:10:15 [mem] footprint 3.5 GB (settled 3.6, RAM 16 GB)
+01:12:15 [mem] footprint 3.5 GB (settled 3.6, RAM 16 GB)
