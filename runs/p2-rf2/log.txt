@@ -31,3 +31,13 @@
 02:53:51 [mem] footprint 8.3 GB (settled 4.8, RAM 16 GB)
 02:55:51 [mem] footprint 8.3 GB (settled 4.8, RAM 16 GB)
 02:56:29 [aswap] qwen3b done (2463s); train twins {'maxmin': 30, 'firstsec': 30, 'opswap': 30, 'nm_more': 30, 'nm_first': 30, 'nm_ftie': 30, 'an_big': 30, 'an_first': 30, 'mm2': 30, 'fs2': 30}
+02:57:53 [mem] footprint 3.4 GB (settled 4.8, RAM 16 GB)
+02:59:53 [mem] footprint 5.1 GB (settled 4.8, RAM 16 GB)
+03:01:53 [mem] footprint 5.1 GB (settled 4.8, RAM 16 GB)
+03:03:53 [mem] footprint 5.1 GB (settled 4.8, RAM 16 GB)
+03:05:53 [mem] footprint 5.1 GB (settled 4.8, RAM 16 GB)
+03:07:53 [mem] footprint 5.1 GB (settled 4.8, RAM 16 GB)
+03:09:53 [mem] footprint 5.1 GB (settled 4.8, RAM 16 GB)
+03:11:53 [mem] footprint 5.1 GB (settled 4.8, RAM 16 GB)
+03:13:53 [mem] footprint 5.1 GB (settled 4.8, RAM 16 GB)
+03:15:18 [aswap] smollm1.7b done (1129s); train twins {'maxmin': 30, 'firstsec': 30, 'opswap': 30, 'nm_more': 30, 'nm_first': 30, 'nm_ftie': 30, 'an_big': 30, 'an_first': 30, 'mm2': 30, 'fs2': 30}
