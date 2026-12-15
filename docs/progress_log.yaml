@@ -304,3 +304,9 @@
   text: 'H-077 (test, one look): partial. The size-code shift to answer identity between depth 0.8 and 0.95 is confirmed
     on held-out items in 3/3 models; a small, reproducible overlap with the position code on two-digit numbers at 0.8
     (0.17/0.22) means the no-overlap clause holds only from 0.85.'
+- at: '2026-12-15T15:45:00Z'
+  text: 'Strategic review (D-044): results grouped into 7 independent lines; main untested rival for the rule codes is
+    concept injection. Plan: RQ1 adjudication, independent replication, model-organism pilot; line-A mechanism work paused.'
+- at: '2026-12-15T16:45:00Z'
+  text: 'Retrofit with CIs/TOST: on digit first/second rules the size code pushes toward the larger operand (+0.22..+0.57,
+    3/3); the earlier "inert / hierarchy" claim came from averaging over operand order. Corrected in FINDINGS; H-078 proposed.'

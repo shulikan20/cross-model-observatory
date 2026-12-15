@@ -900,5 +900,49 @@
   "note": "Val: numeric size codes = one direction, different gain (3/3); double dissociation 2/3; size code acts on a neutral rule 3/3. Held-out (H-074): neutral-rule effect confirmed 3/3; dissociation readable only in Qwen-1.5B (gate design). SS-1: no shared low-rank late selection stage (neither S nor P, 3/3); size code not mediated late, position partly. SS-2: cross-criterion mediation ~0 (3/3); code shifts from family direction (0.8) to answer identity (0.95). Shared-stage line paused. H-077 (test): answer-identity transition confirmed 3/3; small overlap at 0.8 on mm2.",
   "updated": "2026-12-14T22:56:00Z",
   "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
+ },
+ {
+  "step": "N5 Strategic review (D-044)",
+  "title": "Independent assessment: evidence ledger, rival explanations, research questions",
+  "why": "Your strategic-review request; guard against circular research",
+  "state": "done",
+  "machine": "cloud",
+  "pct": 100,
+  "note": "docs/strategic_review_2026-12-15.md + docs/evidence_ledger.md (44 confirmed/supported hypotheses = 7 lines; rule-code line 43%). Retrofit CIs/TOST (docs/retrofit_ci.md) found the size-code \"inertness in position rules\" was an order-averaging artefact; hierarchy reading withdrawn.",
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
+ },
+ {
+  "step": "N6 RQ1",
+  "title": "RQ1: computed criterion or injected concept? (stated vs example-only vs concept codes, interchange)",
+  "why": "Decides what the rule-code line means; tests H-078 (stated quantities)",
+  "state": "running",
+  "machine": "cloud",
+  "pct": 25,
+  "note": "Generators + script done; independent stimuli written by a separate agent from a frozen spec (data/indep_rq1). Competence pilot running; pre-registration next.",
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
+ },
+ {
+  "step": "N7 G3c",
+  "title": "G3c (H-033 redesign): vision vs LM relational organisation against a layout-matched null",
+  "why": "The most independent evidence line; pre-registered, one look",
+  "state": "running",
+  "machine": "cloud",
+  "pct": 60,
+  "note": "Extraction done; exact fast permutation scorer (28 h -> 80 min). Explore split running (orientation only); confirm split = verdict.",
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
+ },
+ {
+  "step": "N8 Model organisms",
+  "title": "Tiny transformers trained on synthetic worlds (shared vs disjoint vocabulary)",
+  "why": "Only route to ground truth, many models, and control of shared data",
+  "state": "queued",
+  "machine": "cloud",
+  "pct": 0,
+  "note": "Pilot with kill rule after RQ1 dev run frees CPU.",
+  "updated": "2026-12-14T22:56:00Z",
+  "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  }
 ]

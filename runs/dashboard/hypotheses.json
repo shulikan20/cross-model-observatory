@@ -849,7 +849,7 @@
   "prediction": "RF-2 val pattern holds on held-out test items",
   "kill": "size code moves tied candidates (|E|>=0.3) in >=2 models, or animal<->number size transfer ratio <0.2 in >=2 models",
   "family": "",
-  "updated": "2026-12-15T05:47:36"
+  "updated": "2026-12-15T16:45:09"
  },
  {
   "id": "H-072",
@@ -873,7 +873,7 @@
   "prediction": "CC-1 T3 double dissociation in >=2/3 models; T4 size code shifts larger-vs-smaller under a neutral rule in >=2/3.",
   "kill": "Ablations hurt all rules alike and all source curves are rescaled copies (CC-1 kill).",
   "family": "",
-  "updated": "2026-12-15T08:31:21"
+  "updated": "2026-12-15T16:45:10"
  },
  {
   "id": "H-074",
@@ -922,5 +922,17 @@
   "kill": "pdx>=0.3 on a size target in >=2 models, or pu2 at 0.95<0.1 on both size targets in >=2 models",
   "family": "",
   "updated": "2026-12-15T12:51:19"
+ },
+ {
+  "id": "H-078",
+  "plain": "",
+  "evidence": "",
+  "statement": "The size code acts on candidates that are themselves magnitudes (digits, animals) but not on stated attributes of non-magnitude candidates (e.g. coin counts of named people); a computed criterion would act on both.",
+  "mode": "investigative",
+  "status": "proposed",
+  "prediction": "Tested inside RQ1: S1/S2 size codes on nm_more (stated coins) and independent T_stated vs mm2/an_big/T_num2/T_known; order-signed estimand.",
+  "kill": "Kill: S1 size code moves competent stated-quantity size rules by >= 0.5 x its effect on mm2 (order-signed), in >= 2/3 models.",
+  "family": "",
+  "updated": "2026-12-15T16:45:10"
  }
 ]
