@@ -1,2 +1,52 @@
 14:16:07 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 14:16:43 [g3c] rendered 6400 obj scenes
+14:18:07 [mem] footprint 2.5 GB (settled None, RAM 16 GB)
+14:20:07 [mem] footprint 3.4 GB (settled None, RAM 16 GB)
+14:22:07 [mem] footprint 4.3 GB (settled None, RAM 16 GB)
+14:22:26 [g3c] obj dinov2s done
+14:24:07 [mem] footprint 4.5 GB (settled None, RAM 16 GB)
+14:26:07 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+14:28:07 [mem] footprint 4.6 GB (settled 4.5, RAM 16 GB)
+14:30:07 [mem] footprint 5.3 GB (settled 4.5, RAM 16 GB)
+14:32:08 [mem] footprint 5.9 GB (settled 4.5, RAM 16 GB)
+14:34:08 [mem] footprint 6.5 GB (settled 4.5, RAM 16 GB)
+14:34:21 [g3c] obj vit-sup done
+14:36:08 [mem] footprint 5.3 GB (settled 4.5, RAM 16 GB)
+14:38:08 [mem] footprint 5.3 GB (settled 4.5, RAM 16 GB)
+14:40:08 [mem] footprint 5.3 GB (settled 4.5, RAM 16 GB)
+14:42:08 [mem] footprint 5.6 GB (settled 4.5, RAM 16 GB)
+14:44:08 [mem] footprint 6.3 GB (settled 4.5, RAM 16 GB)
+14:44:41 [g3c] obj vit-rand done
+14:46:08 [mem] footprint 6.6 GB (settled 4.5, RAM 16 GB)
+14:48:06 [g3c] obj clip-vis done
+14:48:08 [mem] footprint 4.1 GB (settled 4.5, RAM 16 GB)
+14:48:47 [g3c] rendered 6400 box scenes
+14:50:08 [mem] footprint 4.2 GB (settled 4.5, RAM 16 GB)
+14:52:08 [mem] footprint 4.5 GB (settled 4.5, RAM 16 GB)
+14:53:35 [g3c] box dinov2s done
+14:54:08 [mem] footprint 5.1 GB (settled 4.5, RAM 16 GB)
+14:56:08 [mem] footprint 5.1 GB (settled 4.5, RAM 16 GB)
+14:58:08 [mem] footprint 5.3 GB (settled 4.5, RAM 16 GB)
+15:00:08 [mem] footprint 5.9 GB (settled 4.5, RAM 16 GB)
+15:02:08 [mem] footprint 6.5 GB (settled 4.5, RAM 16 GB)
+15:04:08 [mem] footprint 7.1 GB (settled 4.5, RAM 16 GB)
+15:05:20 [g3c] box vit-sup done
+15:06:08 [mem] footprint 5.3 GB (settled 4.5, RAM 16 GB)
+15:08:08 [mem] footprint 5.3 GB (settled 4.5, RAM 16 GB)
+15:10:08 [mem] footprint 5.3 GB (settled 4.5, RAM 16 GB)
+15:12:08 [mem] footprint 5.3 GB (settled 4.5, RAM 16 GB)
+15:14:08 [mem] footprint 6.3 GB (settled 4.5, RAM 16 GB)
+15:16:08 [mem] footprint 7.0 GB (settled 4.5, RAM 16 GB)
+15:16:53 [g3c] box vit-rand done
+15:18:08 [mem] footprint 7.6 GB (settled 4.5, RAM 16 GB)
+15:19:47 [g3c] box clip-vis done
+15:19:51 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+15:21:47 [extract] qwen1.5b 64/6400  recall so far 0.875  85s
+15:21:51 [mem] footprint 4.2 GB (settled None, RAM 16 GB)
+15:22:20 [extract] qwen1.5b 1344/6400  recall so far 0.673  118s
+15:22:54 [extract] qwen1.5b 2624/6400  recall so far 0.628  152s
+15:23:31 [extract] qwen1.5b 3904/6400  recall so far 0.700  189s
+15:23:51 [mem] footprint 5.1 GB (settled None, RAM 16 GB)
+15:24:11 [extract] qwen1.5b 5184/6400  recall so far 0.724  228s
+15:25:00 [extract] qwen1.5b: recall 0.755, max|h| 205, 278s
+15:25:53 [mem] footprint 1.5 GB (settled None, RAM 16 GB)
