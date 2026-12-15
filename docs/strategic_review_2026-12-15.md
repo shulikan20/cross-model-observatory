@@ -1,8 +1,8 @@
 # Strategic research review — where the project actually stands
 
-*Written 2026-12-15, ~16:00 UTC, in answer to the user's "Strategic research review" request.*
+*Written 2026-12-15, ~15:40 UTC, in answer to the user's "Strategic research review" request.*
 
-> **Correction, ~16:15 UTC.** The first version gave two counts I hadn't computed; the evidence ledger (`docs/evidence_ledger.md`) computes them:
+> **Correction, ~15:50 UTC.** The first version gave two counts I hadn't computed; the evidence ledger (`docs/evidence_ledger.md`) computes them:
 > - **Line A's share:** 19 of 44 confirmed or supported hypotheses (≈ 43%), not "about 60%".
 > - **Number of lines:** seven, not six. Affect words are a line of their own.
 >
