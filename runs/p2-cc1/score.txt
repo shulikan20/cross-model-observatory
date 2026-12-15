@@ -1,0 +1,56 @@
+== qwen1.5b
+  an_big    competent=False used 12/20
+  firstsec  competent=True used 19/19
+     dose an_big   -0.08 -0.13 -0.17 -0.05 +0.49  rescale=None  cos=-0.09
+     dose maxmin   -0.07 -0.12 -0.15 -0.13 +0.50  rescale=None  cos=-0.16
+     dose mm2      -0.09 -0.15 -0.18 -0.03 +0.62  rescale=None  cos=-0.17
+     dose opswap   +0.06 +0.13 +0.24 +0.43 +0.33  rescale=None  cos=+0.00
+     dose own      +0.27 +0.52 +0.97 +1.50 +1.63  rand|max| 0.48  sham +0.008
+     abl@0.5 mid 0.29 rand1 1.00 randk 0.99 own_1 1.01 own_k 1.03 maxmin_1 0.98 maxmin_k 1.09
+     abl@0.75 mid 0.26 rand1 1.00 randk 1.00 own_1 0.44 own_k 0.46 maxmin_1 0.98 maxmin_k 0.90
+  fs2       competent=True used 18/18
+     dose an_big   +0.03 +0.03 +0.05 +0.02 +0.15  rescale=None  cos=-0.07
+     dose firstsec +0.26 +0.56 +1.15 +1.78 +1.84  rescale=1.090507732665258  cos=+0.76
+     dose maxmin   +0.06 +0.11 +0.21 +0.43 +0.81  rescale=None  cos=-0.10
+     dose mm2      +0.03 +0.05 +0.11 +0.32 +0.93  rescale=None  cos=-0.10
+     dose opswap   +0.06 +0.13 +0.30 +0.59 +0.71  rescale=None  cos=+0.04
+     dose own      +0.25 +0.52 +1.02 +1.70 +1.84  rand|max| 0.41  sham +0.009
+     abl@0.5 mid 0.38 rand1 0.99 randk 1.00 own_1 1.03 own_k 1.05 maxmin_1 1.01 maxmin_k 1.09 firstsec_1 1.00 firstsec_k 0.98
+     abl@0.75 mid 0.57 rand1 1.01 randk 1.00 own_1 0.54 own_k 0.65 maxmin_1 1.03 maxmin_k 0.99 firstsec_1 0.62 firstsec_k 0.64
+  maxmin    competent=True used 17/17
+     dose an_big   +0.23 +0.51 +0.86 +0.89 +0.50  rescale=None  cos=+0.50
+     dose firstsec +0.03 +0.09 +0.24 +0.47 +0.73  rescale=None  cos=-0.16
+     dose mm2      +0.20 +0.58 +1.06 +1.26 +0.91  rescale=1.090507732665258  cos=+0.84
+     dose opswap   +0.01 +0.06 +0.23 +0.31 +0.27  rescale=None  cos=+0.02
+     dose own      +0.20 +0.51 +0.99 +1.26 +0.90  rand|max| 0.35  sham +0.000
+     abl@0.5 mid 0.56 rand1 1.00 randk 1.00 own_1 1.03 own_k 1.06 firstsec_1 0.95 firstsec_k 0.95
+     abl@0.75 mid 0.44 rand1 1.00 randk 1.00 own_1 0.59 own_k 0.53 firstsec_1 1.00 firstsec_k 1.08
+  mm2       competent=True used 18/18
+     dose an_big   +0.08 +0.25 +0.70 +0.93 +0.33  rescale=0.7071067811865477  cos=+0.49
+     dose firstsec -0.05 -0.07 -0.03 +0.06 +0.21  rescale=None  cos=-0.17
+     dose maxmin   +0.07 +0.28 +0.76 +1.16 +0.92  rescale=0.7711054127039706  cos=+0.84
+     dose opswap   -0.03 -0.05 -0.03 +0.15 +0.38  rescale=None  cos=+0.03
+     dose own      +0.09 +0.33 +0.96 +1.28 +0.49  rand|max| 0.40  sham -0.006
+     abl@0.5 mid 0.64 rand1 0.99 randk 0.98 own_1 0.98 own_k 1.05 maxmin_1 1.03 maxmin_k 1.06 firstsec_1 0.95 firstsec_k 0.91
+     abl@0.75 mid 0.29 rand1 1.00 randk 0.99 own_1 0.38 own_k 0.41 maxmin_1 0.47 maxmin_k 0.40 firstsec_1 0.95 firstsec_k 0.99
+  nm_first  competent=True used 20/20
+     dose an_big   -0.03 -0.05 -0.02 +0.15 +0.57  rescale=None  cos=-0.09
+     dose firstsec +0.12 +0.28 +0.66 +1.12 +1.34  rescale=0.5946035575013606  cos=+0.42
+     dose maxmin   -0.03 -0.04 -0.04 +0.02 +0.25  rescale=None  cos=-0.03
+     dose mm2      -0.03 -0.06 -0.06 -0.04 +0.09  rescale=None  cos=-0.05
+     dose opswap   +0.03 +0.08 +0.17 +0.34 +0.43  rescale=None  cos=+0.04
+     dose own      +0.21 +0.49 +0.98 +1.35 +1.39  rand|max| 0.56  sham +0.001
+     abl@0.5 mid 0.55 rand1 1.00 randk 1.00 own_1 0.94 own_k 0.99 maxmin_1 0.99 maxmin_k 1.05 firstsec_1 0.97 firstsec_k 0.99
+     abl@0.75 mid 0.33 rand1 1.00 randk 1.00 own_1 0.55 own_k 0.48 maxmin_1 0.98 maxmin_k 0.98 firstsec_1 0.72 firstsec_k 0.68
+  neutral@0.75 n=58 baseline P(larger) 0.47; alphas [0.5, 1.0, 2.0, 4.0]
+     firstsec size -0.11 -0.18 -0.33 -0.48 | pos +1.25 +2.26 +3.40 +4.47
+     maxmin   size +0.44 +0.80 +1.01 +0.47 | pos +0.01 +0.07 +0.53 +0.77
+     mm2      size +0.48 +0.82 +1.00 +0.21 | pos -0.34 -0.60 +0.26 +0.08
+     opswap   size -0.08 -0.13 -0.03 -0.89 | pos +0.54 +0.81 +0.78 -0.37
+     rand0    size -0.05 -0.10 -0.01 -0.17 | pos +0.04 +0.13 +0.33 +0.16
+     rand1    size -0.04 -0.05 -0.05 -0.21 | pos -0.06 -0.04 +0.17 +0.13
+== tests
+  T1: {"cells": [["qwen1.5b", "mm2", true]], "met": false}
+  T2: {"cells": [["qwen1.5b", "maxmin", 0.46990884413470446], ["qwen1.5b", "mm2", 0.5876653985321153], ["qwen1.5b", "firstsec", 0.5407453986579908], ["qwen1.5b", "fs2", 0.350313183535345], ["qwen1.5b", "nm_first", 0.5182619930096521]], "frac_ge_0_2": 1.0}
+  T3: {"per_model": {"qwen1.5b": {"size_half": true, "pos_half": true}}, "double": 1, "one_way": 0, "n": 1}
+  T4: {"per_model": {"qwen1.5b": {"maxmin": 0.7998518111376927, "mm2": 0.8232258496613338, "rand_max": 0.10465787813581269, "acts": true, "pos_firstsec": 2.2579977502082955, "pos_rand_max": 0.32797009883255795}}, "acts": 1, "n": 1}
