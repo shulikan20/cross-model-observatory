@@ -1,1 +1,1 @@
-2026-12-15T17:44:41 745bc114e769ecce73ca63902a7a0f01a68d762e-dirty argv=/home/user/cross-model-observatory/experiments/p2_rq1.py --config configs/p2_rq1_smoke.yaml
+2026-12-15T17:50:29 7f087af3208f0b5f29ebdd44c5e06a1cf09866f3-dirty argv=/home/user/cross-model-observatory/experiments/p2_rq1.py --config configs/p2_rq1_smoke.yaml

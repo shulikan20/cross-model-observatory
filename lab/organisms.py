@@ -42,6 +42,10 @@ class World:
         rng.shuffle(rest)
         self.train_pairs = {"all": rest[: int(frac_all * len(pairs))],
                             "near": [p for p in rest if gap(p) <= near_gap]}
+        # disjoint partial views of the same world (added 2026-12-15 ~18:00, before any alignment measurement):
+        # two non-overlapping halves of the non-evaluation pairs
+        half = len(rest) // 2
+        self.train_pairs["A"], self.train_pairs["B"] = rest[:half], rest[half:]
         # tuning set: far pairs that are not evaluation pairs and that 'near' never trains on (never use eval to tune)
         self.val_pairs = [p for p in rest if gap(p) >= far_gap]
 

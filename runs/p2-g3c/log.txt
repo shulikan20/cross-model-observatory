@@ -234,3 +234,18 @@
 17:43:21 [g3c] confirm obj:dinov2s|cls -> qwen3b: 2v2 0.758 | label tau 0.613 p 0.0020 | layout tau 0.740 p 0.0180 | pRSA +0.356
 17:44:06 [mem] footprint 4.0 GB (settled None, RAM 16 GB)
 17:44:34 [g3c] confirm obj:dinov2s|cls -> smollm1.7b: 2v2 0.730 | label tau 0.610 p 0.0020 | layout tau 0.722 p 0.0279 | pRSA +0.371
+17:46:03 [g3c] confirm obj:dinov2s|cls -> olmo1b: 2v2 0.724 | label tau 0.612 p 0.0020 | layout tau 0.719 p 0.0419 | pRSA +0.347
+17:46:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+17:47:03 [g3c] confirm obj:dinov2s|cls -> rand:qwen1.5b: 2v2 0.644 | label tau 0.591 p 0.0040 | layout tau 0.657 p 0.1158
+17:48:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+17:50:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+17:50:55 [g3c] confirm obj:dinov2s|mean -> qwen1.5b: 2v2 0.758 | label tau 0.618 p 0.0020 | layout tau 0.730 p 0.0140 | pRSA +0.448
+17:52:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+17:52:12 [g3c] confirm obj:dinov2s|mean -> qwen3b: 2v2 0.756 | label tau 0.622 p 0.0020 | layout tau 0.747 p 0.0359 | pRSA +0.365
+17:53:30 [g3c] confirm obj:dinov2s|mean -> smollm1.7b: 2v2 0.744 | label tau 0.621 p 0.0020 | layout tau 0.734 p 0.0319 | pRSA +0.361
+17:54:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+17:54:48 [g3c] confirm obj:dinov2s|mean -> olmo1b: 2v2 0.735 | label tau 0.628 p 0.0020 | layout tau 0.726 p 0.0379 | pRSA +0.339
+17:55:51 [g3c] confirm obj:dinov2s|mean -> rand:qwen1.5b: 2v2 0.672 | label tau 0.602 p 0.0040 | layout tau 0.675 p 0.0579
+17:56:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+17:58:06 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+17:58:14 [g3c] confirm obj:vit-sup|cls -> qwen1.5b: 2v2 0.716 | label tau 0.596 p 0.0020 | layout tau 0.695 p 0.0020 | pRSA +0.352

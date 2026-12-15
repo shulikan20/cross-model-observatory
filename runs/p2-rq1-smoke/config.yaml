@@ -4,6 +4,7 @@ mode: smoke
 seed: 0
 contrast_items: true
 footprint_items: true
+fact_items: true
 order_items: true
 example_items: true
 sources:

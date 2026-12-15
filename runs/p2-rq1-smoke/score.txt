@@ -1,0 +1,15 @@
+== qwen0.5b
+  eligibility: maxmin:n(1/2), firstsec:n(0/2), nm_more:n(0/2), nm_first:n(0/2), nm_ftie:n(0/2), an_big:n(0/2), mm2:n(0/2), fs2:n(0/2), ex_mm:n(0/2), ex_fs:n(2/2)
+  S2 source eligible: {'ex_mm': False, 'ex_fs': False}
+  neutral maxmin     n  3 +0.26 [+0.00,+0.72] toward larger
+  neutral ex_mm      n  3 +0.15 [-0.10,+0.62] toward larger
+  neutral cx_size    n  3 +0.29 [-0.45,+0.83] toward larger
+  neutral firstsec   n  3 +1.64 [+0.81,+3.00] toward first
+  neutral ex_fs      n  3 +1.97 [+1.15,+2.61] toward first
+  neutral cx_pos     n  3 +0.49 [+0.40,+0.60] toward first
+  neutral opswap     n  3 +0.48 [-0.04,+1.01] toward larger
+  neutral rand0      n  3 +0.17 [-0.94,+1.31] toward larger
+  neutral rand1      n  3 -0.07 [-0.23,+0.19] toward larger
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}

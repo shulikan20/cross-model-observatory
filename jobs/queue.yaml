@@ -3,6 +3,11 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-rq1
+    where: mac   # RQ1 development run (val; FINDINGS 2026-12-15 "Pre-registration: RQ1")
+    deps: []
+    done: runs/p2-rq1/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1.yaml && python3 experiments/p2_rq1_score.py p2-rq1
   - id: p2-rq1-pilot-rest
     where: mac   # RQ1 competence pilot, TRAIN only (container copy stopped after 2 models; Mac is ~10x faster): k=4,6,8 both rules, clean/flipped breakdown
     deps: []
