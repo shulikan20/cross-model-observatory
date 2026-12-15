@@ -263,3 +263,5 @@
 18:09:40 [g3c] confirm obj:vit-sup|mean -> smollm1.7b: 2v2 0.714 | label tau 0.600 p 0.0020 | layout tau 0.706 p 0.0439 | pRSA +0.326
 18:10:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
 18:10:52 [g3c] confirm obj:vit-sup|mean -> olmo1b: 2v2 0.716 | label tau 0.599 p 0.0020 | layout tau 0.716 p 0.0519 | pRSA +0.305
+18:11:56 [g3c] confirm obj:vit-sup|mean -> rand:qwen1.5b: 2v2 0.626 | label tau 0.586 p 0.0120 | layout tau 0.639 p 0.1058
+18:12:06 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
