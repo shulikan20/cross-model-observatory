@@ -82,3 +82,4 @@
 15:45:20 [extract] rand:qwen1.5b 2624/6400  recall so far 0.001  67s
 15:45:54 [mem] footprint 6.1 GB (settled 9.2, RAM 16 GB)
 15:46:01 [extract] rand:qwen1.5b 3904/6400  recall so far 0.001  108s
+15:46:47 [extract] rand:qwen1.5b 5184/6400  recall so far 0.001  154s
