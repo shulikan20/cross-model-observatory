@@ -1,0 +1,126 @@
+00:35:33 [org2] A0: eval acc {'MAX': 1.0, 'MIN': 0.98, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.09
+00:35:33 [org2] A1: eval acc {'MAX': 0.67, 'MIN': 0.71, 'FIRST': 0.89, 'SECOND': 0.74} competent=False mag_r2=0.56
+00:35:33 [org2] A2: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.65
+00:35:33 [org2] A3: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.54
+00:35:34 [org2] A4: eval acc {'MAX': 0.94, 'MIN': 0.95, 'FIRST': 0.94, 'SECOND': 0.97} competent=True mag_r2=0.61
+00:35:34 [org2] A5: eval acc {'MAX': 0.8, 'MIN': 0.79, 'FIRST': 0.83, 'SECOND': 0.94} competent=False mag_r2=0.47
+00:35:34 [org2] A6: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.65
+00:35:34 [org2] A7: eval acc {'MAX': 0.98, 'MIN': 0.95, 'FIRST': 0.97, 'SECOND': 1.0} competent=True mag_r2=0.49
+00:35:34 [org2] A8: eval acc {'MAX': 0.85, 'MIN': 0.74, 'FIRST': 0.98, 'SECOND': 0.95} competent=False mag_r2=-0.63
+00:35:34 [org2] A9: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.63
+00:35:34 [org2] B0: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 0.98, 'SECOND': 1.0} competent=True mag_r2=0.41
+00:35:34 [mem] footprint 0.2 GB (settled None, RAM 19 GB)
+00:35:35 [org2] B1: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.52
+00:35:35 [org2] B2: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.66
+00:35:35 [org2] B3: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.54
+00:35:35 [org2] B4: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.51
+00:35:35 [org2] B5: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.54
+00:35:35 [org2] B6: eval acc {'MAX': 1.0, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.66
+00:35:36 [org2] B7: eval acc {'MAX': 0.89, 'MIN': 0.95, 'FIRST': 0.98, 'SECOND': 0.88} competent=False mag_r2=0.39
+00:35:36 [org2] B8: eval acc {'MAX': 0.97, 'MIN': 1.0, 'FIRST': 1.0, 'SECOND': 1.0} competent=True mag_r2=0.44
+00:35:36 [org2] B9: eval acc {'MAX': 0.89, 'MIN': 0.95, 'FIRST': 0.98, 'SECOND': 1.0} competent=False mag_r2=0.45
+00:35:36 [org2] rand0: eval acc {'MAX': 0.0, 'MIN': 0.09, 'FIRST': 0.0, 'SECOND': 0.05} competent=False mag_r2=-0.24
+00:35:36 [org2] rand1: eval acc {'MAX': 0.0, 'MIN': 0.0, 'FIRST': 0.0, 'SECOND': 0.0} competent=False mag_r2=-0.35
+00:35:36 [org2] condition A: competent 7/10; analysed ['A0', 'A2', 'A3', 'A4', 'A6']
+00:35:36 [org2] condition B: competent 8/10; analysed ['B0', 'B1', 'B2', 'B3', 'B4']
+00:35:36 [org2] cross A0->A2 (same) done
+00:35:36 [org2] cross A0->A3 (same) done
+00:35:36 [org2] cross A0->A4 (same) done
+00:35:36 [org2] cross A0->A6 (same) done
+00:35:37 [org2] cross A0->B0 (disjoint) done
+00:35:37 [org2] cross A0->B1 (disjoint) done
+00:35:37 [org2] cross A0->B2 (disjoint) done
+00:35:37 [org2] cross A0->B3 (disjoint) done
+00:35:37 [org2] cross A0->B4 (disjoint) done
+00:35:37 [org2] cross A2->A0 (same) done
+00:35:37 [org2] cross A2->A3 (same) done
+00:35:37 [org2] cross A2->A4 (same) done
+00:35:37 [org2] cross A2->A6 (same) done
+00:35:37 [org2] cross A2->B0 (disjoint) done
+00:35:37 [org2] cross A2->B1 (disjoint) done
+00:35:37 [org2] cross A2->B2 (disjoint) done
+00:35:37 [org2] cross A2->B3 (disjoint) done
+00:35:37 [org2] cross A2->B4 (disjoint) done
+00:35:38 [org2] cross A3->A0 (same) done
+00:35:38 [org2] cross A3->A2 (same) done
+00:35:38 [org2] cross A3->A4 (same) done
+00:35:38 [org2] cross A3->A6 (same) done
+00:35:38 [org2] cross A3->B0 (disjoint) done
+00:35:38 [org2] cross A3->B1 (disjoint) done
+00:35:38 [org2] cross A3->B2 (disjoint) done
+00:35:38 [org2] cross A3->B3 (disjoint) done
+00:35:38 [org2] cross A3->B4 (disjoint) done
+00:35:38 [org2] cross A4->A0 (same) done
+00:35:38 [org2] cross A4->A2 (same) done
+00:35:38 [org2] cross A4->A3 (same) done
+00:35:39 [org2] cross A4->A6 (same) done
+00:35:39 [org2] cross A4->B0 (disjoint) done
+00:35:39 [org2] cross A4->B1 (disjoint) done
+00:35:39 [org2] cross A4->B2 (disjoint) done
+00:35:39 [org2] cross A4->B3 (disjoint) done
+00:35:39 [org2] cross A4->B4 (disjoint) done
+00:35:39 [org2] cross A6->A0 (same) done
+00:35:39 [org2] cross A6->A2 (same) done
+00:35:39 [org2] cross A6->A3 (same) done
+00:35:40 [org2] cross A6->A4 (same) done
+00:35:40 [org2] cross A6->B0 (disjoint) done
+00:35:40 [org2] cross A6->B1 (disjoint) done
+00:35:40 [org2] cross A6->B2 (disjoint) done
+00:35:40 [org2] cross A6->B3 (disjoint) done
+00:35:40 [org2] cross A6->B4 (disjoint) done
+00:35:40 [org2] cross B0->A0 (disjoint) done
+00:35:40 [org2] cross B0->A2 (disjoint) done
+00:35:40 [org2] cross B0->A3 (disjoint) done
+00:35:40 [org2] cross B0->A4 (disjoint) done
+00:35:40 [org2] cross B0->A6 (disjoint) done
+00:35:40 [org2] cross B0->B1 (same) done
+00:35:40 [org2] cross B0->B2 (same) done
+00:35:41 [org2] cross B0->B3 (same) done
+00:35:41 [org2] cross B0->B4 (same) done
+00:35:41 [org2] cross B1->A0 (disjoint) done
+00:35:41 [org2] cross B1->A2 (disjoint) done
+00:35:41 [org2] cross B1->A3 (disjoint) done
+00:35:41 [org2] cross B1->A4 (disjoint) done
+00:35:42 [org2] cross B1->A6 (disjoint) done
+00:35:42 [org2] cross B1->B0 (same) done
+00:35:42 [org2] cross B1->B2 (same) done
+00:35:42 [org2] cross B1->B3 (same) done
+00:35:42 [org2] cross B1->B4 (same) done
+00:35:42 [org2] cross B2->A0 (disjoint) done
+00:35:42 [org2] cross B2->A2 (disjoint) done
+00:35:42 [org2] cross B2->A3 (disjoint) done
+00:35:43 [org2] cross B2->A4 (disjoint) done
+00:35:43 [org2] cross B2->A6 (disjoint) done
+00:35:43 [org2] cross B2->B0 (same) done
+00:35:43 [org2] cross B2->B1 (same) done
+00:35:43 [org2] cross B2->B3 (same) done
+00:35:43 [org2] cross B2->B4 (same) done
+00:35:43 [org2] cross B3->A0 (disjoint) done
+00:35:43 [org2] cross B3->A2 (disjoint) done
+00:35:43 [org2] cross B3->A3 (disjoint) done
+00:35:43 [org2] cross B3->A4 (disjoint) done
+00:35:43 [org2] cross B3->A6 (disjoint) done
+00:35:43 [org2] cross B3->B0 (same) done
+00:35:43 [org2] cross B3->B1 (same) done
+00:35:43 [org2] cross B3->B2 (same) done
+00:35:43 [org2] cross B3->B4 (same) done
+00:35:44 [org2] cross B4->A0 (disjoint) done
+00:35:44 [org2] cross B4->A2 (disjoint) done
+00:35:44 [org2] cross B4->A3 (disjoint) done
+00:35:44 [org2] cross B4->A4 (disjoint) done
+00:35:44 [org2] cross B4->A6 (disjoint) done
+00:35:44 [org2] cross B4->B0 (same) done
+00:35:44 [org2] cross B4->B1 (same) done
+00:35:44 [org2] cross B4->B2 (same) done
+00:35:44 [org2] cross B4->B3 (same) done
+00:35:44 [org2] cross rand0->A0 (floor) done
+00:35:44 [org2] cross rand0->A2 (floor) done
+00:35:44 [org2] cross rand0->A3 (floor) done
+00:35:44 [org2] cross rand0->A4 (floor) done
+00:35:44 [org2] cross rand0->A6 (floor) done
+00:35:44 [org2] cross rand0->B0 (floor) done
+00:35:45 [org2] cross rand0->B1 (floor) done
+00:35:45 [org2] cross rand0->B2 (floor) done
+00:35:45 [org2] cross rand0->B3 (floor) done
+00:35:45 [org2] cross rand0->B4 (floor) done
+00:35:45 [org2] done
