@@ -93,3 +93,56 @@
 15:57:42 [mem] footprint 2.3 GB (settled 2.3, RAM 16 GB)
 16:00:34 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 16:00:46 [g3c] layout-matched permutations: 1829 distinct visited, 452 distinct in the sample of 500
+16:02:34 [mem] footprint 3.8 GB (settled None, RAM 16 GB)
+16:03:40 [g3c] explore obj:dinov2s|cls -> qwen1.5b: 2v2 0.729 | label tau 0.623 p 0.0020 | layout tau 0.711 p 0.0399 | pRSA +0.326
+16:04:34 [mem] footprint 3.9 GB (settled None, RAM 16 GB)
+16:04:49 [g3c] explore obj:dinov2s|cls -> qwen3b: 2v2 0.734 | label tau 0.620 p 0.0020 | layout tau 0.728 p 0.0339 | pRSA +0.257
+16:06:02 [g3c] explore obj:dinov2s|cls -> smollm1.7b: 2v2 0.738 | label tau 0.629 p 0.0020 | layout tau 0.728 p 0.0120 | pRSA +0.296
+16:06:34 [mem] footprint 3.9 GB (settled None, RAM 16 GB)
+16:07:12 [g3c] explore obj:dinov2s|cls -> olmo1b: 2v2 0.719 | label tau 0.630 p 0.0020 | layout tau 0.714 p 0.0339 | pRSA +0.212
+16:08:22 [g3c] explore obj:dinov2s|cls -> rand:qwen1.5b: 2v2 0.644 | label tau 0.598 p 0.0080 | layout tau 0.644 p 0.0519
+16:08:34 [mem] footprint 4.0 GB (settled None, RAM 16 GB)
+16:10:09 [g3c] explore obj:dinov2s|mean -> qwen1.5b: 2v2 0.759 | label tau 0.631 p 0.0020 | layout tau 0.730 p 0.0100 | pRSA +0.383
+16:10:34 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+16:11:17 [g3c] explore obj:dinov2s|mean -> qwen3b: 2v2 0.763 | label tau 0.627 p 0.0020 | layout tau 0.740 p 0.0020 | pRSA +0.298
+16:12:24 [g3c] explore obj:dinov2s|mean -> smollm1.7b: 2v2 0.756 | label tau 0.630 p 0.0020 | layout tau 0.734 p 0.0160 | pRSA +0.338
+16:12:34 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+16:13:28 [g3c] explore obj:dinov2s|mean -> olmo1b: 2v2 0.749 | label tau 0.634 p 0.0020 | layout tau 0.736 p 0.0140 | pRSA +0.250
+16:14:20 [g3c] explore obj:dinov2s|mean -> rand:qwen1.5b: 2v2 0.655 | label tau 0.606 p 0.0080 | layout tau 0.655 p 0.0539
+16:14:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:16:06 [g3c] explore obj:vit-sup|cls -> qwen1.5b: 2v2 0.712 | label tau 0.610 p 0.0020 | layout tau 0.703 p 0.0180 | pRSA +0.184
+16:16:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:17:03 [g3c] explore obj:vit-sup|cls -> qwen3b: 2v2 0.709 | label tau 0.612 p 0.0040 | layout tau 0.698 p 0.0319 | pRSA +0.127
+16:17:59 [g3c] explore obj:vit-sup|cls -> smollm1.7b: 2v2 0.707 | label tau 0.609 p 0.0020 | layout tau 0.693 p 0.0100 | pRSA +0.149
+16:18:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:18:56 [g3c] explore obj:vit-sup|cls -> olmo1b: 2v2 0.711 | label tau 0.619 p 0.0020 | layout tau 0.693 p 0.0080 | pRSA +0.110
+16:19:59 [g3c] explore obj:vit-sup|cls -> rand:qwen1.5b: 2v2 0.628 | label tau 0.586 p 0.0120 | layout tau 0.637 p 0.0758
+16:20:34 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+16:21:58 [g3c] explore obj:vit-sup|mean -> qwen1.5b: 2v2 0.727 | label tau 0.606 p 0.0020 | layout tau 0.714 p 0.0100 | pRSA +0.256
+16:22:34 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+16:23:11 [g3c] explore obj:vit-sup|mean -> qwen3b: 2v2 0.730 | label tau 0.616 p 0.0020 | layout tau 0.717 p 0.0220 | pRSA +0.187
+16:24:27 [g3c] explore obj:vit-sup|mean -> smollm1.7b: 2v2 0.738 | label tau 0.613 p 0.0020 | layout tau 0.708 p 0.0020 | pRSA +0.217
+16:24:34 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+16:25:42 [g3c] explore obj:vit-sup|mean -> olmo1b: 2v2 0.725 | label tau 0.617 p 0.0020 | layout tau 0.711 p 0.0240 | pRSA +0.148
+16:26:34 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+16:26:44 [g3c] explore obj:vit-sup|mean -> rand:qwen1.5b: 2v2 0.626 | label tau 0.590 p 0.0140 | layout tau 0.647 p 0.1038
+16:27:53 [g3c] explore obj:pixels -> qwen1.5b: 2v2 0.516 | label tau 0.531 p 0.2176 | layout tau 0.529 p 0.2675
+16:28:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:28:54 [g3c] explore obj:pixels -> qwen3b: 2v2 0.514 | label tau 0.534 p 0.2116 | layout tau 0.533 p 0.4072
+16:29:53 [g3c] explore obj:pixels -> smollm1.7b: 2v2 0.524 | label tau 0.532 p 0.1098 | layout tau 0.536 p 0.2036
+16:30:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:30:45 [g3c] explore obj:pixels -> olmo1b: 2v2 0.514 | label tau 0.529 p 0.2395 | layout tau 0.540 p 0.4551
+16:32:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:32:49 [g3c] explore obj:pixels-rgb -> qwen1.5b: 2v2 0.524 | label tau 0.533 p 0.1158 | layout tau 0.529 p 0.1038
+16:33:53 [g3c] explore obj:pixels-rgb -> qwen3b: 2v2 0.543 | label tau 0.535 p 0.0180 | layout tau 0.541 p 0.0419
+16:34:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:34:42 [g3c] explore obj:pixels-rgb -> smollm1.7b: 2v2 0.530 | label tau 0.533 p 0.0599 | layout tau 0.536 p 0.1238
+16:35:32 [g3c] explore obj:pixels-rgb -> olmo1b: 2v2 0.549 | label tau 0.534 p 0.0040 | layout tau 0.543 p 0.0359
+16:36:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:36:39 [g3c] explore obj:vit-rand|cls -> qwen1.5b: 2v2 0.616 | label tau 0.589 p 0.0120 | layout tau 0.614 p 0.0419
+16:37:38 [g3c] explore obj:vit-rand|cls -> qwen3b: 2v2 0.587 | label tau 0.587 p 0.0519 | layout tau 0.593 p 0.0838
+16:38:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:38:38 [g3c] explore obj:vit-rand|cls -> smollm1.7b: 2v2 0.613 | label tau 0.586 p 0.0120 | layout tau 0.603 p 0.0180
+16:39:35 [g3c] explore obj:vit-rand|cls -> olmo1b: 2v2 0.587 | label tau 0.593 p 0.0679 | layout tau 0.589 p 0.0719
+16:40:34 [mem] footprint 4.1 GB (settled 4.0, RAM 16 GB)
+16:40:53 [g3c] explore obj:vit-rand|mean -> qwen1.5b: 2v2 0.621 | label tau 0.593 p 0.0120 | layout tau 0.613 p 0.0180
