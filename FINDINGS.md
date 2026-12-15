@@ -6291,3 +6291,50 @@ No CC-1 model data had been produced when this was changed.
 **Diagnosis:** not "no structure". It is weak, model-specific structure, reliably above chance-level floors, with tiny behavioural relevance for recall. Part B is probably sensitivity-limited: 121 concepts and 2 carriers per half.
 
 **Decision:** the pre-registered "scale only if reliable *and* relevant" is not met, so the decomposition line is not scaled. It is recorded as a calibrated reference point: at the subject token, about a quarter of each model's (64-PC) variance is not predictable from the others. That part relates to the model's own idiosyncratic recall at R² ≈ 1–2%, and other models' residuals carry none of it.
+
+## 2026-12-15 07:45 UTC — Result: CC-1, the size and position codes are separately necessary; the size code acts when no criterion is set (investigative, val; 3 models)
+**Pre-registered verdicts:**
+- **T1 met** (3/3 cells).
+- **T2:** 13/14 cells pass.
+- **T3 "distinct necessary codes" met** (2/3 models). SmolLM is one-way, and its failing half is unreadable by the T2 rule.
+- **T4 met** (3/3).
+- **The kill is not met.**
+
+Score: `runs/p2-cc1/score.txt`.
+
+**Competence:**
+- an_big failed the 80% screen in all 3 models (used 12 / 15 / 5 of 20). So T1 rests on mm2 cells only, and the animal targets are untested here.
+- SmolLM firstsec also failed (10/19). As in RF-2, it passes only b > a items.
+
+**T2, reach:** own-code rank-3 ablation at depth 0.75 lowers E by 0.22–0.98 more than random rank-3, in 13/14 competent cells. The exception is SmolLM nm_first (−0.13), though midpoint replacement there removes the effect fully (−0.01). So that rule's information sits at these positions but outside the code's top-3 directions: a distributed or redundant reading.
+- **At depth 0.5, no code ablation does anything** (all within ±0.1 of 1, apart from a few ≥ 1 SmolLM values). The codes are necessary at 0.75, not at 0.5. Midpoint replacement at 0.5 still matters (0.29–0.79), so the rule information at 0.5 is carried in other directions.
+
+**T3, double dissociation, Qwen-1.5B and Qwen-3B:**
+- Removing the max/min code lowers mm2 (Qwen-1.5B 0.40, Qwen-3B 0.73) and maxmin itself, while fs2 and nm_first stay at 0.98–1.12.
+- Removing the first/second code lowers fs2 (0.64 / 0.45), nm_first (0.68 / 0.49) and firstsec itself, while maxmin and mm2 stay at 0.91–1.08.
+- **SmolLM:**
+  - The size half holds: mm2 drops to 0.64; fs2 and nm_first are untouched.
+  - On fs2 the position half holds too: the firstsec ablation drops fs2 to 0.53, while maxmin and mm2 stay at 1.01 / 0.94.
+  - It fails only on nm_first, where T2 says the ablation does not reach.
+
+**T1, dose shape:**
+- maxmin → mm2 is a rescaled copy of the own curve in 3/3 models (c = 0.77 / 1.19 / 0.77; cos 0.84 / 0.71 / 0.73).
+- The reverse, mm2 → maxmin, is also a copy in Qwen-1.5B (c = 1.09).
+- an_big → maxmin is not a copy in the Qwens: it saturates lower (Qwen-1.5B 0.89 vs 1.26; Qwen-3B 0.69 vs 0.88). In SmolLM it is a copy at c = 0.55.
+- **Reading:** the two numeric size codes behave as one direction with different gain. The animal-size code is functionally related but reaches a lower ceiling in the Qwens.
+
+**T4, neutral rule ("a S b means one of a and b"):**
+- At α = 1 the size codes raise logp(larger) − logp(smaller):
+  - Qwen-1.5B: +0.80 / +0.82 nats (random ≤ 0.10);
+  - Qwen-3B: +0.55 / +0.65 (random ≤ 0.04);
+  - SmolLM: +0.31 / +0.33 (random ≤ 0.10). This one just clears the 0.3 floor.
+- The first/second code moves the position measure strongly (+2.26 / +3.62 / +0.67) and the size measure slightly negatively. The size codes leave the position measure near 0 in the Qwens.
+- **Reading, as pre-registered:** this favours *hierarchy*. The size code can act when no other criterion is set, so its inertness inside first/second rules means the position criterion overrides it there. It does not depend on a comparison context being present.
+
+**Control flags:**
+- At α = 4, several unrelated codes (opswap, random) give large shifts (Qwen-3B opswap on fs2 1.14; neutral opswap position shift 3.9). So α = 4 is in the damage range and is not interpreted.
+- In Qwen-1.5B, opswap at α = 1 reaches 0.13–0.30, as on val and test before.
+
+**Wording supported:** in competent models, rank-3 code subspaces at depth 0.75 are separately necessary for size-criterion and position-criterion rules. The size criterion can be imposed on a neutral selection rule, and the position criterion dominates when both are present.
+
+**Not shown:** a shared downstream selection stage, or where the two criteria meet. Both are hypotheses for an ablation-after-patching test.

@@ -128,3 +128,18 @@
 07:17:22 [mem] footprint 8.6 GB (settled 4.4, RAM 16 GB)  WARNING: growing, possible leak
 07:17:28 [cc1] qwen3b done (3254s); neutral items {'nm_more': 20, 'an_big': 20, 'mm2': 18}
 07:19:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:21:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:23:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:25:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:27:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:29:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:31:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:33:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:35:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:37:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:38:01 [cc1] smollm1.7b dose+ablation done (1232s)
+07:39:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:41:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:43:22 [mem] footprint 5.1 GB (settled 4.4, RAM 16 GB)
+07:44:21 [cc1] smollm1.7b done (1612s); neutral items {'nm_more': 20, 'an_big': 20, 'mm2': 18}
+07:44:21 [cc1] done

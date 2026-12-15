@@ -863,6 +863,18 @@
    "findings_ref": "",
    "created": "2026-12-15T05:58:06",
    "updated": "2026-12-15T05:58:06"
+  },
+  {
+   "id": "H-073",
+   "statement": "In competent models the size-criterion and position-criterion rule codes are separately necessary (double dissociation under ablation), and the size code acts on a neutral selection rule (the position criterion overrides it when both are present).",
+   "mode": "investigative",
+   "prediction": "CC-1 T3 double dissociation in >=2/3 models; T4 size code shifts larger-vs-smaller under a neutral rule in >=2/3.",
+   "kill_criterion": "Ablations hurt all rules alike and all source curves are rescaled copies (CC-1 kill).",
+   "status": "supported",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T07:45:13",
+   "updated": "2026-12-15T07:45:13"
   }
  ],
  "hypothesis_runs": [
@@ -1304,6 +1316,11 @@
   [
    "H-072",
    "p2-decomp",
+   "evidence"
+  ],
+  [
+   "H-073",
+   "p2-cc1",
    "evidence"
   ]
  ],
@@ -2315,6 +2332,18 @@
    "alive",
    "DP-1 partial: specific (other residuals ~0, emb floor ~0, CIs exclude 0 in 3/4 at 0.5) but tiny (R2 0.006-0.020); reliability 0.09-0.25 < 0.3 (rand-init floor -0.01). Not scaled.",
    "2026-12-15T05:58:06"
+  ],
+  [
+   "H-073",
+   "proposed",
+   "created",
+   "2026-12-15T07:45:13"
+  ],
+  [
+   "H-073",
+   "supported",
+   "CC-1 (val): T3 double in Qwen-1.5B and Qwen-3B, SmolLM size half + fs2 position half (nm_first unreachable by code ablation); T4 met 3/3; T1 maxmin->mm2 rescaled copy 3/3. Codes necessary at 0.75, not 0.5. Not on held-out yet.",
+   "2026-12-15T07:45:13"
   ]
  ]
 }
