@@ -50,3 +50,35 @@
 15:24:11 [extract] qwen1.5b 5184/6400  recall so far 0.724  228s
 15:25:00 [extract] qwen1.5b: recall 0.755, max|h| 205, 278s
 15:25:53 [mem] footprint 1.5 GB (settled None, RAM 16 GB)
+15:27:53 [mem] footprint 6.4 GB (settled None, RAM 16 GB)
+15:28:07 [extract] qwen3b 64/6400  recall so far 0.922  148s
+15:29:00 [extract] qwen3b 1344/6400  recall so far 0.671  202s
+15:29:53 [mem] footprint 9.2 GB (settled 9.2, RAM 16 GB)
+15:30:01 [extract] qwen3b 2624/6400  recall so far 0.668  262s
+15:31:11 [extract] qwen3b 3904/6400  recall so far 0.729  333s
+15:31:53 [mem] footprint 9.4 GB (settled 9.2, RAM 16 GB)
+15:32:30 [extract] qwen3b 5184/6400  recall so far 0.754  412s
+15:33:53 [mem] footprint 9.7 GB (settled 9.2, RAM 16 GB)
+15:33:59 [extract] qwen3b: recall 0.787, max|h| 314, 501s
+15:35:54 [mem] footprint 4.2 GB (settled 9.2, RAM 16 GB)
+15:36:11 [extract] smollm1.7b 64/6400  recall so far 0.281  99s
+15:36:40 [extract] smollm1.7b 1344/6400  recall so far 0.223  128s
+15:37:14 [extract] smollm1.7b 2624/6400  recall so far 0.278  161s
+15:37:49 [extract] smollm1.7b 3904/6400  recall so far 0.431  197s
+15:37:54 [mem] footprint 6.3 GB (settled 9.2, RAM 16 GB)
+15:38:28 [extract] smollm1.7b 5184/6400  recall so far 0.516  235s
+15:39:14 [extract] smollm1.7b: recall 0.590, max|h| 1360, 282s
+15:39:54 [mem] footprint 5.2 GB (settled 9.2, RAM 16 GB)
+15:41:19 [extract] olmo1b 64/6400  recall so far 0.031  1s
+15:41:45 [extract] olmo1b 1344/6400  recall so far 0.042  27s
+15:41:54 [mem] footprint 5.7 GB (settled 9.2, RAM 16 GB)
+15:42:11 [extract] olmo1b 2624/6400  recall so far 0.053  53s
+15:42:44 [extract] olmo1b 3904/6400  recall so far 0.095  86s
+15:43:18 [extract] olmo1b 5184/6400  recall so far 0.103  120s
+15:43:54 [mem] footprint 3.2 GB (settled 9.2, RAM 16 GB)
+15:43:54 [extract] olmo1b: recall 0.139, max|h| 56, 156s
+15:44:14 [extract] rand:qwen1.5b 64/6400  recall so far 0.000  2s
+15:44:47 [extract] rand:qwen1.5b 1344/6400  recall so far 0.001  35s
+15:45:20 [extract] rand:qwen1.5b 2624/6400  recall so far 0.001  67s
+15:45:54 [mem] footprint 6.1 GB (settled 9.2, RAM 16 GB)
+15:46:01 [extract] rand:qwen1.5b 3904/6400  recall so far 0.001  108s

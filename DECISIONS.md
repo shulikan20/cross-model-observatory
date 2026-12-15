@@ -420,3 +420,23 @@ COM-2b runs after RF-2 on the same CPU, because only one model may be loaded at 
 
 ## D-043 (2026-12-15): stop COM-2b at 2/3 receivers once the verdict could not change
 The pre-registered positive criterion needs ≥ 2/3 receivers. Qwen-1.5B (best 0.11) and SmolLM (best 0.05) both failed, so the OLMo result could not flip the verdict. Its first run was killed by the 30-min background limit. A rerun would cost ~1 h of the only CPU, and H-071 (priority 1) was waiting. I stopped it and recorded the deviation in FINDINGS. Also killed a stale wait-loop of mine whose `pgrep -f` matched its own command line, so it would never have exited. Lesson: chain runs through a script file, not `bash -c "...pattern..."`.
+
+## D-044 (2026-12-15): strategic review — adjudicate line A before deepening it; add model organisms; stricter evidence rules
+Full reasoning: `docs/strategic_review_2026-12-15.md` (written at the user's request for an independent assessment).
+- **Evidence ledger:** the ~20 held-out confirmations reduce to about six lines of evidence. Line A (in-context rule codes: one vector construction, one generator lineage, 3 families) holds about 60% of them. Those confirmations are held-out within one paradigm, not independent.
+- **Untested rival for line A:** the "size code" may be injection of the ordinary magnitude concept, not a computed criterion. RQ1 tests it:
+  - stated-rule codes versus example-induced codes (no criterion word) versus concept vectors from non-rule sentences;
+  - interchange interventions as the primary readout;
+  - TOST for null claims; development on the current 3 models, one look on test and on 2 new families.
+- **Pause:** all further line-A mechanism work (SS-3, criterion interaction, answer-token counterbalancing, H-049/067/068), conflict and capture lines, H-062/065, DP-1 scale-up.
+- **Abandon:** the shared late-selection-stage search; single-state communication on discrete attributes; adaptive computation and multi-model cooperation as goals.
+- **New methodology:** a CPU-trainable model-organism pilot (synthetic world, known latents, shared versus disjoint vocabulary, 5 seeds).
+  - **Kill:** < 90% held-out accuracy within 2 CPU-hours per model, or interchange alignment < 0.8 in more than 1/5 seeds.
+- **New rules:**
+  - effect sizes with CIs are always reported alongside pass/fail;
+  - TOST for "does nothing" claims;
+  - families, not models, are the replication unit;
+  - "replicated" requires a generator written from a frozen specification plus a family not used in development;
+  - after a failed prediction, write which hypothesis loses support before designing any follow-up.
+- **Stopping rule:** if RQ1 finds concept injection, the criterion vocabulary is retired and line-A mechanism work stops.
+- **G3c:** finishes its single pre-registered look unchanged.
