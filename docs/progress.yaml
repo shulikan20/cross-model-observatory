@@ -601,10 +601,9 @@ items:
   why: Function vs procedure vs wording vs output space vs interpretation
   state: running
   machine: cloud
-  pct: 75
-  note: 'RF-2 (val): the max/min code acts as a size criterion (two-digit numbers 4/4, animals by size 3/3, inert on ties
-    and inside first/second rules 3/3); the first/second code acts by position. Distinct criteria over shared candidates; no
-    shared selection stage shown. H-071 test run pre-registered.'
+  pct: 90
+  note: 'H-071 confirmed on held-out test items (one look, 4 models, C1-C5 met): the max/min code acts as a size criterion,
+    the first/second code by position. Open: procedurally different equivalent rules (blocked by competence).'
 - step: N3 Next phase
   title: 'COM-2 / COM-2b: Ramesh & Li-style latent channel'
   why: Was COM-1's null a position effect? (D-041 item 6, D-042 item 5)
@@ -612,3 +611,10 @@ items:
   machine: cloud
   pct: 100
   note: 'COM-2 negative 3/3; COM-2b cross-depth negative (0.11 / 0.05 vs 0.25). Line stopped per pre-registered rule.'
+- step: N4 Next phase
+  title: 'CC-1: competence-controlled causal comparison (dose curves, ablation, neutral rule)'
+  why: Necessity and dose shape for the rule codes; the size/position asymmetry (D-042 priority 2)
+  state: running
+  machine: cloud
+  pct: 10
+  note: 'Pre-registered (T1-T4). Running on Qwen-1.5B, Qwen-3B, SmolLM; ~2.5 h.'

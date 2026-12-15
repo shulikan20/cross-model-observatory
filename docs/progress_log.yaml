@@ -285,3 +285,7 @@
 - at: '2026-12-15T05:22:00Z'
   text: 'COM-2b (cross-depth latent channel) negative; per the pre-registered stopping rule the discrete-attribute latent-channel
     line stops. H-071 confirmatory test (rule codes on held-out test items, one look) now running.'
+- at: '2026-12-15T05:50:00Z'
+  text: 'H-071 confirmed on held-out test items: the max/min code acts as a size criterion over the candidates present,
+    the first/second code acts by position (all 5 pre-registered criteria, 4 models; not an independent replication).
+    CC-1 (necessity, dose curves, neutral-rule asymmetry test) pre-registered and running.'

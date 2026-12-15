@@ -845,10 +845,10 @@
   "evidence": "",
   "statement": "In competent models, the max/min rule code acts as a size criterion over the candidates present: it transfers to two-digit numbers and to animals ordered by world knowledge (and back), is inert on tied candidates and inside first/second rules, while the first/second code acts by position on size rules.",
   "mode": "investigative",
-  "status": "alive",
+  "status": "confirmed_heldout",
   "prediction": "RF-2 val pattern holds on held-out test items",
   "kill": "size code moves tied candidates (|E|>=0.3) in >=2 models, or animal<->number size transfer ratio <0.2 in >=2 models",
   "family": "",
-  "updated": "2026-12-15T03:20:43"
+  "updated": "2026-12-15T05:47:36"
  }
 ]

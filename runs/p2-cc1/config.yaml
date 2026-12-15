@@ -1,0 +1,61 @@
+name: p2-cc1
+date: 2026-12-15
+mode: investigative
+seed: 0
+contrast_items: true
+footprint_items: true
+fact_items: true
+order_items: true
+targets:
+- maxmin
+- firstsec
+- mm2
+- fs2
+- an_big
+- nm_first
+sources:
+- maxmin
+- firstsec
+- mm2
+- an_big
+- opswap
+ablate:
+- maxmin
+- firstsec
+neutral_from:
+- mm2
+- an_big
+- nm_more
+neutral_sources:
+- maxmin
+- mm2
+- firstsec
+- opswap
+max_pairs_per_rule: 20
+max_train_pairs_per_rule: 30
+max_neutral_per_src: 20
+fracs:
+- 0.5
+- 0.75
+dose_fracs:
+- 0.75
+alphas:
+- 0.25
+- 0.5
+- 1
+- 2
+- 4
+neutral_alphas:
+- 0.5
+- 1
+- 2
+- 4
+rank: 3
+n_rand: 2
+n_rand_abl: 3
+min_gap: 1.0
+eval_split: val
+models:
+- qwen1.5b
+- qwen3b
+- smollm1.7b
