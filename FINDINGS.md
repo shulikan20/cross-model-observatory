@@ -6957,3 +6957,10 @@ The size → SECOND shift asks whether the LLM pattern, where the size code move
 - One target task (two-digit or one-digit max/min).
 - Three models, all of which already belong to the dev set.
 - S2 (examples only) is impossible for size, so "computed" is not shown positively. Only "not the concept" is.
+
+## 2026-12-15 19:53 UTC — Correction to the entry above (RQ1 overall reading)
+I made two numerical slips in the summary sentence:
+- The concept-code dose ratio on mm2 is ≤ 0.22 in **9/9** readings, not 8/9. Values: dev −0.16 / +0.18 / −0.04; test −0.06 / +0.22 / −0.01; independent +0.10 / +0.03 / +0.05.
+- Its interchange flip is **not** ≤ 0.13 everywhere. In Qwen-1.5B it is 0.36 (dev) and 0.33 (test), which is why that model was UNDECIDED there. The other 7 readings are 0.04–0.16.
+
+The verdicts are unchanged.
