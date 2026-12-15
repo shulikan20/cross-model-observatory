@@ -44,8 +44,8 @@
   - Position "computed" was **not confirmed** (1/3 models; Qwen-1.5B missed the threshold by 0.01).
   - H-079 was not supported as written, though its interchange half held everywhere.
   - **Independent stimuli** (written by a separate agent from a frozen spec; same environment): size "not concept injection" holds in **3/3** models. The concept code moves a new max/min task by at most 10% of the stated code and flips decisions at most 0.10 under interchange. Held-out families are unreadable again.
-  - **Net (H-081, supported):** the max/min code is not the word "big" pushed into the model. This holds on held-out items and independent stimuli, but in the same 3 models, on one target task. It is not confirmed in another family yet.
-  - Next: StableLM-2 and Falcon3 are being screened for competence on train before a held-out-family test (D-045).
+  - **Held-out family (Falcon3-3B), after a competence screen (D-045):** also "not concept injection" (concept code 0.39 of the stated code's dose, 0.08 vs 0.57 under interchange). **H-081 is confirmed on a held-out family**: one family, not an independent replication. StableLM-2 and Falcon3-1B failed the screen.
+  - **Stated quantities (H-078), first readable test:** Falcon3-3B is the first model competent on "whoever has more coins wins". The stated max/min code barely moves it (0.23 of its effect on numbers), so H-078 is **supported, narrowly**. But the 3-D subspace around the code does carry part of that decision (swap flips 0.50). The claim holds for the code direction only.
 
 **4. Vision ↔ language relations (G3c, the H-033 redesign): Result, held-out, one look. H-033 is refuted.**
 - Vision encoders and LMs agree on how 16 spatial relations are organised, far above a label-shuffle null (16/16 cells).
@@ -54,15 +54,10 @@
 - **Diagnosis:** the agreement comes from layout geometry that both the pictures and the relation words encode, not from shared relational concepts.
 - The object-level vision → language results (G1, G2) stand.
 
-**5. Model organisms: ORG-1 gave no verdict; the diagnosis led to ORG-2 (running).**
-- These are tiny transformers that learn max/min/first/second over 16 entities with hidden magnitudes, 5 seeds on each of two disjoint halves of the data.
-- **Pre-registered outcome:** only 3/5 seeds per half met the competence bar (4/5 needed), so there is no verdict on H-080.
-- **The more useful finding (exploratory):** the rule is *not* held at the rule token or the prediction position, where I had placed the edits.
-  - After the first layer it is held at the two operand positions, as a "this one is selected" tag.
-  - Swapping those positions flips 0.77–1.00 of decisions; swapping where I had edited flips about 0.
-  - This was caught by the full-swap ceiling control.
-- **A second flaw, found before ORG-2:** the cross-model map was fit on inputs containing the very contrast being transferred, which makes transfer nearly automatic.
-- **ORG-2** fixes both (edits at the operand positions; maps fit without the tested contrast) and uses 10 seeds per half. It was pre-registered before running.
+**5. Model organisms (tiny transformers on a synthetic world with known hidden magnitudes).**
+- **ORG-1:** no verdict (too few competent seeds). The useful finding was that the rule is held at the operand positions, not where I had placed the edits. I also found that my cross-model map design made transfer nearly automatic.
+- **ORG-2** fixed both and used 10 seeds per data half. **Result:** the first/second code of one model, mapped into another model trained on the *other half* of the data, works as well as a code from a same-data model (0.84 vs 0.84 of the model's own code). A random network's code does nothing (0.03). **H-082 supported:** shared world and task suffice, shared data are not needed. Limits: one world, and the easy criterion.
+- The max/min code could not be read. The ground truth shows why: the variable is "this operand is selected", which flips with operand order, so the averaged code cancels out. This is the same artefact that misled the LLM analysis earlier, now explained.
 
 **What is alive and what is dead now:**
 

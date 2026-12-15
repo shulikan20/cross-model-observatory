@@ -918,8 +918,8 @@
   "why": "Decides what the rule-code line means; tests H-078 (stated quantities)",
   "state": "running",
   "machine": "mac",
-  "pct": 90,
-  "note": "Size: NOT concept injection (H-081 supported): dev 2/3, test 2/3, independent stimuli 3/3, same 3 models; held-out families unreadable (competence). Position C not confirmed. Next (D-045): screen StableLM-2 / Falcon3 on train, then held-out-family test.",
+  "pct": 95,
+  "note": "H-081 (size code is not concept injection) CONFIRMED on a held-out family (Falcon3-3B, after a competence screen) plus dev test 2/3 and independent stimuli 3/3. H-078 (stated quantities) supported narrowly (R 0.23; rank-3 caveat). Falcon independent-stimulus run on the Mac.",
   "updated": "2026-12-14T22:56:00Z",
   "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  },
@@ -940,8 +940,8 @@
   "why": "Only route to ground truth, many models, and control of shared data",
   "state": "running",
   "machine": "cloud",
-  "pct": 50,
-  "note": "ORG-1: no verdict (competence 3/5 per half). Diagnosis: rule held at operand positions, not where edited (full-swap ceiling ~0 at p1/p4, 0.77-1.0 at p2-4); also a circular cross-model map. ORG-2 pre-registered with both fixed, 10 seeds; training.",
+  "pct": 75,
+  "note": "ORG-2: position code transfers between organisms trained on disjoint data as well as same-data (rho 0.84 vs 0.84; random 0.03): H-082 supported. Size code unreadable: order-dependent selection tag cancels in the mean code (ground-truth explanation of the LLM order artefact).",
   "updated": "2026-12-14T22:56:00Z",
   "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  }
