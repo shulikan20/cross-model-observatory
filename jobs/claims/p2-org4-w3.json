@@ -1,0 +1,7 @@
+{
+ "worker": "mac",
+ "host": "Nazars-MacBook-Pro.local",
+ "started": "2026-12-15T23:36:13+00:00",
+ "heartbeat": "2026-12-15T23:36:13+00:00",
+ "cmd": "python3 scripts/train_organisms.py configs/p2_org4_w3.yaml --procs 8 && python3 -u -m experiments.p2_org2 --config configs/p2_org4_w3.yaml && python3 experiments/p2_org1_score.py p2-org4-w3 p2-3-4 && python3 -u -m experiments.p2_org3 --config configs/p2_org4_w3_size.yaml && python3 experiments/p2_org3_score.py p2-org4-w3-size"
+}
