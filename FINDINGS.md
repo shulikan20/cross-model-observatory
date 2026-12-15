@@ -7015,3 +7015,31 @@ The verdicts are unchanged.
 - **H-080:** the rule is unchanged (supported if ρ_disjoint ≥ 0.8 · ρ_same and ρ_disjoint ≥ ρ_floor + 0.3; killed if ρ_disjoint < 0.5 · ρ_same).
 - **M3-a and M3-b:** unchanged, M3-a now at p2–4.
 - **Expectation, revised:** H-080 supported 45%. With the circularity removed, transfer now needs shared geometry of the rule code. That is less certain, and "no transfer even between same-data seeds" is a real possibility. The rule would then give PARTIAL or no clear verdict, and the diagnosis would be "codes are seed-specific", not "data-specific".
+
+## 2026-12-15 21:26 UTC — Observation (competence screen, TRAIN only, D-045) and pre-registration: RQ1 in a held-out family (Falcon3-3B), one look
+**Screen** (`runs/p2-rq1-screen`, competence only, no effects measured):
+- StableLM-2-1.6B fails mm2 (5/20) and firstsec (3/20).
+- Falcon3-1B fails mm2 (12/20).
+- **Falcon3-3B passes:** maxmin 20/20, mm2 20/20 (10/10 and 11/11 per order), firstsec 20/20, fs2 20/20, nm_first 20/20, nm_ftie 20/20, **nm_more 19/20** (13/14 and 6/6), ex_fs 16/20. It fails an_big (9/20) and ex_mm (11/20).
+- It is the first model competent on stated quantities (nm_more).
+- **Bug found by the screen:** Falcon3-1B triggered a LAPACK gesdd non-convergence on a finite, well-conditioned matrix; there is now a gesvd fallback. The scorer also crashed on competence-only rows; fixed.
+
+**Runs, test split, one look, Falcon3-3B only:**
+- `configs/p2_rq1_falcon_test.yaml` (lab stimuli);
+- `configs/p2_rq1_falcon_indep.yaml` (independent stimuli; its train-split screen is still running and does not change the plan).
+
+The scorer is unchanged since the RQ1 confirmation.
+
+**Predictions:**
+
+| claim | prediction | outcome |
+|---|---|---|
+| **H-081 (size)** | NOT_K on the lab test split | met → **confirmed on a held-out family**; the dev-model clause is already met on test (2/3) and on independent stimuli (3/3). K (S3/S1 ≥ 0.7) → counts against H-081 and triggers D-044's stopping rule only together with the dev models (it does not; they are NOT_K) |
+| **Position C** | C | reported; the position line is exploratory after the dev fix and failed confirmation in the dev models, so a C here does not revive it as confirmed |
+| **H-078** (lab test) | R = E_S1(nm_more) / E_S1(mm2) < 0.25 | supported; **killed** if R ≥ 0.5; otherwise open. Readable only if nm_more passes the gate on test |
+| **H-079** | the same rule as before | reported, for this model |
+| independent stimuli | same verdicts | reported separately (separate author, same environment) |
+
+**Expectations:**
+- H-081 NOT_K: 70%.
+- H-078: R < 0.25 at 40%; R ≥ 0.5 at 35%. The retrofit pattern (no push on names with coins) points toward support, but that was under a position rule, not a size rule.

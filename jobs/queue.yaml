@@ -3,6 +3,16 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-rq1-falcon-test
+    where: mac   # RQ1 held-out family Falcon3-3B, lab test split, one look (FINDINGS pre-registration "RQ1 in a held-out family")
+    deps: []
+    done: runs/p2-rq1-falcon-test/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_falcon_test.yaml && python3 experiments/p2_rq1_score.py p2-rq1-falcon-test
+  - id: p2-rq1-falcon-indep
+    where: mac   # same, independent stimuli test split
+    deps: [p2-rq1-indep-screen]
+    done: runs/p2-rq1-falcon-indep/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_falcon_indep.yaml && python3 experiments/p2_rq1_score.py p2-rq1-falcon-indep
   - id: p2-rq1-screen
     where: mac   # competence screen, TRAIN only, of candidate held-out families (StableLM-2, Falcon3) for RQ1; no effects measured
     deps: []

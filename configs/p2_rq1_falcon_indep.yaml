@@ -1,0 +1,66 @@
+name: p2-rq1-falcon-indep
+date: 2026-12-15
+mode: confirmatory
+seed: 0
+contrast_items: true
+footprint_items: true
+fact_items: true
+order_items: true
+example_items: true
+sources:
+- maxmin
+- firstsec
+- ex_mm
+- ex_fs
+- cx_size
+- cx_pos
+targets:
+- maxmin
+- firstsec
+- ex_mm
+- ex_fs
+- mm2
+- nm_more
+- an_big
+- fs2
+- nm_ftie
+competence_only:
+- maxmin
+- firstsec
+- ex_mm
+- ex_fs
+neutral_from:
+- mm2
+- an_big
+- nm_more
+neutral_sources:
+- maxmin
+- ex_mm
+- cx_size
+- firstsec
+- ex_fs
+- cx_pos
+neutral_norm_ref: maxmin
+max_pairs_per_rule: 22
+max_train_pairs_per_rule: 29
+max_neutral_per_src: 45
+fracs:
+- 0.5
+- 0.75
+- 0.85
+frac: 0.75
+alphas:
+- 0.5
+- 1
+- 2
+neutral_alphas:
+- 1
+- 2
+rank: 3
+n_rand: 2
+min_gap: 1.0
+eval_split: test
+models:
+- falcon3b
+stimuli: indep
+indep_path: data/indep_rq1/stimuli.jsonl
