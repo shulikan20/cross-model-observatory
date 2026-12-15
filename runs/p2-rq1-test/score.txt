@@ -1,0 +1,330 @@
+== olmo1b
+  eligibility: maxmin:Y(18/18), firstsec:n(3/18), nm_more:n(0/20), nm_first:n(0/20), nm_ftie:n(0/20), an_big:n(2/20), mm2:n(12/18), fs2:n(4/18), ex_mm:n(7/18), ex_fs:n(11/18)
+  S2 source eligible: {'ex_mm': False, 'ex_fs': False}
+  neutral maxmin     n 45 +0.40 [+0.13,+0.70] toward larger
+  neutral ex_mm      n 45 +0.07 [-0.05,+0.19] toward larger
+  neutral cx_size    n 45 +0.14 [+0.03,+0.26] toward larger
+  neutral firstsec   n 45 +1.00 [+0.83,+1.18] toward first
+  neutral ex_fs      n 45 +1.64 [+1.42,+1.86] toward first
+  neutral cx_pos     n 45 +0.41 [+0.34,+0.48] toward first
+  neutral opswap     n 45 +0.00 [-0.13,+0.13] toward larger
+  neutral rand0      n 45 -0.12 [-0.20,-0.03] toward larger
+  neutral rand1      n 45 -0.17 [-0.37,+0.04] toward larger
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
+== pythia1.4b
+  eligibility: maxmin:n(0/18), firstsec:n(0/18), nm_more:n(1/20), nm_first:n(1/20), nm_ftie:n(0/20), an_big:n(0/20), mm2:n(0/18), fs2:n(0/18), ex_mm:n(10/18), ex_fs:Y(18/18)
+  S2 source eligible: {'ex_mm': False, 'ex_fs': True}
+  neutral maxmin     n 45 +0.05 [-0.04,+0.14] toward larger
+  neutral ex_mm      n 45 +0.04 [-0.06,+0.14] toward larger
+  neutral cx_size    n 45 +0.03 [-0.02,+0.09] toward larger
+  neutral firstsec   n 45 +0.03 [-0.03,+0.10] toward first
+  neutral ex_fs      n 45 +0.14 [+0.02,+0.26] toward first
+  neutral cx_pos     n 45 +0.04 [-0.02,+0.11] toward first
+  neutral opswap     n 45 -0.03 [-0.11,+0.06] toward larger
+  neutral rand0      n 45 -0.01 [-0.12,+0.08] toward larger
+  neutral rand1      n 45 -0.00 [-0.08,+0.07] toward larger
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
+== qwen1.5b
+  eligibility: maxmin:Y(18/18), firstsec:Y(17/18), nm_more:n(11/20), nm_first:Y(20/20), nm_ftie:Y(20/20), an_big:n(9/20), mm2:Y(18/18), fs2:Y(18/18), ex_mm:n(5/18), ex_fs:Y(17/18)
+  S2 source eligible: {'ex_mm': False, 'ex_fs': True}
+  fs2|cx_pos|dose              n 18 +0.24 [+0.21,+0.27] direct
+  fs2|cx_pos|x1                n 18 +0.28 [+0.25,+0.31] 
+  fs2|cx_pos|xk                n 18 +0.29 [+0.25,+0.33] 
+  fs2|cx_size|dose             n 18 +0.06 [+0.04,+0.07] equiv toward larger
+  fs2|ex_fs|dose               n 18 +0.98 [+0.90,+1.06] direct
+  fs2|ex_fs|x1                 n 18 +0.09 [+0.08,+0.11] equiv 
+  fs2|ex_fs|xk                 n 18 +0.12 [+0.10,+0.13] equiv 
+  fs2|ex_mm|dose               n 18 +0.15 [+0.09,+0.21] toward larger
+  fs2|firstsec|dose            n 18 +1.16 [+1.11,+1.20] direct
+  fs2|firstsec|x1              n 18 +0.91 [+0.88,+0.93] 
+  fs2|firstsec|xk              n 18 +0.93 [+0.91,+0.96] 
+  fs2|full|x                   n 18 +1.01 [+1.01,+1.02] 
+  fs2|maxmin|dose              n 18 +0.26 [+0.16,+0.36] toward larger
+  fs2|opswap|dose              n 18 +0.28 [+0.24,+0.33] direct
+  fs2|opswap|x1                n 18 +0.02 [+0.01,+0.02] equiv 
+  fs2|opswap|xk                n 18 +0.03 [+0.03,+0.04] equiv 
+  fs2|own|dose                 n 18 +1.01 [+0.98,+1.04] direct
+  fs2|own|x1                   n 18 +1.01 [+0.99,+1.02] 
+  fs2|own|xk                   n 18 +1.01 [+0.99,+1.03] 
+  fs2|rand0|dose               n 18 +0.05 [+0.01,+0.09] equiv direct
+  fs2|rand0|x1                 n 18 +0.01 [+0.00,+0.01] equiv 
+  fs2|rand0|xk                 n 18 +0.01 [+0.00,+0.02] equiv 
+  mm2|cx_pos|dose              n 18 +0.13 [+0.09,+0.18] toward first
+  mm2|cx_size|dose             n 18 -0.04 [-0.11,+0.02] equiv direct
+  mm2|cx_size|x1               n 18 +0.33 [+0.29,+0.39] 
+  mm2|cx_size|xk               n 18 +0.39 [+0.34,+0.45] 
+  mm2|ex_fs|dose               n 18 +0.88 [+0.73,+1.05] toward first
+  mm2|ex_mm|dose               n 18 +0.36 [+0.21,+0.54] direct
+  mm2|ex_mm|x1                 n 18 +0.05 [+0.02,+0.08] equiv 
+  mm2|ex_mm|xk                 n 18 +0.03 [+0.02,+0.05] equiv 
+  mm2|firstsec|dose            n 18 +0.71 [+0.56,+0.90] toward first
+  mm2|full|x                   n 18 +1.00 [+0.99,+1.01] 
+  mm2|maxmin|dose              n 18 +0.71 [+0.60,+0.81] direct
+  mm2|maxmin|x1                n 18 +0.88 [+0.82,+0.94] 
+  mm2|maxmin|xk                n 18 +0.88 [+0.82,+0.95] 
+  mm2|opswap|dose              n 18 -0.04 [-0.19,+0.10] direct
+  mm2|opswap|x1                n 18 -0.00 [-0.01,+0.00] equiv 
+  mm2|opswap|xk                n 18 +0.01 [-0.01,+0.02] equiv 
+  mm2|own|dose                 n 18 +0.93 [+0.89,+0.96] direct
+  mm2|own|x1                   n 18 +0.95 [+0.92,+0.97] 
+  mm2|own|xk                   n 18 +0.96 [+0.94,+0.97] 
+  mm2|rand0|dose               n 18 +0.06 [-0.06,+0.17] direct
+  mm2|rand0|x1                 n 18 -0.00 [-0.01,+0.00] equiv 
+  mm2|rand0|xk                 n 18 +0.00 [-0.01,+0.02] equiv 
+  nm_first|cx_pos|dose         n 20 +0.20 [+0.15,+0.24] direct
+  nm_first|cx_pos|x1           n 20 +0.22 [+0.21,+0.24] 
+  nm_first|cx_pos|xk           n 20 +0.22 [+0.20,+0.24] 
+  nm_first|cx_size|dose        n 20 +0.02 [-0.00,+0.05] equiv toward larger
+  nm_first|ex_fs|dose          n 20 +0.34 [+0.30,+0.39] direct
+  nm_first|ex_fs|x1            n 20 +0.02 [+0.01,+0.02] equiv 
+  nm_first|ex_fs|xk            n 20 +0.04 [+0.03,+0.05] equiv 
+  nm_first|ex_mm|dose          n 20 +0.01 [-0.04,+0.06] equiv toward larger
+  nm_first|firstsec|dose       n 20 +0.70 [+0.66,+0.74] direct
+  nm_first|firstsec|x1         n 20 +0.59 [+0.57,+0.62] 
+  nm_first|firstsec|xk         n 20 +0.68 [+0.65,+0.71] 
+  nm_first|full|x              n 20 +0.99 [+0.98,+1.01] 
+  nm_first|maxmin|dose         n 20 +0.02 [-0.02,+0.05] equiv toward larger
+  nm_first|opswap|dose         n 20 +0.20 [+0.16,+0.24] direct
+  nm_first|opswap|x1           n 20 +0.00 [-0.00,+0.01] equiv 
+  nm_first|opswap|xk           n 20 +0.01 [+0.01,+0.01] equiv 
+  nm_first|own|dose            n 20 +1.03 [+0.99,+1.06] direct
+  nm_first|own|x1              n 20 +1.00 [+0.98,+1.03] 
+  nm_first|own|xk              n 20 +0.99 [+0.97,+1.02] 
+  nm_first|rand0|dose          n 20 +0.02 [-0.02,+0.06] equiv direct
+  nm_first|rand0|x1            n 20 +0.00 [-0.00,+0.00] equiv 
+  nm_first|rand0|xk            n 20 -0.00 [-0.01,+0.00] equiv 
+  nm_ftie|cx_pos|dose          n 20 +0.22 [+0.18,+0.25] direct
+  nm_ftie|cx_pos|x1            n 20 +0.22 [+0.20,+0.24] 
+  nm_ftie|cx_pos|xk            n 20 +0.20 [+0.18,+0.22] 
+  nm_ftie|ex_fs|dose           n 20 +0.35 [+0.30,+0.39] direct
+  nm_ftie|ex_fs|x1             n 20 +0.02 [+0.02,+0.03] equiv 
+  nm_ftie|ex_fs|xk             n 20 +0.05 [+0.04,+0.05] equiv 
+  nm_ftie|firstsec|dose        n 20 +0.70 [+0.67,+0.73] direct
+  nm_ftie|firstsec|x1          n 20 +0.63 [+0.61,+0.65] 
+  nm_ftie|firstsec|xk          n 20 +0.71 [+0.69,+0.73] 
+  nm_ftie|full|x               n 20 +1.00 [+0.99,+1.00] 
+  nm_ftie|opswap|dose          n 20 +0.19 [+0.15,+0.22] direct
+  nm_ftie|opswap|x1            n 20 +0.01 [+0.00,+0.01] equiv 
+  nm_ftie|opswap|xk            n 20 +0.02 [+0.01,+0.02] equiv 
+  nm_ftie|own|dose             n 20 +1.02 [+0.99,+1.06] direct
+  nm_ftie|own|x1               n 20 +1.02 [+0.99,+1.05] 
+  nm_ftie|own|xk               n 20 +1.01 [+0.98,+1.05] 
+  nm_ftie|rand0|dose           n 20 +0.03 [-0.02,+0.08] equiv direct
+  nm_ftie|rand0|x1             n 20 +0.00 [-0.00,+0.01] equiv 
+  nm_ftie|rand0|xk             n 20 +0.01 [-0.00,+0.01] equiv 
+  neutral maxmin     n 45 +0.79 [+0.52,+1.07] toward larger
+  neutral ex_mm      n 45 +0.16 [-0.28,+0.60] toward larger
+  neutral cx_size    n 45 +0.19 [+0.10,+0.29] toward larger
+  neutral firstsec   n 45 +3.09 [+2.77,+3.43] toward first
+  neutral ex_fs      n 45 +3.43 [+3.12,+3.76] toward first
+  neutral cx_pos     n 45 +1.26 [+1.16,+1.36] toward first
+  neutral opswap     n 45 +0.01 [-0.26,+0.29] toward larger
+  neutral rand0      n 45 +0.03 [-0.34,+0.39] toward larger
+  neutral rand1      n 45 +0.12 [-0.06,+0.28] toward larger
+  VERDICT size: {"verdict": "UNDECIDED (S2 ineligible)", "reach_targets": ["mm2"], "s2_eligible": false, "r_s2": {"mm2": 0.5092658603963207}, "r_s3": {"mm2": -0.05891822576276241}, "x1_s1_s3": {"mm2": [0.8792558605951171, 0.3345105179402947]}}
+  VERDICT pos: {"verdict": "UNDECIDED", "reach_targets": ["fs2", "nm_first", "nm_ftie"], "s2_eligible": true, "r_s2": {"fs2": 0.8466707147047582, "nm_first": 0.48998784479741225, "nm_ftie": 0.49582113026012975}, "r_s3": {"fs2": 0.2097437455469551, "nm_first": 0.28357957218631785, "nm_ftie": 0.3109102447928671}, "x1_s1_s3": {"fs2": [0.9095100746298347, 0.2794670430680492], "nm_first": [0.591400484678499, 0.22277249829099383], "nm_ftie": [0.6287703931611159, 0.21954513830461564]}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
+== qwen3b
+  eligibility: maxmin:Y(18/18), firstsec:Y(18/18), nm_more:n(13/20), nm_first:Y(20/20), nm_ftie:Y(20/20), an_big:n(11/20), mm2:Y(18/18), fs2:Y(18/18), ex_mm:n(9/18), ex_fs:Y(17/18)
+  S2 source eligible: {'ex_mm': False, 'ex_fs': True}
+  fs2|cx_pos|dose              n 18 +0.45 [+0.42,+0.50] direct
+  fs2|cx_pos|x1                n 18 +0.15 [+0.12,+0.18] 
+  fs2|cx_pos|xk                n 18 +0.11 [+0.09,+0.14] equiv 
+  fs2|cx_size|dose             n 18 +0.18 [+0.07,+0.29] toward larger
+  fs2|ex_fs|dose               n 18 +1.15 [+1.07,+1.24] direct
+  fs2|ex_fs|x1                 n 18 +0.24 [+0.20,+0.27] 
+  fs2|ex_fs|xk                 n 18 +0.28 [+0.25,+0.32] 
+  fs2|ex_mm|dose               n 18 +0.33 [+0.25,+0.40] toward larger
+  fs2|firstsec|dose            n 18 +1.01 [+0.99,+1.04] direct
+  fs2|firstsec|x1              n 18 +0.77 [+0.73,+0.80] 
+  fs2|firstsec|xk              n 18 +0.75 [+0.71,+0.78] 
+  fs2|full|x                   n 18 +0.96 [+0.95,+0.97] 
+  fs2|maxmin|dose              n 18 +0.36 [+0.30,+0.42] toward larger
+  fs2|opswap|dose              n 18 +0.10 [+0.04,+0.15] equiv direct
+  fs2|opswap|x1                n 18 -0.00 [-0.00,+0.00] equiv 
+  fs2|opswap|xk                n 18 +0.01 [+0.01,+0.02] equiv 
+  fs2|own|dose                 n 18 +0.98 [+0.96,+1.00] direct
+  fs2|own|x1                   n 18 +0.98 [+0.97,+1.00] 
+  fs2|own|xk                   n 18 +0.98 [+0.97,+1.00] 
+  fs2|rand0|dose               n 18 -0.05 [-0.12,+0.02] equiv direct
+  fs2|rand0|x1                 n 18 -0.00 [-0.00,+0.00] equiv 
+  fs2|rand0|xk                 n 18 -0.00 [-0.01,+0.00] equiv 
+  mm2|cx_pos|dose              n 18 +0.29 [+0.25,+0.33] toward first
+  mm2|cx_size|dose             n 18 +0.17 [+0.13,+0.22] direct
+  mm2|cx_size|x1               n 18 +0.13 [+0.09,+0.17] 
+  mm2|cx_size|xk               n 18 +0.22 [+0.17,+0.27] 
+  mm2|ex_fs|dose               n 18 +0.79 [+0.66,+0.91] toward first
+  mm2|ex_mm|dose               n 18 +0.36 [+0.31,+0.42] direct
+  mm2|ex_mm|x1                 n 18 +0.02 [+0.01,+0.04] equiv 
+  mm2|ex_mm|xk                 n 18 +0.01 [+0.00,+0.02] equiv 
+  mm2|firstsec|dose            n 18 +0.58 [+0.49,+0.67] toward first
+  mm2|full|x                   n 18 +0.97 [+0.95,+0.98] 
+  mm2|maxmin|dose              n 18 +0.78 [+0.73,+0.82] direct
+  mm2|maxmin|x1                n 18 +0.88 [+0.82,+0.92] 
+  mm2|maxmin|xk                n 18 +0.92 [+0.89,+0.95] 
+  mm2|opswap|dose              n 18 -0.01 [-0.09,+0.06] equiv direct
+  mm2|opswap|x1                n 18 +0.02 [+0.01,+0.03] equiv 
+  mm2|opswap|xk                n 18 +0.03 [+0.02,+0.04] equiv 
+  mm2|own|dose                 n 18 +0.91 [+0.88,+0.94] direct
+  mm2|own|x1                   n 18 +0.87 [+0.84,+0.90] 
+  mm2|own|xk                   n 18 +0.87 [+0.83,+0.91] 
+  mm2|rand0|dose               n 18 +0.05 [-0.00,+0.11] equiv direct
+  mm2|rand0|x1                 n 18 +0.00 [-0.00,+0.00] equiv 
+  mm2|rand0|xk                 n 18 -0.00 [-0.00,+0.00] equiv 
+  nm_first|cx_pos|dose         n 20 +0.48 [+0.45,+0.51] direct
+  nm_first|cx_pos|x1           n 20 +0.24 [+0.22,+0.25] 
+  nm_first|cx_pos|xk           n 20 +0.20 [+0.19,+0.22] 
+  nm_first|cx_size|dose        n 20 +0.04 [-0.06,+0.13] equiv toward larger
+  nm_first|ex_fs|dose          n 20 +0.99 [+0.91,+1.07] direct
+  nm_first|ex_fs|x1            n 20 +0.19 [+0.17,+0.20] 
+  nm_first|ex_fs|xk            n 20 +0.24 [+0.21,+0.26] 
+  nm_first|ex_mm|dose          n 20 -0.02 [-0.05,+0.01] equiv toward larger
+  nm_first|firstsec|dose       n 20 +1.04 [+0.99,+1.09] direct
+  nm_first|firstsec|x1         n 20 +0.51 [+0.49,+0.53] 
+  nm_first|firstsec|xk         n 20 +0.72 [+0.69,+0.73] 
+  nm_first|full|x              n 20 +0.99 [+0.98,+1.00] 
+  nm_first|maxmin|dose         n 20 +0.08 [+0.04,+0.13] equiv toward larger
+  nm_first|opswap|dose         n 20 +0.12 [+0.09,+0.15] equiv direct
+  nm_first|opswap|x1           n 20 +0.00 [-0.00,+0.01] equiv 
+  nm_first|opswap|xk           n 20 +0.01 [+0.01,+0.02] equiv 
+  nm_first|own|dose            n 20 +1.00 [+0.97,+1.03] direct
+  nm_first|own|x1              n 20 +1.03 [+1.00,+1.06] 
+  nm_first|own|xk              n 20 +0.99 [+0.96,+1.02] 
+  nm_first|rand0|dose          n 20 +0.02 [-0.03,+0.06] equiv direct
+  nm_first|rand0|x1            n 20 +0.00 [-0.00,+0.01] equiv 
+  nm_first|rand0|xk            n 20 +0.00 [+0.00,+0.01] equiv 
+  nm_ftie|cx_pos|dose          n 20 +0.45 [+0.41,+0.49] direct
+  nm_ftie|cx_pos|x1            n 20 +0.28 [+0.26,+0.30] 
+  nm_ftie|cx_pos|xk            n 20 +0.24 [+0.23,+0.26] 
+  nm_ftie|ex_fs|dose           n 20 +0.88 [+0.81,+0.97] direct
+  nm_ftie|ex_fs|x1             n 20 +0.21 [+0.19,+0.22] 
+  nm_ftie|ex_fs|xk             n 20 +0.25 [+0.24,+0.27] 
+  nm_ftie|firstsec|dose        n 20 +1.04 [+1.00,+1.10] direct
+  nm_ftie|firstsec|x1          n 20 +0.58 [+0.56,+0.61] 
+  nm_ftie|firstsec|xk          n 20 +0.78 [+0.75,+0.81] 
+  nm_ftie|full|x               n 20 +0.98 [+0.97,+0.99] 
+  nm_ftie|opswap|dose          n 20 +0.05 [+0.03,+0.08] equiv direct
+  nm_ftie|opswap|x1            n 20 +0.00 [-0.00,+0.01] equiv 
+  nm_ftie|opswap|xk            n 20 +0.01 [+0.00,+0.02] equiv 
+  nm_ftie|own|dose             n 20 +0.99 [+0.96,+1.03] direct
+  nm_ftie|own|x1               n 20 +1.00 [+0.97,+1.03] 
+  nm_ftie|own|xk               n 20 +0.97 [+0.94,+0.99] 
+  nm_ftie|rand0|dose           n 20 +0.03 [-0.01,+0.07] equiv direct
+  nm_ftie|rand0|x1             n 20 -0.00 [-0.01,+0.00] equiv 
+  nm_ftie|rand0|xk             n 20 +0.00 [-0.00,+0.01] equiv 
+  neutral maxmin     n 45 +1.04 [+0.65,+1.45] toward larger
+  neutral ex_mm      n 45 +0.78 [+0.24,+1.30] toward larger
+  neutral cx_size    n 45 +0.22 [-0.03,+0.46] toward larger
+  neutral firstsec   n 45 +3.84 [+3.29,+4.39] toward first
+  neutral ex_fs      n 45 +6.09 [+5.36,+6.81] toward first
+  neutral cx_pos     n 45 +2.34 [+2.02,+2.67] toward first
+  neutral opswap     n 45 +0.38 [-0.10,+0.84] toward larger
+  neutral rand0      n 45 +0.02 [-0.29,+0.36] toward larger
+  neutral rand1      n 45 -0.01 [-0.18,+0.18] toward larger
+  VERDICT size: {"verdict": "NOT_K (S2 ineligible)", "reach_targets": ["mm2"], "s2_eligible": false, "r_s2": {"mm2": 0.46829430192693794}, "r_s3": {"mm2": 0.22084838931409248}, "x1_s1_s3": {"mm2": [0.8762381290443217, 0.13119942242049568]}}
+  VERDICT pos: {"verdict": "C", "reach_targets": ["fs2", "nm_first", "nm_ftie"], "s2_eligible": true, "r_s2": {"fs2": 1.1370145267018432, "nm_first": 0.9484558437323638, "nm_ftie": 0.8473246436375556}, "r_s3": {"fs2": 0.4486801696209871, "nm_first": 0.4573571411386434, "nm_ftie": 0.42909582240713484}, "x1_s1_s3": {"fs2": [0.7706544211704687, 0.1480180239627734], "nm_first": [0.5106650098331091, 0.23596623450834472], "nm_ftie": [0.5847250801184969, 0.2759523808042896]}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
+== smollm1.7b
+  eligibility: maxmin:Y(18/18), firstsec:n(8/18), nm_more:n(0/20), nm_first:Y(20/20), nm_ftie:Y(20/20), an_big:n(3/20), mm2:Y(18/18), fs2:Y(18/18), ex_mm:n(5/18), ex_fs:Y(16/18)
+  S2 source eligible: {'ex_mm': False, 'ex_fs': True}
+  fs2|cx_pos|dose              n 18 +0.15 [+0.12,+0.18] direct
+  fs2|cx_pos|x1                n 18 +0.15 [+0.14,+0.17] 
+  fs2|cx_pos|xk                n 18 +0.11 [+0.09,+0.12] equiv 
+  fs2|cx_size|dose             n 18 +0.03 [-0.01,+0.07] equiv toward larger
+  fs2|ex_fs|dose               n 18 +0.93 [+0.82,+1.05] direct
+  fs2|ex_fs|x1                 n 18 +0.07 [+0.04,+0.10] equiv 
+  fs2|ex_fs|xk                 n 18 +0.11 [+0.06,+0.16] 
+  fs2|ex_mm|dose               n 18 +0.08 [-0.06,+0.21] toward larger
+  fs2|firstsec|dose            n 18 +0.08 [-0.07,+0.20] direct
+  fs2|firstsec|x1              n 18 +0.33 [+0.27,+0.39] 
+  fs2|firstsec|xk              n 18 +0.38 [+0.32,+0.44] 
+  fs2|full|x                   n 18 +1.01 [+1.00,+1.02] 
+  fs2|maxmin|dose              n 18 +0.31 [+0.22,+0.40] toward larger
+  fs2|opswap|dose              n 18 -0.14 [-0.22,-0.07] direct
+  fs2|opswap|x1                n 18 +0.01 [-0.00,+0.02] equiv 
+  fs2|opswap|xk                n 18 +0.01 [-0.00,+0.02] equiv 
+  fs2|own|dose                 n 18 +0.41 [+0.32,+0.49] direct
+  fs2|own|x1                   n 18 +0.63 [+0.58,+0.68] 
+  fs2|own|xk                   n 18 +0.66 [+0.61,+0.71] 
+  fs2|rand0|dose               n 18 -0.04 [-0.12,+0.04] equiv direct
+  fs2|rand0|x1                 n 18 +0.01 [+0.00,+0.02] equiv 
+  fs2|rand0|xk                 n 18 +0.01 [+0.00,+0.02] equiv 
+  mm2|cx_pos|dose              n 18 +0.33 [+0.27,+0.40] toward first
+  mm2|cx_size|dose             n 18 -0.01 [-0.09,+0.07] equiv direct
+  mm2|cx_size|x1               n 18 +0.05 [+0.01,+0.09] equiv 
+  mm2|cx_size|xk               n 18 +0.36 [+0.31,+0.42] 
+  mm2|ex_fs|dose               n 18 +0.82 [+0.69,+0.96] toward first
+  mm2|ex_mm|dose               n 18 +0.28 [+0.08,+0.48] direct
+  mm2|ex_mm|x1                 n 18 +0.01 [+0.00,+0.03] equiv 
+  mm2|ex_mm|xk                 n 18 +0.01 [-0.07,+0.08] equiv 
+  mm2|firstsec|dose            n 18 +0.35 [+0.27,+0.42] toward first
+  mm2|full|x                   n 18 +0.99 [+0.99,+1.00] 
+  mm2|maxmin|dose              n 18 +0.76 [+0.67,+0.87] direct
+  mm2|maxmin|x1                n 18 +0.66 [+0.57,+0.75] 
+  mm2|maxmin|xk                n 18 +0.70 [+0.61,+0.80] 
+  mm2|opswap|dose              n 18 +0.08 [+0.02,+0.14] equiv direct
+  mm2|opswap|x1                n 18 +0.01 [-0.01,+0.02] equiv 
+  mm2|opswap|xk                n 18 +0.01 [-0.01,+0.03] equiv 
+  mm2|own|dose                 n 18 +0.82 [+0.72,+0.93] direct
+  mm2|own|x1                   n 18 +0.77 [+0.69,+0.85] 
+  mm2|own|xk                   n 18 +0.78 [+0.70,+0.88] 
+  mm2|rand0|dose               n 18 +0.02 [-0.04,+0.09] equiv direct
+  mm2|rand0|x1                 n 18 -0.02 [-0.03,-0.00] equiv 
+  mm2|rand0|xk                 n 18 -0.01 [-0.03,-0.00] equiv 
+  nm_first|cx_pos|dose         n 20 +0.08 [+0.06,+0.09] equiv direct
+  nm_first|cx_pos|x1           n 20 +0.05 [+0.04,+0.06] equiv 
+  nm_first|cx_pos|xk           n 20 +0.05 [+0.04,+0.06] equiv 
+  nm_first|cx_size|dose        n 20 +0.03 [-0.02,+0.08] equiv toward larger
+  nm_first|ex_fs|dose          n 20 +0.23 [+0.20,+0.25] direct
+  nm_first|ex_fs|x1            n 20 +0.03 [+0.02,+0.04] equiv 
+  nm_first|ex_fs|xk            n 20 +0.03 [+0.02,+0.04] equiv 
+  nm_first|ex_mm|dose          n 20 +0.02 [-0.05,+0.08] equiv toward larger
+  nm_first|firstsec|dose       n 20 +0.20 [+0.18,+0.23] direct
+  nm_first|firstsec|x1         n 20 +0.06 [+0.04,+0.07] equiv 
+  nm_first|firstsec|xk         n 20 +0.09 [+0.07,+0.11] equiv 
+  nm_first|full|x              n 20 +0.98 [+0.97,+0.99] 
+  nm_first|maxmin|dose         n 20 +0.03 [+0.00,+0.06] equiv toward larger
+  nm_first|opswap|dose         n 20 +0.04 [+0.01,+0.06] equiv direct
+  nm_first|opswap|x1           n 20 +0.00 [-0.01,+0.01] equiv 
+  nm_first|opswap|xk           n 20 +0.00 [-0.00,+0.01] equiv 
+  nm_first|own|dose            n 20 +0.54 [+0.51,+0.57] direct
+  nm_first|own|x1              n 20 +0.59 [+0.56,+0.62] 
+  nm_first|own|xk              n 20 +0.61 [+0.58,+0.64] 
+  nm_first|rand0|dose          n 20 +0.03 [+0.00,+0.05] equiv direct
+  nm_first|rand0|x1            n 20 -0.00 [-0.01,+0.01] equiv 
+  nm_first|rand0|xk            n 20 +0.01 [-0.00,+0.01] equiv 
+  nm_ftie|cx_pos|dose          n 20 +0.08 [+0.07,+0.09] equiv direct
+  nm_ftie|cx_pos|x1            n 20 +0.06 [+0.04,+0.07] equiv 
+  nm_ftie|cx_pos|xk            n 20 +0.06 [+0.04,+0.07] equiv 
+  nm_ftie|ex_fs|dose           n 20 +0.24 [+0.21,+0.26] direct
+  nm_ftie|ex_fs|x1             n 20 +0.03 [+0.02,+0.04] equiv 
+  nm_ftie|ex_fs|xk             n 20 +0.03 [+0.02,+0.05] equiv 
+  nm_ftie|firstsec|dose        n 20 +0.20 [+0.18,+0.22] direct
+  nm_ftie|firstsec|x1          n 20 +0.06 [+0.05,+0.07] equiv 
+  nm_ftie|firstsec|xk          n 20 +0.10 [+0.08,+0.11] equiv 
+  nm_ftie|full|x               n 20 +1.00 [+0.99,+1.01] 
+  nm_ftie|opswap|dose          n 20 +0.02 [-0.00,+0.05] equiv direct
+  nm_ftie|opswap|x1            n 20 +0.00 [-0.00,+0.01] equiv 
+  nm_ftie|opswap|xk            n 20 +0.00 [-0.01,+0.01] equiv 
+  nm_ftie|own|dose             n 20 +0.55 [+0.53,+0.58] direct
+  nm_ftie|own|x1               n 20 +0.61 [+0.58,+0.65] 
+  nm_ftie|own|xk               n 20 +0.63 [+0.60,+0.67] 
+  nm_ftie|rand0|dose           n 20 +0.00 [-0.02,+0.03] equiv direct
+  nm_ftie|rand0|x1             n 20 +0.01 [-0.00,+0.02] equiv 
+  nm_ftie|rand0|xk             n 20 +0.01 [-0.00,+0.02] equiv 
+  neutral maxmin     n 45 +0.37 [+0.18,+0.57] toward larger
+  neutral ex_mm      n 45 +0.12 [-0.03,+0.26] toward larger
+  neutral cx_size    n 45 +0.21 [+0.03,+0.38] toward larger
+  neutral firstsec   n 45 +0.85 [+0.71,+1.00] toward first
+  neutral ex_fs      n 45 +1.32 [+1.20,+1.43] toward first
+  neutral cx_pos     n 45 +0.39 [+0.32,+0.46] toward first
+  neutral opswap     n 45 -0.07 [-0.19,+0.05] toward larger
+  neutral rand0      n 45 +0.03 [-0.08,+0.14] toward larger
+  neutral rand1      n 45 +0.20 [+0.06,+0.34] toward larger
+  VERDICT size: {"verdict": "NOT_K (S2 ineligible)", "reach_targets": ["mm2"], "s2_eligible": false, "r_s2": {"mm2": 0.37216207170282395}, "r_s3": {"mm2": -0.010975654093638168}, "x1_s1_s3": {"mm2": [0.6575159634407964, 0.051532971597565695]}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
