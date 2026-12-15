@@ -7218,3 +7218,25 @@ The scorer is unchanged since the RQ1 confirmation.
 - **Prediction, written before running:** over 20 random nets, the floor has |cos| ≥ 0.5 with roughly half of the signs positive (0.25–0.75), and floor ρ varies widely across nets. Sign agreement with s_X·s_Y ≥ 0.8.
 - **Kill:** the floor sign is consistent across nets (≥ 0.9 one way), or |cos| < 0.3 → the "sign luck" story is wrong.
 - **Mode:** exploratory, defined after looking. It cannot change the pre-registered ORG-4 verdicts, but it can change how they are interpreted.
+
+## 2026-12-15 23:38 — Result (exploratory): the one-net position floor was luck; the ARROW state is nearly one-dimensional
+**Run:** `runs/p2-org2/floor_diag`. ORG-2 weights; 20 random nets (rand0/rand1 = the runs' own); same map/edit procedure as ORG-2.
+
+**Against the prediction logged at the previous entry:**
+- |cos| of the floor: 0.60 (predicted ≥ 0.5). Positive fraction: 0.62 (predicted 0.25–0.75). Floor ρ is widely spread: per-net mean ρ@1 ranges **0.00–0.99** (median ≈ 0.5). → The "sign luck" part is **supported**.
+- Sign agreement with s_X·s_Y: 0.55, chance level (predicted ≥ 0.8). → The proposed mechanism (the map carries the size/rule contrast) is **killed**.
+
+**Diagnosis, an alternative mechanism (exploratory, checked once):**
+- At p4 (ARROW) the recipients' states are nearly one-dimensional: PC1 explains 0.42–0.98 of the variance of the MAX/MIN fit states, and 47–88% of the position code's direction lies in the top 3 PCs.
+- A ridge map outputs mostly into the recipient's dominant directions, whatever its input. A mapped vector therefore lands near ±PC1 and partly reproduces the code, with an arbitrary sign. At p2/p3 the variance is spread more and the code is less concentrated.
+
+**What distinguishes trained donors:**
+- Sign consistency: cos > 0 in 97% (same data) and 100% (disjoint data) of trained pairs, against 62% for random nets.
+- Margin: ρ_d 0.84 against the mean 20-net floor 0.45–0.51, i.e. +0.33 to +0.39, still above the 0.3 margin.
+
+**Consequences:**
+- The pre-registered one-net floor is uninformative for this code: 45% of random nets alone reach ρ ≥ ρ_d − 0.3. H-082 is downgraded from *supported* to *alive*. On a 20-net floor it still passes in ORG-2 (exploratory, post-hoc floor).
+- Its evidence is "a consistently signed axis", not "a specifically shared direction": the measure has low specificity at p4.
+- **General lesson (H-084):** a single random-init seed is not a floor for map-based transfer when the target subspace is low-dimensional. Use many seeds, report the distribution, and prefer edits in high-dimensional positions or with the recipient's top PCs projected out.
+  - Phase-1 `rand:<base>` floors also used one seed (RANDOM_SEED 1234), but for similarity metrics, not map transfer. Re-checking the ones that carry claims is on the list.
+- ORG-4 worlds 1 and 2 show the same pattern: floor cos +0.85 and +0.52. Their pre-registered verdicts stand as scored. The Mac's floor-diagnostic job will add 20-net floors for them.
