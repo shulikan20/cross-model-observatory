@@ -227,3 +227,8 @@
 17:35:44 [g3c] summary {"n_layout_perms_visited": 1829, "n_layout_perms_sampled": 452, "holm_label": 16, "holm_layout": 2, "obj_mean": 0.731640625, "box_mean": 0.8257812499999999, "obj_minus_box_mean": -0.094140625, "prsa_pos": 16, "prsa_mean": 0.23365243290764925, "floors_obj": 0.564140625, "clip_obj": 0.75171875, "rand_lm": 0.63828125, "tau_label_mean": 0.6204296874999999, "tau_layout_mean": 0.7161328125, "genuine": false, "stimulus_induced": true, "underpowered_only": false}
 17:36:06 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 17:36:22 [g3c] layout-matched permutations: 1829 distinct visited, 452 distinct in the sample of 500
+17:38:06 [mem] footprint 2.4 GB (settled None, RAM 16 GB)
+17:40:06 [mem] footprint 3.8 GB (settled None, RAM 16 GB)
+17:42:06 [mem] footprint 4.0 GB (settled None, RAM 16 GB)
+17:42:11 [g3c] confirm obj:dinov2s|cls -> qwen1.5b: 2v2 0.739 | label tau 0.610 p 0.0020 | layout tau 0.718 p 0.0259 | pRSA +0.442
+17:43:21 [g3c] confirm obj:dinov2s|cls -> qwen3b: 2v2 0.758 | label tau 0.613 p 0.0020 | layout tau 0.740 p 0.0180 | pRSA +0.356

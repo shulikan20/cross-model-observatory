@@ -1,0 +1,11 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 161/338 [00:00<00:00, 1608.46it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2483.81it/s]
+qwen1.5b 4 ex_mm {'lf': 0.368, 'sf': 0.471, 'n': 36}
+qwen1.5b 4 ex_fs {'lf': 1.0, 'sf': 0.941, 'n': 36}
+qwen1.5b 6 ex_mm {'lf': 0.105, 'sf': 0.294, 'n': 36}
+qwen1.5b 6 ex_fs {'lf': 0.895, 'sf': 1.0, 'n': 36}
+qwen1.5b 8 ex_mm {'lf': 0.211, 'sf': 0.353, 'n': 36}
+qwen1.5b 8 ex_fs {'lf': 0.947, 'sf': 1.0, 'n': 36}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 53/218 [00:00<00:00, 525.31it/s]Loading weights:  51%|█████▏    | 112/218 [00:00<00:00, 562.95it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 1060.55it/s]
+smollm1.7b 4 ex_mm {'lf': 0.263, 'sf': 0.353, 'n': 36}
+smollm1.7b 4 ex_fs {'lf': 0.895, 'sf': 0.824, 'n': 36}
+smollm1.7b 6 ex_mm {'lf': 0.211, 'sf': 0.353, 'n': 36}

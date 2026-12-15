@@ -3,6 +3,11 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-rq1-pilot-rest
+    where: mac   # RQ1 competence pilot, TRAIN only (container copy stopped after 2 models; Mac is ~10x faster): k=4,6,8 both rules, clean/flipped breakdown
+    deps: []
+    done: runs/p2-rq1-pilot/competence_rest.json
+    cmd: python3 -u -m experiments.p2_rq1_pilot qwen1.5b smollm1.7b qwen3b olmo1b pythia1.4b --ks 4,6,8 --rids ex_mm,ex_fs --tag competence_rest
   - id: p2-rq1-pilot-k
     where: mac   # RQ1 competence pilot, TRAIN only: can max/min be induced with 12/16 examples? clean/flipped breakdown (D-044)
     deps: []
