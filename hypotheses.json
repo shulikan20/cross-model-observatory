@@ -982,7 +982,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T21:47:05",
-   "updated": "2026-12-15T23:38:23"
+   "updated": "2026-12-15T23:48:04"
   },
   {
    "id": "H-083",
@@ -990,11 +990,11 @@
    "mode": "investigative",
    "prediction": "rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3 (p2-4, alpha*, per-order codes); method check M3-a prime must pass.",
    "kill_criterion": "rho_disjoint < 0.5*rho_same.",
-   "status": "alive",
+   "status": "supported",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T23:04:59",
-   "updated": "2026-12-15T23:06:25"
+   "updated": "2026-12-15T23:48:04"
   },
   {
    "id": "H-084",
@@ -1556,8 +1556,28 @@
    "evidence"
   ],
   [
+   "H-082",
+   "p2-org4-w3",
+   "evidence"
+  ],
+  [
    "H-083",
    "p2-org3",
+   "evidence"
+  ],
+  [
+   "H-083",
+   "p2-org4-w1-size",
+   "evidence"
+  ],
+  [
+   "H-083",
+   "p2-org4-w2-size",
+   "evidence"
+  ],
+  [
+   "H-083",
+   "p2-org4-w3-size",
    "evidence"
   ],
   [
@@ -2778,6 +2798,18 @@
    "supported",
    "ORG-2 floor diag: |cos| 0.60, positive 0.62, per-net rho 0.00-0.99; ARROW state PC1 explains 0.42-0.98 of variance.",
    "2026-12-15T23:38:23"
+  ],
+  [
+   "H-082",
+   "alive",
+   "ORG-4 pre-registered prediction failed: SUPPORTED 1/3 (w3), PARTIAL 2/3 by the one-net floor only (sign luck, H-084). Data-independence 3/3. Needs multi-net floor + top-PC-projected test.",
+   "2026-12-15T23:48:04"
+  ],
+  [
+   "H-083",
+   "supported",
+   "ORG-4: SUPPORTED in 2/3 new worlds (w1 0.48, w3 0.51 vs floor 0.17/0.05), PARTIAL in w2 (0.24, own code weak). Data-independence 3/3. One-net size floor (cos~0); multi-net size floor pending.",
+   "2026-12-15T23:48:04"
   ]
  ]
 }

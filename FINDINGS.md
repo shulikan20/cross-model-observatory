@@ -7240,3 +7240,30 @@ The scorer is unchanged since the RQ1 confirmation.
 - **General lesson (H-084):** a single random-init seed is not a floor for map-based transfer when the target subspace is low-dimensional. Use many seeds, report the distribution, and prefer edits in high-dimensional positions or with the recipient's top PCs projected out.
   - Phase-1 `rand:<base>` floors also used one seed (RANDOM_SEED 1234), but for similarity metrics, not map transfer. Re-checking the ones that carry claims is on the list.
 - ORG-4 worlds 1 and 2 show the same pattern: floor cos +0.85 and +0.52. Their pre-registered verdicts stand as scored. The Mac's floor-diagnostic job will add 20-net floors for them.
+
+## 2026-12-15 23:48 — Result: ORG-4 (H-082 and H-083 across three new worlds), scored against the 23:08 pre-registration
+**Runs:** `runs/p2-org4-w{1,2,3}` and `runs/p2-org4-w{1,2,3}-size` (Mac worker; deterministic training). All three worlds are readable: both halves have ≥ 5 competent seeds (7/7, 7/8, 9/10) and α* exists.
+
+| world | position: same / disjoint / floor (cos floor) | H-082 | size: same / disjoint / floor | H-083 | M3-a′ |
+|---|---|---|---|---|---|
+| 1 | 0.94 / 0.91 / 0.86 (+0.85) | PARTIAL | 0.42 / 0.48 / 0.17 | SUPPORTED | pass |
+| 2 | 0.83 / 0.76 / 0.65 (+0.52) | PARTIAL | 0.26 / 0.24 / 0.05 | PARTIAL | fail (A 2/5) |
+| 3 | 0.81 / 0.82 / 0.04 (−0.39) | SUPPORTED | 0.40 / 0.51 / 0.05 | SUPPORTED | pass |
+
+**Pre-registered claims:**
+- **H-082 (position):** SUPPORTED in 1/3, killed in 0/3 → **prediction failed** (it needed ≥ 2/3). Not refuted as general either, so it remains partial.
+  - Both PARTIAL verdicts come from the floor criterion alone, and the floor is a single random net. Its sign is arbitrary (see the floor-diagnostic result above).
+  - So the failure is diagnosed as **insufficient measurement specificity** (a one-net floor in a nearly one-dimensional target), not as evidence against transfer. That diagnosis is exploratory; the pre-registered verdict stands.
+- **H-083 (size, per-order code):** SUPPORTED in 2/3 (worlds 1 and 3), PARTIAL in world 2 → **support**, by the pre-registered rule (expected 25%).
+  - In world 2, ρ_same is only 0.26 and condition A fails the M3-a′ sanity check (2/5), so its size code is weak in its own model.
+  - Size floors are low in all worlds, with cos ≈ 0 (−0.14..+0.00). This looks like a genuine null rather than sign luck, but it is still a one-net floor; a multi-net size floor is not yet measured.
+- **Data independence (ρ_d ≥ 0.8·ρ_s):**
+  - Position: 3/3 (0.97, 0.92, 1.01).
+  - Size: 3/3 (1.14, 0.92, 1.28).
+  - → **Holds for both criteria in every world.** Codes learned from disjoint halves of a world transfer as well as codes learned from the same half.
+
+**Interpretation (Result + Hypothesis):**
+- **Result:** in 2-layer organisms, how well a rule code transfers between independently trained models does not depend on shared training data, in any of 4 worlds (ORG-2/3 plus 3 new).
+- **Result:** the size code transfers above a one-net floor in 3 of 4 worlds (ORG-3 0.44 partial, w1 0.48, w3 0.51; w2 0.24 partial). The effect is moderate: ρ ≈ 0.4–0.5, i.e. about half of the recipient's own code.
+- **Hypothesis:** the transferable part is the *axis* the world's structure imposes (position: one dominant axis at ARROW; size: a weaker, order-dependent axis). The specifics of what each model saw are not part of it. The next test should separate "shared axis" from "low-dimensional target", using multi-net floors and edits with the recipient's top PCs projected out.
+- Mode: investigative. "Supported across worlds" ≠ confirmed on held-out models or replicated.
