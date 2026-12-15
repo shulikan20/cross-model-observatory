@@ -1,0 +1,6 @@
+
+=== 2026-12-15T23:36:07+00:00 mac start: python3 scripts/check_readout.py gemma2b && python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_screen_gemma.yaml && python3 experiments/p2_rq1_score.py p2-rq1-screen-gemma
+Traceback (most recent call last):
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/scripts/check_readout.py", line 7, in <module>
+    from experiments.p2_rule_locus import last_logprobs
+ModuleNotFoundError: No module named 'experiments'
