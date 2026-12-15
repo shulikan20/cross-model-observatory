@@ -1,0 +1,338 @@
+{
+ "falcon1b": {
+  "model": "falcon1b",
+  "elig": {
+   "maxmin": {
+    "eligible": true,
+    "used": "20/20",
+    "order_used": {
+     "True": "10/10",
+     "False": "10/10"
+    }
+   },
+   "firstsec": {
+    "eligible": false,
+    "used": "14/20",
+    "order_used": {
+     "True": "14/20",
+     "False": "0/0"
+    }
+   },
+   "nm_more": {
+    "eligible": false,
+    "used": "0/20",
+    "order_used": {
+     "True": "0/14",
+     "False": "0/6"
+    }
+   },
+   "nm_first": {
+    "eligible": true,
+    "used": "20/20",
+    "order_used": {
+     "True": "20/20",
+     "False": "0/0"
+    }
+   },
+   "nm_ftie": {
+    "eligible": true,
+    "used": "20/20",
+    "order_used": {
+     "True": "20/20",
+     "False": "0/0"
+    }
+   },
+   "an_big": {
+    "eligible": false,
+    "used": "4/20",
+    "order_used": {
+     "True": "4/12",
+     "False": "0/8"
+    }
+   },
+   "mm2": {
+    "eligible": false,
+    "used": "12/20",
+    "order_used": {
+     "True": "7/9",
+     "False": "5/11"
+    }
+   },
+   "fs2": {
+    "eligible": false,
+    "used": "5/20",
+    "order_used": {
+     "True": "5/20",
+     "False": "0/0"
+    }
+   },
+   "ex_mm": {
+    "eligible": false,
+    "used": "8/20",
+    "order_used": {
+     "True": "4/12",
+     "False": "4/8"
+    }
+   },
+   "ex_fs": {
+    "eligible": false,
+    "used": "15/20",
+    "order_used": {
+     "True": "15/20",
+     "False": "0/0"
+    }
+   }
+  },
+  "src_elig": {
+   "ex_mm": false,
+   "ex_fs": false
+  },
+  "cells": {},
+  "neutral": {},
+  "verdict": {
+   "size": {
+    "verdict": "UNREADABLE (no reach target)",
+    "reach_targets": [],
+    "s2_eligible": false,
+    "r_s2": {},
+    "r_s3": {},
+    "x1_s1_s3": {}
+   },
+   "pos": {
+    "verdict": "UNREADABLE (no reach target)",
+    "reach_targets": [],
+    "s2_eligible": false,
+    "r_s2": {},
+    "r_s3": {},
+    "x1_s1_s3": {}
+   },
+   "H-078": {
+    "verdict": "unreadable (nm_more ineligible or mm2 missing)"
+   }
+  }
+ },
+ "falcon3b": {
+  "model": "falcon3b",
+  "elig": {
+   "maxmin": {
+    "eligible": true,
+    "used": "20/20",
+    "order_used": {
+     "True": "10/10",
+     "False": "10/10"
+    }
+   },
+   "firstsec": {
+    "eligible": true,
+    "used": "20/20",
+    "order_used": {
+     "True": "20/20",
+     "False": "0/0"
+    }
+   },
+   "nm_more": {
+    "eligible": true,
+    "used": "19/20",
+    "order_used": {
+     "True": "13/14",
+     "False": "6/6"
+    }
+   },
+   "nm_first": {
+    "eligible": true,
+    "used": "20/20",
+    "order_used": {
+     "True": "20/20",
+     "False": "0/0"
+    }
+   },
+   "nm_ftie": {
+    "eligible": true,
+    "used": "20/20",
+    "order_used": {
+     "True": "20/20",
+     "False": "0/0"
+    }
+   },
+   "an_big": {
+    "eligible": false,
+    "used": "9/20",
+    "order_used": {
+     "True": "1/12",
+     "False": "8/8"
+    }
+   },
+   "mm2": {
+    "eligible": true,
+    "used": "20/20",
+    "order_used": {
+     "True": "9/9",
+     "False": "11/11"
+    }
+   },
+   "fs2": {
+    "eligible": true,
+    "used": "20/20",
+    "order_used": {
+     "True": "20/20",
+     "False": "0/0"
+    }
+   },
+   "ex_mm": {
+    "eligible": false,
+    "used": "11/20",
+    "order_used": {
+     "True": "7/12",
+     "False": "4/8"
+    }
+   },
+   "ex_fs": {
+    "eligible": true,
+    "used": "16/20",
+    "order_used": {
+     "True": "16/20",
+     "False": "0/0"
+    }
+   }
+  },
+  "src_elig": {
+   "ex_mm": false,
+   "ex_fs": true
+  },
+  "cells": {},
+  "neutral": {},
+  "verdict": {
+   "size": {
+    "verdict": "UNREADABLE (no reach target)",
+    "reach_targets": [],
+    "s2_eligible": false,
+    "r_s2": {},
+    "r_s3": {},
+    "x1_s1_s3": {}
+   },
+   "pos": {
+    "verdict": "UNREADABLE (no reach target)",
+    "reach_targets": [],
+    "s2_eligible": true,
+    "r_s2": {},
+    "r_s3": {},
+    "x1_s1_s3": {}
+   },
+   "H-078": {
+    "verdict": "unreadable (nm_more ineligible or mm2 missing)"
+   }
+  }
+ },
+ "stablelm1.6b": {
+  "model": "stablelm1.6b",
+  "elig": {
+   "maxmin": {
+    "eligible": true,
+    "used": "16/20",
+    "order_used": {
+     "True": "7/10",
+     "False": "9/10"
+    }
+   },
+   "firstsec": {
+    "eligible": false,
+    "used": "3/20",
+    "order_used": {
+     "True": "3/20",
+     "False": "0/0"
+    }
+   },
+   "nm_more": {
+    "eligible": false,
+    "used": "0/20",
+    "order_used": {
+     "True": "0/14",
+     "False": "0/6"
+    }
+   },
+   "nm_first": {
+    "eligible": false,
+    "used": "0/20",
+    "order_used": {
+     "True": "0/20",
+     "False": "0/0"
+    }
+   },
+   "nm_ftie": {
+    "eligible": false,
+    "used": "0/20",
+    "order_used": {
+     "True": "0/20",
+     "False": "0/0"
+    }
+   },
+   "an_big": {
+    "eligible": false,
+    "used": "2/20",
+    "order_used": {
+     "True": "1/12",
+     "False": "1/8"
+    }
+   },
+   "mm2": {
+    "eligible": false,
+    "used": "5/20",
+    "order_used": {
+     "True": "5/9",
+     "False": "0/11"
+    }
+   },
+   "fs2": {
+    "eligible": false,
+    "used": "1/20",
+    "order_used": {
+     "True": "1/20",
+     "False": "0/0"
+    }
+   },
+   "ex_mm": {
+    "eligible": false,
+    "used": "4/20",
+    "order_used": {
+     "True": "2/12",
+     "False": "2/8"
+    }
+   },
+   "ex_fs": {
+    "eligible": true,
+    "used": "19/20",
+    "order_used": {
+     "True": "19/20",
+     "False": "0/0"
+    }
+   }
+  },
+  "src_elig": {
+   "ex_mm": false,
+   "ex_fs": true
+  },
+  "cells": {},
+  "neutral": {},
+  "verdict": {
+   "size": {
+    "verdict": "UNREADABLE (no reach target)",
+    "reach_targets": [],
+    "s2_eligible": false,
+    "r_s2": {},
+    "r_s3": {},
+    "x1_s1_s3": {}
+   },
+   "pos": {
+    "verdict": "UNREADABLE (no reach target)",
+    "reach_targets": [],
+    "s2_eligible": true,
+    "r_s2": {},
+    "r_s3": {},
+    "x1_s1_s3": {}
+   },
+   "H-078": {
+    "verdict": "unreadable (nm_more ineligible or mm2 missing)"
+   }
+  }
+ }
+}
