@@ -1,0 +1,44 @@
+name: p2-rf2
+date: 2026-12-15
+mode: investigative
+seed: 0
+contrast_items: true
+footprint_items: true
+fact_items: true
+order_items: true
+sources:
+- maxmin
+- firstsec
+- opswap
+- nm_more
+- nm_first
+- nm_ftie
+- an_big
+- an_first
+- mm2
+- fs2
+targets:
+- maxmin
+- firstsec
+- nm_more
+- nm_first
+- nm_ftie
+- an_big
+- an_first
+- mm2
+- fs2
+max_pairs_per_rule: 24
+max_train_pairs_per_rule: 30
+fracs:
+- 0.75
+alphas:
+- 0.5
+- 1
+- 2
+min_gap: 1.0
+eval_split: val
+models:
+- qwen1.5b
+- qwen3b
+- smollm1.7b
+- olmo1b

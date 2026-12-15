@@ -5998,3 +5998,34 @@ The condition is picked per receiver as the one with the highest self info. 24 c
 **Stopping rule (fixed now):** if not positive, the single-state, discrete-attribute latent-channel line (COM-1, COM-2, COM-2b) stops. The next communication experiment is then a graded-information or multi-step reasoning task, designed fresh. It is not another position or depth variant of this one. If positive, the only follow-up is the cross-family sender in that one condition. Lean 25% positive.
 
 **Ordering:** COM-2b runs after RF-2 on the same CPU.
+
+## 2026-12-15 01:56 UTC — Result: COM-2, the Ramesh & Li-style latent channel carries no attribute information here (exploratory; 3/3 receivers)
+**Run:** `runs/p2-com2/` (`score.txt`). Scored against "Expectations: COM-2" (2026-12-14 23:28).
+
+**Text channels work.** text1 info 0.98 / 1.01 / 1.02 (Qwen-1.5B / SmolLM-1.7B / OLMo-1B); none ≈ 0.
+
+**Every latent condition is near zero:**
+
+| receiver | best self (condition) | best cross | max noise |
+|---|---|---|---|
+| Qwen-1.5B | 0.11 (last, replace, 0.75) | 0.08 | ≤ 0 |
+| SmolLM-1.7B | 0.12 (last, replace, 0.75) | 0.12 | ≤ 0 |
+| OLMo-1B | ≤ 0 everywhere | ≤ 0 | ≤ 0 |
+
+**Expectations:**
+- E1 (self at ctxend ≥ 0.5): 0/3.
+- E2 (at *last*, mean beats replace): 0/3. Replace is the slightly better mode, the opposite of the prediction.
+- E3 (any condition at *last* ≥ 0.25): 0/3.
+- E4 not applicable.
+- E5 (noise ≤ 0.1) met.
+
+**Decision rule, pre-registered:** every latent condition ≤ 0.12 against text1 ≥ 0.98. For these 3 models and this task, a single sentence-final state written at the receiver's final or context-final position, at equal depth, carries essentially no attribute information.
+
+**Small specificity signal (observation):** in the 0.75 | last | replace cell, wrong-attribute states make the receiver name the *wrong* attributes on 23% (Qwen) and 26% (SmolLM) of items, against 12.5% chance. Something attribute-specific crosses at that one cell, too weakly to be useful.
+
+**Diagnosis:**
+- Not a measurement failure: text works, and the readout is the receiver's own answer.
+- The intervention reaches the state (it shifts answers slightly).
+- What is missing is the receiver *reading* attribute content from one foreign or self state at these positions.
+- **Scope (D-042):** these methods, this task, these models. It is not a general negative about latent communication.
+- COM-2b (cross-depth, run once) is the last variant before the stopping rule applies.
