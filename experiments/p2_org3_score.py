@@ -3,7 +3,7 @@ M3-a': per-order size code - random >= 0.4 at alpha 1 in >= 4/5 analysed models 
 H-083 (size) and position replication: alpha* = smallest alpha with mean own switch (minus Y's sham) >= 0.5 over Y;
 rho = (mapped - sham_Y) / (own - sham_Y), pairs with own - sham <= 0.05 dropped; averaged within kind.
 supported: rho_d >= 0.8 rho_s and rho_d >= rho_f + 0.3; killed: rho_d < 0.5 rho_s; else partial; unreadable if no alpha*.
-For the position code no per-model sham is stored in ORG-3; sham is taken from ORG-2 (same models, same edit site).
+For the position code no per-model sham is stored in ORG-3; sham is taken from the source ORG-2-style run (same models, same edit site).
 """
 import json
 import os
@@ -19,7 +19,9 @@ def main(name="p2-org3"):
     run = os.path.join(ROOT, "runs", name)
     r = json.load(open(os.path.join(run, "results.json")))
     M, an = r["models"], r["analysed"]
-    org2 = json.load(open(os.path.join(ROOT, "runs", "p2-org2", "results.json")))["models"]
+    import yaml
+    src = yaml.safe_load(open(os.path.join(run, "config.yaml"))).get("models_from", "p2-org2")
+    org2 = json.load(open(os.path.join(ROOT, "runs", src, "results.json")))["models"]
     lines, out = [], {}
     m3 = {}
     for c in "AB":

@@ -7183,3 +7183,21 @@ The scorer is unchanged since the RQ1 confirmation.
 - Mapped codes have low cosine with the target's own code, so the linear map does not recover the target's size coordinates.
 - Possible causes, untested: the map's fit data (position-rule inputs) carry operand identity but not the comparison; or the coordinates really differ by seed.
 - **Next test, if pursued:** maps fit on neutral-rule inputs, or nonlinear maps, pre-registered.
+
+## 2026-12-15 23:08 UTC — Pre-registration: ORG-4 (H-082 and H-083 in three new worlds) — investigative
+**Design:** world seeds 1, 2, 3, each with new hidden magnitudes, a new evaluation split and new disjoint halves.
+- Per world: 10 seeds per half, trained in parallel (`scripts/train_organisms.py`; identical to serial training).
+- Then the ORG-2 analysis (`p2_org2.py`, scored by `p2_org1_score.py <run> p2-3-4`) and the ORG-3 per-order size analysis (`p2_org3.py`, scored by `p2_org3_score.py`).
+- Code, settings, gates and rules are unchanged from ORG-2 and ORG-3. Configs: `configs/p2_org4_w{1,2,3}.yaml` and `configs/p2_org4_w{1,2,3}_size.yaml`.
+
+**Per-world verdicts:** the rules exactly as in ORG-2 (position code) and ORG-3 (per-order size code, M3-a′).
+
+**Generalisation claims** (worlds where the verdict is readable, i.e. both halves have 5 competent seeds and α* exists):
+
+| claim | prediction | outcome |
+|---|---|---|
+| **H-082** (position transfer, shared data unnecessary) | SUPPORTED in ≥ 2 of the 3 new worlds | holds across worlds; KILLED in ≥ 2 → refuted as general |
+| **H-083** (size transfer) | per-world verdicts reported | SUPPORTED in ≥ 2 → support; KILLED in ≥ 2 → refuted; otherwise remains partial |
+| **Data-independence** (both criteria) | ρ_disjoint ≥ 0.8 · ρ_same in ≥ 2/3 readable worlds, separately for each criterion | this is the "shared data are not needed" part, separate from transfer strength |
+
+**Expectations:** H-082 supported in ≥ 2/3: 70%. H-083 supported in ≥ 2/3: 25%. Data-independence for size: 60%.

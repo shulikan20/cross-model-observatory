@@ -3,6 +3,21 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-org4-w1
+    where: mac   # ORG-4 world seed 1 (FINDINGS 2026-12-15 "Pre-registration: ORG-4"); CPU only, no downloads
+    deps: []
+    done: runs/p2-org4-w1-size/score.txt
+    cmd: python3 scripts/train_organisms.py configs/p2_org4_w1.yaml --procs 8 && python3 -u -m experiments.p2_org2 --config configs/p2_org4_w1.yaml && python3 experiments/p2_org1_score.py p2-org4-w1 p2-3-4 && python3 -u -m experiments.p2_org3 --config configs/p2_org4_w1_size.yaml && python3 experiments/p2_org3_score.py p2-org4-w1-size
+  - id: p2-org4-w2
+    where: mac   # ORG-4 world seed 2 (FINDINGS 2026-12-15 "Pre-registration: ORG-4"); CPU only, no downloads
+    deps: []
+    done: runs/p2-org4-w2-size/score.txt
+    cmd: python3 scripts/train_organisms.py configs/p2_org4_w2.yaml --procs 8 && python3 -u -m experiments.p2_org2 --config configs/p2_org4_w2.yaml && python3 experiments/p2_org1_score.py p2-org4-w2 p2-3-4 && python3 -u -m experiments.p2_org3 --config configs/p2_org4_w2_size.yaml && python3 experiments/p2_org3_score.py p2-org4-w2-size
+  - id: p2-org4-w3
+    where: mac   # ORG-4 world seed 3 (FINDINGS 2026-12-15 "Pre-registration: ORG-4"); CPU only, no downloads
+    deps: []
+    done: runs/p2-org4-w3-size/score.txt
+    cmd: python3 scripts/train_organisms.py configs/p2_org4_w3.yaml --procs 8 && python3 -u -m experiments.p2_org2 --config configs/p2_org4_w3.yaml && python3 experiments/p2_org1_score.py p2-org4-w3 p2-3-4 && python3 -u -m experiments.p2_org3 --config configs/p2_org4_w3_size.yaml && python3 experiments/p2_org3_score.py p2-org4-w3-size
   - id: p2-rq1-falcon-test
     where: mac   # RQ1 held-out family Falcon3-3B, lab test split, one look (FINDINGS pre-registration "RQ1 in a held-out family")
     deps: []
