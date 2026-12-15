@@ -123,12 +123,13 @@ It is not run yet.
   They gave zeros (3/3), and the first/second code moved tied candidates.
 - **Animals by size (P3):** no numbers anywhere, so a number-token procedure predicts nothing. Transfer was 0.58–0.72.
 - **The order split of the first/second code on size rules (P5):** a position code predicts opposite signs by order. It held in 4/4 models on two-digit numbers.
-- **Next, for the asymmetry:** add the size code to a first/second rule in a context that also poses a size comparison. If the code then acts, the "needs an active comparison" reading gains support. If it does not, the size code is simply inert outside size rules.
+- **The asymmetry, answered by CC-1 (1b):** under a neutral rule the size code pushes toward the larger candidate in 3/3 models (confirmed on held-out items, H-074 C3). So it is not inert outside size rules; inside a first/second rule it is overridden (a hierarchy).
+- **Shared stage vs separate routes (SS-1, 1c):** the most direct test so far. Result: no shared rank-1–3 late stage. The size code isn't mediated late at all; the position code partly is.
 
 **What would falsify each interpretation?**
 - **Size criterion:** the size code moves tied candidates (|E| ≥ 0.3 in ≥ 2 models), or animal ↔ number transfer collapses (< 0.2) on held-out items. These are H-071's kill criteria.
 - **Position criterion:** the first/second code moves both orders the same way on size rules, or fails on tied candidates.
-- **A shared selection stage** (not claimed): would be supported if ablating one component removes both codes' effects, and contradicted if the two codes need disjoint components. That test is not designed yet.
+- **A shared selection stage** (not claimed): would be supported if ablating one component removes both codes' effects, and contradicted if the two codes need disjoint components. SS-1 tested the low-rank late final-position version: not found (H-075 refuted at that scope). Still open: a stage at higher rank, at other positions, or in attention outputs.
 - **H-033 as genuine correspondence:** fails if it does not beat the layout-matched null, or if box-only images align as well as object images.
 
 **Redundant or low-value:**
@@ -142,6 +143,7 @@ It is not run yet.
 - Procedure-variant max/min rules below 3B.
 - Uncalibrated vision–language similarity claims.
 - Further H-069-style direction-splitting without a competence-matched target.
+- More rank-1–3 late-direction mediation variants for the size code (SS-1 found ≤ 13% removed in 3/3 models). A next test should change *what* is ablated (positions, attention), not the rank by small steps.
 
 ## New on 14 December
 
