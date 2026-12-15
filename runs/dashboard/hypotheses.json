@@ -945,7 +945,7 @@
   "prediction": "On test split: ex_fs dose/S1 >= 0.5 while ex_fs x1 <= 0.5*S1 x1 on >= 2/3 position reach targets in >= 2/3 readable dev models.",
   "kill": "Killed if ex_fs x1 >= 0.7*S1 x1 on >= 2/3 reach targets in >= 2/3 readable models.",
   "family": "",
-  "updated": "2026-12-15T18:35:34"
+  "updated": "2026-12-15T19:32:15"
  },
  {
   "id": "H-080",
