@@ -7043,3 +7043,35 @@ The scorer is unchanged since the RQ1 confirmation.
 **Expectations:**
 - H-081 NOT_K: 70%.
 - H-078: R < 0.25 at 40%; R ≥ 0.5 at 35%. The retrofit pattern (no push on names with coins) points toward support, but that was under a position rule, not a size rule.
+
+## 2026-12-15 21:47 UTC — Result (ORG-2): position code transfers between organisms trained on disjoint data as well as between same-data organisms; size code unreadable (order-dependent)
+`experiments/p2_org2.py` (container) → `runs/p2-org2/{results.json,score.txt}`.
+- Seeds 0–4 reuse the ORG-1 weights. A retrain of A0 was bit-identical (max |Δ| = 0).
+- Seeds 5–9 were trained in parallel with the script's exact seeds and settings.
+
+**Competence:** A 6/10 and B 8/10, so both conditions count. Analysed: A0, A1, A2, A5, A6 and B1, B2, B4, B5, B6.
+
+**Results against the pre-registered rules:**
+
+| | outcome | numbers |
+|---|---|---|
+| **H-080, size (primary criterion)** | **UNREADABLE** | the model's own size code at p2–4 never reaches a 0.5 mean switch rate at any α |
+| H-080, position (secondary, same rule) | **SUPPORTED** | α* = 1; ρ_same 0.84 (n 40), ρ_disjoint 0.84 (n 50), ρ_floor 0.03 (n 10). Code cosines after mapping: 0.74 / 0.74 / −0.64. Map R² ≈ 0.97 everywhere, including the floor |
+| M3-a | fails for size | code − random ≥ 0.4 in 2/5 (A) and 0/5 (B) for size; 4/5 and 5/5 for position |
+| M3-b | fails | magnitude R² from the embeddings 0.22–0.67 in analysed models; random −0.41 / 0.07 |
+
+- **Result (investigative):** in organisms that learned first/second from disjoint halves of the data, the position code of one model, mapped by a linear map fit only on max/min inputs, flips the other model's decisions as often as a same-data model's code does (ρ 0.84 vs 0.84). A random-init source does not (0.03). Map R² is high for the floor too, so the transfer is not explained by map fit.
+- **Reading:** a shared world and shared task suffice for a transferable position code. Shared data are not needed.
+- **Limits:** position is the trivial criterion (it needs no knowledge of the world's magnitudes), and this is one world seed.
+
+**Why size is unreadable (exploratory diagnosis, saved models A1, B1, B5):**
+- At the operand positions, the MAX − MIN state difference changes with operand order: cosine between the larger-first and larger-second means is +0.11 to +0.68.
+- The position difference is order-invariant (+0.95 to +1.00).
+- At p4 the size difference is order-invariant but carries almost no decision (full swap ≈ 0).
+- So the mean "size code" is a partly cancelled average of an order-dependent "this operand is selected" tag (rule × comparison). Adding it cannot move the decision.
+- **Diagnosis:** the intervention did not reach the representation. A mean-difference direction cannot express an order-dependent variable.
+- This is the organism version of the LLM order-averaging artefact (FINDINGS 16:45). Here the ground truth shows why it happens.
+
+**Consequences:**
+- For criteria whose variable depends on operand order (size), codes must be defined per order (or as the selected-operand tag) before transfer can be tested.
+- **ORG-3** (if pursued): per-order size codes at p2–3, with maps fit on position-rule inputs only. Pre-registered separately.
