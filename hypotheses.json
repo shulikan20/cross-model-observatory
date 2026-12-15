@@ -934,7 +934,19 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T16:45:10",
-   "updated": "2026-12-15T16:45:10"
+   "updated": "2026-12-15T18:35:40"
+  },
+  {
+   "id": "H-079",
+   "statement": "Dose equivalence between rule-code sources does not imply a shared variable: example-only and concept codes move outputs as doses but do not flip decisions under interchange, while the stated code does.",
+   "mode": "investigative",
+   "prediction": "On test split: ex_fs dose/S1 >= 0.5 while ex_fs x1 <= 0.5*S1 x1 on >= 2/3 position reach targets in >= 2/3 readable dev models.",
+   "kill_criterion": "Killed if ex_fs x1 >= 0.7*S1 x1 on >= 2/3 reach targets in >= 2/3 readable models.",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T18:35:34",
+   "updated": "2026-12-15T18:35:34"
   }
  ],
  "hypothesis_runs": [
@@ -1406,6 +1418,11 @@
   [
    "H-077",
    "p2-ss2-test",
+   "evidence"
+  ],
+  [
+   "H-078",
+   "p2-rq1",
    "evidence"
   ]
  ],
@@ -2507,6 +2524,18 @@
    "proposed",
    "created",
    "2026-12-15T16:45:10"
+  ],
+  [
+   "H-079",
+   "proposed",
+   "created",
+   "2026-12-15T18:35:34"
+  ],
+  [
+   "H-078",
+   "proposed",
+   "RQ1 dev: unreadable, nm_more fails competence in all 3 dev models",
+   "2026-12-15T18:35:40"
   ]
  ]
 }

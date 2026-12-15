@@ -58,7 +58,9 @@ def score_model(d):
             ok = ok and min(oc.values()) >= 3
         out["elig"][T] = dict(eligible=bool(ok), used=f"{len(U)}/{len(R)}", order_used={str(k): f"{oc[k]}/{oa[k]}" for k in oc})
         if T in ("ex_mm", "ex_fs"):
-            out["src_elig"][T] = bool(all(oa[o] and oc[o] / oa[o] >= 0.8 for o in (True, False)))
+            # FIX 2026-12-15 (post-look, flagged in FINDINGS): for position rules clean_first is constant, so one
+            # "order" is empty (0/0) and the frozen all() failed trivially. Empty orders are now skipped.
+            out["src_elig"][T] = bool(all(oc[o] / oa[o] >= 0.8 for o in (True, False) if oa[o]))
     for T, R in by.items():
         if not out["elig"].get(T, {}).get("eligible") or T in ("maxmin", "firstsec", "ex_mm", "ex_fs"):
             continue

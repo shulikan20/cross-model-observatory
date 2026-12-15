@@ -85,7 +85,7 @@
   },
   "src_elig": {
    "ex_mm": false,
-   "ex_fs": false
+   "ex_fs": true
   },
   "cells": {
    "nm_first|maxmin|dose": {
@@ -812,13 +812,13 @@
     }
    },
    "pos": {
-    "verdict": "UNDECIDED (S2 ineligible)",
+    "verdict": "C",
     "reach_targets": [
      "fs2",
      "nm_first",
      "nm_ftie"
     ],
-    "s2_eligible": false,
+    "s2_eligible": true,
     "r_s2": {
      "fs2": 0.9618524422961938,
      "nm_first": 0.585006300991564,
@@ -935,7 +935,7 @@
   },
   "src_elig": {
    "ex_mm": false,
-   "ex_fs": false
+   "ex_fs": true
   },
   "cells": {
    "nm_first|maxmin|dose": {
@@ -1662,13 +1662,13 @@
     }
    },
    "pos": {
-    "verdict": "UNDECIDED (S2 ineligible)",
+    "verdict": "C",
     "reach_targets": [
      "fs2",
      "nm_first",
      "nm_ftie"
     ],
-    "s2_eligible": false,
+    "s2_eligible": true,
     "r_s2": {
      "fs2": 1.2492536953817683,
      "nm_first": 0.9560687612191617,
@@ -1785,7 +1785,7 @@
   },
   "src_elig": {
    "ex_mm": false,
-   "ex_fs": false
+   "ex_fs": true
   },
   "cells": {
    "nm_first|maxmin|dose": {
@@ -2514,7 +2514,7 @@
    "pos": {
     "verdict": "UNREADABLE (no reach target)",
     "reach_targets": [],
-    "s2_eligible": false,
+    "s2_eligible": true,
     "r_s2": {},
     "r_s3": {},
     "x1_s1_s3": {}

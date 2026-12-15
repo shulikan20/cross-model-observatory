@@ -1,6 +1,6 @@
 == qwen1.5b
   eligibility: maxmin:Y(17/17), firstsec:Y(19/19), nm_more:n(8/20), nm_first:Y(20/20), nm_ftie:Y(20/20), an_big:n(11/20), mm2:Y(18/18), fs2:Y(18/18), ex_mm:n(8/18), ex_fs:Y(16/18)
-  S2 source eligible: {'ex_mm': False, 'ex_fs': False}
+  S2 source eligible: {'ex_mm': False, 'ex_fs': True}
   fs2|cx_pos|dose              n 18 +0.22 [+0.19,+0.25] direct
   fs2|cx_pos|x1                n 18 +0.27 [+0.24,+0.30] 
   fs2|cx_pos|xk                n 18 +0.29 [+0.25,+0.33] 
@@ -96,11 +96,11 @@
   neutral rand0      n 45 -0.15 [-0.62,+0.31] toward larger
   neutral rand1      n 45 +0.02 [-0.15,+0.20] toward larger
   VERDICT size: {"verdict": "UNDECIDED (S2 ineligible)", "reach_targets": ["mm2"], "s2_eligible": false, "r_s2": {"mm2": 0.4599301509616537}, "r_s3": {"mm2": -0.15966717447926537}, "x1_s1_s3": {"mm2": [0.9048870482606927, 0.3627597014196996]}}
-  VERDICT pos: {"verdict": "UNDECIDED (S2 ineligible)", "reach_targets": ["fs2", "nm_first", "nm_ftie"], "s2_eligible": false, "r_s2": {"fs2": 0.9618524422961938, "nm_first": 0.585006300991564, "nm_ftie": 0.5854503148222462}, "r_s3": {"fs2": 0.1956593748561819, "nm_first": 0.26057692743964483, "nm_ftie": 0.2959767690669197}, "x1_s1_s3": {"fs2": [0.9045634688950925, 0.269559067718817], "nm_first": [0.5773171661948867, 0.2099451686279643], "nm_ftie": [0.6068785137036204, 0.19903631549543496]}}
+  VERDICT pos: {"verdict": "C", "reach_targets": ["fs2", "nm_first", "nm_ftie"], "s2_eligible": true, "r_s2": {"fs2": 0.9618524422961938, "nm_first": 0.585006300991564, "nm_ftie": 0.5854503148222462}, "r_s3": {"fs2": 0.1956593748561819, "nm_first": 0.26057692743964483, "nm_ftie": 0.2959767690669197}, "x1_s1_s3": {"fs2": [0.9045634688950925, 0.269559067718817], "nm_first": [0.5773171661948867, 0.2099451686279643], "nm_ftie": [0.6068785137036204, 0.19903631549543496]}}
   VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
 == qwen3b
   eligibility: maxmin:Y(17/17), firstsec:Y(19/19), nm_more:n(12/20), nm_first:Y(20/20), nm_ftie:Y(20/20), an_big:n(15/20), mm2:Y(18/18), fs2:Y(18/18), ex_mm:n(8/18), ex_fs:Y(18/18)
-  S2 source eligible: {'ex_mm': False, 'ex_fs': False}
+  S2 source eligible: {'ex_mm': False, 'ex_fs': True}
   fs2|cx_pos|dose              n 18 +0.45 [+0.43,+0.49] direct
   fs2|cx_pos|x1                n 18 +0.15 [+0.12,+0.17] 
   fs2|cx_pos|xk                n 18 +0.12 [+0.10,+0.14] equiv 
@@ -196,11 +196,11 @@
   neutral rand0      n 45 -0.11 [-0.35,+0.12] toward larger
   neutral rand1      n 45 +0.00 [-0.22,+0.22] toward larger
   VERDICT size: {"verdict": "NOT_K (S2 ineligible)", "reach_targets": ["mm2"], "s2_eligible": false, "r_s2": {"mm2": 0.42947650355163464}, "r_s3": {"mm2": 0.18144075950864996}, "x1_s1_s3": {"mm2": [0.8423290930632787, 0.15776817741125881]}}
-  VERDICT pos: {"verdict": "UNDECIDED (S2 ineligible)", "reach_targets": ["fs2", "nm_first", "nm_ftie"], "s2_eligible": false, "r_s2": {"fs2": 1.2492536953817683, "nm_first": 0.9560687612191617, "nm_ftie": 0.8892363671747971}, "r_s3": {"fs2": 0.45325725642917597, "nm_first": 0.4393946010949484, "nm_ftie": 0.4148561402027078}, "x1_s1_s3": {"fs2": [0.7544018981106275, 0.14924032262810258], "nm_first": [0.521836117756256, 0.21776335708975533], "nm_ftie": [0.6066587063806602, 0.26809002225495904]}}
+  VERDICT pos: {"verdict": "C", "reach_targets": ["fs2", "nm_first", "nm_ftie"], "s2_eligible": true, "r_s2": {"fs2": 1.2492536953817683, "nm_first": 0.9560687612191617, "nm_ftie": 0.8892363671747971}, "r_s3": {"fs2": 0.45325725642917597, "nm_first": 0.4393946010949484, "nm_ftie": 0.4148561402027078}, "x1_s1_s3": {"fs2": [0.7544018981106275, 0.14924032262810258], "nm_first": [0.521836117756256, 0.21776335708975533], "nm_ftie": [0.6066587063806602, 0.26809002225495904]}}
   VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
 == smollm1.7b
   eligibility: maxmin:Y(17/17), firstsec:n(9/19), nm_more:n(0/20), nm_first:Y(20/20), nm_ftie:Y(20/20), an_big:n(5/20), mm2:Y(15/18), fs2:Y(15/18), ex_mm:n(10/18), ex_fs:Y(15/18)
-  S2 source eligible: {'ex_mm': False, 'ex_fs': False}
+  S2 source eligible: {'ex_mm': False, 'ex_fs': True}
   fs2|cx_pos|dose              n 15 +0.15 [+0.12,+0.18] direct
   fs2|cx_pos|x1                n 15 +0.17 [+0.15,+0.19] 
   fs2|cx_pos|xk                n 15 +0.11 [+0.10,+0.13] equiv 
@@ -296,5 +296,5 @@
   neutral rand0      n 45 -0.02 [-0.11,+0.07] toward larger
   neutral rand1      n 45 -0.00 [-0.15,+0.14] toward larger
   VERDICT size: {"verdict": "NOT_K (S2 ineligible)", "reach_targets": ["mm2"], "s2_eligible": false, "r_s2": {"mm2": 0.10069758676503797}, "r_s3": {"mm2": -0.03859014947864069}, "x1_s1_s3": {"mm2": [0.6860874069755742, 0.07685942804187348]}}
-  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
   VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}

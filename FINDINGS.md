@@ -6721,3 +6721,76 @@ I give "size code = concept injection" about 55%.
 **Kill and stopping rules (D-044):**
 - If size = K in dev and confirmation, the criterion vocabulary is retired and line-A mechanism work stops.
 - If every criterion is UNREADABLE, RQ1 is diagnosed as insufficient sensitivity or competence, not as a negative result, and no variant is designed until that is written up.
+
+## 2026-12-15 18:35 UTC — Result (RQ1 dev run, val split, 3 models): size code is not concept injection on the one readable target; position verdict needed a post-look scorer fix
+`experiments/p2_rq1.py`, config `configs/p2_rq1.yaml`, run on the Mac worker (26 min). Output in `runs/p2-rq1/`:
+- `score_frozen.{txt,json}`: the scorer exactly as pre-registered.
+- `score.{txt,json}`: after one flagged fix (below).
+
+**Post-look fix (flagged; everything that depends on it is exploratory):**
+- The S2-source gate required "≥ 80% used in each operand order", with order defined by `clean_first`.
+- For position rules, `clean_first` is constant (always True). The other order was therefore empty (0/0), and the frozen `all()` failed trivially.
+- ex_fs was in fact used on 16/18, 18/18 and 15/18 val pairs.
+- The fix skips empty orders. It changes only the S2 eligibility of ex_fs, and therefore only the position verdicts.
+- The confirmatory test run will use the fixed scorer. The fix is committed before that run.
+
+**Gates:**
+
+| model | reach targets, size | reach targets, position | S2 size (ex_mm) | S2 position (ex_fs) | nm_more |
+|---|---|---|---|---|---|
+| Qwen-1.5B | mm2 only | fs2, nm_first, nm_ftie | fails (8/18) | passes | ineligible (8/20; 0/10 in one order) |
+| Qwen-3B | mm2 only | fs2, nm_first, nm_ftie | fails (8/18) | passes | ineligible (12/20) |
+| SmolLM-1.7B | mm2 only | none | fails (10/18) | passes | ineligible (0/20) |
+
+- an_big fails competence in all three models (5–15/20).
+- SmolLM's firstsec is used on only 9/19 pairs, and its S1 position code moves fs2 by just E = 0.10.
+
+**Size criterion (pre-registered rules, no fix involved):**
+
+| model | S3/S1 on mm2 | x1 S1 / S3 | verdict |
+|---|---|---|---|
+| Qwen-1.5B | −0.16 | 0.90 / 0.36 | UNDECIDED (dose says not K; interchange x1 0.36 ≥ 0.2) |
+| Qwen-3B | +0.18 | 0.84 / 0.16 | NOT_K |
+| SmolLM-1.7B | −0.04 | 0.69 / 0.08 | NOT_K |
+
+**Family-level dev verdict, size: NOT_K (2/3).**
+- **Result (investigative, dev):** a code built from the bare adjective ("the big one") before a neutral rule does not reproduce the stated max/min code's effect on a new max/min task.
+- This goes against my stated prior (55% K).
+- **Caveat:** only one reach target (mm2), so the "≥ 2/3 of reach targets" clause reduces to a single target.
+- **Observation:** the concept code is not empty. It shifts the neutral rule toward the larger operand (+0.29 [0.20, 0.37], +0.26 [0.04, 0.50], +0.10 [−0.07, 0.26]), at roughly 30% of maxmin's shift. Its rank-3 interchange on mm2 flips 0.25–0.43.
+- **Reading:** the concept code shares part of the subspace, but does not carry the criterion as a usable dose.
+
+**Position criterion (exploratory: depends on the fix):**
+
+| model | S2/S1 (fs2, nm_first, nm_ftie) | S3/S1 | verdict |
+|---|---|---|---|
+| Qwen-1.5B | 0.96, 0.59, 0.59 | 0.20, 0.26, 0.30 | C |
+| Qwen-3B | 1.25, 0.96, 0.89 | 0.45, 0.44, 0.41 | C |
+| SmolLM-1.7B | — | — | UNREADABLE (no reach target) |
+
+- Under the frozen scorer the position verdict was UNDECIDED (S2 ineligible) in Qwen-1.5B and Qwen-3B.
+- **Exploratory dev verdict, position: C (2/3)**, because SmolLM is unreadable.
+
+**Dissociation the verdict rules do not use (Observation):**
+- As a *dose*, the example-only code ex_fs is as strong as the stated code: E 0.39–1.25, and its neutral-rule shift exceeds firstsec's (+3.4 / +5.7 / +1.3 vs +2.7 / +3.4 / +0.8).
+- Under *interchange* it barely flips the decision: x1 0.11 / 0.27 / 0.07 on fs2, vs 0.90 / 0.75 / 0.39 for firstsec.
+- **Reading:** the stated code's top direction is the coordinate the model's own computation reads. The example code is a direction that pushes the output when added, but that coordinate is not where the decision is held.
+- **Hypothesis H-079 (new, investigative):** dose equivalence between sources does not imply a shared variable. Interchange separates them. Any "same code from different sources" claim needs both estimands.
+- The same pattern holds for cx_pos: dose 0.15–0.46, x1 0.04–0.27.
+
+**H-078:** unreadable in all models (nm_more fails competence everywhere). That is a competence diagnosis, not a test.
+
+**Controls:**
+- rand0 interchange ≈ 0 everywhere.
+- rand0 dose ≤ 0.13; neutral rand0/rand1 CIs span 0.
+- opswap is not a clean control for position targets: dose +0.11 to +0.26 on fs2, nm_first and nm_ftie in Qwen. Swapping operands is position-relevant by construction. Its interchange stays ≈ 0.
+
+**Diagnosis:**
+- Size is readable only through mm2. S2 is impossible because the models do not induce max/min from examples.
+- H-078 failed competence. Position failed in SmolLM, where the stated rule itself is weak.
+- So the dev evidence is narrow: one target for size, two models for position.
+
+**Next:**
+- Confirmation on the test split (dev models plus Pythia-1.4B and OLMo-1B, plus the independent stimuli) with the fixed scorer, one look.
+- Prediction for confirmation, written now: size NOT_K in ≥ 2/3 dev models and in ≥ 1 held-out family that passes the gates; position C in ≥ 2/3 dev models.
+- D-044's stopping rule (retire the criterion vocabulary if size = K) is **not** triggered by dev.
