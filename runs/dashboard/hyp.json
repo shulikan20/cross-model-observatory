@@ -886,5 +886,17 @@
   "kill": "Neither half in >=2 models, or neutral size shift <= random in >=2.",
   "family": "",
   "updated": "2026-12-15T08:31:21"
+ },
+ {
+  "id": "H-075",
+  "plain": "",
+  "evidence": "",
+  "statement": "The size and position rule codes converge on a shared low-rank (rank 1-3) late final-position selection stage that mediates both.",
+  "mode": "investigative",
+  "status": "refuted",
+  "prediction": "S: late ablation removes >=50% of own-code effect on every competent size and position target, plus pool1 dose moves all; in >=2/3 models with the same depth x basis",
+  "kill": "Neither S in >=2 models -> not supported",
+  "family": "",
+  "updated": "2026-12-15T10:42:37"
  }
 ]

@@ -894,10 +894,10 @@
   "step": "N4 Next phase",
   "title": "CC-1: competence-controlled causal comparison (dose curves, ablation, neutral rule)",
   "why": "Necessity and dose shape for the rule codes; the size/position asymmetry (D-042 priority 2)",
-  "state": "running",
+  "state": "done",
   "machine": "cloud",
-  "pct": 90,
-  "note": "Val: numeric size codes = one direction, different gain (3/3); double dissociation 2/3; size code acts on a neutral rule 3/3. Held-out (H-074): neutral-rule effect confirmed 3/3; dissociation readable only in Qwen-1.5B (gate design). SS-1 (shared late selection stage?) running.",
+  "pct": 100,
+  "note": "Val: numeric size codes = one direction, different gain (3/3); double dissociation 2/3; size code acts on a neutral rule 3/3. Held-out (H-074): neutral-rule effect confirmed 3/3; dissociation readable only in Qwen-1.5B (gate design). SS-1: no shared low-rank late selection stage (neither S nor P, 3/3); size code not mediated late, position partly.",
   "updated": "2026-12-14T22:56:00Z",
   "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  }
