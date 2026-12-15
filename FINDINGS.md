@@ -6338,3 +6338,29 @@ Score: `runs/p2-cc1/score.txt`.
 **Wording supported:** in competent models, rank-3 code subspaces at depth 0.75 are separately necessary for size-criterion and position-criterion rules. The size criterion can be imposed on a neutral selection rule, and the position criterion dominates when both are present.
 
 **Not shown:** a shared downstream selection stage, or where the two criteria meet. Both are hypotheses for an ablation-after-patching test.
+
+## 2026-12-15 07:45 UTC — Pre-registration: H-074 (confirmatory, test split, one look): CC-1's dissociation and neutral-rule effect on held-out items
+- **H-074:** in competent models, at depth 0.75:
+  - the size and position codes are separately necessary (double dissociation under rank-3 ablation); and
+  - the size code shifts a neutral selection rule toward the larger candidate.
+- **Run:** `configs/p2_cc1_test.yaml`.
+  - Same script, scorer, targets and competence screen as CC-1.
+  - Test split; depth 0.75 only (0.5 was null on val); α = 1 only.
+  - 3 random directions for the neutral rule.
+  - Models: Qwen-1.5B, Qwen-3B, SmolLM-1.7B.
+- **Readable targets:** competent, *and* own-code ablation lowers E by ≥ 0.2 more than random rank-3 (the CC-1 T2 rule, now applied inside the scorer).
+
+**Criteria:**
+- **C1, size half:** in ≥ 2/3 models, the maxmin ablation lowers readable size targets (mm2, an_big) by ≥ 0.2 more than random, and readable position targets (fs2, nm_first) by ≤ 0.10 more than random.
+- **C2, position half:** the converse for the firstsec ablation, in ≥ 2/3 models.
+- **C3, neutral rule:** in ≥ 2/3 models, the maxmin and mm2 codes both raise logp(larger) − logp(smaller) at α = 1 by > max(2 × the largest random shift, 0.3 nats).
+- **Confirmed** if C1–C3 all hold.
+- **Kill:**
+  - neither half holds in ≥ 2 models; or
+  - in ≥ 2 models both size codes shift the neutral rule by ≤ the random maximum.
+- **Otherwise partial.**
+
+**Change from CC-1, declared:** the "untouched" bound is 0.10, not 0.05.
+- On val, one cell sat at the 0.05 boundary: SmolLM, firstsec ablation on mm2, 0.99 vs 0.94. That is within item noise, as random rank-3 ablation varies by about ±0.03.
+- The bound was set after seeing val and before any test data.
+- T1 (dose shape) is not part of H-074; α = 1 only.

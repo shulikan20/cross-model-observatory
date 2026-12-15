@@ -5,6 +5,7 @@ import sys
 
 import numpy as np
 
+SPARE = 0.10 if any(a.endswith("-test") for a in sys.argv[1:]) else 0.05  # H-074: 0.10, set before the test run
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SIZE, POS = ["maxmin", "mm2", "an_big"], ["firstsec", "fs2", "nm_first"]
 
@@ -117,7 +118,7 @@ def main():
         for f in nf:
             nal = sorted({float(k.split("|")[2]) for r in N for k in r if k.count("|") == 2 and k.startswith("maxmin|")})
             srcs = sorted({k.split("|")[0] for r in N for k in r if k.count("|") == 2})
-            nres = dict(baseline_p_larger=float(np.mean([r["D"] > 0 for r in N])), n=len(N), src={})
+            nres = dict(baseline_p_larger=float(np.mean([r["D"] > 0 for r in N])), n=len(N), src={}, alphas=nal)
             sgn = np.array([1 if r["first_larger"] else -1 for r in N])
             for s in srcs:
                 dl = np.array([[r[f"{s}|{f}|{a:g}"] - r[f"sham|{f}"] for a in nal] for r in N])
@@ -158,13 +159,15 @@ def tests(out, lines):
     # T3 double dissociation
     dd = {}
     for m in ms:
-        sz = [T for T in ("mm2", "an_big") if comp(m, T)]
-        ps = [T for T in ("fs2", "nm_first") if comp(m, T)]
+        # readable targets only: own-code ablation must reach (T2 >= 0.2), as pre-registered for CC-1
+        sz = [T for T in ("mm2", "an_big") if comp(m, T) and drop(m, T, "own") >= 0.2]
+        ps = [T for T in ("fs2", "nm_first") if comp(m, T) and drop(m, T, "own") >= 0.2]
         if not sz or not ps:
             continue
-        a = all(drop(m, T, "maxmin") >= 0.2 for T in sz) and all(drop(m, T, "maxmin") <= 0.05 for T in ps)
-        b = all(drop(m, T, "firstsec") >= 0.2 for T in ps) and all(drop(m, T, "firstsec") <= 0.05 for T in sz)
+        a = all(drop(m, T, "maxmin") >= 0.2 for T in sz) and all(drop(m, T, "maxmin") <= SPARE for T in ps)
+        b = all(drop(m, T, "firstsec") >= 0.2 for T in ps) and all(drop(m, T, "firstsec") <= SPARE for T in sz)
         dd[m] = dict(size_half=bool(a), pos_half=bool(b))
+    t["T3_spare_bound"] = SPARE
     t["T3"] = dict(per_model=dd, double=sum(v["size_half"] and v["pos_half"] for v in dd.values()),
                    one_way=sum(v["size_half"] != v["pos_half"] for v in dd.values()), n=len(dd))
     # T4 neutral rule: size code moves larger-vs-smaller at alpha 1 beyond 2x rand, positive sign
@@ -173,12 +176,21 @@ def tests(out, lines):
         n = out[m]["neutral"].get("0.75")
         if not n:
             continue
-        i1 = 1  # alphas [0.5, 1, 2, 4] -> index of alpha 1
+        i1 = n["alphas"].index(1.0)
         rm = max(abs(n["src"][k]["size_shift"][i1]) for k in n["src"] if k.startswith("rand"))  # same alpha (clarified before the real run)
         r[m] = dict(maxmin=n["src"]["maxmin"]["size_shift"][i1], mm2=n["src"]["mm2"]["size_shift"][i1], rand_max=rm,
                     acts=bool(n["src"]["maxmin"]["size_shift"][i1] > max(2 * rm, 0.3) and n["src"]["mm2"]["size_shift"][i1] > max(2 * rm, 0.3)),
                     pos_firstsec=n["src"]["firstsec"]["pos_shift"][i1], pos_rand_max=n["rand_max_pos"])
     t["T4"] = dict(per_model=r, acts=sum(v["acts"] for v in r.values()), n=len(r))
+    if SPARE == 0.10:  # H-074 verdict (confirmatory)
+        dd, n4 = t["T3"]["per_model"], t["T4"]["per_model"]
+        c1 = sum(v["size_half"] for v in dd.values()) >= 2
+        c2 = sum(v["pos_half"] for v in dd.values()) >= 2
+        c3 = sum(v["acts"] for v in n4.values()) >= 2
+        kill = (sum(not v["size_half"] and not v["pos_half"] for v in dd.values()) >= 2
+                or sum(v["maxmin"] <= v["rand_max"] and v["mm2"] <= v["rand_max"] for v in n4.values()) >= 2)
+        t["H-074"] = dict(C1=c1, C2=c2, C3=c3, kill=kill,
+                          verdict="killed" if kill else ("confirmed" if c1 and c2 and c3 else "partial"))
     lines.append("== tests")
     for k, v in t.items():
         lines.append(f"  {k}: {json.dumps(v, default=str)}")
