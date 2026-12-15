@@ -846,11 +846,11 @@
    "mode": "investigative",
    "prediction": "RF-2 val pattern holds on held-out test items",
    "kill_criterion": "size code moves tied candidates (|E|>=0.3) in >=2 models, or animal<->number size transfer ratio <0.2 in >=2 models",
-   "status": "confirmed",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T03:20:42",
-   "updated": "2026-12-15T03:20:43"
+   "updated": "2026-12-15T05:47:36"
   }
  ],
  "hypothesis_runs": [
@@ -1282,6 +1282,11 @@
   [
    "H-071",
    "p2-rf2",
+   "evidence"
+  ],
+  [
+   "H-071",
+   "p2-rf2-test",
    "evidence"
   ]
  ],
@@ -2213,7 +2218,7 @@
   [
    "H-027",
    "confirmed_heldout",
-   "GC-1 audit (permutation null-calibration, Gröger et al.): survives on RSA, partial, CKA, mKNN k=5 and non-bijective I2C, Holm 10/10 on test and explore; cross-modal = 0.41-0.57 of same-modality ceiling. Audit, not a new confirmation.",
+   "GC-1 audit (permutation null-calibration, Gr\u00f6ger et al.): survives on RSA, partial, CKA, mKNN k=5 and non-bijective I2C, Holm 10/10 on test and explore; cross-modal = 0.41-0.57 of same-modality ceiling. Audit, not a new confirmation.",
    "2026-12-14T19:26:49"
   ],
   [
@@ -2275,6 +2280,12 @@
    "alive",
    "RF-2 val: P1 mm2 4/4, P3 3/3, P5 mm2 4/4, ties 3/3, P7 0/3 (inert inside position rules)",
    "2026-12-15T03:20:43"
+  ],
+  [
+   "H-071",
+   "confirmed_heldout",
+   "Confirmed on held-out test items (one look), same 4 models; C1-C5 met, no kill. Not independently replicated. Qwen-1.5B opswap control 0.20-0.27 flagged (order-independent push).",
+   "2026-12-15T05:47:36"
   ]
  ]
 }

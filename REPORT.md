@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
+*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b) and 05:47 UTC (H-071 result). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in every planned family.
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
@@ -19,7 +19,17 @@
 ## New on 15 December (read this first; D-042, your "next-round adjustments")
 
 **1. H-070 follow-up (RF-2): the two rule codes select by different criteria over the same candidates.**
-*Observation: pre-registered, val split, 4 models, competence-gated. Not yet confirmed on held-out items. The test-split run (H-071) is pre-registered.*
+*Result: **confirmed on held-out test items** (H-071, one look, same 4 models, all 5 pre-registered criteria met, no kill). This is not an independent replication.*
+
+- **Held-out numbers:**
+  - The size code works on two-digit numbers in 4/4 models (ratio 0.74–1.06).
+  - It works on animals in both directions in the 2 models competent on animals.
+  - It does nothing on tied candidates or inside first/second rules (|E| ≤ 0.06, 3/3).
+  - The first/second code flips the answer on two-digit size rules depending on operand order (3/3).
+- **Control flag:** in Qwen-1.5B, an unrelated rule's code (opswap) gives a uniform push of 0.20–0.27. It is the same in both operand orders, so it carries no size or position information. It is smaller than the effects above.
+- **Next:** CC-1 (pre-registered, running). Are these codes *necessary* (ablation, with a double-dissociation test)? Are they the same direction with different strength (dose curves)? And does the size code act under a neutral rule (the asymmetry below)?
+
+The val-split description below is unchanged:
 
 - **Design.** New rules, each tested only where the model can actually do it (D-042 item 2):
   - names with coin counts ("whichever has more coins"; "the first of a and b"), including **tied** coin counts;
