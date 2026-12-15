@@ -1,0 +1,15 @@
+name: p2-org5
+date: 2026-12-15
+mode: investigative
+seed: 0
+positions: [2, 3, 4]
+top_k: 3
+n_rand: 20
+alphas: [0.5, 1, 2, 4, 8]
+threads: 4
+worlds:
+- {name: org2, models_from: p2-org2}
+- {name: w1, models_from: p2-org4-w1}
+- {name: w2, models_from: p2-org4-w2}
+- {name: w3, models_from: p2-org4-w3}
+_note: 'pre-registered in FINDINGS 2026-12-15 Pre-registration ORG-5; no training, weights from ORG-2/ORG-4 runs (ORG-4 weights only on the Mac)'

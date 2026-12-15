@@ -7267,3 +7267,37 @@ The scorer is unchanged since the RQ1 confirmation.
 - **Result:** the size code transfers above a one-net floor in 3 of 4 worlds (ORG-3 0.44 partial, w1 0.48, w3 0.51; w2 0.24 partial). The effect is moderate: ρ ≈ 0.4–0.5, i.e. about half of the recipient's own code.
 - **Hypothesis:** the transferable part is the *axis* the world's structure imposes (position: one dominant axis at ARROW; size: a weaker, order-dependent axis). The specifics of what each model saw are not part of it. The next test should separate "shared axis" from "low-dimensional target", using multi-net floors and edits with the recipient's top PCs projected out.
 - Mode: investigative. "Supported across worlds" ≠ confirmed on held-out models or replicated.
+
+## 2026-12-15 23:50 — Pre-registration: ORG-5 (specific floors and edits outside the dominant axes) — investigative
+**Question:** is code transfer between independently trained organisms more than "any linear map lands on the recipient's dominant axis"?
+
+**Design:** `experiments/p2_org5.py`, `configs/p2_org5.yaml`. No training.
+- **Models:** the analysed seeds of ORG-2 and ORG-4 worlds 1–3; 4 worlds.
+- **Donors:** trained (same / disjoint half) and **20 random-init nets**.
+- **Code procedure:** as in ORG-3, per criterion:
+  - size: per-order code, map fit on FIRST/SECOND inputs;
+  - position: map fit on MAX/MIN inputs;
+  - edit positions p2–4.
+- **Variants:**
+  - **full:** the code as is.
+  - **proj:** the recipient's top-3 principal directions per position (fit-input states, all rules) are removed from both own and mapped codes.
+- **α grid:** {0.5, 1, 2, 4, 8}. α* per variant = smallest α where the recipient's own code switches ≥ 0.5 above sham on average; none → unreadable.
+- **ρ** as before. Floor = per-net mean ρ over recipients; report floor_mean and floor_p90 over the 20 nets.
+
+**Per world, criterion and variant:**
+- **specific:** ρ_d ≥ floor_mean + 0.3 AND ρ_d ≥ floor_p90.
+- **null:** ρ_d ≤ floor_mean + 0.1.
+- **data-indep:** ρ_d ≥ 0.8·ρ_s.
+
+**Claims, tallied over readable worlds:**
+- **H-082′ (position, beyond the dominant axis):** pos|proj specific in ≥ 3/4 → supported. null in ≥ 3/4 → H-082 killed in its specific form ("position transfer is only the dominant axis"). Otherwise partial. If pos|proj is unreadable in ≥ 3/4 worlds, the position code's causal effect lives in the dominant axes (diagnosis), and H-082 rests on pos|full.
+- **H-083 robustness (size):** size|full specific in ≥ 3/4 → robust support. null in ≥ 3/4 → H-083 killed. size|proj is reported as secondary.
+- **pos|full** with the 20-net floor is reported for all worlds. It is the corrected version of the ORG-4 position test, but post hoc (H-084 came from looking), so it is exploratory.
+
+**Expectations:**
+- pos|proj readable in ≥ 3/4: 50%; specific given readable: 40%.
+- size|full specific in ≥ 3/4: 45%.
+
+**Disclosure:**
+- The ORG-2 position|full floor distribution was already seen (floor diagnostic). All proj results, all size results and all of worlds 1–3 at 20 nets are unseen.
+- A 2-net smoke run on ORG-2 checked the code ran; its output was deleted unread.
