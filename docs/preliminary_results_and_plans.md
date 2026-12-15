@@ -88,7 +88,7 @@ The method follows Todd et al.: a code averaged over contexts is transplanted in
 |---|---|---|---|---|
 | Qwen-1.5B | 0.98 | **0.11** | ≤ 0.08 | ≤ 0 |
 | SmolLM-1.7B | 1.01 | **0.12** | ≤ 0.12 | ≤ 0 |
-| OLMo-1B | *pending (run ~⅓ done)* | | | |
+| OLMo-1B | 1.02 | **≤ 0** | ≤ 0 | ≤ 0 |
 
 (Info scale: 0 = no information, 1 = as good as the full sentence in text.)
 
@@ -96,7 +96,7 @@ The method follows Todd et al.: a code averaged over contexts is transplanted in
 
 **Caveats:**
 - **Task.** Ours is a single discrete attribute read from one state; Ramesh & Li use reasoning tasks with larger models.
-- **Their exact layer pairing.** Not tried: sender layer k → receiver layer j ≠ k.
+- **Their exact layer pairing.** Sender layer k → receiver layer j ≠ k is pre-registered as COM-2b (2026-12-15), to be run once. If it is negative, this line of work stops.
 - Not a refutation of their claim, only a negative result for this task and these models.
 
 ---
