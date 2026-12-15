@@ -1,0 +1,26 @@
+20:27:19 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+20:27:23 [rq1] qwen1.5b: train pairs {'operator/firstsec': 28, 'operator/maxmin': 28, 'operator/ex_fs': 28, 'operator/ex_mm': 28, 'operator/cx_pos': 28, 'operator/cx_size': 28, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29}; eval pairs {'operator/firstsec': 22, 'operator/maxmin': 22, 'operator/ex_fs': 22, 'operator/ex_mm': 22, 'operator/an_big': 21, 'operator/mm2': 21, 'operator/fs2': 21, 'operator/nm_more': 21, 'operator/nm_ftie': 21}
+20:29:24 [mem] footprint 5.1 GB (settled None, RAM 19 GB)
+20:30:17 [rq1] qwen1.5b dose+interchange done (178s)
+20:30:46 [rq1] qwen1.5b done (208s); neutral items {'T_neutral': 21}
+20:30:56 [rq1] qwen3b: train pairs {'operator/firstsec': 28, 'operator/maxmin': 28, 'operator/ex_fs': 28, 'operator/ex_mm': 28, 'operator/cx_pos': 28, 'operator/cx_size': 28, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29}; eval pairs {'operator/firstsec': 22, 'operator/maxmin': 22, 'operator/ex_fs': 22, 'operator/ex_mm': 22, 'operator/an_big': 21, 'operator/mm2': 21, 'operator/fs2': 21, 'operator/nm_more': 21, 'operator/nm_ftie': 21}
+20:31:28 [mem] footprint 8.2 GB (settled None, RAM 19 GB)
+20:33:33 [mem] footprint 9.5 GB (settled None, RAM 19 GB)
+20:35:38 [mem] footprint 9.5 GB (settled None, RAM 19 GB)
+20:37:42 [mem] footprint 9.5 GB (settled 9.5, RAM 19 GB)
+20:38:27 [rq1] qwen3b dose+interchange done (461s)
+20:39:17 [rq1] qwen3b done (511s); neutral items {'T_neutral': 21}
+20:39:26 [rq1] smollm1.7b: train pairs {'operator/firstsec': 28, 'operator/maxmin': 28, 'operator/ex_fs': 28, 'operator/ex_mm': 28, 'operator/cx_pos': 28, 'operator/cx_size': 28, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29}; eval pairs {'operator/firstsec': 22, 'operator/maxmin': 22, 'operator/ex_fs': 22, 'operator/ex_mm': 22, 'operator/an_big': 21, 'operator/mm2': 21, 'operator/fs2': 21, 'operator/nm_more': 21, 'operator/nm_ftie': 21}
+20:39:47 [mem] footprint 9.4 GB (settled 9.5, RAM 19 GB)
+20:41:52 [mem] footprint 9.4 GB (settled 9.5, RAM 19 GB)
+20:42:03 [rq1] smollm1.7b dose+interchange done (166s)
+20:42:33 [rq1] smollm1.7b done (195s); neutral items {'T_neutral': 21}
+20:42:40 [rq1] pythia1.4b: train pairs {'operator/firstsec': 28, 'operator/maxmin': 28, 'operator/ex_fs': 28, 'operator/ex_mm': 28, 'operator/cx_pos': 28, 'operator/cx_size': 28, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29}; eval pairs {'operator/firstsec': 22, 'operator/maxmin': 22, 'operator/ex_fs': 22, 'operator/ex_mm': 22, 'operator/an_big': 21, 'operator/mm2': 21, 'operator/fs2': 21, 'operator/nm_more': 21, 'operator/nm_ftie': 21}
+20:43:32 [rq1] pythia1.4b dose+interchange done (59s)
+20:43:54 [rq1] pythia1.4b done (82s); neutral items {'T_neutral': 21}
+20:43:57 [mem] footprint 9.7 GB (settled 9.5, RAM 19 GB)
+20:44:19 [rq1] olmo1b: train pairs {'operator/firstsec': 28, 'operator/maxmin': 28, 'operator/ex_fs': 28, 'operator/ex_mm': 28, 'operator/cx_pos': 28, 'operator/cx_size': 28, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29}; eval pairs {'operator/firstsec': 22, 'operator/maxmin': 22, 'operator/ex_fs': 22, 'operator/ex_mm': 22, 'operator/an_big': 21, 'operator/mm2': 21, 'operator/fs2': 21, 'operator/nm_more': 21, 'operator/nm_ftie': 21}
+20:46:00 [rq1] olmo1b dose+interchange done (125s)
+20:46:02 [mem] footprint 9.7 GB (settled 9.5, RAM 19 GB)
+20:46:23 [rq1] olmo1b done (149s); neutral items {'T_neutral': 21}
+20:46:23 [rq1] done

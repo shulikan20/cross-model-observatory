@@ -1,0 +1,146 @@
+== olmo1b
+  eligibility: firstsec:n(7/22), maxmin:n(14/22), ex_fs:Y(18/22), ex_mm:n(7/22), an_big:n(1/21), mm2:n(12/21), fs2:n(9/21), nm_more:n(0/21), nm_ftie:n(5/21)
+  S2 source eligible: {'ex_fs': True, 'ex_mm': False}
+  neutral maxmin     n 21 +0.75 [+0.38,+1.09] toward larger
+  neutral ex_mm      n 21 +0.33 [+0.15,+0.52] toward larger
+  neutral cx_size    n 21 +0.20 [+0.05,+0.34] toward larger
+  neutral firstsec   n 21 +0.86 [+0.66,+1.09] toward first
+  neutral ex_fs      n 21 +1.86 [+1.58,+2.15] toward first
+  neutral cx_pos     n 21 +0.11 [+0.04,+0.17] toward first
+  neutral rand0      n 21 +0.01 [-0.12,+0.14] toward larger
+  neutral rand1      n 21 -0.14 [-0.27,-0.01] toward larger
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
+== pythia1.4b
+  eligibility: firstsec:n(0/22), maxmin:n(1/22), ex_fs:Y(22/22), ex_mm:n(14/22), an_big:n(0/21), mm2:n(0/21), fs2:n(0/21), nm_more:n(1/21), nm_ftie:n(1/21)
+  S2 source eligible: {'ex_fs': True, 'ex_mm': False}
+  neutral maxmin     n 21 +0.01 [-0.05,+0.07] toward larger
+  neutral ex_mm      n 21 +0.18 [+0.09,+0.28] toward larger
+  neutral cx_size    n 21 +0.04 [+0.00,+0.08] toward larger
+  neutral firstsec   n 21 +0.04 [-0.03,+0.11] toward first
+  neutral ex_fs      n 21 +0.16 [-0.00,+0.33] toward first
+  neutral cx_pos     n 21 +0.04 [-0.00,+0.09] toward first
+  neutral rand0      n 21 -0.06 [-0.12,+0.00] toward larger
+  neutral rand1      n 21 -0.05 [-0.12,+0.03] toward larger
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
+== qwen1.5b
+  eligibility: firstsec:n(17/22), maxmin:Y(20/22), ex_fs:Y(22/22), ex_mm:n(7/22), an_big:n(6/21), mm2:Y(18/21), fs2:n(13/21), nm_more:n(2/21), nm_ftie:n(8/21)
+  S2 source eligible: {'ex_fs': True, 'ex_mm': False}
+  mm2|cx_pos|dose              n 18 +0.43 [+0.30,+0.58] toward first
+  mm2|cx_size|dose             n 18 +0.07 [+0.01,+0.13] equiv direct
+  mm2|cx_size|x1               n 18 +0.05 [-0.04,+0.12] equiv 
+  mm2|cx_size|xk               n 18 +0.13 [+0.06,+0.18] 
+  mm2|ex_fs|dose               n 18 +1.27 [+0.95,+1.63] toward first
+  mm2|ex_mm|dose               n 18 +0.42 [+0.27,+0.55] direct
+  mm2|ex_mm|x1                 n 18 +0.04 [+0.02,+0.06] equiv 
+  mm2|ex_mm|xk                 n 18 +0.04 [+0.02,+0.06] equiv 
+  mm2|firstsec|dose            n 18 +0.88 [+0.64,+1.16] toward first
+  mm2|full|x                   n 18 +1.00 [+1.00,+1.01] 
+  mm2|maxmin|dose              n 18 +0.68 [+0.51,+0.83] direct
+  mm2|maxmin|x1                n 18 +1.08 [+0.98,+1.19] 
+  mm2|maxmin|xk                n 18 +1.09 [+1.00,+1.21] 
+  mm2|own|dose                 n 18 +0.77 [+0.62,+0.89] direct
+  mm2|own|x1                   n 18 +1.02 [+0.93,+1.11] 
+  mm2|own|xk                   n 18 +1.05 [+0.97,+1.14] 
+  mm2|rand0|dose               n 18 +0.00 [-0.07,+0.07] equiv direct
+  mm2|rand0|x1                 n 18 -0.00 [-0.01,+0.01] equiv 
+  mm2|rand0|xk                 n 18 -0.01 [-0.03,+0.00] equiv 
+  neutral maxmin     n 21 +0.80 [+0.64,+0.99] toward larger
+  neutral ex_mm      n 21 +1.22 [+0.74,+1.69] toward larger
+  neutral cx_size    n 21 +0.12 [+0.03,+0.21] toward larger
+  neutral firstsec   n 21 +1.43 [+1.21,+1.67] toward first
+  neutral ex_fs      n 21 +2.00 [+1.67,+2.29] toward first
+  neutral cx_pos     n 21 +0.52 [+0.37,+0.67] toward first
+  neutral rand0      n 21 -0.25 [-0.38,-0.12] toward larger
+  neutral rand1      n 21 +0.17 [+0.04,+0.29] toward larger
+  VERDICT size: {"verdict": "NOT_K (S2 ineligible)", "reach_targets": ["mm2"], "s2_eligible": false, "r_s2": {"mm2": 0.6191692284159452}, "r_s3": {"mm2": 0.09738699100249701}, "x1_s1_s3": {"mm2": [1.084787661667901, 0.04726733960122528]}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
+== qwen3b
+  eligibility: firstsec:Y(21/22), maxmin:Y(22/22), ex_fs:Y(22/22), ex_mm:n(6/22), an_big:n(14/21), mm2:Y(21/21), fs2:Y(17/21), nm_more:n(7/21), nm_ftie:n(16/21)
+  S2 source eligible: {'ex_fs': True, 'ex_mm': False}
+  fs2|cx_pos|dose              n 17 +0.31 [+0.15,+0.58] direct
+  fs2|cx_pos|x1                n 17 +0.06 [+0.04,+0.08] equiv 
+  fs2|cx_pos|xk                n 17 +0.06 [+0.04,+0.08] equiv 
+  fs2|cx_size|dose             n 17 +0.06 [-0.02,+0.15] equiv toward larger
+  fs2|ex_fs|dose               n 17 +0.86 [+0.63,+1.14] direct
+  fs2|ex_fs|x1                 n 17 +0.11 [+0.09,+0.15] equiv 
+  fs2|ex_fs|xk                 n 17 +0.15 [+0.11,+0.18] 
+  fs2|ex_mm|dose               n 17 +0.26 [+0.12,+0.46] toward larger
+  fs2|firstsec|dose            n 17 +1.57 [+1.00,+2.28] direct
+  fs2|firstsec|x1              n 17 +0.64 [+0.51,+0.76] 
+  fs2|firstsec|xk              n 17 +0.63 [+0.51,+0.76] 
+  fs2|full|x                   n 17 +0.98 [+0.95,+1.01] 
+  fs2|maxmin|dose              n 17 +0.50 [+0.30,+0.73] toward larger
+  fs2|own|dose                 n 17 +0.54 [+0.24,+0.94] direct
+  fs2|own|x1                   n 17 +0.34 [+0.08,+0.70] 
+  fs2|own|xk                   n 17 +0.40 [+0.23,+0.59] 
+  fs2|rand0|dose               n 17 +0.01 [-0.03,+0.04] equiv direct
+  fs2|rand0|x1                 n 17 +0.01 [-0.00,+0.02] equiv 
+  fs2|rand0|xk                 n 17 -0.00 [-0.01,+0.01] equiv 
+  mm2|cx_pos|dose              n 21 +0.22 [+0.16,+0.29] toward first
+  mm2|cx_size|dose             n 21 +0.03 [-0.02,+0.09] equiv direct
+  mm2|cx_size|x1               n 21 +0.04 [+0.03,+0.05] equiv 
+  mm2|cx_size|xk               n 21 +0.05 [+0.03,+0.07] equiv 
+  mm2|ex_fs|dose               n 21 +0.83 [+0.60,+1.08] toward first
+  mm2|ex_mm|dose               n 21 +0.37 [+0.27,+0.48] direct
+  mm2|ex_mm|x1                 n 21 +0.05 [+0.03,+0.07] equiv 
+  mm2|ex_mm|xk                 n 21 +0.08 [+0.05,+0.11] equiv 
+  mm2|firstsec|dose            n 21 +0.88 [+0.69,+1.08] toward first
+  mm2|full|x                   n 21 +0.92 [+0.88,+0.95] 
+  mm2|maxmin|dose              n 21 +1.00 [+0.87,+1.15] direct
+  mm2|maxmin|x1                n 21 +0.86 [+0.81,+0.90] 
+  mm2|maxmin|xk                n 21 +0.85 [+0.79,+0.90] 
+  mm2|own|dose                 n 21 +0.93 [+0.81,+1.08] direct
+  mm2|own|x1                   n 21 +0.85 [+0.79,+0.91] 
+  mm2|own|xk                   n 21 +0.87 [+0.81,+0.92] 
+  mm2|rand0|dose               n 21 +0.01 [-0.04,+0.05] equiv direct
+  mm2|rand0|x1                 n 21 +0.00 [-0.00,+0.01] equiv 
+  mm2|rand0|xk                 n 21 +0.00 [-0.00,+0.01] equiv 
+  neutral maxmin     n 21 +1.03 [+0.67,+1.37] toward larger
+  neutral ex_mm      n 21 +0.64 [+0.46,+0.81] toward larger
+  neutral cx_size    n 21 +0.07 [-0.01,+0.15] toward larger
+  neutral firstsec   n 21 +2.08 [+1.73,+2.44] toward first
+  neutral ex_fs      n 21 +1.78 [+1.59,+1.98] toward first
+  neutral cx_pos     n 21 +0.37 [+0.31,+0.44] toward first
+  neutral rand0      n 21 -0.05 [-0.15,+0.05] toward larger
+  neutral rand1      n 21 -0.05 [-0.15,+0.06] toward larger
+  VERDICT size: {"verdict": "NOT_K (S2 ineligible)", "reach_targets": ["mm2"], "s2_eligible": false, "r_s2": {"mm2": 0.36710020499277435}, "r_s3": {"mm2": 0.03496300508637528}, "x1_s1_s3": {"mm2": [0.8552319957215053, 0.035122420676863816]}}
+  VERDICT pos: {"verdict": "C", "reach_targets": ["fs2"], "s2_eligible": true, "r_s2": {"fs2": 0.5453374285192982}, "r_s3": {"fs2": 0.19772280697954464}, "x1_s1_s3": {"fs2": [0.636199201002495, 0.055355706084048786]}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
+== smollm1.7b
+  eligibility: firstsec:Y(18/22), maxmin:Y(21/22), ex_fs:Y(22/22), ex_mm:n(4/22), an_big:n(6/21), mm2:Y(19/21), fs2:n(10/21), nm_more:n(0/21), nm_ftie:n(3/21)
+  S2 source eligible: {'ex_fs': True, 'ex_mm': False}
+  mm2|cx_pos|dose              n 19 +0.16 [+0.11,+0.23] toward first
+  mm2|cx_size|dose             n 19 +0.05 [-0.04,+0.14] equiv direct
+  mm2|cx_size|x1               n 19 +0.10 [+0.07,+0.12] equiv 
+  mm2|cx_size|xk               n 19 +0.11 [+0.09,+0.13] equiv 
+  mm2|ex_fs|dose               n 19 +0.77 [+0.56,+1.01] toward first
+  mm2|ex_mm|dose               n 19 +0.33 [+0.14,+0.55] direct
+  mm2|ex_mm|x1                 n 19 +0.10 [+0.07,+0.13] equiv 
+  mm2|ex_mm|xk                 n 19 +0.14 [+0.09,+0.18] 
+  mm2|firstsec|dose            n 19 +0.71 [+0.52,+0.94] toward first
+  mm2|full|x                   n 19 +1.00 [+0.98,+1.01] 
+  mm2|maxmin|dose              n 19 +0.87 [+0.68,+1.04] direct
+  mm2|maxmin|x1                n 19 +0.78 [+0.66,+0.91] 
+  mm2|maxmin|xk                n 19 +0.79 [+0.68,+0.91] 
+  mm2|own|dose                 n 19 +0.83 [+0.70,+0.97] direct
+  mm2|own|x1                   n 19 +0.80 [+0.68,+0.92] 
+  mm2|own|xk                   n 19 +0.82 [+0.71,+0.93] 
+  mm2|rand0|dose               n 19 +0.06 [-0.04,+0.16] equiv direct
+  mm2|rand0|x1                 n 19 -0.00 [-0.02,+0.01] equiv 
+  mm2|rand0|xk                 n 19 -0.00 [-0.02,+0.01] equiv 
+  neutral maxmin     n 21 +0.47 [+0.22,+0.72] toward larger
+  neutral ex_mm      n 21 +0.14 [-0.04,+0.33] toward larger
+  neutral cx_size    n 21 +0.10 [+0.01,+0.18] toward larger
+  neutral firstsec   n 21 +1.11 [+0.96,+1.26] toward first
+  neutral ex_fs      n 21 +1.23 [+1.07,+1.38] toward first
+  neutral cx_pos     n 21 +0.12 [+0.05,+0.18] toward first
+  neutral rand0      n 21 -0.03 [-0.12,+0.07] toward larger
+  neutral rand1      n 21 -0.00 [-0.14,+0.14] toward larger
+  VERDICT size: {"verdict": "NOT_K (S2 ineligible)", "reach_targets": ["mm2"], "s2_eligible": false, "r_s2": {"mm2": 0.3802494324429938}, "r_s3": {"mm2": 0.05241343006167445}, "x1_s1_s3": {"mm2": [0.7819702380622825, 0.09642936837496507]}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
