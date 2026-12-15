@@ -958,5 +958,17 @@
   "kill": "Killed if rho_disjoint < 0.5*rho_same.",
   "family": "",
   "updated": "2026-12-15T18:57:53"
+ },
+ {
+  "id": "H-081",
+  "plain": "",
+  "evidence": "",
+  "statement": "The stated size (max/min) rule code is not reducible to an injected size concept: a code built from a size adjective before a neutral rule does not reproduce its dose effect or its interchange flip on a new max/min task (RQ1 size = NOT_K).",
+  "mode": "confirmatory",
+  "status": "supported",
+  "prediction": "Pre-registered in FINDINGS 2026-12-15 RQ1 + RQ1 confirmation: NOT_K in >= 2/3 dev models and >= 1 held-out family (registry entry added after the result).",
+  "kill": "size = K (S3/S1 >= 0.7) under the confirmation rule.",
+  "family": "",
+  "updated": "2026-12-15T19:53:09"
  }
 ]

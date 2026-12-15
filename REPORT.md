@@ -43,7 +43,9 @@
   - The two held-out families (Pythia, OLMo) could not be read: they fail even the stated rule on these items. So there is no family-independent confirmation.
   - Position "computed" was **not confirmed** (1/3 models; Qwen-1.5B missed the threshold by 0.01).
   - H-079 was not supported as written, though its interchange half held everywhere.
-  - The run on independent stimuli is still on your Mac.
+  - **Independent stimuli** (written by a separate agent from a frozen spec; same environment): size "not concept injection" holds in **3/3** models. The concept code moves a new max/min task by at most 10% of the stated code and flips decisions at most 0.10 under interchange. Held-out families are unreadable again.
+  - **Net (H-081, supported):** the max/min code is not the word "big" pushed into the model. This holds on held-out items and independent stimuli, but in the same 3 models, on one target task. It is not confirmed in another family yet.
+  - Next: StableLM-2 and Falcon3 are being screened for competence on train before a held-out-family test (D-045).
 
 **4. Vision ↔ language relations (G3c, the H-033 redesign): Result, held-out, one look. H-033 is refuted.**
 - Vision encoders and LMs agree on how 16 spatial relations are organised, far above a label-shuffle null (16/16 cells).

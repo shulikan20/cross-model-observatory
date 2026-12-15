@@ -632,8 +632,8 @@ items:
   why: Decides what the rule-code line means; tests H-078 (stated quantities)
   state: running
   machine: mac
-  pct: 85
-  note: 'Confirmation (test, one look): size NOT_K holds on held-out items in 2/3 dev models; held-out families (Pythia, OLMo) unreadable (fail even the stated rule). Position C not confirmed (1/3; miss by 0.01). H-079 not supported as written. Independent-stimulus run on the Mac.'
+  pct: 90
+  note: 'Size: NOT concept injection (H-081 supported): dev 2/3, test 2/3, independent stimuli 3/3, same 3 models; held-out families unreadable (competence). Position C not confirmed. Next (D-045): screen StableLM-2 / Falcon3 on train, then held-out-family test.'
 - step: N7 G3c
   title: 'G3c (H-033 redesign): vision vs LM relational organisation against a layout-matched null'
   why: The most independent evidence line; pre-registered, one look
