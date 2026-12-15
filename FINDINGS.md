@@ -6894,3 +6894,30 @@ The size → SECOND shift asks whether the LLM pattern, where the size code move
 - H-033 (vision encoders and LMs share relational organisation beyond pixel layout) → **refuted** for this design.
 - Line C (vision → LM) keeps its object-level results (G3/G3b identity alignment). The relational claim is withdrawn.
 - No further variant is designed unless a new question motivates it (D-044).
+
+## 2026-12-15 19:32 UTC — Result (RQ1 confirmation, lab stimuli, test split, one look): size NOT_K holds on held-out items in 2/3 dev models but cannot be tested in held-out families; position C and H-079 not confirmed
+`configs/p2_rq1_test.yaml` → `runs/p2-rq1-test/score.txt` (Mac). Scored with the scorer as fixed before the run.
+
+**Per model:**
+
+| model | size verdict | position verdict |
+|---|---|---|
+| Qwen-1.5B | UNDECIDED (S3/S1 on mm2 = −0.06, but S3 interchange 0.33 ≥ 0.2) | UNDECIDED (S2/S1 = 0.85 / **0.49** / **0.50**; S3/S1 = 0.21–0.31) |
+| Qwen-3B | **NOT_K** (S3/S1 +0.22; x1 S1/S3 0.88/0.13) | **C** (S2/S1 1.14/0.95/0.85; S3/S1 0.43–0.46) |
+| SmolLM-1.7B | **NOT_K** (S3/S1 −0.01; x1 0.66/0.05) | UNREADABLE (firstsec 8/18) |
+| OLMo-1B, held out | UNREADABLE: mm2 12/18 and every other target fail competence | UNREADABLE (firstsec 3/18) |
+| Pythia-1.4B, held out | UNREADABLE: even the stated maxmin fails (0/18); only ex_fs is competent | UNREADABLE |
+
+**Against the pre-registered confirmation rule** (same verdict in ≥ 2/3 dev models **and** in ≥ 1 held-out family that passes the gates):
+- **Size NOT_K:** holds on held-out items in 2/3 dev models (Qwen-3B, SmolLM), as in dev. **Not tested on held-out families:** both fail the gates (the pre-registered "if unreadable" clause). Status: confirmed on held-out *items*, same models. No held-out-family confirmation; not replicated.
+- **Position C:** 1/3 dev models (Qwen-3B). **Not confirmed.** Qwen-1.5B misses the S2/S1 ≥ 0.5 threshold on two of three targets by 0.01. A miss is a miss. The dev-run position verdict therefore stays exploratory and is not upgraded.
+- **H-079:** passes in Qwen-3B (3/3 targets) and in Qwen-1.5B on 1/3 targets, so 1/2 readable models. **Not supported** under the rule; the kill condition is not met either. The interchange clause alone holds on every target in both models (ex_fs x1 0.02–0.24 vs firstsec 0.51–0.91). What fails is the dose-parity clause in Qwen-1.5B.
+- **H-078:** unreadable again; nm_more fails competence in all five models.
+- **Kill (D-044):** size = K nowhere. The criterion vocabulary is not retired.
+
+**Diagnosis:**
+- The held-out families fail on competence, not effect. Pythia-1.4B does not follow even the stated max/min rule on these test items (0/18).
+- So "family-independent" claims for line A cannot be made from these models.
+- **Lesson for the design:** I gated held-out families on a pilot of the S2 rules only. I should have checked the S1 and target rules in Pythia and OLMo before choosing them as confirmation families.
+
+**Still pending:** the run on independently written stimuli (`runs/p2-rq1-indep`, Mac). It is scored with the same rules and reported separately.
