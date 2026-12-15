@@ -19,12 +19,12 @@
 ## Latest (15 December, evening; read this first)
 
 **1. An earlier claim is withdrawn.**
-- I re-analysed the held-out runs with confidence intervals and an equivalence test (exploratory; \`docs/retrofit_ci.md\`).
+- I re-analysed the held-out runs with confidence intervals and an equivalence test (exploratory; `docs/retrofit_ci.md`).
 - On digit first/second rules the size code *does* push the answer, toward the larger operand (+0.22 to +0.57, 3/3 models).
 - Averaging over operand order had hidden this. So the "size code is inert in position rules / position overrides size" reading below (items 1–2 of "New on 15 December") is **withdrawn**.
 - What survives: the size code moves candidates that are themselves magnitudes (digits, numbers, animals). It does not move names whose quantity is stated ("Ana has 5 coins"). This is hypothesis H-078, untested so far because the models fail the stated-quantity task itself.
 
-**2. Strategic review (D-044):** \`docs/strategic_review_2026-12-15.md\`, \`docs/evidence_ledger.md\`.
+**2. Strategic review (D-044):** `docs/strategic_review_2026-12-15.md`, `docs/evidence_ledger.md`.
 - 44 confirmed or supported hypotheses reduce to 7 independent lines of evidence. The rule-code line holds 43% of them.
 - Its main untested rival was "concept injection": the code is just the word *big* or *first* pushed into the model.
 
