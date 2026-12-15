@@ -6624,3 +6624,17 @@ So the pattern of the val result is present in all three models on test. But the
 Whether the size code moves a **size rule over stated quantities** (nm_more) has not been measured in a competent model (nm_more failed competence in RF-2). RQ1 includes nm_more and the independent T_stated set, so it tests this directly.
 
 **Process lesson:** for criterion codes, order-averaged E is the wrong estimand whenever the criterion is defined relative to operand order. From now on, all RQ1 readouts report E split by operand order and the order-signed estimand alongside the average.
+
+## 2026-12-15 17:36 UTC — G3c explore split (investigative, pipeline check; NOT the verdict)
+- **Pipeline note:** I replaced the permutation scorer with an exact fast version (`FastSubFolds`). It gives identical scores to `SubFolds` on synthetic and real data (`tests/test_g3c_fast.py`; max difference 0.0), and runs about 25× faster. This is an implementation change, not an analysis change.
+- **Layout-matched null:** 1829 distinct permutations visited, 452 distinct in the sample of 500 (≥ 200 required), so the null is interpretable.
+- **Explore summary**, against the pre-registered rules:
+  - Holm-significant cells: 16/16 against the label null, but only **2/16** against the layout-matched null.
+  - Object − box-only mean 2v2: **−0.094**. Coloured boxes with the same geometry align with the LMs *better* (0.826) than the real objects do (0.732).
+  - Partial RSA after the layout RDM: positive in 16/16 cells (mean +0.23).
+  - Floors: pixels 0.56; random-weight LM 0.64; CLIP 0.75.
+  - Rules: genuine = False; stimulus_induced = True.
+- **Observation (explore only):** the vision → LM relational correspondence is almost entirely accounted for by scene layout.
+  - The partial-RSA positives show some relation-level structure beyond the layout RDM.
+  - That structure does not survive the layout-matched permutation null, and objects do not beat boxes.
+- **Next:** the confirm split is the verdict (one look), launched now. The rules are unchanged.

@@ -217,3 +217,11 @@
 17:29:07 [g3c] explore box:clip-vis|cls -> qwen3b: 2v2 0.861 | label tau 0.679 p 0.0020 | layout tau 0.854 p 0.0399
 17:30:04 [g3c] explore box:clip-vis|cls -> smollm1.7b: 2v2 0.851 | label tau 0.687 p 0.0020 | layout tau 0.840 p 0.0279
 17:30:34 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+17:31:03 [g3c] explore box:clip-vis|cls -> olmo1b: 2v2 0.858 | label tau 0.694 p 0.0020 | layout tau 0.832 p 0.0299
+17:32:34 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+17:32:38 [g3c] explore box:clip-vis|mean -> qwen1.5b: 2v2 0.870 | label tau 0.678 p 0.0020 | layout tau 0.836 p 0.0100
+17:33:44 [g3c] explore box:clip-vis|mean -> qwen3b: 2v2 0.873 | label tau 0.671 p 0.0020 | layout tau 0.862 p 0.0399
+17:34:34 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+17:34:44 [g3c] explore box:clip-vis|mean -> smollm1.7b: 2v2 0.868 | label tau 0.684 p 0.0020 | layout tau 0.844 p 0.0160
+17:35:44 [g3c] explore box:clip-vis|mean -> olmo1b: 2v2 0.868 | label tau 0.681 p 0.0020 | layout tau 0.863 p 0.0279
+17:35:44 [g3c] summary {"n_layout_perms_visited": 1829, "n_layout_perms_sampled": 452, "holm_label": 16, "holm_layout": 2, "obj_mean": 0.731640625, "box_mean": 0.8257812499999999, "obj_minus_box_mean": -0.094140625, "prsa_pos": 16, "prsa_mean": 0.23365243290764925, "floors_obj": 0.564140625, "clip_obj": 0.75171875, "rand_lm": 0.63828125, "tau_label_mean": 0.6204296874999999, "tau_layout_mean": 0.7161328125, "genuine": false, "stimulus_induced": true, "underpowered_only": false}
