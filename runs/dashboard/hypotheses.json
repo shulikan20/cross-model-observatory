@@ -929,11 +929,11 @@
   "evidence": "",
   "statement": "The size code acts on candidates that are themselves magnitudes (digits, animals) but not on stated attributes of non-magnitude candidates (e.g. coin counts of named people); a computed criterion would act on both.",
   "mode": "investigative",
-  "status": "proposed",
+  "status": "supported",
   "prediction": "Tested inside RQ1: S1/S2 size codes on nm_more (stated coins) and independent T_stated vs mm2/an_big/T_num2/T_known; order-signed estimand.",
   "kill": "Kill: S1 size code moves competent stated-quantity size rules by >= 0.5 x its effect on mm2 (order-signed), in >= 2/3 models.",
   "family": "",
-  "updated": "2026-12-15T18:35:40"
+  "updated": "2026-12-15T21:47:45"
  },
  {
   "id": "H-079",
@@ -957,7 +957,7 @@
   "prediction": "rho_disjoint >= 0.8*rho_same and rho_disjoint >= rho_floor+0.3 (size code, position 4, alpha*).",
   "kill": "Killed if rho_disjoint < 0.5*rho_same.",
   "family": "",
-  "updated": "2026-12-15T18:57:53"
+  "updated": "2026-12-15T21:47:05"
  },
  {
   "id": "H-081",
@@ -965,10 +965,22 @@
   "evidence": "",
   "statement": "The stated size (max/min) rule code is not reducible to an injected size concept: a code built from a size adjective before a neutral rule does not reproduce its dose effect or its interchange flip on a new max/min task (RQ1 size = NOT_K).",
   "mode": "confirmatory",
-  "status": "supported",
+  "status": "confirmed_heldout",
   "prediction": "Pre-registered in FINDINGS 2026-12-15 RQ1 + RQ1 confirmation: NOT_K in >= 2/3 dev models and >= 1 held-out family (registry entry added after the result).",
   "kill": "size = K (S3/S1 >= 0.7) under the confirmation rule.",
   "family": "",
-  "updated": "2026-12-15T19:53:09"
+  "updated": "2026-12-15T21:47:45"
+ },
+ {
+  "id": "H-082",
+  "plain": "",
+  "evidence": "",
+  "statement": "In model organisms trained on disjoint halves of the same world, the first/second (position) code transfers between models through a linear map fit without the position contrast as well as between same-data models, and not from random-init models.",
+  "mode": "investigative",
+  "status": "supported",
+  "prediction": "Secondary criterion pre-registered in ORG-1/ORG-2 (H-080 rule applied to the position code): rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3.",
+  "kill": "rho_disjoint < 0.5*rho_same.",
+  "family": "",
+  "updated": "2026-12-15T21:47:05"
  }
 ]

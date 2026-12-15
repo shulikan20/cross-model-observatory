@@ -930,11 +930,11 @@
    "mode": "investigative",
    "prediction": "Tested inside RQ1: S1/S2 size codes on nm_more (stated coins) and independent T_stated vs mm2/an_big/T_num2/T_known; order-signed estimand.",
    "kill_criterion": "Kill: S1 size code moves competent stated-quantity size rules by >= 0.5 x its effect on mm2 (order-signed), in >= 2/3 models.",
-   "status": "proposed",
+   "status": "supported",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T16:45:10",
-   "updated": "2026-12-15T18:35:40"
+   "updated": "2026-12-15T21:47:45"
   },
   {
    "id": "H-079",
@@ -958,7 +958,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T18:57:53",
-   "updated": "2026-12-15T18:57:53"
+   "updated": "2026-12-15T21:47:05"
   },
   {
    "id": "H-081",
@@ -966,11 +966,23 @@
    "mode": "confirmatory",
    "prediction": "Pre-registered in FINDINGS 2026-12-15 RQ1 + RQ1 confirmation: NOT_K in >= 2/3 dev models and >= 1 held-out family (registry entry added after the result).",
    "kill_criterion": "size = K (S3/S1 >= 0.7) under the confirmation rule.",
-   "status": "supported",
+   "status": "confirmed_heldout",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T19:53:09",
-   "updated": "2026-12-15T19:53:09"
+   "updated": "2026-12-15T21:47:45"
+  },
+  {
+   "id": "H-082",
+   "statement": "In model organisms trained on disjoint halves of the same world, the first/second (position) code transfers between models through a linear map fit without the position contrast as well as between same-data models, and not from random-init models.",
+   "mode": "investigative",
+   "prediction": "Secondary criterion pre-registered in ORG-1/ORG-2 (H-080 rule applied to the position code): rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3.",
+   "kill_criterion": "rho_disjoint < 0.5*rho_same.",
+   "status": "supported",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T21:47:05",
+   "updated": "2026-12-15T21:47:05"
   }
  ],
  "hypothesis_runs": [
@@ -1455,13 +1467,33 @@
    "evidence"
   ],
   [
+   "H-078",
+   "p2-rq1-falcon-test",
+   "evidence"
+  ],
+  [
    "H-079",
    "p2-rq1-test",
    "evidence"
   ],
   [
+   "H-080",
+   "p2-org1",
+   "evidence"
+  ],
+  [
+   "H-080",
+   "p2-org2",
+   "evidence"
+  ],
+  [
    "H-081",
    "p2-rq1",
+   "evidence"
+  ],
+  [
+   "H-081",
+   "p2-rq1-falcon-test",
    "evidence"
   ],
   [
@@ -1472,6 +1504,11 @@
   [
    "H-081",
    "p2-rq1-test",
+   "evidence"
+  ],
+  [
+   "H-082",
+   "p2-org2",
    "evidence"
   ]
  ],
@@ -2615,6 +2652,36 @@
    "supported",
    "NOT_K: dev 2/3, lab test 2/3, independent stimuli 3/3 (same 3 models). Held-out families (Pythia, OLMo) unreadable: competence. Not confirmed on held-out families; not replicated.",
    "2026-12-15T19:53:09"
+  ],
+  [
+   "H-080",
+   "proposed",
+   "ORG-2: size code (primary) unreadable: mean code is order-averaged (order-dependent selection tag). Secondary position code: rho_same 0.84 = rho_disjoint 0.84 >> floor 0.03 (supported by the pre-registered rule). ORG-1: no verdict (competence).",
+   "2026-12-15T21:47:05"
+  ],
+  [
+   "H-082",
+   "proposed",
+   "created",
+   "2026-12-15T21:47:05"
+  ],
+  [
+   "H-082",
+   "supported",
+   "ORG-2: rho_same 0.84, rho_disjoint 0.84, floor 0.03 (alpha*=1, p2-4). One world seed; registry entry added with the result (criterion pre-registered as H-080 secondary).",
+   "2026-12-15T21:47:05"
+  ],
+  [
+   "H-078",
+   "supported",
+   "Falcon3-3B lab test (first model competent on nm_more): R = 0.23 < 0.25. Narrow; one model; rank-3 subspace interchange flips nm_more 0.50 (rank 1: 0.04), so it holds for the code direction only.",
+   "2026-12-15T21:47:45"
+  ],
+  [
+   "H-081",
+   "confirmed_heldout",
+   "Held-out family Falcon3-3B (lab test, one look): NOT_K (S3/S1 0.39, x1 0.08 vs 0.57). Plus dev models: test 2/3, independent stimuli 3/3. One held-out family; not replicated.",
+   "2026-12-15T21:47:45"
   ]
  ]
 }

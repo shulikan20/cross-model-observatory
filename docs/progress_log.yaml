@@ -329,3 +329,7 @@
 - at: '2026-12-15T21:20:00Z'
   text: 'ORG-1 (model organisms): no verdict (competence). Found that the organisms hold the rule at the operand positions,
     not where I edited, and that the cross-model map design was circular. ORG-2 pre-registered with both fixed; running.'
+- at: '2026-12-15T22:05:00Z'
+  text: 'H-081 confirmed on a held-out family (Falcon3-3B): the max/min code is not an injected size concept. H-078 supported
+    narrowly. Model organisms (ORG-2): the position code transfers between models trained on disjoint data as well as
+    same-data (H-082); the size code is order-dependent, which explains the earlier LLM averaging artefact.'
