@@ -13,3 +13,7 @@ lab.db
 .venv/
 runs/formation_test.out
 data/external/
+
+# ORG-4 organism weights (60 x ~1 MB per world) stay on the machine that trained them
+runs/p2-org4-*/*.pt
+runs/p2-org4-*/*.pt.tmp
