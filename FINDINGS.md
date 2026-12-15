@@ -6246,3 +6246,30 @@ A smoke test of the code path ran on OLMo (not a CC-1 model): 2 pairs per rule, 
 It showed the scorer comparing the α = 1 code shift with the largest random shift at *any* α. The pre-registration text ("2 × the random |shift|" at α = 1) means the random shift at the same α. The scorer now uses that.
 
 No CC-1 model data had been produced when this was changed.
+
+## 2026-12-15 05:53 UTC — Pre-registration: DP-1, shared/specific decomposition pilot (investigative; cache only; D-042 priority 4)
+**Question:** are model-specific parts of the subject representation (a) reliable, and (b) relevant to that model's *own* behaviour beyond what other models' parts or token identity explain? The rival is that they are reliable but meaningless (tokeniser or architecture artefacts).
+
+**Run:** `experiments/p2_decomp.py`, no new forward passes. Models: Qwen-1.5B, Qwen-3B, SmolLM-1.7B, OLMo-1B. Depths 0.25 / 0.5 / 0.75. Each model's state is reduced to k = 64 PCs on train.
+- **Shared part of model m** = ridge prediction of m's PCs from the *other three* models' PCs (fit on train, α chosen on val). **Residual** = state − shared part.
+
+**Part A, relevance (CounterFact cache):**
+- Units: 10,409 subjects, subject-token state. The split is by subject, as in phase 1. Outlier subjects are dropped (norm > 5 × median in any model or band; D-012b).
+- Behaviour: idiosyncratic recall, y_m = recall_m − mean recall of the other three models, per subject.
+- Predictors (ridge, α on val; test R² read once): own residual; each other model's residual; own shared part; own layer-0 residual (embedding / tokeniser floor).
+- **Positive (residual relevant and model-specific)** if, at some depth, in ≥ 3/4 models:
+  - own-residual test R² ≥ 0.02; *and*
+  - the bootstrap 95% CI of (own residual − mean other residual) excludes 0, *and* the same holds for (own residual − layer-0 residual).
+- **Negative:** own residual is no better than the other models' residuals or the layer-0 floor. That reads as "reliable-or-not, the residual at the subject token carries no model-specific information about recall."
+- **Partial:** otherwise, reported per model.
+- Lean 30% positive. Phase 1 found errors largely shared across models, and the subject token carries identity, not facts.
+
+**Part B, reliability (concept bank; 121 concepts × 4 carrier sentences):**
+- Residuals are computed separately from carriers {0, 1} and {2, 3} (5-fold over concepts). Reliability = split-half Spearman of residual RDMs.
+- The same is done for the shared part, and for rand_qwen1.5b as a fifth model whose shared part comes from the four trained models.
+- **Reliable** if the trained-model residual reliability ≥ 0.3 in ≥ 3/4 models at some depth.
+- The random-init residual is the "reliable but meaningless" floor. I expect it to be highly reliable too (token identity), which is why Part A decides the question, not Part B.
+
+**Order:** a dry run with val playing test (`--dry`) checks the code path first. Its numbers are val-only and choose nothing. Then one real run.
+
+**Scope:** subject/word token states and recall only. A negative result does not rule out model-specific structure elsewhere (other positions, other behaviours).
