@@ -6273,3 +6273,21 @@ No CC-1 model data had been produced when this was changed.
 **Order:** a dry run with val playing test (`--dry`) checks the code path first. Its numbers are val-only and choose nothing. Then one real run.
 
 **Scope:** subject/word token states and recall only. A negative result does not rule out model-specific structure elsewhere (other positions, other behaviours).
+
+## 2026-12-15 05:57 UTC — Result: DP-1, model-specific residuals are specific but tiny, and below the reliability bar (investigative; test read once)
+**Part A, relevance: partial** (positive not met; negative not met either). Scores: `runs/p2-decomp/score.txt`.
+- **Size.** Own-residual test R² for idiosyncratic recall is 0.006–0.020 at depth 0.75. Only Qwen-3B reaches 0.02 (needed in ≥ 3/4). At depth 0.5 it is 0.006–0.017.
+- **Specificity holds.**
+  - Other models' residuals predict a model's idiosyncratic recall at R² ≈ 0 (−0.002 to +0.001). The layer-0 (embedding) floor is ≈ 0.
+  - Own residual minus each of these, with the bootstrap CI excluding 0, holds in 3/4 models at 0.5: Qwen-1.5B, Qwen-3B, OLMo. SmolLM's CI touches 0.
+  - At 0.75 it holds for Qwen-3B and SmolLM clearly; Qwen-1.5B and OLMo are at the boundary.
+- **Observation:** the *shared* part predicts idiosyncratic recall about as well as the residual (0.006–0.022). The shared part is computed from the other models' states, so information about where model m is relatively better is also present in other models' representations. Model-specific *behaviour* is therefore not confined to the model-specific *part*.
+- Decomposition stability (refit on two halves of train, test residuals compared) is 0.94–0.95. The residual is a stable function of the fit, holding 22–32% of the variance.
+
+**Part B, reliability across carrier sentences: not met.** Residual RDM split-half Spearman is 0.09–0.25 (0/4 models ≥ 0.3), against 0.14–0.76 for the shared part.
+- **My prediction was wrong:** the random-init residual is *not* reliable (−0.01). Its shared part is (0.27–0.29).
+- So the measure is not inflated by token identity, and the trained residuals (0.09–0.25) carry some context-stable structure above that floor, only weakly.
+
+**Diagnosis:** not "no structure". It is weak, model-specific structure, reliably above chance-level floors, with tiny behavioural relevance for recall. Part B is probably sensitivity-limited: 121 concepts and 2 carriers per half.
+
+**Decision:** the pre-registered "scale only if reliable *and* relevant" is not met, so the decomposition line is not scaled. It is recorded as a calibrated reference point: at the subject token, about a quarter of each model's (64-PC) variance is not predictable from the others. That part relates to the model's own idiosyncratic recall at R² ≈ 1–2%, and other models' residuals carry none of it.

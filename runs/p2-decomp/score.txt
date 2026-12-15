@@ -1,0 +1,29 @@
+DP-1 part A n={'train': 6199, 'val': 2073, 'test': 2069, 'dropped': 68}
+  0.25 qwen1.5b    own_res +0.002 other_res +0.000 emb_res -0.000 own_shared +0.006 d_other_ci -0.002,+0.005 d_emb_ci -0.001,+0.005 stab 0.95 resvar 0.28
+  0.25 qwen3b      own_res -0.001 other_res -0.001 emb_res -0.000 own_shared +0.011 d_other_ci -0.003,+0.002 d_emb_ci -0.003,+0.000 stab 0.94 resvar 0.24
+  0.25 smollm1.7b  own_res +0.002 other_res -0.002 emb_res -0.001 own_shared +0.009 d_other_ci -0.002,+0.011 d_emb_ci -0.001,+0.008 stab 0.95 resvar 0.32
+  0.25 olmo1b      own_res +0.000 other_res +0.000 emb_res +0.000 own_shared +0.005 d_other_ci -0.001,+0.001 d_emb_ci -0.000,+0.000 stab 0.94 resvar 0.31
+  0.5 qwen1.5b    own_res +0.007 other_res -0.002 emb_res -0.000 own_shared +0.006 d_other_ci +0.004,+0.013 d_emb_ci +0.002,+0.012 stab 0.95 resvar 0.22
+  0.5 qwen3b      own_res +0.017 other_res -0.001 emb_res -0.000 own_shared +0.017 d_other_ci +0.008,+0.028 d_emb_ci +0.007,+0.028 stab 0.95 resvar 0.23
+  0.5 smollm1.7b  own_res +0.009 other_res -0.000 emb_res -0.001 own_shared +0.015 d_other_ci -0.004,+0.022 d_emb_ci -0.003,+0.023 stab 0.95 resvar 0.25
+  0.5 olmo1b      own_res +0.006 other_res +0.000 emb_res +0.000 own_shared +0.012 d_other_ci +0.001,+0.011 d_emb_ci +0.001,+0.011 stab 0.95 resvar 0.27
+  0.75 qwen1.5b    own_res +0.006 other_res +0.001 emb_res -0.000 own_shared +0.008 d_other_ci +0.000,+0.009 d_emb_ci +0.001,+0.010 stab 0.95 resvar 0.23
+  0.75 qwen3b      own_res +0.020 other_res -0.001 emb_res -0.000 own_shared +0.022 d_other_ci +0.009,+0.033 d_emb_ci +0.008,+0.033 stab 0.95 resvar 0.23
+  0.75 smollm1.7b  own_res +0.016 other_res -0.001 emb_res -0.001 own_shared +0.014 d_other_ci +0.004,+0.029 d_emb_ci +0.004,+0.029 stab 0.95 resvar 0.22
+  0.75 olmo1b      own_res +0.014 other_res +0.001 emb_res +0.000 own_shared +0.010 d_other_ci -0.001,+0.027 d_emb_ci +0.000,+0.028 stab 0.95 resvar 0.23
+DP-1 part B n_concepts=121
+  0.25 qwen1.5b       res_rel +0.15 shared_rel +0.30
+  0.25 qwen3b         res_rel +0.11 shared_rel +0.14
+  0.25 smollm1.7b     res_rel +0.25 shared_rel +0.73
+  0.25 olmo1b         res_rel +0.17 shared_rel +0.52
+  0.25 rand_qwen1.5b  res_rel -0.01 shared_rel +0.29
+  0.5 qwen1.5b       res_rel +0.14 shared_rel +0.63
+  0.5 qwen3b         res_rel +0.15 shared_rel +0.16
+  0.5 smollm1.7b     res_rel +0.12 shared_rel +0.38
+  0.5 olmo1b         res_rel +0.12 shared_rel +0.63
+  0.5 rand_qwen1.5b  res_rel -0.01 shared_rel +0.27
+  0.75 qwen1.5b       res_rel +0.09 shared_rel +0.44
+  0.75 qwen3b         res_rel +0.11 shared_rel +0.62
+  0.75 smollm1.7b     res_rel +0.12 shared_rel +0.24
+  0.75 olmo1b         res_rel +0.14 shared_rel +0.76
+  0.75 rand_qwen1.5b  res_rel -0.01 shared_rel +0.29
