@@ -990,11 +990,11 @@
    "mode": "investigative",
    "prediction": "rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3 (p2-4, alpha*, per-order codes); method check M3-a prime must pass.",
    "kill_criterion": "rho_disjoint < 0.5*rho_same.",
-   "status": "proposed",
+   "status": "alive",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T23:04:59",
-   "updated": "2026-12-15T23:04:59"
+   "updated": "2026-12-15T23:06:25"
   }
  ],
  "hypothesis_runs": [
@@ -1531,6 +1531,11 @@
   [
    "H-082",
    "p2-org2",
+   "evidence"
+  ],
+  [
+   "H-083",
+   "p2-org3",
    "evidence"
   ]
  ],
@@ -2722,6 +2727,12 @@
    "proposed",
    "created",
    "2026-12-15T23:04:59"
+  ],
+  [
+   "H-083",
+   "alive",
+   "ORG-3: PARTIAL. M3-a prime passes (per-order code causal). rho same 0.34, disjoint 0.44, floor 0.14; supported clause missed by 0.002 (0.438 < 0.440). Disjoint >= same: shared data do not help; transfer weak (cos 0.08-0.20).",
+   "2026-12-15T23:06:25"
   ]
  ]
 }

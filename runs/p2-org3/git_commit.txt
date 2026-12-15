@@ -1,0 +1,1 @@
+2026-12-15T23:05:27 eb99247ad93ff7e02fd7fa3b61e2a745e9600c34 argv=/home/user/cross-model-observatory/experiments/p2_org3.py --config configs/p2_org3.yaml

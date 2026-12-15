@@ -7144,3 +7144,42 @@ The scorer is unchanged since the RQ1 confirmation.
 - M3-a′ passes: 65%.
 - H-083 supported: 45%. Size needs magnitude knowledge, which each half learns from different pairs, so its geometry may be less shared than position's.
 - Killed: 25%.
+
+## 2026-12-15 23:06 UTC — Result (ORG-3): the per-order size code is a working causal variable, but it transfers between organisms only weakly. Shared data do not help (H-083 PARTIAL, missed "supported" by 0.002)
+`experiments/p2_org3.py` (container) → `runs/p2-org3/{results.json,score.txt}`; `experiments/p2_org3_score.py` (written before the run).
+
+**M3-a′ passes** (A 5/5, B 4/5):
+- Per-order size code at p2–4, α = 1: dose 0.39–1.00 vs random 0.00–0.05.
+- Order-matched rank-1 interchange flips 0.55–1.00 (full swap 0.61–1.00).
+- **Result:** defined per operand order, the size code is a causal variable in these organisms. The ORG-2 failure was the order-averaging, as diagnosed.
+- **Observation:** the cosine between the two per-order codes varies widely across seeds (−0.00 to +0.99). Some seeds use nearly one direction for both orders, others nearly orthogonal ones.
+
+**H-083 (size transfer):**
+
+| kind | ρ | mean switch: own / mapped | code cosine after mapping | map R² |
+|---|---|---|---|---|
+| same-data | 0.341 | 0.61 / 0.20 | 0.08 | 0.98 |
+| disjoint-data | **0.438** | 0.61 / 0.27 | 0.20 | 0.98 |
+| random floor | 0.140 | 0.61 / 0.10 | — | 0.99 |
+
+- α* = 1.
+- Rule: ρ_disjoint ≥ 0.8 · ρ_same holds (0.44 ≥ 0.27). ρ_disjoint ≥ ρ_floor + 0.3 fails, 0.438 < 0.440. Not killed (0.44 ≥ 0.5 · 0.34). → **PARTIAL.** Missing "supported" by 0.002 is still a miss.
+- **Result (investigative):**
+  - The size code transfers between organisms only weakly: about 0.34–0.44 of the model's own effect, with mapped-code cosines 0.08–0.20.
+  - Weak transfer is **not** improved by shared training data: disjoint ≥ same.
+- **Reading:** the obstacle is seed-specific geometry, not data-specific geometry. Each run finds its own coordinates for the order-dependent selection variable, and a linear map fit on position-rule inputs recovers only part of them.
+
+**Position code, replicated in the same script:** ρ_same 0.84, ρ_disjoint 0.84, floor 0.03. **SUPPORTED** again (same models and edit site; not independent of ORG-2).
+
+**Synthesis of the organism line (ORG-1 to ORG-3):**
+- In no comparison did shared training data help transfer.
+- The criterion that needs no world knowledge (position) transfers almost fully.
+- The criterion built on learned magnitudes (size) transfers weakly but above floor.
+- This bears on the integration questions: "same function, different geometry" fits size better than position.
+- **Limits:** one world seed, tiny models, linear maps fit on the other rule's inputs.
+
+**Diagnosis of the partial:**
+- The intervention reaches the representation (M3-a′, interchange).
+- Mapped codes have low cosine with the target's own code, so the linear map does not recover the target's size coordinates.
+- Possible causes, untested: the map's fit data (position-rule inputs) carry operand identity but not the comparison; or the coordinates really differ by seed.
+- **Next test, if pursued:** maps fit on neutral-rule inputs, or nonlinear maps, pre-registered.

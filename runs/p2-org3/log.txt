@@ -1,0 +1,114 @@
+23:05:27 [mem] footprint 0.2 GB (settled None, RAM 16 GB)
+23:05:28 [org3] A0: sham:size|p2-3=0.00 dose:size|p2-3|1=0.12 rand:size|p2-3|1=0.00 x1:size|p2-3=0.11 xfull:size|p2-3=0.12 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.91 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.55 xfull:size|p2-3-4=0.61
+23:05:28 [org3] A1: sham:size|p2-3=0.00 dose:size|p2-3|1=0.41 rand:size|p2-3|1=0.00 x1:size|p2-3=0.74 xfull:size|p2-3=1.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.55 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.88 xfull:size|p2-3-4=1.00
+23:05:28 [org3] A2: sham:size|p2-3=0.00 dose:size|p2-3|1=0.50 rand:size|p2-3|1=0.00 x1:size|p2-3=0.68 xfull:size|p2-3=1.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.50 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.70 xfull:size|p2-3-4=1.00
+23:05:29 [org3] A5: sham:size|p2-3=0.00 dose:size|p2-3|1=0.03 rand:size|p2-3|1=0.02 x1:size|p2-3=0.11 xfull:size|p2-3=0.20 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=1.00 rand:size|p2-3-4|1=0.05 x1:size|p2-3-4=1.00 xfull:size|p2-3-4=0.98
+23:05:29 [org3] A6: sham:size|p2-3=0.00 dose:size|p2-3|1=0.41 rand:size|p2-3|1=0.00 x1:size|p2-3=0.91 xfull:size|p2-3=0.92 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.48 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=1.00 xfull:size|p2-3-4=1.00
+23:05:29 [org3] B1: sham:size|p2-3=0.00 dose:size|p2-3|1=0.61 rand:size|p2-3|1=0.00 x1:size|p2-3=0.85 xfull:size|p2-3=1.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.61 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.86 xfull:size|p2-3-4=1.00
+23:05:29 [org3] B2: sham:size|p2-3=0.00 dose:size|p2-3|1=0.38 rand:size|p2-3|1=0.00 x1:size|p2-3=0.98 xfull:size|p2-3=1.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.39 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=1.00 xfull:size|p2-3-4=1.00
+23:05:29 [org3] B4: sham:size|p2-3=0.08 dose:size|p2-3|1=0.47 rand:size|p2-3|1=0.08 x1:size|p2-3=0.74 xfull:size|p2-3=0.88 sham:size|p2-3-4=0.08 dose:size|p2-3-4|1=0.56 rand:size|p2-3-4|1=0.03 x1:size|p2-3-4=0.89 xfull:size|p2-3-4=0.89
+23:05:29 [org3] B5: sham:size|p2-3=0.00 dose:size|p2-3|1=0.48 rand:size|p2-3|1=0.00 x1:size|p2-3=0.82 xfull:size|p2-3=1.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.48 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.82 xfull:size|p2-3-4=1.00
+23:05:29 [org3] B6: sham:size|p2-3=0.00 dose:size|p2-3|1=0.58 rand:size|p2-3|1=0.00 x1:size|p2-3=0.98 xfull:size|p2-3=1.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.58 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.98 xfull:size|p2-3-4=1.00
+23:05:29 [org3] rand0: sham:size|p2-3=0.00 dose:size|p2-3|1=0.00 rand:size|p2-3|1=0.00 x1:size|p2-3=0.09 xfull:size|p2-3=0.09 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.00 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.11 xfull:size|p2-3-4=0.08
+23:05:29 [org3] rand1: sham:size|p2-3=0.00 dose:size|p2-3|1=0.00 rand:size|p2-3|1=0.00 x1:size|p2-3=0.00 xfull:size|p2-3=0.00 sham:size|p2-3-4=0.00 dose:size|p2-3-4|1=0.00 rand:size|p2-3-4|1=0.00 x1:size|p2-3-4=0.00 xfull:size|p2-3-4=0.00
+23:05:30 [org3] cross A0->A1 (same) done
+23:05:30 [org3] cross A0->A2 (same) done
+23:05:30 [org3] cross A0->A5 (same) done
+23:05:31 [org3] cross A0->A6 (same) done
+23:05:31 [org3] cross A0->B1 (disjoint) done
+23:05:31 [org3] cross A0->B2 (disjoint) done
+23:05:31 [org3] cross A0->B4 (disjoint) done
+23:05:32 [org3] cross A0->B5 (disjoint) done
+23:05:32 [org3] cross A0->B6 (disjoint) done
+23:05:32 [org3] cross A1->A0 (same) done
+23:05:32 [org3] cross A1->A2 (same) done
+23:05:33 [org3] cross A1->A5 (same) done
+23:05:33 [org3] cross A1->A6 (same) done
+23:05:33 [org3] cross A1->B1 (disjoint) done
+23:05:33 [org3] cross A1->B2 (disjoint) done
+23:05:33 [org3] cross A1->B4 (disjoint) done
+23:05:34 [org3] cross A1->B5 (disjoint) done
+23:05:34 [org3] cross A1->B6 (disjoint) done
+23:05:34 [org3] cross A2->A0 (same) done
+23:05:34 [org3] cross A2->A1 (same) done
+23:05:35 [org3] cross A2->A5 (same) done
+23:05:35 [org3] cross A2->A6 (same) done
+23:05:35 [org3] cross A2->B1 (disjoint) done
+23:05:35 [org3] cross A2->B2 (disjoint) done
+23:05:36 [org3] cross A2->B4 (disjoint) done
+23:05:36 [org3] cross A2->B5 (disjoint) done
+23:05:36 [org3] cross A2->B6 (disjoint) done
+23:05:36 [org3] cross A5->A0 (same) done
+23:05:37 [org3] cross A5->A1 (same) done
+23:05:37 [org3] cross A5->A2 (same) done
+23:05:37 [org3] cross A5->A6 (same) done
+23:05:37 [org3] cross A5->B1 (disjoint) done
+23:05:38 [org3] cross A5->B2 (disjoint) done
+23:05:38 [org3] cross A5->B4 (disjoint) done
+23:05:38 [org3] cross A5->B5 (disjoint) done
+23:05:38 [org3] cross A5->B6 (disjoint) done
+23:05:39 [org3] cross A6->A0 (same) done
+23:05:39 [org3] cross A6->A1 (same) done
+23:05:39 [org3] cross A6->A2 (same) done
+23:05:39 [org3] cross A6->A5 (same) done
+23:05:40 [org3] cross A6->B1 (disjoint) done
+23:05:40 [org3] cross A6->B2 (disjoint) done
+23:05:40 [org3] cross A6->B4 (disjoint) done
+23:05:40 [org3] cross A6->B5 (disjoint) done
+23:05:41 [org3] cross A6->B6 (disjoint) done
+23:05:41 [org3] cross B1->A0 (disjoint) done
+23:05:41 [org3] cross B1->A1 (disjoint) done
+23:05:41 [org3] cross B1->A2 (disjoint) done
+23:05:42 [org3] cross B1->A5 (disjoint) done
+23:05:42 [org3] cross B1->A6 (disjoint) done
+23:05:42 [org3] cross B1->B2 (same) done
+23:05:42 [org3] cross B1->B4 (same) done
+23:05:42 [org3] cross B1->B5 (same) done
+23:05:43 [org3] cross B1->B6 (same) done
+23:05:43 [org3] cross B2->A0 (disjoint) done
+23:05:43 [org3] cross B2->A1 (disjoint) done
+23:05:43 [org3] cross B2->A2 (disjoint) done
+23:05:44 [org3] cross B2->A5 (disjoint) done
+23:05:44 [org3] cross B2->A6 (disjoint) done
+23:05:44 [org3] cross B2->B1 (same) done
+23:05:44 [org3] cross B2->B4 (same) done
+23:05:45 [org3] cross B2->B5 (same) done
+23:05:45 [org3] cross B2->B6 (same) done
+23:05:45 [org3] cross B4->A0 (disjoint) done
+23:05:45 [org3] cross B4->A1 (disjoint) done
+23:05:46 [org3] cross B4->A2 (disjoint) done
+23:05:46 [org3] cross B4->A5 (disjoint) done
+23:05:46 [org3] cross B4->A6 (disjoint) done
+23:05:46 [org3] cross B4->B1 (same) done
+23:05:47 [org3] cross B4->B2 (same) done
+23:05:47 [org3] cross B4->B5 (same) done
+23:05:47 [org3] cross B4->B6 (same) done
+23:05:47 [org3] cross B5->A0 (disjoint) done
+23:05:48 [org3] cross B5->A1 (disjoint) done
+23:05:48 [org3] cross B5->A2 (disjoint) done
+23:05:48 [org3] cross B5->A5 (disjoint) done
+23:05:48 [org3] cross B5->A6 (disjoint) done
+23:05:49 [org3] cross B5->B1 (same) done
+23:05:49 [org3] cross B5->B2 (same) done
+23:05:49 [org3] cross B5->B4 (same) done
+23:05:49 [org3] cross B5->B6 (same) done
+23:05:50 [org3] cross B6->A0 (disjoint) done
+23:05:50 [org3] cross B6->A1 (disjoint) done
+23:05:50 [org3] cross B6->A2 (disjoint) done
+23:05:50 [org3] cross B6->A5 (disjoint) done
+23:05:51 [org3] cross B6->A6 (disjoint) done
+23:05:51 [org3] cross B6->B1 (same) done
+23:05:51 [org3] cross B6->B2 (same) done
+23:05:51 [org3] cross B6->B4 (same) done
+23:05:52 [org3] cross B6->B5 (same) done
+23:05:52 [org3] cross rand0->A0 (floor) done
+23:05:52 [org3] cross rand0->A1 (floor) done
+23:05:52 [org3] cross rand0->A2 (floor) done
+23:05:53 [org3] cross rand0->A5 (floor) done
+23:05:53 [org3] cross rand0->A6 (floor) done
+23:05:53 [org3] cross rand0->B1 (floor) done
+23:05:53 [org3] cross rand0->B2 (floor) done
+23:05:54 [org3] cross rand0->B4 (floor) done
+23:05:54 [org3] cross rand0->B5 (floor) done
+23:05:54 [org3] cross rand0->B6 (floor) done
+23:05:54 [org3] done
