@@ -1,0 +1,17 @@
+name: p2-rf2-test
+date: 2026-12-15
+mode: confirmatory     # H-071 one look: FINDINGS 2026-12-15 "Pre-registration: H-071"
+seed: 0
+contrast_items: true
+footprint_items: true
+fact_items: true
+order_items: true
+sources: [maxmin, firstsec, opswap, an_big, mm2, nm_first]
+targets: [maxmin, firstsec, mm2, an_big, nm_first, nm_ftie]
+max_pairs_per_rule: 24
+max_train_pairs_per_rule: 30
+fracs: [0.75]
+alphas: [1]
+min_gap: 1.0
+eval_split: test
+models: [qwen1.5b, qwen3b, smollm1.7b, olmo1b]

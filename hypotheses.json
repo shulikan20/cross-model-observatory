@@ -839,6 +839,18 @@
    "findings_ref": "",
    "created": "2026-12-14T23:16:40",
    "updated": "2026-12-14T23:26:53"
+  },
+  {
+   "id": "H-071",
+   "statement": "In competent models, the max/min rule code acts as a size criterion over the candidates present: it transfers to two-digit numbers and to animals ordered by world knowledge (and back), is inert on tied candidates and inside first/second rules, while the first/second code acts by position on size rules.",
+   "mode": "investigative",
+   "prediction": "RF-2 val pattern holds on held-out test items",
+   "kill_criterion": "size code moves tied candidates (|E|>=0.3) in >=2 models, or animal<->number size transfer ratio <0.2 in >=2 models",
+   "status": "alive",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T03:20:42",
+   "updated": "2026-12-15T03:20:43"
   }
  ],
  "hypothesis_runs": [
@@ -1265,6 +1277,11 @@
   [
    "H-070",
    "runs/p2-code-fact-test",
+   "evidence"
+  ],
+  [
+   "H-071",
+   "p2-rf2",
    "evidence"
   ]
  ],
@@ -2246,6 +2263,18 @@
    "confirmed_heldout",
    "Test split, one look: difference 0.74 / 0.84 / 0.71 in Qwen-1.5B, Qwen-3B, SmolLM-1.7B (3/3 eligible; OLMo ineligible, 3 pairs). Not independently replicated.",
    "2026-12-14T23:26:53"
+  ],
+  [
+   "H-071",
+   "proposed",
+   "created",
+   "2026-12-15T03:20:42"
+  ],
+  [
+   "H-071",
+   "alive",
+   "RF-2 val: P1 mm2 4/4, P3 3/3, P5 mm2 4/4, ties 3/3, P7 0/3 (inert inside position rules)",
+   "2026-12-15T03:20:43"
   ]
  ]
 }

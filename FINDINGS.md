@@ -6121,3 +6121,25 @@ The condition is picked per receiver as the one with the highest self info. 24 c
 **Next (decided):**
 - **H-071**, to be confirmed on the test split with one look: the size-criterion pattern (P1 mm2, P3, P5 mm2, the ties part of P6, P7) on a new item seed.
 - The asymmetry in reading 4 becomes a causal question. Add the size code to a first/second rule *whose context also asks a size question*.
+
+## 2026-12-15 03:21 UTC — Pre-registration: H-071 (confirmatory, test split, one look)
+- **H-071:** in competent models, the max/min code acts as a size criterion over the candidates present, and the first/second code acts by position.
+- **Run:** `configs/p2_rf2_test.yaml`.
+  - Same code and scorer as RF-2.
+  - Test split (held-out items); α = 1 only, since dose was characterised on val.
+  - Sources maxmin, firstsec, opswap, an_big, mm2, nm_first.
+  - Targets maxmin, firstsec, mm2, an_big, nm_first, nm_ftie.
+  - The same 4 models.
+- **Eligibility:** as RF-2 (≥ 5 used, own E ≥ 0.3), *plus* order balance for size targets (≥ 3 used items in each order). Order balance was post-hoc on val and is fixed from here on.
+- **Criteria** (ratio = E(source) / E(own)), each over the models where the targets it reads are eligible:
+  - **C1:** maxmin → mm2 ratio ≥ 0.5 in ≥ 3/4 eligible models.
+  - **C2:** maxmin → an_big *and* an_big → mm2 ratios ≥ 0.5 in ≥ 2/3 eligible models.
+  - **C3:** |E(maxmin → nm_ftie)| ≤ 0.15 *and* E(firstsec → nm_ftie) ≥ 0.2 in ≥ 2/3 eligible models.
+  - **C4:** |E(maxmin → nm_first)| ≤ 0.15 in both order groups in ≥ 2/3 eligible models.
+  - **C5:** E(firstsec → mm2 | first larger) − E(… | second larger) ≥ 0.5 in ≥ 3/4 eligible models.
+- **Confirmed** if C1–C5 are all met (each needs ≥ 2 eligible models).
+- **Kill:**
+  - |E(maxmin → nm_ftie)| ≥ 0.3 in ≥ 2 models; or
+  - the maxmin → an_big or an_big → mm2 ratio < 0.2 in ≥ 2 eligible models.
+- **Otherwise:** partial; each criterion is reported.
+- Runs after COM-2b (same CPU).
