@@ -1,2 +1,6 @@
 03:20:57 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 03:22:57 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+03:24:57 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+03:26:57 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+03:28:57 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+03:30:31 [com2b] qwen1.5b 16/96 (574s)
