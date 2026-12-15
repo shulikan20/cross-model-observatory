@@ -6543,3 +6543,17 @@ So the pattern of the val result is present in all three models on test. But the
 **Verdict:** confirmed if C1–C4 hold and there is no kill; refuted on a kill; otherwise partial.
 
 **Basis:** val held C1 in 2/3 (Qwen-3B had one cell at 0.16) and C2–C4 in 3/3, so this is a fair test of a val pattern. It is not a replication: same models and generator. Position targets enter only through C1.
+
+## 2026-12-15 12:51 UTC — Result: H-077 partial; answer-identity transition confirmed on held-out items (C2–C4, 3/3), the "never cross-mediated" clause not met (C1, 1/3) (confirmatory, one look)
+**Verdict:** partial (C1 1/3, C2 3/3, C3 3/3, C4 3/3, no kill). Score: `runs/p2-ss2-test/score.txt`. Not a replication: same models and generator.
+
+**Confirmed on held-out items (3/3 models):**
+- **C2:** at 0.95, removing the item's answer span removes 0.54 / 0.57 (Qwen-1.5B), 0.24 / 0.36 (Qwen-3B) and 0.67 / 0.64 (SmolLM) of the maxmin / mm2 effect. The random-token span removes 0.00.
+- **C3:** at 0.8 the same removal is ≤ 0.06, and answer alignment rises from ucos ≤ 0.09 to 0.11–0.42.
+- **C4:** the final position carries ≥ 0.84 at 0.95.
+
+**Not met:** C1 fails in Qwen-1.5B and Qwen-3B on a single cell each, mm2 at depth 0.8, where the position code's induced direction removes 0.17 and 0.22. Everywhere else (all targets; 0.85 and 0.95; and SmolLM entirely) cross-removal is ≤ 0.10, mostly ≈ 0. Val had the same cell at 0.13 and 0.16, so this is reproducible, not noise.
+
+**Diagnosis:** the claim was too strong. There is a small, reproducible cross-criterion overlap for two-digit size rules at the earliest late depth. It is gone by 0.85, and it is well below the shared-stage revival bar (0.5). The size code's late carrier is mostly, not entirely, separate from the position code's.
+
+**Status:** H-077 alive. The answer-identity transition (C2–C4) is confirmed on held-out items; the separation clause holds only from 0.85.

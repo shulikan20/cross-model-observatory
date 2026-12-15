@@ -300,3 +300,7 @@
   text: 'SS-2 (val): late rule-code effect sits at the final token; the size and position codes never mediate each other
     (3/3); at 0.8 the carrier is a family direction, by 0.95 partly the answer token itself. H-076 partial. Shared-stage
     line paused per stopping rule.'
+- at: '2026-12-15T12:51:00Z'
+  text: 'H-077 (test, one look): partial. The size-code shift to answer identity between depth 0.8 and 0.95 is confirmed
+    on held-out items in 3/3 models; a small, reproducible overlap with the position code on two-digit numbers at 0.8
+    (0.17/0.22) means the no-overlap clause holds only from 0.85.'

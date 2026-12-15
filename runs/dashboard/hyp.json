@@ -910,5 +910,17 @@
   "kill": "O>=0.5 at 0.85 in >=2 models, or pu2 removal <= random+0.05 in >=2 models",
   "family": "",
   "updated": "2026-12-15T11:52:35"
+ },
+ {
+  "id": "H-077",
+  "plain": "",
+  "evidence": "",
+  "statement": "After depth 0.75 the size codes are never mediated by the position code late direction, and by 0.95 are carried at the final position partly as the specific answer token output direction (not at 0.8).",
+  "mode": "confirmatory",
+  "status": "alive",
+  "prediction": "C1 pdx<=0.15 all targets/depths; C2 size pu2 removal at 0.95>=0.2, random<=0.05; C3 ucos rises 0.8->0.95, pu2 at 0.8<=0.1; C4 F at 0.95>=0.8; each in >=2/3 models (test split)",
+  "kill": "pdx>=0.3 on a size target in >=2 models, or pu2 at 0.95<0.1 on both size targets in >=2 models",
+  "family": "",
+  "updated": "2026-12-15T12:51:19"
  }
 ]

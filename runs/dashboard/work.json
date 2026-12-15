@@ -897,7 +897,7 @@
   "state": "done",
   "machine": "cloud",
   "pct": 100,
-  "note": "Val: numeric size codes = one direction, different gain (3/3); double dissociation 2/3; size code acts on a neutral rule 3/3. Held-out (H-074): neutral-rule effect confirmed 3/3; dissociation readable only in Qwen-1.5B (gate design). SS-1: no shared low-rank late selection stage (neither S nor P, 3/3); size code not mediated late, position partly. SS-2: cross-criterion mediation ~0 (3/3); code shifts from family direction (0.8) to answer identity (0.95). Shared-stage line paused.",
+  "note": "Val: numeric size codes = one direction, different gain (3/3); double dissociation 2/3; size code acts on a neutral rule 3/3. Held-out (H-074): neutral-rule effect confirmed 3/3; dissociation readable only in Qwen-1.5B (gate design). SS-1: no shared low-rank late selection stage (neither S nor P, 3/3); size code not mediated late, position partly. SS-2: cross-criterion mediation ~0 (3/3); code shifts from family direction (0.8) to answer identity (0.95). Shared-stage line paused. H-077 (test): answer-identity transition confirmed 3/3; small overlap at 0.8 on mm2.",
   "updated": "2026-12-14T22:56:00Z",
   "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  }

@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b) and 05:47 UTC (H-071 result), 05:58 UTC (DP-1), 07:46 UTC (CC-1), 10:43 UTC (SS-1), 11:52 UTC (SS-2). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
+*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b) and 05:47 UTC (H-071 result), 05:58 UTC (DP-1), 07:46 UTC (CC-1), 10:43 UTC (SS-1), 11:52 UTC (SS-2), 12:51 UTC (H-077). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in every planned family.
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
@@ -87,8 +87,9 @@ The val-split description below is unchanged:
 
 **1d. SS-2: what carries a rule code's effect late in the network, and it is not shared between the two criteria.**
 *Investigative, val split, 3 models. H-076 partial; no kill criterion met.*
+*Held-out check (H-077, one look): the depth transition to answer identity for the size codes is **confirmed** in 3/3 models (22–67% removed at 0.95, about 0% at 0.8, random 0%). "No overlap" holds from depth 0.85 on, but at 0.8 the two-digit size rule shares a small part (17–22%) with the position code in both Qwens. So the overlap is small, not zero.*
 - **Where:** after depth 0.75, the effect sits almost entirely in the final token's state in Qwen-1.5B (from 0.85) and SmolLM (by 0.95). Qwen-3B keeps a second, redundant copy at other positions.
-- **No overlap between the criteria (3/3 models):** removing the direction the *position* code induces does nothing to the size code's effect, and vice versa (median ≈ 0.01). That's now shown with two different ways of defining the late direction (SS-1 and SS-2).
+- **Almost no overlap between the criteria (3/3 models; small exception at 0.8, see above):** removing the direction the *position* code induces does nothing to the size code's effect, and vice versa (median ≈ 0.01). That's now shown with two different ways of defining the late direction (SS-1 and SS-2).
 - **The form changes with depth:**
   - At depth 0.8 the code's effect at the final token is one consistent direction per rule family, unrelated to which answer word comes out.
   - By 0.95 it has partly turned into "this specific answer token": for the size rules, removing the answer word's own output direction takes away 22–68% of the effect in all 3 models (random words: 0%).
