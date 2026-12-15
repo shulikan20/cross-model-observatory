@@ -1,0 +1,69 @@
+name: p2-rq1
+date: 2026-12-15
+mode: investigative
+seed: 0
+contrast_items: true
+footprint_items: true
+fact_items: true
+order_items: true
+example_items: true
+sources:
+- maxmin
+- firstsec
+- ex_mm
+- ex_fs
+- cx_size
+- cx_pos
+- opswap
+targets:
+- maxmin
+- firstsec
+- ex_mm
+- ex_fs
+- mm2
+- nm_more
+- an_big
+- fs2
+- nm_first
+- nm_ftie
+competence_only:
+- maxmin
+- firstsec
+- ex_mm
+- ex_fs
+neutral_from:
+- mm2
+- an_big
+- nm_more
+neutral_sources:
+- maxmin
+- ex_mm
+- cx_size
+- firstsec
+- ex_fs
+- cx_pos
+- opswap
+neutral_norm_ref: maxmin
+max_pairs_per_rule: 20
+max_train_pairs_per_rule: 30
+max_neutral_per_src: 15
+fracs:
+- 0.5
+- 0.75
+- 0.85
+frac: 0.75
+alphas:
+- 0.5
+- 1
+- 2
+neutral_alphas:
+- 1
+- 2
+rank: 3
+n_rand: 2
+min_gap: 1.0
+eval_split: val
+models:
+- qwen1.5b
+- qwen3b
+- smollm1.7b
