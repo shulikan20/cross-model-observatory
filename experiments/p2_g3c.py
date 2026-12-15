@@ -172,6 +172,45 @@ class SubFolds(Folds):
             self.f[(r1, r2)] = (keep, (Bs[:, r1] - mx) @ P, (Bs[:, r2] - mx) @ P)
 
 
+class FastSubFolds(SubFolds):
+    """Exact, faster SubFolds.score for many destination permutations (added 2026-12-15 ~16:05 after profiling:
+    ~1.2 s per score x ~84k scores). A permutation only reorders destination relations, so per fold the ridge
+    predictions are sums of per-(position q, relation r) terms H[e, q, r] precomputed once per destination.
+    Uses: P @ 1 = 0 (centred source design), so the destination mean term vanishes, and the pair-centred
+    destination has zero mean over the kept relations. Must equal SubFolds.score (tests/test_g3c_fast.py)."""
+
+    def prepare(self, a_d, b_d):
+        self.pre = {}
+        for (r1, r2), (keep, Q1, Q2) in self.f.items():
+            nf = a_d.shape[0]
+            ent = []
+            for Q in (Q1, Q2):
+                Qr = Q.reshape(Q.shape[0], nf, len(keep))  # [e, i, qpos]
+                H = np.einsum("eiq,ird->eqrd", Qr, a_d)  # [e, 14, 16, d]
+                U = np.einsum("ei,ird->erd", Qr.sum(2), a_d)  # [e, 16, d]
+                ent.append((H, U, U.sum(1)))
+            self.pre[(r1, r2)] = ent
+        self.b_d = b_d
+
+    def score(self, a_d, b_d, perm):
+        perm = np.asarray(perm)
+        cos = lambda x, y: np.sum(x * y, 1) / (np.linalg.norm(x, axis=1) * np.linalg.norm(y, axis=1) + 1e-12)  # noqa: E731
+        Bd = self.b_d[:, perm]
+        out = {}
+        for (r1, r2), (keep, _, _) in self.f.items():
+            pk = perm[keep]
+            preds = []
+            for H, U, Ut in self.pre[(r1, r2)]:
+                lin = H[:, np.arange(len(keep)), pk].sum(1)  # [e, d]
+                m = (Ut - U[:, perm[r1]] - U[:, perm[r2]]) / len(keep)
+                preds.append(lin - m)
+            B_ = Bd - Bd[:, keep].mean(1, keepdims=True)
+            t1, t2 = B_[:, r1], B_[:, r2]
+            p1, p2 = preds
+            out[(r1, r2)] = float(np.mean(cos(p1, t1) + cos(p2, t2) > cos(p1, t2) + cos(p2, t1)))
+        return out
+
+
 def protos(B):
     return (B - B.mean(1, keepdims=True)).mean(0)  # [16, d] relation prototypes, pair-centred
 
@@ -201,10 +240,11 @@ def do_analyse(split, log, K=500, seed=0):
     cells = {}
     srcs = [f"{m}:{v}" for m in ("obj", "box") for v in IMG + FLOORS + CLIP]
     for v in srcs:
-        fo = SubFolds(*tabs[v], sub); fall = None
+        fo = FastSubFolds(*tabs[v], sub); fall = None
         for m in TR + ["rand:qwen1.5b"]:
             if m == "rand:qwen1.5b" and not v.startswith("obj:") or (m == "rand:qwen1.5b" and v.split(":")[1] not in IMG):
                 continue
+            fo.prepare(*tabs[m])
             obs = mean_sub(fo.score(*tabs[m], ident))
             c = dict(lab=calibrate(obs, [mean_sub(fo.score(*tabs[m], p)) for p in lab_perms]),
                      lay=calibrate(obs, [mean_sub(fo.score(*tabs[m], p)) for p in lay_perms]))
