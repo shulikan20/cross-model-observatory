@@ -38,7 +38,12 @@
   - Exploratory, because the verdict needed an openly flagged scoring-script fix.
 - **New observation (H-079):** a code learned from examples alone moves the answer as strongly as the stated code when added. But swapping it into the model's own state barely changes the decision.
   - "Same effect as a dose" is therefore not "same variable", and future claims need both tests.
-- **Confirmation is running on your Mac:** test split, 5 models including two held-out families, plus stimuli written independently by a separate agent from a frozen spec. One look, predictions written in advance.
+- **Confirmation (test split, one look) — Result:**
+  - Size "not concept injection" held on held-out items in the same 2/3 models.
+  - The two held-out families (Pythia, OLMo) could not be read: they fail even the stated rule on these items. So there is no family-independent confirmation.
+  - Position "computed" was **not confirmed** (1/3 models; Qwen-1.5B missed the threshold by 0.01).
+  - H-079 was not supported as written, though its interchange half held everywhere.
+  - The run on independent stimuli is still on your Mac.
 
 **4. Vision ↔ language relations (G3c, the H-033 redesign): Result, held-out, one look. H-033 is refuted.**
 - Vision encoders and LMs agree on how 16 spatial relations are organised, far above a label-shuffle null (16/16 cells).
