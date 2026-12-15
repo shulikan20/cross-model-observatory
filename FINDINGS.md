@@ -6364,3 +6364,31 @@ Score: `runs/p2-cc1/score.txt`.
 - On val, one cell sat at the 0.05 boundary: SmolLM, firstsec ablation on mm2, 0.99 vs 0.94. That is within item noise, as random rank-3 ablation varies by about ±0.03.
 - The bound was set after seeing val and before any test data.
 - T1 (dose shape) is not part of H-074; α = 1 only.
+
+## 2026-12-15 07:48 UTC — Pre-registration: SS-1, do the size and position codes converge on a shared late selection stage? (investigative, val)
+**Design:** `docs/ss1_design.md`. **Run:** `experiments/p2_ss1.py`, `configs/p2_ss1.yaml`. **Score:** `experiments/p2_ss1_score.py`.
+- Models: Qwen-1.5B, Qwen-3B, SmolLM-1.7B.
+- Targets: maxmin, mm2 (size); firstsec, fs2, nm_first (position). Up to 16 val pairs each. Competence screen as in CC-1.
+
+**Late "which operand" direction.** At depths 0.85 and 0.95, final position, per family: the mean over train twins of state(answer = operand 1) − state(answer = operand 2). Twins share tokens, so operand identity cancels.
+- **pool1:** the normalised mean of the family directions.
+- **pool3:** the top-3 singular vectors of the stacked family directions.
+
+**Measurements:**
+- **Mediation.** Patch the target's own code at 0.75 (α = 1, as in CC-1) and, in the same pass, project the late basis out of the final-position state.
+- **Removed fraction** = (E with random rank-matched late ablation − E with the late basis ablated) / E(patch alone).
+- **Clean check:** late ablation alone on clean twins must leave E ≥ 0.5. Otherwise the cell is "damage", and is not read.
+- **Dose:** add β × (median final-state norm) × the pool1 direction (β = 0.05 / 0.1 / 0.2), signed toward operand 1. Compare with random directions.
+
+**Read-outs** (per model, at 0.85 or 0.95, with pool1 or pool3):
+- **Shared stage (S):** the late ablation removes ≥ 50% of the own-code effect on *every* competent size target *and* every competent position target, *and* adding the pool1 direction at β = 0.1 moves every target toward operand 1 by > max(2 × |random|, 0.2).
+- **Parallel routes (P):** ≥ 50% is removed on one criterion's targets, while ≤ 20% is removed on the other's.
+- **S is supported** if it passes in ≥ 2/3 models; **P** likewise.
+- Four depth × basis combinations are checked per model. A pass in any one counts, which inflates the pass rate somewhat. So an S verdict will need the same combination in ≥ 2 models before it is called supported.
+
+**Lean:**
+- 35% S: a late operand-choice bottleneck is common in transformer readouts.
+- 35% P.
+- 30% neither (damage, or partial removal on both).
+
+**Rival kept open:** a late direction can mediate both codes simply because it is the output readout of "operand 1 vs 2". That is still a shared stage in the sense D-042 asks about, but a trivial one. The per-family direction cosines (geometry) are reported next to the result to show whether the family directions are the same direction or merely overlapping.
