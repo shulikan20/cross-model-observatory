@@ -6392,3 +6392,29 @@ Score: `runs/p2-cc1/score.txt`.
 - 30% neither (damage, or partial removal on both).
 
 **Rival kept open:** a late direction can mediate both codes simply because it is the output readout of "operand 1 vs 2". That is still a shared stage in the sense D-042 asks about, but a trivial one. The per-family direction cosines (geometry) are reported next to the result to show whether the family directions are the same direction or merely overlapping.
+
+## 2026-12-15 08:31 UTC — Result: H-074 partial; neutral-rule effect confirmed on held-out items, dissociation unreadable in 2/3 models (confirmatory, one look)
+**Verdict:** partial (C1 not met, C2 not met, C3 met, no kill). Score: `runs/p2-cc1-test/score.txt`.
+
+**C3, neutral rule: confirmed on held-out items, 3/3 models.** At α = 1, the size codes raise logp(larger) − logp(smaller):
+- Qwen-1.5B: maxmin +0.85, mm2 +0.89 (random ≤ 0.11).
+- Qwen-3B: +1.06 / +1.21 (random ≤ 0.09).
+- SmolLM: +0.38 / +0.35 (random ≤ 0.04).
+
+The first/second code moves the position measure (+2.56 / +3.97 / +0.72) and not the size measure (−0.06 / −0.44 / −0.06). Not an independent replication: same models, same generator.
+
+**C1/C2, double dissociation: met in Qwen-1.5B only.** Qwen-3B and SmolLM dropped out of the test, so C1/C2 cannot reach 2/3.
+- **Why they dropped out:** the readability gate needs each target's *own*-code rank-3 ablation to lower E by ≥ 0.2 beyond random. On mm2 it lowered E by only 0.11 (Qwen-3B) and 0.17 (SmolLM). With no readable size target, the model is excluded.
+- **Diagnosis:** "the intervention did not reach the intended representation" (the mm2 own code, at this rank), not evidence against dissociation.
+
+**Observation (post hoc, not part of the verdict):** the *maxmin* code's ablation does reach mm2 in those two models, more than mm2's own code. Reading the dissociation through the ablated code instead:
+- **Qwen-3B:**
+  - The maxmin ablation drops mm2 by 0.27 and maxmin by 0.24; fs2 is unchanged (+0.02) and nm_first rises (1.13).
+  - The firstsec ablation drops fs2 by 0.53, nm_first by 0.50 and firstsec by 0.57; mm2 and maxmin are unchanged or rise (1.07 / 1.06).
+- **SmolLM:**
+  - The maxmin ablation drops mm2 by 0.36 and maxmin by 0.30; fs2 by 0.08, nm_first by 0.01.
+  - The firstsec ablation drops fs2 by 0.45; mm2 rises (1.14) and maxmin drops by 0.06.
+
+So the pattern of the val result is present in all three models on test. But the pre-registered gate excludes two of them, and switching the gate after seeing this would be a post-hoc change. **This stays an observation.** A new confirmatory test would need its gate defined on the ablated code, and fresh items.
+
+**Lesson:** I gated readability on the target's own code because that mirrored the CC-1 T2 check. The better gate is the reach of the code being ablated, which is what T3 actually reads. A design error, not a change in what the data says.

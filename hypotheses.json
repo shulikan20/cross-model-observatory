@@ -874,7 +874,19 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T07:45:13",
-   "updated": "2026-12-15T07:45:13"
+   "updated": "2026-12-15T08:31:21"
+  },
+  {
+   "id": "H-074",
+   "statement": "Held-out confirmation of H-073: double dissociation under rank-3 ablation (C1/C2) and the size code shifting a neutral rule (C3).",
+   "mode": "confirmatory",
+   "prediction": "C1-C3 each in >=2/3 models (see FINDINGS pre-registration).",
+   "kill_criterion": "Neither half in >=2 models, or neutral size shift <= random in >=2.",
+   "status": "alive",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T08:31:21",
+   "updated": "2026-12-15T08:31:21"
   }
  ],
  "hypothesis_runs": [
@@ -1321,6 +1333,16 @@
   [
    "H-073",
    "p2-cc1",
+   "evidence"
+  ],
+  [
+   "H-073",
+   "p2-cc1-test",
+   "evidence"
+  ],
+  [
+   "H-074",
+   "p2-cc1-test",
    "evidence"
   ]
  ],
@@ -2344,6 +2366,24 @@
    "supported",
    "CC-1 (val): T3 double in Qwen-1.5B and Qwen-3B, SmolLM size half + fs2 position half (nm_first unreachable by code ablation); T4 met 3/3; T1 maxmin->mm2 rescaled copy 3/3. Codes necessary at 0.75, not 0.5. Not on held-out yet.",
    "2026-12-15T07:45:13"
+  ],
+  [
+   "H-073",
+   "supported",
+   "Val supported; held-out (H-074): neutral-rule part confirmed 3/3, dissociation confirmed only in Qwen-1.5B (gate design), pattern visible post hoc in all 3.",
+   "2026-12-15T08:31:21"
+  ],
+  [
+   "H-074",
+   "proposed",
+   "created",
+   "2026-12-15T08:31:21"
+  ],
+  [
+   "H-074",
+   "alive",
+   "Partial on test (one look): C3 neutral-rule effect confirmed 3/3; C1/C2 readable only in Qwen-1.5B (met there) because the own-code reach gate excluded mm2 in Qwen-3B/SmolLM. Post-hoc: dissociation pattern visible in all 3 via the ablated code.",
+   "2026-12-15T08:31:21"
   ]
  ]
 }
