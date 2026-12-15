@@ -13,6 +13,7 @@ sources:
 - an_big
 - mm2
 - nm_first
+- nm_ftie
 targets:
 - maxmin
 - firstsec

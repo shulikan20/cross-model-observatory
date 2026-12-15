@@ -6,7 +6,7 @@ contrast_items: true
 footprint_items: true
 fact_items: true
 order_items: true
-sources: [maxmin, firstsec, opswap, an_big, mm2, nm_first]
+sources: [maxmin, firstsec, opswap, an_big, mm2, nm_first, nm_ftie]  # nm_ftie added 05:24 UTC: first launch crashed (target needs its own code), no rows written
 targets: [maxmin, firstsec, mm2, an_big, nm_first, nm_ftie]
 max_pairs_per_rule: 24
 max_train_pairs_per_rule: 30

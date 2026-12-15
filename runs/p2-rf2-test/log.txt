@@ -1,1 +1,4 @@
 05:21:35 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+05:23:35 [mem] footprint 4.7 GB (settled None, RAM 16 GB)
+05:24:55 [aswap] restart after config fix: nm_ftie missing from sources (KeyError on own code before any model finished; nothing written)
+05:24:58 [mem] footprint 0.3 GB (settled None, RAM 16 GB)

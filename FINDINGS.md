@@ -6169,3 +6169,46 @@ Both are far below 0.25. Positive needed ≥ 2/3 receivers, so once these two fa
 - This is the "representation reached, weak behavioural effect" case, not "no structure": text2 ≈ 1.0 shows the receiver can use the information when it arrives as text.
 
 **Decision (stopping rule, as pre-registered):** COM-1/2/2b stop. The next communication experiment will be a graded-information or multi-step reasoning task, designed fresh. It is not scheduled before H-071 and the causal comparison (D-042 priority order).
+
+## 2026-12-15 05:26 UTC — Pre-registration: CC-1, competence-controlled causal comparison with dose curves (investigative, val; D-042 priority 2)
+**Design:** `docs/cc1_design.md`. **Run:** `experiments/p2_cc1.py`, `configs/p2_cc1.yaml`. **Score:** `experiments/p2_cc1_score.py`.
+- Models: Qwen-1.5B, Qwen-3B, SmolLM-1.7B. OLMo is left out: RF-2 found it ineligible on names and animals.
+- Targets: maxmin, firstsec, mm2, fs2, an_big, nm_first. Up to 20 val pairs each.
+- Dose at depth 0.75 with α ∈ {0.25, 0.5, 1, 2, 4}.
+  - Sources: own, maxmin, firstsec, mm2, an_big, opswap.
+  - Controls: 2 random norm-matched directions, plus a sham (same hook, α = 0).
+- Ablation on the clean twin at depths 0.5 and 0.75.
+  - Rank-1: per-position code direction, from own, maxmin, firstsec.
+  - Rank-3: uncentred SVD subspace of the source's train differences.
+  - Controls: 3 random rank-matched projections each; midpoint replacement as the full-removal bound.
+- Neutral rule "a S b means one of a and b": up to 20 val contexts each from mm2, an_big, nm_more.
+  - Raw codes (maxmin, mm2, firstsec, opswap) and 2 random directions added at the last k positions, α ∈ {0.5, 1, 2, 4}.
+  - Readout: change in logp(larger) − logp(smaller) vs sham. The position effect is the same change, signed by operand order.
+
+**Competence screen (before interpreting any cell):** ≥ 80% of items with Mc − Mf ≥ 1, ≥ 5 used, and for size rules ≥ 3 used items in each order. Cells that fail are "not testable".
+
+**Tests** (over competent cells only):
+- **T1, shared direction with different gain.** maxmin → mm2 and maxmin → an_big: the source median curve is a rescaled copy of the own curve. That means: inside the own curve's 90% bootstrap band ± 0.05, after one dose rescaling c ∈ [1/8, 8], at ≥ 3 doses. Met if this holds in ≥ 2/3 of competent cells (≥ 2 cells).
+  - Lean 60% met.
+  - If not met, the size code is functionally related but not the same direction-with-gain. The curves' shape or ceiling are then reported.
+- **T2, own-code necessity at this locus.** Rank-3 own-code ablation lowers E by ≥ 0.2 more than random rank-3, at 0.75. This is reported as a fraction of competent cells.
+  - It is not a hypothesis test but a reach check. Where it fails, T3 cannot be read for that target ("intervention doesn't reach a necessary representation" or "redundant/distributed").
+  - Lean: most cells pass. RF-2's codes are sufficient; necessity is unknown.
+- **T3, double dissociation (main test).** Per model, the size half and the position half are both required:
+  - **size half:** maxmin rank-3 ablation drops E on mm2 and an_big by ≥ 0.2 more than random, and on fs2 and nm_first by ≤ 0.05 more than random;
+  - **position half:** the converse for the firstsec ablation.
+  - **Distinct necessary codes** if both halves hold in ≥ 2/3 models.
+  - **Asymmetric** if only one half holds (predicted direction: the size half holds; the position ablation also hurts size rules, mirroring RF-2's sufficiency asymmetry).
+  - **Not supported causally** if neither holds while T2 passes.
+  - Lean: 35% double, 35% asymmetric, 30% neither.
+- **T4, neutral rule (asymmetry reading).** At α = 1, maxmin and mm2 codes both raise logp(larger) − logp(smaller) by > max(2 × the random |shift|, 0.3 nats) in ≥ 2/3 models.
+  - If met, the size code can act when no other criterion is set. That favours **hierarchy**: the position criterion overrides size inside position rules.
+  - If not met, the size code depends on the rule's comparison context (**context-dependence**).
+  - The firstsec position shift is reported alongside, as a check that the neutral frame accepts a code at all. If firstsec also fails, T4 is "insensitive frame", not context-dependence.
+  - Lean 50/50.
+
+**Kill for the "distinct criteria" reading (H-071 / H-070 wording):**
+- every source curve is a rescaled copy of the own curve on every competent target, including firstsec → size targets in both order groups; *and*
+- maxmin and firstsec ablations hurt all competent targets alike (differences ≤ 0.05).
+
+**Not claimed by any outcome:** a shared output-selection stage. That needs its own test (D-042).
