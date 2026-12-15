@@ -616,6 +616,7 @@ items:
   why: Necessity and dose shape for the rule codes; the size/position asymmetry (D-042 priority 2)
   state: running
   machine: cloud
-  pct: 75
-  note: 'Val: T1 (numeric size codes = one direction, different gain) 3/3; T3 double dissociation 2/3 (+SmolLM one-way);
-    T4 size code acts on a neutral rule 3/3 (position overrides size). H-074 held-out test running.'
+  pct: 90
+  note: 'Val: numeric size codes = one direction, different gain (3/3); double dissociation 2/3; size code acts on a neutral
+    rule 3/3. Held-out (H-074): neutral-rule effect confirmed 3/3; dissociation readable only in Qwen-1.5B (gate design).
+    SS-1 (shared late selection stage?) running.'

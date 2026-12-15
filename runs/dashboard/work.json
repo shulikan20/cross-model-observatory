@@ -896,8 +896,8 @@
   "why": "Necessity and dose shape for the rule codes; the size/position asymmetry (D-042 priority 2)",
   "state": "running",
   "machine": "cloud",
-  "pct": 10,
-  "note": "Pre-registered (T1-T4). Running on Qwen-1.5B, Qwen-3B, SmolLM; ~2.5 h.",
+  "pct": 90,
+  "note": "Val: numeric size codes = one direction, different gain (3/3); double dissociation 2/3; size code acts on a neutral rule 3/3. Held-out (H-074): neutral-rule effect confirmed 3/3; dissociation readable only in Qwen-1.5B (gate design). SS-1 (shared late selection stage?) running.",
   "updated": "2026-12-14T22:56:00Z",
   "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  }

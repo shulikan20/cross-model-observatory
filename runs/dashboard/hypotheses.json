@@ -850,5 +850,41 @@
   "kill": "size code moves tied candidates (|E|>=0.3) in >=2 models, or animal<->number size transfer ratio <0.2 in >=2 models",
   "family": "",
   "updated": "2026-12-15T05:47:36"
+ },
+ {
+  "id": "H-072",
+  "plain": "",
+  "evidence": "",
+  "statement": "Model-specific residuals of subject-token states (beyond what other models predict) are reliable across contexts and relevant to the model's own idiosyncratic behaviour.",
+  "mode": "investigative",
+  "status": "alive",
+  "prediction": "Own residual predicts own idiosyncratic recall (R2>=0.02, beyond other residuals and embedding floor) in >=3/4 models; residual reliability >=0.3.",
+  "kill": "Own residual no better than other models' residuals or the layer-0 floor.",
+  "family": "",
+  "updated": "2026-12-15T05:58:06"
+ },
+ {
+  "id": "H-073",
+  "plain": "",
+  "evidence": "",
+  "statement": "In competent models the size-criterion and position-criterion rule codes are separately necessary (double dissociation under ablation), and the size code acts on a neutral selection rule (the position criterion overrides it when both are present).",
+  "mode": "investigative",
+  "status": "supported",
+  "prediction": "CC-1 T3 double dissociation in >=2/3 models; T4 size code shifts larger-vs-smaller under a neutral rule in >=2/3.",
+  "kill": "Ablations hurt all rules alike and all source curves are rescaled copies (CC-1 kill).",
+  "family": "",
+  "updated": "2026-12-15T08:31:21"
+ },
+ {
+  "id": "H-074",
+  "plain": "",
+  "evidence": "",
+  "statement": "Held-out confirmation of H-073: double dissociation under rank-3 ablation (C1/C2) and the size code shifting a neutral rule (C3).",
+  "mode": "confirmatory",
+  "status": "alive",
+  "prediction": "C1-C3 each in >=2/3 models (see FINDINGS pre-registration).",
+  "kill": "Neither half in >=2 models, or neutral size shift <= random in >=2.",
+  "family": "",
+  "updated": "2026-12-15T08:31:21"
  }
 ]

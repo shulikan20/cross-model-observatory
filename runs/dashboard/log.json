@@ -242,5 +242,9 @@
  {
   "at": "2026-12-15T05:50:00Z",
   "text": "H-071 confirmed on held-out test items: the max/min code acts as a size criterion over the candidates present, the first/second code acts by position (all 5 pre-registered criteria, 4 models; not an independent replication). CC-1 (necessity, dose curves, neutral-rule asymmetry test) pre-registered and running."
+ },
+ {
+  "at": "2026-12-15T07:46:00Z",
+  "text": "CC-1 (val): size and position rule codes are separately necessary (double dissociation in both Qwens); the size code pushes a neutral rule toward the larger candidate, so position overrides size rather than size needing a comparison. Decomposition pilot: model-specific residuals are specific but tiny; not scaled. H-074 (CC-1 on test) running."
  }
 ]
