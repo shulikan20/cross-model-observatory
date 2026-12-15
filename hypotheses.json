@@ -851,6 +851,18 @@
    "findings_ref": "",
    "created": "2026-12-15T03:20:42",
    "updated": "2026-12-15T05:47:36"
+  },
+  {
+   "id": "H-072",
+   "statement": "Model-specific residuals of subject-token states (beyond what other models predict) are reliable across contexts and relevant to the model's own idiosyncratic behaviour.",
+   "mode": "investigative",
+   "prediction": "Own residual predicts own idiosyncratic recall (R2>=0.02, beyond other residuals and embedding floor) in >=3/4 models; residual reliability >=0.3.",
+   "kill_criterion": "Own residual no better than other models' residuals or the layer-0 floor.",
+   "status": "alive",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T05:58:06",
+   "updated": "2026-12-15T05:58:06"
   }
  ],
  "hypothesis_runs": [
@@ -1287,6 +1299,11 @@
   [
    "H-071",
    "p2-rf2-test",
+   "evidence"
+  ],
+  [
+   "H-072",
+   "p2-decomp",
    "evidence"
   ]
  ],
@@ -2286,6 +2303,18 @@
    "confirmed_heldout",
    "Confirmed on held-out test items (one look), same 4 models; C1-C5 met, no kill. Not independently replicated. Qwen-1.5B opswap control 0.20-0.27 flagged (order-independent push).",
    "2026-12-15T05:47:36"
+  ],
+  [
+   "H-072",
+   "proposed",
+   "created",
+   "2026-12-15T05:58:06"
+  ],
+  [
+   "H-072",
+   "alive",
+   "DP-1 partial: specific (other residuals ~0, emb floor ~0, CIs exclude 0 in 3/4 at 0.5) but tiny (R2 0.006-0.020); reliability 0.09-0.25 < 0.3 (rand-init floor -0.01). Not scaled.",
+   "2026-12-15T05:58:06"
   ]
  ]
 }

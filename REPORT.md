@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b) and 05:47 UTC (H-071 result). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
+*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b) and 05:47 UTC (H-071 result), 05:58 UTC (DP-1). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in every planned family.
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
@@ -62,6 +62,15 @@ The val-split description below is unchanged:
 - **Scope:** these methods, this task, these models.
 - The cross-depth variant (COM-2b) is also negative: best self info 0.11 (Qwen-1.5B) and 0.05 (SmolLM), threshold 0.25. OLMo wasn't finished because it could no longer change the verdict (D-043). Under the stopping rule fixed in advance, this line stops. The next communication test will use a graded-information or reasoning task.
 - One small effect remains. A wrong item's state pushes answers toward that item's attribute (~0.20 vs 0.125 chance). The state reaches the model but barely steers it.
+
+**2b. Decomposition pilot (DP-1, cache only): model-specific parts exist, are specific, and are tiny.**
+*Result, investigative, test read once.*
+- **What was measured.** Take one model's subject-token state. Predict it from the other three models' states. The leftover (about a quarter of the variance) is the model-specific "residual".
+- **Relevance.** The residual predicts the model's *own* idiosyncratic recall (where it is better or worse than the others) at R² 0.006–0.020.
+  - Other models' residuals predict it at ≈ 0, and so does the embedding layer. So the effect is specific, but far too small to matter. It passes the 0.02 bar in only 1/4 models.
+- **Reliability across carrier sentences:** 0.09–0.25, below the 0.3 bar. A random-init model's residual scores 0, so the measure isn't inflated by token identity.
+- **Surprise:** the *shared* part predicts a model's idiosyncratic recall just as well. Information about where a model is relatively strong is also present in other models' states.
+- **Decision:** not scaled (the pre-registered rule was "scale only if reliable and relevant"). H-072 stays alive as a reference point.
 
 **3. H-033 stays alive and unconfirmed.** A redesign is written (`docs/h033_redesign.md`) to separate relational correspondence from stimulus-induced structure:
 - 16+ relation kinds, several of which share a layout but differ in meaning;
