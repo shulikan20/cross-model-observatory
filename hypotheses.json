@@ -946,7 +946,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T18:35:34",
-   "updated": "2026-12-15T18:35:34"
+   "updated": "2026-12-15T19:32:15"
   },
   {
    "id": "H-080",
@@ -1440,6 +1440,11 @@
   [
    "H-078",
    "p2-rq1",
+   "evidence"
+  ],
+  [
+   "H-079",
+   "p2-rq1-test",
    "evidence"
   ]
  ],
@@ -2565,6 +2570,12 @@
    "refuted",
    "G3c confirm (one look): stimulus-induced. Holm vs layout-matched null 1/16; box-only beats object images (-0.091); label null 16/16.",
    "2026-12-15T19:19:57"
+  ],
+  [
+   "H-079",
+   "proposed",
+   "RQ1 test: not supported (1/2 readable models; Qwen-1.5B fails the dose-parity clause by 0.01). Interchange clause holds on all targets in both. Not killed.",
+   "2026-12-15T19:32:15"
   ]
  ]
 }
