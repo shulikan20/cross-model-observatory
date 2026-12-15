@@ -1,0 +1,1 @@
+2026-12-15T10:51:21 295c4574d2e1b861b6b028b376d77702abcb0cb3-dirty argv=/home/user/cross-model-observatory/experiments/p2_ss2.py --config configs/p2_ss2.yaml
