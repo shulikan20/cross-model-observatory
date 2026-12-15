@@ -7100,3 +7100,20 @@ The scorer is unchanged since the RQ1 confirmation.
 **H-079:** not applicable (ex_fs ineligible).
 
 **Pending:** independent stimuli for Falcon3-3B (Mac, running).
+
+## 2026-12-15 23:02 UTC — Result (Falcon3-3B on independently written stimuli, test split, one look): same verdicts as on lab stimuli
+`configs/p2_rq1_falcon_indep.yaml` → `runs/p2-rq1-falcon-indep/score.txt` (Mac).
+
+**Gates:** maxmin, firstsec, ex_fs, mm2, nm_more (17/21) and nm_ftie pass; fs2 fails (16/21); ex_mm and an_big fail.
+
+| claim | verdict | numbers |
+|---|---|---|
+| **Size (H-081)** | **NOT_K** | concept dose +0.10 [0.05, 0.14] vs stated +0.56 [0.49, 0.63] (S3/S1 0.17); x1 stated 0.63, concept 0.08 |
+| **H-078** | **supported** | R = **0.18** (nm_more dose +0.10 [0.06, 0.15], TOST-equivalent to 0; x1 0.05) |
+| Position | **C** on the single reach target nm_ftie | S2/S1 0.61, S3/S1 0.06 |
+
+- **H-081:** consistent with the lab-stimulus result. Independent stimuli in the held-out family (separate author, same environment).
+- **H-078:** the rank-3 subspace caveat is weaker here: xk 0.24 [0.21, 0.27], vs 0.50 on lab stimuli. Two stimulus sets, one model.
+- **Position:** one target only, and the position line remains exploratory.
+
+**Neutral rule:** maxmin +0.57, concept +0.16, random ≈ 0.

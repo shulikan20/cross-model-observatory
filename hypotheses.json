@@ -934,7 +934,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T16:45:10",
-   "updated": "2026-12-15T21:47:45"
+   "updated": "2026-12-15T23:02:34"
   },
   {
    "id": "H-079",
@@ -970,7 +970,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T19:53:09",
-   "updated": "2026-12-15T21:47:45"
+   "updated": "2026-12-15T23:02:34"
   },
   {
    "id": "H-082",
@@ -1468,6 +1468,11 @@
   ],
   [
    "H-078",
+   "p2-rq1-falcon-indep",
+   "evidence"
+  ],
+  [
+   "H-078",
    "p2-rq1-falcon-test",
    "evidence"
   ],
@@ -1489,6 +1494,11 @@
   [
    "H-081",
    "p2-rq1",
+   "evidence"
+  ],
+  [
+   "H-081",
+   "p2-rq1-falcon-indep",
    "evidence"
   ],
   [
@@ -2682,6 +2692,18 @@
    "confirmed_heldout",
    "Held-out family Falcon3-3B (lab test, one look): NOT_K (S3/S1 0.39, x1 0.08 vs 0.57). Plus dev models: test 2/3, independent stimuli 3/3. One held-out family; not replicated.",
    "2026-12-15T21:47:45"
+  ],
+  [
+   "H-078",
+   "supported",
+   "Falcon3-3B: R 0.23 (lab) and 0.18 (independent stimuli). One model. Rank-3 subspace interchange flips nm_more 0.50 / 0.24, so it holds for the code direction.",
+   "2026-12-15T23:02:34"
+  ],
+  [
+   "H-081",
+   "confirmed_heldout",
+   "Held-out family Falcon3-3B: NOT_K on lab test (S3/S1 0.39) and on independent stimuli (0.17). Dev: test 2/3, indep 3/3. Not replicated.",
+   "2026-12-15T23:02:34"
   ]
  ]
 }
