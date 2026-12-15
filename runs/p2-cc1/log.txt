@@ -13,3 +13,5 @@
 06:13:52 [mem] footprint 4.4 GB (settled 4.4, RAM 16 GB)
 06:15:52 [mem] footprint 4.4 GB (settled 4.4, RAM 16 GB)
 06:17:19 [cc1] qwen1.5b dose+ablation done (1647s)
+06:17:52 [mem] footprint 4.4 GB (settled 4.4, RAM 16 GB)
+06:19:52 [mem] footprint 4.4 GB (settled 4.4, RAM 16 GB)
