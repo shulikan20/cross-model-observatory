@@ -1,0 +1,1 @@
+2026-12-15T05:47:06 3bafbda4eecc6ded09c0427b0755a03a5729bf11-dirty argv=/home/user/cross-model-observatory/experiments/p2_cc1.py --config /tmp/claude-0/s/553678134305/scratchpad/cc1_smoke.yaml

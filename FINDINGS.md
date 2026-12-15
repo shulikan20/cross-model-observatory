@@ -6212,3 +6212,30 @@ Both are far below 0.25. Positive needed ≥ 2/3 receivers, so once these two fa
 - maxmin and firstsec ablations hurt all competent targets alike (differences ≤ 0.05).
 
 **Not claimed by any outcome:** a shared output-selection stage. That needs its own test (D-042).
+
+## 2026-12-15 05:47 UTC — Result: H-071 confirmed on held-out test items (confirmatory, one look; 4 models)
+**Result:** confirmed. All five pre-registered criteria were met; neither kill condition was met. Score: `runs/p2-rf2-test/score.txt`.
+- **C1** maxmin → mm2 ratio ≥ 0.5: **4/4** (0.74 / 0.90 / 0.92 / 1.06, for Qwen-1.5B / Qwen-3B / SmolLM / OLMo).
+- **C2** maxmin → an_big *and* an_big → mm2 ≥ 0.5: **2/2 eligible** (Qwen-1.5B 0.59 & 0.72; Qwen-3B 0.67 & 0.59). SmolLM and OLMo were ineligible on an_big (≤ 3 items used, unbalanced).
+- **C3** ties: |maxmin → nm_ftie| ≤ 0.15 *and* firstsec → nm_ftie ≥ 0.2: **3/3** (maxmin −0.06 / −0.03 / −0.04; firstsec 0.70 / 1.04 / 0.21).
+- **C4** |maxmin → nm_first| ≤ 0.15 in both order groups: **3/3**.
+- **C5** firstsec → mm2, (first larger) − (second larger) ≥ 0.5: **3/3 eligible**. Qwen-1.5B +0.45 vs −0.67; Qwen-3B +0.72 vs −0.45; SmolLM +0.32 vs −0.34.
+  - I'm not certain whether OLMo, whose own firstsec is ineligible, counted towards C5. Its split was also large: +0.44 / −0.97.
+
+**Eligibility:**
+- OLMo: maxmin and mm2 only.
+- SmolLM: no an_big, and firstsec only on b > a items (as in val).
+
+**Control flag (Qwen-1.5B only):** the opswap code gives E = 0.20–0.27 at α = 1 on maxmin, firstsec, nm_first and nm_ftie. This is above the 0.15 control bound.
+- The push is the same in both order groups (e.g. maxmin target +0.24 / +0.25). So it reads as a generic, criterion-free push toward the clean answer, not size or position information.
+- The criterion contrasts are larger than it: firstsec vs maxmin on nm_ftie is 0.70 vs −0.06.
+- The same flag appeared on val. Random directions stay ≤ 0.11.
+
+**Status:** **confirmed on held-out items, in the same 4 models.** This is not an independent replication: same models, same code method, same stimulus generator.
+
+**Wording that the evidence supports:** in models competent on the rule, the code from "the larger/smaller of a and b" acts as a size criterion over the candidates present.
+- It transfers across numbers, two-digit numbers and animal size.
+- It does nothing when candidates are tied, and does nothing inside first/second rules.
+- The first/second code acts by operand position, including on size rules, where its effect on the answer flips with operand order.
+
+**What this does not show:** that these codes feed a shared output-selection stage, or that they are necessary. CC-1 (pre-registered above) tests necessity and the dose shape.

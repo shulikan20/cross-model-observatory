@@ -846,7 +846,7 @@
    "mode": "investigative",
    "prediction": "RF-2 val pattern holds on held-out test items",
    "kill_criterion": "size code moves tied candidates (|E|>=0.3) in >=2 models, or animal<->number size transfer ratio <0.2 in >=2 models",
-   "status": "alive",
+   "status": "confirmed",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T03:20:42",
@@ -2213,7 +2213,7 @@
   [
    "H-027",
    "confirmed_heldout",
-   "GC-1 audit (permutation null-calibration, Gr\u00f6ger et al.): survives on RSA, partial, CKA, mKNN k=5 and non-bijective I2C, Holm 10/10 on test and explore; cross-modal = 0.41-0.57 of same-modality ceiling. Audit, not a new confirmation.",
+   "GC-1 audit (permutation null-calibration, Gröger et al.): survives on RSA, partial, CKA, mKNN k=5 and non-bijective I2C, Holm 10/10 on test and explore; cross-modal = 0.41-0.57 of same-modality ceiling. Audit, not a new confirmation.",
    "2026-12-14T19:26:49"
   ],
   [
