@@ -3,6 +3,11 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-rq1-pilot-k
+    where: mac   # RQ1 competence pilot, TRAIN only: can max/min be induced with 12/16 examples? clean/flipped breakdown (D-044)
+    deps: []
+    done: runs/p2-rq1-pilot/competence_k.json
+    cmd: python3 -u -m experiments.p2_rq1_pilot qwen1.5b smollm1.7b qwen3b --ks 12,16 --rids ex_mm --tag competence_k
   - id: b3-incontext
     where: legacy
     done: runs/2026-12-11_b3-incontext/results.json
