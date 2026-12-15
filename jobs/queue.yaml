@@ -23,6 +23,11 @@ jobs:
     deps: []
     done: runs/p2-org4-w2-size/score.txt
     cmd: python3 scripts/train_organisms.py configs/p2_org4_w2.yaml --procs 8 && python3 -u -m experiments.p2_org2 --config configs/p2_org4_w2.yaml && python3 experiments/p2_org1_score.py p2-org4-w2 p2-3-4 && python3 -u -m experiments.p2_org3 --config configs/p2_org4_w2_size.yaml && python3 experiments/p2_org3_score.py p2-org4-w2-size
+  - id: p2-org-floor-diag
+    where: mac   # EXPLORATORY floor diagnostic (FINDINGS 2026-12-15 "is the position-code floor a coin flip?"); needs ORG-4 weights (Mac only)
+    deps: [p2-org4-w2, p2-org4-w3]
+    done: runs/p2-org4-w3/floor_diag/summary.txt
+    cmd: python3 experiments/p2_org_floor.py p2-org4-w1 20 && python3 experiments/p2_org_floor.py p2-org4-w2 20 && python3 experiments/p2_org_floor.py p2-org4-w3 20
   - id: p2-org4-w3
     where: mac   # (also running in the container; first to finish counts, runs are deterministic) ORG-4 world seed 3 (FINDINGS 2026-12-15 "Pre-registration: ORG-4"); CPU only, no downloads
     deps: []
