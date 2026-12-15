@@ -1,0 +1,9 @@
+condition A: competent 0/1 -> counts=False; A0:0.64
+condition B: competent 0/1 -> counts=False; B0:0.47
+H-080 size: UNREADABLE
+H-080 pos: UNREADABLE
+M3-a: passes=False  A|size 0/0 []; A|pos 0/0 []; B|size 0/0 []; B|pos 0/0 []
+M3-b: passes=False  trained []  rand [-0.32]
+  A0: cross:size->SECOND|p1|1=0.23 cross:size->SECOND|p1|2=0.26 cross:size->SECOND|p4|1=0.47 cross:size->SECOND|p4|2=0.15 sham:pos|p1=0.32 sham:pos|p4=0.32 sham:size|p1=0.00 sham:size|p4=0.00 x1:pos|p1=0.38 x1:pos|p4=0.45 x1:size|p1=0.03 x1:size|p4=0.68 xfull:pos|p1=0.38 xfull:pos|p4=0.47 xfull:size|p1=0.03 xfull:size|p4=0.62
+  B0: cross:size->SECOND|p1|1=0.18 cross:size->SECOND|p1|2=0.18 cross:size->SECOND|p4|1=0.20 cross:size->SECOND|p4|2=-0.12 sham:pos|p1=0.48 sham:pos|p4=0.48 sham:size|p1=0.06 sham:size|p4=0.06 x1:pos|p1=0.48 x1:pos|p4=0.50 x1:size|p1=0.02 x1:size|p4=0.85 xfull:pos|p1=0.48 xfull:pos|p4=0.48 xfull:size|p1=0.02 xfull:size|p4=0.86
+  rand0: cross:size->SECOND|p1|1=-0.03 cross:size->SECOND|p1|2=-0.03 cross:size->SECOND|p4|1=0.00 cross:size->SECOND|p4|2=-0.03 sham:pos|p1=0.11 sham:pos|p4=0.11 sham:size|p1=0.06 sham:size|p4=0.06 x1:pos|p1=0.11 x1:pos|p4=0.05 x1:size|p1=0.14 x1:size|p4=0.24 xfull:pos|p1=0.11 xfull:pos|p4=0.05 xfull:size|p1=0.14 xfull:size|p4=0.24

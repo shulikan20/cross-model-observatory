@@ -637,10 +637,10 @@ items:
 - step: N7 G3c
   title: 'G3c (H-033 redesign): vision vs LM relational organisation against a layout-matched null'
   why: The most independent evidence line; pre-registered, one look
-  state: running
+  state: done
   machine: cloud
-  pct: 60
-  note: 'Extraction done; exact fast permutation scorer (28 h -> 80 min). Explore split running (orientation only); confirm split = verdict.'
+  pct: 100
+  note: 'Confirm split (one look): STIMULUS-INDUCED. Beats label null 16/16 but layout-matched null only 1/16; box-only images align better than object images (0.83 vs 0.73). H-033 refuted.'
 - step: N8 Model organisms
   title: 'Tiny transformers trained on synthetic worlds (shared vs disjoint vocabulary)'
   why: Only route to ground truth, many models, and control of shared data

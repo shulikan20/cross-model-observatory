@@ -4,7 +4,7 @@
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
   - id: p2-org1
-    where: mac   # ORG-1 model organisms (FINDINGS 2026-12-15 "Pre-registration: ORG-1"); CPU, no HF downloads
+    where: cloud   # (moved to the container: Mac busy with RQ1) ORG-1 model organisms (FINDINGS 2026-12-15 "Pre-registration: ORG-1"); CPU, no HF downloads
     deps: []
     done: runs/p2-org1/results.json
     cmd: python3 -u -m experiments.p2_org1 --config configs/p2_org1.yaml

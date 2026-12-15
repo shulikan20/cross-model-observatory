@@ -1,0 +1,51 @@
+{
+ "competent": {
+  "A0": false,
+  "B0": false,
+  "rand0": false
+ },
+ "cond_ok": {
+  "A": false,
+  "B": false
+ },
+ "h080": {
+  "size": {
+   "verdict": "UNREADABLE (own code never reaches 0.5)"
+  },
+  "pos": {
+   "verdict": "UNREADABLE (own code never reaches 0.5)"
+  }
+ },
+ "m3a": {
+  "cells": {
+   "A|size": {
+    "n_pass": 0,
+    "n": 0,
+    "diffs": []
+   },
+   "A|pos": {
+    "n_pass": 0,
+    "n": 0,
+    "diffs": []
+   },
+   "B|size": {
+    "n_pass": 0,
+    "n": 0,
+    "diffs": []
+   },
+   "B|pos": {
+    "n_pass": 0,
+    "n": 0,
+    "diffs": []
+   }
+  },
+  "passes": false
+ },
+ "m3b": {
+  "trained": [],
+  "rand": [
+   -0.3241956697009434
+  ],
+  "passes": false
+ }
+}

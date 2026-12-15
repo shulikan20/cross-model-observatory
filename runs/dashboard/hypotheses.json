@@ -389,11 +389,11 @@
   "evidence": "Confirmed on held-out object pairs (same models). A map from vision to language space places held-out relation kinds correctly 84% of the time, vs 57-62% for pixels and a random network; CLIP (saw text) 92%. Which object is where does not transfer. No intervention yet, so \"the models use it\" is not shown.",
   "statement": "Image-only vision encoders and language models share relational organisation (layout types: vertical-gap, contact, horizontal, size) beyond what pixel layout gives, generalising to unseen objects.",
   "mode": "confirmatory",
-  "status": "alive",
+  "status": "refuted",
   "prediction": "B2: cross-type 2v2 vision->LM >= 0.75, >= pixel floor + 0.10, >= vit-rand + 0.10; trained LMs >= rand LM + 0.10 (FINDINGS 2026-12-13 G3b).",
   "kill": "B2 fails on the confirm pairs.",
   "family": "G3 vision-language relations",
-  "updated": "2026-12-14T23:16:14"
+  "updated": "2026-12-15T19:19:57"
  },
  {
   "id": "H-034",

@@ -330,3 +330,36 @@
 18:57:07 [g3c] confirm box:pixels -> qwen1.5b: 2v2 0.619 | label tau 0.566 p 0.0040 | layout tau 0.615 p 0.0240
 18:58:02 [g3c] confirm box:pixels -> qwen3b: 2v2 0.619 | label tau 0.562 p 0.0020 | layout tau 0.614 p 0.0359
 18:58:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+18:58:57 [g3c] confirm box:pixels -> smollm1.7b: 2v2 0.634 | label tau 0.566 p 0.0020 | layout tau 0.624 p 0.0100
+18:59:55 [g3c] confirm box:pixels -> olmo1b: 2v2 0.637 | label tau 0.570 p 0.0020 | layout tau 0.622 p 0.0060
+19:00:06 [mem] footprint 4.4 GB (settled 4.0, RAM 16 GB)
+19:01:17 [g3c] confirm box:pixels-rgb -> qwen1.5b: 2v2 0.625 | label tau 0.561 p 0.0020 | layout tau 0.612 p 0.0120
+19:02:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+19:02:17 [g3c] confirm box:pixels-rgb -> qwen3b: 2v2 0.624 | label tau 0.559 p 0.0020 | layout tau 0.616 p 0.0240
+19:03:13 [g3c] confirm box:pixels-rgb -> smollm1.7b: 2v2 0.623 | label tau 0.564 p 0.0020 | layout tau 0.611 p 0.0200
+19:04:04 [g3c] confirm box:pixels-rgb -> olmo1b: 2v2 0.619 | label tau 0.566 p 0.0040 | layout tau 0.613 p 0.0339
+19:04:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+19:04:58 [g3c] confirm box:vit-rand|cls -> qwen1.5b: 2v2 0.702 | label tau 0.624 p 0.0040 | layout tau 0.686 p 0.0180
+19:05:56 [g3c] confirm box:vit-rand|cls -> qwen3b: 2v2 0.691 | label tau 0.624 p 0.0020 | layout tau 0.688 p 0.0459
+19:06:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+19:06:50 [g3c] confirm box:vit-rand|cls -> smollm1.7b: 2v2 0.682 | label tau 0.625 p 0.0060 | layout tau 0.686 p 0.0699
+19:07:50 [g3c] confirm box:vit-rand|cls -> olmo1b: 2v2 0.673 | label tau 0.627 p 0.0080 | layout tau 0.670 p 0.0479
+19:08:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+19:08:46 [g3c] confirm box:vit-rand|mean -> qwen1.5b: 2v2 0.697 | label tau 0.621 p 0.0040 | layout tau 0.682 p 0.0080
+19:09:39 [g3c] confirm box:vit-rand|mean -> qwen3b: 2v2 0.685 | label tau 0.625 p 0.0020 | layout tau 0.679 p 0.0339
+19:10:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+19:10:37 [g3c] confirm box:vit-rand|mean -> smollm1.7b: 2v2 0.677 | label tau 0.621 p 0.0060 | layout tau 0.677 p 0.0519
+19:11:33 [g3c] confirm box:vit-rand|mean -> olmo1b: 2v2 0.671 | label tau 0.625 p 0.0080 | layout tau 0.663 p 0.0160
+19:12:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+19:12:39 [g3c] confirm box:clip-vis|cls -> qwen1.5b: 2v2 0.858 | label tau 0.671 p 0.0020 | layout tau 0.828 p 0.0180
+19:13:38 [g3c] confirm box:clip-vis|cls -> qwen3b: 2v2 0.868 | label tau 0.676 p 0.0020 | layout tau 0.857 p 0.0319
+19:14:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+19:14:35 [g3c] confirm box:clip-vis|cls -> smollm1.7b: 2v2 0.852 | label tau 0.681 p 0.0020 | layout tau 0.839 p 0.0240
+19:15:32 [g3c] confirm box:clip-vis|cls -> olmo1b: 2v2 0.863 | label tau 0.687 p 0.0020 | layout tau 0.842 p 0.0259
+19:16:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+19:16:33 [g3c] confirm box:clip-vis|mean -> qwen1.5b: 2v2 0.862 | label tau 0.669 p 0.0020 | layout tau 0.824 p 0.0100
+19:17:26 [g3c] confirm box:clip-vis|mean -> qwen3b: 2v2 0.851 | label tau 0.673 p 0.0020 | layout tau 0.854 p 0.0639
+19:18:06 [mem] footprint 4.0 GB (settled 4.0, RAM 16 GB)
+19:18:23 [g3c] confirm box:clip-vis|mean -> smollm1.7b: 2v2 0.856 | label tau 0.680 p 0.0020 | layout tau 0.840 p 0.0220
+19:19:18 [g3c] confirm box:clip-vis|mean -> olmo1b: 2v2 0.869 | label tau 0.677 p 0.0020 | layout tau 0.849 p 0.0259
+19:19:18 [g3c] summary {"n_layout_perms_visited": 1829, "n_layout_perms_sampled": 452, "holm_label": 16, "holm_layout": 1, "obj_mean": 0.73359375, "box_mean": 0.8245703125, "obj_minus_box_mean": -0.09097656249999997, "prsa_pos": 16, "prsa_mean": 0.34750567901228796, "floors_obj": 0.5831640625, "clip_obj": 0.75109375, "rand_lm": 0.635, "tau_label_mean": 0.6076953125000001, "tau_layout_mean": 0.7218359375, "genuine": false, "stimulus_induced": true, "underpowered_only": false}
