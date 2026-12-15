@@ -225,3 +225,5 @@
 17:34:44 [g3c] explore box:clip-vis|mean -> smollm1.7b: 2v2 0.868 | label tau 0.684 p 0.0020 | layout tau 0.844 p 0.0160
 17:35:44 [g3c] explore box:clip-vis|mean -> olmo1b: 2v2 0.868 | label tau 0.681 p 0.0020 | layout tau 0.863 p 0.0279
 17:35:44 [g3c] summary {"n_layout_perms_visited": 1829, "n_layout_perms_sampled": 452, "holm_label": 16, "holm_layout": 2, "obj_mean": 0.731640625, "box_mean": 0.8257812499999999, "obj_minus_box_mean": -0.094140625, "prsa_pos": 16, "prsa_mean": 0.23365243290764925, "floors_obj": 0.564140625, "clip_obj": 0.75171875, "rand_lm": 0.63828125, "tau_label_mean": 0.6204296874999999, "tau_layout_mean": 0.7161328125, "genuine": false, "stimulus_induced": true, "underpowered_only": false}
+17:36:06 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+17:36:22 [g3c] layout-matched permutations: 1829 distinct visited, 452 distinct in the sample of 500

@@ -16,7 +16,7 @@ from lab.data import rules
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 
-def main(ms, ks=(4, 6, 8), n=40):
+def main(ms, ks=(4, 6, 8), n=40, rids=("ex_mm", "ex_fs"), tag="competence"):
     torch.set_grad_enabled(False)
     res = {}
     for m in ms:
@@ -26,9 +26,9 @@ def main(ms, ks=(4, 6, 8), n=40):
             by = {}
             for i in I:
                 by.setdefault((i["rule"], i["entity"]), {})[i["flipped"]] = i
-            for rid in ("ex_mm", "ex_fs"):
+            for rid in rids:
                 keys = sorted(x for x in by if x[0] == rid); random.Random(0).shuffle(keys)
-                st = {"lf": [0, 0], "sf": [0, 0]}
+                st = {"lf": [0, 0], "sf": [0, 0]}; cf = [0, 0, 0]  # clean ok, flipped ok, n
                 for key in keys[:n]:
                     c, f = by[key][False], by[key][True]
                     sp = answer_split(tok, c["answer"], f["answer"])
@@ -42,13 +42,20 @@ def main(ms, ks=(4, 6, 8), n=40):
                         ok.append(bool(lp[want[0]] > lp[want[1]]))
                     x, y = key[1].split("◇" if rid == "ex_mm" else "◆")
                     o = "lf" if int(x) > int(y) else "sf"
-                    st[o][0] += all(ok); st[o][1] += 1
-                res[f"{m}/k{k}/{rid}"] = {o: round(v[0] / max(v[1], 1), 3) for o, v in st.items()} | {"n": sum(v[1] for v in st.values())}
+                    st[o][0] += all(ok); st[o][1] += 1; cf[0] += ok[0]; cf[1] += ok[1]; cf[2] += 1
+                res[f"{m}/k{k}/{rid}"] = {o: round(v[0] / max(v[1], 1), 3) for o, v in st.items()} | {"n": sum(v[1] for v in st.values()), "clean_ok": round(cf[0] / max(cf[2], 1), 3), "flip_ok": round(cf[1] / max(cf[2], 1), 3)}
                 print(m, k, rid, res[f"{m}/k{k}/{rid}"], flush=True)
         del model
     os.makedirs(os.path.join(ROOT, "runs", "p2-rq1-pilot"), exist_ok=True)
-    json.dump(res, open(os.path.join(ROOT, "runs", "p2-rq1-pilot", "competence.json"), "w"), indent=1)
+    json.dump(res, open(os.path.join(ROOT, "runs", "p2-rq1-pilot", f"{tag}.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["qwen1.5b", "qwen3b", "smollm1.7b"])
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("models", nargs="*", default=["qwen1.5b", "qwen3b", "smollm1.7b"])
+    ap.add_argument("--ks", default="4,6,8")
+    ap.add_argument("--rids", default="ex_mm,ex_fs")
+    ap.add_argument("--tag", default="competence")
+    a = ap.parse_args()
+    main(a.models, tuple(int(x) for x in a.ks.split(",")), rids=tuple(a.rids.split(",")), tag=a.tag)
