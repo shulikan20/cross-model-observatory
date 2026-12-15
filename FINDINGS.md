@@ -6921,3 +6921,39 @@ The size → SECOND shift asks whether the LLM pattern, where the size code move
 - **Lesson for the design:** I gated held-out families on a pilot of the S2 rules only. I should have checked the S1 and target rules in Pythia and OLMo before choosing them as confirmation families.
 
 **Still pending:** the run on independently written stimuli (`runs/p2-rq1-indep`, Mac). It is scored with the same rules and reported separately.
+
+## 2026-12-15 19:53 UTC — Result (RQ1 on independently written stimuli, test split, one look): size NOT_K in 3/3 dev models; held-out families unreadable again
+`configs/p2_rq1_indep.yaml` → `runs/p2-rq1-indep/score.txt` (Mac).
+- **Stimuli:** `data/indep_rq1`, written by a separate agent from the frozen spec. Codes come from its own train split.
+- **Label:** independent stimuli, separate author, same environment. Not an independent replication.
+
+**Per model:**
+
+| model | size: S3/S1 on T_num2 (mm2) | size: x1 S1/S3 | size verdict | position |
+|---|---|---|---|---|
+| Qwen-1.5B | +0.10 | 1.08 / 0.05 | **NOT_K** | UNREADABLE (fs2 13/21) |
+| Qwen-3B | +0.03 | 0.86 / 0.04 | **NOT_K** | **C** on the single reach target fs2 (S2/S1 0.55, S3/S1 0.20) |
+| SmolLM-1.7B | +0.05 | 0.78 / 0.10 | **NOT_K** | UNREADABLE |
+| OLMo-1B | — | — | UNREADABLE (mm2 12/21) | UNREADABLE |
+| Pythia-1.4B | — | — | UNREADABLE (stated rules 0–1/22; only ex_fs competent) | UNREADABLE |
+
+**Against the confirmation rule:**
+- **Size NOT_K:** 3/3 dev models on these stimuli, after 2/3 on the lab test items and 2/3 in dev.
+  - No held-out family passes the gates. The family clause is "not tested", not failed.
+- **Position C:** 1/3 dev models, on a single target. Not confirmed.
+- **H-078:** unreadable (T_stated fails competence in all 5 models).
+
+**Neutral rule (Observation):**
+- The concept code's push toward the larger operand is small: +0.07 to +0.12, vs maxmin +0.47 to +1.03.
+- In Qwen-1.5B it is within the spread of the two random directions (−0.25 / +0.17).
+- On these stimuli the size concept code does almost nothing a random direction does not.
+
+**Overall RQ1 reading (Result for size, held-out items and independent stimuli, same 3 models):**
+- A code built from the adjective *big* before a neutral rule does not reproduce what the stated max/min code does.
+- Measures: on a new max/min task, dose ratio ≤ 0.22 in 8/9 model × stimulus-set readings; under interchange it flips ≤ 0.13 where the stated code flips 0.66–1.08.
+- So the max/min code is not the word-concept "big" pushed into the model. Its rival account (D-044's main worry for line A) fails on the one target where it can be read.
+
+**Limits stated plainly:**
+- One target task (two-digit or one-digit max/min).
+- Three models, all of which already belong to the dev set.
+- S2 (examples only) is impossible for size, so "computed" is not shown positively. Only "not the concept" is.

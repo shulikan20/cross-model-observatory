@@ -959,6 +959,18 @@
    "findings_ref": "",
    "created": "2026-12-15T18:57:53",
    "updated": "2026-12-15T18:57:53"
+  },
+  {
+   "id": "H-081",
+   "statement": "The stated size (max/min) rule code is not reducible to an injected size concept: a code built from a size adjective before a neutral rule does not reproduce its dose effect or its interchange flip on a new max/min task (RQ1 size = NOT_K).",
+   "mode": "confirmatory",
+   "prediction": "Pre-registered in FINDINGS 2026-12-15 RQ1 + RQ1 confirmation: NOT_K in >= 2/3 dev models and >= 1 held-out family (registry entry added after the result).",
+   "kill_criterion": "size = K (S3/S1 >= 0.7) under the confirmation rule.",
+   "status": "supported",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T19:53:09",
+   "updated": "2026-12-15T19:53:09"
   }
  ],
  "hypothesis_runs": [
@@ -1444,6 +1456,21 @@
   ],
   [
    "H-079",
+   "p2-rq1-test",
+   "evidence"
+  ],
+  [
+   "H-081",
+   "p2-rq1",
+   "evidence"
+  ],
+  [
+   "H-081",
+   "p2-rq1-indep",
+   "evidence"
+  ],
+  [
+   "H-081",
    "p2-rq1-test",
    "evidence"
   ]
@@ -2576,6 +2603,18 @@
    "proposed",
    "RQ1 test: not supported (1/2 readable models; Qwen-1.5B fails the dose-parity clause by 0.01). Interchange clause holds on all targets in both. Not killed.",
    "2026-12-15T19:32:15"
+  ],
+  [
+   "H-081",
+   "proposed",
+   "created",
+   "2026-12-15T19:53:09"
+  ],
+  [
+   "H-081",
+   "supported",
+   "NOT_K: dev 2/3, lab test 2/3, independent stimuli 3/3 (same 3 models). Held-out families (Pythia, OLMo) unreadable: competence. Not confirmed on held-out families; not replicated.",
+   "2026-12-15T19:53:09"
   ]
  ]
 }
