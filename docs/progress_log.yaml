@@ -282,3 +282,6 @@
   text: 'Your next-round adjustments recorded (D-042). RF-2: the max/min code behaves as a size criterion (works on two-digit
     numbers and animals by size, does nothing on tied candidates or inside first/second rules); the first/second code behaves
     as a position criterion. COM-2 negative in all 3 receivers; cross-depth variant running once under a stopping rule.'
+- at: '2026-12-15T05:22:00Z'
+  text: 'COM-2b (cross-depth latent channel) negative; per the pre-registered stopping rule the discrete-attribute latent-channel
+    line stops. H-071 confirmatory test (rule codes on held-out test items, one look) now running.'

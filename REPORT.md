@@ -1,6 +1,6 @@
 # Cross-Model Representation Lab — Report
 
-*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC. Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
+*Top section "New on 15 December" added 2026-12-15 ~03:22 UTC, updated 05:22 UTC (COM-2b). Rewritten 2026-12-13 01:46 UTC; updated through the day. Top section "New on 14 December" added 2026-12-14 ~04:20 UTC, rewritten ~07:50 UTC, extended ~12:45, ~14:10 and ~15:35 UTC.*
 - **Status:** phase 1 is closed. Phase 2 has results in every planned family.
 - **Live progress:** the dashboard "Cross-model lab: phase 2 progress" (claude.ai artifact).
 - **Details:** FINDINGS.md (dated notebook, never edited), DECISIONS.md, hypotheses.json.
@@ -50,7 +50,8 @@
 - The receiver's own sentence-final state, written at the last token or the context end (replace or mean, 3 depths), carries ≤ 0.12, and OLMo carries 0.
 - One faint specificity signal: 23–26% wrong-attribute answers against 12.5% chance.
 - **Scope:** these methods, this task, these models.
-- The cross-depth variant (COM-2b) is running now under a stopping rule fixed in advance: if it is also negative, this line stops and the next communication test uses a graded-information or reasoning task.
+- The cross-depth variant (COM-2b) is also negative: best self info 0.11 (Qwen-1.5B) and 0.05 (SmolLM), threshold 0.25. OLMo wasn't finished because it could no longer change the verdict (D-043). Under the stopping rule fixed in advance, this line stops. The next communication test will use a graded-information or reasoning task.
+- One small effect remains. A wrong item's state pushes answers toward that item's attribute (~0.20 vs 0.125 chance). The state reaches the model but barely steers it.
 
 **3. H-033 stays alive and unconfirmed.** A redesign is written (`docs/h033_redesign.md`) to separate relational correspondence from stimulus-induced structure:
 - 16+ relation kinds, several of which share a layout but differ in meaning;
@@ -79,7 +80,6 @@ It is not run yet.
 - **Size criterion:** the size code moves tied candidates (|E| ≥ 0.3 in ≥ 2 models), or animal ↔ number transfer collapses (< 0.2) on held-out items. These are H-071's kill criteria.
 - **Position criterion:** the first/second code moves both orders the same way on size rules, or fails on tied candidates.
 - **A shared selection stage** (not claimed): would be supported if ablating one component removes both codes' effects, and contradicted if the two codes need disjoint components. That test is not designed yet.
-- **COM latent channel:** COM-2b positive (self ≥ 0.25 in the same cross-depth condition in ≥ 2/3 receivers, with the wrong and noise controls behaving) would reopen it.
 - **H-033 as genuine correspondence:** fails if it does not beat the layout-matched null, or if box-only images align as well as object images.
 
 **Redundant or low-value:**
@@ -89,7 +89,7 @@ It is not run yet.
 - Testing OLMo on rules it ignores.
 
 **What to stop rather than extend:**
-- The discrete-attribute latent-channel line, if COM-2b is negative, as pre-registered.
+- The discrete-attribute latent-channel line (COM-1/2/2b): stopped, as pre-registered.
 - Procedure-variant max/min rules below 3B.
 - Uncalibrated vision–language similarity claims.
 - Further H-069-style direction-splitting without a competence-matched target.

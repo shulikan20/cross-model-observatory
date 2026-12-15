@@ -608,8 +608,7 @@ items:
 - step: N3 Next phase
   title: 'COM-2 / COM-2b: Ramesh & Li-style latent channel'
   why: Was COM-1's null a position effect? (D-041 item 6, D-042 item 5)
-  state: running
+  state: done
   machine: cloud
-  pct: 60
-  note: 'COM-2 negative in 3/3 receivers (latent <= 0.12, text ~1.0). COM-2b (cross-depth) running once; if negative this line
-    stops.'
+  pct: 100
+  note: 'COM-2 negative 3/3; COM-2b cross-depth negative (0.11 / 0.05 vs 0.25). Line stopped per pre-registered rule.'

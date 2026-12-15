@@ -96,7 +96,7 @@ The method follows Todd et al.: a code averaged over contexts is transplanted in
 
 **Caveats:**
 - **Task.** Ours is a single discrete attribute read from one state; Ramesh & Li use reasoning tasks with larger models.
-- **Their exact layer pairing.** Sender layer k → receiver layer j ≠ k is pre-registered as COM-2b (2026-12-15), to be run once. If it is negative, this line of work stops.
+- **Their exact layer pairing.** Sender layer k → receiver layer j ≠ k was run once as COM-2b (2026-12-15): negative (best self info 0.11 / 0.05 vs 0.25 needed; OLMo stopped once the verdict was fixed). This line of work has stopped.
 - Not a refutation of their claim, only a negative result for this task and these models.
 
 ---
@@ -117,7 +117,7 @@ The method follows Todd et al.: a code averaged over contexts is transplanted in
    - (b) Dose-response curves for every cross-transfer.
 3. **Competence-controlled causal comparison**: only on function pairs shown equivalent in 2. Necessity + sufficiency, with dose curves.
 4. **Shared/specific decomposition pilot**: reliability and held-out relevance of residuals on 3–4 LMs from cache.
-5. **COM-2 completion**: OLMo row; then one variant with a sender-layer ≠ receiver-layer pairing (Ramesh & Li's k → j) before closing the question.
+5. ~~COM-2 completion~~ done: OLMo row filled; COM-2b cross-depth negative; question closed.
 6. *Optional:* supervised error probing (Sun et al.), building on SM-1.
 7. Seeds over training (PolyPythia).
 8. Reorganisation (design review first; may need GPU, which is on the ask-list; nothing requested).
