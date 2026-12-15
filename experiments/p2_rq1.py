@@ -66,6 +66,16 @@ def first_hi_lab(T, item):
         return None
 
 
+def svd_vt(A):
+    """Right singular vectors. LAPACK gesdd (numpy default) can fail to converge on finite, well-conditioned
+    matrices (seen 2026-12-15: Falcon3-1B, depth 0.85, mm2 on macOS); fall back to gesvd, same decomposition."""
+    try:
+        return np.linalg.svd(A, full_matrices=False)[2]
+    except np.linalg.LinAlgError:
+        import scipy.linalg
+        return scipy.linalg.svd(A, full_matrices=False, lapack_driver="gesvd")[2]
+
+
 def pair_from(tok, c_rule, c_q, c_ans, f_rule, f_q, f_ans):
     """Token-aligned twin pair (same checks as p2_stitch.build_pairs)."""
     from experiments.p2_rule_locus import answer_split
@@ -158,7 +168,7 @@ def main():
                 idx = [i for i in idx if len(qpos(tp[i])) == n]
                 D = np.stack([(TC[i][l] - TF[i][l])[qpos(tp[i])] for i in idx]).astype(np.float64)
                 code[(f, r)] = D.mean(0)
-                sub[(f, r)] = np.linalg.svd(D.reshape(-1, D.shape[-1]), full_matrices=False)[2][: cfg["rank"]]
+                sub[(f, r)] = svd_vt(D.reshape(-1, D.shape[-1]))[: cfg["rank"]]
         del TC, TF
         geo = {}
         for f in lays:
