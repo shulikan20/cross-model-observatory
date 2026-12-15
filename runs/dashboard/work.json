@@ -940,8 +940,8 @@
   "why": "Only route to ground truth, many models, and control of shared data",
   "state": "running",
   "machine": "cloud",
-  "pct": 75,
-  "note": "ORG-2: position code transfers between organisms trained on disjoint data as well as same-data (rho 0.84 vs 0.84; random 0.03): H-082 supported. Size code unreadable: order-dependent selection tag cancels in the mean code (ground-truth explanation of the LLM order artefact).",
+  "pct": 80,
+  "note": "ORG-2/3: position code transfers across disjoint-data organisms as well as same-data (0.84 = 0.84; H-082). Per-order size code is causal but transfers weakly (0.34 same, 0.44 disjoint, 0.14 floor; H-083 partial). Shared data never helped. Next: more world seeds (ORG-4).",
   "updated": "2026-12-14T22:56:00Z",
   "eta_finish": "Next phase (D-041): geometry audit nearly done; rule-content factorial under way"
  }

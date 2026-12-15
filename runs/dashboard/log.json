@@ -290,5 +290,9 @@
  {
   "at": "2026-12-15T22:05:00Z",
   "text": "H-081 confirmed on a held-out family (Falcon3-3B): the max/min code is not an injected size concept. H-078 supported narrowly. Model organisms (ORG-2): the position code transfers between models trained on disjoint data as well as same-data (H-082); the size code is order-dependent, which explains the earlier LLM averaging artefact."
+ },
+ {
+  "at": "2026-12-15T23:15:00Z",
+  "text": "ORG-3: the size code works when defined per operand order, but transfers between organisms only weakly (H-083 partial, missed by 0.002); shared data never helped. Falcon3-3B on independent stimuli repeats H-081 and H-078. Intermediate results file: docs/intermediate_results_2026-12-15.md."
  }
 ]

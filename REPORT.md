@@ -58,6 +58,7 @@
 - **ORG-1:** no verdict (too few competent seeds). The useful finding was that the rule is held at the operand positions, not where I had placed the edits. I also found that my cross-model map design made transfer nearly automatic.
 - **ORG-2** fixed both and used 10 seeds per data half. **Result:** the first/second code of one model, mapped into another model trained on the *other half* of the data, works as well as a code from a same-data model (0.84 vs 0.84 of the model's own code). A random network's code does nothing (0.03). **H-082 supported:** shared world and task suffice, shared data are not needed. Limits: one world, and the easy criterion.
 - The max/min code could not be read. The ground truth shows why: the variable is "this operand is selected", which flips with operand order, so the averaged code cancels out. This is the same artefact that misled the LLM analysis earlier, now explained.
+- **ORG-3:** defining the max/min code per operand order makes it a working causal variable. But it transfers between models only weakly (0.34 same-data, 0.44 disjoint-data, 0.14 floor). **H-083 is partial**, missing "supported" by 0.002. Shared data never helped. Each training run seems to find its own coordinates for magnitude-based selection, but not for position.
 
 **What is alive and what is dead now:**
 

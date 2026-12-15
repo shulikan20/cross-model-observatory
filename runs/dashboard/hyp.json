@@ -933,7 +933,7 @@
   "prediction": "Tested inside RQ1: S1/S2 size codes on nm_more (stated coins) and independent T_stated vs mm2/an_big/T_num2/T_known; order-signed estimand.",
   "kill": "Kill: S1 size code moves competent stated-quantity size rules by >= 0.5 x its effect on mm2 (order-signed), in >= 2/3 models.",
   "family": "",
-  "updated": "2026-12-15T21:47:45"
+  "updated": "2026-12-15T23:02:34"
  },
  {
   "id": "H-079",
@@ -969,7 +969,7 @@
   "prediction": "Pre-registered in FINDINGS 2026-12-15 RQ1 + RQ1 confirmation: NOT_K in >= 2/3 dev models and >= 1 held-out family (registry entry added after the result).",
   "kill": "size = K (S3/S1 >= 0.7) under the confirmation rule.",
   "family": "",
-  "updated": "2026-12-15T21:47:45"
+  "updated": "2026-12-15T23:02:34"
  },
  {
   "id": "H-082",
@@ -982,5 +982,17 @@
   "kill": "rho_disjoint < 0.5*rho_same.",
   "family": "",
   "updated": "2026-12-15T21:47:05"
+ },
+ {
+  "id": "H-083",
+  "plain": "",
+  "evidence": "",
+  "statement": "In model organisms trained on disjoint halves of the same world, the per-operand-order size (max/min) code transfers across models via a linear map fit without the size contrast as well as between same-data models, and not from random-init models.",
+  "mode": "investigative",
+  "status": "alive",
+  "prediction": "rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3 (p2-4, alpha*, per-order codes); method check M3-a prime must pass.",
+  "kill": "rho_disjoint < 0.5*rho_same.",
+  "family": "",
+  "updated": "2026-12-15T23:06:25"
  }
 ]

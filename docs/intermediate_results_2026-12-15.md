@@ -150,6 +150,19 @@ Codes are edited at positions 2–4. Ratio = transfer as a fraction of the model
   - The magnitude probe from embeddings is only partial (R² 0.22–0.67).
   - The dose method works for first/second (code − random ≥ 0.4 in 9/10 models) but not for max/min.
 
+### ORG-3: max/min made readable with per-order codes (added ~23:10 UTC)
+
+- With the size code defined **separately for each operand order**, it becomes a working causal variable:
+  - as a dose: 0.39–1.00 vs random ≈ 0;
+  - under interchange: flips 0.55–1.00.
+- **Transfer between models is weak** (ratio 0.34 same-data, 0.44 disjoint-data, 0.14 random floor).
+- **H-083 is PARTIAL:** the "supported" clause missed by 0.002 (0.438 vs 0.440).
+- Again, shared data did not help.
+- **Picture across the organism experiments:**
+  - the rule that needs no world knowledge (first/second) transfers almost fully;
+  - the rule built on learned magnitudes (max/min) transfers weakly, with each training run using its own coordinates;
+  - training-data overlap never mattered.
+
 ---
 
 ## 4. Vision ↔ language relations (G3c; H-033 refuted)
@@ -201,7 +214,7 @@ The test compared 16 spatial relations ("above", "on", "behind", "bigger than", 
 
 ## 7. Running or next
 
-1. **ORG-3:** per-order size codes at the operand positions, so the max/min transfer question becomes readable. Pre-registered before running.
+1. **ORG-3: done** (see section 3). Next for the organisms: more world seeds (ORG-4), so that H-082 and H-083 rest on more than one world.
 2. **H-081 replication** in more families: needs competent ungated models. Falcon3-7B or Qwen-7B-class models are too large for the Mac's 18 GB in bf16 with our hooks; that would need cloud compute (ask-list).
 3. **Organisms over several worlds** (world seeds), to make H-082 more than one world.
 
