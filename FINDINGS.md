@@ -6557,3 +6557,39 @@ So the pattern of the val result is present in all three models on test. But the
 **Diagnosis:** the claim was too strong. There is a small, reproducible cross-criterion overlap for two-digit size rules at the earliest late depth. It is gone by 0.85, and it is well below the shared-stage revival bar (0.5). The size code's late carrier is mostly, not entirely, separate from the position code's.
 
 **Status:** H-077 alive. The answer-identity transition (C2–C4) is confirmed on held-out items; the separation clause holds only from 0.85.
+
+## 2026-12-15 14:17 UTC — Pre-registration: G3c, the H-033 redesign: relational correspondence vs stimulus-induced structure (investigative on explore, confirmatory on confirm)
+**Design:** `docs/h033_redesign.md` (written 2026-12-15, before any G3c data). **Code:** `lab/data/relations16.py`, `experiments/p2_g3c.py`. It runs in this container: the Twemoji PNGs and the vision weights are here.
+
+**Stimuli:**
+- 16 relations: above, below, far above, on, under, left of, right of, near, far from, against, leaning on, in front of, behind, bigger than, smaller than, same size as.
+- Matched contrasts: above/on and below/under (contact only), near/against (contact only), in front of/behind (z-order only), above/far above and near/far from (gap size).
+- Same 60 objects and three-way object split as G3/G3b. 120 fit pairs and 40 pairs each for explore and confirm; 2 renders per scene, with G3b-style random scale, position, background and distractor.
+- Box-only renders: identical geometry (verified identical descriptors on 320 scenes), each icon replaced by a filled box with an outline, so z-order stays visible.
+
+**Declared deviations from the redesign doc:**
+1. Every pair appears under every relation (doc item B asked for separate pairs per relation). The 2v2 needs within-pair centring to remove object identity exactly. This keeps G3b's identity control.
+2. One icon set only. No second licence-compatible set was sourced; box-only images stand in as the style control.
+3. For CPU cost:
+   - LM targets are projected to 256 PCs fit on fit pairs;
+   - the statistic is the mean 2v2 over a fixed seeded subset of 40 of the 120 relation pairs (seed 1234), used for the observed value and both nulls; the full-120 observed value is reported alongside;
+   - K = 500 per null.
+
+**Nulls:**
+- **Label:** 500 uniform permutations of the 16 LM-side labels.
+- **Layout-matched:** 500 permutations sampled uniformly (swap random walk, thinned) from those whose permuted layout-descriptor RDM has Spearman ≥ 0.9 with the original.
+  - Descriptors: dx, dy, |dx|, |dy|, horizontal and vertical gap, overlap, z-order, log area ratio, rotation, absolute size; means over fit scenes, z-scored.
+  - The number of distinct layout-matched permutations is reported. If fewer than 200 are visited, the layout null is not interpreted (doc rule) and the decision rests on box-only plus partial RSA.
+
+**Cells:** dinov2s / vit-sup × {CLS, mean} × {Qwen-1.5B, Qwen-3B, SmolLM-1.7B, OLMo-1B} = 16, Holm-corrected. Floors: pixels, pixels-rgb, vit-rand. CLIP is reported separately. A random-init Qwen target is also run.
+
+**Decision rules (from the doc, made numeric here before any result):**
+- **Genuine relational correspondence:** all three of
+  - ≥ 8/16 cells Holm-significant against the layout-matched null;
+  - mean(object − box-only 2v2) ≥ 0.05;
+  - partial RSA after the layout RDM > 0 in ≥ 12/16 cells.
+- **Stimulus-induced structure:** ≥ 8/16 Holm against the label null but < 8/16 against the layout null; or object − box < 0.02.
+- **Underpowered only (GC-1b's failure was power):** ≥ 13/16 Holm against the label null and ≥ 8/16 against the layout null.
+- **Where the verdict comes from:** the confirm split, one look. Explore is analysed first to catch pipeline faults; the thresholds stay as written.
+
+**Lean:** genuine 25%, stimulus-induced 45%, underpowered-only 15%, none or mixed 15%. I expect box-only images to align with the LMs nearly as well as object images (within 0.02): 50%.

@@ -1,0 +1,2 @@
+14:16:07 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+14:16:43 [g3c] rendered 6400 obj scenes
