@@ -644,7 +644,7 @@ items:
 - step: N8 Model organisms
   title: 'Tiny transformers trained on synthetic worlds (shared vs disjoint vocabulary)'
   why: Only route to ground truth, many models, and control of shared data
-  state: queued
-  machine: mac
-  pct: 20
-  note: 'Settings chosen on non-eval pairs (d=128, wd 0.1, 12k steps: 100% on unseen far pairs). ORG-1 pre-registered (H-080: does code transfer need shared data?) with random/sham controls; queued on the Mac.'
+  state: running
+  machine: cloud
+  pct: 50
+  note: 'ORG-1: no verdict (competence 3/5 per half). Diagnosis: rule held at operand positions, not where edited (full-swap ceiling ~0 at p1/p4, 0.77-1.0 at p2-4); also a circular cross-model map. ORG-2 pre-registered with both fixed, 10 seeds; training.'
