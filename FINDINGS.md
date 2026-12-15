@@ -6823,3 +6823,41 @@ H-079 is **killed** if ex_fs x1 ≥ 0.7 · S1 x1 on ≥ 2/3 position reach targe
 **Kill (D-044):** if size = K in (a) under the confirmation rule, the criterion vocabulary is retired and line-A mechanism work stops.
 
 **If unreadable:** if size or position is UNREADABLE in the held-out families, confirmation for that criterion is "not tested on held-out families", not failed.
+
+## 2026-12-15 18:57 UTC — Pre-registration: ORG-1 (model organisms; does code transfer need shared training data?) — investigative
+**Design:** D-044 M3, `lab/organisms.py`, `experiments/p2_org1.py`, `configs/p2_org1.yaml`.
+- **World:** 16 entities with hidden magnitudes; rules MAX, MIN, FIRST, SECOND.
+- **Evaluation pairs:** half of the far pairs (gap ≥ 5), never trained.
+- **Training:** A and B are disjoint halves of the remaining pairs. 5 seeds each, 2 random-init floors. Tiny transformer, d = 128, 2 layers, wd 0.1, 12000 steps.
+- **Edits:** after block 0, at positions 1 (rule token) and 4 (prediction position).
+
+**How the settings were chosen** (exploratory tuning, non-evaluation pairs only; scratch scripts, not committed):
+- "near-only" training fails at far pairs.
+- Disjoint halves at d = 128 reach 0.85–0.93 on the unseen half including near pairs, and 1.0 on the unseen half's far pairs (13–20 pairs).
+- Evaluation pairs were never scored during tuning.
+- **Added before the run:** norm-matched random-direction dose control and sham.
+
+**Gates:**
+- A model is competent if evaluation accuracy is ≥ 0.9 on all 4 rules.
+- A condition counts if ≥ 4/5 seeds are competent. Otherwise the diagnosis is a competence failure and there is no transfer verdict.
+
+**Primary estimand:** transfer ratio ρ = (switch rate with X's code mapped into Y) / (switch rate with Y's own code at the same norm).
+- Position 4, ridge map fit on all non-evaluation inputs.
+- α* is the smallest α in {0.5, 1, 2} at which the mean own-code switch rate over competent Y is ≥ 0.5, fixed per criterion.
+- ρ is averaged within kind (same / disjoint / floor) over competent X and Y.
+
+**Predictions and kill criteria:**
+
+| | criterion | outcome |
+|---|---|---|
+| **H-080** (new): a shared world, not shared data, suffices for transferable criterion codes | ρ_disjoint ≥ 0.8 · ρ_same **and** ρ_disjoint ≥ ρ_floor + 0.3, for the size code | supported |
+| | ρ_disjoint < 0.5 · ρ_same | **killed**: coordinates are data-specific |
+| | in between | partial |
+| | position code | reported with the same rule, separately |
+| **Method check M3-a** (known latent) | code − random switch ≥ 0.4 at α = 1, position 4, in ≥ 4/5 competent models per condition, for both criteria | passes; failure means the dose method does not isolate the criterion even with ground truth |
+| **Method check M3-b** | magnitude R² from entity embeddings (leave-4-out) ≥ 0.5 in competent trained models, ≤ 0.2 in random-init models | passes |
+| **Exploratory, no prediction** | rank-1 interchange vs full swap; the cross-criterion size → SECOND "toward larger" shift; position 1 vs position 4 | reported |
+
+The size → SECOND shift asks whether the LLM pattern, where the size code moves position targets toward the larger candidate, also appears where we know the world is purely positional.
+
+**My expectation:** H-080 supported (60%). The magnitude latent is the same across halves, and the tiny models have little else to encode. The interesting failure would be data-specific coordinates despite an identical world.

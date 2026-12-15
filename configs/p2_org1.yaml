@@ -1,0 +1,24 @@
+name: p2-org1
+date: 2026-12-15
+mode: investigative
+n_entities: 16
+world_seed: 0
+seeds: 5
+n_rand: 2
+steps: 12000
+d: 128
+layers: 2
+wd: 0.1
+layer: 0
+positions:
+- 1
+- 4
+alphas:
+- 0.5
+- 1
+- 2
+ridge: 0.01
+gate: 0.9
+threads: 1
+cross_positions:
+- 4

@@ -947,6 +947,18 @@
    "findings_ref": "",
    "created": "2026-12-15T18:35:34",
    "updated": "2026-12-15T18:35:34"
+  },
+  {
+   "id": "H-080",
+   "statement": "In model organisms trained on disjoint data from the same world, a criterion (size) code transfers across models via a learned linear map as well as between same-data models: a shared world, not shared data, suffices.",
+   "mode": "investigative",
+   "prediction": "rho_disjoint >= 0.8*rho_same and rho_disjoint >= rho_floor+0.3 (size code, position 4, alpha*).",
+   "kill_criterion": "Killed if rho_disjoint < 0.5*rho_same.",
+   "status": "proposed",
+   "family": "",
+   "findings_ref": "",
+   "created": "2026-12-15T18:57:53",
+   "updated": "2026-12-15T18:57:53"
   }
  ],
  "hypothesis_runs": [
@@ -2536,6 +2548,12 @@
    "proposed",
    "RQ1 dev: unreadable, nm_more fails competence in all 3 dev models",
    "2026-12-15T18:35:40"
+  ],
+  [
+   "H-080",
+   "proposed",
+   "created",
+   "2026-12-15T18:57:53"
   ]
  ]
 }
