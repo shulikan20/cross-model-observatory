@@ -132,7 +132,7 @@ def main():
                              f" | pos {' '.join(f'{x:+.2f}' for x in nres['src'][s]['pos_shift'])}")
         out[m] = res
     out["tests"] = tests(out, lines)
-    json.dump(out, open(os.path.join(run, "score.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(run, "score.json"), "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
     open(os.path.join(run, "score.txt"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
 
