@@ -1,0 +1,9 @@
+22:43:12 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+22:43:18 [rq1] falcon3b: train pairs {'operator/firstsec': 28, 'operator/maxmin': 28, 'operator/ex_fs': 28, 'operator/ex_mm': 28, 'operator/cx_pos': 28, 'operator/cx_size': 28, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29}; eval pairs {'operator/firstsec': 22, 'operator/maxmin': 22, 'operator/ex_fs': 22, 'operator/ex_mm': 22, 'operator/an_big': 21, 'operator/mm2': 21, 'operator/fs2': 21, 'operator/nm_more': 21, 'operator/nm_ftie': 21}
+22:45:17 [mem] footprint 9.4 GB (settled None, RAM 19 GB)
+22:47:23 [mem] footprint 9.4 GB (settled None, RAM 19 GB)
+22:49:28 [mem] footprint 9.4 GB (settled None, RAM 19 GB)
+22:50:58 [rq1] falcon3b dose+interchange done (468s)
+22:51:33 [mem] footprint 9.4 GB (settled None, RAM 19 GB)
+22:51:42 [rq1] falcon3b done (512s); neutral items {'T_neutral': 21}
+22:51:42 [rq1] done

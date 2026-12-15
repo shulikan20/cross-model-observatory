@@ -1,0 +1,1 @@
+2026-12-15T22:43:10 5a25a13433fcead0edaf3feb7886cb17fe56aad1 argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rq1.py --config configs/p2_rq1_falcon_indep.yaml
