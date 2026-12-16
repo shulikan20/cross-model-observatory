@@ -7731,3 +7731,22 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - **Diagnosis:** the random-donor effect is a real, reproducible property of the map. A difference map fit on other rules' label twins sends any network's label-token difference to the recipient's label direction at the right depth.
 - **Status:** H-024 stays **alive**, as D-047 set it. What crosses is label-token identity, not a donor's rule state.
 - **Lesson:** a post-look pattern (layer means vs maxima) suggested a bias. The held-out test did not support it. The selection rule in D-048 stays, because selection on one split and reading on another is still the right procedure. But the D-047 verdicts were not artefacts of it, at least for H-024.
+
+## 2026-12-16 06:49 — Result: cross-validated random-donor audit of H-031 (test twins, one look; D-048): intermediate, H-031 returns to confirmed on held-out
+**Run:** `runs/p2-rule-transplant-op-rep-randdonor-test/score.txt` (Mac). Scorer as pre-registered.
+
+| donor kind | n cells | test, val-chosen layer | val, same layer | test, layer mean (secondary) |
+|---|---|---|---|---|
+| trained | 24 | **0.138** | 0.146 | 0.066 |
+| random-init (3) | 18 | **0.051** | 0.082 | 0.020 |
+
+- **Reading (pre-registered):** ratio 0.37 → **intermediate.** My leading expectation (donor-specific, 40%) missed. Intermediate was my second (35%). Per random donor: 0.07, 0.03, 0.04.
+- **Selection bias, partial:** trained donors hold out of sample (0.146 → 0.138); random donors shrink (0.082 → 0.051). Here, unlike H-024, part of the D-047 "generic" verdict was the maximum picking noise.
+- **Consequence (pre-registered):** H-031 → **confirmed on held-out** again, with the floor quoted. Trained cross-family donors give 0.14 at restw; random-init donors give 0.05. So about a third of the measured effect is generic.
+- **Plain words:** at positions whose tokens are the same in both prompts, a trained donor's processed operator state moves the recipient about three times as much as an untrained network's state through the same map. The effect is small in absolute terms.
+
+**D-048 outcome:**
+- **H-024:** the bias hypothesis is not supported (generic held out of sample).
+- **H-031:** partly supported (intermediate after cross-validation).
+- The two differ in the way the token-identity account predicts: H-024's patched positions differ in tokens between twins, so any network carries the contrast; H-031's restw positions don't, so the contrast has to come from processing.
+- **Hypothesis H-085** (proposed, exploratory, from these two results only): a random-init donor reproduces a mapped transfer to the extent that the contrast is present in token identity at the patched positions.

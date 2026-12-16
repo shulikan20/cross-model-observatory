@@ -9,7 +9,7 @@ import re
 import sqlite3
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-NOTES = {"H-024": "D-047: random-init donors reach it (generic)", "H-031": "D-047: generic",
+NOTES = {"H-024": "D-047: random-init donors reach it (generic)", "H-031": "D-048: random 0.05 vs trained 0.14 on test (intermediate)",
          "H-037": "D-047: generic", "H-038": "D-047: random donors reach 0.61 of it (generic)",
          "H-035": "D-047: 6-seed random-ViT floor 0.64 vs 0.80 (intermediate)", "H-034": "D-047: intermediate"}
 ORDER = [("replicated", "replicated"), ("confirmed_heldout", "confirmed on held-out"), ("supported", "supported"),

@@ -286,7 +286,7 @@
    "family": "D",
    "findings_ref": "FINDINGS 2026-12-13 03:05",
    "created": "2026-12-13T03:05:52",
-   "updated": "2026-12-16T02:13:47"
+   "updated": "2026-12-16T06:49:36"
   },
   {
    "id": "H-025",
@@ -366,11 +366,11 @@
    "mode": "investigative",
    "prediction": "M: qwen-qwen restw rep>=0.15; H: cross-fam >=0.15 and >=0.5x qwen-qwen; repsh<=0.05",
    "kill_criterion": "M holds and cross-fam <=0.08",
-   "status": "alive",
+   "status": "confirmed_heldout",
    "family": "D",
    "findings_ref": "2026-12-13 H-031 expectations",
    "created": "2026-12-13T12:35:30",
-   "updated": "2026-12-16T05:16:24"
+   "updated": "2026-12-16T06:49:36"
   },
   {
    "id": "H-032",
@@ -1007,6 +1007,18 @@
    "findings_ref": "",
    "created": "2026-12-15T23:38:23",
    "updated": "2026-12-16T01:22:17"
+  },
+  {
+   "id": "H-085",
+   "statement": "A random-init donor reproduces a mapped cross-model transfer to the extent that the donor-side contrast is present in token identity at the patched positions; contrasts that exist only through processed context are donor-specific.",
+   "mode": "exploratory",
+   "prediction": "On a new design with token-differing vs token-identical patched positions for the same contrast, random/trained >= 0.5 for token-differing and <= 0.2 for token-identical, with layer chosen on val and read on test.",
+   "kill_criterion": "token-identical positions give random/trained >= 0.5, or token-differing give <= 0.2",
+   "status": "proposed",
+   "family": "intervention",
+   "findings_ref": "",
+   "created": "2026-12-16T06:49:36",
+   "updated": "2026-12-16T06:49:36"
   }
  ],
  "hypothesis_runs": [
@@ -1092,6 +1104,11 @@
   ],
   [
    "H-024",
+   "p2-rule-transplant-randdonor-test",
+   "evidence"
+  ],
+  [
+   "H-024",
    "p2-rule-transplant-test",
    "evidence"
   ],
@@ -1158,6 +1175,11 @@
   [
    "H-031",
    "p2-rule-transplant-op-rep-randdonor",
+   "evidence"
+  ],
+  [
+   "H-031",
+   "p2-rule-transplant-op-rep-randdonor-test",
    "evidence"
   ],
   [
@@ -2975,6 +2997,24 @@
    "alive",
    "D-047 audit: random-init donors reach 0.56 x trained restw (best layer pair; generic); post-look layer-mean ratio 0.24; cross-family reading withdrawn",
    "2026-12-16T05:16:24"
+  ],
+  [
+   "H-024",
+   "alive",
+   "D-048 cross-validated audit (test, one look): random 0.77 vs trained 1.03, ratio 0.75 generic; downgrade stands",
+   "2026-12-16T06:49:36"
+  ],
+  [
+   "H-031",
+   "confirmed_heldout",
+   "D-048 cross-validated audit (test, one look): random 0.05 vs trained 0.14, ratio 0.37 intermediate; restored with floor quoted",
+   "2026-12-16T06:49:36"
+  ],
+  [
+   "H-085",
+   "proposed",
+   "created",
+   "2026-12-16T06:49:36"
   ]
  ]
 }
