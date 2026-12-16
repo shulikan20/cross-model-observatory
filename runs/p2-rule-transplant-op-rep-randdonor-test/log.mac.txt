@@ -35,3 +35,6 @@
 07:41:26 [mem] footprint 16.0 GB (settled 15.0, RAM 19 GB)
 07:43:31 [mem] footprint 16.0 GB (settled 15.0, RAM 19 GB)
 07:45:37 [mem] footprint 19.0 GB (settled 15.0, RAM 19 GB)
+07:46:39 [transplant] smollm1.7b 50/60 operator/times1 gap 5.76
+07:47:42 [mem] footprint 18.0 GB (settled 15.0, RAM 19 GB)
+07:48:33 [transplant] recipient smollm1.7b done in 947s
