@@ -1,0 +1,3 @@
+
+=== 2026-12-16T18:58:33+00:00 mac start: python3 -u -m experiments.r1x_oozeer --out runs/r1x-oozeer
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3124.19it/s]
