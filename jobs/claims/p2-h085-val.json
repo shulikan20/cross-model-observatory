@@ -1,7 +1,0 @@
-{
- "worker": "mac",
- "host": "Nazars-MacBook-Pro.local",
- "started": "2026-12-16T09:00:04+00:00",
- "heartbeat": "2026-12-16T09:20:10+00:00",
- "cmd": "python3 -u -m experiments.p2_rule_transplant --config configs/p2_h085_val.yaml"
-}
