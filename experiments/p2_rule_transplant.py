@@ -118,6 +118,16 @@ def ridge(X, Y, lam):
     return W
 
 
+def _half(st):
+    """2026-12-16 (Mac memory): store corpus states as float16. The model runs in bf16, so every value is a bf16
+    number, which float16 holds exactly unless |x| > 65504 (then that layer stays float32)."""
+    out = {}
+    for l, x in st.items():
+        h = x.astype(np.float16)
+        out[l] = h if np.isfinite(h).all() else x
+    return out
+
+
 @torch.no_grad()
 def donor_pass(name, pairs, cfg, log):
     """For model A: per family, corpus word states (fit side) and per-pair rule differences + last-pos diffs."""
@@ -128,7 +138,8 @@ def donor_pass(name, pairs, cfg, log):
     if cfg.get("extra_corpus") == "arith":  # 2026-12-13 (H-029 follow-up): generic arithmetic text, family None
         from experiments.p2_stitch import arith_texts
         ct = ct + arith_texts(cfg["seed"])
-    corpus = dict(states=states_at(model, tok, [t for t, _ in ct], sorted(set(layers))), fam=[f for _, f in ct])
+    corpus = dict(states=[(_half(st), w) for st, w in states_at(model, tok, [t for t, _ in ct], sorted(set(layers)))],
+                  fam=[f for _, f in ct])
     diffs, states = [], []
     for c, f in pairs:
         S = states_at(model, tok, [c["rule_text"] + c["query"], f["rule_text"] + f["query"]], sorted(set(layers)), bs=2)
@@ -157,8 +168,8 @@ def run_recipient(name, donors, pairs, cfg, log, rng):
             D = donors[dname]["corpus"]
             keep = [i for i, fm in enumerate(D["fam"]) if fm != fam]
             # drop word 0 (position-0 attention-sink states) and sink outliers (> 5x median norm), D-012b/D-014
-            XA = np.concatenate([D["states"][i][0][la][1:] for i in keep])
-            XB = np.concatenate([own["states"][i][0][lb][1:] for i in keep])
+            XA = np.concatenate([D["states"][i][0][la][1:] for i in keep]).astype(np.float32)
+            XB = np.concatenate([own["states"][i][0][lb][1:] for i in keep]).astype(np.float32)
             assert XA.shape[0] == XB.shape[0], (XA.shape, XB.shape)
             na, nb = np.linalg.norm(XA, axis=1), np.linalg.norm(XB, axis=1)
             ok = (na < 5 * np.median(na)) & (nb < 5 * np.median(nb))
