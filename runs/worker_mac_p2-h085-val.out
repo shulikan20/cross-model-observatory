@@ -43,3 +43,29 @@
 08:31:21 [transplant] qwen1.5b 80/148 operator/maxmin gap 8.26
 08:31:28 [mem] footprint 21.0 GB (settled 16.0, RAM 19 GB)
 08:33:33 [mem] footprint 21.0 GB (settled 16.0, RAM 19 GB)
+08:34:57 [transplant] qwen1.5b 90/148 operator/maxmin gap 10.13
+08:35:39 [mem] footprint 21.0 GB (settled 16.0, RAM 19 GB)
+Python(51150) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51170) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51176) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51183) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51184) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+08:37:45 [mem] footprint 24.0 GB (settled 16.0, RAM 19 GB)
+Python(51185) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51194) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51195) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51198) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51199) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+08:39:50 [mem] footprint 24.0 GB (settled 16.0, RAM 19 GB)
+Python(51219) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51224) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51225) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+08:41:33 [transplant] qwen1.5b 110/148 operator/sqswap gap 1.19
+Python(51230) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51231) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+08:41:55 [mem] footprint 24.0 GB (settled 16.0, RAM 19 GB)
+Python(51245) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51251) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51252) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51255) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+08:48:48 [transplant] qwen1.5b 120/148 operator/tens gap 3.11
