@@ -7786,3 +7786,9 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
   - This affects the exact values of random controls in all earlier transplant runs. Their distribution is unaffected, so it is a reproducibility gap, not a bias.
   - The donor order is now sorted, which makes the controls reproducible from here on.
 - **Disk:** I deleted my own finished cache `cache/relations_words_v1` (8 GB) on the Mac.
+
+## 2026-12-16 09:10 — Memory: corpus states stored as float16 in the transplant code (no effect on results)
+- The base memory of the transplant job is the donor corpus states: about 16 GB for 10 donors on the Mac.
+- They are now stored as float16. The models run in bf16, so each value is exactly representable unless |x| > 65504; a layer with such a value stays float32. Values are cast to float32 for norms and float64 for the ridge fit.
+- **Check:** on the debug run, the main statistics (a0.5/a1/a2, rep_c, rep_f, own) are identical (max |diff| 0.0) to the version without this change.
+- The running H-085 val job started before this change. The H-085 test job picks it up. Main statistics cannot differ, so this does not affect the val → test comparison.
