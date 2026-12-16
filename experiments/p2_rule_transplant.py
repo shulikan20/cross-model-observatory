@@ -84,8 +84,10 @@ def layers_for(L, fracs):
 
 
 @torch.no_grad()
-def states_at(model, tok, texts, layers, bs=32):
-    """Word-final states per text at the given layers: list of {layer: [n_words, d] float64}, word idx list."""
+def states_at(model, tok, texts, layers, bs=32, emb_only=False):
+    """Word-final states per text at the given layers: list of {layer: [n_words, d] float64}, word idx list.
+    emb_only (2026-12-16, E2 / D-049): every requested layer returns the input embedding (hidden_states[0]),
+    i.e. token identity at that position with no context mixing."""
     dev = next(model.parameters()).device
     out = []
     for i in range(0, len(texts), bs):
@@ -104,7 +106,7 @@ def states_at(model, tok, texts, layers, bs=32):
             widx = sorted(wf)
             assert widx == list(range(len(WORD.findall(t)))), f"word without token: {t!r}"
             pos = [wf[w] + off for w in widx]
-            out.append(({l: hs[l][k, pos].float().cpu().numpy() for l in layers}, widx))
+            out.append(({l: hs[0 if emb_only else l][k, pos].float().cpu().numpy() for l in layers}, widx))
     return out
 
 
@@ -130,19 +132,23 @@ def _half(st):
 
 @torch.no_grad()
 def donor_pass(name, pairs, cfg, log):
-    """For model A: per family, corpus word states (fit side) and per-pair rule differences + last-pos diffs."""
-    model, tok = models.load(name)
+    """For model A: per family, corpus word states (fit side) and per-pair rule differences + last-pos diffs.
+    'emb:<model>' (2026-12-16, E2 / D-049): token-identity donor = <model>'s input embedding at every layer."""
+    emb = name.startswith("emb:")
+    model, tok = models.load(name[4:] if emb else name)
     L = models.n_layers(model)
     layers = layers_for(L, cfg["layer_fracs"])
     ct = corpus_texts()
     if cfg.get("extra_corpus") == "arith":  # 2026-12-13 (H-029 follow-up): generic arithmetic text, family None
         from experiments.p2_stitch import arith_texts
         ct = ct + arith_texts(cfg["seed"])
-    corpus = dict(states=[(_half(st), w) for st, w in states_at(model, tok, [t for t, _ in ct], sorted(set(layers)))],
+    corpus = dict(states=[(_half(st), w) for st, w in states_at(model, tok, [t for t, _ in ct], sorted(set(layers)),
+                                                                 emb_only=emb)],
                   fam=[f for _, f in ct])
     diffs, states = [], []
     for c, f in pairs:
-        S = states_at(model, tok, [c["rule_text"] + c["query"], f["rule_text"] + f["query"]], sorted(set(layers)), bs=2)
+        S = states_at(model, tok, [c["rule_text"] + c["query"], f["rule_text"] + f["query"]], sorted(set(layers)), bs=2,
+                      emb_only=emb)
         (sc, wc), (sf, wf) = S
         assert wc == wf
         diffs.append({l: sc[l] - sf[l] for l in layers})

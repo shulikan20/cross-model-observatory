@@ -7792,3 +7792,25 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - They are now stored as float16. The models run in bf16, so each value is exactly representable unless |x| > 65504; a layer with such a value stays float32. Values are cast to float32 for norms and float64 for the ridge fit.
 - **Check:** on the debug run, the main statistics (a0.5/a1/a2, rep_c, rep_f, own) are identical (max |diff| 0.0) to the version without this change.
 - The running H-085 val job started before this change. The H-085 test job picks it up. Main statistics cannot differ, so this does not affect the val → test comparison.
+
+## 2026-12-16 10:29 — Pre-registration: E2, is the untrained-donor floor just token identity? (investigative; D-049)
+- **Question:** random-init donors reproduce map-based transfer at token-differing positions (D-047; the H-085 premise). Is that because an untrained network carries *only* token identity there, or does its random processing (mixing across positions) add something?
+- **Donor:** `emb:<model>` uses the model's input embedding (hidden_states[0]) at every layer. That is token identity at the patched position, with no context.
+  - Trained embeddings: qwen1.5b, smollm1.7b, olmo1b.
+  - Random-init embeddings: rand2:qwen1.5b, rand2:smollm1.7b.
+- **Design:** same pairs, recipients (qwen1.5b, smollm1.7b), maps, statistic and selection as H-085 (`configs/p2_h085e2_{val,test}.yaml`; scorer `experiments/p2_h085e2_score.py`).
+  - Replacement contrast; layer pair chosen per (rule, donor, recipient) on val, read once on test.
+  - Trained and random-init cells come from the H-085 runs.
+- **Disclosures:**
+  - The H-085 test numbers will have been seen by the time E2 is scored. E2's own look is at the emb donors only.
+  - The emb donors' shuffled-map control (repsh) uses different random draws than it would have in a joint run. It is an exchangeable draw.
+- **Smoke test** (1 pair, qwen0.5b, val, exploratory; not counted): emb donors gave exactly zero at token-identical positions (rep_c = rep_f), as they must. At token-differing positions they were close to each other (e.g. 0.81 vs 0.81 at layer 6).
+- **Predictions (at diffw, ratios to the trained median):**
+  - **Sanity:** |emb median| ≤ 0.02 at restw (by construction). If it fails, the code is wrong and nothing else is read.
+  - **E2a:** q = ratio(emb-random) / ratio(random-init).
+    - q ≥ 0.8 → "token identity suffices": untrained networks add nothing beyond identity. My expectation: 50%.
+    - q ≤ 0.5 → "untrained processing adds". Expectation: 20%.
+    - Otherwise intermediate. Expectation: 30%.
+    - Untestable if trained ≤ 0.05 or random ≤ 0 at diffw.
+  - **E2b:** emb-trained ≥ emb-random at diffw (learned token semantics help the map). Expectation: 60%.
+- **Why it matters:** if E2a reads "token identity suffices", the cheapest floor for any cross-model map claim is a mapped embedding lookup, with no network needed. That goes into P1 as the minimal baseline.
