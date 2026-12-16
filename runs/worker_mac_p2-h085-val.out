@@ -87,3 +87,33 @@ Traceback (most recent call last):
   File "/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rule_transplant.py", line 36, in <module>
     import numpy as np
 ModuleNotFoundError: No module named 'numpy'
+
+=== 2026-12-16T09:00:10+00:00 mac start: python3 -u -m experiments.p2_rule_transplant --config configs/p2_h085_val.yaml
+10:00:12 [transplant] 148 pairs; recipients ['qwen1.5b', 'smollm1.7b']; donors ['qwen0.5b', 'qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b', 'rand2:qwen1.5b', 'rand3:qwen1.5b', 'rand2:smollm1.7b', 'rand2:olmo1b']
+10:00:13 [mem] footprint 0.2 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:02<06:18,  2.13s/it]Loading weights:  39%|███▊      | 69/179 [00:02<00:02, 39.29it/s]Loading weights:  47%|████▋     | 85/179 [00:02<00:02, 43.67it/s]Loading weights:  54%|█████▍    | 97/179 [00:02<00:01, 47.25it/s]Loading weights:  60%|█████▉    | 107/179 [00:03<00:01, 47.05it/s]Loading weights:  64%|██████▍   | 115/179 [00:03<00:01, 41.74it/s]Loading weights:  69%|██████▉   | 124/179 [00:03<00:01, 39.38it/s]Loading weights:  75%|███████▍  | 134/179 [00:03<00:00, 46.27it/s]Loading weights:  79%|███████▉  | 141/179 [00:04<00:01, 34.89it/s]Loading weights:  82%|████████▏ | 146/179 [00:04<00:01, 29.78it/s]Loading weights:  87%|████████▋ | 156/179 [00:04<00:00, 38.32it/s]Loading weights:  91%|█████████ | 162/179 [00:04<00:00, 26.59it/s]Loading weights:  94%|█████████▍| 168/179 [00:05<00:00, 23.91it/s]Loading weights:  99%|█████████▉| 178/179 [00:05<00:00, 32.54it/s]Loading weights: 100%|██████████| 179/179 [00:05<00:00, 33.25it/s]
+10:00:45 [transplant] donor pass olmo1b done
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7299.87it/s]
+10:00:59 [transplant] donor pass qwen0.5b done
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7222.24it/s]
+10:01:31 [transplant] donor pass qwen1.5b done
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 5554.35it/s]
+10:02:16 [mem] footprint 9.3 GB (settled None, RAM 19 GB)
+10:02:31 [transplant] donor pass qwen3b done
+10:03:17 [transplant] donor pass rand2:olmo1b done
+10:04:15 [transplant] donor pass rand2:qwen1.5b done
+10:04:20 [mem] footprint 13.0 GB (settled None, RAM 19 GB)
+10:05:18 [transplant] donor pass rand2:smollm1.7b done
+10:06:10 [transplant] donor pass rand3:qwen1.5b done
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5586.73it/s]
+10:06:23 [mem] footprint 12.0 GB (settled None, RAM 19 GB)
+10:06:51 [transplant] donor pass smollm1.7b done
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3805.32it/s]
+10:08:29 [mem] footprint 17.0 GB (settled None, RAM 19 GB)
+10:08:55 [transplant] smollm1.7b 0/148 operator/opswap gap 3.71
+10:10:33 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:12:36 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:12:56 [transplant] smollm1.7b 10/148 operator/opswap gap 4.98
+10:14:40 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:16:43 [mem] footprint 18.0 GB (settled 17.0, RAM 19 GB)
+10:18:47 [mem] footprint 18.0 GB (settled 17.0, RAM 19 GB)

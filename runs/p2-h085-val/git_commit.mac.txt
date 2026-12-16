@@ -1,1 +1,2 @@
 2026-12-16T07:53:48 b1b26a64d899affe069a92bc8bc8c50a556ed222 argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rule_transplant.py --config configs/p2_h085_val.yaml
+2026-12-16T10:00:12 7239c3c14191cb77a87fb2d1d227f669164574db-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rule_transplant.py --config configs/p2_h085_val.yaml
