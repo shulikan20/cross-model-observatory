@@ -141,7 +141,10 @@ def run_job(job, me, sync_min):
             commit_push(paths, f"{job['id']}: partial results ({me})")
     th = threading.Thread(target=heartbeat, daemon=True)
     th.start()
-    env = dict(os.environ, LAB_WORKER=me)
+    # 2026-12-16: job commands say "python3"; resolve it to this worker's interpreter (e.g. the project .venv),
+    # so a worker started as .venv/bin/python works without an activated venv
+    env = dict(os.environ, LAB_WORKER=me,
+               PATH=os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", ""))
     with open(out, "a") as f:
         f.write(f"\n=== {now()} {me} start: {job['cmd']}\n")
         f.flush()
