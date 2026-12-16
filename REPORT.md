@@ -16,6 +16,41 @@
 
 ---
 
+## R1, continued (16 December, late night): two external reproductions, the position code, audits
+
+**Plain summary:** both external claims reproduce in their own terms, and both shrink under our floors, in different ways.
+- **Chen et al.:** the probe transfer needs trained weights, but almost all of it is carried by the trained model's *embedding layer*, i.e. learned token identity, on a threshold-free metric.
+- **Oozeer et al.:** the backdoor "steering transfer" works, but norm-matched noise removes the backdoor 82% as often. What genuinely transfers is the trigger's identity.
+- **Position code (XS-2):** apparent rather than shared, mainly because Qwen's read-out responds to arbitrary mapped directions.
+- **bf16 audits:** two of three affected results are unchanged; the damage sits in deep layers only.
+
+**Results:**
+- **R1-X-2, Oozeer et al. (reproduced; Result).**
+  - Trigger rate 1.00, own steering 0.82, transfer 0.976 on their 50-prompt setting (paper: 1.0 / 0.82 / 1.0).
+  - Floors on 163 steerable rows (rate of backdoor removed): transfer 0.99; noise 0.82 (ratio 0.82); random-init source 0.88; pure 5× scaling of the clean trigger 0.09; mapped clean trigger 0.10.
+  - Class: **apparent** (H-094 refuted as a specificity claim).
+  - The mapper does carry *which trigger* was present, which is a real positive.
+- **R1-X-1, Chen et al., floors (exploratory).**
+
+  | donor | accuracy ratio | AUC ratio |
+  |---|---|---|
+  | random-init | 0.14 | 0.35 |
+  | trained embedding-only | 0.41 | **0.98** |
+
+  - My within-batch shuffle control leaked topic information (diagnosed). The corrected global shuffle sits at chance.
+  - All three of my stage-2 predictions were killed on the pre-registered accuracy metric. The AUC reading is post hoc, so a confirmatory GPT-2 run is next.
+- **XS-2 (position code, Result, one look).** XS-2b holds (apparent, 3 of 6 pairs), so the code does not advance.
+  - Into OLMo the transfer is specific, and the size code pushes the opposite way.
+  - Into Qwen, the shuffled map and the other-rule code move the read-out as much as the transferred code.
+- **bf16 audits (D-054).**
+  - R4 is identical at three decimals; V-1/H-091 is unchanged.
+  - Per-layer error in Pythia-160m: ≤ 1% up to layer 4, 13–14% at layers 9–11.
+  - H-089 (deep layers) is being re-run in fp32 on the Mac.
+
+**What this adds up to so far:** in every cross-model setting tested today (XS-1, XS-2, V-1, Chen, Oozeer), "learned" beats "random-init", but "variable-specific beyond token identity or generic perturbation" mostly does not hold. The exceptions are OLMo ↔ SmolLM size, OLMo-recipient position, and trigger identity in Oozeer.
+
+That is the "apparent" pole of the plan's outcome space, so far. It is consistent with the guiding principle's allowance that the evidence may not support a shared learned structure.
+
 ## R1 begins (16 December, night): first three R1 measurements and a precision bug
 
 **In one paragraph:** the first R1 test asked whether the size rule is a shared, size-specific variable across three model families. Its answer is "learned, but not size-specific".
