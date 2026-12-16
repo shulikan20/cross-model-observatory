@@ -8519,3 +8519,10 @@ Donor layers are selected on val by the max mean E on firstsec. Test is read onc
 **Prediction:** given XS-1, neither XS-2a nor XS-2b holds. More specifically, I expect the same pattern: trained ≫ random-init, with the other-code (maxmin) baseline limiting the Qwen pairs.
 
 **Kill for that prediction:** XS-2a holds.
+
+## 2026-12-16 18:51 UTC: R4 fp32 audit result (D-054): unchanged; the R4 verdict holds
+**Result** (`runs/p2-r4-fp32/score.json`): onsets in fp32 are identical to bf16 (year 512, number 512, letter 1000, month 2000). Every M2 curve value agrees to within 0.002. The prediction is met and the kill is not.
+
+**Observation across both audits:** bf16 raises Pythia-160m's next-token loss by 0.5 nats. Yet early-layer residual-state measurements are unchanged at three decimals (R4 ridge R², depth ≤ 0.5), and so is depth-0.25 vector transfer (V-1).
+
+**Hypothesis (untested):** the bf16 damage enters late in the network (late layers or the unembedding), not in early residual states. H-089 (read-out depth across seeds) was not re-run. It uses later layers and behaviour, so it stays flagged.
