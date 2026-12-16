@@ -7409,3 +7409,13 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 - Position is unreadable (Gemma fails first/second on these items).
 - In the neutral control, the concept code barely moves neutral candidates (cx_size +0.06), while the examples-only position code moves them strongly (ex_fs +1.44).
 - These are within-model edits with random-direction controls (≈ 0). No cross-model map is involved, so the H-084 problem does not apply.
+
+## 2026-12-16 00:57 — Result (Gemma-2-2B on independently written stimuli, test split, one look): same verdict
+**Run:** `runs/p2-rq1-gemma-indep/score.txt` (Mac).
+- **Competence:** maxmin 19/22, mm2 18/21. Position and nm_more fail, as expected.
+- **Size (mm2):**
+  - stated code dose **0.46** [0.31, 0.60], concept code **−0.01** [−0.07, +0.05], so S3/S1 = −0.02;
+  - interchange x1: stated **0.65** vs concept **0.06**;
+  - random-direction control −0.02.
+- **Verdict: NOT_K.**
+- **H-081:** holds in both held-out families on both stimulus sets (Falcon3-3B and Gemma-2-2B, lab and independent stimuli). Still not an independent replication: same environment, and the independent stimuli are by a separate author working from a frozen spec.
