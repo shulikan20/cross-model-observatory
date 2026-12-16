@@ -355,3 +355,5 @@
     (per-rule map cache), donor order made deterministic, worker now uses its own Python. Re-queued.'
 - time: "2026-12-16T09:45Z"
   what: "Independent programme reassessment written (docs/strategic_review_2026-12-16.md, D-049): central question -> information vs learned organisation; P1 untrained-donor floors, P2 criterion variable, P3 format over training; E2 token one-hot donor, E5 organism merging/distillation for the unification question."
+- time: "2026-12-16T14:25Z"
+  what: "Master report (docs/master_report_2026-12-16.md) with full registry export (scripts/export_registry.py -> docs/registry_export.{md,csv}); E3/E3b done (H-086 replicated across 7 Pythia runs; H-087/H-088 supported); H-085 untestable; E2 running; H-089 queued."

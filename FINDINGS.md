@@ -7975,3 +7975,56 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
   - R2 fails in ≥ 3/6: "format before use" is seed-specific, so H-086 is downgraded to its own seed.
   - R3 fails in ≥ 3/6: H-088 is refuted.
 - **Status note:** passing makes H-086 "replicated across independent training runs, same code and same family". That is not an independent implementation and not a second family.
+
+## 2026-12-16 12:33 — Result: E3b, format before use and reorganisation at onset recur in 6/6 independently trained Pythia runs
+**Run:** `runs/p2-e3/score_e3b.txt` and `runs/p2-e3-drift/`. PolyPythia 160M seeds 1–4 and 410M seeds 1–2, test frames, one look.
+
+| run | t_format | t_behaviour | R²(512→1000) vs min later | rank-1 use at final (dir / rand / full) |
+|---|---|---|---|---|
+| 160M s1 | 512 | 2000 | 0.82 vs 0.96 | 0.35 / −0.02 / 0.97 |
+| 160M s2 | 512 | 2000 | 0.88 vs 0.96 | 0.47 / −0.03 / 1.01 |
+| 160M s3 | 512 | 4000 | 0.85 vs 0.96 | 0.58 / 0.02 / 0.99 |
+| 160M s4 | 512 | 2000 | 0.87 vs 0.94 | 0.38 / −0.01 / 0.94 |
+| 410M s1 | 512 | 2000 | 0.81 vs 0.94 | 0.54 / −0.01 / 1.00 |
+| 410M s2 | 512 | 4000 | 0.85 vs 0.95 | 0.42 / −0.01 / 1.00 |
+
+**Against the pre-registration:**
+- **R1** (identity at init, no format at init, format at final): **6/6**. Step-0 M2 ranged −0.13 to 0.11; step-0 M1 = 1.00.
+- **R2** (format no later than behaviour): **6/6**. Format reaches half-final at step 512 in every run, while behaviour is still at or below chance (−0.02 to −0.08). Behaviour reaches half-final at step 2000 or 4000.
+- **R3** (H-088: the step-512 code transfers worse to step 1000 than any later consecutive pair, margin ≥ 0.05): **6/6**. Margins 0.07–0.14.
+- No kill triggered.
+
+**Result:**
+- **H-086 replicated across 7 independent training runs** (the original seed plus 6), in 2 sizes. This is replication across training runs with the same code, family and task, *not* an independent implementation or a second family.
+- **H-088 supported on held-out models.** Its criterion was fixed after seeing the original seed.
+
+**Observations (not pre-registered):**
+- The embedding format lags the mid-layer format in every run (at step 512: embedding −0.06 to 0.13, mid-layers 0.49–0.66). That is H-087's pattern, 6/6.
+- E3's P4 bound (rank-1 use ≤ half of the full swap) would fail in 2/6 runs (0.58, 0.54). The rank-1 magnitude direction carries 35–58% of the effect. That is a substantial share, but the code is not fully captured by one direction.
+
+**Competing explanation still open:** "format before use" may just reflect that the readout circuit (attention from the final position to YY, then an MLP comparison) is learned later than a general number-order feature serving next-token prediction. That is compatible with H-086 but gives it a mundane mechanism. Testing it needs the readout circuit traced over checkpoints.
+
+## 2026-12-16 12:35 — Observation (exploratory, from saved E3/E3b data): the read-out point moves deeper over training, and its final depth is seed-specific
+- **Quantity:** M5 "full" (swapping the whole residual at the YY position at depth d) tells how much the behaviour still depends on that position at depth d. A value near 0 means later positions have already read the year from it.
+- **Over training:**
+  - At step 1000, the YY position matters fully at depth ≤ 0.25 and hardly at 0.5 (0.02–0.19).
+  - By the final checkpoint it matters at 0.5 too (0.29–0.94).
+  - Shown in 4/4 runs examined (160M, 160M-s1, 410M, 410M-s1).
+  - At depth 0.75 it never matters.
+  - Training postpones the read-out to deeper layers.
+- **Across seeds at the final checkpoint:** behaviour is the same (M4 0.82–0.95), but depth-0.5 dependence ranges from 0.29 to 0.94 in the five 160M runs and 0.70 to 0.89 in 410M. Identity readability at depth 0.75 ranges from 0.31 to 0.96.
+- **Reading:**
+  - The *timing* of format formation is shared across seeds (step 512 in 7/7; H-086).
+  - *Where* the variable is handed on is not.
+  - This is a mild "same function, different internal routing" (framework F6) **within one architecture and dataset**, and a caution for cross-model work: even identical-architecture seeds do not use the same depth.
+- **Hypothesis H-089 (to test):** across seeds, the final read-out depth is not predicted by behaviour level. Seeds with a deeper read-out keep more identity detail at depth 0.75. Test: rank correlation over ≥ 8 seeds; prediction ρ > 0.5.
+
+## 2026-12-16 12:35 — Pre-registration: H-089 on 12 unseen PolyPythia seeds (exploratory → investigative)
+- **Models (never looked at, finals only):** Pythia-160M seeds 5–9 and Pythia-410M seeds 3–9, pinned step143000 commits in `lab/models.py`.
+- **Method:** the E3 script on test frames, unchanged. The job runs on the Mac (`p2-h089`), because the container disk is nearly full. Scorer: `experiments/p2_h089_score.py`.
+- **Predictions** (pooled over both sizes; the n = 7 seen runs are excluded):
+  - **P1:** Spearman ρ(depth-0.5 full-patch dependence, depth-0.75 identity M1) > 0.5. Expectation: 45%.
+  - **P2:** |ρ(depth-0.5 dependence, M4)| < 0.3. Expectation: 60%.
+  - **Descriptor:** the spread of depth-0.5 dependence is ≥ 0.3 (max − min). Expectation: 75%.
+- **Kill:** ρ in P1 ≤ 0.2 refutes the read-out/identity coupling. The seed-specific depth itself is the descriptor.
+- **Disclosure:** both variables come from the same forward-pass family of measures (M1 and M5 at the same model). A shared dependence on "how deep the YY token stays relevant" is exactly what the hypothesis claims, not a confound.

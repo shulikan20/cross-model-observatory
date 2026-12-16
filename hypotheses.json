@@ -1026,11 +1026,11 @@
    "mode": "confirmatory",
    "prediction": "P1-P5 of E3 pre-registration (FINDINGS 2026-12-16)",
    "kill_criterion": "identity M1<0.5 or magnitude M2>=0.5 at step 0",
-   "status": "confirmed_heldout",
+   "status": "replicated",
    "family": "formation",
    "findings_ref": "",
    "created": "2026-12-16T11:28:21",
-   "updated": "2026-12-16T11:28:21"
+   "updated": "2026-12-16T12:33:55"
   },
   {
    "id": "H-087",
@@ -1038,11 +1038,11 @@
    "mode": "exploratory",
    "prediction": "in another family/variable, mid-layer format precedes embedding format by >= 1 checkpoint",
    "kill_criterion": "embedding format reaches half-final at or before mid-layer format",
-   "status": "alive",
+   "status": "supported",
    "family": "formation",
    "findings_ref": "",
    "created": "2026-12-16T11:28:21",
-   "updated": "2026-12-16T11:28:21"
+   "updated": "2026-12-16T12:33:55"
   },
   {
    "id": "H-088",
@@ -1050,11 +1050,23 @@
    "mode": "exploratory",
    "prediction": "With checkpoints every 100-250 steps between 512 and 2000, the drop in cross-checkpoint readout transfer is concentrated within +-1 checkpoint of the steepest rise in behaviour, in both Pythia sizes",
    "kill_criterion": "readout transfer drop is spread evenly or precedes/follows behavioural onset by > 2 checkpoints",
-   "status": "alive",
+   "status": "supported",
    "family": "formation",
    "findings_ref": "",
    "created": "2026-12-16T11:30:59",
-   "updated": "2026-12-16T11:30:59"
+   "updated": "2026-12-16T12:33:55"
+  },
+  {
+   "id": "H-089",
+   "statement": "Independently trained seeds of one architecture reach the same greater-than behaviour with different read-out depths for the year variable (mid-depth dependence 0.29-0.94); deeper read-out goes with more identity detail retained late.",
+   "mode": "exploratory",
+   "prediction": "Across >=8 PolyPythia seeds, Spearman rho(mid-depth full-patch dependence, depth-0.75 identity M1) > 0.5, and read-out depth uncorrelated with M4 (|rho|<0.3)",
+   "kill_criterion": "rho <= 0.2",
+   "status": "alive",
+   "family": "formation",
+   "findings_ref": "",
+   "created": "2026-12-16T12:35:12",
+   "updated": "2026-12-16T12:35:12"
   }
  ],
  "hypothesis_runs": [
@@ -1736,6 +1748,21 @@
   [
    "H-086",
    "runs/p2-e3",
+   "evidence"
+  ],
+  [
+   "H-086",
+   "runs/p2-e3-drift",
+   "evidence"
+  ],
+  [
+   "H-087",
+   "runs/p2-e3",
+   "evidence"
+  ],
+  [
+   "H-088",
+   "runs/p2-e3-drift",
    "evidence"
   ]
  ],
@@ -3113,6 +3140,30 @@
    "alive",
    "created",
    "2026-12-16T11:30:59"
+  ],
+  [
+   "H-086",
+   "replicated",
+   "E3b: R1/R2 met in 6/6 independent PolyPythia runs (160M s1-4, 410M s1-2) + original seed. Replication across training runs; same code, family, task.",
+   "2026-12-16T12:33:55"
+  ],
+  [
+   "H-087",
+   "supported",
+   "Embedding format lags mid-layer format at step 512 in 6/6 E3b runs (observation, not pre-registered).",
+   "2026-12-16T12:33:55"
+  ],
+  [
+   "H-088",
+   "supported",
+   "E3b R3 met 6/6 (margins 0.07-0.14); criterion fixed after seeing the original seed. Finer checkpoints unavailable in Pythia between 512 and 2000.",
+   "2026-12-16T12:33:55"
+  ],
+  [
+   "H-089",
+   "alive",
+   "created",
+   "2026-12-16T12:35:12"
   ]
  ]
 }
