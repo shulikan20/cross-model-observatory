@@ -7645,3 +7645,17 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - The trained-encoder margin (+0.16 over the random median, +0.15 over the best seed) is consistent across seeds and LMs. That margin is the donor-specific part.
 
 **Status:** H-035 stays confirmed on held-out. The caveat recorded at the time (floor 0.62, trained margin about +0.2) is now backed by 6 seeds. The headline should quote the margin over the random-ViT floor, not the raw 0.81.
+
+## 2026-12-16 04:26 — Result (RQ1, third held-out family Llama-3.2-3B, lab test split, one look): UNREADABLE, so H-081 is not tested in Llama
+**Run:** `runs/p2-rq1-llama-test/score.txt` (Mac). Scorer unchanged.
+- **Competence on test:** maxmin 18/18 and mm2 18/18 pass. an_big 3/20 and nm_more 0/20 fail. So mm2 is the only size target.
+- **Reach gate fails on mm2:** the S1 code (maxmin) moves mm2 by E = **0.28** [0.24, 0.33]. The gate needs ≥ 0.30. With no reach target, the verdict is **UNREADABLE (no reach target)**, the pre-registered "not tested" branch (my expectation for it was 20%).
+- Position and H-078: unreadable, as expected.
+- **Descriptive only (not a verdict; the gate failed):**
+  - On mm2, S3 (cx_size) gives E 0.04 against S1 0.28: ratio 0.14.
+  - Interchange x1: S1 0.17, S3 0.00.
+  - The pattern points the same way as in Falcon and Gemma (the contrast code does not substitute for the rule code). But S1's own x1 is far below the 0.5 the NOT_K clause requires, so even an ungated reading would not be NOT_K.
+  - Own-rule effects are weaker in Llama than in Gemma: mm2 own E 0.53 vs 0.74; maxmin 0.28 vs 0.38.
+- **Diagnosis:** insufficient measurement sensitivity. The intervention is weak in this model at this depth and α, so the target cannot discriminate sources. It is not a failure of H-081.
+- **No re-run with a different α or layer on test.** That would be tuning after the look. A Llama check would need a new pre-registration with settings chosen on train/val. It is not planned: H-081 already holds in two held-out families.
+- **H-081 status unchanged:** confirmed in Falcon3-3B and Gemma-2-2B; not tested in Llama-3.2-3B.
