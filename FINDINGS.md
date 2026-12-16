@@ -8279,3 +8279,65 @@ Early-layer max M2 across steps 0 / 64 / 128 / 256 / 512 / 1k / 2k / 3k / 4k / 8
 **Selected donor layers:** `runs/p2-xs1-val/selection.json`; the test config is `configs/p2_xs1_test.yaml`.
 
 **Clarification, written before the test read:** in protocol §3, "random-init baselines pooled over seeds and architectures" is applied per ordered pair as **the 3 random-init seeds of the donor's own architecture**. That is the R_arch definition in plan §4. The pooled-over-both-architectures value is also reported, as secondary. Everything else is unchanged.
+
+## 2026-12-16 16:46 UTC: R1-X-1 pre-registration: Chen et al. probe transfer (Pythia-70m ↔ 160m), mode: confirmatory (reproduction), then investigative (floors)
+**Claim reproduced** (arXiv 2506.06609, Fig. 3a and Table 1):
+- An affine stitch between pythia-70m-deduped L3 and pythia-160m-deduped L4 (activations before each layer = `hidden_states[3]`, `hidden_states[4]`).
+- The stitch is trained with loss (3): two MSE terms plus α-weighted inversion terms.
+- It lets a dense probe trained on 70m be applied zero-shot to the down-stitched 160m states, with accuracy similar to a probe trained on 160m.
+
+**Setting:**
+- Stitch training follows the paper: Adam lr 1e-4, grad clip 1.0, cosine decay, 2 epochs, bias initialised at 0, context 512, special tokens masked.
+- Probes: sklearn logistic regression on states mean-pooled over non-padding tokens, context 128, as in SAEBench.
+
+**Disclosed deviations:**
+1. The stitch is fitted on about 2M OpenWebText tokens (the paper uses 180k samples, about 92M tokens). An affine map with about 0.8M parameters is heavily over-determined either way.
+2. α is not stated in the text (it is given only in Fig. 7). I use α = 1 as primary, with α = 0 as sensitivity.
+3. The probe tasks approximate the 8 SAEBench sets, with the same sources where possible:
+   - ag_news: 4 one-vs-rest tasks;
+   - bias_in_bios: top-4 professions, one-vs-rest;
+   - amazon (McAuley 1-and-5): sentiment, and top-3 categories one-vs-rest;
+   - papluca language-identification: 4 languages one-vs-rest (substituting for europarl);
+   - no github-code.
+
+   Each task is balanced, with 1000 train and 500 test sequences.
+
+**Stage 1: reproduction** (per §6.2, baselines only if it succeeds):
+- **Fidelity check:** held-out OpenWebText CE for A, B, A→B and B→A, reported against the paper's 3.60 / 3.14 / 3.99 / 4.21.
+- **Reproduction criterion:** mean over tasks of acc_transfer (70m probe on T↓(160m L4)) ≥ mean acc_Bgt (160m probe on 160m) − 0.05, and ≥ 0.70.
+- Otherwise the reproduction failed, which is reported as such, with a diagnosis.
+
+**Stage 2: floors** (R1 fairness: same OpenWebText fit tokens, same loss and optimiser, same probes). The donor slot B is replaced by:
+- **R_arch:** random-init pythia-160m, 3 seeds (from config, seeds 1–3), L4;
+- **R_token-t:** trained 160m embedding output (`hidden_states[0]`);
+- **R_map:** trained 160m L4 with a stitch fitted on token-shuffled pairs.
+
+Measure: E_x = (acc_x − 0.5)/(acc_Bgt − 0.5) per task. Classes follow `docs/r1_protocol.md` §4, with the grid as before (specific cut 0.1 / 0.2 / 0.3, generic cut 0.4 / 0.5 / 0.6). The ratio uses the task-mean E with a bootstrap CI over test items × tasks.
+
+**Predictions:**
+- **P1:** stage 1 reproduces.
+- **P2:** the classification is *apparent*: E(R_arch, mean over seeds)/E(trained) ≥ 0.5, because mean-pooled topic, language and profession labels are largely lexical, and random-init transformers keep bag-of-token information.
+- **P3:** R_token-t ratio ≥ 0.8.
+- **P4:** R_map ratio ≤ 0.3.
+
+**Kill criteria:**
+- P2 is killed if the R_arch ratio is ≤ 0.2 at all grid points (then the claim is trained-specific in this setting).
+- P3 is killed if the ratio is < 0.5.
+- P4 is killed if the ratio is > 0.5.
+
+## 2026-12-16 16:57 UTC: Observation: bf16 degrades small Pythia models (D-054); pre-registration of the V-1 fp32 audit, mode: investigative (audit)
+**Observation** (OpenWebText CE, bf16 → fp32):
+- pythia-70m-deduped: 5.60 → 3.75;
+- pythia-160m: 3.82 → 3.31;
+- pythia-410m: 2.95 → 2.92.
+
+The gap is uniform over positions.
+
+**Audit:** re-run V-1 test (`experiments/p2_vec_transfer.py --split test`) with `LAB_DTYPE=float32`. Everything else is identical: layers, stimuli, donors, scale.
+
+**Predictions:**
+- If bf16 biased H-091, then in fp32 the trained donor's ratio rises and the emb/trained ratio falls.
+- **H-091's specific claim** "trained embedding-only donor ≥ trained full donor" is **killed** if fp32 emb/trained < 0.8.
+- **H-091's weaker claim** "random-init donors far below trained" is killed if the fp32 random-init mean ratio is > 0.5 × trained.
+
+The bf16 values were trained 0.358, emb 0.480 (1.34×) and random-init mean 0.064.

@@ -589,3 +589,23 @@ In answer to your request for an independent reassessment; full reasoning in `do
 
   2611.12675 is substantively close: 110 pairs from 1B to 72B, and control directions recover ≤ 1%. It goes in the literature notes, not in R1-X.
 - **This is not a claim about the literature.** R1-X asks whether *these specific results*, reproduced faithfully, survive our floor ladder (random-init donors, embedding-only donors, shuffled maps). A failed reproduction is reported as a failed reproduction, not as a refutation.
+
+## D-054 (2026-12-16): bf16 degrades small Pythia models; fp32 for them from now on, plus an audit
+- **Observation** (12 held-out OpenWebText docs, 512-token context, next-token CE in nats):
+
+  | model | bf16 | fp32 | Δ |
+  |---|---|---|---|
+  | pythia-70m-deduped | 5.60 | 3.75 | +1.85 |
+  | pythia-160m | 3.82 | 3.31 | +0.51 |
+  | pythia-410m | 2.95 | 2.92 | +0.03 |
+
+  The fp32 values match Chen et al. Table 1 (3.60 / 3.14 on their own sample). The degradation is uniform over positions 0–511, so short prompts are affected as well.
+- **Cause (not yet localised):** Pythia was trained in fp16. Small models have outlier activations, and bf16 (8-bit mantissa) loses precision on them. Where exactly the error enters is not examined.
+- **Decision:**
+  - `LAB_DTYPE=float32` overrides the bf16 default in `lab/models.py`.
+  - R1-X-1 runs in fp32.
+  - Every Pythia ≤ 160m experiment from now on runs in fp32.
+- **Audit:** Pythia-160m results produced in bf16 ran on a model 0.5 nats worse than the real one. This covers V-1/H-091, E3/R4/H-086 and H-089 (160m seeds).
+  - H-091 is the most exposed: degraded deep states and intact embeddings would bias it in exactly its own direction (embedding-only ≥ trained).
+  - V-1 test is re-run in fp32 as an audit (FINDINGS entry). Nothing else changes, and no new test look is used for selection.
+  - The other Pythia results are listed as "bf16-exposed" in REPORT until re-run.
