@@ -73,3 +73,12 @@
 12:06:00 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
 12:08:03 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
 12:10:06 [mem] footprint 16.0 GB (settled 14.0, RAM 19 GB)
+12:12:10 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+12:13:19 [transplant] smollm1.7b 120/154 operator/tens gap 1.44
+12:14:14 [mem] footprint 15.0 GB (settled 14.0, RAM 19 GB)
+12:16:17 [mem] footprint 15.0 GB (settled 14.0, RAM 19 GB)
+12:16:47 [transplant] recipient smollm1.7b done in 2137s
+diffw  trained 0.659 random 0.311 ratio 0.47 (n 60/60) per-random {"rand2:olmo1b": 0.306, "rand2:qwen1.5b": 0.128, "rand2:smollm1.7b": 0.427, "rand3:qwen1.5b": 0.317}
+restw  trained 0.021 random 0.027 ratio 1.33 (n 60/60) per-random {"rand2:olmo1b": 0.025, "rand2:qwen1.5b": 0.021, "rand2:smollm1.7b": 0.063, "rand3:qwen1.5b": 0.028}
+both   trained 0.613 random 0.106 ratio 0.17 (n 60/60) per-random {"rand2:olmo1b": 0.182, "rand2:qwen1.5b": 0.04, "rand2:smollm1.7b": 0.385, "rand3:qwen1.5b": 0.089}
+verdict: untestable (trained effect <= 0.05 in a group)

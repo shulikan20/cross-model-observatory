@@ -1,0 +1,69 @@
+{
+ "groups": {
+  "diffw": {
+   "mode": "rep",
+   "val_run": "runs/p2-h085-val",
+   "test_run": "runs/p2-h085-test",
+   "trained n": 60,
+   "trained median test (val-chosen layer)": 0.659027330041863,
+   "trained median val (same layer, selected)": 0.7706855656551745,
+   "trained median test layer-mean (secondary)": 0.4072448308863221,
+   "random n": 60,
+   "random median test (val-chosen layer)": 0.31139975974464934,
+   "random median val (same layer, selected)": 0.40122665288961595,
+   "random median test layer-mean (secondary)": 0.12760946234389742,
+   "per random donor (median test)": {
+    "rand2:olmo1b": 0.30583750642836094,
+    "rand2:qwen1.5b": 0.12751771170984616,
+    "rand2:smollm1.7b": 0.4271729185711593,
+    "rand3:qwen1.5b": 0.31696201306093774
+   },
+   "ratio": 0.47251418196096434,
+   "reading": "intermediate"
+  },
+  "restw": {
+   "mode": "rep",
+   "val_run": "runs/p2-h085-val",
+   "test_run": "runs/p2-h085-test",
+   "trained n": 60,
+   "trained median test (val-chosen layer)": 0.020646996673588686,
+   "trained median val (same layer, selected)": 0.05682877767700832,
+   "trained median test layer-mean (secondary)": 0.011513940691747852,
+   "random n": 60,
+   "random median test (val-chosen layer)": 0.02743070345604793,
+   "random median val (same layer, selected)": 0.06057255180306077,
+   "random median test layer-mean (secondary)": 0.005072963456162444,
+   "per random donor (median test)": {
+    "rand2:olmo1b": 0.025243757851421827,
+    "rand2:qwen1.5b": 0.0208175526085225,
+    "rand2:smollm1.7b": 0.06302163448708598,
+    "rand3:qwen1.5b": 0.027556786488275975
+   },
+   "ratio": 1.3285565881422772,
+   "reading": "generic"
+  },
+  "both": {
+   "mode": "rep",
+   "val_run": "runs/p2-h085-val",
+   "test_run": "runs/p2-h085-test",
+   "trained n": 60,
+   "trained median test (val-chosen layer)": 0.612952504470013,
+   "trained median val (same layer, selected)": 0.7699081285391003,
+   "trained median test layer-mean (secondary)": 0.38709740374741325,
+   "random n": 60,
+   "random median test (val-chosen layer)": 0.1060218104471763,
+   "random median val (same layer, selected)": 0.3111815113239946,
+   "random median test layer-mean (secondary)": 0.08554500862259086,
+   "per random donor (median test)": {
+    "rand2:olmo1b": 0.1820085421204567,
+    "rand2:qwen1.5b": 0.039662402123212814,
+    "rand2:smollm1.7b": 0.38455293636070564,
+    "rand3:qwen1.5b": 0.08861094433814287
+   },
+   "ratio": 0.1729690468250026,
+   "reading": "donor-specific"
+  }
+ },
+ "precondition": false,
+ "verdict": "untestable (trained effect <= 0.05 in a group)"
+}
