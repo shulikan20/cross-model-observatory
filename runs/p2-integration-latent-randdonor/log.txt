@@ -1,0 +1,2 @@
+01:24:27 [latent] 20 pairs, models ['qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b', 'rand:qwen1.5b'], fracs [0.9]
+01:24:27 [mem] footprint 0.3 GB (settled None, RAM 16 GB)

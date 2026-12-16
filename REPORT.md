@@ -48,6 +48,19 @@
 
 ---
 
+**4. The same weakness appears in language models (H-038). A systematic audit has started (D-047).**
+- H-038 said a rule's late internal component passes between model families through a linear map, at 60–86% of a full switch. Its only baseline was random *directions*, which give 0.04.
+- With *untrained* random networks as donors (6 seeds, validation split), the same map already reaches **0.61** (trained donors: 0.99).
+- So most of that "transfer" is a generic contrast direction ("+" vs "−") that any network's token difference can be mapped onto. Trained donors add a real but smaller margin (+0.4).
+- **Verdict:** H-037/H-038 are downgraded to "alive" and the "shared structure across families" reading is withdrawn. The measured numbers stand.
+- **Audit:** every confirmed cross-model map claim now gets random-network donors before it is cited again. Running: H-024 (rule transplant) on the Mac and H-025 (latent channel) here. From now on, every new map experiment includes them.
+
+**5. Gemma-2-2B: H-081 confirmed in a second held-out family**, on both the lab and the independently written stimuli.
+- The stated max/min code moves the new numeric max/min task (0.38 / 0.46). The code built from a bare size word does not (−0.03 / −0.01).
+- These are within-model edits with no cross-model map, so item 4 does not touch them.
+
+---
+
 ## Latest (15 December, evening)
 
 **1. An earlier claim is withdrawn.**
