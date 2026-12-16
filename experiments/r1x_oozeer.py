@@ -115,8 +115,10 @@ class AutoEncoder(nn.Module):  # their architecture (representation_transfer/aut
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); a = ap.parse_args()
     out = os.path.join(ROOT, a.out); os.makedirs(os.path.join(out, "cache"), exist_ok=True)
-    from datasets import load_dataset
-    tr = load_dataset(DS, split="train"); va = load_dataset(DS, split="validation")
+    import pandas as pd
+    from huggingface_hub import hf_hub_download
+    rd = lambda sp: pd.read_parquet(hf_hub_download(DS, f"data/{sp}-00000-of-00001.parquet", repo_type="dataset")).to_dict("records")  # noqa: E731
+    tr = rd("train"); va = rd("validation")
     rng = np.random.default_rng(0)
     map_texts = [TEMPLATE.format(tr[int(i)]["prompt"]) + tr[int(i)]["response"]
                  for i in rng.choice(len(tr), size=N_MAP, replace=False)]
