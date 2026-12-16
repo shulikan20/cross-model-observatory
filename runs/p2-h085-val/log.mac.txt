@@ -46,3 +46,6 @@
 08:56:28 [transplant] recipient qwen1.5b done in 3759s
 08:58:30 [transplant] smollm1.7b 0/148 operator/opswap gap 3.71
 09:02:23 [transplant] smollm1.7b 10/148 operator/opswap gap 4.98
+09:21:07 [transplant] smollm1.7b 80/148 operator/maxmin gap 3.15
+09:25:35 [transplant] smollm1.7b 90/148 operator/maxmin gap 4.06
+09:32:03 [transplant] smollm1.7b 100/148 operator/sqswap gap 1.14
