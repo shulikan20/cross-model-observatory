@@ -7310,3 +7310,67 @@ The scorer is unchanged since the RQ1 confirmation.
   - `rand:qwen1.5b` in structure, emotion and formation: RSA/CKA floors;
   - the random-init residual in the stability measure.
   - Seed-to-seed spread of these floors is unmeasured. It is a cheap exploratory check worth doing before any of them is cited as replicated, but not urgent: a sign flip cannot occur without a map.
+
+## 2026-12-16 00:43 — Observation (Gemma-2-2B screen, TRAIN only) and pre-registration: RQ1 in a second held-out family (Gemma-2-2B), one look
+**Readout check (D-046):**
+- Our fp32 readout with Gemma-2's softcap agrees with HF forward logits: top-1 matches on 3/3 prompts.
+- Max |Δlog p| over the reference top-20 is 0.08–0.13, under the 0.15 bound. This is the size of bf16 logit quantisation.
+
+**Screen** (`runs/p2-rq1-screen-gemma`, competence only, no effects measured):
+- **Passes the size rules:** maxmin 19/20, **mm2 20/20**.
+- **Fails:** firstsec 1/20, fs2 0/20, **nm_more 0/20**, an_big 0/20, ex_mm 12/20.
+- Passes nm_first 20/20, nm_ftie 20/20, ex_fs 20/20.
+- So H-081 (size) is readable in Gemma if test competence holds. H-078 (stated quantities) and position C are not.
+
+**Runs, test split, one look, Gemma-2-2B only:**
+- `configs/p2_rq1_gemma_test.yaml` (lab stimuli);
+- `configs/p2_rq1_gemma_indep.yaml` (independent stimuli, after its train-split screen).
+
+Both are identical to the Falcon test configs except for the model. Scorer unchanged.
+
+**Predictions:**
+
+| claim | prediction | outcome |
+|---|---|---|
+| **H-081 (size)** | NOT_K on the lab test split | met → **confirmed in a second held-out family** (same stimuli and environment; not an independent replication). K (S3/S1 ≥ 0.7) → counts against H-081 in this family; reported as a family-level failure. UNREADABLE (gates fail on test) → not tested |
+| H-078 | — | expected unreadable (nm_more 0/20 on train); reported only |
+| Position C | — | expected unreadable (firstsec 1/20); reported only |
+| independent stimuli | same verdict | reported separately |
+
+**Expectation:** H-081 NOT_K 65%, unreadable on test 20%, K 15%.
+
+## 2026-12-16 00:44 — Result: ORG-5 (20-net floors, edits outside the dominant axes), scored against its pre-registration
+**Run:** `runs/p2-org5/score.txt` (Mac). 4 worlds (ORG-2 and ORG-4 w1–w3), analysed seeds, 20 random-init donors.
+
+| world | size full: same / disj / floor mean / p90 | pos full: same / disj / floor mean / p90 | cos>0 frac, pos (s/d/f) | size proj, pos proj |
+|---|---|---|---|---|
+| ORG-2 | 0.34 / 0.44 / 0.15 / 0.24 | 0.84 / 0.84 / 0.45 / 0.87 | 0.97 / 1.00 / 0.62 | unreadable, unreadable |
+| w1 | 0.42 / 0.48 / 0.22 / 0.33 | 0.94 / 0.91 / 0.45 / 1.14 | 0.97 / 0.98 / 0.54 | unreadable, unreadable |
+| w2 | 0.26 / 0.24 / 0.20 / 0.34 | 0.83 / 0.76 / 0.44 / 0.81 | 0.97 / 0.88 / 0.61 | unreadable, unreadable |
+| w3 | 0.40 / 0.51 / 0.28 / 0.44 | 0.81 / 0.82 / 0.48 / 0.93 | 0.97 / 0.94 / 0.56 | unreadable, unreadable |
+
+**Against the pre-registered claims:**
+- **H-082′ (position beyond the dominant axes):** pos|proj is **unreadable in 4/4**. With its top-3 principal directions removed, the recipient's *own* position code no longer switches decisions at any α up to 8.
+  - **Diagnosis (pre-registered branch):** the position code's causal effect lives in the dominant axes, so H-082 rests on pos|full.
+  - **pos|full is specific in 0/4:** ρ_d exceeds the floor mean by +0.32 to +0.46, but never exceeds the floor's 90th percentile. Null in 0/4.
+- **H-083 robustness (size|full):** specific 0/4, null 1/4 (w2) → neither robust nor killed: **partial**.
+  - ρ_d exceeds the 20-net floor mean by +0.04 to +0.29, never by the 0.3 margin.
+  - The one-net floors used in ORG-3/4 (0.05–0.17) were below the 20-net mean (0.15–0.28).
+  - size|proj is unreadable in 4/4, as for position.
+- **Data independence:** 4/4 for both codes (unchanged).
+
+**Result (investigative):** in these organisms, a linear map fit on other-rule inputs from a *random* network transfers about half of what a map from a trained network transfers, for both codes. Trained donors add:
+- **position:** a consistent sign (cos > 0 in 88–100% of trained pairs vs 54–62% of random), but not a magnitude above the random tail;
+- **size:** +0.04 to +0.29 over the random mean, with sign consistency barely different from random (0.48–0.74 vs 0.53–0.58).
+
+**Diagnosis of the earlier positive verdicts:** insufficient measurement specificity.
+- Both codes act through the recipient's 1–3 dominant directions.
+- A ridge map lands any input mostly in those directions, so "transfer" was largely guaranteed by the recipient's geometry, not by shared structure with the donor.
+- The one-net floors underestimated this.
+
+**Status changes:**
+- H-082 → alive, not supported. Its pre-registered ORG-4 prediction also failed. What survives is "trained donors fix the sign of the dominant axis".
+- H-083 → alive (was supported on one-net floors).
+- H-084 (one-net floors are invalid here) strengthened.
+
+**Consequence beyond organisms (Hypothesis, to check):** LLM map-based transfer claims (latent-channel integration H-023, cross-model patching with alignment maps) may share this problem if the recipient's decision is read off a few dominant directions. Their controls used random *directions* or shuffles, not random-*donor* maps. A multi-seed random-donor floor is the missing control. This becomes the next audit, ahead of new organism work.

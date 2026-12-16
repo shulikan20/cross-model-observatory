@@ -982,7 +982,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T21:47:05",
-   "updated": "2026-12-15T23:48:04"
+   "updated": "2026-12-16T00:44:18"
   },
   {
    "id": "H-083",
@@ -990,11 +990,11 @@
    "mode": "investigative",
    "prediction": "rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3 (p2-4, alpha*, per-order codes); method check M3-a prime must pass.",
    "kill_criterion": "rho_disjoint < 0.5*rho_same.",
-   "status": "supported",
+   "status": "alive",
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T23:04:59",
-   "updated": "2026-12-15T23:48:04"
+   "updated": "2026-12-16T00:44:18"
   },
   {
    "id": "H-084",
@@ -1006,7 +1006,7 @@
    "family": "methods",
    "findings_ref": "",
    "created": "2026-12-15T23:38:23",
-   "updated": "2026-12-15T23:38:23"
+   "updated": "2026-12-16T00:44:18"
   }
  ],
  "hypothesis_runs": [
@@ -1561,6 +1561,11 @@
    "evidence"
   ],
   [
+   "H-082",
+   "p2-org5",
+   "evidence"
+  ],
+  [
    "H-083",
    "p2-org3",
    "evidence"
@@ -1581,8 +1586,18 @@
    "evidence"
   ],
   [
+   "H-083",
+   "p2-org5",
+   "evidence"
+  ],
+  [
    "H-084",
    "p2-org2",
+   "evidence"
+  ],
+  [
+   "H-084",
+   "p2-org5",
    "evidence"
   ]
  ],
@@ -2810,6 +2825,24 @@
    "supported",
    "ORG-4: SUPPORTED in 2/3 new worlds (w1 0.48, w3 0.51 vs floor 0.17/0.05), PARTIAL in w2 (0.24, own code weak). Data-independence 3/3. One-net size floor (cos~0); multi-net size floor pending.",
    "2026-12-15T23:48:04"
+  ],
+  [
+   "H-082",
+   "alive",
+   "ORG-5: pos|proj unreadable 4/4 (code acts through recipient's top-3 PCs); pos|full specific 0/4 vs 20-net floor p90. Only sign consistency distinguishes trained donors (88-100% vs 54-62%). Not supported.",
+   "2026-12-16T00:44:18"
+  ],
+  [
+   "H-083",
+   "alive",
+   "ORG-5: size|full specific 0/4, null 1/4 vs 20-net floor (mean 0.15-0.28); one-net floors in ORG-3/4 underestimated the floor. Downgraded from supported.",
+   "2026-12-16T00:44:18"
+  ],
+  [
+   "H-084",
+   "supported",
+   "ORG-5: 20-net floor means 0.15-0.48 vs one-net floors 0.03-0.86; trained-donor transfer never exceeds the random p90 for position.",
+   "2026-12-16T00:44:18"
   ]
  ]
 }
