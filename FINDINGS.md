@@ -8526,3 +8526,21 @@ Donor layers are selected on val by the max mean E on firstsec. Test is read onc
 **Observation across both audits:** bf16 raises Pythia-160m's next-token loss by 0.5 nats. Yet early-layer residual-state measurements are unchanged at three decimals (R4 ridge R², depth ≤ 0.5), and so is depth-0.25 vector transfer (V-1).
 
 **Hypothesis (untested):** the bf16 damage enters late in the network (late layers or the unembedding), not in early residual states. H-089 (read-out depth across seeds) was not re-run. It uses later layers and behaviour, so it stays flagged.
+
+## 2026-12-16 18:51 UTC: Observation: where bf16 damages Pythia-160m (D-054)
+Hidden states, bf16 vs fp32, 6 OpenWebText docs × 256 tokens, median relative error per layer (`hidden_states[l]`):
+
+| layer | rel. error (median) | rel. error (p95) |
+|---|---|---|
+| 0 | 0.002 | — |
+| 1–4 | 0.005–0.012 | ≤ 0.05 |
+| 5–6 | 0.04 | 0.12 |
+| 7–8 | 0.07–0.08 | 0.14–0.17 |
+| 9–11 | 0.13–0.14 | up to 0.28 |
+| 12 (after final LN) | 0.03 | — |
+
+Cosine stays ≥ 0.99 throughout.
+
+The error accumulates with depth, which fits both audits: depth ≤ 0.5 measurements were unchanged.
+
+**Rule from now on (D-054):** Pythia ≤ 160m runs in fp32. Any earlier bf16 Pythia-160m result that relies on layers ≥ 5 is flagged; H-089 is the main one.
