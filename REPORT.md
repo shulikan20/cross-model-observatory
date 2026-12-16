@@ -44,7 +44,7 @@
 - **Gemma-2-2B:** your login works.
   - Our readout skips Gemma-2's cap on output scores. Fixed and unit-tested (D-046); a check against Gemma's own outputs runs first.
   - Its competence screen is running on the Mac. If it passes, it becomes a second held-out family for H-081 / H-078.
-- **Llama-3.2-3B:** still awaiting Meta's licence approval.
+- **Llama-3.2-3B:** access works. On the test split the size rule moves the target too weakly (0.28 vs the 0.30 gate), so the verdict is "unreadable" and H-081 is **not tested** in Llama. This is a sensitivity limit, not a failure, and the test is not re-run with tuned settings. The run on the independent stimuli is still queued.
 
 ---
 
