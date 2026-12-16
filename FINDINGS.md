@@ -8162,3 +8162,35 @@ Early-layer max M2 across steps 0 / 64 / 128 / 256 / 512 / 1k / 2k / 3k / 4k / 8
 **Diagnosis category:** structure detected; the claimed specificity is not there.
 
 **Caveat:** a single run. The rule allowed a decision without seeds, and the verdict did not fall in the "unclear" band.
+
+## 2026-12-16 13:48 UTC: Result (confirmatory, test frames, one look): V-1, all four predictions met. Steering transfer is learned but lexical
+**Run:** `runs/p2-vec-transfer-test`. Recipient's own slope −0.025.
+
+| donor | ratio to own | random direction |
+|---|---|---|
+| trained Pythia-160M | 0.358 | 0.007 |
+| random init, seeds 1/2/3 | 0.070 / 0.042 / 0.081 (mean 0.064 = 0.18× trained) | ≤ 0.013 |
+| Pythia step 0 | 0.082 | 0.002 |
+| trained embedding only | **0.480 (1.34× trained)** | 0.017 |
+| random embedding only | 0.032 | 0.023 |
+
+**Predictions:**
+- **P1 met:** trained ratio 0.36 ≥ 0.20; random direction 0.007.
+- **P2 met:** untrained architecture is 0.18× trained, so donor-specific relative to untrained networks.
+- **P3 met:** trained embeddings are 1.34× trained, at least 0.8× as predicted.
+- **P4 met:** random embeddings are 0.09× trained.
+
+**Result (confirmed on held-out frames; one donor–recipient pair in one family; not replicated):**
+- A year-magnitude steering vector transferred through an affine stitch (Pythia-160M → Pythia-410M, depth 0.25) is a product of learning.
+- But the donor's *trained token embeddings alone* reproduce it, and in fact exceed it.
+- What crosses is learned lexical geometry, not depth computation.
+
+**For P1 (paper):** this is the first case where the floor ladder separates "untrained token identity" from "trained token identity".
+- A steering-transfer claim can pass an untrained-network floor and still be fully explained by the embedding table.
+- Published shallow-depth transfer claims (Chen et al. 2025 style) need both floors.
+
+**Scope limits:**
+- one family (Pythia), one variable, one depth (0.25);
+- the trained-embedding donor is the same family as the recipient.
+
+**Next:** a cross-family recipient, and deeper layers, where the embedding floor should fall if depth computation matters.
