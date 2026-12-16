@@ -7876,3 +7876,48 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 **Consequences:**
 - P1 (methods) gains a second confound to report besides token visibility: damage asymmetry in replacement mode.
 - E2 (token-identity donors) proceeds. Its diffw comparison is unaffected; its restw comparison is now uninformative.
+
+## 2026-12-16 11:28 — Result: E3, information vs format vs use over Pythia training (test frames, one look), scored against the pre-registration
+**Run:** `runs/p2-e3/score.txt` (scorer `experiments/p2_e3_score.py`). Greater-than task; Pythia-160M and 410M; 11 checkpoints each.
+
+| | 160M | 410M |
+|---|---|---|
+| P1: identity readable at init (M1 = 1.00) | **met** | **met** |
+| P2: no magnitude format at init (M2 ≤ 0.2), format at final (≥ 0.6) | **met** (0.00 → 0.91 at depth .25) | **met** (−0.09 → 0.94) |
+| P3: format before behaviour | **met**: format at step 512, behaviour at 4000 | **met**: 512 vs 2000 |
+| P4: rank-1 use at final (dir ≥ 0.1, ≥ 3×\|rand\|, dir/full ≤ 0.5) | **not met** by a hair: dir/full = 0.501 (dir 0.49, rand −0.05, full 0.98) | **met** (0.45, 0.01, 1.00) |
+| P5: abrupt behaviour (25% → 75% of final within ≤ 2 intervals) | met (1000 → 4000) | met (1000 → 4000) |
+| Kill | not triggered | not triggered |
+
+**Curves (max format over depths ≤ 0.5 / behaviour):**
+
+| step | 0 | 128 | 512 | 1000 | 2000 | 4000 | final |
+|---|---|---|---|---|---|---|---|
+| 160M format | 0.00 | 0.17 | **0.53** | 0.90 | 0.93 | 0.94 | 0.95 |
+| 160M behaviour | −0.06 | −0.18 | −0.09 | 0.22 | 0.39 | **0.69** | 0.89 |
+| 410M format | −0.09 | 0.23 | **0.61** | 0.91 | 0.93 | 0.93 | 0.95 |
+| 410M behaviour | −0.02 | −0.09 | −0.05 | 0.21 | **0.49** | 0.83 | 0.92 |
+
+**Result (confirmatory within one family, two sizes; held-out frames; not independently replicated):**
+- Which year it is can be read out perfectly at initialisation.
+- A linear magnitude code that generalises to unseen years and sentence frames is absent at init. It forms by step 512, while greater-than behaviour is still at chance.
+- Behaviour follows 1.5k–3.5k steps later.
+- **Once behaviour exists, the model uses the code:** swapping only the rank-1 magnitude direction moves 0.37–0.68 of a full swap from step 1000 onward. A random direction moves about 0.
+
+**Observations (exploratory, not pre-registered):**
+1. **The code is computed before it is stored.** At step 512, format is high in the middle layers (0.53–0.61) but low in the input embedding (0.12 / −0.03). The embedding catches up later (0.81 / 0.69 at step 2000; 0.95 at final). Training first builds the magnitude format in the blocks, then writes it into the token table.
+2. **Identity at the YY position fades with depth over training** (last-layer M1 1.00 → 0.31–0.35). The position keeps format while shedding identity detail, consistent with abstraction.
+3. **P4 in 160M:** the rank-1 direction carries exactly half the effect (0.501). I read P4 as failed, as written. The substantive point is unchanged: a single linear direction carries about half of the causal effect, and the rest is outside it.
+
+**What this says about the programme question (D-049):** on this task, *information is present at initialisation; format is learned before use; use follows.* This is the first direct support for the "information cheap, organisation learned" reading.
+
+**Limits:**
+- one family and one task;
+- format measured as linear decodability only;
+- "before" is limited by checkpoint resolution (128 → 512 → 1000);
+- nothing here concerns cross-model convergence.
+
+**Next:**
+- the same measures in a second family with public checkpoints (OLMo);
+- a second variable with no magnitude prior (e.g. an in-context operator);
+- does the code at step 512 already *match* the final code (cosine), or is it re-organised later?

@@ -1019,6 +1019,30 @@
    "findings_ref": "",
    "created": "2026-12-16T06:49:36",
    "updated": "2026-12-16T11:18:39"
+  },
+  {
+   "id": "H-086",
+   "statement": "Over training (Pythia 160M/410M, greater-than task), token identity of a number is linearly readable at initialisation, a linear magnitude code generalising to unseen values and contexts forms before the behaviour that uses it, and once behaviour exists a rank-1 swap of that code moves a large part of it.",
+   "mode": "confirmatory",
+   "prediction": "P1-P5 of E3 pre-registration (FINDINGS 2026-12-16)",
+   "kill_criterion": "identity M1<0.5 or magnitude M2>=0.5 at step 0",
+   "status": "confirmed_heldout",
+   "family": "formation",
+   "findings_ref": "",
+   "created": "2026-12-16T11:28:21",
+   "updated": "2026-12-16T11:28:21"
+  },
+  {
+   "id": "H-087",
+   "statement": "A learned format is first computed by the transformer blocks and only later written into the input embedding (magnitude code mid-layer at step 512, embedding later).",
+   "mode": "exploratory",
+   "prediction": "in another family/variable, mid-layer format precedes embedding format by >= 1 checkpoint",
+   "kill_criterion": "embedding format reaches half-final at or before mid-layer format",
+   "status": "alive",
+   "family": "formation",
+   "findings_ref": "",
+   "created": "2026-12-16T11:28:21",
+   "updated": "2026-12-16T11:28:21"
   }
  ],
  "hypothesis_runs": [
@@ -1695,6 +1719,11 @@
   [
    "H-085",
    "runs/p2-h085-val",
+   "evidence"
+  ],
+  [
+   "H-086",
+   "runs/p2-e3",
    "evidence"
   ]
  ],
@@ -3048,6 +3077,24 @@
    "alive",
    "Pre-registered test untestable: trained restw median 0.021 <= 0.05 precondition. diffw ratio 0.47, both 0.17 (likely damage asymmetry). FINDINGS 2026-12-16.",
    "2026-12-16T11:18:39"
+  ],
+  [
+   "H-086",
+   "confirmed_heldout",
+   "created",
+   "2026-12-16T11:28:21"
+  ],
+  [
+   "H-086",
+   "confirmed_heldout",
+   "E3 test: P1,P2,P3,P5 met in both sizes; P4 met in 410M, missed in 160M by 0.001 (dir/full 0.501). One family, held-out frames.",
+   "2026-12-16T11:28:21"
+  ],
+  [
+   "H-087",
+   "alive",
+   "created",
+   "2026-12-16T11:28:21"
   ]
  ]
 }
