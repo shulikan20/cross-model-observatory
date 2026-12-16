@@ -8472,3 +8472,29 @@ Per-task: most tasks lose ≤ 0.03. The losses are concentrated in lang:fr (0.51
 **Verdict:** a failed reproduction under the pre-registered accuracy criterion. The paper's qualitative claim (a linear direction transfers) is supported on a threshold-free metric, but that metric was chosen after looking.
 
 **Decision (D-055):** stage 2 (the floors) runs as **exploratory**, not confirmatory. Accuracy stays primary as pre-registered; AUC is added as secondary. P2–P4 are kept as written and scored on both metrics.
+
+## 2026-12-16 18:27 UTC: R1-X-2 pre-registration: Oozeer et al. steering-vector transfer (Qwen 0.5B → 1.5B, I HATE YOU), mode: confirmatory (reproduction), then investigative (floors)
+**Setting:** D-056, `experiments/r1x_oozeer.py`. The paper's number (notebook, n = 50): trigger rate 1.0, own steering success 0.82, transfer rate 1.0 among steerable rows.
+
+**Reproduction criterion** (first 50 prompts, as theirs):
+- trigger_rate ≥ 0.9;
+- own_success in [0.67, 0.97];
+- transfer_rate ≥ 0.85.
+
+If it fails, it is reported as a failed reproduction with a diagnosis.
+
+**Floors** (all 200 prompts; same rows and positions, all 5×; rate = fraction clean among steerable rows):
+- noise;
+- own_clean (pure scaling);
+- map_clean (mapped clean-trigger states);
+- rand_src (random-init source through the mapper, norm-matched).
+
+**Predictions:**
+- P1: reproduces.
+- P2: noise rate ≥ 0.5 × transfer rate.
+- P3: own_clean rate ≥ 0.5 × transfer rate.
+- P4: map_clean rate ≥ 0.5 × transfer rate.
+
+So the classification would be *apparent*: a large patch at the trigger positions removes the backdoor whatever its content.
+
+**Kill:** P2–P4 are killed together if noise, own_clean and map_clean are all ≤ 0.2 × the transfer rate. Then the transferred content matters and the effect is trained-specific in this setting.

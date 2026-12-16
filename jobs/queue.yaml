@@ -3,6 +3,11 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: r1x-oozeer
+    where: mac   # R1-X-2 (D-056; FINDINGS 2026-12-16 pre-registration): Oozeer et al. reproduction + floors; downloads ~4 GB of models
+    deps: [p2-r4-fp32]
+    done: runs/r1x-oozeer/score.json
+    cmd: python3 -u -m experiments.r1x_oozeer --out runs/r1x-oozeer
   - id: p2-r4-fp32
     where: mac   # D-054 audit: R4 (H-086 timing) re-run in fp32; no checkpoint cleanup (that would delete outside the repo)
     done: runs/p2-r4-fp32/pythia160m.json
