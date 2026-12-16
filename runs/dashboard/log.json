@@ -306,5 +306,9 @@
  {
   "at": "2026-12-16T04:48:00Z",
   "text": "D-047 audit nearly complete: H-029 donor-specific, H-034 and H-035 intermediate (stand; H-035 with 6 random-ViT seeds, margin +0.15), H-038/H-024 generic. Llama-3.2-3B access works: lab test unreadable (reach 0.28 < 0.30), independent stimuli NOT_K, so H-081 stays confirmed in 2 families with Llama consistent on one set. H-031 audit running."
+ },
+ {
+  "at": "2026-12-16T08:59:00Z",
+  "text": "D-048: with the layer chosen on val and read on test, H-024 stays generic and H-031 is intermediate (restored). H-085 pre-registered (token-visible vs processed contrasts). The H-085 run exhausted the Mac memory; cause fixed (per-rule map cache), donor order made deterministic, worker now uses its own Python. Re-queued."
  }
 ]
