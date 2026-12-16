@@ -1,0 +1,1 @@
+2026-12-16T01:44:44 fc36e24e443bb5892ed618bb370025be8d94aa96 argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rq1.py --config configs/p2_rq1_gemma_test.yaml
