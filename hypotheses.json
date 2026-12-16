@@ -970,7 +970,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T19:53:09",
-   "updated": "2026-12-15T23:02:34"
+   "updated": "2026-12-16T00:54:11"
   },
   {
    "id": "H-082",
@@ -1528,6 +1528,11 @@
   [
    "H-081",
    "p2-rq1-falcon-test",
+   "evidence"
+  ],
+  [
+   "H-081",
+   "p2-rq1-gemma-test",
    "evidence"
   ],
   [
@@ -2843,6 +2848,12 @@
    "supported",
    "ORG-5: 20-net floor means 0.15-0.48 vs one-net floors 0.03-0.86; trained-donor transfer never exceeds the random p90 for position.",
    "2026-12-16T00:44:18"
+  ],
+  [
+   "H-081",
+   "confirmed_heldout",
+   "Second held-out family: Gemma-2-2B lab test split NOT_K (S3/S1 -0.07; x1 0.38 vs 0.04; random 0.02). Now held-out families Falcon3-3B and Gemma-2-2B; not independently replicated.",
+   "2026-12-16T00:54:11"
   ]
  ]
 }

@@ -7387,3 +7387,25 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
   - otherwise intermediate.
 - **My expectation:** generic 55%, intermediate 30%, donor-specific 15%.
 - **Mode:** exploratory, on val. The H-038 test split is not touched. If the reading is generic, H-038's status is changed with the reason; no re-test is needed to *weaken* a claim.
+
+## 2026-12-16 00:54 — Result (RQ1, second held-out family Gemma-2-2B, lab test split, one look): H-081 confirmed in a second held-out family
+**Run:** `runs/p2-rq1-gemma-test/score.txt` (Mac). Scorer unchanged.
+
+**Competence on test:** maxmin 18/18, mm2 18/18, firstsec 1/18, fs2 1/18, nm_more 0/20. As expected from the screen: size readable, position and H-078 not.
+
+**Size (target mm2, the only reach target):**
+- Stated max/min code dose E = **0.38** [0.30, 0.45]: it passes the reach gate, but more weakly than in the other models.
+- **Concept code (cx_size) dose −0.03** [−0.07, +0.01], so S3/S1 = **−0.07**. Interchange x1: stated **0.38** vs concept **0.04**.
+- Examples code (ex_mm) dose 0.20 (S2/S1 0.53); ex_mm itself is ineligible on test (5/18).
+- Random-direction control: 0.02 / 0.01.
+- **Verdict: NOT_K** (the S2-ineligible branch), as in Falcon3-3B and in the dev models.
+
+**Against the pre-registration:**
+- **H-081 is confirmed in a second held-out family** (Gemma-2-2B, gated, used with the user's access).
+- Same stimuli and environment as before, so this is a held-out-family confirmation, not an independent replication.
+- Expectation was 65% NOT_K; met.
+
+**Other observations (reported only):**
+- Position is unreadable (Gemma fails first/second on these items).
+- In the neutral control, the concept code barely moves neutral candidates (cx_size +0.06), while the examples-only position code moves them strongly (ex_fs +1.44).
+- These are within-model edits with random-direction controls (≈ 0). No cross-model map is involved, so the H-084 problem does not apply.
