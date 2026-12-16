@@ -1,0 +1,7 @@
+{
+ "worker": "mac",
+ "host": "Nazars-MacBook-Pro.local",
+ "started": "2026-12-16T18:21:18+00:00",
+ "heartbeat": "2026-12-16T18:21:18+00:00",
+ "cmd": "LAB_DTYPE=float32 python3 -u -m experiments.p2_r4_reassign --model pythia160m --out runs/p2-r4-fp32"
+}
