@@ -1,0 +1,32 @@
+name: p2-integration-latent-randdonor
+date: '2026-12-16'
+mode: exploratory
+seed: 0
+n_worlds: 40
+splits:
+- val
+models:
+- qwen1.5b
+- qwen3b
+- smollm1.7b
+- olmo1b
+- rand:qwen1.5b
+fracs:
+- 0.9
+alphas:
+- 0.5
+- 1.0
+maps:
+- bank
+- task
+map_cache: cache/p2-formation
+map_worlds: runs/p2-formation/worlds.json
+map_splits:
+- train
+recipients:
+- qwen1.5b
+- qwen3b
+- smollm1.7b
+- olmo1b
+_note: 'D-047 audit of H-025: one random-init donor (the only seed with formation-run
+  task states), val only'

@@ -7465,3 +7465,10 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 - **Statistic** (`experiments/p2_rule_transplant_randdonor_score.py`, written now): per (rule, donor, recipient), diffw group, the best layer pair by a1 − max(randrot, noise, shuffit), selected identically for both donor kinds. Median by donor kind.
 - **Readings:** generic if random ≥ 0.5 × trained; donor-specific if ≤ 0.2 ×; otherwise intermediate.
 - **Expectation:** generic 55%. The transplanted difference is a *label-token* contrast, and a corpus-fit map from any network should carry token identity. Donor-specific 20%.
+
+## 2026-12-16 01:24 — Prediction: random-init donor for H-025 (exploratory, val; D-047)
+- **Design:** `configs/p2_integration_latent_randdonor.yaml`. Identical to the H-025 val run (task map and bank map, f 0.9) plus donor `rand:qwen1.5b`.
+  - This is the only random seed with formation-run task states. Re-extracting more seeds is expensive, so this is a **one-seed** check, and it is labelled so. By H-084 it can rule "generic" in, but a low value cannot rule it out.
+- **Statistic** (`experiments/p2_h025_randdonor_score.py`): H-025's own per-cell statistic, (a1 − shuffled)/d, pooled by donor group.
+- **Reading on the task map:** generic if random ≥ 0.5 × trained cross-model; donor-specific if ≤ 0.2 ×.
+- **Expectation:** donor-specific 60%. Unlike H-038, H-025's statistic subtracts a *shuffled-world* donor through the same map, which removes a generic dominant-axis push. So a random donor should only score if it carries world-specific content.

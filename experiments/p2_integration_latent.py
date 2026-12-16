@@ -72,7 +72,7 @@ def task_states(m, cfg):
     if m not in _TASK:
         _TASK.clear() if len(_TASK) > 2 else None
         W = json.load(open(os.path.join(ROOT, cfg["map_worlds"])))["worlds"]
-        z = np.load(os.path.join(ROOT, cfg["map_cache"], f"{m}.npz"))
+        z = np.load(os.path.join(ROOT, cfg["map_cache"], f"{m.replace(':', '_')}.npz"))
         keep = np.array([W[j]["split"] in cfg["map_splits"] for j in z["jobs"][:, 0]])
         _TASK[m] = z["H_last"][keep]
     return _TASK[m]
@@ -114,7 +114,7 @@ def main():
     for wP, wQ in pairs:
         cand = [j for j, (xP, _) in enumerate(pairs) if xP["prop"] not in (wP["prop"], wP["alt"])]
         shuf.append(int(rng.choice(cand)))
-    for B in ms:
+    for B in cfg.get("recipients", ms):  # 2026-12-16 (D-047): random-init donors are never recipients
         p = os.path.join(run, f"B_{B}.json")
         if os.path.exists(p):
             continue
