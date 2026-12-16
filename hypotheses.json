@@ -1066,7 +1066,7 @@
    "family": "formation",
    "findings_ref": "",
    "created": "2026-12-16T12:35:12",
-   "updated": "2026-12-16T12:35:12"
+   "updated": "2026-12-16T15:10:25"
   },
   {
    "id": "H-090",
@@ -1792,6 +1792,11 @@
   [
    "H-088",
    "runs/p2-e3-drift",
+   "evidence"
+  ],
+  [
+   "H-089",
+   "p2-h089",
    "evidence"
   ],
   [
@@ -3255,6 +3260,12 @@
    "confirmed_heldout",
    "V-1 test: trained 0.36, untrained mean 0.18x, trained-embedding 1.34x, random-embedding 0.09x; all four predictions met",
    "2026-12-16T13:48:52"
+  ],
+  [
+   "H-089",
+   "alive",
+   "12 unseen seeds: P1 pooled rho 0.67 met as written, but within-size rho 0.10/0.09 (post-hoc), so the coupling is a size effect and not supported. Descriptor holds: 410M seeds with similar behaviour have depth-0.5 dependence 0.32-0.99.",
+   "2026-12-16T15:10:25"
   ]
  ]
 }

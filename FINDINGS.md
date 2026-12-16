@@ -8194,3 +8194,25 @@ Early-layer max M2 across steps 0 / 64 / 128 / 256 / 512 / 1k / 2k / 3k / 4k / 8
 - the trained-embedding donor is the same family as the recipient.
 
 **Next:** a cross-family recipient, and deeper layers, where the embedding floor should fall if depth computation matters.
+
+## 2026-12-16 15:10 UTC: Result: H-089 on 12 unseen PolyPythia seeds. Predictions met as written, but the coupling is a size effect (post-hoc diagnosis)
+**Run:** `runs/p2-h089/score.txt`. Mac job; test frames; finals only.
+
+**Against the pre-registration:**
+- **P1 met as written:** pooled ρ(depth-0.5 dependence, depth-0.75 identity) = 0.67 > 0.5.
+- **P2 met:** ρ(dependence, behaviour) = 0.01.
+- **Descriptor met:** dependence ranges 0.32–0.99.
+
+**Post-hoc check (not pre-registered; it changes the reading):**
+- Within each size the correlation vanishes: ρ = 0.10 (160M, n = 5) and 0.09 (410M, n = 7).
+- The pooled ρ comes from size: every 160M seed is high on both variables (dependence 0.85–0.99, identity 0.85–0.96), while 410M seeds spread.
+- Pooling sizes was a design flaw in my pre-registration. The coupling claim is **not supported**.
+
+**What holds (Observation, unseen seeds):**
+- Among 410M seeds with similar behaviour (M4 0.84–0.94), how much the read-out at depth 0.5 depends on the year token ranges from 0.32 to 0.99.
+- Depth-0.75 identity ranges from 0.35 to 0.99.
+- Independently trained seeds of one architecture reach the same behaviour with different internal routes. This is "same function, different internal arrangement" within one architecture.
+
+**Status:** H-089 stays alive. The descriptor is supported; the read-out/identity coupling is not. Per D-051 the training-dynamics line is in reserve, so no follow-up now.
+
+**Relevance to the primary programme:** different seeds of the *same* architecture already differ in where a variable is read. Any cross-model "shared variable" test must allow layer-flexible alignment (per-model layer selection, D-051 R1 fairness) rather than assume matched relative depth.
