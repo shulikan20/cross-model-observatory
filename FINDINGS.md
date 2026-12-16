@@ -8003,3 +8003,18 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - E3's P4 bound (rank-1 use ≤ half of the full swap) would fail in 2/6 runs (0.58, 0.54). The rank-1 magnitude direction carries 35–58% of the effect. That is a substantial share, but the code is not fully captured by one direction.
 
 **Competing explanation still open:** "format before use" may just reflect that the readout circuit (attention from the final position to YY, then an MLP comparison) is learned later than a general number-order feature serving next-token prediction. That is compatible with H-086 but gives it a mundane mechanism. Testing it needs the readout circuit traced over checkpoints.
+
+## 2026-12-16 12:35 — Observation (exploratory, from saved E3/E3b data): the read-out point moves deeper over training, and its final depth is seed-specific
+- **Quantity:** M5 "full" (swapping the whole residual at the YY position at depth d) tells how much the behaviour still depends on that position at depth d. A value near 0 means later positions have already read the year from it.
+- **Over training:**
+  - At step 1000, the YY position matters fully at depth ≤ 0.25 and hardly at 0.5 (0.02–0.19).
+  - By the final checkpoint it matters at 0.5 too (0.29–0.94).
+  - Shown in 4/4 runs examined (160M, 160M-s1, 410M, 410M-s1).
+  - At depth 0.75 it never matters.
+  - Training postpones the read-out to deeper layers.
+- **Across seeds at the final checkpoint:** behaviour is the same (M4 0.82–0.95), but depth-0.5 dependence ranges from 0.29 to 0.94 in the five 160M runs and 0.70 to 0.89 in 410M. Identity readability at depth 0.75 ranges from 0.31 to 0.96.
+- **Reading:**
+  - The *timing* of format formation is shared across seeds (step 512 in 7/7; H-086).
+  - *Where* the variable is handed on is not.
+  - This is a mild "same function, different internal routing" (framework F6) **within one architecture and dataset**, and a caution for cross-model work: even identical-architecture seeds do not use the same depth.
+- **Hypothesis H-089 (to test):** across seeds, the final read-out depth is not predicted by behaviour level. Seeds with a deeper read-out keep more identity detail at depth 0.75. Test: rank correlation over ≥ 8 seeds; prediction ρ > 0.5.
