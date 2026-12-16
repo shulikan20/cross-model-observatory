@@ -8216,3 +8216,37 @@ Early-layer max M2 across steps 0 / 64 / 128 / 256 / 512 / 1k / 2k / 3k / 4k / 8
 **Status:** H-089 stays alive. The descriptor is supported; the read-out/identity coupling is not. Per D-051 the training-dynamics line is in reserve, so no follow-up now.
 
 **Relevance to the primary programme:** different seeds of the *same* architecture already differ in where a variable is read. Any cross-model "shared variable" test must allow layer-flexible alignment (per-model layer selection, D-051 R1 fairness) rather than assume matched relative depth.
+
+## 2026-12-16 15:18 UTC: Pre-registration: XS-1, is the size criterion functionally shared across model families? (R1 candidate a′; protocol `docs/r1_protocol.md`, D-052)
+**Why:**
+- Within each of several families, the size (max/min) code is causally used: necessity (H-073), consistency on new candidates (H-071) and irreducibility to an injected concept (H-081).
+- Whether one family's code acts as another's has **never been measured**. This is the first cross-model test of the programme's strongest candidate.
+- **Correction recorded here:** rev. 1 of the plan described H-081 as a cross-family transfer result. It is not; it is a within-model result replicated across families.
+
+**Design:** `experiments/p2_xs1.py`; configs `configs/p2_xs1_{val,test}.yaml`.
+- **Recipients:** Qwen-1.5B, SmolLM2-1.7B, OLMo-2-1B, each at depth 0.75. Donors are the other two trained families, plus 3 random-init seeds of each of those architectures.
+- **Code (donor):** mean clean − flipped difference over maxmin train twins at the query positions. It is rule-level, not item-level.
+- **Map:** fitted on query-position states of non-size rules only (no size labels), with PCA k = 256 and ridge λ by CV, identically for every donor.
+- **Transfer:** the code goes through the map's linear part, is norm-matched to B's own code, and is added at B's flipped twin.
+- **Metric:** E = (M − Mf)/(Mc − Mf).
+- **Controls:**
+  - B's own code;
+  - sham;
+  - 3 random directions;
+  - the donor's opswap code through the same map ("other": a rule code of a different computation, testing R_recipient);
+  - a shuffled-pairing map for trained donors.
+- **Targets:** maxmin (primary) and mm2 (two-digit operands; the consistency task, since the code comes from single-digit twins).
+- **Structural zero:** token-identity donors are exactly 0 here (identical tokens at the query positions).
+- **Val:** selects each donor's layer (fractions 0.5 / 0.625 / 0.75 / 0.875) by mean E on maxmin at α = 1. **Test:** selected layers, α ∈ {0.5, 1, 2}, read once.
+
+**Classification:** per ordered pair and target, by protocol §4, at α = 1 on test, with bootstrap CIs and the threshold grid. The baselines are random-init (pooled two-level), other-code, shuffled map and random direction.
+
+**Predictions (test):**
+- **XS-1a (shared):** the size code is robustly trained-specific on maxmin in ≥ 4/6 ordered pairs, and trained-specific on mm2 in ≥ 3/6. Then the size criterion advances to R2 (protocol §5). Expectation: 35%.
+- **XS-1b (apparent):** the random-init/trained ratio is ≥ the generic cut in ≥ 3/6 pairs. Expectation: 30%. H-038's rule components were generic (0.61), which makes this a live outcome.
+- **XS-1c (private):** E_own works but E_trained CI includes 0 in ≥ 3/6 pairs. Expectation: 20%.
+- **Otherwise:** undetermined.
+
+**Kill for the candidate:** XS-1b or XS-1c on test. The size criterion then does not advance, and H-081 remains a within-model result.
+
+**Val disclosure:** the val read is development material. It may inform layer selection only; the metric, classification and thresholds above are fixed now.

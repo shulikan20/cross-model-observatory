@@ -557,3 +557,10 @@ In answer to your request for an independent reassessment; full reasoning in `do
 - **H-086:** reserve, with reopening conditions.
 - **Publication:** conditional bars (methods paper needs generality over ≥ 2 families and ≥ 2 techniques plus a faithful external reproduction). Time estimates are no longer plans.
 - **Data-driven addition:** the trained-embedding baseline (R_token-t), because of H-091.
+
+## D-052 (2026-12-16): R1 protocol frozen; XS-1 first; corrections to D-050/D-051
+- **R1 protocol:** `docs/r1_protocol.md` (candidate pool, fairness protocol, reporting, classification, advancement rule, R1-X selection rule), frozen before any R1 measurement.
+- **First R1 experiment:** XS-1, the cross-family size code. It is the only candidate with within-model causal use in several families and no cross-model test.
+- **Correction 1:** H-081/H-071 are within-model results replicated across families, not cross-model transfers (plan rev. 2b).
+- **Correction 2:** StableLM-2, Falcon3 and Gemma-2 were already used in the RQ1 screens and tests, so they are not R2 held-out candidates. Never-used candidates are Granite, Phi-2 and Danube2. `data/indep_rq1` is development material (plan rev. 2c).
+- **H-089:** the coupling claim is not supported (within-size ρ ≈ 0.1); the descriptor holds. The training-dynamics line stays in reserve.

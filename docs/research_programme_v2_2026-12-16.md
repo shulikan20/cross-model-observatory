@@ -385,7 +385,7 @@ These enter R1 as evidence; they do not change the design.
    - hooks verified;
    - never used in this project.
 
-   Candidates: Granite-3.x-2B, Phi-2, StableLM-2-1.6B, Falcon3-1B. Llama-3.2 is now a development family, since H-081 used it.
+   Candidates: Granite-3.x-2B (IBM), Phi-2 (Microsoft), or H2O-Danube2-1.8B. *[Correction, rev. 2c: StableLM-2, Falcon3 and Gemma-2 were already used in the RQ1 screens and tests, and Llama-3.2 in the RQ1 confirmation. All count as development families.]*
 
    The held-out family must pass the competence gate on separate gate items, or the test is unreadable, not failed.
 4. **Independent scoring.** A second implementation of the scoring and baseline pipeline, written from the spec by a separate agent session without access to `lab/`. Both implementations run. A disagreement beyond the pre-stated tolerance is resolved by the spec, never by which number looks better, and is reported.
@@ -547,3 +547,4 @@ A clean negative R2 (no confirmed shared variable, adequate sensitivity shown) a
   8. **Conditional publication bars;** time estimates dropped as plans.
   - **Additional change, justified by data:** a sixth baseline, the trained-embedding donor (R_token-t). It was added because H-091 showed that an untrained-network floor alone can be passed by learned lexical geometry.
 - **Rev. 2b (16 December):** correction. H-081/H-071 were described in rev. 1 as cross-family *transfer* results; they are within-model results replicated across families. Corrected in place with visible notes (§1.3, §2.4); §3.1 and R1's candidate pool were updated accordingly.
+- **Rev. 2c (16 December):** correction. The R2 held-out family list wrongly included StableLM-2 and Falcon3, which RQ1 had already used, as it had Gemma-2. Never-used candidates are Granite, Phi-2 and Danube2. The existing `data/indep_rq1` stimuli are development material now and cannot serve R2.
