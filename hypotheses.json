@@ -406,7 +406,7 @@
    "family": "C. Integration",
    "findings_ref": "FINDINGS 2026-12-13 C2 held-out expectations",
    "created": "2026-12-13T18:01:40",
-   "updated": "2026-12-13T19:19:14"
+   "updated": "2026-12-16T02:34:43"
   },
   {
    "id": "H-035",
@@ -1173,6 +1173,11 @@
   [
    "H-033",
    "runs/p2-relations/results_v2_confirm.json",
+   "evidence"
+  ],
+  [
+   "H-034",
+   "p2-complement-latent-randdonor",
    "evidence"
   ],
   [
@@ -2920,6 +2925,12 @@
    "confirmed_heldout",
    "D-047 audit (val): random-init Qwen donors map_full 0.00 vs trained 0.34 (ratio 0.01) -> donor-specific; claim stands.",
    "2026-12-16T02:21:37"
+  ],
+  [
+   "H-034",
+   "confirmed_heldout",
+   "D-047 audit (val): f0.08 lat-third random 0.15 vs trained 0.38 (ratio 0.39, intermediate). Trained donors match own states (0.44/0.42, 0.37/0.37); random do not. Stands with caveat: ~40% of the specificity margin is reachable from token identity.",
+   "2026-12-16T02:34:43"
   ]
  ]
 }

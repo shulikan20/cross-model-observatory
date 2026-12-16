@@ -7541,3 +7541,30 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 **D-047 tally:** generic H-038, H-024; donor-specific H-025, H-029. A working rule:
 - edits of a *single direction* at few positions are vulnerable;
 - whole-state replacement and designs that subtract an other-content donor are not.
+
+## 2026-12-16 02:34 — Result (exploratory, val): H-034 is intermediate; part of the shallow object transfer is lexical
+**Run:** `runs/p2-complement-latent-randdonor/score.txt` (Mac). R-only patch, the H-034 quantities.
+
+| recipient | f 0.08: self lat | trained lat / lat − third | random-init lat / lat − third |
+|---|---|---|---|
+| Qwen-1.5B | 0.42 | 0.44 / 0.39 | 0.17 / 0.17 |
+| SmolLM-1.7B | 0.37 | 0.37 / 0.37 | 0.01 / 0.12 |
+
+- At f 0.5, lat − third is ≈ 0.02–0.04 for both donor kinds (H-034's depth claim: the effect is gone by mid depth).
+- **Ratio at f 0.08 (lat − third): 0.15 / 0.38 = 0.39 → intermediate.** My lean was generic (65%), wrong.
+- **Reading:**
+  - An untrained donor passes some object-specific information at shallow depth: lexical identity, as expected.
+  - But trained donors pass more than twice as much, and match the recipient's own states (0.44 vs 0.42; 0.37 vs 0.37). Random donors do not (0.17, 0.01).
+  - So "works as well as the recipient's own states" needs a trained donor. H-034 **stands**, with a caveat: about 40% of its specificity margin is reachable from token identity alone.
+
+**D-047 tally (complete for the high-risk list):**
+
+| claim | reading | status |
+|---|---|---|
+| H-038 | generic | alive (downgraded) |
+| H-024 | generic | alive (downgraded) |
+| H-034 | intermediate | stands, with a caveat |
+| H-025 | donor-specific | stands |
+| H-029 | donor-specific | stands |
+
+- Not yet audited: H-031, H-020 (same transplant family as H-024; likely affected), H-035 (vision → LM; it already had a random-ViT floor of 0.62), and the low-risk H-001/H-006/H-007.
