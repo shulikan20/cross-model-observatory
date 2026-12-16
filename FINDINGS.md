@@ -7921,3 +7921,12 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - the same measures in a second family with public checkpoints (OLMo);
 - a second variable with no magnitude prior (e.g. an in-context operator);
 - does the code at step 512 already *match* the final code (cosine), or is it re-organised later?
+
+## 2026-12-16 11:28 — Prediction (exploratory): is the early magnitude code preserved or replaced? (E3 follow-up)
+- **Design** (`experiments/p2_e3_drift.py`): for Pythia-160M/410M at steps 512–final:
+  - fit the year readout on train frames at the embedding and at depth 0.25;
+  - apply each checkpoint's readout to each checkpoint's test states (same run, same coordinates), with a 1-D scale/offset calibration;
+  - also take the cosine between readout directions.
+- **Expectation (exploratory, no kill criterion):**
+  - at depth 0.25, the step-512 readout keeps R² ≥ 0.5 on final states (preserved and refined). My expectation: 50%.
+  - Readout cosines across checkpoints will be low (< 0.3) even where R² transfers, because the ridge weights spread over many correlated directions. So R² is the measure to read, not cosine.
