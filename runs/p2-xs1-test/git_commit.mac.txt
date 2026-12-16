@@ -1,0 +1,1 @@
+2026-12-16T17:44:45 bf14d16f83c0f87ffddc200e68d1b8b425b62b7d argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_xs1.py --config configs/p2_xs1_test.yaml

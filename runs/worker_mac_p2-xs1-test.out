@@ -1,0 +1,34 @@
+
+=== 2026-12-16T16:44:43+00:00 mac start: python3 -u -m experiments.p2_xs1 --config configs/p2_xs1_test.yaml
+17:44:46 [mem] footprint 0.2 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:01<03:53,  1.31s/it]Loading weights:  39%|███▊      | 69/179 [00:01<00:01, 65.47it/s]Loading weights:  56%|█████▌    | 100/179 [00:01<00:01, 70.78it/s]Loading weights:  68%|██████▊   | 121/179 [00:02<00:00, 61.90it/s]Loading weights:  76%|███████▌  | 136/179 [00:02<00:00, 51.78it/s]Loading weights:  82%|████████▏ | 147/179 [00:03<00:00, 49.43it/s]Loading weights:  88%|████████▊ | 157/179 [00:03<00:00, 49.04it/s]Loading weights:  94%|█████████▍| 168/179 [00:03<00:00, 47.15it/s]Loading weights: 100%|██████████| 179/179 [00:03<00:00, 51.16it/s]
+17:45:01 [xs1] states olmo1b: fit 160 code 60 ev 36 (16s)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6887.70it/s]
+17:45:17 [xs1] states qwen1.5b: fit 160 code 60 ev 36 (16s)
+17:45:44 [xs1] states rand1:olmo1b: fit 160 code 60 ev 36 (27s)
+17:46:17 [xs1] states rand1:qwen1.5b: fit 160 code 60 ev 36 (34s)
+17:46:49 [mem] footprint 6.4 GB (settled None, RAM 19 GB)
+17:46:53 [xs1] states rand1:smollm1.7b: fit 160 code 60 ev 36 (36s)
+17:47:20 [xs1] states rand2:olmo1b: fit 160 code 60 ev 36 (27s)
+17:47:54 [xs1] states rand2:qwen1.5b: fit 160 code 60 ev 36 (34s)
+17:48:30 [xs1] states rand2:smollm1.7b: fit 160 code 60 ev 36 (36s)
+17:48:52 [mem] footprint 7.1 GB (settled None, RAM 19 GB)
+17:48:57 [xs1] states rand3:olmo1b: fit 160 code 60 ev 36 (27s)
+17:49:31 [xs1] states rand3:qwen1.5b: fit 160 code 60 ev 36 (34s)
+17:50:07 [xs1] states rand3:smollm1.7b: fit 160 code 60 ev 36 (36s)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 4942.05it/s]
+17:50:26 [xs1] states smollm1.7b: fit 160 code 60 ev 36 (19s)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6828.38it/s]
+17:50:45 [xs1] B=qwen1.5b: 18 transferred vectors (19s)
+17:50:55 [mem] footprint 7.2 GB (settled None, RAM 19 GB)
+17:52:59 [mem] footprint 7.2 GB (settled None, RAM 19 GB)
+17:53:04 [xs1] B=qwen1.5b done: 36 used rows (157s)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 4930.56it/s]
+17:53:23 [xs1] B=smollm1.7b: 18 transferred vectors (19s)
+17:55:02 [mem] footprint 7.4 GB (settled 7.4, RAM 19 GB)
+17:55:36 [xs1] B=smollm1.7b done: 36 used rows (152s)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:04<12:06,  4.08s/it]Loading weights:  39%|███▊      | 69/179 [00:04<00:05, 21.24it/s]Loading weights:  45%|████▍     | 80/179 [00:04<00:04, 22.81it/s]Loading weights:  51%|█████     | 91/179 [00:05<00:03, 24.54it/s]Loading weights:  57%|█████▋    | 102/179 [00:05<00:02, 26.20it/s]Loading weights:  63%|██████▎   | 113/179 [00:05<00:02, 27.25it/s]Loading weights:  69%|██████▉   | 124/179 [00:06<00:01, 28.43it/s]Loading weights:  75%|███████▌  | 135/179 [00:06<00:01, 29.20it/s]Loading weights:  81%|████████  | 145/179 [00:06<00:00, 34.61it/s]Loading weights:  84%|████████▍ | 150/179 [00:06<00:00, 30.55it/s]Loading weights:  88%|████████▊ | 157/179 [00:07<00:00, 27.91it/s]Loading weights:  94%|█████████▍| 168/179 [00:07<00:00, 29.05it/s]Loading weights: 100%|██████████| 179/179 [00:07<00:00, 23.62it/s]
+17:55:58 [xs1] B=olmo1b: 18 transferred vectors (22s)
+17:57:06 [mem] footprint 7.3 GB (settled 7.4, RAM 19 GB)
+17:57:27 [xs1] B=olmo1b done: 30 used rows (111s)
+17:57:27 [xs1] done
