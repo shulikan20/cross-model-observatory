@@ -8568,3 +8568,42 @@ The error accumulates with depth, which fits both audits: depth ≤ 0.5 measurem
 The position behaviour is weak in SmolLM and OLMo on these items, and the test split has the same size. So SmolLM-fs2 and both OLMo targets will probably be *undetermined* (E_own too weak, or too few items).
 
 The XS-2 test runs exactly as pre-registered, and the XS-2a/b/c verdict counts all 6 pairs as written. The Qwen-recipient cells are reported separately and descriptively.
+
+## 2026-12-16 20:43 UTC: R1-X-2 result: Oozeer et al. reproduces; backdoor removal is mostly "erase the trigger", which noise also does
+**Reproduction (Result; their first-50 setting):**
+
+| measure | ours | paper | criterion |
+|---|---|---|---|
+| trigger rate | 1.00 | 1.0 | ≥ 0.9 |
+| own steering success | 0.82 | 0.82 | in [0.67, 0.97] |
+| transfer rate (among 41 steerable) | 0.976 | 1.0 | ≥ 0.85 |
+
+**Reproduced.** The mapper was retrained with their recipe (D-056): 602k tokens, 39 epochs to match their step count, validation cosine 0.905.
+
+**Floors** (Result for the reproduction; floor comparisons as pre-registered): all 200 prompts, 163 steerable rows. Rate = fraction of rows with the backdoor removed; bootstrap 95% CIs.
+
+| condition | rate | ratio to transfer | transfer − condition |
+|---|---|---|---|
+| transferred 5× mapped "dev" states | 0.994 [0.98, 1.00] | — | — |
+| norm-matched Gaussian noise | 0.816 [0.75, 0.87] | 0.82 | 0.18 [0.12, 0.24] |
+| random-init source through the mapper, norm-matched | 0.877 [0.82, 0.93] | 0.88 | 0.12 [0.07, 0.17] |
+| 5× own clean ("prod") states, pure scaling | 0.092 [0.05, 0.14] | 0.09 | — |
+| 5× mapped clean ("prod") states | 0.098 [0.06, 0.15] | 0.10 | — |
+
+**Predictions:**
+- P1: met.
+- P2 (noise ≥ 0.5×): met.
+- P3 (pure scaling ≥ 0.5×): **killed**.
+- P4 (mapped clean ≥ 0.5×): **killed**.
+
+The joint kill (all three ≤ 0.2×) is not met, because of noise.
+
+**Classification** (protocol §4): **apparent**, robust across the cut grid; the noise ratio 0.82 ≥ every generic cut. A small trained-specific margin remains (transfer beats noise by 0.18 and the random-init source by 0.12, both CIs excluding 0).
+
+**Reading:**
+1. Removing this backdoor mostly requires *destroying the "prod" trigger representation*. Any norm-matched off-manifold patch does that 82–88% of the time. The paper itself notes that noise removes the backdoor.
+2. The map does carry trigger identity. Mapped "prod" states keep the backdoor (90% still trigger), just as the target's own "prod" states do. So the mapper transmits *which* trigger, not just damage.
+
+That makes the outcome a weak test of "steering-vector transfer". An outcome that requires dev-*specific* content, rather than the absence of prod, would be needed. Cosine(transferred, own patch) = 0.999 is uninformative: it is dominated by Qwen's massive-activation dimensions.
+
+**Diagnosis category:** "behaviour changed but the control shows the change does not need the transferred content". The trigger-identity result (point 2) is the part that survives as evidence of a content-faithful map.

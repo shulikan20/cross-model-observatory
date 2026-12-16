@@ -1115,6 +1115,18 @@
    "findings_ref": "",
    "created": "2026-12-16T17:10:06",
    "updated": "2026-12-16T17:10:06"
+  },
+  {
+   "id": "H-094",
+   "statement": "R1-X-2: Oozeer et al. steering-vector transfer (Qwen2.5 0.5B->1.5B IHY backdoor removal) is specific to the transferred content",
+   "mode": "confirmatory",
+   "prediction": "reproduce (trigger>=0.9, own in [0.67,0.97], transfer>=0.85); floors noise/scale/mapped-clean >= 0.5x transfer (apparent)",
+   "kill_criterion": "all floors <= 0.2x transfer",
+   "status": "refuted",
+   "family": "R1-X",
+   "findings_ref": "",
+   "created": "2026-12-16T20:43:49",
+   "updated": "2026-12-16T20:43:49"
   }
  ],
  "hypothesis_runs": [
@@ -1851,6 +1863,11 @@
   [
    "H-092",
    "runs/p2-xs1-test",
+   "evidence"
+  ],
+  [
+   "H-094",
+   "runs/r1x-oozeer",
    "evidence"
   ]
  ],
@@ -3324,6 +3341,18 @@
    "confirmed_heldout",
    "D-054 fp32 audit: ratios unchanged (trained 0.338, emb 0.468 = 1.38x, rand-init 0.063); bf16 not responsible",
    "2026-12-16T18:16:03"
+  ],
+  [
+   "H-094",
+   "refuted",
+   "created",
+   "2026-12-16T20:43:49"
+  ],
+  [
+   "H-094",
+   "refuted",
+   "Reproduced (1.0/0.82/0.976). Apparent: noise 0.82x, rand-init source 0.88x of transfer (0.994); scale-only and mapped-clean 0.09-0.10x. The map carries trigger identity, but removal needs only trigger erasure.",
+   "2026-12-16T20:43:49"
   ]
  ]
 }
