@@ -31,6 +31,7 @@ contact-vs-gap probe (above/on, below/under) on unseen-object pairs.
 from __future__ import annotations
 
 import argparse
+import re
 import os
 
 import numpy as np
@@ -58,12 +59,14 @@ def extract_vision(name, imgs, log, bs=32):
     out = os.path.join(VCACHE, f"{name}.npz")
     if os.path.exists(out):
         return
-    hf = VISION[name]
+    hf = VISION.get(name, VISION["vit-rand"])
     proc = AutoImageProcessor.from_pretrained(hf)
     if name == "clip-vis":
         model = CLIPVisionModel.from_pretrained(hf)
     elif name == "vit-rand":
         torch.manual_seed(0); model = ViTModel(ViTConfig.from_pretrained(hf), add_pooling_layer=False)
+    elif re.fullmatch(r"vit-rand\d+", name):  # 2026-12-16 (D-047 audit of H-035): extra random-init seeds
+        torch.manual_seed(int(name[8:])); model = ViTModel(ViTConfig.from_pretrained(hf), add_pooling_layer=False)
     elif name == "vit-sup":
         model = ViTModel.from_pretrained(hf, add_pooling_layer=False)
     else:
@@ -265,6 +268,7 @@ def main():
     ap.add_argument("--v2", action="store_true", help="G3b scenes (render_v2), cache/relations_v2")
     ap.add_argument("--lms", default=None, help="2026-12-14 (M5): comma-separated target LMs (enc:<name> = encoder)")
     ap.add_argument("--tag", default="", help="suffix for the results file")
+    ap.add_argument("--rand-seeds", default="", help="2026-12-16 (D-047): extract-vision only these extra vit-rand<k> seeds, e.g. 1,2,3,4,5")
     a = ap.parse_args()
     global V2, VCACHE, LMS
     if a.lms:
@@ -283,6 +287,13 @@ def main():
         log(f"[relations] rendered {len(imgs)} scenes")
         os.makedirs(VCACHE, exist_ok=True)
         px = np.stack([np.asarray(im.convert("L").resize((32, 32)), dtype=np.float32).ravel() / 255 for im in imgs])
+        if a.rand_seeds:  # 2026-12-16: extra seeds only; the renders must match the cached scenes exactly
+            old = np.load(os.path.join(VCACHE, "pixels.npz"))["x"]
+            assert old.shape == px.shape and np.allclose(old, px, atol=1e-6), "re-rendered scenes differ from the cache"
+            log("[relations] re-render matches cached pixels")
+            for v in [f"vit-rand{k}" for k in a.rand_seeds.split(",")]:
+                extract_vision(v, imgs, log)
+            log("[relations] extra random-init seeds done"); return
         np.savez(os.path.join(VCACHE, "pixels.npz"), x=px)
         if V2:
             np.savez(os.path.join(VCACHE, "pixels_rgb.npz"),

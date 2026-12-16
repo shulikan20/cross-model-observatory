@@ -7576,3 +7576,24 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 - **Statistic** (`experiments/p2_rule_transplant_rep_randdonor_score.py`): best layer pair of rep − repsh, median for restw, by donor kind.
 - **Readings:** generic if random ≥ 0.5 × trained; donor-specific if ≤ 0.2 ×.
 - **Expectation:** donor-specific 55%. restw holds positions whose tokens are identical in both prompts, so the contrast must come from processed context (as in H-029, which was donor-specific), not from a token difference.
+
+## 2026-12-16 02:40 — Prediction: multi-seed random-init ViT floor for H-035 (exploratory, explore pairs; D-047)
+- **Why:** H-035's floor was a single random-init ViT (seed 0). H-084 says one seed is not a floor for map-based transfer. On the explore pairs, seed 0 already gives a ratio above chance of **0.50**: (0.656 − 0.5)/(0.814 − 0.5), pooled over 4 LMs. This sits exactly on the D-047 "generic" boundary.
+- **Design:**
+  - `experiments/p2_relations_stitch.py` with new opt-in flags `--rand-seeds 1,2,3,4,5 --sources … --fracs 0.5 --run …`. Earlier runs are unchanged.
+  - Images are re-rendered deterministically and encoded by 5 extra random-init ViTs (torch seed k).
+  - Sources: dinov2s, vit-sup, vit-rand (seed 0) and vit-rand1–5.
+  - LMs: qwen1.5b and smollm1.7b. Layer fraction 0.5, the one chosen for every LM before.
+  - Explore pairs only. The confirm pairs are not looked at again.
+  - Scorer: `experiments/p2_relations_randdonor_score.py`, written before the run. Best α per source. Trained = mean(dinov2s, vit-sup). Random = median over the 6 seeds.
+- **Reading (D-047):** ratio = (random − 0.5)/(trained − 0.5).
+  - Generic if ≥ 0.5; donor-specific if ≤ 0.2; otherwise intermediate.
+  - Secondary: H-035's P1 margin with the multi-seed floor, trained ≥ max(seeds) + 0.10, per LM.
+- **Expectation:** intermediate at 55%, generic at 40%. Seed 0 is the only data point and sits on the boundary.
+- **What each outcome means:**
+  - Generic: H-035 → alive. "LMs use relation information from image-only encoders" would then be mostly low-level layout that any random ViT passes through a map. The trained-encoder margin would be reported as the effect.
+  - Intermediate or donor-specific with P1 met: H-035 stands with the multi-seed floor noted.
+- **Not at risk, by reasoning (no run):**
+  - H-020 and H-023 claim *non*-transfer, or weak transfer, through a map. A random donor can only fail to exceed them.
+  - H-057 is within-model (each model's own rule codes). There is no cross-model map in it.
+  - H-020's "label at label position" cross-model part is the H-024 mechanism, already audited (generic).
