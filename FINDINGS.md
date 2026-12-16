@@ -8607,3 +8607,26 @@ The joint kill (all three ≤ 0.2×) is not met, because of noise.
 That makes the outcome a weak test of "steering-vector transfer". An outcome that requires dev-*specific* content, rather than the absence of prod, would be needed. Cosine(transferred, own patch) = 0.999 is uninformative: it is dominated by Qwen's massive-activation dimensions.
 
 **Diagnosis category:** "behaviour changed but the control shows the change does not need the transferred content". The trigger-identity result (point 2) is the part that survives as evidence of a content-faithful map.
+
+## 2026-12-16 21:13 UTC: XS-2 test result (one look): XS-2b (apparent) holds; the position code is not a shared specific variable
+**Result** (`runs/p2-xs2-test/score.json`):
+
+| measure | outcome | pre-registered need |
+|---|---|---|
+| robustly trained-specific on firstsec | 1 of 6 pairs | XS-2a needs ≥ 4 |
+| trained-specific on fs2 | 1 of 6 | XS-2a needs ≥ 3 |
+| apparent on firstsec | 3 of 6 | XS-2b needs ≥ 3 |
+| private | 0 | — |
+
+**XS-2b holds** (apparent). My prediction (neither a nor b) was wrong on b. Its kill (XS-2a holds) was not met. The position code does **not** advance to R2.
+
+**By recipient (Result):**
+- **Qwen recipient** (both donors; both targets robustly *apparent*): E_trained 0.15–0.20, but the other-computation code (maxmin) gives 0.12–0.24 and the shuffled-pair map 0.07–0.16. Arbitrary mapped directions move Qwen's position read-out as much as the transferred position code does.
+- **OLMo recipient** (7 usable test rows; the power caveat applies):
+  - qwen → olmo: robustly trained-specific on both targets (E 0.22 and 0.56);
+  - smollm → olmo: specific at cut 0.3 on firstsec, intermediate on fs2.
+  - The maxmin code pushes the *opposite* way (−0.22 to −0.38), consistent with the within-model competition between size and position criteria (H-073).
+- **SmolLM recipient:** firstsec E 0.29 (olmo → smollm, threshold-dependent specific) and 0.41 (qwen → smollm, apparent at the strict cut, because the shuffled map gives 0.18). fs2 is undetermined, as predicted from val (own E 0.08).
+
+**Across XS-1 and XS-2 (Observation):** the non-specificity is not tied to one model in one role. In XS-1 it followed Qwen as donor and as recipient. In XS-2 it follows Qwen as recipient only: Qwen → OLMo is specific here. The common factor is that Qwen's late rule read-out responds to off-target directions at this layer (frac 0.75).
+- **Hypothesis (exploratory):** H-096: the recipient's read-out sensitivity to off-target directions predicts cross-model "apparent" classifications. It is testable from existing runs by correlating each recipient's shuffled-map E with its other-code E across rules.

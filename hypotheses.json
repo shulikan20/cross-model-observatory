@@ -1127,6 +1127,30 @@
    "findings_ref": "",
    "created": "2026-12-16T20:43:49",
    "updated": "2026-12-16T20:43:49"
+  },
+  {
+   "id": "H-095",
+   "statement": "XS-2: a trained-specific, variable-specific position (first->second) code is shared across families (Qwen2.5-1.5B, SmolLM2-1.7B, OLMo-2-1B)",
+   "mode": "confirmatory",
+   "prediction": "XS2a: robust-specific firstsec >=4/6 and specific fs2 >=3/6",
+   "kill_criterion": "XS2a not met",
+   "status": "refuted",
+   "family": "R1",
+   "findings_ref": "",
+   "created": "2026-12-16T21:13:54",
+   "updated": "2026-12-16T21:13:54"
+  },
+  {
+   "id": "H-096",
+   "statement": "A recipient's read-out sensitivity to off-target directions (shuffled-map and other-code E) predicts 'apparent' classifications across rules",
+   "mode": "exploratory",
+   "prediction": "recipient-level shuffled-map E correlates with other-code E across XS-1/XS-2 cells",
+   "kill_criterion": "no positive association (rho<=0) across cells",
+   "status": "proposed",
+   "family": "R1",
+   "findings_ref": "",
+   "created": "2026-12-16T21:13:54",
+   "updated": "2026-12-16T21:13:54"
   }
  ],
  "hypothesis_runs": [
@@ -1868,6 +1892,11 @@
   [
    "H-094",
    "runs/r1x-oozeer",
+   "evidence"
+  ],
+  [
+   "H-095",
+   "runs/p2-xs2-test",
    "evidence"
   ]
  ],
@@ -3353,6 +3382,24 @@
    "refuted",
    "Reproduced (1.0/0.82/0.976). Apparent: noise 0.82x, rand-init source 0.88x of transfer (0.994); scale-only and mapped-clean 0.09-0.10x. The map carries trigger identity, but removal needs only trigger erasure.",
    "2026-12-16T20:43:49"
+  ],
+  [
+   "H-095",
+   "refuted",
+   "created",
+   "2026-12-16T21:13:54"
+  ],
+  [
+   "H-095",
+   "refuted",
+   "XS-2 test: XS-2b apparent (3/6; Qwen recipient: other code and shuffled map ~ transferred code); 1/6 robust-specific (qwen->olmo). Not advanced.",
+   "2026-12-16T21:13:54"
+  ],
+  [
+   "H-096",
+   "proposed",
+   "created",
+   "2026-12-16T21:13:54"
   ]
  ]
 }
