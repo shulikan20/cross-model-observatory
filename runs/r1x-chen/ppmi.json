@@ -1,0 +1,117 @@
+{
+ "tasks": {
+  "ag_news:0": {
+   "auc_Bgt": 0.9648960000000001,
+   "auc_ppmi": 0.970288,
+   "acc_ppmi": 0.886,
+   "acc_direct_ppmi": 0.908
+  },
+  "ag_news:1": {
+   "auc_Bgt": 0.99392,
+   "auc_ppmi": 0.989456,
+   "acc_ppmi": 0.75,
+   "acc_direct_ppmi": 0.952
+  },
+  "ag_news:2": {
+   "auc_Bgt": 0.9491679999999999,
+   "auc_ppmi": 0.902928,
+   "acc_ppmi": 0.526,
+   "acc_direct_ppmi": 0.862
+  },
+  "ag_news:3": {
+   "auc_Bgt": 0.954464,
+   "auc_ppmi": 0.947456,
+   "acc_ppmi": 0.742,
+   "acc_direct_ppmi": 0.896
+  },
+  "bias_in_bios:21": {
+   "auc_Bgt": 0.980544,
+   "auc_ppmi": 0.93184,
+   "acc_ppmi": 0.5,
+   "acc_direct_ppmi": 0.906
+  },
+  "bias_in_bios:19": {
+   "auc_Bgt": 0.9828319999999999,
+   "auc_ppmi": 0.9189759999999999,
+   "acc_ppmi": 0.684,
+   "acc_direct_ppmi": 0.926
+  },
+  "bias_in_bios:2": {
+   "auc_Bgt": 0.989536,
+   "auc_ppmi": 0.958128,
+   "acc_ppmi": 0.77,
+   "acc_direct_ppmi": 0.944
+  },
+  "bias_in_bios:18": {
+   "auc_Bgt": 0.991872,
+   "auc_ppmi": 0.972192,
+   "acc_ppmi": 0.66,
+   "acc_direct_ppmi": 0.948
+  },
+  "amazon_cat:1": {
+   "auc_Bgt": 0.946672,
+   "auc_ppmi": 0.8702239999999999,
+   "acc_ppmi": 0.512,
+   "acc_direct_ppmi": 0.85
+  },
+  "amazon_cat:2": {
+   "auc_Bgt": 0.963264,
+   "auc_ppmi": 0.8549599999999999,
+   "acc_ppmi": 0.5,
+   "acc_direct_ppmi": 0.894
+  },
+  "amazon_cat:3": {
+   "auc_Bgt": 0.936912,
+   "auc_ppmi": 0.879072,
+   "acc_ppmi": 0.534,
+   "acc_direct_ppmi": 0.836
+  },
+  "amazon_sent:5.0": {
+   "auc_Bgt": 0.942784,
+   "auc_ppmi": 0.80088,
+   "acc_ppmi": 0.718,
+   "acc_direct_ppmi": 0.792
+  },
+  "lang:en": {
+   "auc_Bgt": 1.0,
+   "auc_ppmi": 0.9992320000000001,
+   "acc_ppmi": 0.508,
+   "acc_direct_ppmi": 0.986
+  },
+  "lang:de": {
+   "auc_Bgt": 1.0,
+   "auc_ppmi": 0.990064,
+   "acc_ppmi": 0.5,
+   "acc_direct_ppmi": 0.992
+  },
+  "lang:fr": {
+   "auc_Bgt": 1.0,
+   "auc_ppmi": 0.9795679999999999,
+   "acc_ppmi": 0.5,
+   "acc_direct_ppmi": 0.994
+  },
+  "lang:es": {
+   "auc_Bgt": 1.0,
+   "auc_ppmi": 0.992896,
+   "acc_ppmi": 0.5,
+   "acc_direct_ppmi": 0.99
+  }
+ },
+ "summary": {
+  "auc_ppmi": 0.934885,
+  "acc_ppmi": 0.611875,
+  "acc_direct_ppmi": 0.91725,
+  "E_auc_ppmi": 0.9159253081271429,
+  "ratio_auc_ppmi": 0.9371572276084105,
+  "ref_E_auc": {
+   "trained": 0.9773443357680219,
+   "emb": 0.9615462380266384,
+   "shuf": 0.8425139636565824,
+   "rand1": 0.3422570155264067,
+   "rand2": 0.35252651620458125,
+   "rand3": 0.3401866875594981,
+   "gshuf": -0.24175870464444277
+  },
+  "stitch_loss": 0.43106127985595954
+ }
+}

@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 981.68it/s]
+22:23:12 [ppmi] tokenised 20000 docs, 17894193 tokens; vocab coverage 0.964
+22:24:44 [ppmi] PPMI nnz 19228966, SVD done
+22:33:49 [ppmi] stitch loss 0.7209 -> 0.4311
+{
+ "auc_ppmi": 0.934885,
+ "acc_ppmi": 0.611875,
+ "acc_direct_ppmi": 0.91725,
+ "E_auc_ppmi": 0.9159253081271429,
+ "ratio_auc_ppmi": 0.9371572276084105,
+ "ref_E_auc": {
+  "trained": 0.9773443357680219,
+  "emb": 0.9615462380266384,
+  "shuf": 0.8425139636565824,
+  "rand1": 0.3422570155264067,
+  "rand2": 0.35252651620458125,
+  "rand3": 0.3401866875594981,
+  "gshuf": -0.24175870464444277
+ },
+ "stitch_loss": 0.43106127985595954
+}

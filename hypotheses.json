@@ -1066,7 +1066,7 @@
    "family": "formation",
    "findings_ref": "",
    "created": "2026-12-16T12:35:12",
-   "updated": "2026-12-16T15:10:25"
+   "updated": "2026-12-16T22:38:20"
   },
   {
    "id": "H-090",
@@ -1162,7 +1162,7 @@
    "family": "R1-X",
    "findings_ref": "",
    "created": "2026-12-16T22:00:19",
-   "updated": "2026-12-16T22:00:19"
+   "updated": "2026-12-16T22:38:20"
   }
  ],
  "hypothesis_runs": [
@@ -1869,6 +1869,11 @@
   [
    "H-089",
    "p2-h089",
+   "evidence"
+  ],
+  [
+   "H-089",
+   "runs/p2-h089-fp32",
    "evidence"
   ],
   [
@@ -3429,6 +3434,18 @@
    "alive",
    "Stage 1 failed by accuracy (offset only). Stage 2 (exploratory): rand-init 0.14x acc / 0.35x AUC; embedding-only 0.41x acc but 0.98x AUC; corrected global shuffle <= 0. Learned but lexical on AUC. Confirmatory re-run with AUC + global shuffle on GPT-2 small->medium proposed.",
    "2026-12-16T22:00:19"
+  ],
+  [
+   "H-089",
+   "alive",
+   "fp32 audit (runs/p2-h089-fp32): within-size rho -0.10/0.09, spread 0.32-0.99 unchanged; bf16 flag cleared",
+   "2026-12-16T22:38:20"
+  ],
+  [
+   "H-097",
+   "alive",
+   "R1-X-1c: PPMI-SVD static donor reaches 0.94 of trained AUC (emb 0.98); metric does not separate learned from lexical statistics here",
+   "2026-12-16T22:38:20"
   ]
  ]
 }
