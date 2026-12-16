@@ -1017,6 +1017,6 @@
   "prediction": "On a new design with token-differing vs token-identical patched positions for the same contrast, random/trained >= 0.5 for token-differing and <= 0.2 for token-identical, with layer chosen on val and read on test.",
   "kill": "token-identical positions give random/trained >= 0.5, or token-differing give <= 0.2",
   "family": "intervention",
-  "updated": "2026-12-16T06:49:36"
+  "updated": "2026-12-16T06:53:20"
  }
 ]
