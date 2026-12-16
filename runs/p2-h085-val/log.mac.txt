@@ -49,3 +49,25 @@
 09:21:07 [transplant] smollm1.7b 80/148 operator/maxmin gap 3.15
 09:25:35 [transplant] smollm1.7b 90/148 operator/maxmin gap 4.06
 09:32:03 [transplant] smollm1.7b 100/148 operator/sqswap gap 1.14
+10:00:12 [transplant] 148 pairs; recipients ['qwen1.5b', 'smollm1.7b']; donors ['qwen0.5b', 'qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b', 'rand2:qwen1.5b', 'rand3:qwen1.5b', 'rand2:smollm1.7b', 'rand2:olmo1b']
+10:00:13 [mem] footprint 0.2 GB (settled None, RAM 19 GB)
+10:00:45 [transplant] donor pass olmo1b done
+10:00:59 [transplant] donor pass qwen0.5b done
+10:01:31 [transplant] donor pass qwen1.5b done
+10:02:16 [mem] footprint 9.3 GB (settled None, RAM 19 GB)
+10:02:31 [transplant] donor pass qwen3b done
+10:03:17 [transplant] donor pass rand2:olmo1b done
+10:04:15 [transplant] donor pass rand2:qwen1.5b done
+10:04:20 [mem] footprint 13.0 GB (settled None, RAM 19 GB)
+10:05:18 [transplant] donor pass rand2:smollm1.7b done
+10:06:10 [transplant] donor pass rand3:qwen1.5b done
+10:06:23 [mem] footprint 12.0 GB (settled None, RAM 19 GB)
+10:06:51 [transplant] donor pass smollm1.7b done
+10:08:29 [mem] footprint 17.0 GB (settled None, RAM 19 GB)
+10:08:55 [transplant] smollm1.7b 0/148 operator/opswap gap 3.71
+10:10:33 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:12:36 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:12:56 [transplant] smollm1.7b 10/148 operator/opswap gap 4.98
+10:14:40 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:16:43 [mem] footprint 18.0 GB (settled 17.0, RAM 19 GB)
+10:18:47 [mem] footprint 18.0 GB (settled 17.0, RAM 19 GB)
