@@ -369,7 +369,7 @@
   "prediction": "M: qwen-qwen restw rep>=0.15; H: cross-fam >=0.15 and >=0.5x qwen-qwen; repsh<=0.05",
   "kill": "M holds and cross-fam <=0.08",
   "family": "D",
-  "updated": "2026-12-16T06:49:36"
+  "updated": "2026-12-16T11:18:39"
  },
  {
   "id": "H-032",
@@ -1013,10 +1013,10 @@
   "evidence": "",
   "statement": "A random-init donor reproduces a mapped cross-model transfer to the extent that the donor-side contrast is present in token identity at the patched positions; contrasts that exist only through processed context are donor-specific.",
   "mode": "exploratory",
-  "status": "proposed",
+  "status": "alive",
   "prediction": "On a new design with token-differing vs token-identical patched positions for the same contrast, random/trained >= 0.5 for token-differing and <= 0.2 for token-identical, with layer chosen on val and read on test.",
   "kill": "token-identical positions give random/trained >= 0.5, or token-differing give <= 0.2",
   "family": "intervention",
-  "updated": "2026-12-16T06:53:20"
+  "updated": "2026-12-16T11:18:39"
  }
 ]
