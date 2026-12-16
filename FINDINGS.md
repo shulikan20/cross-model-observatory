@@ -7431,3 +7431,27 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 
 - The sign-mechanism check (sign(cos) vs s_X·s_Y) stays at chance (0.42–0.58) in every world.
 - The coin-flip floor is therefore general across the 4 worlds. This is consistent with ORG-5 (same procedure, independent code path), and adds nothing that changes its verdicts.
+
+## 2026-12-16 01:22 — Result (exploratory, val): most of the H-037/H-038 cross-family rule transfer is reachable from random-init donors
+**Run:** `runs/p2-late-patch-xf-randdonor` (container). Same design as the H-037 cross-family val run. Used cells: 97 from trained donors, 342 from 6 random-init donors.
+
+| donor | own ×1 | diff_out ×1 | diff_out ×2 | other ×1 / ×2 | random direction ×1 / ×2 |
+|---|---|---|---|---|---|
+| trained (2 per recipient) | 0.98 | **0.69** | **0.99** | 0.69 / 0.90 | 0.05 / 0.15 |
+| random-init (6) | 0.97 | **0.27** | **0.61** | 0.65 / 0.81 | 0.01 / 0.06 |
+
+- Per random donor, diff_out ×2: 0.44, 0.53, 0.62, 0.62, 0.70, 1.00. The highest is a random OLMo.
+- **Reading (pre-registered):** random/trained at ×2 = **0.62 ≥ 0.5 → generic.** Expectation was 55% generic; met.
+
+**What this means:**
+- **Result:** a difference-fitted map from an *untrained* network switches the recipient's ±k rule at 0.61 of a full switch at ×2 (0.27 at ×1). Random directions of the same norm give 0.06.
+- The map is fit on other rules' twin differences. For any donor, including a random one, those differences carry the token difference ("+" vs "−"), and the map learns to send it to the recipient's own sign direction. The recipient's "rule" is largely a direction that any consistent donor-side token contrast can be mapped onto.
+- **Trained donors add a real margin:** +0.43 at ×1, +0.37 at ×2. So something donor-specific does transfer. But the headline "60–86% of a full switch" in H-038 is mostly not evidence of structure shared across families.
+- "Other" (a different rule's mapped difference) is as strong from random donors as from trained ones (0.65 vs 0.69). This agrees with the refuted H-039: the transferred component is a shared sign/contrast direction.
+
+**Status:**
+- H-037/H-038 → **alive**, reworded: "a difference-fitted map carries a contrast direction across models; a random-init donor reaches about 60% of the trained effect at ×2, and trained donors add +0.4".
+- The family-independent-structure reading is **withdrawn**. The held-out effect numbers stand.
+- **Diagnosis class:** insufficient specificity of the floor. The intervention reached the recipient's representation, but the donor did not need to contain the rule.
+
+**Next (H-084 audit):** every confirmed cross-model *map* claim gets a multi-seed random-init donor floor on val before it is cited again: H-020, H-023, H-024, H-025, H-029, H-031, H-034, H-057 (cross-family part), H-006, H-001/H-007.

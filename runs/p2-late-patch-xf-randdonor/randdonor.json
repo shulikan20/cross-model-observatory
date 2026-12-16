@@ -1,0 +1,28 @@
+{
+ "n_trained": 97,
+ "n_random": 342,
+ "trained own|1": 0.9779902049660569,
+ "random own|1": 0.9747064720993903,
+ "trained diff_out|1": 0.6944872572970271,
+ "random diff_out|1": 0.26520849720262246,
+ "trained diff_out|2": 0.9863372315413137,
+ "random diff_out|2": 0.6142057367922331,
+ "trained other|1": 0.6923818412085562,
+ "random other|1": 0.6475407299792013,
+ "trained other|2": 0.897196686365949,
+ "random other|2": 0.8056548260942962,
+ "trained rand|1": 0.052721797112155494,
+ "random rand|1": 0.014272402650997027,
+ "trained rand|2": 0.1515619813023175,
+ "random rand|2": 0.055014552801782815,
+ "per_random_donor diff_out|2": {
+  "rand0:olmo1b": 1.001224466184165,
+  "rand0:qwen1.5b": 0.6999185576880521,
+  "rand0:smollm1.7b": 0.5308294530890796,
+  "rand1:qwen1.5b": 0.4445388142925272,
+  "rand1:smollm1.7b": 0.6201179296403487,
+  "rand2:qwen1.5b": 0.6185421623324064
+ },
+ "ratio random/trained diff_out|2": 0.6227137303054412,
+ "reading": "generic (random >= 0.5 x trained)"
+}

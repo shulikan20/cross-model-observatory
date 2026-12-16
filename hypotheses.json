@@ -438,11 +438,11 @@
    "mode": "confirmatory",
    "prediction": "Q1 diff_out x2 >= 0.5 and >= rand x2 + 0.3; Q0 own >= 0.8; Q2 ridge x1 <= 0.15; Q3 each recipient >= 0.4 (test twins)",
    "kill_criterion": "Q1 fails with Q0 met",
-   "status": "confirmed_heldout",
+   "status": "alive",
    "family": "A. Shared structure that works",
    "findings_ref": "FINDINGS 2026-12-13 H-037 expectations",
    "created": "2026-12-13T21:00:14",
-   "updated": "2026-12-13T21:20:35"
+   "updated": "2026-12-16T01:22:16"
   },
   {
    "id": "H-038",
@@ -450,11 +450,11 @@
    "mode": "confirmatory",
    "prediction": "R1 cross-family diff_out x2 >= 0.5 and >= rand x2 + 0.3; R0 own >= 0.8; R2 each recipient (n>=10) >= 0.4 (test twins)",
    "kill_criterion": "R1 fails with R0 met",
-   "status": "confirmed_heldout",
+   "status": "alive",
    "family": "A. Shared structure that works",
    "findings_ref": "FINDINGS 2026-12-13 H-038 expectations",
    "created": "2026-12-13T21:30:19",
-   "updated": "2026-12-13T22:34:11"
+   "updated": "2026-12-16T01:22:16"
   },
   {
    "id": "H-039",
@@ -1006,7 +1006,7 @@
    "family": "methods",
    "findings_ref": "",
    "created": "2026-12-15T23:38:23",
-   "updated": "2026-12-16T00:44:18"
+   "updated": "2026-12-16T01:22:17"
   }
  ],
  "hypothesis_runs": [
@@ -1177,7 +1177,17 @@
   ],
   [
    "H-037",
+   "p2-late-patch-xf-randdonor",
+   "evidence"
+  ],
+  [
+   "H-037",
    "runs/p2-late-patch-test",
+   "evidence"
+  ],
+  [
+   "H-038",
+   "p2-late-patch-xf-randdonor",
    "evidence"
   ],
   [
@@ -1593,6 +1603,11 @@
   [
    "H-083",
    "p2-org5",
+   "evidence"
+  ],
+  [
+   "H-084",
+   "p2-late-patch-xf-randdonor",
    "evidence"
   ],
   [
@@ -2854,6 +2869,24 @@
    "confirmed_heldout",
    "Second held-out family: Gemma-2-2B lab test split NOT_K (S3/S1 -0.07; x1 0.38 vs 0.04; random 0.02). Now held-out families Falcon3-3B and Gemma-2-2B; not independently replicated.",
    "2026-12-16T00:54:11"
+  ],
+  [
+   "H-037",
+   "alive",
+   "H-084 audit (val, exploratory): random-init donors through the same difference-fitted map reach 0.61 vs trained 0.99 at x2 (0.27 vs 0.69 at x1); random directions 0.06. Transfer is mostly a generic contrast direction; trained donors add ~+0.4. Family-independent-structure reading withdrawn; effect numbers stand.",
+   "2026-12-16T01:22:16"
+  ],
+  [
+   "H-038",
+   "alive",
+   "H-084 audit (val, exploratory): random-init donors through the same difference-fitted map reach 0.61 vs trained 0.99 at x2 (0.27 vs 0.69 at x1); random directions 0.06. Transfer is mostly a generic contrast direction; trained donors add ~+0.4. Family-independent-structure reading withdrawn; effect numbers stand.",
+   "2026-12-16T01:22:16"
+  ],
+  [
+   "H-084",
+   "supported",
+   "Extends to LLMs: H-038 cross-family transfer reached at 0.62x by random-init donors (val).",
+   "2026-12-16T01:22:17"
   ]
  ]
 }
