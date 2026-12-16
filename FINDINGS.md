@@ -7677,3 +7677,25 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
   - The independent-stimuli test, reported separately, gives NOT_K, the direction H-081 predicts. It is supporting evidence from one set, not a confirmation in this family.
 - **Plain words:** in Llama, as in Falcon and Gemma, a code that only carries "which number is bigger" in a different task does not stand in for the max/min rule code. On our own stimuli the intervention was too weak to judge.
 - **H-081:** confirmed in 2 held-out families (Falcon3-3B, Gemma-2-2B). In Llama-3.2-3B, one stimulus set is consistent and one is unreadable. Not independently replicated.
+
+## 2026-12-16 05:16 — Result: random-init donors for H-031 (exploratory, val; D-047): generic, so H-031 → alive
+**Run:** `runs/p2-rule-transplant-op-rep-randdonor/score.txt` (Mac). Scorer as pre-registered (02:35).
+
+| group | trained cross-model (n 24) | random-init (n 18) | random / trained |
+|---|---|---|---|
+| **restw** (pre-registered) | 0.146 | 0.082 | **0.56** |
+| diffw | 0.56 | 0.35 | 0.63 |
+| both | 0.78 | 0.47 | 0.60 |
+
+- **Reading (pre-registered):** 0.56 ≥ 0.5 → **generic**. My expectation (donor-specific, 55%) **failed**.
+- **H-031 → alive** (was confirmed on held-out). The held-out numbers stand. The reading "the digested operator part crosses families" is withdrawn: a random-init donor reaches about half of it with the same statistic.
+
+**Post-look diagnostic (exploratory; not part of the pre-registration):**
+- The statistic takes the best of 4 layer pairs per cell. With effects this small, that maximum selects noise. A random donor's restw is spread around zero across layer pairs (−0.09 to +0.08 for most cells) and its best-of-4 is positive by construction.
+- Averaging over layer pairs instead, trained 0.074 vs random 0.018 gives a ratio of 0.24, intermediate.
+- So trained donors probably do add something at restw. But the H-031 effect size, as measured by the H-031 statistic, is not distinguishable from a random donor's best-of-4. That statistic was flagged "optimistic" when H-031 was set up, and this audit shows how optimistic.
+- diffw and both (token-difference positions) are generic under either statistic. This matches H-024/H-038: token contrasts carry across through any map.
+
+**Diagnosis class:** insufficient specificity of the original floor (the shuffled-row map), compounded by max-over-layers selection on a small effect.
+
+**Status:** H-031 → alive. H-029 (same operator family, mid-depth stitch) stays donor-specific (0.00 vs 0.34). So "an operator state crosses Qwen models" survives, and "it also crosses families by replacement" does not. A future cross-family claim here needs a pre-registered single layer pair chosen on train, and a random-donor floor.
