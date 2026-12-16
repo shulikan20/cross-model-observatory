@@ -7,6 +7,7 @@ output of decoder block l-1 (the residual stream after that block).
 from __future__ import annotations
 
 import os
+import re
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -54,10 +55,17 @@ def default_dtype(device: str):
     return torch.bfloat16
 
 
+def rand_seed(name: str) -> int:
+    """'rand:<base>' -> RANDOM_SEED (unchanged); 'rand<k>:<base>' -> RANDOM_SEED + k (added 2026-12-16, H-084:
+    several random-init seeds are needed as a floor for map-based transfer)."""
+    k = name.split(":", 1)[0][4:]
+    return RANDOM_SEED + (int(k) if k else 0)
+
+
 def resolve(name: str):
-    """name -> (hf_id, revision, random_init). Supports 'rand:<base>' and '<pythia>@step<N>'."""
-    if name.startswith("rand:"):
-        hf_id, rev = MODELS[name[5:]]
+    """name -> (hf_id, revision, random_init). Supports 'rand:<base>', 'rand<k>:<base>' and '<pythia>@step<N>'."""
+    if re.match(r"^rand\d*:", name):
+        hf_id, rev = MODELS[name.split(":", 1)[1]]
         return hf_id, rev, True
     if "@step" in name:
         base, step = name.split("@")
@@ -78,7 +86,7 @@ def load(name: str, device: str | None = None, dtype=None):
         tok.pad_token = tok.eos_token
     if rand:
         from transformers import AutoConfig
-        torch.manual_seed(RANDOM_SEED)
+        torch.manual_seed(rand_seed(name))
         model = AutoModelForCausalLM.from_config(AutoConfig.from_pretrained(hf_id, revision=rev), dtype=dtype)
     else:
         model = AutoModelForCausalLM.from_pretrained(hf_id, revision=rev, dtype=dtype)

@@ -1,0 +1,42 @@
+name: p2-late-patch-xf-randdonor
+date: 2026-12-16
+mode: exploratory
+seed: 0
+splits:
+- val
+rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+max_pairs_per_rule: 12
+fit_rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+- classify1/euro
+- classify1/eurocap
+- classify1/fly
+- classify1/metal
+- classify1/water
+max_train_pairs_per_rule: 30
+fracs:
+- 0.75
+ridge: 0.1
+models:
+- qwen1.5b
+- smollm1.7b
+- olmo1b
+- rand0:qwen1.5b
+- rand1:qwen1.5b
+- rand2:qwen1.5b
+- rand0:smollm1.7b
+- rand1:smollm1.7b
+- rand0:olmo1b
+recipients:
+- qwen1.5b
+- smollm1.7b
+- olmo1b
+min_gap: 1.0
+alphas:
+- 1
+- 2
