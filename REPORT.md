@@ -48,12 +48,22 @@
 
 ---
 
-**4. The same weakness appears in language models (H-038). A systematic audit has started (D-047).**
-- H-038 said a rule's late internal component passes between model families through a linear map, at 60–86% of a full switch. Its only baseline was random *directions*, which give 0.04.
-- With *untrained* random networks as donors (6 seeds, validation split), the same map already reaches **0.61** (trained donors: 0.99).
-- So most of that "transfer" is a generic contrast direction ("+" vs "−") that any network's token difference can be mapped onto. Trained donors add a real but smaller margin (+0.4).
-- **Verdict:** H-037/H-038 are downgraded to "alive" and the "shared structure across families" reading is withdrawn. The measured numbers stand.
-- **Audit:** every confirmed cross-model map claim now gets random-network donors before it is cited again. Running: H-024 (rule transplant) on the Mac and H-025 (latent channel) here. From now on, every new map experiment includes them.
+**4. The random-network check applied to language models (D-047 audit; validation split, exploratory).**
+- Each confirmed claim that moves a state between models through a fitted map was re-run with *untrained* random networks as donors.
+
+| claim | random donors vs trained donors | verdict |
+|---|---|---|
+| H-038: rule component across families | 0.61 vs 0.99 | **generic**: downgraded to alive; "shared structure" reading withdrawn |
+| H-024: one-word rule label transplant | 0.83 vs 1.06 | **generic**: downgraded; what crosses is the word's identity |
+| H-034: object passed at shallow depth | 0.15 vs 0.38 | **intermediate**: stands; trained donors match the model's own state, random ones don't |
+| H-025: latent channel between models | 0.04 vs 0.44 | **donor-specific**: stands |
+| H-029: operator stitched between Qwen models | 0.00 vs 0.34 | **donor-specific**: stands |
+
+- **The pattern is useful in itself:**
+  - Edits that push *one direction* at a few positions can be supplied by any network's word differences (generic).
+  - Replacing the *whole* internal state, or subtracting a different-content donor sent through the same map, needs a donor that actually computed the thing (specific).
+- From now on, every map experiment includes random-network donors.
+- Still unaudited: H-020 and H-031 (same family as H-024), H-035 (vision → language; it already had a random-ViT baseline of 0.62).
 
 **5. Gemma-2-2B: H-081 confirmed in a second held-out family**, on both the lab and the independently written stimuli.
 - The stated max/min code moves the new numeric max/min task (0.38 / 0.46). The code built from a bare size word does not (−0.03 / −0.01).
