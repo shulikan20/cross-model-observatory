@@ -1,0 +1,1 @@
+2026-12-16T04:04:19 0b8549dd8856de0315f6e3431dc7b8a236c04c4c-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rq1.py --config configs/p2_rq1_screen_llama.yaml

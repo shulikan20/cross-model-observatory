@@ -1,3 +1,22 @@
 
 === 2026-12-16T02:39:14+00:00 mac start: python3 scripts/check_readout.py llama3b && python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_screen_llama.yaml && python3 experiments/p2_rq1_score.py p2-rq1-screen-llama
-Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [13:26<13:26, 806.25s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [13:26<13:26, 806.25s/it]Fetching 2 files: 100%|██████████| 2/2 [24:48<00:00, 733.46s/it]Fetching 2 files: 100%|██████████| 2/2 [24:48<00:00, 744.38s/it]
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 7805.76it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+'The capital of France is': top1 agree=True  max|dlogp| over ref top20=0.0682  top1=' Paris'
+'Rule: answer the larger number. 3 and 8 ->': top1 agree=True  max|dlogp| over ref top20=0.0343  top1=' '
+'2 + 2 =': top1 agree=True  max|dlogp| over ref top20=0.0401  top1=' '
+worst 0.0682
+04:04:21 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 7064.40it/s]
+04:04:26 [rq1] llama3b: train pairs {'operator/opswap': 30, 'operator/maxmin': 30, 'operator/firstsec': 30, 'operator/nm_more': 30, 'operator/nm_first': 30, 'operator/nm_ftie': 30, 'operator/an_big': 30, 'operator/mm2': 30, 'operator/fs2': 30, 'operator/ex_mm': 30, 'operator/ex_fs': 30, 'operator/cx_size': 30, 'operator/cx_pos': 30}; eval pairs {'operator/maxmin': 20, 'operator/firstsec': 20, 'operator/nm_more': 20, 'operator/nm_first': 20, 'operator/nm_ftie': 20, 'operator/an_big': 20, 'operator/mm2': 20, 'operator/fs2': 20, 'operator/ex_mm': 20, 'operator/ex_fs': 20}
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+04:05:53 [rq1] llama3b dose+interchange done (93s)
+04:05:53 [rq1] llama3b done (93s); neutral items {}
+04:05:53 [rq1] done
+== llama3b
+  eligibility: maxmin:Y(20/20), firstsec:n(13/20), nm_more:n(0/20), nm_first:n(6/20), nm_ftie:Y(16/20), an_big:n(0/20), mm2:Y(20/20), fs2:Y(19/20), ex_mm:n(11/20), ex_fs:Y(18/20)
+  S2 source eligible: {'ex_mm': False, 'ex_fs': True}
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
