@@ -45,3 +45,33 @@
 06:08:22 [mem] footprint 15.0 GB (settled 14.0, RAM 19 GB)
 06:10:27 [mem] footprint 15.0 GB (settled 14.0, RAM 19 GB)
 06:12:33 [mem] footprint 18.0 GB (settled 14.0, RAM 19 GB)
+06:14:39 [mem] footprint 17.0 GB (settled 14.0, RAM 19 GB)
+06:15:13 [transplant] recipient smollm1.7b done in 913s
+{
+ "restw trained": {
+  "median": 0.14626944831688887,
+  "n": 24
+ },
+ "restw random": {
+  "median": 0.08195831496268513,
+  "n": 18
+ },
+ "diffw trained": {
+  "median": 0.5641684458212695,
+  "n": 24
+ },
+ "diffw random": {
+  "median": 0.3547154750966002,
+  "n": 18
+ },
+ "both trained": {
+  "median": 0.7774372757819947,
+  "n": 24
+ },
+ "both random": {
+  "median": 0.4658533776484546,
+  "n": 18
+ },
+ "ratio restw": 0.5603242229035049,
+ "reading": "generic"
+}
