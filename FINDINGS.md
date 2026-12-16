@@ -7419,3 +7419,15 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
   - random-direction control −0.02.
 - **Verdict: NOT_K.**
 - **H-081:** holds in both held-out families on both stimulus sets (Falcon3-3B and Gemma-2-2B, lab and independent stimuli). Still not an independent replication: same environment, and the independent stimuli are by a separate author working from a frozen spec.
+
+## 2026-12-16 00:58 — Floor diagnostic in ORG-4 worlds 1–3 (exploratory, Mac): same pattern as ORG-2
+`runs/p2-org4-w{1,2,3}/floor_diag/summary.txt`, 20 random nets per world, position code at p2–4.
+
+| world | floor: \|cos\| / frac cos>0 / mean ρ@1 | trained frac cos>0 (same / disj) |
+|---|---|---|
+| 1 | 0.64 / 0.54 / 0.45 | 0.97 / 0.98 |
+| 2 | 0.56 / 0.61 / 0.44 | 0.97 / 0.88 |
+| 3 | 0.62 / 0.56 / 0.48 | 0.97 / 0.94 |
+
+- The sign-mechanism check (sign(cos) vs s_X·s_Y) stays at chance (0.42–0.58) in every world.
+- The coin-flip floor is therefore general across the 4 worlds. This is consistent with ORG-5 (same procedure, independent code path), and adds nothing that changes its verdicts.

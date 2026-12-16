@@ -10,3 +10,4 @@
 00:55:02 [xf] rand2:qwen1.5b: val twins 36, train twins 240, 35s
 00:55:53 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 00:57:53 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+00:58:24 [xf] qwen1.5b: val twins 36, train twins 240, 151s
