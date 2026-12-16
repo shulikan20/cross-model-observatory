@@ -69,3 +69,8 @@ Python(51251) MallocStackLogging: can't turn off malloc stack logging because it
 Python(51252) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
 Python(51255) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
 08:48:48 [transplant] qwen1.5b 120/148 operator/tens gap 3.11
+08:56:25 [transplant] qwen1.5b 130/148 operator/abab gap 1.40
+08:56:28 [transplant] recipient qwen1.5b done in 3759s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 195/218 [00:00<00:00, 1921.97it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 2040.62it/s]
+08:58:30 [transplant] smollm1.7b 0/148 operator/opswap gap 3.71
+09:02:23 [transplant] smollm1.7b 10/148 operator/opswap gap 4.98
