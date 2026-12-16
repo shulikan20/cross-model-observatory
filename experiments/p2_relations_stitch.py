@@ -48,6 +48,7 @@ FRACS = [0.25, 0.5, 0.75]
 ANT = {(0, 1), (2, 3), (4, 5), (6, 7)}
 CONTACT = {(0, 4), (1, 5)}  # above vs on, below vs under
 NR = len(PAIR_RELS)
+EXTRA_VISION = []  # 2026-12-16 (D-047): extra random-init ViT seeds, set by --rand-seeds
 
 
 def ridge(X, Y, lam=1.0):
@@ -175,7 +176,7 @@ def summarise(acc):
 def vision_table(S):
     """source -> {pair: [8, d]} averaged over jitters (G3b v2 scenes, 4 jitters)."""
     F = {}
-    for v in ("dinov2s", "vit-sup", "clip-vis", "vit-rand"):
+    for v in ["dinov2s", "vit-sup", "clip-vis", "vit-rand"] + EXTRA_VISION:
         F[f"{v}|mean"] = np.load(os.path.join(VCACHE, f"{v}.npz"))["mean"].astype(np.float64)
     F["pixels-rgb"] = np.load(os.path.join(VCACHE, "pixels_rgb.npz"))["x"].astype(np.float64)
     out = {}
@@ -190,13 +191,27 @@ def vision_table(S):
 
 
 def main():
-    global RUN, ALPHAS, FRACS
+    global RUN, ALPHAS, FRACS, SOURCES, EXTRA_VISION
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="explore", choices=["explore", "confirm"])
     ap.add_argument("--models", default=",".join(LMS))
     ap.add_argument("--n-fit-oracle", type=int, default=40)
     ap.add_argument("--smoke", action="store_true", help="2 test pairs, 4 oracle pairs, fake vision if no cache")
+    ap.add_argument("--rand-seeds", default="", help="2026-12-16 (D-047 audit): add vit-rand<k>|mean sources")
+    ap.add_argument("--sources", default="", help="comma-separated subset of sources (default: all)")
+    ap.add_argument("--fracs", default="", help="depth fractions for the oracle layer choice (default 0.25,0.5,0.75)")
+    ap.add_argument("--run", default="", help="run folder name under runs/ (default p2-relations-stitch)")
     a = ap.parse_args()
+    if a.rand_seeds:
+        EXTRA_VISION = [f"vit-rand{k}" for k in a.rand_seeds.split(",")]
+        SOURCES = SOURCES[:-1] + [f"{v}|mean" for v in EXTRA_VISION] + SOURCES[-1:]
+    if a.sources:
+        keep = a.sources.split(","); assert all(k in SOURCES for k in keep), keep
+        SOURCES = [s_ for s_ in SOURCES if s_ in keep]
+    if a.fracs:
+        FRACS = [float(f) for f in a.fracs.split(",")]
+    if a.run:
+        RUN = os.path.join(ROOT, "runs", a.run)
     os.makedirs(RUN, exist_ok=True)
     S = stimuli(n_jitter=4)
     pairs = {sp: sorted({s["pair"] for s in S if s["split"] == sp and s["y"] != "jar"}) for sp in ("fit", a.split)}
@@ -209,7 +224,7 @@ def main():
     else:
         assert a.smoke, "vision cache missing (cache/relations_v2 lives on the Mac)"
         r = np.random.default_rng(0)
-        VT = {s_: {p: r.standard_normal((NR, 32)) for p in xy} for s_ in SOURCES[:-1]}
+        VT = {s_: {p: r.standard_normal((NR, 32)) for p in xy} for s_ in SOURCES if s_ != "randdir"}
     log = Logger(os.path.join(RUN, "log.txt"))
     rng0 = np.random.default_rng(0)
     oracle_pairs = sorted(rng0.choice(pairs["fit"], a.n_fit_oracle, replace=False).tolist())
@@ -247,7 +262,7 @@ def main():
         folds = list(itertools.combinations(range(NR), 2))
         maps = {}
         Yfit = np.stack([Hp[l][p] for p in pairs["fit"]])
-        for src in SOURCES[:-1]:
+        for src in [s_ for s_ in SOURCES if s_ != "randdir"]:
             Xfit = np.stack([VT[src][p] for p in pairs["fit"]])
             for (r1, r2) in folds:
                 keep = [q for q in range(NR) if q not in (r1, r2)]

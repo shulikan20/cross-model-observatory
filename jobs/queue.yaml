@@ -3,6 +3,11 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-relations-stitch-randdonor
+    where: mac   # D-047 audit of H-035 (FINDINGS 2026-12-16 prediction); explore pairs only; needs cache/relations_v2 (Mac)
+    deps: []
+    done: runs/p2-relations-stitch-randdonor/score.txt
+    cmd: python3 -u -m experiments.p2_relations extract-vision --v2 --rand-seeds 1,2,3,4,5 && python3 -u -m experiments.p2_relations_stitch --split explore --models qwen1.5b,smollm1.7b --rand-seeds 1,2,3,4,5 --sources "dinov2s|mean,vit-sup|mean,vit-rand|mean,vit-rand1|mean,vit-rand2|mean,vit-rand3|mean,vit-rand4|mean,vit-rand5|mean" --fracs 0.5 --run p2-relations-stitch-randdonor && python3 experiments/p2_relations_randdonor_score.py runs/p2-relations-stitch-randdonor
   - id: p2-rq1-screen-llama
     where: mac   # D-046: Llama-3.2-3B (gated; fails at the readout check if the licence is still pending). TRAIN-only competence screen
     deps: []
