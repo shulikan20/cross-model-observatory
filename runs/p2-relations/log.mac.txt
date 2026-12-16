@@ -14,3 +14,7 @@
 04:22:46 [mem] footprint 5.6 GB (settled 3.9, RAM 19 GB)
 04:24:39 [relations] vit-rand4: 8160 scenes
 04:24:52 [mem] footprint 3.0 GB (settled 3.9, RAM 19 GB)
+04:26:57 [mem] footprint 5.2 GB (settled 3.9, RAM 19 GB)
+04:29:03 [mem] footprint 7.4 GB (settled 3.9, RAM 19 GB)
+04:29:14 [relations] vit-rand5: 8160 scenes
+04:29:14 [relations] extra random-init seeds done

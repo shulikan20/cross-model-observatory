@@ -1,0 +1,38 @@
+04:29:19 [mem] footprint 1.2 GB (settled None, RAM 19 GB)
+04:30:17 [g4] qwen1.5b oracle fit f=0.5 (layer 14): {'all': 0.8946428571428572, 'cross': 0.9322916666666666, 'antonym': 0.66875, 'contact': 0.8625}
+04:30:57 [g4] qwen1.5b pair backpack|cup done
+04:31:24 [mem] footprint 8.0 GB (settled None, RAM 19 GB)
+04:31:29 [g4] qwen1.5b pair backpack|fish done
+04:32:01 [g4] qwen1.5b pair backpack|leaf done
+04:32:34 [g4] qwen1.5b pair bread|cup done
+04:33:06 [g4] qwen1.5b pair bread|fish done
+04:33:29 [mem] footprint 8.0 GB (settled None, RAM 19 GB)
+04:33:38 [g4] qwen1.5b pair bread|gift done
+04:34:10 [g4] qwen1.5b pair bread|mushroom done
+04:34:43 [g4] qwen1.5b pair bread|scissors done
+04:35:18 [g4] qwen1.5b pair cactus|bread done
+04:35:35 [mem] footprint 8.0 GB (settled None, RAM 19 GB)
+04:35:53 [g4] qwen1.5b pair cactus|fish done
+04:36:28 [g4] qwen1.5b pair cactus|leaf done
+04:37:03 [g4] qwen1.5b pair cat|cactus done
+04:37:35 [g4] qwen1.5b pair cat|pencil done
+04:37:40 [mem] footprint 7.9 GB (settled None, RAM 19 GB)
+04:38:07 [g4] qwen1.5b pair cup|bread done
+04:38:43 [g4] qwen1.5b pair cup|cactus done
+04:39:15 [g4] qwen1.5b pair cup|cat done
+04:39:46 [mem] footprint 7.9 GB (settled 7.9, RAM 19 GB)
+04:39:47 [g4] qwen1.5b pair cup|fish done
+04:40:19 [g4] qwen1.5b pair cup|gift done
+04:40:51 [g4] qwen1.5b pair cup|pencil done
+04:41:23 [g4] qwen1.5b pair fish|leaf done
+04:41:52 [mem] footprint 7.9 GB (settled 7.9, RAM 19 GB)
+04:41:56 [g4] qwen1.5b pair frog|gift done
+04:42:28 [g4] qwen1.5b pair frog|pencil done
+04:43:00 [g4] qwen1.5b pair frog|scissors done
+04:43:32 [g4] qwen1.5b pair gift|backpack done
+04:43:57 [mem] footprint 7.9 GB (settled 7.9, RAM 19 GB)
+04:44:05 [g4] qwen1.5b pair gift|fish done
+04:44:37 [g4] qwen1.5b pair gift|scissors done
+04:45:09 [g4] qwen1.5b pair leaf|frog done
+04:45:41 [g4] qwen1.5b pair leaf|gift done
+04:46:02 [mem] footprint 7.9 GB (settled 7.9, RAM 19 GB)
