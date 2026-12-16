@@ -22,3 +22,16 @@
 11:06:27 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
 11:08:30 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
 11:09:28 [transplant] qwen1.5b 40/154 operator/pk5 gap 1.81
+11:10:34 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:12:23 [transplant] qwen1.5b 50/154 operator/pk5 gap 1.68
+11:12:37 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:14:40 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:16:44 [mem] footprint 15.0 GB (settled 14.0, RAM 19 GB)
+11:18:47 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:20:50 [mem] footprint 15.0 GB (settled 14.0, RAM 19 GB)
+11:21:13 [transplant] qwen1.5b 80/154 operator/maxmin gap 10.03
+11:22:53 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:24:48 [transplant] qwen1.5b 90/154 operator/maxmin gap 9.65
+11:24:57 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:27:00 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:29:03 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
