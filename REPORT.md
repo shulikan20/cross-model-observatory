@@ -56,6 +56,7 @@
 | H-038: rule component across families | 0.61 vs 0.99 | **generic**: downgraded to alive; "shared structure" reading withdrawn |
 | H-024: one-word rule label transplant | 0.83 vs 1.06 | **generic**: downgraded; what crosses is the word's identity |
 | H-034: object passed at shallow depth | 0.15 vs 0.38 | **intermediate**: stands; trained donors match the model's own state, random ones don't |
+| H-035: image-only vision → LM relation kind | 0.64 vs 0.80 (chance 0.5; 6 seeds) | **intermediate**: stands; trained margin +0.15 over the best random seed |
 | H-025: latent channel between models | 0.04 vs 0.44 | **donor-specific**: stands |
 | H-029: operator stitched between Qwen models | 0.00 vs 0.34 | **donor-specific**: stands |
 
