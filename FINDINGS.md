@@ -8709,3 +8709,19 @@ Same stitch objective (α = 1) on the same 4,000 fit docs, and the same 16 probe
 **Prediction:** PPMI AUC ratio to trained ≥ 0.8. These tasks are lexical, so plain co-occurrence statistics should carry most of what transfers.
 
 **Kill:** ratio < 0.5. Then learned embeddings carry something beyond window co-occurrence statistics.
+
+## 2026-12-16 22:23 UTC: Result: H-089 fp32 audit. Conclusions unchanged; flag cleared
+**Run:** `runs/p2-h089-fp32/score.txt` (Mac, LAB_DTYPE=float32, same 12 seeds and scorer).
+
+| quantity | bf16 | fp32 |
+|---|---|---|
+| within-size ρ(dep, identity), 160M (n = 5) | 0.10 | −0.10 |
+| within-size ρ(dep, identity), 410M (n = 7) | 0.09 | 0.09 |
+| pooled ρ(dep, identity) | 0.67 | 0.59 |
+| pooled ρ(dep, behaviour M4) | 0.01 | 0.08 |
+| read-out dependence range | 0.32–0.99 | 0.32–0.99 |
+
+- **Prediction met:** within-size |ρ| < 0.3 in both sizes; the spread persists. **Kill (≥ 0.5) not met.**
+- Per-seed changes: 410M seeds are within 0.02 of bf16 on dependence. 160M seeds move by up to 0.04 (dependence) and 0.15 (M1; s8 0.90 → 0.75). This matches D-054: the late-layer error is in 160M.
+- **Observation (post hoc, not pre-registered, n = 5):** within 160M, ρ(dep, M4) = 1.00 (bf16 0.90). M4 spans only 0.84–0.94 there. Recorded; it changes nothing above.
+- H-089: the descriptor survives; the coupling remains unsupported. The bf16 flag is removed.
