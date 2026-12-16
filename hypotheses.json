@@ -1090,7 +1090,7 @@
    "family": "P",
    "findings_ref": "",
    "created": "2026-12-16T13:48:52",
-   "updated": "2026-12-16T13:48:52"
+   "updated": "2026-12-16T18:16:03"
   },
   {
    "id": "H-092",
@@ -1841,6 +1841,11 @@
   [
    "H-091",
    "p2-vec-transfer-val",
+   "evidence"
+  ],
+  [
+   "H-091",
+   "runs/p2-vec-transfer-test-fp32",
    "evidence"
   ],
   [
@@ -3313,6 +3318,12 @@
    "proposed",
    "created",
    "2026-12-16T17:10:06"
+  ],
+  [
+   "H-091",
+   "confirmed_heldout",
+   "D-054 fp32 audit: ratios unchanged (trained 0.338, emb 0.468 = 1.38x, rand-init 0.063); bf16 not responsible",
+   "2026-12-16T18:16:03"
   ]
  ]
 }

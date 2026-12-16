@@ -8407,3 +8407,25 @@ None of XS-1a/b/c holds. Under protocol §5, the size code does **not** advance 
 2. Map-induced non-specificity whenever Qwen is the donor.
 
 Neither changes the pre-registered XS-1 verdict. H-093 (OLMo ↔ SmolLM specific) remains a post hoc hypothesis needing fresh items.
+
+## 2026-12-16 18:16 UTC: V-1 fp32 audit result (D-054): H-091 survives; bf16 did not drive it
+**Result** (`runs/p2-vec-transfer-test-fp32/results.json`, Mac MPS fp32; the bf16 original ran in the container on CPU):
+
+| donor | bf16 ratio | fp32 ratio |
+|---|---|---|
+| trained | 0.358 | 0.338 |
+| embedding-only | 0.480 | 0.468 |
+| emb/trained | 1.34× | 1.38× |
+| random-init mean (3 seeds) | 0.064 | 0.063 |
+| step0 | 0.082 | 0.074 |
+| random-embedding | 0.032 | 0.033 |
+
+The recipient's own slope is 0.0248 (bf16) and 0.0250 (fp32).
+
+**Kill criteria:**
+- emb/trained < 0.8: not met (1.38).
+- random-init mean > 0.5 × trained: not met (0.19×).
+
+H-091 stands. The bf16 degradation of Pythia-160m (+0.5 nats CE) did not measurably change this depth-0.25 vector-transfer measurement.
+
+The other bf16-exposed Pythia results (E3/R4/H-086, H-089) stay flagged until re-run. This audit lowers, but does not remove, the concern for them.
