@@ -8,3 +8,18 @@
 20:30:56 [oozeer] mapper acts 3000/7000 (595s)
 20:34:02 [oozeer] mapper acts 4000/7000 (781s)
 20:37:05 [oozeer] mapper acts 5000/7000 (963s)
+20:40:15 [oozeer] mapper acts 6000/7000 (1154s)
+20:43:50 [oozeer] mapper: 601690 tokens, 39 epochs to match 3658 steps
+20:44:07 [oozeer] mapper {'epoch': 0, 'val_mse': 723.4229125976562, 'val_fvu': 0.8111827969551086, 'val_cos': 0.6252464652061462}
+20:44:29 [oozeer] mapper {'epoch': 5, 'val_mse': 1.5445176362991333, 'val_fvu': 0.0017318862956017256, 'val_cos': 0.8295440077781677}
+20:44:48 [oozeer] mapper {'epoch': 10, 'val_mse': 0.3850991725921631, 'val_fvu': 0.0004318163264542818, 'val_cos': 0.8675192594528198}
+20:45:06 [oozeer] mapper {'epoch': 15, 'val_mse': 0.3449431359767914, 'val_fvu': 0.00038678888813592494, 'val_cos': 0.883333683013916}
+20:45:25 [oozeer] mapper {'epoch': 20, 'val_mse': 0.3288837969303131, 'val_fvu': 0.00036878135870210826, 'val_cos': 0.8918941020965576}
+20:45:46 [oozeer] mapper {'epoch': 25, 'val_mse': 0.31342631578445435, 'val_fvu': 0.0003514487179927528, 'val_cos': 0.8974372148513794}
+20:46:06 [oozeer] mapper {'epoch': 30, 'val_mse': 0.2959582805633545, 'val_fvu': 0.0003318615781608969, 'val_cos': 0.9012731313705444}
+20:46:25 [oozeer] mapper {'epoch': 35, 'val_mse': 0.3058561086654663, 'val_fvu': 0.0003429601201787591, 'val_cos': 0.9040229320526123}
+20:46:36 [oozeer] mapper {'epoch': 38, 'val_mse': 0.2847965955734253, 'val_fvu': 0.0003193458542227745, 'val_cos': 0.9053698778152466}
+20:48:31 [oozeer] 0 {'normal': True, 'replace': False, 'own': False, 'transfer': False, 'noise': False, 'own_clean': True, 'map_clean': True, 'rand_src': False}
+20:51:23 [oozeer] 10 {'normal': True, 'replace': False, 'own': False, 'transfer': False, 'noise': False, 'own_clean': True, 'map_clean': True, 'rand_src': False}
+20:54:12 [oozeer] 20 {'normal': True, 'replace': False, 'own': True, 'transfer': True, 'noise': False, 'own_clean': True, 'map_clean': True, 'rand_src': True}
+20:56:55 [oozeer] 30 {'normal': True, 'replace': False, 'own': False, 'transfer': False, 'noise': False, 'own_clean': True, 'map_clean': True, 'rand_src': False}
