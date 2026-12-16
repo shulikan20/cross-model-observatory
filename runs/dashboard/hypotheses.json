@@ -345,7 +345,7 @@
   "prediction": "test twins: operator cross full f0.5 >=0.3 (CI lo >0.15); rest f0.5 >=0.12 (CI lo>0.05); fidelity >=0.93",
   "kill": "fidelity >=0.93 and (C1 or C2 fails)",
   "family": "D",
-  "updated": "2026-12-13T10:42:32"
+  "updated": "2026-12-16T02:21:37"
  },
  {
   "id": "H-030",
@@ -405,7 +405,7 @@
   "prediction": "P1 cross lat E(f0.08)>=0.25; P2 minus third >=0.20; P3 >=0.85x self and own_R; P4 cross lat E(f0.5)<=0.10; each >=3/4 recipients (test worlds)",
   "kill": "P1 or P2 fails on test worlds",
   "family": "C. Integration",
-  "updated": "2026-12-13T19:19:14"
+  "updated": "2026-12-16T02:34:43"
  },
  {
   "id": "H-035",
@@ -417,7 +417,7 @@
   "prediction": "P1 image-only cross-type functional 2v2 >= 0.70 and >= best floor + 0.10 (oracle >= 0.85 sanity)",
   "kill": "P1 fails on confirm pairs",
   "family": "G. Modalities",
-  "updated": "2026-12-13T23:00:36"
+  "updated": "2026-12-16T04:17:49"
  },
  {
   "id": "H-036",

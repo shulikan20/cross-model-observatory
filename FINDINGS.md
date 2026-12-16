@@ -7626,3 +7626,22 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 | independent stimuli | same verdict | reported separately |
 
 **Expectation:** H-081 NOT_K 65%, unreadable on test 20%, K 15%. Same as for Gemma: one passing family does not raise my prior much, because the readability gate is the main risk.
+
+## 2026-12-16 04:17 — Result: multi-seed random-ViT floor for H-035 (exploratory, explore pairs; D-047): intermediate, H-035 stands
+**Run:** `runs/p2-relations-stitch-randdonor/score.txt` (Mac). Scorer as pre-registered. Layer f 0.5. Oracle cross-type 0.93 (Qwen) and 0.98 (SmolLM).
+
+| LM | trained (dinov2s, vit-sup mean) | random-init ViT, 6 seeds | median | max |
+|---|---|---|---|---|
+| Qwen-1.5B | 0.789 | 0.63 0.64 0.63 0.62 0.62 0.62 | 0.627 | 0.636 |
+| SmolLM-1.7B | 0.816 | 0.66 0.65 0.64 0.66 0.66 0.65 | 0.653 | 0.664 |
+
+- **Reading (pre-registered):** ratio above chance = (0.640 − 0.5)/(0.802 − 0.5) = **0.46 → intermediate**. My expectation (intermediate 55%) was met. It is close to the generic line (0.5).
+- **Secondary, P1 with the multi-seed floor:** met in 2/2. Trained beats the best random seed by +0.15 in both LMs.
+- **Sanity:** trained values reproduce the original explore run exactly (0.789, 0.816). Damage at α 3 is the same for all sources (−0.1 to −0.2 nat).
+- **Observation:** unlike the organisms (H-084), the random-ViT floor barely varies across seeds (range 0.02). The single seed in the original H-035 floor was representative.
+
+**What this means:**
+- A ridge map from an *untrained* ViT already moves the LM's relation choice to about 0.64, against 0.80 for trained encoders. So a bit under half of the above-chance effect is something any random ViT passes through. The likeliest candidate is low-level layout: where the objects sit in the image.
+- The trained-encoder margin (+0.16 over the random median, +0.15 over the best seed) is consistent across seeds and LMs. That margin is the donor-specific part.
+
+**Status:** H-035 stays confirmed on held-out. The caveat recorded at the time (floor 0.62, trained margin about +0.2) is now backed by 6 seeds. The headline should quote the margin over the random-ViT floor, not the raw 0.81.

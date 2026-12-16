@@ -56,6 +56,7 @@
 | H-038: rule component across families | 0.61 vs 0.99 | **generic**: downgraded to alive; "shared structure" reading withdrawn |
 | H-024: one-word rule label transplant | 0.83 vs 1.06 | **generic**: downgraded; what crosses is the word's identity |
 | H-034: object passed at shallow depth | 0.15 vs 0.38 | **intermediate**: stands; trained donors match the model's own state, random ones don't |
+| H-035: image-only vision → LM relation kind | 0.64 vs 0.80 (chance 0.5; 6 seeds) | **intermediate**: stands; trained margin +0.15 over the best random seed |
 | H-025: latent channel between models | 0.04 vs 0.44 | **donor-specific**: stands |
 | H-029: operator stitched between Qwen models | 0.00 vs 0.34 | **donor-specific**: stands |
 
@@ -63,7 +64,8 @@
   - Edits that push *one direction* at a few positions can be supplied by any network's word differences (generic).
   - Replacing the *whole* internal state, or subtracting a different-content donor sent through the same map, needs a donor that actually computed the thing (specific).
 - From now on, every map experiment includes random-network donors.
-- Queued on the Mac: H-031 (replacement transplant), and H-035 with 6 random-ViT seeds instead of one. On explore pairs the single seed already sits on the "generic" boundary (ratio 0.50).
+- **H-035 (vision → language), 6 random-ViT seeds:** random 0.64 vs trained 0.80 (chance 0.5), so the ratio is 0.46 → **intermediate**. The trained margin, +0.15 over the best random seed, holds in both LMs, and the floor hardly varies across seeds. H-035 stands; quote the margin over the floor.
+- Queued on the Mac: H-031 (replacement transplant).
 - Not at risk, by reasoning: H-020 and H-023 claim weak or no transfer, so a random donor can only fail to beat them; H-057 involves no cross-model map. H-020's label-position part is the H-024 mechanism, already audited.
 
 **5. Gemma-2-2B: H-081 confirmed in a second held-out family**, on both the lab and the independently written stimuli.
