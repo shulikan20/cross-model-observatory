@@ -13,6 +13,16 @@ jobs:
     deps: []
     done: runs/p2-rq1-screen-gemma/score.txt
     cmd: python3 scripts/check_readout.py gemma2b && python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_screen_gemma.yaml && python3 experiments/p2_rq1_score.py p2-rq1-screen-gemma
+  - id: p2-rq1-gemma-test
+    where: mac   # RQ1 second held-out family Gemma-2-2B, lab test split, one look (FINDINGS 2026-12-16 pre-registration)
+    deps: [p2-rq1-screen-gemma]
+    done: runs/p2-rq1-gemma-test/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_gemma_test.yaml && python3 experiments/p2_rq1_score.py p2-rq1-gemma-test
+  - id: p2-rq1-gemma-indep
+    where: mac   # same, independent stimuli test split
+    deps: [p2-rq1-indep-screen-gemma]
+    done: runs/p2-rq1-gemma-indep/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_gemma_indep.yaml && python3 experiments/p2_rq1_score.py p2-rq1-gemma-indep
   - id: p2-rq1-indep-screen-gemma
     where: mac   # same screen on the independent stimuli' TRAIN split
     deps: [p2-rq1-screen-gemma]

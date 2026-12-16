@@ -7310,3 +7310,31 @@ The scorer is unchanged since the RQ1 confirmation.
   - `rand:qwen1.5b` in structure, emotion and formation: RSA/CKA floors;
   - the random-init residual in the stability measure.
   - Seed-to-seed spread of these floors is unmeasured. It is a cheap exploratory check worth doing before any of them is cited as replicated, but not urgent: a sign flip cannot occur without a map.
+
+## 2026-12-16 00:43 — Observation (Gemma-2-2B screen, TRAIN only) and pre-registration: RQ1 in a second held-out family (Gemma-2-2B), one look
+**Readout check (D-046):**
+- Our fp32 readout with Gemma-2's softcap agrees with HF forward logits: top-1 matches on 3/3 prompts.
+- Max |Δlog p| over the reference top-20 is 0.08–0.13, under the 0.15 bound. This is the size of bf16 logit quantisation.
+
+**Screen** (`runs/p2-rq1-screen-gemma`, competence only, no effects measured):
+- **Passes the size rules:** maxmin 19/20, **mm2 20/20**.
+- **Fails:** firstsec 1/20, fs2 0/20, **nm_more 0/20**, an_big 0/20, ex_mm 12/20.
+- Passes nm_first 20/20, nm_ftie 20/20, ex_fs 20/20.
+- So H-081 (size) is readable in Gemma if test competence holds. H-078 (stated quantities) and position C are not.
+
+**Runs, test split, one look, Gemma-2-2B only:**
+- `configs/p2_rq1_gemma_test.yaml` (lab stimuli);
+- `configs/p2_rq1_gemma_indep.yaml` (independent stimuli, after its train-split screen).
+
+Both are identical to the Falcon test configs except for the model. Scorer unchanged.
+
+**Predictions:**
+
+| claim | prediction | outcome |
+|---|---|---|
+| **H-081 (size)** | NOT_K on the lab test split | met → **confirmed in a second held-out family** (same stimuli and environment; not an independent replication). K (S3/S1 ≥ 0.7) → counts against H-081 in this family; reported as a family-level failure. UNREADABLE (gates fail on test) → not tested |
+| H-078 | — | expected unreadable (nm_more 0/20 on train); reported only |
+| Position C | — | expected unreadable (firstsec 1/20); reported only |
+| independent stimuli | same verdict | reported separately |
+
+**Expectation:** H-081 NOT_K 65%, unreadable on test 20%, K 15%.
