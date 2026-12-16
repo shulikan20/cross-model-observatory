@@ -970,7 +970,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T19:53:09",
-   "updated": "2026-12-16T04:26:00"
+   "updated": "2026-12-16T04:33:57"
   },
   {
    "id": "H-082",
@@ -1573,6 +1573,11 @@
   [
    "H-081",
    "p2-rq1-indep",
+   "evidence"
+  ],
+  [
+   "H-081",
+   "p2-rq1-llama-indep",
    "evidence"
   ],
   [
@@ -2953,6 +2958,12 @@
    "confirmed_heldout",
    "Llama-3.2-3B lab test: UNREADABLE (reach gate: maxmin on mm2 E 0.28 < 0.30); not tested in Llama; status unchanged",
    "2026-12-16T04:26:00"
+  ],
+  [
+   "H-081",
+   "confirmed_heldout",
+   "Llama-3.2-3B indep test: NOT_K (S3/S1 0.09, reach 0.36); lab test unreadable -> not confirmed in Llama, consistent on one set",
+   "2026-12-16T04:33:57"
   ]
  ]
 }
