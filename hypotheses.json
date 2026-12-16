@@ -970,7 +970,7 @@
    "family": "",
    "findings_ref": "",
    "created": "2026-12-15T19:53:09",
-   "updated": "2026-12-16T00:54:11"
+   "updated": "2026-12-16T04:26:00"
   },
   {
    "id": "H-082",
@@ -1573,6 +1573,11 @@
   [
    "H-081",
    "p2-rq1-indep",
+   "evidence"
+  ],
+  [
+   "H-081",
+   "p2-rq1-llama-test",
    "evidence"
   ],
   [
@@ -2942,6 +2947,12 @@
    "confirmed_heldout",
    "D-047 audit: 6-seed random-ViT floor 0.64 vs trained 0.80 (explore); ratio 0.46 intermediate; trained margin +0.15 over best seed; stands, quote margin",
    "2026-12-16T04:17:49"
+  ],
+  [
+   "H-081",
+   "confirmed_heldout",
+   "Llama-3.2-3B lab test: UNREADABLE (reach gate: maxmin on mm2 E 0.28 < 0.30); not tested in Llama; status unchanged",
+   "2026-12-16T04:26:00"
   ]
  ]
 }
