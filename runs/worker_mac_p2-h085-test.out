@@ -30,3 +30,33 @@
 11:06:27 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
 11:08:30 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
 11:09:28 [transplant] qwen1.5b 40/154 operator/pk5 gap 1.81
+11:10:34 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:12:23 [transplant] qwen1.5b 50/154 operator/pk5 gap 1.68
+11:12:37 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:14:40 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:16:44 [mem] footprint 15.0 GB (settled 14.0, RAM 19 GB)
+11:18:47 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:20:50 [mem] footprint 15.0 GB (settled 14.0, RAM 19 GB)
+11:21:13 [transplant] qwen1.5b 80/154 operator/maxmin gap 10.03
+11:22:53 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:24:48 [transplant] qwen1.5b 90/154 operator/maxmin gap 9.65
+11:24:57 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:27:00 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:29:03 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:31:06 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:31:28 [transplant] qwen1.5b 110/154 operator/sqswap gap 2.22
+11:33:09 [mem] footprint 15.0 GB (settled 14.0, RAM 19 GB)
+11:34:34 [transplant] qwen1.5b 120/154 operator/tens gap 4.63
+11:35:12 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:37:15 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:38:28 [transplant] qwen1.5b 130/154 operator/tens gap 1.24
+11:39:19 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:41:10 [transplant] recipient qwen1.5b done in 3069s
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 4987.06it/s]
+11:41:22 [mem] footprint 15.0 GB (settled 14.0, RAM 19 GB)
+11:42:26 [transplant] smollm1.7b 0/154 operator/opswap gap 5.15
+11:43:25 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:45:28 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:46:15 [transplant] smollm1.7b 10/154 operator/opswap gap 4.64
+11:47:31 [mem] footprint 14.0 GB (settled 14.0, RAM 19 GB)
+11:49:34 [mem] footprint 15.0 GB (settled 14.0, RAM 19 GB)
