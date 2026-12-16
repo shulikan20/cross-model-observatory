@@ -8383,3 +8383,27 @@ None of XS-1a/b/c holds. Under protocol §5, the size code does **not** advance 
 - OLMo and SmolLM ratios ≤ 0.2.
 
 **Interpretation rule:** if the overlap is native to Qwen, the XS-1 "other" baseline was not a clean specificity control for Qwen pairs. That is a design diagnosis, not a reversal of the XS-1 verdict, which stands as pre-registered.
+
+## 2026-12-16 17:38 UTC: XS-1 diagnosis result (exploratory)
+**Observation** (`runs/p2-xs1-diag/diag.json`):
+- **Native geometry:** each model's maxmin and opswap codes are nearly orthogonal at the recipient layer (cos 0.02 Qwen, 0.06 SmolLM, 0.04 OLMo). The overlap is not geometric.
+- **Native function:** each recipient's own opswap code, norm-matched, on its own size items (E as a fraction of the own maxmin code's E):
+
+  | recipient | maxmin | mm2 |
+  |---|---|---|
+  | Qwen | 0.25 (ratio 0.26) | −0.05 |
+  | SmolLM | 0.02 | 0.08 |
+  | OLMo | −0.02 | −0.28 |
+
+  So inside Qwen, a near-orthogonal rule code still moves the size read-out partway on single-digit items. That accounts for most of the "other" ratio for the Qwen *recipient* on maxmin (XS-1: 0.34–0.35). It does not account for mm2.
+- **Qwen as donor:** SmolLM and OLMo show no native overlap. So the high other-code ratios for qwen → smollm (0.63 / 0.82) and qwen → olmo maxmin (0.20) come from the mapped Qwen codes, not from the recipient.
+- **Mapped-code alignment with the recipient's own code:**
+  - OLMo ↔ SmolLM: cos 0.40–0.43;
+  - pairs involving Qwen: 0.04–0.34;
+  - mapped opswap codes against the recipient's own maxmin code: 0.04–0.17.
+
+**Diagnosis:** the XS-1 non-specificity has two sources:
+1. A native, functional (not geometric) overlap in Qwen on single-digit items. There, the other-code baseline is a stricter control than intended.
+2. Map-induced non-specificity whenever Qwen is the donor.
+
+Neither changes the pre-registered XS-1 verdict. H-093 (OLMo ↔ SmolLM specific) remains a post hoc hypothesis needing fresh items.

@@ -52,9 +52,10 @@ def token_states(model, tok, texts, layer, emb, bs=32):
         ids = torch.zeros((len(ch), T), dtype=torch.long); mask = torch.zeros_like(ids)
         for k, e in enumerate(enc):
             ids[k, :len(e)] = torch.tensor(e); mask[k, :len(e)] = 1
-        hs = model(input_ids=ids, attention_mask=mask, output_hidden_states=True).hidden_states[0 if emb else layer]
+        dev = next(model.parameters()).device
+        hs = model(input_ids=ids.to(dev), attention_mask=mask.to(dev), output_hidden_states=True).hidden_states[0 if emb else layer]
         for k, e in enumerate(enc):
-            X.append(hs[k, 1:len(e)].float().numpy())
+            X.append(hs[k, 1:len(e)].float().cpu().numpy())
     return np.concatenate(X).astype(np.float64)
 
 
@@ -62,8 +63,8 @@ def token_states(model, tok, texts, layer, emb, bs=32):
 def yy_states(model, items, layer, emb):
     out = []
     for ids, p, Y, fi in items:
-        hs = model(input_ids=torch.tensor([ids]), output_hidden_states=True).hidden_states[0 if emb else layer]
-        out.append(hs[0, p].float().numpy())
+        hs = model(input_ids=torch.tensor([ids], device=next(model.parameters()).device), output_hidden_states=True).hidden_states[0 if emb else layer]
+        out.append(hs[0, p].float().cpu().numpy())
     return np.array(out, dtype=np.float64)
 
 
@@ -84,17 +85,17 @@ def steer_slope(model, items, yy_ids, layer, delta, n=150, seed=0):
     diffs = {k: [] for k in KS}
     for i in sel:
         ids, p, Y, _ = items[i]
-        x = torch.tensor([ids])
-        base = model(input_ids=x).logits[0, -1].float().softmax(-1)[yy_ids].numpy(); base /= base.sum()
+        x = torch.tensor([ids], device=next(model.parameters()).device)
+        base = model(input_ids=x).logits[0, -1].float().softmax(-1).cpu()[yy_ids].numpy(); base /= base.sum()
         s0 = s_score(base, Y)
         for k in KS:
             def fh(mod, inp, out, k=k):
                 h = out[0] if isinstance(out, tuple) else out
-                h[:, p] += (k * d).to(h.dtype)
+                h[:, p] += (k * d).to(h.device, h.dtype)
                 return out
             hdl = blk.register_forward_hook(fh)
             try:
-                pr = model(input_ids=x).logits[0, -1].float().softmax(-1)[yy_ids].numpy()
+                pr = model(input_ids=x).logits[0, -1].float().softmax(-1).cpu()[yy_ids].numpy()
             finally:
                 hdl.remove()
             pr /= pr.sum()
