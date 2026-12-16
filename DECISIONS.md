@@ -468,3 +468,17 @@ ORG-5 (organisms) and the H-038 audit (LLMs, val) showed that a linear map from 
 - **Low risk, audited last:** claims whose outcome is a specific fact out of many (H-001, H-006, H-007), and H-023, which is itself a negative result.
 - **Process rule from now on:** a random-init donor floor (≥ 3 seeds) is part of every new cross-model map experiment.
 - **Addendum (same day, after the H-025 audit):** subtracting an other-content donor through the same map, as H-025 does, also protects against the artefact. Claims built that way are lower priority in the audit.
+
+## D-048 (2026-12-16): the D-047 audit statistic is optimistic for random donors; re-audit H-024 and H-031 with cross-validated layer choice
+- **Observation (post-look, val):** the H-024 and H-031 audits took the best of 4 layer pairs on the same split they scored. Random donors' effects are spread more unevenly across layers, so a maximum favours them.
+  - H-024 diffw: best-of-4 ratio 0.78, against 0.37 from the median over all layer cells.
+  - H-031 restw: 0.56 against 0.24.
+- The original confirmations did not have this bias: they chose layers on val and read test once. The audit should match that.
+- **Decision:** re-audit both on the test twins, one look.
+  - Same donors (3 random-init seeds), recipients and maps.
+  - Layer pair chosen per (rule, donor, recipient) on the val randdonor run.
+  - Scorer `experiments/p2_randdonor_xval_score.py`. Pointed at val, it reproduces the D-047 numbers exactly.
+- **Unaffected audits:**
+  - H-038 used one fixed layer, so its generic verdict stands.
+  - H-029 (donor-specific) and H-034, H-035 (intermediate) could only move toward donor-specific if the selection bias were removed.
+- **Rule from now on:** random-donor floors use the same selection procedure as the claim they test (selection on one split, reading on another). Never a maximum on the scored split.

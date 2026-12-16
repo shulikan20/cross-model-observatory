@@ -365,11 +365,11 @@
   "evidence": "Confirmed on held-out prompts: the part of the arithmetic rule a model has already processed can be moved into a model from a different family (Qwen <-> SmolLM <-> OLMo) and still works - about 60% as well as between Qwen models. Models take it up just as readily from other families as from their own. It works when the foreign states REPLACE the recipient's; added on top of the recipient's own reading it barely moves it. (I loosened the success threshold after the first look, and said so; the held-out data were new.)",
   "statement": "Measured by replacement (carried information, not override), the digested operator state transplants across model families with arithmetic-covering maps.",
   "mode": "investigative",
-  "status": "confirmed_heldout",
+  "status": "alive",
   "prediction": "M: qwen-qwen restw rep>=0.15; H: cross-fam >=0.15 and >=0.5x qwen-qwen; repsh<=0.05",
   "kill": "M holds and cross-fam <=0.08",
   "family": "D",
-  "updated": "2026-12-13T14:51:05"
+  "updated": "2026-12-16T05:16:24"
  },
  {
   "id": "H-032",
@@ -969,7 +969,7 @@
   "prediction": "Pre-registered in FINDINGS 2026-12-15 RQ1 + RQ1 confirmation: NOT_K in >= 2/3 dev models and >= 1 held-out family (registry entry added after the result).",
   "kill": "size = K (S3/S1 >= 0.7) under the confirmation rule.",
   "family": "",
-  "updated": "2026-12-16T00:54:11"
+  "updated": "2026-12-16T04:33:57"
  },
  {
   "id": "H-082",

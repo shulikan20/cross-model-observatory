@@ -7699,3 +7699,21 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 **Diagnosis class:** insufficient specificity of the original floor (the shuffled-row map), compounded by max-over-layers selection on a small effect.
 
 **Status:** H-031 → alive. H-029 (same operator family, mid-depth stitch) stays donor-specific (0.00 vs 0.34). So "an operator state crosses Qwen models" survives, and "it also crosses families by replacement" does not. A future cross-family claim here needs a pre-registered single layer pair chosen on train, and a random-donor floor.
+
+## 2026-12-16 05:19 — Pre-registration: cross-validated random-donor audit of H-024 and H-031 (confirmatory, test twins, one look; D-048)
+- **Why:** the D-047 audit verdicts for H-024 (generic, 0.78) and H-031 (generic, 0.56) took the best of 4 layer pairs on the scored split. A post-look check on val (layer-cell medians: 0.37 and 0.24) suggests that maximum favours random donors. This is flagged as a post-look observation; it is why this test exists.
+- **Runs:**
+  - `configs/p2_rule_transplant_randdonor_test.yaml` (H-024: classify1 × 5, diffw);
+  - `configs/p2_rule_transplant_op_rep_randdonor_test.yaml` (H-031: operator × 3, replacement, arith maps, restw).
+  - Identical to the val audit configs except for split test (checked by diff).
+  - Donors: 5 trained models plus rand0:qwen1.5b, rand1:qwen1.5b, rand0:smollm1.7b. Recipients: qwen1.5b and smollm1.7b.
+- **Scorer:** `experiments/p2_randdonor_xval_score.py`, written now. Its sanity check passes: with test = val it reproduces the D-047 numbers exactly.
+  - Layer pair chosen on val per cell, test read once.
+  - Median by donor kind; reading as in D-047.
+- **Predictions:**
+  - **H-024:** intermediate 55%, generic 35%, donor-specific 10%.
+  - **H-031:** donor-specific 40%, intermediate 35%, generic 25%. Its trained effect is small (about 0.1), so "no trained effect" is also possible.
+- **Consequences, fixed now:**
+  - Generic → the D-047 downgrade stands.
+  - Intermediate or donor-specific → the D-047 generic verdict is attributed to selection bias. The claim returns to confirmed on held-out, with the random-donor floor quoted next to it.
+  - No trained effect (H-031) → H-031 stays alive and its test effect is called not reproduced.

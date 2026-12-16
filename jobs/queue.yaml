@@ -3,6 +3,16 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-rule-transplant-randdonor-test
+    where: mac   # D-048 cross-validated random-donor audit of H-024 (FINDINGS 2026-12-16 pre-registration); test twins, one look
+    deps: []
+    done: runs/p2-rule-transplant-randdonor-test/score.txt
+    cmd: python3 -u -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_randdonor_test.yaml && python3 experiments/p2_randdonor_xval_score.py h024 runs/p2-rule-transplant-randdonor runs/p2-rule-transplant-randdonor-test
+  - id: p2-rule-transplant-op-rep-randdonor-test
+    where: mac   # D-048 cross-validated random-donor audit of H-031; test twins, one look
+    deps: []
+    done: runs/p2-rule-transplant-op-rep-randdonor-test/score.txt
+    cmd: python3 -u -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_op_rep_randdonor_test.yaml && python3 experiments/p2_randdonor_xval_score.py h031 runs/p2-rule-transplant-op-rep-randdonor runs/p2-rule-transplant-op-rep-randdonor-test
   - id: p2-rq1-llama-test
     where: mac   # RQ1 third held-out family Llama-3.2-3B, lab test split, one look (FINDINGS 2026-12-16 pre-registration)
     deps: [p2-rq1-screen-llama]
