@@ -64,10 +64,11 @@ def run(model, items, yy_ids, layers, hook=None, bs=50):
         ids = torch.zeros((len(ch), T), dtype=torch.long); mask = torch.zeros_like(ids)
         for k, (x, *_r) in enumerate(ch):
             ids[k, :len(x)] = torch.tensor(x); mask[k, :len(x)] = 1
-        o = model(input_ids=ids, attention_mask=mask, output_hidden_states=True)
+        dev = next(model.parameters()).device
+        o = model(input_ids=ids.to(dev), attention_mask=mask.to(dev), output_hidden_states=True)
         for k, (x, p, *_r) in enumerate(ch):
-            H.append(np.stack([o.hidden_states[l][k, p].float().numpy() for l in layers]))
-            pr = o.logits[k, len(x) - 1].float().softmax(-1)[yy_ids].numpy()
+            H.append(np.stack([o.hidden_states[l][k, p].float().cpu().numpy() for l in layers]))
+            pr = o.logits[k, len(x) - 1].float().softmax(-1).cpu()[yy_ids].numpy()
             P.append(pr / pr.sum())
     return np.stack(H).astype(np.float64), np.stack(P)
 
@@ -139,12 +140,12 @@ def interchange(model, items_ev, yy_ids, layer_idx, layers, u, n_pairs, rng, kin
 
         def fh(mod, inp, out):
             h = out[0] if isinstance(out, tuple) else out
-            h[:, pos] += delta.to(h.dtype)
+            h[:, pos] += delta.to(h.device, h.dtype)
             return out
 
         def pre(mod, args):
             (x,) = args[:1]
-            x = x.clone(); x[:, pos] += delta.to(x.dtype)
+            x = x.clone(); x[:, pos] += delta.to(x.device, x.dtype)
             return (x,) + tuple(args[1:])
 
         if l == 0:
