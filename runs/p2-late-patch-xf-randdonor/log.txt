@@ -1,1 +1,8 @@
 00:48:01 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
+00:50:01 [mem] footprint 3.5 GB (settled None, RAM 16 GB)
+00:50:15 [xf] qwen1.5b: val twins 36, train twins 240, 134s
+00:52:02 [mem] footprint 3.7 GB (settled None, RAM 16 GB)
+00:52:47 [xf] smollm1.7b: val twins 36, train twins 240, 151s
+00:53:08 [xf] olmo1b: val twins 36, train twins 240, 22s
+00:53:49 [xf] rand0:qwen1.5b: val twins 36, train twins 240, 41s
+00:54:02 [mem] footprint 4.8 GB (settled None, RAM 16 GB)
