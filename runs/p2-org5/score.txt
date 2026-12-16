@@ -1,0 +1,20 @@
+org2   size|full  a*=1 same 0.34 disj 0.44 floor mean 0.15 p90 0.24  cos+ s/d/f 0.55/0.74/0.58  specific=False null=False data_indep=True
+org2   size|proj  UNREADABLE (own code < 0.5 above sham at every alpha)
+org2   pos|full   a*=1 same 0.84 disj 0.84 floor mean 0.45 p90 0.87  cos+ s/d/f 0.97/1.00/0.62  specific=False null=False data_indep=True
+org2   pos|proj   UNREADABLE (own code < 0.5 above sham at every alpha)
+w1     size|full  a*=1 same 0.42 disj 0.48 floor mean 0.22 p90 0.33  cos+ s/d/f 0.57/0.72/0.53  specific=False null=False data_indep=True
+w1     size|proj  UNREADABLE (own code < 0.5 above sham at every alpha)
+w1     pos|full   a*=0.5 same 0.94 disj 0.91 floor mean 0.45 p90 1.14  cos+ s/d/f 0.97/0.98/0.54  specific=False null=False data_indep=True
+w1     pos|proj   UNREADABLE (own code < 0.5 above sham at every alpha)
+w2     size|full  a*=1 same 0.26 disj 0.24 floor mean 0.20 p90 0.34  cos+ s/d/f 0.60/0.48/0.57  specific=False null=True data_indep=True
+w2     size|proj  UNREADABLE (own code < 0.5 above sham at every alpha)
+w2     pos|full   a*=1 same 0.83 disj 0.76 floor mean 0.44 p90 0.81  cos+ s/d/f 0.97/0.88/0.61  specific=False null=False data_indep=True
+w2     pos|proj   UNREADABLE (own code < 0.5 above sham at every alpha)
+w3     size|full  a*=1 same 0.40 disj 0.51 floor mean 0.28 p90 0.44  cos+ s/d/f 0.65/0.70/0.55  specific=False null=False data_indep=True
+w3     size|proj  UNREADABLE (own code < 0.5 above sham at every alpha)
+w3     pos|full   a*=1 same 0.81 disj 0.82 floor mean 0.48 p90 0.93  cos+ s/d/f 0.97/0.94/0.56  specific=False null=False data_indep=True
+w3     pos|proj   UNREADABLE (own code < 0.5 above sham at every alpha)
+TALLY pos|proj   readable 0/4  specific 0  null 0  data_indep 0
+TALLY size|full  readable 4/4  specific 0  null 1  data_indep 4
+TALLY pos|full   readable 4/4  specific 0  null 0  data_indep 4
+TALLY size|proj  readable 0/4  specific 0  null 0  data_indep 0
