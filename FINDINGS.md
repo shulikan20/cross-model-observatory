@@ -8553,3 +8553,18 @@ The error accumulates with depth, which fits both audits: depth ≤ 0.5 measurem
 - the descriptor spread (read-out dependence across 410m seeds with similar behaviour) persists.
 
 **Kill:** within-size ρ ≥ 0.5 in either size in fp32. That would reverse "coupling not supported".
+
+## 2026-12-16 19:13 UTC: XS-2 val done; layers selected; power caveat recorded before the test
+**Selection** (val, max mean E on firstsec): most donors select frac 0.875, the deepest candidate; smollm ← olmo selects 0.75. Recorded in `runs/p2-xs2-val/selection.json` and `configs/p2_xs2_test.yaml`.
+
+**Power caveat** (from val, before any test look). Usable items (clean − flipped gap ≥ 1):
+
+| recipient | firstsec | fs2 | own-code E (firstsec / fs2) |
+|---|---|---|---|
+| Qwen | 19/19 | 18/18 | 0.97 / 1.18 |
+| SmolLM | 9/19 | 15/18 | 0.60 / 0.10 |
+| OLMo | 6/19 | 3/18 | 0.58 / 0.95 |
+
+The position behaviour is weak in SmolLM and OLMo on these items, and the test split has the same size. So SmolLM-fs2 and both OLMo targets will probably be *undetermined* (E_own too weak, or too few items).
+
+The XS-2 test runs exactly as pre-registered, and the XS-2a/b/c verdict counts all 6 pairs as written. The Qwen-recipient cells are reported separately and descriptively.

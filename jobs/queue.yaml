@@ -8,6 +8,11 @@ jobs:
     deps: [p2-r4-fp32]
     done: runs/p2-xs2-val/B_olmo1b.json
     cmd: python3 -u -m experiments.p2_xs1 --config configs/p2_xs2_val.yaml
+  - id: p2-xs2-test
+    where: mac   # XS-2 test, one look (FINDINGS 2026-12-16 pre-registration); layers selected on val
+    deps: [p2-xs2-val]
+    done: runs/p2-xs2-test/B_olmo1b.json
+    cmd: python3 -u -m experiments.p2_xs1 --config configs/p2_xs2_test.yaml
   - id: r1x-oozeer
     where: mac   # R1-X-2 (D-056; FINDINGS 2026-12-16 pre-registration): Oozeer et al. reproduction + floors; downloads ~4 GB of models
     deps: [p2-r4-fp32]
