@@ -7374,3 +7374,16 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 - H-084 (one-net floors are invalid here) strengthened.
 
 **Consequence beyond organisms (Hypothesis, to check):** LLM map-based transfer claims (latent-channel integration H-023, cross-model patching with alignment maps) may share this problem if the recipient's decision is read off a few dominant directions. Their controls used random *directions* or shuffles, not random-*donor* maps. A multi-seed random-donor floor is the missing control. This becomes the next audit, ahead of new organism work.
+
+## 2026-12-16 00:47 — Prediction: random-init donors for the H-037/H-038 cross-family rule transfer (exploratory, val; H-084 audit)
+- **Why:** ORG-5 showed that, in organisms, a linear map from a *random* network transfers about half of what a trained donor's map does. H-037/H-038 used random *directions* (0.04) as their only floor, never random-init *donors*. "Other" (another rule's difference) already switched B at 0.74–0.95, and H-039 (rule-specific transfer) was refuted.
+- **Design:** `configs/p2_late_patch_xf_randdonor.yaml`.
+  - Identical to the H-037 cross-family val run (f 0.75, query positions, difference map fit on other rules' twin differences).
+  - Donors: the 3 trained models plus 6 random-init donors: Qwen-1.5B ×3 seeds, SmolLM ×2, OLMo ×1. Recipients: the 3 trained models.
+  - Scorer `experiments/p2_late_patch_randdonor_score.py`.
+- **Readings (median diff_out|2 over used cells):**
+  - random ≥ 0.5 × trained → the transfer is largely generic: the recipient's ±k sign direction is reachable from any network's token difference through a difference-fitted map. H-038 would be reworded as "a generic sign component transfers", and its "family-independent structure" reading withdrawn.
+  - random ≤ 0.2 × trained → donor-specific; H-038 stands.
+  - otherwise intermediate.
+- **My expectation:** generic 55%, intermediate 30%, donor-specific 15%.
+- **Mode:** exploratory, on val. The H-038 test split is not touched. If the reading is generic, H-038's status is changed with the reason; no re-test is needed to *weaken* a claim.

@@ -46,7 +46,7 @@ def main():
         log(f"[xf] {m}: val twins {len(vi)}, train twins {len(ti)}, {time.time() - t0:.0f}s")
         del model
     rng = np.random.default_rng(cfg["seed"])
-    for B in ms:
+    for B in cfg.get("recipients", ms):  # 2026-12-16: random-init donors are never recipients
         path = os.path.join(run, f"B_{B}.json")
         if os.path.exists(path):
             continue
