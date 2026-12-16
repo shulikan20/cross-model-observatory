@@ -1,0 +1,16 @@
+04:06:02 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+04:06:16 [relations] rendered 8160 scenes
+04:06:16 [relations] re-render matches cached pixels
+04:08:08 [mem] footprint 4.7 GB (settled None, RAM 19 GB)
+04:10:13 [mem] footprint 6.9 GB (settled None, RAM 19 GB)
+04:10:52 [relations] vit-rand1: 8160 scenes
+04:12:19 [mem] footprint 4.3 GB (settled None, RAM 19 GB)
+04:14:24 [mem] footprint 6.5 GB (settled None, RAM 19 GB)
+04:15:27 [relations] vit-rand2: 8160 scenes
+04:16:30 [mem] footprint 3.9 GB (settled 3.9, RAM 19 GB)
+04:18:35 [mem] footprint 6.1 GB (settled 3.9, RAM 19 GB)
+04:20:03 [relations] vit-rand3: 8160 scenes
+04:20:41 [mem] footprint 3.5 GB (settled 3.9, RAM 19 GB)
+04:22:46 [mem] footprint 5.6 GB (settled 3.9, RAM 19 GB)
+04:24:39 [relations] vit-rand4: 8160 scenes
+04:24:52 [mem] footprint 3.0 GB (settled 3.9, RAM 19 GB)

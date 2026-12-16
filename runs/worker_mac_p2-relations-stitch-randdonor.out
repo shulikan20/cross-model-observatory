@@ -1,0 +1,19 @@
+
+=== 2026-12-16T03:05:59+00:00 mac start: python3 -u -m experiments.p2_relations extract-vision --v2 --rand-seeds 1,2,3,4,5 && python3 -u -m experiments.p2_relations_stitch --split explore --models qwen1.5b,smollm1.7b --rand-seeds 1,2,3,4,5 --sources "dinov2s|mean,vit-sup|mean,vit-rand|mean,vit-rand1|mean,vit-rand2|mean,vit-rand3|mean,vit-rand4|mean,vit-rand5|mean" --fracs 0.5 --run p2-relations-stitch-randdonor && python3 experiments/p2_relations_randdonor_score.py runs/p2-relations-stitch-randdonor
+04:06:02 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+04:06:16 [relations] rendered 8160 scenes
+04:06:16 [relations] re-render matches cached pixels
+[transformers] `ViTImageProcessor` requires torchvision (not installed); falling back to `ViTImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `ViTImageProcessorPil` directly to silence this warning.
+04:08:08 [mem] footprint 4.7 GB (settled None, RAM 19 GB)
+04:10:13 [mem] footprint 6.9 GB (settled None, RAM 19 GB)
+04:10:52 [relations] vit-rand1: 8160 scenes
+04:12:19 [mem] footprint 4.3 GB (settled None, RAM 19 GB)
+04:14:24 [mem] footprint 6.5 GB (settled None, RAM 19 GB)
+04:15:27 [relations] vit-rand2: 8160 scenes
+04:16:30 [mem] footprint 3.9 GB (settled 3.9, RAM 19 GB)
+04:18:35 [mem] footprint 6.1 GB (settled 3.9, RAM 19 GB)
+04:20:03 [relations] vit-rand3: 8160 scenes
+04:20:41 [mem] footprint 3.5 GB (settled 3.9, RAM 19 GB)
+04:22:46 [mem] footprint 5.6 GB (settled 3.9, RAM 19 GB)
+04:24:39 [relations] vit-rand4: 8160 scenes
+04:24:52 [mem] footprint 3.0 GB (settled 3.9, RAM 19 GB)
