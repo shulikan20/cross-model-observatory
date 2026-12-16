@@ -346,7 +346,7 @@
    "family": "D",
    "findings_ref": "2026-12-13 stitching arith",
    "created": "2026-12-13T09:14:46",
-   "updated": "2026-12-13T10:42:32"
+   "updated": "2026-12-16T02:21:37"
   },
   {
    "id": "H-030",
@@ -1138,6 +1138,11 @@
   [
    "H-029",
    "p2-stitch-arith",
+   "evidence"
+  ],
+  [
+   "H-029",
+   "p2-stitch-arith-randdonor",
    "evidence"
   ],
   [
@@ -2909,6 +2914,12 @@
    "alive",
    "D-047 audit (val): random-init donors reach median a1-ctrl 0.83 vs trained 1.06 (ratio 0.78) -> generic. Transfer is lexical label identity; cross-model shared-structure reading withdrawn.",
    "2026-12-16T02:13:47"
+  ],
+  [
+   "H-029",
+   "confirmed_heldout",
+   "D-047 audit (val): random-init Qwen donors map_full 0.00 vs trained 0.34 (ratio 0.01) -> donor-specific; claim stands.",
+   "2026-12-16T02:21:37"
   ]
  ]
 }
