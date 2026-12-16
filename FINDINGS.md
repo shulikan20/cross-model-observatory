@@ -8630,3 +8630,46 @@ That makes the outcome a weak test of "steering-vector transfer". An outcome tha
 
 **Across XS-1 and XS-2 (Observation):** the non-specificity is not tied to one model in one role. In XS-1 it followed Qwen as donor and as recipient. In XS-2 it follows Qwen as recipient only: Qwen → OLMo is specific here. The common factor is that Qwen's late rule read-out responds to off-target directions at this layer (frac 0.75).
 - **Hypothesis (exploratory):** H-096: the recipient's read-out sensitivity to off-target directions predicts cross-model "apparent" classifications. It is testable from existing runs by correlating each recipient's shuffled-map E with its other-code E across rules.
+
+## 2026-12-16 22:00 UTC: R1-X-1 stage 2 result (exploratory, D-055): Chen probe transfer needs trained weights, but token identity carries almost all of it
+**Primary metric, accuracy, as pre-registered** (`runs/r1x-chen/score.json`). E = (acc − 0.5)/(acc_Bgt − 0.5), task mean, all-token pooling:
+
+| donor | E | ratio to trained |
+|---|---|---|
+| trained 160m L4 | 0.848 | — |
+| random-init 160m L4 (3 seeds) | 0.11, 0.12, 0.13 | 0.14 pooled |
+| trained embedding-only | 0.344 | 0.41 |
+| within-batch shuffled stitch | 0.498 | 0.59 |
+
+Excluding position 0 gives the same picture (0.14 / 0.32 / 0.57).
+
+**Predictions:**
+- P2 (random-init ratio ≥ 0.5): **killed** (0.14 ≤ 0.2).
+- P3 (embedding ratio ≥ 0.8): **killed** (0.41 < 0.5).
+- P4 (shuffle ratio ≤ 0.3): **killed** (0.59 > 0.5).
+
+The class over the grid is **mixed**: the shuffle ratio of 0.59 is "apparent" at generic cuts 0.4/0.5 and "intermediate" at 0.6.
+
+**Diagnosis of the shuffle control:** it permuted tokens *within each batch of 8 documents*, which keeps batch-level (topical) co-variation, and the probe tasks are topical. That is a flaw in my control, not in the paper. A global permutation has an exact closed form (cross moment = μ_a μ_bᵀ), computed from the stage-1 moments (`experiments/r1x_chen_extra.py`, post hoc). The corrected global-shuffle stitch gives accuracy 0.494 (chance) and AUC 0.385, so E ≤ 0.
+
+**Secondary, threshold-free (AUC; post hoc, D-055).** Task-mean AUC, with E_auc = (AUC − 0.5)/(AUC_Bgt − 0.5):
+
+| donor | AUC | E_auc | ratio to trained |
+|---|---|---|---|
+| Bgt | 0.975 | — | — |
+| A | 0.969 | — | — |
+| trained | 0.964 | 0.977 | — |
+| **embedding-only** | 0.957 | 0.962 | **0.98** |
+| random-init | ≈ 0.66 | 0.34–0.35 | 0.35 |
+| within-batch shuffle | 0.900 | — | 0.86 |
+| global shuffle | 0.385 | −0.24 | — |
+
+**Reading:**
+1. The transfer needs *trained* weights: random-init donors reach 0.14× (accuracy) and 0.35× (AUC).
+2. But a stitch from the trained model's **embedding layer alone** ranks examples about as well as one from layer 4 (0.98×). Its accuracy deficit is again a calibration offset.
+
+For these mean-pooled topic, language, profession and sentiment tasks, what transfers is essentially **learned token identity**, not layer-4 contextual computation. This replicates the "learned but lexical" pattern of H-091 in an external setting, here on a post hoc metric.
+
+**Caveat:** the AUC analysis and the global-shuffle control were both chosen after looking, so this reading is exploratory. A confirmatory version would pre-register AUC and the global shuffle on a fresh model pair, e.g. GPT-2 small → medium (Chen's second ungated setting).
+
+**XS descriptive note (H-096, same data that generated it, so not a test):** across 22 eligible XS-1/XS-2 cells, the shuffled-map E and the other-code E correlate (Spearman ρ = 0.51, p = 0.016). Random-init E does not correlate with the shuffled-map E (ρ = −0.13).

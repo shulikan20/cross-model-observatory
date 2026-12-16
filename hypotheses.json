@@ -1151,6 +1151,18 @@
    "findings_ref": "",
    "created": "2026-12-16T21:13:54",
    "updated": "2026-12-16T21:13:54"
+  },
+  {
+   "id": "H-097",
+   "statement": "R1-X-1: Chen et al. probe transfer (pythia-70m-dd L3 <-> 160m-dd L4) exceeds random-init and token-identity (embedding-only) floors",
+   "mode": "exploratory",
+   "prediction": "(pre-registered P2-P4 predicted the opposite: apparent)",
+   "kill_criterion": "emb ratio >= 0.8 on the pre-registered metric of a confirmatory re-run",
+   "status": "alive",
+   "family": "R1-X",
+   "findings_ref": "",
+   "created": "2026-12-16T22:00:19",
+   "updated": "2026-12-16T22:00:19"
   }
  ],
  "hypothesis_runs": [
@@ -1897,6 +1909,11 @@
   [
    "H-095",
    "runs/p2-xs2-test",
+   "evidence"
+  ],
+  [
+   "H-097",
+   "runs/r1x-chen",
    "evidence"
   ]
  ],
@@ -3400,6 +3417,18 @@
    "proposed",
    "created",
    "2026-12-16T21:13:54"
+  ],
+  [
+   "H-097",
+   "alive",
+   "created",
+   "2026-12-16T22:00:19"
+  ],
+  [
+   "H-097",
+   "alive",
+   "Stage 1 failed by accuracy (offset only). Stage 2 (exploratory): rand-init 0.14x acc / 0.35x AUC; embedding-only 0.41x acc but 0.98x AUC; corrected global shuffle <= 0. Learned but lexical on AUC. Confirmatory re-run with AUC + global shuffle on GPT-2 small->medium proposed.",
+   "2026-12-16T22:00:19"
   ]
  ]
 }
