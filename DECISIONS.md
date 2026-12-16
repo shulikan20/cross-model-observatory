@@ -638,3 +638,17 @@ In answer to your request for an independent reassessment; full reasoning in `do
 - **Rule:** any transfer claim measured on sequence-pooled states (probe transfer, pooled similarity, retrieval) must report R_stats (`lab.floors.ppmi_vectors`, same tokenizer, same stitch) next to R_token-t and R_arch. "Trained-specific" is judged against the *strongest* rung, which in that setting is R_token-t.
 - **Scope:** position-specific interventions on twin items (XS family, rule codes) are not pooled. There the twins share all tokens except the rule word, so R_stats is not a meaningful donor, and the existing floors stay (other-code, shuffled map, random direction, random-init).
 - **Not changed:** the protocol's class definitions and cut grids. This adds a baseline; it does not move a threshold.
+
+## D-058 (2026-12-16): reassessment after R1 interim results
+- **Context:** the owner asked for an independent reassessment. Full text: `docs/reassessment_r1_2026-12-16.md`.
+- **Readings corrected:**
+  - "donor-specific against random-init" is not "learned and shared" (H-090, H-091, Chen);
+  - a failed transfer is "undetermined by instrument", not "private";
+  - H-037/H-038 are no longer the primary positive case.
+- **Experiment order adopted:**
+  - E1: lexical audit of H-025 and H-029 (input and output token identity, other-content code);
+  - E2: PPMI baseline for H-019 and H-027;
+  - E3: cross-seed functional equivalence (H-089 follow-up);
+  - E4: a proper test of H-096 (recipient susceptibility);
+  - E5: conditional.
+- **Programme document:** rev. 3 is proposed in §8 of the reassessment. It is not applied until the owner has compared the reassessment with the other input.
