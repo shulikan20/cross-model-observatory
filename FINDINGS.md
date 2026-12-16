@@ -8104,3 +8104,29 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - If P1 fails, the val effect did not generalise across frames.
 
 The val numbers above were seen. These thresholds are set from them; that is stated openly, and the test frames are unseen.
+
+## 2026-12-16 13:31 UTC: Pre-registration (investigative): R4 pilot, is the step-512 format onset task-specific? (D-050)
+**Why:** Kim, Raj & Vosoughi (NeurIPS 2026) show that "internal before behaviour" leads on Pythia often survive task reassignment. H-086's t_format = 512 is identical in all 8 runs.
+
+**Observation from existing data, before any new run:**
+- Across the 8 E3/E3b runs, behaviour onset varies (2000–4000) while format onset is constant (512).
+- So format onset carries no information about *when* behaviour appears beyond what a fixed step-512 alarm gives.
+- The "format before behaviour" ordering is therefore, so far, a fixed-order claim, not a predictive one.
+
+**Design:** `experiments/p2_r4_reassign.py`, Pythia-160M (original run).
+- Grid: steps 0, 64, 128, 256, 512, 1000, 2000, 3000, 4000, 8000, 143000. This is denser early than E3's.
+- Measure: E3's M2 (held-out-value, held-out-frame ridge R²), for the year variable (E3 train frames and E3 *val* frames) and three unrelated ordered single-token variables: months (12), number words one–twenty (20), letters A–Z (26). Each has 4 train frames and 2 eval frames.
+- Onset rule: E3's (max over layers ≤ 0.5 depth reaches half its final value).
+
+**Smoke check (final checkpoint only, run before writing this):** early-layer max M2 is year 0.96, month 0.66, number 0.88, letter 0.49. All are usable for the onset rule.
+
+**Prediction (generic-event hypothesis):** all four onsets fall within one grid point of each other.
+
+**Verdicts:**
+- **Generic:** at least 2 of the 3 control variables have onset within one grid point of the year onset. Then H-086's timing is not task-specific; relabel H-086 as "early generic ordinal format", and T does not become a primary line.
+- **Task-specific:** at least 2 of 3 controls differ from the year onset by ≥ 2 grid points.
+- **Otherwise:** unclear; extend to 2 PolyPythia seeds before deciding.
+
+**Caveats, stated now:**
+- This is one run (pilot).
+- Year onset here is measured on val frames, not E3's test frames.
