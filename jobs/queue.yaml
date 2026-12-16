@@ -5,7 +5,7 @@
 jobs:
   - id: p2-r4-fp32
     where: mac   # D-054 audit: R4 (H-086 timing) re-run in fp32; no checkpoint cleanup (that would delete outside the repo)
-    done: runs/p2-r4-fp32/score.json
+    done: runs/p2-r4-fp32/pythia160m.json
     cmd: LAB_DTYPE=float32 python3 -u -m experiments.p2_r4_reassign --model pythia160m --out runs/p2-r4-fp32
   - id: p2-xs1-diag
     where: mac   # XS-1 diagnosis (exploratory, FINDINGS 2026-12-16): own-opswap code on own size items; code geometry
