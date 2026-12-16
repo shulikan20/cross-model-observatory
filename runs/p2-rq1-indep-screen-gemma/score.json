@@ -1,0 +1,106 @@
+{
+ "gemma2b": {
+  "model": "gemma2b",
+  "elig": {
+   "maxmin": {
+    "eligible": true,
+    "used": "21/22",
+    "order_used": {
+     "True": "10/11",
+     "False": "11/11"
+    }
+   },
+   "firstsec": {
+    "eligible": false,
+    "used": "1/22",
+    "order_used": {
+     "True": "1/22",
+     "False": "0/0"
+    }
+   },
+   "nm_more": {
+    "eligible": false,
+    "used": "0/22",
+    "order_used": {
+     "True": "0/14",
+     "False": "0/8"
+    }
+   },
+   "nm_ftie": {
+    "eligible": true,
+    "used": "22/22",
+    "order_used": {
+     "True": "22/22",
+     "False": "0/0"
+    }
+   },
+   "an_big": {
+    "eligible": false,
+    "used": "0/22",
+    "order_used": {
+     "True": "0/13",
+     "False": "0/9"
+    }
+   },
+   "mm2": {
+    "eligible": true,
+    "used": "22/22",
+    "order_used": {
+     "True": "11/11",
+     "False": "11/11"
+    }
+   },
+   "fs2": {
+    "eligible": false,
+    "used": "0/22",
+    "order_used": {
+     "True": "0/22",
+     "False": "0/0"
+    }
+   },
+   "ex_mm": {
+    "eligible": false,
+    "used": "12/22",
+    "order_used": {
+     "True": "8/12",
+     "False": "4/10"
+    }
+   },
+   "ex_fs": {
+    "eligible": true,
+    "used": "22/22",
+    "order_used": {
+     "True": "22/22",
+     "False": "0/0"
+    }
+   }
+  },
+  "src_elig": {
+   "ex_mm": false,
+   "ex_fs": true
+  },
+  "cells": {},
+  "neutral": {},
+  "verdict": {
+   "size": {
+    "verdict": "UNREADABLE (no reach target)",
+    "reach_targets": [],
+    "s2_eligible": false,
+    "r_s2": {},
+    "r_s3": {},
+    "x1_s1_s3": {}
+   },
+   "pos": {
+    "verdict": "UNREADABLE (no reach target)",
+    "reach_targets": [],
+    "s2_eligible": true,
+    "r_s2": {},
+    "r_s3": {},
+    "x1_s1_s3": {}
+   },
+   "H-078": {
+    "verdict": "unreadable (nm_more ineligible or mm2 missing)"
+   }
+  }
+ }
+}
