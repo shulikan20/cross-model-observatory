@@ -345,3 +345,7 @@
   text: 'ORG-5: organism code transfer is not specific against 20 random-init donors (H-082/H-083 alive). Same check in
     LLMs (D-047 audit): H-038 and H-024 are reached by random-init donors (generic, downgraded); H-025 is donor-specific
     (stands). H-081 confirmed in a second held-out family (Gemma-2-2B, both stimulus sets). Audits of H-029 and H-034 running.'
+- at: '2026-12-16T04:48:00Z'
+  text: 'D-047 audit nearly complete: H-029 donor-specific, H-034 and H-035 intermediate (stand; H-035 with 6 random-ViT
+    seeds, margin +0.15), H-038/H-024 generic. Llama-3.2-3B access works: lab test unreadable (reach 0.28 < 0.30),
+    independent stimuli NOT_K, so H-081 stays confirmed in 2 families with Llama consistent on one set. H-031 audit running.'
