@@ -7,7 +7,7 @@ jobs:
     where: mac   # XS-1 test, one look (FINDINGS 2026-12-16 pre-registration); layers selected on val
     deps: [p2-xs1-val]
     done: runs/p2-xs1-test/B_olmo1b.json
-    cmd: sed -i '' 's/^name: p2-xs1-test/name: p2-xs1-test/' configs/p2_xs1_test.yaml && python3 -u -m experiments.p2_xs1 --config configs/p2_xs1_test.yaml
+    cmd: python3 -u -m experiments.p2_xs1 --config configs/p2_xs1_test.yaml
   - id: p2-xs1-val
     where: mac   # XS-1 val (FINDINGS 2026-12-16 pre-registration; docs/r1_protocol.md): cross-family size code, donor layer selection
     done: runs/p2-xs1-val/B_smollm1.7b.json
