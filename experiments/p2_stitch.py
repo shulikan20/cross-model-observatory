@@ -160,7 +160,7 @@ def main():
         log(f"[stitch] states {m} {time.time() - t0:.0f}s")
     rng = np.random.default_rng(cfg["seed"])
     fam_of = lambda f: None if f is None else f.split("/")[0]
-    for B in ms:
+    for B in cfg.get("recipients", ms):  # 2026-12-16 (D-047): random-init donors are never recipients
         path = os.path.join(run, f"B_{B}.json")
         if os.path.exists(path):
             continue

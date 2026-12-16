@@ -298,7 +298,7 @@
    "family": "E",
    "findings_ref": "FINDINGS 2026-12-13 04:45",
    "created": "2026-12-13T04:45:08",
-   "updated": "2026-12-13T05:03:40"
+   "updated": "2026-12-16T01:43:14"
   },
   {
    "id": "H-026",
@@ -1088,6 +1088,11 @@
   [
    "H-024",
    "p2-rule-transplant-test",
+   "evidence"
+  ],
+  [
+   "H-025",
+   "p2-integration-latent-randdonor",
    "evidence"
   ],
   [
@@ -2887,6 +2892,12 @@
    "supported",
    "Extends to LLMs: H-038 cross-family transfer reached at 0.62x by random-init donors (val).",
    "2026-12-16T01:22:17"
+  ],
+  [
+   "H-025",
+   "confirmed_heldout",
+   "D-047 audit (val, one random-init seed): random donor (a1-shuffled)/d 0.04 vs trained 0.44 on the task map -> donor-specific; claim stands.",
+   "2026-12-16T01:43:14"
   ]
  ]
 }

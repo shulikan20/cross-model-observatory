@@ -467,3 +467,4 @@ ORG-5 (organisms) and the H-038 audit (LLMs, val) showed that a linear map from 
 - **Order, by risk** (binary or label outcomes through fitted maps first): H-038 (done: generic), H-024/H-020, H-025, H-029/H-031, H-034, H-057 (cross-family part).
 - **Low risk, audited last:** claims whose outcome is a specific fact out of many (H-001, H-006, H-007), and H-023, which is itself a negative result.
 - **Process rule from now on:** a random-init donor floor (≥ 3 seeds) is part of every new cross-model map experiment.
+- **Addendum (same day, after the H-025 audit):** subtracting an other-content donor through the same map, as H-025 does, also protects against the artefact. Claims built that way are lower priority in the audit.

@@ -1,0 +1,24 @@
+name: p2-complement-latent-randdonor
+date: '2026-12-16'
+mode: exploratory
+seed: 0
+n_worlds: 40
+splits:
+- val
+fracs:
+- 0.08
+- 0.5
+ridge: 0.1
+models:
+- qwen1.5b
+- smollm1.7b
+- olmo1b
+- qwen3b
+- rand0:qwen1.5b
+- rand1:qwen1.5b
+- rand0:smollm1.7b
+recipients:
+- qwen1.5b
+- smollm1.7b
+_note: 'D-047 audit of H-034: random-init donors through the same corpus map, val,
+  f 0.08 (claim depth) and 0.5'
