@@ -1,0 +1,1 @@
+2026-12-16T00:48:01 6067004777823d2442e5845d99de8886cf878cc2 argv=/home/user/cross-model-observatory/experiments/p2_late_patch_xf.py --config configs/p2_late_patch_xf_randdonor.yaml
