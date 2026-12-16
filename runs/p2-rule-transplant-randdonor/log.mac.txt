@@ -1,0 +1,24 @@
+02:27:58 [transplant] 90 pairs; recipients ['qwen1.5b', 'smollm1.7b']; donors ['qwen0.5b', 'qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b', 'rand0:qwen1.5b', 'rand1:qwen1.5b', 'rand0:smollm1.7b']
+02:27:59 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+02:28:24 [transplant] donor pass olmo1b done
+02:28:34 [transplant] donor pass qwen0.5b done
+02:28:57 [transplant] donor pass qwen1.5b done
+02:29:43 [transplant] donor pass qwen3b done
+02:30:07 [mem] footprint 10.0 GB (settled None, RAM 19 GB)
+02:30:26 [transplant] donor pass rand0:qwen1.5b done
+02:31:23 [transplant] donor pass rand0:smollm1.7b done
+02:32:12 [mem] footprint 11.0 GB (settled None, RAM 19 GB)
+02:32:14 [transplant] donor pass rand1:qwen1.5b done
+02:32:47 [transplant] donor pass smollm1.7b done
+02:34:02 [transplant] qwen1.5b 0/90 classify1/fly gap 1.26
+02:34:18 [mem] footprint 13.0 GB (settled None, RAM 19 GB)
+02:36:23 [mem] footprint 12.0 GB (settled None, RAM 19 GB)
+02:38:28 [mem] footprint 12.0 GB (settled 12.0, RAM 19 GB)
+02:40:34 [mem] footprint 14.0 GB (settled 12.0, RAM 19 GB)
+02:40:44 [transplant] qwen1.5b 20/90 classify1/water gap 1.03
+02:42:39 [mem] footprint 14.0 GB (settled 12.0, RAM 19 GB)
+02:43:06 [transplant] qwen1.5b 30/90 classify1/water gap 1.31
+02:44:45 [mem] footprint 15.0 GB (settled 12.0, RAM 19 GB)
+02:45:42 [transplant] recipient qwen1.5b done in 1065s
+02:46:53 [mem] footprint 13.0 GB (settled 12.0, RAM 19 GB)
+02:47:38 [transplant] smollm1.7b 0/90 classify1/fly gap 1.98

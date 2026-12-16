@@ -2,6 +2,6 @@
  "worker": "mac",
  "host": "Nazars-MacBook-Pro.local",
  "started": "2026-12-16T01:27:54+00:00",
- "heartbeat": "2026-12-16T01:27:54+00:00",
+ "heartbeat": "2026-12-16T01:47:55+00:00",
  "cmd": "python3 -u -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_randdonor.yaml && python3 experiments/p2_rule_transplant_randdonor_score.py runs/p2-rule-transplant-randdonor"
 }
