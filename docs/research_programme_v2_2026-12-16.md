@@ -20,7 +20,7 @@ I read ChatGPT's proposal and treated it as one more input. Where I agree with i
    - only apparently similar, because token identity, corpus statistics, architecture, or the alignment map and recipient explain it.
 
    Transfer is one measurement technique among several.
-3. **H-081** (the size criterion) is the strongest current candidate. It is not the destination. The programme is designed so that "no convincing shared variable" is a legitimate, reportable outcome.
+3. **H-081** (the size criterion) is the strongest current candidate. It is causally used *within* each of several families; its cross-model sharing is untested. It is not the destination. The programme is designed so that "no convincing shared variable" is a legitimate, reportable outcome.
 4. **H-086 stays in reserve.**
 5. **Stop:**
    - new rule-code mechanism hypotheses;
@@ -70,7 +70,7 @@ Those counts overstate the independent evidence. Two facts matter more than the 
 
 1. **Information is cheap.** Linear readouts, transplants and maps easily find information that any network carries, trained or not, because it comes with the token. The phase-1 lesson "the subject token carries identity" generalises. The identity of the input token is the dominant thing that crosses between models.
 2. **Organisation is learned, and that is where the real signal is.**
-   - Results that survive floors involve *computed* variables: the digested operator (H-031, intermediate), the size criterion (H-081, H-071) and the retrieved object (H-034, intermediate). Variables that are mere labels (H-024) do not survive.
+   - Results that survive floors involve *computed* variables: the digested operator (H-031, intermediate), the size criterion (H-081, H-071) and the retrieved object (H-034, intermediate). *[Correction, rev. 2b: H-081 and H-071 are within-model results that recur across families. Each family's own size code was tested in that family; no cross-model transfer of the size code has been measured, and no baseline has been applied to it. See §3.1.]* Variables that are mere labels (H-024) do not survive.
    - Over training (E3), token identity is readable at step 0. A graded magnitude format appears early, and behaviour comes later.
 3. **Causal transfer through a fitted linear map is a weak test of shared structure.**
    - A map fitted on enough data reproduces token identity from any donor.
@@ -172,7 +172,7 @@ Those counts overstate the independent evidence. Two facts matter more than the 
   - rule codes overlap function-vector and task-vector work *(memory: Todd et al. 2024; Hendel et al. 2023)*.
 - **Genuinely new on our side (modest, real):**
   1. **Multi-seed untrained, embedding-only donor floors for causal transfer**, with the finding that trained donors are *beaten* by embeddings alone at token-differing positions (H-090), and that most audited transfer claims are generic or intermediate.
-  2. **A criterion variable (size) that transfers across families and is not reducible to an injected concept** (H-081), tested on independently written stimuli. This is the best candidate for a donor-specific shared variable.
+  2. **A criterion variable (size) that transfers across families and is not reducible to an injected concept** (H-081), tested on independently written stimuli. This is the best candidate for a donor-specific shared variable. *[Correction, rev. 2b: H-081 and H-071 are within-model results that recur across families. Each family's own size code was tested in that family; no cross-model transfer of the size code has been measured, and no baseline has been applied to it. See §3.1.]*
   3. Seeds reaching the same behaviour with read-outs at different depths (H-089), if it holds.
 - **Not new:** the timing of greater-than emergence; year representations; decodability before behaviour; "stitching ≠ similarity" in principle.
 - **Methods that would add rigour:**
@@ -202,6 +202,8 @@ Those counts overstate the independent evidence. Two facts matter more than the 
 - **Undetermined:** the measurements are not sensitive enough to decide. This is reported as such.
 
 **Transfer is a measurement technique, not the question.** Cross-model patching, steering through a map and interchange through aligned subspaces are three instruments for one question. Each has known failure modes (§6, R3), and no single instrument decides a classification.
+
+**Where the candidates stand (rev. 2b).** For the size criterion, the first condition of "functionally shared" (each model causally uses V) is met in several families, by necessity (H-073), counterfactual use on new candidates (H-071) and irreducibility to an injected concept (H-081). The second condition, an alignment carrying V between models above the baselines, has never been measured. That is what makes it a candidate rather than a finding.
 
 **The central question in one sentence:** which learned computational variables are functionally shared across independently trained language models, which are private, and which apparent similarities are explained by token identity, corpus statistics or architecture?
 
@@ -307,7 +309,8 @@ These enter R1 as evidence; they do not change the design.
 **Question:** for each candidate variable, which class does the evidence on *development* material support (§3.1)?
 
 **Candidate pool, fixed before any new R1 measurement:**
-- (a) Every historical cross-model claim: the 10 map-based claims audited or pending, H-001, H-071/H-081, H-091.
+- (a) Every historical cross-model claim: the 10 map-based claims audited or pending, H-001 and H-091.
+- (a′) Variables with established within-model causal use in ≥ 2 families but no cross-model test yet: the size criterion (H-071/H-073/H-081), the position criterion (H-070/H-073) and the rule-identity code (H-057). For these, R1 runs the cross-model measurement for the first time, under the fairness protocol.
 - (b) A small open screen, so that the programme is not anchored on our past hypotheses. Each variable must meet two conditions:
   - it is computed rather than lexically given;
   - it is testable in 0.5–3B models.
@@ -543,3 +546,4 @@ A clean negative R2 (no confirmed shared variable, adequate sensitivity shown) a
   7. **H-086 in reserve,** with explicit reopening conditions (R4 found its timing generic).
   8. **Conditional publication bars;** time estimates dropped as plans.
   - **Additional change, justified by data:** a sixth baseline, the trained-embedding donor (R_token-t). It was added because H-091 showed that an untrained-network floor alone can be passed by learned lexical geometry.
+- **Rev. 2b (16 December):** correction. H-081/H-071 were described in rev. 1 as cross-family *transfer* results; they are within-model results replicated across families. Corrected in place with visible notes (§1.3, §2.4); §3.1 and R1's candidate pool were updated accordingly.
