@@ -1,0 +1,7 @@
+01:53:17 [mem] footprint 0.5 GB (settled None, RAM 19 GB)
+01:53:27 [rq1] gemma2b: train pairs {'operator/firstsec': 28, 'operator/maxmin': 28, 'operator/ex_fs': 28, 'operator/ex_mm': 28, 'operator/cx_pos': 28, 'operator/cx_size': 28, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29}; eval pairs {'operator/firstsec': 22, 'operator/maxmin': 22, 'operator/ex_fs': 22, 'operator/ex_mm': 22, 'operator/an_big': 21, 'operator/mm2': 21, 'operator/fs2': 21, 'operator/nm_more': 21, 'operator/nm_ftie': 21}
+01:55:23 [mem] footprint 10.0 GB (settled None, RAM 19 GB)
+01:56:42 [rq1] gemma2b dose+interchange done (206s)
+01:57:28 [mem] footprint 10.0 GB (settled None, RAM 19 GB)
+01:57:28 [rq1] gemma2b done (252s); neutral items {'T_neutral': 21}
+01:57:28 [rq1] done

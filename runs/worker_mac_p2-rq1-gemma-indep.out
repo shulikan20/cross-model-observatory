@@ -1,0 +1,43 @@
+
+=== 2026-12-16T00:53:14+00:00 mac start: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_gemma_indep.yaml && python3 experiments/p2_rq1_score.py p2-rq1-gemma-indep
+01:53:17 [mem] footprint 0.5 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:06<30:12,  6.31s/it]Loading weights:  81%|████████▏ | 234/288 [00:06<00:01, 51.50it/s]Loading weights: 100%|██████████| 288/288 [00:07<00:00, 37.45it/s]
+01:53:27 [rq1] gemma2b: train pairs {'operator/firstsec': 28, 'operator/maxmin': 28, 'operator/ex_fs': 28, 'operator/ex_mm': 28, 'operator/cx_pos': 28, 'operator/cx_size': 28, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29}; eval pairs {'operator/firstsec': 22, 'operator/maxmin': 22, 'operator/ex_fs': 22, 'operator/ex_mm': 22, 'operator/an_big': 21, 'operator/mm2': 21, 'operator/fs2': 21, 'operator/nm_more': 21, 'operator/nm_ftie': 21}
+01:55:23 [mem] footprint 10.0 GB (settled None, RAM 19 GB)
+01:56:42 [rq1] gemma2b dose+interchange done (206s)
+01:57:28 [mem] footprint 10.0 GB (settled None, RAM 19 GB)
+01:57:28 [rq1] gemma2b done (252s); neutral items {'T_neutral': 21}
+01:57:28 [rq1] done
+== gemma2b
+  eligibility: firstsec:n(12/22), maxmin:Y(19/22), ex_fs:Y(20/22), ex_mm:n(4/22), an_big:n(2/21), mm2:Y(18/21), fs2:n(8/21), nm_more:n(0/21), nm_ftie:n(1/21)
+  S2 source eligible: {'ex_fs': True, 'ex_mm': False}
+  mm2|cx_pos|dose              n 18 +0.13 [+0.07,+0.17] toward first
+  mm2|cx_size|dose             n 18 -0.01 [-0.07,+0.05] equiv direct
+  mm2|cx_size|x1               n 18 +0.06 [+0.04,+0.09] equiv 
+  mm2|cx_size|xk               n 18 +0.09 [+0.07,+0.11] equiv 
+  mm2|ex_fs|dose               n 18 +0.30 [+0.18,+0.43] toward first
+  mm2|ex_mm|dose               n 18 -0.04 [-0.18,+0.13] direct
+  mm2|ex_mm|x1                 n 18 +0.06 [+0.04,+0.08] equiv 
+  mm2|ex_mm|xk                 n 18 +0.08 [+0.05,+0.10] equiv 
+  mm2|firstsec|dose            n 18 +0.18 [+0.01,+0.35] toward first
+  mm2|full|x                   n 18 +1.00 [+0.99,+1.01] 
+  mm2|maxmin|dose              n 18 +0.46 [+0.31,+0.60] direct
+  mm2|maxmin|x1                n 18 +0.65 [+0.58,+0.72] 
+  mm2|maxmin|xk                n 18 +0.67 [+0.61,+0.74] 
+  mm2|own|dose                 n 18 +0.85 [+0.73,+0.98] direct
+  mm2|own|x1                   n 18 +0.93 [+0.82,+1.03] 
+  mm2|own|xk                   n 18 +0.94 [+0.83,+1.05] 
+  mm2|rand0|dose               n 18 -0.02 [-0.10,+0.05] equiv direct
+  mm2|rand0|x1                 n 18 +0.00 [-0.01,+0.01] equiv 
+  mm2|rand0|xk                 n 18 -0.00 [-0.01,+0.01] equiv 
+  neutral maxmin     n 21 +0.52 [+0.33,+0.72] toward larger
+  neutral ex_mm      n 21 +0.50 [+0.26,+0.72] toward larger
+  neutral cx_size    n 21 +0.05 [-0.01,+0.12] toward larger
+  neutral firstsec   n 21 +0.59 [+0.40,+0.78] toward first
+  neutral ex_fs      n 21 +0.45 [+0.25,+0.67] toward first
+  neutral cx_pos     n 21 +0.11 [+0.04,+0.18] toward first
+  neutral rand0      n 21 -0.06 [-0.11,-0.01] toward larger
+  neutral rand1      n 21 +0.13 [+0.03,+0.23] toward larger
+  VERDICT size: {"verdict": "NOT_K (S2 ineligible)", "reach_targets": ["mm2"], "s2_eligible": false, "r_s2": {"mm2": -0.08039269871185321}, "r_s3": {"mm2": -0.024314766307571897}, "x1_s1_s3": {"mm2": [0.6488747176007378, 0.06129754599829364]}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
