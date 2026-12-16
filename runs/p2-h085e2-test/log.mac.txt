@@ -21,3 +21,22 @@
 13:30:01 [mem] footprint 10.0 GB (settled 9.9, RAM 19 GB)
 13:32:04 [mem] footprint 9.7 GB (settled 9.9, RAM 19 GB)
 13:32:52 [transplant] qwen1.5b 80/154 operator/maxmin gap 10.03
+13:34:07 [mem] footprint 10.0 GB (settled 9.9, RAM 19 GB)
+13:35:12 [transplant] qwen1.5b 90/154 operator/maxmin gap 9.65
+13:36:11 [mem] footprint 10.0 GB (settled 9.9, RAM 19 GB)
+13:38:14 [mem] footprint 10.0 GB (settled 9.9, RAM 19 GB)
+13:39:23 [transplant] qwen1.5b 110/154 operator/sqswap gap 2.22
+13:40:17 [mem] footprint 11.0 GB (settled 9.9, RAM 19 GB)
+13:41:15 [transplant] qwen1.5b 120/154 operator/tens gap 4.63
+13:42:20 [mem] footprint 9.7 GB (settled 9.9, RAM 19 GB)
+13:43:49 [transplant] qwen1.5b 130/154 operator/tens gap 1.24
+13:44:23 [mem] footprint 9.7 GB (settled 9.9, RAM 19 GB)
+13:45:34 [transplant] recipient qwen1.5b done in 1919s
+13:46:17 [transplant] donor pass smollm1.7b done
+13:46:27 [mem] footprint 11.0 GB (settled 9.9, RAM 19 GB)
+13:47:12 [transplant] smollm1.7b 0/154 operator/opswap gap 5.15
+13:48:30 [mem] footprint 10.0 GB (settled 9.9, RAM 19 GB)
+13:49:45 [transplant] smollm1.7b 10/154 operator/opswap gap 4.64
+13:50:33 [mem] footprint 10.0 GB (settled 9.9, RAM 19 GB)
+13:52:37 [mem] footprint 11.0 GB (settled 9.9, RAM 19 GB)
+13:53:05 [transplant] smollm1.7b 20/154 operator/ordswap gap 2.06
