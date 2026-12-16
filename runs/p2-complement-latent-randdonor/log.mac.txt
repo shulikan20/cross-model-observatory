@@ -1,0 +1,20 @@
+03:21:03 [c2] train variants 80, eval variants 40 (['val'])
+03:21:05 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+03:21:39 [c2] donor qwen1.5b: 16512 corpus rows, layers [2, 14]
+03:22:17 [c2] donor smollm1.7b: 16512 corpus rows, layers [2, 12]
+03:22:50 [c2] donor olmo1b: 16512 corpus rows, layers [1, 8]
+03:23:10 [mem] footprint 7.2 GB (settled None, RAM 19 GB)
+03:23:52 [c2] donor qwen3b: 16512 corpus rows, layers [3, 18]
+03:24:48 [c2] donor rand0:qwen1.5b: 16512 corpus rows, layers [2, 14]
+03:25:15 [mem] footprint 8.3 GB (settled None, RAM 19 GB)
+03:25:40 [c2] donor rand1:qwen1.5b: 16512 corpus rows, layers [2, 14]
+03:26:38 [c2] donor rand0:smollm1.7b: 16512 corpus rows, layers [2, 12]
+03:27:20 [mem] footprint 9.7 GB (settled None, RAM 19 GB)
+03:28:11 [c2] B=qwen1.5b f=0.08 done (93s)
+03:29:26 [mem] footprint 9.2 GB (settled None, RAM 19 GB)
+03:29:36 [c2] B=qwen1.5b f=0.5 done (178s)
+03:31:31 [mem] footprint 9.4 GB (settled 9.4, RAM 19 GB)
+03:31:52 [c2] B=smollm1.7b f=0.08 done (136s)
+03:33:36 [mem] footprint 9.7 GB (settled 9.4, RAM 19 GB)
+03:34:01 [c2] B=smollm1.7b f=0.5 done (265s)
+03:34:01 [c2] done

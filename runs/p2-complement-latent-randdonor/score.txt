@@ -1,0 +1,82 @@
+{
+ "qwen1.5b|f0.08|trained": {
+  "lat": 0.43985152244537123,
+  "lat_minus_third": 0.3890328864012568,
+  "donors": [
+   "olmo1b",
+   "qwen3b",
+   "smollm1.7b"
+  ]
+ },
+ "qwen1.5b|f0.08|random": {
+  "lat": 0.1681333424827638,
+  "lat_minus_third": 0.1734956183622051,
+  "donors": [
+   "rand0:qwen1.5b",
+   "rand0:smollm1.7b",
+   "rand1:qwen1.5b"
+  ]
+ },
+ "qwen1.5b|f0.08|self lat": 0.4214528984203421,
+ "qwen1.5b|f0.5|trained": {
+  "lat": -0.3967733792101573,
+  "lat_minus_third": 0.03577241269085938,
+  "donors": [
+   "olmo1b",
+   "qwen3b",
+   "smollm1.7b"
+  ]
+ },
+ "qwen1.5b|f0.5|random": {
+  "lat": -0.317829011821879,
+  "lat_minus_third": 0.0341416517597819,
+  "donors": [
+   "rand0:qwen1.5b",
+   "rand0:smollm1.7b",
+   "rand1:qwen1.5b"
+  ]
+ },
+ "qwen1.5b|f0.5|self lat": -0.4164327569874479,
+ "smollm1.7b|f0.08|trained": {
+  "lat": 0.3656934854073297,
+  "lat_minus_third": 0.3646716042152596,
+  "donors": [
+   "olmo1b",
+   "qwen1.5b",
+   "qwen3b"
+  ]
+ },
+ "smollm1.7b|f0.08|random": {
+  "lat": 0.010741509786866573,
+  "lat_minus_third": 0.12097543390469266,
+  "donors": [
+   "rand0:qwen1.5b",
+   "rand0:smollm1.7b",
+   "rand1:qwen1.5b"
+  ]
+ },
+ "smollm1.7b|f0.08|self lat": 0.3705011619034156,
+ "smollm1.7b|f0.5|trained": {
+  "lat": -0.21254396505009912,
+  "lat_minus_third": 0.015222593576138208,
+  "donors": [
+   "olmo1b",
+   "qwen1.5b",
+   "qwen3b"
+  ]
+ },
+ "smollm1.7b|f0.5|random": {
+  "lat": -0.21601673400561694,
+  "lat_minus_third": 0.029489524598069878,
+  "donors": [
+   "rand0:qwen1.5b",
+   "rand0:smollm1.7b",
+   "rand1:qwen1.5b"
+  ]
+ },
+ "smollm1.7b|f0.5|self lat": -0.2012143224970754,
+ "f0.08 trained lat-third": 0.3768522453082582,
+ "f0.08 random lat-third": 0.14723552613344887,
+ "ratio": 0.3906982855124371,
+ "reading": "intermediate"
+}
