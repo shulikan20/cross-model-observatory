@@ -1,3 +1,10 @@
 
 === 2026-12-16T18:58:33+00:00 mac start: python3 -u -m experiments.r1x_oozeer --out runs/r1x-oozeer
 Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3124.19it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<10:50,  1.93s/it]Loading weights:  54%|█████▍    | 183/338 [00:02<00:01, 122.12it/s]Loading weights:  76%|███████▋  | 258/338 [00:02<00:00, 105.80it/s]Loading weights:  90%|████████▉ | 303/338 [00:03<00:00, 106.01it/s]Loading weights:  99%|█████████▉| 335/338 [00:03<00:00, 106.82it/s]Loading weights: 100%|██████████| 338/338 [00:03<00:00, 92.38it/s] 
+20:21:11 [oozeer] mapper acts 0/7000 (10s)
+20:24:41 [oozeer] mapper acts 1000/7000 (219s)
+20:27:51 [oozeer] mapper acts 2000/7000 (410s)
+20:30:56 [oozeer] mapper acts 3000/7000 (595s)
+20:34:02 [oozeer] mapper acts 4000/7000 (781s)
+20:37:05 [oozeer] mapper acts 5000/7000 (963s)
