@@ -1,0 +1,20 @@
+{
+ "mode": "h024",
+ "val_run": "runs/p2-rule-transplant-randdonor",
+ "test_run": "runs/p2-rule-transplant-randdonor-test",
+ "trained n": 28,
+ "trained median test (val-chosen layer)": 1.0307431800601383,
+ "trained median val (same layer, selected)": 1.045079502235684,
+ "trained median test layer-mean (secondary)": 0.7538062409213226,
+ "random n": 21,
+ "random median test (val-chosen layer)": 0.7732121445652511,
+ "random median val (same layer, selected)": 0.7226296518929303,
+ "random median test layer-mean (secondary)": 0.3840589873780984,
+ "per random donor (median test)": {
+  "rand0:qwen1.5b": 0.7732121445652511,
+  "rand0:smollm1.7b": 1.0134166159800122,
+  "rand1:qwen1.5b": 0.24029543073404402
+ },
+ "ratio": 0.7501501436275702,
+ "reading": "generic"
+}
