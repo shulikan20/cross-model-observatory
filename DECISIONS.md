@@ -535,3 +535,25 @@ In answer to your request for an independent reassessment; full reasoning in `do
   - new organism worlds before R2.
 - **Order:** registry relabel → V-1 val/test → H-089 scoring → R4 pilot → `lab/floors.py` and the R1 pre-registration → corpus donor → independent stimuli spec (R2) → P1 outline.
 - **Supersedes:** the order in D-049. D-049's paper lines remain, with P1 first.
+
+## D-051 (2026-12-16): plan rev. 2 after the owner's review of D-050
+- **Document:** `docs/research_programme_v2_2026-12-16.md`, rev. 2. Sections 3, 4 and 6–10 rewritten; the evidence and literature sections are unchanged.
+- **Scientific object:** learned computational variables, classified as functionally shared, private, apparent (baseline-explained) or undetermined. Transfer, steering and interchange are measurement techniques.
+- **R1:**
+  - a fairness protocol across baselines (information content, dimensionality, normalisation, alignment, per-donor layer selection on val, identical validation);
+  - absolute effects with CIs first;
+  - D-047 bands become operational, with a sensitivity grid (specific 0.1/0.2/0.3, generic 0.4/0.5/0.6);
+  - the candidate pool is historical claims plus an open screen of computed variables;
+  - the advancement rule is fixed in advance, and R1 data are never reused in R2.
+- **R1-X:** a written selection rule for external claims and faithful reproduction before any baseline. Own-history audits are kept separate from statements about the literature. V-1/H-091 is reclassified as an audit of our own construct, not a reproduction of Chen et al.
+- **R2:**
+  - frozen spec with hash;
+  - stimuli from a separate session with no repo or results access (same underlying model, a stated limit);
+  - a never-used family (Granite/Phi-2/StableLM-2/Falcon3); Llama-3.2 is now a development family;
+  - independent scoring implementation;
+  - verdicts: shared / not confirmed / unreadable.
+- **R3:** within-model necessity, sufficiency, counterfactual consistency and restoration, then cross-model. Controls: random subspaces, label-shuffled DAS, untrained-model DAS, held-out items and values, OOD checks, dormant-pathway split, dose-response.
+- **H-081:** one candidate among several.
+- **H-086:** reserve, with reopening conditions.
+- **Publication:** conditional bars (methods paper needs generality over ≥ 2 families and ≥ 2 techniques plus a faithful external reproduction). Time estimates are no longer plans.
+- **Data-driven addition:** the trained-embedding baseline (R_token-t), because of H-091.

@@ -16,6 +16,19 @@
 
 ---
 
+## Plan revision 2 (16 December, late evening)
+- **Document:** `docs/research_programme_v2_2026-12-16.md`, rev. 2; decision D-051.
+- **What changed:**
+  - **The object:** learned computational variables, classified as shared, private or only apparently similar. Transfer is now a measuring tool, not the question.
+  - **R1:** a fairness protocol across baselines; absolute effects with CIs; thresholds tested for sensitivity.
+  - **External claims:** reproduced faithfully before they are audited.
+  - **R2 independence:** frozen spec, a separate stimulus author, a model family never used, and independent scoring.
+  - **R3:** stricter causal tests.
+  - **Publication:** papers only if explicit bars are met.
+- **Also today:**
+  - **H-091:** steering transfer reproduced by trained embeddings alone.
+  - **R4:** H-086's timing is generic.
+
 ## Research Direction Review (16 December, evening; read this first)
 - **Document:** `docs/research_programme_v2_2026-12-16.md`, decision D-050.
 - **Primary programme:** "Calibrated Correspondence". What do models share *after* subtracting what token identity, corpus statistics, untrained architecture and the fitted map supply on their own?

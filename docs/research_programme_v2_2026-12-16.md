@@ -1,6 +1,6 @@
 # Research Direction Review: from exploration to one programme
 
-*16 December 2026. Written for the project owner. Decision record: D-050.*
+*16 December 2026. Written for the project owner. Decision record: D-050. **Revised 16 December (rev. 2, D-051)** after the owner's review. The revision log is at the end. Sections 1, 2, 5 and the appendix keep their original text; sections 3, 4 and 6–10 are rewritten.*
 
 **Basis for this review:**
 - `lab.db`: 90 hypotheses and 155 runs;
@@ -10,12 +10,27 @@
 
 I read ChatGPT's proposal and treated it as one more input. Where I agree with it, I say so and give my own reason. Where I disagree, I explain why.
 
-**Bottom line, in five sentences:**
-1. The project's strongest and most defensible result is not a discovery about shared world-structure. It is a **measurement correction**: much of what looked like cross-model "shared representation" in our causal transfer experiments is reproduced by untrained networks or by bare token identity.
-2. The best next programme turns that correction into the instrument. Ask which causally used variables are products of learning, and shared across independently trained models, once everything that token identity, input statistics, architecture and the map itself supply has been subtracted. This is cluster A, re-founded on floors.
-3. The developmental line T ("format before behaviour") is the reserve, not the primary. Three NeurIPS 2026 papers now sit on top of it, and one of them describes controls our H-086 result has not passed. It must pass those controls before it deserves more investment.
-4. Stop: new rule-code mechanism sub-hypotheses, integration/emergence, vision, affect, the nature/convention variable as a headline, and UI growth.
-5. The first paper is already mostly done: untrained and token-identity floors for cross-model causal transfer, including a direct audit of a published steering-transfer claim.
+**Bottom line (rev. 2):**
+1. The project's most defensible result is a **measurement correction**, not a discovery about shared world-structure. Much of what looked like cross-model "shared representation" in our transfer experiments is reproduced by untrained networks or by token identity. Two newer results confirm this:
+   - **H-091:** a steering vector's transfer is fully reproduced by the donor's trained embedding table.
+   - **R4:** H-086's format timing is shared with number words, so it is not task-specific.
+2. **The scientific object is learned computational variables, not transfer.** Classify each candidate variable as:
+   - functionally shared across independently trained models;
+   - learned but private;
+   - only apparently similar, because token identity, corpus statistics, architecture, or the alignment map and recipient explain it.
+
+   Transfer is one measurement technique among several.
+3. **H-081** (the size criterion) is the strongest current candidate. It is not the destination. The programme is designed so that "no convincing shared variable" is a legitimate, reportable outcome.
+4. **H-086 stays in reserve.**
+5. **Stop:**
+   - new rule-code mechanism hypotheses;
+   - integration and emergence;
+   - vision and affect;
+   - nature/convention as a headline;
+   - UI growth.
+6. **Papers are conditional on what the gates find**, not on finishing a stage. Timings in this document are rough guesses, not plans.
+
+The guiding order is unchanged: **discover first, explain second, exploit third.**
 
 ---
 
@@ -179,111 +194,84 @@ Those counts overstate the independent evidence. Two facts matter more than the 
 
 ### 3.1 Primary direction: Calibrated Correspondence
 
-**The question in one sentence:** after subtracting what token identity, input statistics, architecture and the fitted map supply on their own, which causally used variables are learned *and* shared across independently trained language models, and what distinguishes them from the rest?
+**The scientific object.** Learned computational variables: quantities a model computes and then causally uses, such as a size criterion, an operator's identity, a retrieved object or a numeric magnitude. The programme asks, for each candidate variable V and each pair of independently trained models:
+
+- **Functionally shared (learned):** both models causally use a representation of V, and an alignment fitted *without* V's labels lets one model's value of V set the other's, with counterfactually consistent behaviour, above every matched baseline.
+- **Learned but private:** at least one model causally uses V, but no alignment carries V across models above the baselines. This covers both "the other model does not compute V" and "it computes V in an incompatible way".
+- **Apparent similarity only:** a cross-model effect exists, but a baseline reproduces it: token identity (untrained or trained embeddings), corpus statistics, untrained architecture, the alignment map alone, or the recipient's own readout.
+- **Undetermined:** the measurements are not sensitive enough to decide. This is reported as such.
+
+**Transfer is a measurement technique, not the question.** Cross-model patching, steering through a map and interchange through aligned subspaces are three instruments for one question. Each has known failure modes (§6, R3), and no single instrument decides a classification.
+
+**The central question in one sentence:** which learned computational variables are functionally shared across independently trained language models, which are private, and which apparent similarities are explained by token identity, corpus statistics or architecture?
 
 **Why this is the strongest realistic question:**
-- **It grows directly out of our most defensible result.** The floors exist, the audit code exists, and the first audits are done.
-- **It can come out either way, and both outcomes matter.** The field currently treats successful cross-model transfer (stitching, steering transfer, cross-model circuits) as evidence of shared representation.
-  - If almost everything is floor-explained, that is a correction the field needs.
-  - If some class of variables (computed criteria, digested operators) survives in held-out families and on independent stimuli, that is a *calibrated* positive finding about shared learned structure, which nobody currently has.
-- **It is the honest test of the owner's working hypothesis** ("stable structures not dependent on one model"), with the right null hypothesis built in.
-- **It is cheap.** 0.5–3B models, CPU/MPS, our existing stimulus generators plus independent ones.
-- **It is where our overlap with others is *least*.** Others report transfer; almost nobody reports transfer against untrained and token-identity donors.
+- It follows from our most defensible result: the baselines exist, the audit code exists, and the first audits are done.
+- Every outcome is informative:
+  - **some shared variables:** a calibrated positive finding nobody currently has;
+  - **only private variables:** evidence against strong convergence claims at this scale;
+  - **mostly apparent similarity:** a correction to how cross-model evidence is read.
+- It tests the owner's working hypothesis honestly, with the null built in.
+- It is cheap: 0.1–3B models on CPU or MPS.
 
-**Discovery opportunity:**
-- A **taxonomy of transferable variables**:
-  - token-supplied (generic);
-  - statistics-supplied (a corpus-floor-level effect);
-  - learned-and-shared (donor-specific);
-  - learned-but-private (transfers within a model, not across).
-- With the strongest candidate (the size criterion) characterised causally (DAS-style interchange) across families.
+**A valuable negative result:** "Across our candidate variables, nothing classifies as functionally shared once matched baselines are applied." This is a legitimate conclusion, not a failure.
 
-**What a new result would be:**
-- "Computed decision variables (a size criterion, an operator) transfer between independently trained model families above every floor, while label and lexical variables do not."
-- Evidence: held-out family, independently written stimuli, interchange-intervention accuracy with CIs.
-
-**What a valuable negative result would be:**
-- "Under multi-seed untrained, embedding-only and corpus-statistic floors, none of N published-style cross-model transfer effects is donor-specific; transfer is explained by token identity plus map capacity."
-- This is publishable as a methods/meta-science paper in the line of Kim et al. and Gröger et al.
-
-**Smallest coherent programme:** R0–R3 in §6, about 6–8 weeks of local compute.
-
-### 3.2 Reserve direction: format before behaviour, gated
-
-Line T is kept as the reserve, **only if H-086 passes the Kim et al. controls** (§6, R4). If it passes, it becomes:
-- "a task-specific magnitude format forms early and is *recruited*, not built, by the comparison circuit";
-- tested with controlled training of small transformers (curriculum A→B vs B only).
-
-If it fails, T reduces to a replication of known windows (He et al.) and stops.
+### 3.2 Reserve direction: training dynamics (H-086), in reserve
+- The E3/E3b findings stand as observations: identity readable at step 0, an early numeric format, behaviour later, reorganisation at onset.
+- They are premature as a primary direction:
+  - Tigges et al. (2024), He et al. (2026) and Kim et al. (2026) cover the timing and its pitfalls;
+  - the R4 pilot found the step-512 format shared with number words (generic by the pre-registered rule);
+  - format onset is constant across runs while behaviour onset varies, so the format has no predictive value for onset.
+- **What would reopen it:** a candidate shared variable from R2/R3 whose formation over training is then the natural next question (explain second). Or a specific, testable recruitment prediction in controlled training. H-089 (same behaviour, different read-out depths across seeds) is finished and recorded, but leads to no new work by itself.
 
 ### 3.3 Why not the alternatives
-
 | option | verdict | reason |
 |---|---|---|
-| T as primary (ChatGPT's choice) | **reserve, gated** | I agree with ChatGPT on its diagnosis: 7 runs ≠ independent replication; H-086 shows no causal use before behaviour. I disagree with the choice. ChatGPT did not see that Kim et al. (the paper it mis-titled) directly undercuts the timing claim, and that He et al. and Tigges already cover the timing. Building six months on a result that has not passed the field's newest controls is the risk the owner asked me to avoid. |
-| B: decision criteria (rule codes) | **folded into the primary** as its positive payload (the size criterion) | On its own it is mostly line A: one generator and Qwen-centred. Its strongest piece (H-081) is a cross-model claim, so it belongs in the floor programme. |
-| C: development during training | partly = T; reserve | The same reasons. |
-| D: integration and emergence | **stop** | The communication line already met its stopping rule (COM-2b). No emergence criterion was ever approached. |
-| E: world models | **no** | Crowded (Othello/space-time lines), and we have no distinctive tool or result there. |
-| Organisms (ORG) as primary | **no; a tool only** | Useful later for causal tests of the recruitment hypothesis and of shared training data. On their own they produced no verdicts (ORG-1) and a map design that made transfer nearly automatic. |
+| T / training dynamics as primary | reserve | See §3.2. ChatGPT's diagnosis was right; its choice is undercut by Kim et al. and now by R4. |
+| B: decision criteria (rule codes) | candidates only | H-081/H-071 enter R1 as candidates like any other. Line A mechanics are not pursued for their own sake. |
+| D: integration and emergence | stop | No evidence base; the communication line met its stopping rule. |
+| E: world models | no | Crowded, and we have no distinctive tool. |
+| Organisms | tool only | For later controlled tests (e.g. does shared training data produce shared variables?), not before R2. |
 
 ### 3.4 What to stop (details in §9)
-- New rule-code mechanism hypotheses (H-067/H-068/H-076/H-077 style).
-- Vision line beyond write-up.
-- Affect line.
-- Communication and integration.
-- Nature/convention as a headline variable.
-- Any new UI features.
+- New rule-code mechanism hypotheses.
+- Vision, affect, communication and integration.
+- Nature/convention as a headline.
+- UI features.
 - New organism worlds.
 
 ---
 
 ## 4. Research identity
 
-**Is a new identity needed?** Yes. The current identity ("a laboratory for how representations form, change, interact") is a list of topics, not a question. It invited breadth.
+**Identity in one line:** *we identify which learned computational variables are functionally shared across independently trained language models, which are private, and which apparent similarities are supplied by token identity, corpus statistics or architecture.*
 
-**Proposed identity, in one line:** *We measure what a language model's learning adds, beyond what its inputs and architecture already supply, and whether those learned additions are shared across independently trained models.*
+**Objective:** a calibrated classification of candidate variables (§3.1), with the measurements and baselines that produced it, released openly.
 
-**Objective:** a calibrated account of shared learned structure in language models, with explicit floors.
+**Competing explanations, to be ruled out for any cross-model effect:**
 
-**Central question:** §3.1.
-
-**Hypotheses and competing explanations (for any cross-model transfer effect E):**
-- **H_learned-shared:** E needs a trained donor of a *different* family, survives a held-out family and independent stimuli, and exceeds all floors (donor-specific ratio ≤ 0.2 of floors per D-047).
-- **R_token:** E is reproduced by an embedding-only donor (token identity).
-- **R_stats:** E is reproduced by a corpus-statistics donor (e.g. PPMI-SVD vectors of the same tokens, mapped the same way).
-- **R_arch:** E is reproduced by a random-init network of the donor architecture (multi-seed).
-- **R_map:** E is reproduced by a map fitted on shuffled pairings, or the recipient is steerable by any vector carrying the contrast (H-084).
-- **R_recipient:** E is driven by the recipient's own low-rank readout, whatever the input (dose-equivalence without a shared variable, H-079).
+| label | explanation | baseline that tests it |
+|---|---|---|
+| R_token-u | untrained token identity | random-embedding donor |
+| R_token-t | learned lexical geometry (H-091) | trained-embedding-only donor |
+| R_stats | corpus co-occurrence statistics | PPMI-SVD (or similar) donor for the same tokens |
+| R_arch | architecture with random weights | ≥ 3 random-init seeds of the donor architecture |
+| R_map | the alignment does the work | map fitted on shuffled pairs; random direction of matched norm |
+| R_recipient | any contrast-bearing input moves the recipient's low-rank readout (H-084/H-079) | dose-matched arbitrary vectors in the recipient's readout subspace |
 
 **Framework:**
-- causal abstraction language: a variable is shared if an interchange intervention through an aligned subspace changes the recipient's output as the variable's value predicts;
-- plus the floor ladder, from cheapest to most demanding: sham → random direction → R_map → R_token → R_stats → R_arch → trained same-family → trained cross-family.
+- Causal abstraction: a variable is identified *within* a model by necessity, sufficiency, counterfactual consistency and restoration.
+- It is shared *across* models only if the cross-model alignment preserves those properties, against the baselines above.
+- Similarity metrics (CKA, RSA) are descriptive only.
 
 **Scope:**
-- **In:** decoder LMs of 0.1–3B in at least 4 families (Qwen, SmolLM, OLMo, Pythia; Llama-3.2 where access already exists), variables with controlled stimuli, and intervention-based measures.
-- **Out:** vision, multi-agent interaction, philosophy, large-scale compute.
-
-**Relations between experiments:**
-- R1 (the floor ladder over existing claims) defines which variables are candidates.
-- R2 tests the best candidate under confirmatory conditions.
-- R3 characterises it.
-- R4 is an independent gate for the reserve line, using the same floor idea (a corpus floor) in the developmental setting.
-
-**Evidence criteria:** §7. In short, a claim counts as a finding only if all of these hold:
-- pre-registered;
-- floors run;
-- a held-out family;
-- independently written stimuli;
-- CIs over items and seeds.
-
-**Conditions for revising or abandoning:**
-- If R1 shows ≥ 80% generic and R2's donor-specific share is < 0.2 in the held-out family: publish the negative, and abandon "shared learned structure" as a primary question for this project.
-- If the floor ladder itself fails sanity checks (e.g. untrained donors beat trained ones on *self*-transfer, where they must not): fix the instrument first.
+- Decoder LMs of 0.1–3B.
+- Development families: Qwen, SmolLM, OLMo, Pythia, Llama-3.2.
+- At least one family reserved for confirmation and never used in development (§6, R2).
 
 **Separation from the philosophical motivation:**
-- The owner's concepts (resonance, resistance, unification) are **not** used as variables in this programme.
-- One mapping is noted for the owner: "unification vs preserved differences" corresponds to the learned-shared vs learned-private categories of the taxonomy. The taxonomy will report how much of each exists. It does not test the theory.
+- The owner's concepts (resonance, resistance, unification) are not variables in this programme.
+- For the owner: the shared / private / apparent classification is the measurable counterpart of "unification vs preserved differences". The programme reports how much of each it finds and does not test the theory.
 
 ---
 
@@ -292,139 +280,213 @@ If it fails, T reduces to a replication of known windows (He et al.) and stops.
 | keep | change | archive | stop |
 |---|---|---|---|
 | `lab/` engine; registry; run folders; one-command reproduction; FINDINGS/DECISIONS habits | Registry statuses: add `replicated_seeds` vs `replicated_independent`; rename H-086's status | Lines B, C, D, E, G: write a closing summary each; freeze their hypotheses (status unchanged, tag `archived-line`) | New hypotheses in lines A (mechanism), C, D, E, G |
-| Random-donor and embedding-donor code (D-047, E2) | Make the floor ladder a library function: `lab/floors.py` with one call per claim | The UI (keep it running read-only; no new features) | UI development |
-| Stimulus generators for rules, size and greater-than | Commission **independent stimuli** from a frozen spec (a fresh agent without repo access, or a human) | Organism worlds ORG-1..5 (keep the code) | New organism worlds until R2 |
+| Random-donor and embedding-donor code (D-047, E2) | Make the matched-baseline pipeline a library function: `lab/floors.py` (identical pipeline for every donor; §6 R1) | The UI (keep it running read-only; no new features) | UI development |
+| Stimulus generators for rules, size and greater-than | R2 independence: frozen spec with hash, separate stimulus author, never-used model family, independent scoring (§6 R2) | Organism worlds ORG-1..5 (keep the code) | New organism worlds before R2 |
 | D-048 layer selection on val | Statistics: bootstrap over items × seeds as the default report | Phase-1 line F (finished) | Nature/convention as a headline variable (keep the tag in the data only) |
 
 ---
 
-## 6. Experimental roadmap (minimal viable set)
+## 6. Experimental roadmap
 
-Compute assumes the container (4 CPU) plus the Mac (MPS, 18 GB). All models are ≤ 3B, one at a time, in bf16.
+**Ordering principle:**
+- **Discover first:** R1 finds and classifies candidates.
+- **Explain second:** R2 confirms on independent material, then R3 characterises the causal variable.
+- **Exploit third:** papers, tools and extensions come only after that.
 
-### R0: close-out (≈ 3 days)
-- Finish the V-1 val run (steering-vector transfer audit; exploratory). Pre-register the test before reading it.
-- H-089 (12 unseen PolyPythia finals; pre-registered). Running on the Mac after a device fix.
-- Fix the registry labels. Write closing summaries for the archived lines.
+**Stages are gated by evidence, not by dates.** The rough effort figures in §7 are guesses.
 
-### R1: the floor ladder over every cross-model claim (confirmatory, ≈ 2 weeks)
-- **Question:** for each of our 10 map-based cross-model claims, plus two external-style claims (V-1 steering transfer à la Chen et al. 2025; Plato's Key H-001), where on the ladder does the effect sit?
-- **Hypothesis:** label and lexical variables sit at R_token; computed variables (operator, size criterion, retrieved object) exceed R_arch and R_stats.
-- **Rivals:** R_token, R_stats, R_arch and R_map explain all of them.
-- **Method:**
-  - the existing transplant and steering code;
-  - add a corpus-statistics donor: PPMI-SVD vectors from a 50–100M-token sample (Pile subset or FineWeb sample, CPU) for the same tokens, mapped with the same ridge;
-  - add a shuffled-pair map;
-  - random-init donors, 3–6 seeds;
-  - layer chosen on val and read on test once.
-- **Models:** the claim's own models, plus one held-out family per claim where possible.
-- **Controls:** sham, random direction, norm-matched noise, dose-response for the steering claims.
-- **Metric:** floor ratio = floor effect / trained effect, with 95% bootstrap CI over items × seeds. Verdict bands from D-047 (≤ 0.2 specific, ≥ 0.5 generic).
-- **Outcomes:**
-  - all generic → the negative paper (§8, P1) is complete;
-  - some specific → those variables go to R2.
-- **Justified conclusion:** "this transfer effect does or does not require a trained donor."
-- **Not justified:** "the models share a representation" (that needs R2–R3).
-- **Next-step logic:** R2 runs only on claims with a CI upper bound below 0.35.
+**Completed since rev. 1:**
+- **V-1 test:** H-091 confirmed on held-out frames. A steering-vector transfer is learned but lexical.
+- **R4 pilot:** H-086's timing is generic.
+- **H-089:** scored when the Mac job finishes.
 
-### R2: the best candidate under confirmatory conditions (≈ 2 weeks)
-- **Question:** does the size criterion (H-071/H-081) transfer across families above every floor, on stimuli we did not write, into a family we never used in development?
-- **Hypothesis:** floor ratio ≤ 0.2; trained cross-family transfer ≥ 0.5 of self.
-- **Rivals:**
-  - R_stats: size adjectives carry magnitude in co-occurrence statistics;
-  - R_recipient: any magnitude-bearing vector moves the recipient (H-079).
-- **Method:**
-  - independent stimuli from a frozen spec, written without repo access;
-  - held-out families: one new ungated family (e.g. Granite-3 2B or StableLM-2-1.6B; check the hooks first) plus Llama-3.2-3B (access already granted).
-- **Controls:**
-  - all R1 floors;
-  - a matched variable that should *not* be shared (a model-specific lexical idiosyncrasy) as a negative control for the method.
-- **Metrics:** transfer ratio and floor ratio with CIs; per-family breakdown.
-- **Outcomes:**
-  - pass → the first calibrated positive finding;
-  - fail with floors high → the size code is a statistics-level variable;
-  - fail with trained transfer low in the held-out family → family-specific, not general.
+These enter R1 as evidence; they do not change the design.
 
-### R3: what exactly is shared (investigative → confirmatory, ≈ 2–3 weeks; only if R2 passes)
-- **Question:** is it the *same causal variable*?
-- **Method:** DAS-style 1–4-D aligned subspaces per model, fit on train. Measure cross-model interchange-intervention accuracy (IIA): set model B's size variable to the value model A computed, and check that B's output follows.
-- **Controls:**
-  - random subspaces of equal dimension;
-  - untrained-donor IIA;
-  - the Makelov-style dormant-pathway check (patch along the subspace's null component).
-- **Outcome meanings:**
-  - high IIA above floors → a shared causal variable;
-  - high transfer but low IIA → shared output effect without a shared variable (R_recipient).
+### R1: candidate discovery and classification (investigative; the confirmatory parts are pre-registered per claim)
 
-### R4: gate for the reserve line (investigative, ≈ 1 week, can run in parallel)
-- **Question:** is the step-512 magnitude format task-specific, or a generic early-training reorganisation?
-- **Method (mostly reuses E3 code and cached checkpoints):**
-  1. **Task reassignment** (Kim et al.): run M2 (held-out-value ridge R²) for 3 unrelated ordered token variables (month names, single-digit counts in words, letters of the alphabet) at the same checkpoints and seeds. Does each show its format onset at the same step?
-  2. **Fixed-step alarm:** compare "format onset predicts behaviour onset" with "step 512 predicts behaviour onset".
-  3. **Corpus floor:** the R² of a PPMI-SVD year embedding with the same probe protocol.
-  4. **Denser grid:** Pythia's 1-2-4-…-512 log steps plus 1000/2000/3000 to localise onset.
-- **Kill:** if all 3 unrelated variables reach format at the same step (± one grid point) and the fixed alarm matches format-onset prediction, H-086 is generic. T stops as a primary candidate, and H-086 is relabelled "early generic magnitude format, consistent with He et al.".
-- **If it survives:** a controlled-training test of recruitment (ORG infrastructure: 2-layer transformers, curriculum order/proximity → comparison vs comparison only; dense checkpoints; ablate the early format and test whether comparison learning slows).
+**Question:** for each candidate variable, which class does the evidence on *development* material support (§3.1)?
 
-### Stopping criteria for the whole programme
-- **After R1+R2:** if no variable is donor-specific in a held-out family, write P1 as a negative/methods paper and stop the primary line.
-- If R4 also kills T, the project has delivered two calibrated negatives and one methods contribution. The next step is then a discussion with the owner, not a new line I choose alone.
-- Do not add model scale or cloud compute until a donor-specific variable exists at small scale.
+**Candidate pool, fixed before any new R1 measurement:**
+- (a) Every historical cross-model claim: the 10 map-based claims audited or pending, H-001, H-071/H-081, H-091.
+- (b) A small open screen, so that the programme is not anchored on our past hypotheses. Each variable must meet two conditions:
+  - it is computed rather than lexically given;
+  - it is testable in 0.5–3B models.
+
+  Pool: numeric magnitude in context (arithmetic result, not the token); operand order/position; negation scope; the identity of a retrieved object (H-034 style); grammatical number agreement; and one invented-rule variable.
+
+  Each screen variable must first pass a **within-model causal-use test** (necessity and sufficiency, below) in ≥ 2 development families before any cross-model measurement.
+
+**Fair comparison across all baselines** (every donor, trained or baseline, gets the identical pipeline):
+- **Information content:** report donor-side decodability of V (held-out probe) for every donor. Report the cross-model effect both raw and conditional on matched donor decodability. A baseline that carries less information about V is not a fair floor for an effect that needs V (the H-085 logic).
+- **Dimensionality:** the same input dimension to the map (PCA to a common k, with results at ≥ 2 values of k), and the same map class and rank.
+- **Normalisation:** the same centring and whitening per donor. Transferred vectors are norm-matched to the trained donor's transferred vector in the recipient space, with dose-response over the same doses.
+- **Alignment:** the same fit data (identical texts, positions and amount), the same regulariser chosen by the same cross-validation on train, and the same outlier filtering (D-012b/D-014).
+- **Layer selection:** each donor gets its *own* best layer, chosen on val by the same rule (D-048). Baselines thus get the same selection advantage as the trained donor. Read on test once.
+- **Validation:** identical splits, seeds (≥ 3 for random-init baselines) and number of items.
+
+**Reporting:**
+- **Primary:** absolute effects in the task's own units (e.g. change in P(correct) or in the greater-than score), each with a 95% bootstrap CI over items × seeds.
+- **Secondary:** ratios (baseline/trained, trained/self), each with a bootstrap CI. A ratio is never reported without both absolute effects.
+- **Thresholds:** the D-047 bands (≤ 0.2 specific, ≥ 0.5 generic) are **operational choices, not criteria of nature**.
+  - Every classification is shown across a grid: specific cut 0.1 / 0.2 / 0.3; generic cut 0.4 / 0.5 / 0.6.
+  - A classification is called robust only if it holds over the whole grid; otherwise it is reported as threshold-dependent.
+- Holm correction over claims within R1.
+
+**External comparisons (separate sub-stage R1-X).**
+- **Selection rule, written before any reproduction:**
+  - published 2024–2026 (peer-reviewed or with ≥ 1 major revision);
+  - claims cross-model transfer or shared structure as *evidence of shared representation*;
+  - the method is specified well enough to reproduce (code or full details);
+  - at least one reported setting is runnable with ungated models ≤ 3B on our hardware.
+- **Sample:** the qualifying list is recorded in DECISIONS with reasons for each exclusion. If more than 3 qualify, choose 3 by a pre-stated random draw.
+- **Faithful reproduction first:**
+  - use the authors' code where it exists; otherwise implement from the paper, with deviations listed;
+  - reproduce *their* reported setting and number within their reported uncertainty before adding any baseline;
+  - if reproduction fails, report the failure as a reproduction result and do not audit it further.
+- **Status of V-1 / H-091:** it is **not** a faithful reproduction of Chen et al. (2025). It is our own construct in their style. It counts as an audit of our construct only.
+- **Two kinds of claim, kept apart:**
+  - an audit of our own historical results supports statements about *our* past claims;
+  - external reproductions plus baselines support statements about *those specific* published claims.
+  - A statement about "the literature" needs a transparent sample and is limited to that sample's selection rule.
+
+**Candidate selection for R2, fixed in advance:**
+- A candidate advances if, on development material, it meets all of these:
+  - the trained cross-family effect's CI excludes 0;
+  - every baseline's absolute effect is below the trained effect, with the CIs of the difference excluding 0;
+  - the classification is robust across the threshold grid.
+- At most 3 candidates advance. If more qualify, rank by the lower CI bound of (trained − strongest baseline).
+- **R1 data are never reused in R2.**
+
+**Outcomes:**
+- **No candidate advances:** report the classification table as the result (apparent / private / undetermined) and go to the stopping rules.
+- **Candidates advance:** run R2.
+
+### R2: independent confirmation (confirmatory, one look)
+
+**Question:** do the R1 candidates classify as functionally shared on material and in models that played no part in developing them?
+
+**Independence measures (all required for the key tests):**
+1. **Frozen specification.** Written by me from R1 and committed with a hash *before* any R2 material exists. It fixes:
+   - the variable;
+   - the task format;
+   - the competence gate;
+   - metrics;
+   - baselines;
+   - analysis code version;
+   - layer-selection rule;
+   - verdict rules and threshold grid.
+2. **Held-out stimuli.** Generated from the spec by a separate agent session that gets only the spec, no repository access and no development results. Limitation, stated openly: same underlying model, so this is independent of our code and results, not of the model. A human author is preferred if the owner can arrange one.
+3. **Held-out model family.** Chosen by rule before any R2 behaviour is seen:
+   - ungated;
+   - ≤ 3B;
+   - hooks verified;
+   - never used in this project.
+
+   Candidates: Granite-3.x-2B, Phi-2, StableLM-2-1.6B, Falcon3-1B. Llama-3.2 is now a development family, since H-081 used it.
+
+   The held-out family must pass the competence gate on separate gate items, or the test is unreadable, not failed.
+4. **Independent scoring.** A second implementation of the scoring and baseline pipeline, written from the spec by a separate agent session without access to `lab/`. Both implementations run. A disagreement beyond the pre-stated tolerance is resolved by the spec, never by which number looks better, and is reported.
+5. **Separation:** R2 uses only candidates and rules fixed at the end of R1.
+
+**Verdict:** per candidate, using the spec's rules (absolute effects with CIs, baselines, threshold grid). The possible verdicts are:
+- functionally shared (confirmed on independent material);
+- not confirmed;
+- unreadable (competence gate failed).
+
+### R3: what is shared, and is it the same causal variable? (investigative → confirmatory; only for R2-confirmed variables)
+
+High interchange-intervention accuracy (IIA) alone does **not** establish a shared causal variable. The tests below run within each model first, then across models.
+
+**Within-model identification (each model separately):**
+- **Necessity:** ablating the variable's subspace (mean and resample ablation, not zeroing) degrades the behaviour, beyond ablating random subspaces of equal dimension.
+- **Sufficiency:** patching only the subspace from a source input moves the output to the source value.
+- **Counterfactual consistency:** setting V to value v produces the behaviour the model shows when V *naturally* equals v, across several values (including held-out values), and across ≥ 2 downstream uses of V (e.g. the size criterion on numbers and on animal sizes).
+- **Restoration:** corrupt the input so V is lost, restore only the subspace, and check that behaviour returns.
+
+**Cross-model:** align the two models' subspaces using data not labelled by V, then repeat sufficiency and counterfactual consistency with the donor's value setting the recipient's V.
+
+**Controls:**
+- **Arbitrary directions:** random subspaces of equal dimension, plus DAS fitted on label-shuffled data. This bounds how much IIA the fitting procedure alone produces.
+- **Untrained models:** DAS fitted in random-init models as a floor for "a subspace that works can always be found".
+- **Overfitting:** DAS fitted on train items, IIA reported on held-out items *and* held-out values. Report the train/test gap.
+- **Out-of-distribution interventions:** check that patched states stay within the natural distribution (norm and Mahalanobis distance against unpatched states at that layer). Report IIA separately for in-distribution and out-of-distribution patches.
+- **Dormant pathways (Makelov et al.):** split the found subspace into the component the model reads naturally and the remainder. If IIA comes from a component unused in clean runs, the claim fails.
+- **Dose-response:** graded interventions along the subspace produce graded, monotone behaviour.
+
+**Outcomes:**
+- **Shared causal variable:** all within-model tests pass in both models and cross-model sufficiency plus consistency hold above the controls.
+- **Shared effect, no shared variable:** cross-model effects exist, but the within-model identification or the controls fail. Reported as such.
+
+### R4: reserve-line gate (done)
+- The task-reassignment pilot is complete: generic by the pre-registered rule (FINDINGS, 16 December).
+- No further reserve work unless §3.2's reopening conditions occur.
+
+### Stopping rules
+- **After R1:** if no candidate meets the advancement rule, publish the classification internally (registry, REPORT, open data). Assess whether the methodological contribution meets §8's bar. Stop the primary line, or narrow it after discussing with the owner. Do not lower the advancement bar after seeing R1.
+- **After R2:** if no candidate is confirmed, conclude that the evidence does not support functionally shared learned variables in the tested families and variables. Report it with the same prominence as a positive.
+- **After R3:** if R2-confirmed variables fail identification, report "shared effect without an identified shared variable". Do not escalate to more models or scale to rescue a variable.
+- **Throughout:** no cloud compute or new gated access without the owner. No scale-up before a variable is identified at small scale.
 
 ---
 
 ## 7. Scientific standards and resources
 
-### Standards (concrete)
-- **Pre-registration:** a dated FINDINGS entry with prediction, kill criterion, layer-selection rule, metric and CI method, before any test read (already practised).
-- **Seeds:** ≥ 3 random-init donor seeds (H-084 showed a single seed is not a floor). Report the seed spread.
-- **Independent implementation:** for the R1/R2 headline numbers, a clean-room re-implementation from a written spec by a separate agent session that has not seen `lab/`. State honestly that this is independent of code, not of the people involved.
-- **Random baselines:** the full floor ladder (§4) for every transfer claim.
-- **Held-out:** items, families and stimulus authors, with the labels kept distinct ("held-out items" ≠ "independent stimuli" ≠ "replicated").
-- **Causal interventions:** interchange (IIA) in preference to additive steering where a variable is claimed.
-- **Statistics:** bootstrap over items × seeds; Holm correction across claims in R1; effect sizes first, p-values second.
-- **Negative results:** reported with the same prominence. The R1 table includes every audited claim.
-- **Open release:** code, stimuli, the frozen specs, run folders and the registry export (CSV).
+### Standards
+- **Pre-registration:** a dated FINDINGS entry before any test read, giving:
+  - the prediction;
+  - kill criteria;
+  - the layer-selection rule;
+  - metrics, with absolute effects primary;
+  - the CI method;
+  - the threshold grid.
+- **Fairness across baselines** (§6, R1): every baseline runs the trained donor's exact pipeline. Any unavoidable asymmetry is listed.
+- **Seeds:** ≥ 3 random-init seeds per baseline; report the spread.
+- **Independent implementation and scoring** for R2 key tests (§6, R2). Limits are stated honestly.
+- **Held-out labels kept distinct:**
+  - held-out items;
+  - held-out frames;
+  - independent stimuli (frozen spec, separate author);
+  - held-out family;
+  - independent implementation;
+  - replicated (all of the above plus an independent group; not available to us).
+- **Statistics:** bootstrap over items × seeds; Holm within a stage; TOST for claims of no effect; thresholds treated as operational with sensitivity grids.
+- **Negative results** are reported with the same prominence.
+- **Open release:** code, specs with hashes, stimuli, run folders and the registry export.
 
 ### Resources
-
-| item | estimate |
-|---|---|
-| R0 | ≈ 10 CPU-h (H-089 ≈ 2 h on the Mac) |
-| R1 | ≈ 40–60 CPU-h, plus corpus PPMI-SVD (≈ 4 h CPU, ≈ 3 GB disk for the sample) |
-| R2 | ≈ 20–30 h; needs new ungated model downloads (≈ 4–6 GB) |
-| R3 | ≈ 20–30 h (DAS training is small) |
-| R4 | ≈ 10–15 h; Pythia checkpoints are partly cached on the Mac (43 GB free, 56 GB HF cache) |
-
-- **Not needed:** cloud compute, money, new gated access. Llama-3.2 access was already granted.
-- **Risk:** container disk is tight (~6 GB free), so heavy runs belong on the Mac.
+- **Compute:** CPU container plus Mac MPS; models ≤ 3B. Rough effort (guesses, not plans):
+  - R1 is the largest stage (dozens of CPU-hours across baselines and seeds);
+  - R2 and R3 are each smaller.
+  - The actual duration depends on download throttling, debugging and what the gates find. It could be a week or a month.
+- **Disk:** container ~6 GB free, so heavy runs go to the Mac (~43 GB free).
+- **Not needed:** money, cloud compute or new gated access.
+- **Possible ask:** a human stimulus author for R2, if available. Separate agent sessions are the fallback.
 
 ---
 
-## 8. Publication strategy
+## 8. Publication strategy (conditional)
 
-**P1 (main, nearly ready):** "Untrained and token-identity floors for cross-model causal transfer in language models."
-- **Content:**
-  - H-084 (single random seeds are not floors);
-  - H-090 (embedding-only donors beat trained ones at token-differing positions);
-  - D-047/D-048 (audit results across our claims, including the layer-maximum artefact);
-  - R1 (the full ladder, with a corpus floor);
-  - V-1 (a direct audit of a published-style steering-transfer claim).
-- **The positive section** comes from R2 if it passes; otherwise the paper is a clean negative/methods paper.
-- **Venue:**
-  - first a workshop (representational alignment / interpretability workshops at ICLR or ICML 2027; check calls);
-  - then TMLR, which rewards careful negative and methods work, over a main-track race.
-- **Time to submission:** 6–8 weeks.
+**No paper is assumed.** Finishing a stage does not by itself justify a paper.
 
-**P2 (conditional on R2/R3):** "A shared size criterion across language model families, calibrated against floors." Main-track candidate if IIA holds across families.
+**A methods paper requires all of these:**
+1. A methodological effect that generalises:
+   - the same baseline changes the interpretation in ≥ 2 model families;
+   - with ≥ 2 measurement techniques (e.g. patching and steering, or patching and interchange);
+   - robust over the threshold grid.
+2. At least one faithful external reproduction (§6, R1-X) in which the baselines are informative, whether they overturn the published interpretation or support it.
+3. A reusable contribution: the matched-baseline protocol as released code, with a fairness checklist.
 
-**P3 (conditional on R4 surviving):** a short note on the task-specific early magnitude format and recruitment. If R4 kills H-086, there is no paper. Contribute the controls to the H-086 record instead.
+If only our own historical audit is available (criterion 2 unmet), the result is an internal report and open data release, possibly a short workshop note *framed as an audit of one lab's claims*, not as evidence about the field.
 
-**Existing results worth publishing as they stand:**
-- H-090 together with H-084, inside P1;
-- the H-031 D-048 story (how a layer maximum on the scored split flips a verdict), as a methods vignette inside P1.
+**A findings paper** ("functionally shared learned variables across LM families") requires:
+- an R2 confirmation;
+- R3 identification for at least one variable.
 
-Rule-code mechanics and vision results are not worth a paper at their current independence level.
+A clean negative R2 (no confirmed shared variable, adequate sensitivity shown) also qualifies as a findings paper. Its framing is "evidence against functional sharing at this scale, for these variables", not "nothing found".
+
+**Reserve-line note:** only if §3.2's reopening conditions occur. At present, R4 makes the H-086 timing claim not publishable as a task-specific precursor.
+
+**Venues and timing** are decided when a bar is met: workshop first for a narrow result, TMLR for careful methods or negative work, main track only for an R3-identified shared variable.
 
 ---
 
@@ -432,24 +494,35 @@ Rule-code mechanics and vision results are not worth a paper at their current in
 
 | action | items |
 |---|---|
-| **Finish** | V-1 (val → pre-register → test); H-089 (scoring); registry relabel; R1 |
-| **Preserve** | all run folders, `lab.db`, FINDINGS (never edited), stimulus generators, organism code, dashboard (read-only) |
-| **Archive (closing summary, then freeze)** | lines B (language/form), C (vision), D (conflict), E (communication), G (affect), F (phase 1); organisms ORG-1..5 |
-| **Pause** | T beyond R4; organisms beyond the R4 recruitment test; H-072, H-002, H-076/77 |
-| **Stop** | new rule-code band mechanics; integration/emergence; nature/convention as a headline; UI features; new vision stimuli |
+| **Finish** | H-089 scoring; R1 pre-registration and candidate pool; corpus-statistics baseline; R1-X selection list |
+| **Preserve** | all run folders, `lab.db`, FINDINGS (never edited), stimulus generators, organism code, dashboard (read-only); every historical verdict stays in the registry with its history |
+| **Archive (closing summary, then freeze)** | lines B, C, D, E, G, F; organisms ORG-1..5 |
+| **Pause** | training dynamics (H-086, H-087/H-088, H-089 follow-ups); organisms; H-072, H-002, H-076/H-077 |
+| **Stop** | rule-code band mechanics; integration/emergence; nature/convention as a headline; UI features; new vision stimuli |
 
 ---
 
-## 10. Immediate next actions (this week, in order)
+## 10. Immediate next actions (in order)
 
-1. **Registry honesty fix:** add status `replicated_seeds`; move H-086 and H-019 to it (H-019 arguably stays, as two independent families, but has one implementation). Note the change in DECISIONS.
-2. **V-1:** finish val (random-init and embedding-only donors), then pre-register the test with the D-047 bands and read it once.
-3. **H-089:** score when the Mac job completes; record the result whatever it is.
-4. **R4 task-reassignment pilot on cached checkpoints:** month names, number words and letters through M2. This is the cheapest decisive test in the plan, so it runs first.
-5. **Write `lab/floors.py` and the R1 pre-registration** (claims list, ladder, metric, bands, CI method).
-6. **Build the corpus-statistics donor** (PPMI-SVD on a CPU-sized text sample).
-7. **Draft the frozen spec for independent size-criterion stimuli** (for R2) and commission them from a fresh agent without repo access.
-8. **Start the P1 outline,** with sections for H-084, H-090, the audit table and V-1.
+**Done since rev. 1:**
+- registry relabel (`replicated_seeds`);
+- V-1 val and test (H-091);
+- R4 pilot (generic).
+
+**Next:**
+1. **H-089:** score when the Mac job completes; record the result.
+2. **R1 pre-registration:**
+   - candidate pool (historical plus open screen, fixed now);
+   - fairness protocol;
+   - absolute-effect metrics;
+   - threshold grid;
+   - advancement rule.
+3. **`lab/floors.py`:** one function that runs any donor (trained, the baselines, the random-init seeds) through an identical pipeline, logging decodability, dimensionality, normalisation and the selected layer per donor.
+4. **Corpus-statistics baseline:** PPMI-SVD on a CPU-sized text sample.
+5. **Re-run existing audits under the fairness protocol** where they deviate. This mainly means matching layer selection per donor and normalisation. Report changes openly. No historical verdict is rewritten; new verdicts are added.
+6. **R1-X:** build the qualifying list of external claims by the written rule. Then attempt faithful reproduction of the selected ones, starting with Chen et al. (2025), using their code if available.
+7. **Open screen:** within-model causal-use tests for the screen variables in 2 development families.
+8. **R2 preparation** (after R1 ends): frozen spec, held-out family hook check, and the independent stimulus and scoring sessions.
 
 ---
 
@@ -457,3 +530,16 @@ Rule-code mechanics and vision results are not worth a paper at their current in
 - "Inside Emergence: Structure-Behaviour Gaps in Language Model Training" (Kim, Raj & Vosoughi) does not exist under that title. The real paper by those authors at NeurIPS 2026 is "Internal Before Behaviour? Controls for Comparing Language Model Training Dynamics". Its message is the *opposite* of supporting a structure-before-behaviour programme: it shows such claims often fail task-specificity controls.
 - He et al. and Wang et al. are correctly cited by ChatGPT (verified).
 - ChatGPT's point that H-074 passed its gate only in Qwen-1.5B is correct (registry: alive).
+
+### Revision log
+- **Rev. 1 (16 December):** original review (D-050).
+- **Rev. 2 (16 December, D-051):** after the owner's review. Changes:
+  1. **Central object:** learned computational variables classified as shared, private or apparent. Transfer is redefined as a measurement technique.
+  2. **R1 fairness protocol:** information content, dimensionality, normalisation, alignment, per-donor layer selection and validation. Absolute effects with CIs come first; thresholds are operational, with a sensitivity grid.
+  3. **External comparisons:** a transparent selection rule and faithful reproduction first. Audits of our own claims are kept apart from claims about the literature. V-1 is reclassified as an audit of our own construct.
+  4. **R2 independence:** frozen spec with hash, separate stimulus author, a never-used model family, independent scoring implementation, and R1/R2 separation. Llama-3.2 is reclassified as a development family.
+  5. **R3 controls:** arbitrary directions, label-shuffled DAS, untrained DAS, overfitting, out-of-distribution interventions, dormant pathways, necessity, sufficiency, counterfactual consistency and restoration.
+  6. **H-081 is a candidate among others,** plus an open screen of computed variables.
+  7. **H-086 in reserve,** with explicit reopening conditions (R4 found its timing generic).
+  8. **Conditional publication bars;** time estimates dropped as plans.
+  - **Additional change, justified by data:** a sixth baseline, the trained-embedding donor (R_token-t). It was added because H-091 showed that an untrained-network floor alone can be passed by learned lexical geometry.
