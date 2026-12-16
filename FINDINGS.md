@@ -8130,3 +8130,67 @@ The val numbers above were seen. These thresholds are set from them; that is sta
 **Caveats, stated now:**
 - This is one run (pilot).
 - Year onset here is measured on val frames, not E3's test frames.
+
+## 2026-12-16 13:41 UTC: Result (investigative): R4 pilot, the step-512 year format is not task-specific. Verdict: generic, by the pre-registered rule
+**Run:** `runs/p2-r4-pilot` (Pythia-160M, original run); scores in `score.json`.
+
+Early-layer max M2 across steps 0 / 64 / 128 / 256 / 512 / 1k / 2k / 3k / 4k / 8k / final:
+
+| variable | curve | onset (half of final) | offset from year (grid points) |
+|---|---|---|---|
+| year (val frames) | −.03 −.02 .14 .27 **.61** .91 .91 .93 .95 .95 .97 | 512 | — |
+| number words | .04 .04 .30 .32 **.44** .64 .80 .83 .85 .84 .88 | 512 | 0 |
+| letters | .19 .05 .08 .06 .12 **.39** .40 .41 .41 .41 .49 | 1000 | 1 |
+| months | −.41 −.42 −.42 −.47 −.49 .08 **.41** .51 .50 .59 .66 | 2000 | 2 |
+
+**Result:**
+- Two of three unrelated ordinal variables reach format within one grid point of the year variable: number words at the same step (512), letters one point later.
+- By the rule fixed before the run, **H-086's timing is generic**, not a task-specific precursor of greater-than behaviour.
+- The year format appears together with the format of number words, which have no greater-than behaviour in our design.
+
+**Observations (beyond the verdict):**
+- The onsets are not one global event: months come much later (2000).
+- The pattern looks like a *numeric* ordinal format emerging in a 128–512 window (number words already reach 0.30 at step 128), with other ordinal sets following later.
+- This is consistent with He et al.'s early reorganisation window and with corpus-statistics accounts (arXiv 2602.15029). Neither was tested here.
+
+**Consequences (per pre-registration and D-050):**
+- H-086 is narrowed to "an early numeric ordinal format, shared with number words, precedes greater-than behaviour".
+- The order is real in 8 runs, but it is neither task-specific nor predictive of behaviour onset (format onset constant; behaviour onset varies).
+- Line T does not become a primary candidate.
+- Recruitment (an early numeric format later used by the comparison circuit) stays an open hypothesis for the organism setting. It is not supported by these data.
+
+**Diagnosis category:** structure detected; the claimed specificity is not there.
+
+**Caveat:** a single run. The rule allowed a decision without seeds, and the verdict did not fall in the "unclear" band.
+
+## 2026-12-16 13:48 UTC: Result (confirmatory, test frames, one look): V-1, all four predictions met. Steering transfer is learned but lexical
+**Run:** `runs/p2-vec-transfer-test`. Recipient's own slope −0.025.
+
+| donor | ratio to own | random direction |
+|---|---|---|
+| trained Pythia-160M | 0.358 | 0.007 |
+| random init, seeds 1/2/3 | 0.070 / 0.042 / 0.081 (mean 0.064 = 0.18× trained) | ≤ 0.013 |
+| Pythia step 0 | 0.082 | 0.002 |
+| trained embedding only | **0.480 (1.34× trained)** | 0.017 |
+| random embedding only | 0.032 | 0.023 |
+
+**Predictions:**
+- **P1 met:** trained ratio 0.36 ≥ 0.20; random direction 0.007.
+- **P2 met:** untrained architecture is 0.18× trained, so donor-specific relative to untrained networks.
+- **P3 met:** trained embeddings are 1.34× trained, at least 0.8× as predicted.
+- **P4 met:** random embeddings are 0.09× trained.
+
+**Result (confirmed on held-out frames; one donor–recipient pair in one family; not replicated):**
+- A year-magnitude steering vector transferred through an affine stitch (Pythia-160M → Pythia-410M, depth 0.25) is a product of learning.
+- But the donor's *trained token embeddings alone* reproduce it, and in fact exceed it.
+- What crosses is learned lexical geometry, not depth computation.
+
+**For P1 (paper):** this is the first case where the floor ladder separates "untrained token identity" from "trained token identity".
+- A steering-transfer claim can pass an untrained-network floor and still be fully explained by the embedding table.
+- Published shallow-depth transfer claims (Chen et al. 2025 style) need both floors.
+
+**Scope limits:**
+- one family (Pythia), one variable, one depth (0.25);
+- the trained-embedding donor is the same family as the recipient.
+
+**Next:** a cross-family recipient, and deeper layers, where the embedding floor should fall if depth computation matters.

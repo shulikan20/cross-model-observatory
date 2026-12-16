@@ -1030,7 +1030,7 @@
    "family": "formation",
    "findings_ref": "",
    "created": "2026-12-16T11:28:21",
-   "updated": "2026-12-16T13:22:06"
+   "updated": "2026-12-16T13:41:58"
   },
   {
    "id": "H-087",
@@ -1079,6 +1079,18 @@
    "findings_ref": "",
    "created": "2026-12-16T13:11:30",
    "updated": "2026-12-16T13:11:30"
+  },
+  {
+   "id": "H-091",
+   "statement": "A year-magnitude steering vector transferred through an affine stitch (Pythia-160M to Pythia-410M, depth 0.25) is donor-specific relative to untrained networks (<=0.2x) but reproduced by the donor's trained input embeddings alone (>=0.8x).",
+   "mode": "confirmatory",
+   "prediction": "P1-P4 of FINDINGS 2026-12-16 V-1 pre-registration",
+   "kill_criterion": "emb:trained < 0.5x trained",
+   "status": "confirmed_heldout",
+   "family": "P",
+   "findings_ref": "",
+   "created": "2026-12-16T13:48:52",
+   "updated": "2026-12-16T13:48:52"
   }
  ],
  "hypothesis_runs": [
@@ -1759,6 +1771,11 @@
   ],
   [
    "H-086",
+   "p2-r4-pilot",
+   "evidence"
+  ],
+  [
+   "H-086",
    "runs/p2-e3",
    "evidence"
   ],
@@ -1785,6 +1802,16 @@
   [
    "H-090",
    "runs/p2-h085e2-val",
+   "evidence"
+  ],
+  [
+   "H-091",
+   "p2-vec-transfer-test",
+   "evidence"
+  ],
+  [
+   "H-091",
+   "p2-vec-transfer-val",
    "evidence"
   ]
  ],
@@ -3210,6 +3237,24 @@
    "replicated_seeds",
    "D-050: relabelled. Repeated across 8 independent training runs (Pythia 160M/410M, PolyPythia seeds) with one implementation, one task and one stimulus set. Not replicated in the ledger sense (new generator from frozen spec plus held-out family).",
    "2026-12-16T13:22:06"
+  ],
+  [
+   "H-086",
+   "replicated_seeds",
+   "R4 pilot (D-050): format onset is not task-specific. Number words reach format at the same step (512), letters one grid point later. Narrowed: an early numeric ordinal format precedes behaviour; it is not a task-specific or predictive precursor.",
+   "2026-12-16T13:41:58"
+  ],
+  [
+   "H-091",
+   "confirmed_heldout",
+   "created",
+   "2026-12-16T13:48:52"
+  ],
+  [
+   "H-091",
+   "confirmed_heldout",
+   "V-1 test: trained 0.36, untrained mean 0.18x, trained-embedding 1.34x, random-embedding 0.09x; all four predictions met",
+   "2026-12-16T13:48:52"
   ]
  ]
 }
