@@ -1,0 +1,7 @@
+{
+ "worker": "mac",
+ "host": "Nazars-MacBook-Pro.local",
+ "started": "2026-12-16T03:05:57+00:00",
+ "heartbeat": "2026-12-16T03:05:57+00:00",
+ "cmd": "python3 -u -m experiments.p2_relations extract-vision --v2 --rand-seeds 1,2,3,4,5 && python3 -u -m experiments.p2_relations_stitch --split explore --models qwen1.5b,smollm1.7b --rand-seeds 1,2,3,4,5 --sources \"dinov2s|mean,vit-sup|mean,vit-rand|mean,vit-rand1|mean,vit-rand2|mean,vit-rand3|mean,vit-rand4|mean,vit-rand5|mean\" --fracs 0.5 --run p2-relations-stitch-randdonor && python3 experiments/p2_relations_randdonor_score.py runs/p2-relations-stitch-randdonor"
+}
