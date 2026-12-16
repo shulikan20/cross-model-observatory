@@ -222,11 +222,11 @@
    "mode": "confirmatory",
    "prediction": "Pythia 160M/410M checkpoints: Spearman(step, cross-family CKA) >=0.8 and gain >=0.2; step0 ~ random floor; 160M-410M CKA rises; senses before translations; 410M > 160M at the end.",
    "kill_criterion": "Spearman(step, xfam) <0.5 or gain <0.1 in either size.",
-   "status": "replicated",
+   "status": "replicated_seeds",
    "family": "convergence",
    "findings_ref": "FINDINGS 2026-12-12 20:00",
    "created": "2026-12-12T19:59:44",
-   "updated": "2026-12-13T00:57:18"
+   "updated": "2026-12-16T13:22:06"
   },
   {
    "id": "H-020",
@@ -1026,11 +1026,11 @@
    "mode": "confirmatory",
    "prediction": "P1-P5 of E3 pre-registration (FINDINGS 2026-12-16)",
    "kill_criterion": "identity M1<0.5 or magnitude M2>=0.5 at step 0",
-   "status": "replicated",
+   "status": "replicated_seeds",
    "family": "formation",
    "findings_ref": "",
    "created": "2026-12-16T11:28:21",
-   "updated": "2026-12-16T12:33:55"
+   "updated": "2026-12-16T13:22:06"
   },
   {
    "id": "H-087",
@@ -3198,6 +3198,18 @@
    "confirmed_heldout",
    "E2 test: diffw trained 0.659, random-init 0.311, emb-trained 0.740 (other-model 0.709), emb-random 0.527; q=1.69. One design (8 rules, 2 recipients).",
    "2026-12-16T13:11:30"
+  ],
+  [
+   "H-019",
+   "replicated_seeds",
+   "D-050: relabelled. Two independently trained families (Pythia, OLMo), one measurement implementation. Not replicated in the ledger sense.",
+   "2026-12-16T13:22:06"
+  ],
+  [
+   "H-086",
+   "replicated_seeds",
+   "D-050: relabelled. Repeated across 8 independent training runs (Pythia 160M/410M, PolyPythia seeds) with one implementation, one task and one stimulus set. Not replicated in the ledger sense (new generator from frozen spec plus held-out family).",
+   "2026-12-16T13:22:06"
   ]
  ]
 }
