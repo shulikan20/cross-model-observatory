@@ -1,0 +1,23 @@
+07:05:46 [transplant] 60 pairs; recipients ['qwen1.5b', 'smollm1.7b']; donors ['qwen0.5b', 'qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b', 'rand0:qwen1.5b', 'rand1:qwen1.5b', 'rand0:smollm1.7b']
+07:05:47 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+07:06:11 [transplant] donor pass olmo1b done
+07:06:22 [transplant] donor pass qwen0.5b done
+07:06:46 [transplant] donor pass qwen1.5b done
+07:07:37 [transplant] donor pass qwen3b done
+07:07:56 [mem] footprint 12.0 GB (settled None, RAM 19 GB)
+07:08:21 [transplant] donor pass rand0:qwen1.5b done
+07:09:15 [transplant] donor pass rand0:smollm1.7b done
+07:10:01 [mem] footprint 11.0 GB (settled None, RAM 19 GB)
+07:10:01 [transplant] donor pass rand1:qwen1.5b done
+07:10:38 [transplant] donor pass smollm1.7b done
+07:12:09 [mem] footprint 15.0 GB (settled None, RAM 19 GB)
+07:12:31 [transplant] qwen1.5b 0/60 operator/plusk gap 2.03
+07:14:14 [mem] footprint 14.0 GB (settled None, RAM 19 GB)
+07:15:49 [transplant] qwen1.5b 10/60 operator/plusk gap 4.73
+07:16:19 [mem] footprint 15.0 GB (settled 15.0, RAM 19 GB)
+07:18:25 [mem] footprint 15.0 GB (settled 15.0, RAM 19 GB)
+07:20:23 [transplant] qwen1.5b 20/60 operator/plus2 gap 4.53
+07:20:31 [mem] footprint 16.0 GB (settled 15.0, RAM 19 GB)
+07:22:36 [mem] footprint 15.0 GB (settled 15.0, RAM 19 GB)
+07:23:44 [transplant] qwen1.5b 30/60 operator/plus2 gap 4.03
+07:24:41 [mem] footprint 15.0 GB (settled 15.0, RAM 19 GB)
