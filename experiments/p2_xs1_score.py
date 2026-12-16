@@ -27,10 +27,19 @@ def layers_of(rows, A):
     return sorted({int(k.split("|")[1]) for r in rows for k in r if k.startswith(f"code:{A}|")})
 
 
+def targets(run):
+    """(primary, consistency) targets from the run's config (XS-1 default maxmin, mm2)."""
+    import yaml
+    c = os.path.join(run, "config.yaml")
+    t = yaml.safe_load(open(c)).get("targets", ["maxmin", "mm2"]) if os.path.exists(c) else ["maxmin", "mm2"]
+    return t[0], t[1]
+
+
 def select(run):
+    P, _ = targets(run)
     sel = {}
     for B, d in load(run).items():
-        rows = [r for r in d["rows"] if r["used"] and r["target"] == "maxmin"]
+        rows = [r for r in d["rows"] if r["used"] and r["target"] == P]
         donors = sorted({k.split(":", 1)[1].rsplit("|", 2)[0] for r in rows for k in r if k.startswith("code:")})
         sel[B] = {}
         for A in donors:
@@ -45,7 +54,7 @@ def classify(run):
     out = {}
     rng = np.random.default_rng(0)
     for B, d in load(run).items():
-        for t in ("maxmin", "mm2"):
+        for t in targets(run):
             R = [r for r in d["rows"] if r["used"] and r["target"] == t]
             if not R:
                 continue
@@ -95,16 +104,17 @@ def classify(run):
     return out
 
 
-def verdict(res):
+def verdict(res, run=None):
+    P, C = targets(run) if run else ("maxmin", "mm2")
     pairs = lambda t, f: sum(f(v) for k, v in res.items() if v["target"] == t)  # noqa: E731
-    rob = pairs("maxmin", lambda v: v["class"] == "trained-specific (robust)")
-    mm2 = pairs("mm2", lambda v: "trained-specific" in v["class"])
-    app = pairs("maxmin", lambda v: "apparent" in v["class"])
-    prv = pairs("maxmin", lambda v: "private" in v["class"])
-    n = pairs("maxmin", lambda v: True)
-    return dict(n_pairs=n, robust_specific_maxmin=rob, specific_mm2=mm2, apparent_maxmin=app, private_maxmin=prv,
-                XS1a=bool(rob >= 4 and mm2 >= 3), XS1b=bool(app >= 3), XS1c=bool(prv >= 3))
-
+    rob = pairs(P, lambda v: v["class"] == "trained-specific (robust)")
+    con = pairs(C, lambda v: "trained-specific" in v["class"])
+    app = pairs(P, lambda v: "apparent" in v["class"])
+    prv = pairs(P, lambda v: "private" in v["class"])
+    n = pairs(P, lambda v: True)
+    # key names kept from XS-1 (maxmin = primary target, mm2 = consistency target); same thresholds for XS-2
+    return dict(n_pairs=n, primary=P, consistency=C, robust_specific_maxmin=rob, specific_mm2=con, apparent_maxmin=app,
+                private_maxmin=prv, XS1a=bool(rob >= 4 and con >= 3), XS1b=bool(app >= 3), XS1c=bool(prv >= 3))
 
 if __name__ == "__main__":
     mode, run = sys.argv[1], sys.argv[2]
@@ -112,7 +122,7 @@ if __name__ == "__main__":
         s = select(run); txt = json.dumps(s, indent=1)
         open(os.path.join(run, "selection.json"), "w").write(txt); print(txt)
     else:
-        r = classify(run); v = verdict(r)
+        r = classify(run); v = verdict(r, run)
         open(os.path.join(run, "score.json"), "w").write(json.dumps(dict(verdict=v, pairs=r), indent=1))
         for k, x in r.items():
             print(f"{k:28s} E={x['E_trained']:+.2f} {np.round(x['E_trained_ci'], 2)} own={x['E_own']:.2f} "

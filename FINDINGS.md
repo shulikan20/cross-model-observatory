@@ -8498,3 +8498,24 @@ If it fails, it is reported as a failed reproduction with a diagnosis.
 So the classification would be *apparent*: a large patch at the trigger positions removes the backdoor whatever its content.
 
 **Kill:** P2–P4 are killed together if noise, own_clean and map_clean are all ≤ 0.2 × the transfer rate. Then the transferred content matters and the effect is trained-specific in this setting.
+
+## 2026-12-16 18:29 UTC: XS-2 pre-registration: cross-family position code (R1 candidate a′, position criterion H-070/H-073), mode: investigative (val) → confirmatory (test)
+**Design:** identical to XS-1 (same models, donors, fit rules, fit data, PCA k, ridge CV, norm matching, random-init seeds, recipient layer frac 0.75). Only these change:
+- the code is the **first → second** rule code (`operator/firstsec` train twins);
+- the targets are **firstsec** (primary) and **fs2** (two-digit operands, consistency);
+- the other-computation baseline is the **maxmin** code.
+
+Donor layers are selected on val by the max mean E on firstsec. Test is read once.
+
+**Stimulus note:** the firstsec/fs2 test items were used in the within-model H-070/H-073 tests (as XS-1's items were in H-071/H-073). They are untouched by any cross-model measurement.
+
+**Classes:** `docs/r1_protocol.md` §4, same grid.
+
+**Outcomes** (same thresholds as XS-1):
+- **XS-2a** (shared, variable-specific): robustly trained-specific on firstsec in ≥ 4/6 ordered pairs, and trained-specific on fs2 in ≥ 3/6.
+- **XS-2b** (apparent): apparent in ≥ 3/6.
+- **XS-2c** (private): private in ≥ 3/6.
+
+**Prediction:** given XS-1, neither XS-2a nor XS-2b holds. More specifically, I expect the same pattern: trained ≫ random-init, with the other-code (maxmin) baseline limiting the Qwen pairs.
+
+**Kill for that prediction:** XS-2a holds.
