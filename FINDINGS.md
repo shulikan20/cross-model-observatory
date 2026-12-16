@@ -8341,3 +8341,32 @@ The gap is uniform over positions.
 - **H-091's weaker claim** "random-init donors far below trained" is killed if the fp32 random-init mean ratio is > 0.5 × trained.
 
 The bf16 values were trained 0.358, emb 0.480 (1.34×) and random-init mean 0.064.
+
+## 2026-12-16 17:10 UTC: XS-1 test result (one look): no pre-registered outcome holds; learned but not variable-specific
+**Result:** `runs/p2-xs1-test/score.json`. Recipient layer frac 0.75; donor layers selected on val; α = 1; 18 test items per pair.
+
+| measure | outcome | pre-registered need |
+|---|---|---|
+| robustly trained-specific on maxmin | 1 of 6 pairs | XS-1a needs ≥ 4 |
+| trained-specific on mm2 | 2 of 6 | XS-1a needs ≥ 3 |
+| apparent | 1 of 6 | XS-1b needs ≥ 3 |
+| private | 0 | XS-1c needs ≥ 3 |
+
+None of XS-1a/b/c holds. Under protocol §5, the size code does **not** advance to R2.
+
+**Absolute effects (Result):**
+- **Above every floor:** in 10 of 12 pair × target cells, the transferred code exceeds every floor with diff CIs excluding 0. The floors are the random-init donors (3 seeds of the donor architecture), a random direction, the shuffled-pair map and the other-computation code. E_trained ranges 0.22–0.81 (CI lower bounds 0.14–0.75).
+- **Random-init donors** stay at E −0.02 to 0.06 everywhere, so the effect needs a *trained* donor.
+- **The limiting control** is the *other-computation code*: the donor's opswap code mapped into the recipient. It reaches ratios of 0.20–0.82 whenever Qwen is donor or recipient (strongest: qwen → smollm, 0.63 and 0.82). So in those pairs part of what moves the recipient's size read-out is a direction shared with a different rule variable, not a size-specific code.
+- **OLMo ↔ SmolLM pairs are clean:**
+
+  | pair | E (maxmin / mm2) | strongest baseline ratio |
+  |---|---|---|
+  | smollm → olmo | 0.37 / 0.52 | ≤ 0.10 |
+  | olmo → smollm | 0.81 / 0.75 | ≤ 0.10 |
+
+  Three of these four cells are robustly trained-specific; the fourth is specific at cut 0.3.
+
+**Diagnosis:** this is not "no structure" (trained ≫ random-init everywhere) and not insufficient sensitivity (CIs are tight). The intervention reaches a learned direction, but in Qwen-involved pairs that direction is not specific to the size variable.
+
+**Hypothesis (exploratory, post hoc, new):** H-093: the size code is variable-specific between OLMo-2 and SmolLM2 but not between either of them and Qwen2.5. This came from looking at test data, so it needs a fresh test on new items (and ideally a new family) before it means anything.

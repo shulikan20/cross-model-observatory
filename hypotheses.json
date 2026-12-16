@@ -1091,6 +1091,30 @@
    "findings_ref": "",
    "created": "2026-12-16T13:48:52",
    "updated": "2026-12-16T13:48:52"
+  },
+  {
+   "id": "H-092",
+   "statement": "XS-1: a trained-specific, variable-specific size code is shared across families (Qwen2.5-1.5B, SmolLM2-1.7B, OLMo-2-1B)",
+   "mode": "confirmatory",
+   "prediction": "XS1a: robustly trained-specific on maxmin in >=4/6 ordered pairs and specific on mm2 in >=3/6",
+   "kill_criterion": "XS1a not met",
+   "status": "refuted",
+   "family": "R1",
+   "findings_ref": "",
+   "created": "2026-12-16T17:10:06",
+   "updated": "2026-12-16T17:10:06"
+  },
+  {
+   "id": "H-093",
+   "statement": "Post hoc: the size code is variable-specific between OLMo-2 and SmolLM2 but not with Qwen2.5",
+   "mode": "exploratory",
+   "prediction": "on fresh items, olmo<->smollm robust-specific; qwen pairs other-code ratio >= 0.4",
+   "kill_criterion": "olmo<->smollm other-code ratio > 0.3 on fresh items",
+   "status": "proposed",
+   "family": "R1",
+   "findings_ref": "",
+   "created": "2026-12-16T17:10:06",
+   "updated": "2026-12-16T17:10:06"
   }
  ],
  "hypothesis_runs": [
@@ -1817,6 +1841,11 @@
   [
    "H-091",
    "p2-vec-transfer-val",
+   "evidence"
+  ],
+  [
+   "H-092",
+   "runs/p2-xs1-test",
    "evidence"
   ]
  ],
@@ -3266,6 +3295,24 @@
    "alive",
    "12 unseen seeds: P1 pooled rho 0.67 met as written, but within-size rho 0.10/0.09 (post-hoc), so the coupling is a size effect and not supported. Descriptor holds: 410M seeds with similar behaviour have depth-0.5 dependence 0.32-0.99.",
    "2026-12-16T15:10:25"
+  ],
+  [
+   "H-092",
+   "refuted",
+   "created",
+   "2026-12-16T17:10:06"
+  ],
+  [
+   "H-092",
+   "refuted",
+   "XS-1 test: robust-specific 1/6 maxmin, 2/6 mm2; trained >> random-init in 10/12 cells, but other-computation (opswap) code reaches 0.20-0.82 of the effect in Qwen pairs. Not advanced to R2.",
+   "2026-12-16T17:10:06"
+  ],
+  [
+   "H-093",
+   "proposed",
+   "created",
+   "2026-12-16T17:10:06"
   ]
  ]
 }
