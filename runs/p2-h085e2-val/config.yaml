@@ -1,0 +1,41 @@
+name: p2-h085e2-val
+date: '2026-12-16'
+mode: investigative
+seed: 0
+splits:
+- val
+contrast_items: true
+footprint_items: true
+rules:
+- operator/opswap
+- operator/ordswap
+- operator/pk5
+- operator/off10
+- operator/maxmin
+- operator/sqswap
+- operator/tens
+- operator/abab
+max_pairs_per_rule: 20
+min_gap: 1.0
+layer_fracs:
+- 0.25
+- 0.4
+- 0.55
+- 0.7
+alphas:
+- 1.0
+n_random: 1
+ridge: 0.1
+extra_corpus: arith
+replace: true
+donors:
+- emb:qwen1.5b
+- emb:smollm1.7b
+- emb:olmo1b
+- emb:rand2:qwen1.5b
+- emb:rand2:smollm1.7b
+recipients:
+- qwen1.5b
+- smollm1.7b
+_note: 'E2 (D-049, FINDINGS 2026-12-16): token-identity donors (input embeddings only)
+  on the H-085 val pairs; scored with the H-085 runs'
