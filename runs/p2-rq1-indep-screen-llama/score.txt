@@ -1,0 +1,6 @@
+== llama3b
+  eligibility: maxmin:Y(22/22), firstsec:n(15/22), nm_more:n(0/22), nm_ftie:n(17/22), an_big:n(0/22), mm2:Y(22/22), fs2:Y(21/22), ex_mm:n(12/22), ex_fs:Y(20/22)
+  S2 source eligible: {'ex_mm': False, 'ex_fs': True}
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}

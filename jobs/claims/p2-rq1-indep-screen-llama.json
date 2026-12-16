@@ -1,7 +1,0 @@
-{
- "worker": "mac",
- "host": "Nazars-MacBook-Pro.local",
- "started": "2026-12-16T04:25:30+00:00",
- "heartbeat": "2026-12-16T04:25:30+00:00",
- "cmd": "python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_indep_screen_llama.yaml && python3 experiments/p2_rq1_score.py p2-rq1-indep-screen-llama"
-}

@@ -1,0 +1,5 @@
+05:25:35 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+05:25:40 [rq1] llama3b: train pairs {'operator/maxmin': 29, 'operator/firstsec': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/ex_mm': 29, 'operator/ex_fs': 29, 'operator/cx_size': 29, 'operator/cx_pos': 29}; eval pairs {'operator/maxmin': 22, 'operator/firstsec': 22, 'operator/nm_more': 22, 'operator/nm_ftie': 22, 'operator/an_big': 22, 'operator/mm2': 22, 'operator/fs2': 22, 'operator/ex_mm': 22, 'operator/ex_fs': 22}
+05:26:59 [rq1] llama3b dose+interchange done (85s)
+05:26:59 [rq1] llama3b done (85s); neutral items {}
+05:26:59 [rq1] done

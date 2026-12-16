@@ -1,0 +1,15 @@
+
+=== 2026-12-16T04:25:32+00:00 mac start: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_indep_screen_llama.yaml && python3 experiments/p2_rq1_score.py p2-rq1-indep-screen-llama
+05:25:35 [mem] footprint 0.3 GB (settled None, RAM 19 GB)
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 3830.61it/s]
+05:25:40 [rq1] llama3b: train pairs {'operator/maxmin': 29, 'operator/firstsec': 29, 'operator/nm_more': 29, 'operator/nm_ftie': 29, 'operator/an_big': 29, 'operator/mm2': 29, 'operator/fs2': 29, 'operator/ex_mm': 29, 'operator/ex_fs': 29, 'operator/cx_size': 29, 'operator/cx_pos': 29}; eval pairs {'operator/maxmin': 22, 'operator/firstsec': 22, 'operator/nm_more': 22, 'operator/nm_ftie': 22, 'operator/an_big': 22, 'operator/mm2': 22, 'operator/fs2': 22, 'operator/ex_mm': 22, 'operator/ex_fs': 22}
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+05:26:59 [rq1] llama3b dose+interchange done (85s)
+05:26:59 [rq1] llama3b done (85s); neutral items {}
+05:26:59 [rq1] done
+== llama3b
+  eligibility: maxmin:Y(22/22), firstsec:n(15/22), nm_more:n(0/22), nm_ftie:n(17/22), an_big:n(0/22), mm2:Y(22/22), fs2:Y(21/22), ex_mm:n(12/22), ex_fs:Y(20/22)
+  S2 source eligible: {'ex_mm': False, 'ex_fs': True}
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
