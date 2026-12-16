@@ -370,7 +370,7 @@
    "family": "D",
    "findings_ref": "2026-12-13 H-031 expectations",
    "created": "2026-12-13T12:35:30",
-   "updated": "2026-12-16T06:49:36"
+   "updated": "2026-12-16T11:18:39"
   },
   {
    "id": "H-032",
@@ -1014,11 +1014,47 @@
    "mode": "exploratory",
    "prediction": "On a new design with token-differing vs token-identical patched positions for the same contrast, random/trained >= 0.5 for token-differing and <= 0.2 for token-identical, with layer chosen on val and read on test.",
    "kill_criterion": "token-identical positions give random/trained >= 0.5, or token-differing give <= 0.2",
-   "status": "proposed",
+   "status": "alive",
    "family": "intervention",
    "findings_ref": "",
    "created": "2026-12-16T06:49:36",
-   "updated": "2026-12-16T06:53:20"
+   "updated": "2026-12-16T11:18:39"
+  },
+  {
+   "id": "H-086",
+   "statement": "Over training (Pythia 160M/410M, greater-than task), token identity of a number is linearly readable at initialisation, a linear magnitude code generalising to unseen values and contexts forms before the behaviour that uses it, and once behaviour exists a rank-1 swap of that code moves a large part of it.",
+   "mode": "confirmatory",
+   "prediction": "P1-P5 of E3 pre-registration (FINDINGS 2026-12-16)",
+   "kill_criterion": "identity M1<0.5 or magnitude M2>=0.5 at step 0",
+   "status": "confirmed_heldout",
+   "family": "formation",
+   "findings_ref": "",
+   "created": "2026-12-16T11:28:21",
+   "updated": "2026-12-16T11:28:21"
+  },
+  {
+   "id": "H-087",
+   "statement": "A learned format is first computed by the transformer blocks and only later written into the input embedding (magnitude code mid-layer at step 512, embedding later).",
+   "mode": "exploratory",
+   "prediction": "in another family/variable, mid-layer format precedes embedding format by >= 1 checkpoint",
+   "kill_criterion": "embedding format reaches half-final at or before mid-layer format",
+   "status": "alive",
+   "family": "formation",
+   "findings_ref": "",
+   "created": "2026-12-16T11:28:21",
+   "updated": "2026-12-16T11:28:21"
+  },
+  {
+   "id": "H-088",
+   "statement": "When a model starts using a learned format for a behaviour, the format is reorganised (early readout transfers poorly to later states), after which it stabilises; the reorganisation coincides with behavioural onset.",
+   "mode": "exploratory",
+   "prediction": "With checkpoints every 100-250 steps between 512 and 2000, the drop in cross-checkpoint readout transfer is concentrated within +-1 checkpoint of the steepest rise in behaviour, in both Pythia sizes",
+   "kill_criterion": "readout transfer drop is spread evenly or precedes/follows behavioural onset by > 2 checkpoints",
+   "status": "alive",
+   "family": "formation",
+   "findings_ref": "",
+   "created": "2026-12-16T11:30:59",
+   "updated": "2026-12-16T11:30:59"
   }
  ],
  "hypothesis_runs": [
@@ -1180,6 +1216,11 @@
   [
    "H-031",
    "p2-rule-transplant-op-rep-randdonor-test",
+   "evidence"
+  ],
+  [
+   "H-031",
+   "runs/p2-h085-test",
    "evidence"
   ],
   [
@@ -1680,6 +1721,21 @@
   [
    "H-084",
    "p2-org5",
+   "evidence"
+  ],
+  [
+   "H-085",
+   "runs/p2-h085-test",
+   "evidence"
+  ],
+  [
+   "H-085",
+   "runs/p2-h085-val",
+   "evidence"
+  ],
+  [
+   "H-086",
+   "runs/p2-e3",
    "evidence"
   ]
  ],
@@ -3021,6 +3077,42 @@
    "proposed",
    "pre-registered test: held-out rules, new seeds, val-selects/test-read (p2-h085-val/test)",
    "2026-12-16T06:53:20"
+  ],
+  [
+   "H-031",
+   "confirmed_heldout",
+   "Scope note (H-085 test, exploratory): processed-part transfer absent on 7 of 8 new rule kinds; present only for operator-identity swap (opswap 0.19). Confirmation holds for its own rules only.",
+   "2026-12-16T11:18:39"
+  ],
+  [
+   "H-085",
+   "alive",
+   "Pre-registered test untestable: trained restw median 0.021 <= 0.05 precondition. diffw ratio 0.47, both 0.17 (likely damage asymmetry). FINDINGS 2026-12-16.",
+   "2026-12-16T11:18:39"
+  ],
+  [
+   "H-086",
+   "confirmed_heldout",
+   "created",
+   "2026-12-16T11:28:21"
+  ],
+  [
+   "H-086",
+   "confirmed_heldout",
+   "E3 test: P1,P2,P3,P5 met in both sizes; P4 met in 410M, missed in 160M by 0.001 (dir/full 0.501). One family, held-out frames.",
+   "2026-12-16T11:28:21"
+  ],
+  [
+   "H-087",
+   "alive",
+   "created",
+   "2026-12-16T11:28:21"
+  ],
+  [
+   "H-088",
+   "alive",
+   "created",
+   "2026-12-16T11:30:59"
   ]
  ]
 }

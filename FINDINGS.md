@@ -7847,3 +7847,131 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - **Limits stated in advance:**
   - one task and one family (Pythia), so nothing about cross-family convergence;
   - M5 is rank-1 only, so a multi-dimensional number code (e.g. periodic features) would read as "partial use", not "no use".
+
+## 2026-12-16 11:18 — Result: H-085 (held-out rules, new random seeds; val selects, test read once): UNTESTABLE as pre-registered
+**Run:** `runs/p2-h085-test/score.txt`. 8 held-out rules, 2 recipients, 5 trained and 4 random-init donors, 60 cells per kind.
+
+| group | trained median | random median | ratio | per random seed |
+|---|---|---|---|---|
+| diffw (token-differing positions) | 0.659 | 0.311 | 0.47 | 0.13 / 0.32 / 0.31 / 0.43 |
+| restw (token-identical, after the difference) | **0.021** | 0.027 | (1.33) | 0.02–0.06 |
+| both | 0.613 | 0.106 | 0.17 | 0.04–0.39 |
+
+**Verdict:** the precondition (trained median > 0.05 in both groups) fails at restw (0.021), so P1, P2 and the kill are **not evaluated**. H-085 stays proposed/alive; it is neither supported nor refuted.
+
+**Diagnosis:** *no detectable structure* in the measured quantity at restw.
+- On these held-out rules, even trained donors move B almost not at all through the token-identical positions.
+- Per rule (trained, test, layer mean): opswap 0.19; every other rule between −0.13 and 0.06 (ordswap, pk5, off10, maxmin, sqswap, tens, abab).
+- The one rule that replaces an operator symbol, like H-031's own rules, is the only one with a processed-position transfer.
+
+**Observations (exploratory; not pre-registered readings):**
+1. **H-031's scope narrows.** Its processed-part transfer (0.14 vs random 0.05) does not generalise to new rule kinds. It appears only for operator-identity swaps. H-031 stays confirmed for its own rules (held-out items), with this scope note.
+2. **At token-differing positions, random donors reach about half of trained ones** (0.47 on new rules; 0.85 on H-031's rules). The seed spread is wide (0.13–0.43), as H-084 predicts. Token positions sit at the generic/intermediate border, not cleanly generic as I expected (P2 assumed ≥ 0.5).
+3. **"both" is donor-specific (0.17), but probably not because trained donors carry more processed information.**
+   - Trained donors give the same value with or without restw (0.66 vs 0.61).
+   - Random donors drop from 0.31 to 0.11 once their mapped states also replace the restw positions. Those states are identical for clean and flip, so they can carry no contrast; they can only damage.
+   - **Hypothesis:** in replacement mode, random-donor maps put B's positions off-distribution, so part of any trained-vs-random gap is *distribution match*, not shared content. This fits H-034's note ("trained donors match B's own state; random ones don't").
+   - **Needed control:** a distribution-matched replacement, e.g. B's own state from a third, unrelated prompt, mapped through the same pipeline. Without it, donor-specific readings from replacement designs are upper bounds on shared content.
+
+**Consequences:**
+- P1 (methods) gains a second confound to report besides token visibility: damage asymmetry in replacement mode.
+- E2 (token-identity donors) proceeds. Its diffw comparison is unaffected; its restw comparison is now uninformative.
+
+## 2026-12-16 11:28 — Result: E3, information vs format vs use over Pythia training (test frames, one look), scored against the pre-registration
+**Run:** `runs/p2-e3/score.txt` (scorer `experiments/p2_e3_score.py`). Greater-than task; Pythia-160M and 410M; 11 checkpoints each.
+
+| | 160M | 410M |
+|---|---|---|
+| P1: identity readable at init (M1 = 1.00) | **met** | **met** |
+| P2: no magnitude format at init (M2 ≤ 0.2), format at final (≥ 0.6) | **met** (0.00 → 0.91 at depth .25) | **met** (−0.09 → 0.94) |
+| P3: format before behaviour | **met**: format at step 512, behaviour at 4000 | **met**: 512 vs 2000 |
+| P4: rank-1 use at final (dir ≥ 0.1, ≥ 3×\|rand\|, dir/full ≤ 0.5) | **not met** by a hair: dir/full = 0.501 (dir 0.49, rand −0.05, full 0.98) | **met** (0.45, 0.01, 1.00) |
+| P5: abrupt behaviour (25% → 75% of final within ≤ 2 intervals) | met (1000 → 4000) | met (1000 → 4000) |
+| Kill | not triggered | not triggered |
+
+**Curves (max format over depths ≤ 0.5 / behaviour):**
+
+| step | 0 | 128 | 512 | 1000 | 2000 | 4000 | final |
+|---|---|---|---|---|---|---|---|
+| 160M format | 0.00 | 0.17 | **0.53** | 0.90 | 0.93 | 0.94 | 0.95 |
+| 160M behaviour | −0.06 | −0.18 | −0.09 | 0.22 | 0.39 | **0.69** | 0.89 |
+| 410M format | −0.09 | 0.23 | **0.61** | 0.91 | 0.93 | 0.93 | 0.95 |
+| 410M behaviour | −0.02 | −0.09 | −0.05 | 0.21 | **0.49** | 0.83 | 0.92 |
+
+**Result (confirmatory within one family, two sizes; held-out frames; not independently replicated):**
+- Which year it is can be read out perfectly at initialisation.
+- A linear magnitude code that generalises to unseen years and sentence frames is absent at init. It forms by step 512, while greater-than behaviour is still at chance.
+- Behaviour follows 1.5k–3.5k steps later.
+- **Once behaviour exists, the model uses the code:** swapping only the rank-1 magnitude direction moves 0.37–0.68 of a full swap from step 1000 onward. A random direction moves about 0.
+
+**Observations (exploratory, not pre-registered):**
+1. **The code is computed before it is stored.** At step 512, format is high in the middle layers (0.53–0.61) but low in the input embedding (0.12 / −0.03). The embedding catches up later (0.81 / 0.69 at step 2000; 0.95 at final). Training first builds the magnitude format in the blocks, then writes it into the token table.
+2. **Identity at the YY position fades with depth over training** (last-layer M1 1.00 → 0.31–0.35). The position keeps format while shedding identity detail, consistent with abstraction.
+3. **P4 in 160M:** the rank-1 direction carries exactly half the effect (0.501). I read P4 as failed, as written. The substantive point is unchanged: a single linear direction carries about half of the causal effect, and the rest is outside it.
+
+**What this says about the programme question (D-049):** on this task, *information is present at initialisation; format is learned before use; use follows.* This is the first direct support for the "information cheap, organisation learned" reading.
+
+**Limits:**
+- one family and one task;
+- format measured as linear decodability only;
+- "before" is limited by checkpoint resolution (128 → 512 → 1000);
+- nothing here concerns cross-model convergence.
+
+**Next:**
+- the same measures in a second family with public checkpoints (OLMo);
+- a second variable with no magnitude prior (e.g. an in-context operator);
+- does the code at step 512 already *match* the final code (cosine), or is it re-organised later?
+
+## 2026-12-16 11:28 — Prediction (exploratory): is the early magnitude code preserved or replaced? (E3 follow-up)
+- **Design** (`experiments/p2_e3_drift.py`): for Pythia-160M/410M at steps 512–final:
+  - fit the year readout on train frames at the embedding and at depth 0.25;
+  - apply each checkpoint's readout to each checkpoint's test states (same run, same coordinates), with a 1-D scale/offset calibration;
+  - also take the cosine between readout directions.
+- **Expectation (exploratory, no kill criterion):**
+  - at depth 0.25, the step-512 readout keeps R² ≥ 0.5 on final states (preserved and refined). My expectation: 50%.
+  - Readout cosines across checkpoints will be low (< 0.3) even where R² transfers, because the ridge weights spread over many correlated directions. So R² is the measure to read, not cosine.
+
+## 2026-12-16 11:30 — Observation (exploratory): the early magnitude code is partly replaced when behaviour appears, then stable
+**Run:** `runs/p2-e3-drift/`. Readout R² (row checkpoint's readout on column checkpoint's test states; 1-D calibration). Readouts are fit on all values here, so the diagonals (~0.98) are higher than E3's held-out-value M2.
+
+**Depth 0.25:**
+
+| readout from → states at | step 1000 | final |
+|---|---|---|
+| 160M, step 512 | 0.83 | **0.57** |
+| 160M, step 1000 | — | 0.88 |
+| 410M, step 512 | 0.89 | **0.71** |
+| 410M, step 1000 | — | 0.93 |
+
+- **Backward:** the final readout on step-512 states gives 0.35 (160M) and 0.41 (410M).
+- **From step 1000 onward, every pair transfers at ≥ 0.87 (160M) and ≥ 0.91 (410M).**
+- Readout cosines between step 512 and later are 0.13–0.50. From step 1000 on, neighbours are 0.6–0.8.
+
+**Embedding:** smooth, gradual drift. The step-512 readout still gives 0.52 / 0.64 on final states, and neighbouring checkpoints transfer at ≥ 0.93.
+
+**Reading (Observation):**
+- My expectation (step-512 readout ≥ 0.5 on final) is met in both sizes, but that is not the interesting part.
+- The structure is *staged*: a first linear magnitude code at step 512 is partly reorganised between 512 and 1000. That is exactly when greater-than behaviour appears (E3: 0.2 at step 1000).
+- After that, the code is stable and drifts slowly.
+- So "format before use" splits into a proto-format, then reorganisation at the onset of use, then a stable format.
+- **Hypothesis (H-088):** the onset of use reorganises a pre-existing format. Test it with finer checkpoints between 512 and 2000, and with a second variable.
+
+**Limits:** same run and same coordinates assumed (one training run, so reasonable). Readouts are linear only. Checkpoint spacing is coarse.
+
+## 2026-12-16 11:31 — Pre-registration: E3b, does format-before-use (H-086) and reorganisation at onset (H-088) recur in independently trained seeds? (confirmatory on held-out models)
+- **Models:** PolyPythia independent training runs (ungated; final = step143000 commit pinned in `lab/models.py`). These seeds differ in initialisation and, I believe, data order (mem). They have never been looked at for this task.
+  - Pythia-160M seeds 1–4;
+  - Pythia-410M seeds 1–2.
+- **What is reused unchanged:**
+  - E3 steps, frames, measures and script: test frames, `--cleanup-steps`;
+  - the drift script `experiments/p2_e3_drift.py` (steps 512, 1000, 2000, 4000, 16000, final);
+  - scoring: `python3 experiments/p2_e3_score.py pythia160m-s1 … pythia410m-s2`.
+- **Disclosure:** the H-088 criterion below was written after seeing the drift matrices of the original seed (160M: 0.83 vs 0.95; 410M: 0.89 vs 0.96). It is tested here only on the new seeds.
+- **Predictions (per run; 6 runs):**
+  - **R1:** P1 and P2 of E3 hold in ≥ 5/6. Expectation: 90%.
+  - **R2:** P3 (format reaches half-final no later than behaviour) holds in ≥ 5/6. Expectation: 70%.
+  - **R3 (H-088):** at depth 0.25, R²(step-512 readout → step-1000 states) ≤ min(later consecutive forward transfers) − 0.05, in ≥ 5/6. Expectation: 55%.
+- **Kills:**
+  - R2 fails in ≥ 3/6: "format before use" is seed-specific, so H-086 is downgraded to its own seed.
+  - R3 fails in ≥ 3/6: H-088 is refuted.
+- **Status note:** passing makes H-086 "replicated across independent training runs, same code and same family". That is not an independent implementation and not a second family.

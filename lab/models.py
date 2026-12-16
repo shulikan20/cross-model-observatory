@@ -23,6 +23,13 @@ MODELS = {
     "pythia160m": ("EleutherAI/pythia-160m", "50f5173d932e8e61f858120bcb800b97af589f46"),
     "pythia410m": ("EleutherAI/pythia-410m", "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f"),
     "pythia1.4b": ("EleutherAI/pythia-1.4b", "fedc38a16eea3bd36a96b906d78d11d2ce18ed79"),
+    # added 2026-12-16 (E3b): PolyPythia independent training seeds; revision = step143000 commit
+    "pythia160m-s1": ("EleutherAI/pythia-160m-seed1", "55b3cacda157ace46fb7f6f5118d79f230fb8158"),
+    "pythia160m-s2": ("EleutherAI/pythia-160m-seed2", "119737fa89f0d5cf8088e07b7f70f6434cb665dc"),
+    "pythia160m-s3": ("EleutherAI/pythia-160m-seed3", "792e6e4c7cbbfe79a250e8d5f5c89537121e56cc"),
+    "pythia160m-s4": ("EleutherAI/pythia-160m-seed4", "9049ed723bba220b41bae58725f5ee9f221322d1"),
+    "pythia410m-s1": ("EleutherAI/pythia-410m-seed1", "a77e7d87906f1c77138c009121f9d6439144663c"),
+    "pythia410m-s2": ("EleutherAI/pythia-410m-seed2", "8f8a4fabfcd5f2504ee550cb33771760d6cec419"),
     # added 2026-12-15: candidate held-out families for RQ1 (ungated; screened for competence before use)
     "stablelm1.6b": ("stabilityai/stablelm-2-1_6b", "f499ead74c53749bd93cebc6ce8bc0d7bdf1eaef"),
     "falcon1b": ("tiiuae/Falcon3-1B-Base", "cb37ef3559b157b5c9d9226296ba01a5162da1f7"),
