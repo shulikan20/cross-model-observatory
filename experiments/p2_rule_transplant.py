@@ -168,8 +168,14 @@ def run_recipient(name, donors, pairs, cfg, log, rng):
             means[key] = (XA.mean(0), XB.mean(0))
         return maps[key]
     results = []
+    cur_fam, done_fams = None, set()
     for pi, (c, f) in enumerate(pairs):
         fam = f"{c['family']}/{c['rule']}"
+        if fam != cur_fam:  # 2026-12-16 (H-085 OOM on the Mac): maps are per held-out rule; free the previous rule's
+            assert fam not in done_fams, "pairs must be grouped by rule (map cache is cleared between rules)"
+            if cur_fam is not None:
+                done_fams.add(cur_fam)
+            maps.clear(); means.clear(); cur_fam = fam
         pc, pf = c["rule_text"] + c["query"], f["rule_text"] + f["query"]
         sp = answer_split(tok, c["answer"], f["answer"])
         if sp is None:
@@ -309,6 +315,6 @@ if __name__ == "__main__":
             if A not in donors:
                 donors[A] = donor_pass(A, pairs, cfg, log)
                 log(f"[transplant] donor pass {A} done")
-        res = run_recipient(B, {A: donors[A] for A in set(cfg["donors"]) | {B}}, pairs, cfg, log, rng)
+        res = run_recipient(B, {A: donors[A] for A in sorted(set(cfg["donors"]) | {B})}, pairs, cfg, log, rng)
         dump(dict(recipient=B, donors=list(donors), items=res, summary=summarise(res)), path)
         log(f"[transplant] recipient {B} done in {time.time() - t0:.0f}s")

@@ -7773,3 +7773,16 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - **Expectation:** P1 60%, P2 20%, kill 10%, untestable (small restw effect on new rules) 15%.
 - **Why it could fail:** random-init transformers still mix earlier tokens into later positions through attention. So restw states of a random net carry some of the token difference (H-031 restw random 0.05 was not 0).
 - **Meaning if supported:** the random-donor floor separates what crosses because tokens differ from what crosses because a trained donor processed the context. Future cross-model claims would be stated per token group.
+
+## 2026-12-16 08:47 — Incident: the H-085 val run exhausted the Mac's memory; fixed and re-queued (no result seen)
+- **Observation:**
+  - The job grew to about 26 GB on an 18 GB Mac whose disk was full (289 MB free), so swap could not grow. The user got macOS's "out of application memory" dialog.
+  - The worker and job were gone by about 08:34 UTC, at recipient smollm1.7b, pair 100 of 148.
+  - Recipient qwen1.5b had finished and is kept (`runs/p2-h085-val/qwen1.5b.json`; the run resumes per recipient). No score has been computed or looked at.
+- **Cause (named):** `run_recipient` caches ridge maps per (donor, held-out rule, layer pair). With 8 held-out rules × 10 donors × 16 layer pairs × 2 maps of up to 2048² float64, that is roughly 6 GB per rule, and the cache was never freed. The 3-rule H-031 run peaked at 18 GB for the same reason.
+- **Fix:** the cache is cleared when the held-out rule changes. Pairs are grouped by rule, and an assert enforces it.
+- **Check:** on a small debug run (qwen0.5b, rand2 donor, 2 pairs per rule), the main statistics (a1, rep_c, rep_f, own) are identical with and without the fix.
+- **Separate finding while checking:** the random controls (rotation, noise, shuffled-row maps) differed even between two runs of the *unchanged* code. The donor dict was built from a Python `set`, whose order changes with hash randomisation, and that changed the order of RNG draws.
+  - This affects the exact values of random controls in all earlier transplant runs. Their distribution is unaffected, so it is a reproducibility gap, not a bias.
+  - The donor order is now sorted, which makes the controls reproducible from here on.
+- **Disk:** I deleted my own finished cache `cache/relations_words_v1` (8 GB) on the Mac.
