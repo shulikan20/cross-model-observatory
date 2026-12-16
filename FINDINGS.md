@@ -8429,3 +8429,10 @@ The recipient's own slope is 0.0248 (bf16) and 0.0250 (fp32).
 H-091 stands. The bf16 degradation of Pythia-160m (+0.5 nats CE) did not measurably change this depth-0.25 vector-transfer measurement.
 
 The other bf16-exposed Pythia results (E3/R4/H-086, H-089) stay flagged until re-run. This audit lowers, but does not remove, the concern for them.
+
+## 2026-12-16 18:16 UTC: R4 fp32 audit pre-registration (D-054), mode: investigative (audit)
+**Method:** re-run `experiments/p2_r4_reassign.py --model pythia160m` with `LAB_DTYPE=float32` on the Mac. The design is identical; the onset rule is unchanged.
+
+**Prediction:** onsets within one checkpoint of the bf16 run (year 512, number 512, letter 1000, month 2000), so the R4 verdict ("generic") holds.
+
+**Kill:** the year onset precedes every other variable's onset by ≥ 2 checkpoints in fp32. That would reverse the verdict to "specific".
