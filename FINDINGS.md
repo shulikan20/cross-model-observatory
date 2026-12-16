@@ -7957,3 +7957,21 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - **Hypothesis (H-088):** the onset of use reorganises a pre-existing format. Test it with finer checkpoints between 512 and 2000, and with a second variable.
 
 **Limits:** same run and same coordinates assumed (one training run, so reasonable). Readouts are linear only. Checkpoint spacing is coarse.
+
+## 2026-12-16 11:31 — Pre-registration: E3b, does format-before-use (H-086) and reorganisation at onset (H-088) recur in independently trained seeds? (confirmatory on held-out models)
+- **Models:** PolyPythia independent training runs (ungated; final = step143000 commit pinned in `lab/models.py`). These seeds differ in initialisation and, I believe, data order (mem). They have never been looked at for this task.
+  - Pythia-160M seeds 1–4;
+  - Pythia-410M seeds 1–2.
+- **What is reused unchanged:**
+  - E3 steps, frames, measures and script: test frames, `--cleanup-steps`;
+  - the drift script `experiments/p2_e3_drift.py` (steps 512, 1000, 2000, 4000, 16000, final);
+  - scoring: `python3 experiments/p2_e3_score.py pythia160m-s1 … pythia410m-s2`.
+- **Disclosure:** the H-088 criterion below was written after seeing the drift matrices of the original seed (160M: 0.83 vs 0.95; 410M: 0.89 vs 0.96). It is tested here only on the new seeds.
+- **Predictions (per run; 6 runs):**
+  - **R1:** P1 and P2 of E3 hold in ≥ 5/6. Expectation: 90%.
+  - **R2:** P3 (format reaches half-final no later than behaviour) holds in ≥ 5/6. Expectation: 70%.
+  - **R3 (H-088):** at depth 0.25, R²(step-512 readout → step-1000 states) ≤ min(later consecutive forward transfers) − 0.05, in ≥ 5/6. Expectation: 55%.
+- **Kills:**
+  - R2 fails in ≥ 3/6: "format before use" is seed-specific, so H-086 is downgraded to its own seed.
+  - R3 fails in ≥ 3/6: H-088 is refuted.
+- **Status note:** passing makes H-086 "replicated across independent training runs, same code and same family". That is not an independent implementation and not a second family.

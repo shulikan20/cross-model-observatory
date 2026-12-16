@@ -51,8 +51,24 @@ def score(size):
     return res
 
 
+def drift_criterion(size):
+    """E3b / H-088: R2(512 readout -> 1000 states) at depth 0.25 is below the minimum of the later consecutive
+    forward transfers (1000->2000, 2000->4000, 4000->16000, 16000->final) by >= 0.05."""
+    f = os.path.join(ROOT, "runs/p2-e3-drift", size + ".json")
+    if not os.path.exists(f):
+        return None
+    M = json.load(open(f))["depth0.25"]["r2_readout_row_on_states_col"]
+    early = M[0][1]; later = min(M[i][i + 1] for i in range(1, len(M) - 1))
+    return dict(r2_512_to_1000=early, min_later_consecutive=later, met=bool(early <= later - 0.05))
+
+
 if __name__ == "__main__":
-    out = {size: score(size) for size in ("pythia160m", "pythia410m")}
+    import sys
+    sizes = sys.argv[1:] or ["pythia160m", "pythia410m"]
+    out = {size: score(size) for size in sizes}
+    for size in sizes:
+        out[size]["H088_drift"] = drift_criterion(size)
     txt = json.dumps(out, indent=1)
-    open(os.path.join(RUN, "score.txt"), "w").write(txt)
+    name = "score.txt" if not sys.argv[1:] else "score_e3b.txt"
+    open(os.path.join(RUN, name), "w").write(txt)
     print(txt)
