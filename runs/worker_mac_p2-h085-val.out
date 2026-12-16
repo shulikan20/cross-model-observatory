@@ -77,3 +77,13 @@ Python(51255) MallocStackLogging: can't turn off malloc stack logging because it
 09:21:07 [transplant] smollm1.7b 80/148 operator/maxmin gap 3.15
 09:25:35 [transplant] smollm1.7b 90/148 operator/maxmin gap 4.06
 09:32:03 [transplant] smollm1.7b 100/148 operator/sqswap gap 1.14
+/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-v8zdg9vn'}
+  warnings.warn(
+
+=== 2026-12-16T08:58:20+00:00 mac start: python3 -u -m experiments.p2_rule_transplant --config configs/p2_h085_val.yaml
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rule_transplant.py", line 36, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
