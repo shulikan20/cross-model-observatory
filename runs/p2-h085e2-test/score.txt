@@ -1,0 +1,68 @@
+{
+ "diffw": {
+  "median": {
+   "trained": 0.659027330041863,
+   "random": 0.31139975974464934,
+   "emb-trained": 0.7399172414702156,
+   "emb-random": 0.5270227531784034
+  },
+  "n_cells": {
+   "trained": 60,
+   "random": 60,
+   "emb-trained": 45,
+   "emb-random": 30
+  },
+  "ratio_to_trained": {
+   "trained": 1.0,
+   "random": 0.47251418196096434,
+   "emb-trained": 1.1227413610042762,
+   "emb-random": 0.7996978716268499
+  }
+ },
+ "restw": {
+  "median": {
+   "trained": 0.020646996673588686,
+   "random": 0.02743070345604793,
+   "emb-trained": 0.0,
+   "emb-random": 0.0
+  },
+  "n_cells": {
+   "trained": 60,
+   "random": 60,
+   "emb-trained": 45,
+   "emb-random": 30
+  },
+  "ratio_to_trained": {
+   "trained": NaN,
+   "random": NaN,
+   "emb-trained": NaN,
+   "emb-random": NaN
+  }
+ },
+ "both": {
+  "median": {
+   "trained": 0.612952504470013,
+   "random": 0.1060218104471763,
+   "emb-trained": 0.3960445003790988,
+   "emb-random": 0.2743200099794194
+  },
+  "n_cells": {
+   "trained": 60,
+   "random": 60,
+   "emb-trained": 45,
+   "emb-random": 30
+  },
+  "ratio_to_trained": {
+   "trained": 1.0,
+   "random": 0.1729690468250026,
+   "emb-trained": 0.6461259192040288,
+   "emb-random": 0.4475387700986867
+  }
+ },
+ "verdict": {
+  "sanity_emb_restw_zero": true,
+  "emb-random / random at diffw": 1.6924314701159913,
+  "E2a": "token identity suffices",
+  "E2b emb-trained >= emb-random at diffw": true
+ }
+}
