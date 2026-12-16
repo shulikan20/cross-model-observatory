@@ -7814,3 +7814,36 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
     - Untestable if trained ≤ 0.05 or random ≤ 0 at diffw.
   - **E2b:** emb-trained ≥ emb-random at diffw (learned token semantics help the map). Expectation: 60%.
 - **Why it matters:** if E2a reads "token identity suffices", the cheapest floor for any cross-model map claim is a mapped embedding lookup, with no network needed. That goes into P1 as the minimal baseline.
+
+## 2026-12-16 11:06 — Observation (E3 sensitivity check, val frames, exploratory) and pre-registration: information vs format vs use over Pythia training (investigative; D-049)
+**Sensitivity check** (`runs/p2-e3-sens`; script `experiments/p2_e3_format.py`; val frames only; Pythia-160M step 0 vs final):
+- **Task:** greater-than ("… from the year 17YY to the year 17"). Every YY is one token.
+- **Identity M1** (100-way, held-out frames): 1.00 at all layers at step 0. Final: 1.00, 1.00, 0.74, 0.47, 0.11 at depth 0 / .25 / .5 / .75 / 1.
+- **Magnitude format M2** (held-out values and frames, R²):
+  - step 0: −0.03 to −0.31;
+  - final: **0.96 at the embedding**, 0.88, 0.58, 0.66, 0.09.
+- **Behaviour M4** (chance-corrected greater-than score): −0.04 at step 0, 0.74 at final.
+- **Use M5** at final (share of the full-state swap moved by a rank-1 magnitude-direction swap at the YY position):
+  - 0.22 at depth 0 and 0.19 at 0.25 (random direction −0.05 / −0.02);
+  - the full swap itself gives 0.88 / 0.82 / 0.36 / −0.01.
+  - At step 0, M5 is undefined: there is no behaviour to move.
+- **Reading (Observation):** the information is present at initialisation and the format is learned, here largely written into the embedding table. The rank-1 magnitude code carries about a quarter of the causal effect.
+- All measures discriminate init from final, so they are sensitive enough to proceed. No measure was changed after this look.
+
+**Pre-registration (test frames, one look per checkpoint):**
+- **Models:** Pythia-160M and Pythia-410M at steps 0, 128, 512, 1000, 2000, 4000, 8000, 16000, 32000, 64000 and final (143000, pinned).
+- **Measures and layers:** as above, unchanged; n_pairs 60. Command:
+  `python3 -m experiments.p2_e3_format --split test --out runs/p2-e3 --cleanup-steps --models ...`
+- **Predictions:**
+  - **P1:** M1 ≥ 0.9 at depth 0 and 0.25 at step 0, both sizes. Expectation: 95%.
+  - **P2:** M2 ≤ 0.2 at every layer at step 0, and ≥ 0.6 at depth 0.25 at final, both sizes. Expectation: 85%.
+  - **P3 (order):** t_format ≤ t_behaviour in both sizes. Expectation: 55%.
+    - t_format = first checkpoint where max M2 over depths ≤ 0.5 reaches half its final value.
+    - t_behaviour = first checkpoint where M4 reaches half its final value.
+    - The alternative, behaviour before linear format, would mean the behaviour first runs on another route.
+  - **P4 (use):** at final, at depth 0.25, M5 dir ≥ 0.1 and ≥ 3 × |rand|, and dir / full ≤ 0.5, both sizes. Expectation: 65%.
+  - **P5 (descriptor, exploratory):** M4 goes from < 25% to > 75% of its final value within ≤ 2 consecutive checkpoint intervals. Expectation: 40%.
+- **Kill** for "information cheap, organisation learned" on this task: M1 < 0.5 at step 0, or M2 ≥ 0.5 at step 0 (either size).
+- **Limits stated in advance:**
+  - one task and one family (Pythia), so nothing about cross-family convergence;
+  - M5 is rank-1 only, so a multi-dimensional number code (e.g. periodic features) would read as "partial use", not "no use".
