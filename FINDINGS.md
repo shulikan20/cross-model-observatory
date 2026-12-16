@@ -8436,3 +8436,39 @@ The other bf16-exposed Pythia results (E3/R4/H-086, H-089) stay flagged until re
 **Prediction:** onsets within one checkpoint of the bf16 run (year 512, number 512, letter 1000, month 2000), so the R4 verdict ("generic") holds.
 
 **Kill:** the year onset precedes every other variable's onset by ≥ 2 checkpoints in fp32. That would reverse the verdict to "specific".
+
+## 2026-12-16 18:23 UTC: R1-X-1 stage 1 result: Chen et al. probe transfer, a narrowly failed reproduction (accuracy); diagnosis: offset only
+**Fidelity: reproduced.** Stitch fitted on 1.81M OpenWebText tokens, α = 1. CE on 200 held-out docs (nats), ours vs paper Table 1:
+
+| | ours | paper |
+|---|---|---|
+| A | 3.63 | 3.60 |
+| B | 3.15 | 3.14 |
+| A→B | 3.82 | 3.99 |
+| B→A | 4.15 | 4.21 |
+| A→B→A | 3.66 | 3.62 |
+| B→A→B | 3.30 | 3.29 |
+
+With α = 0, the round trips are much worse (4.18 / 4.19), consistent with the paper's ablation.
+
+**Probe transfer: the pre-registered criterion fails.** Task-mean accuracy over 16 tasks, 500 test items each:
+
+| probe | accuracy |
+|---|---|
+| A (70m probe on 70m) | 0.924 [0.918, 0.930] |
+| Bgt (160m probe on 160m) | 0.934 [0.928, 0.939] |
+| transfer (70m probe on T↓(160m)), α = 1 | 0.868 [0.861, 0.875] |
+| transfer, α = 0 | 0.820 |
+
+transfer − Bgt = −0.066 [−0.072, −0.059], so the criterion (≥ −0.05) fails. The ≥ 0.70 condition is met.
+
+Per-task: most tasks lose ≤ 0.03. The losses are concentrated in lang:fr (0.514, versus 1.000 for both native probes), amazon_cat:2 (0.676 vs 0.892) and bias_in_bios:19 (0.842 vs 0.940).
+
+**Diagnosis** (exploratory, computed after the look): the transferred probe's **ranking** is preserved.
+- AUC_transfer is within 0.02 of AUC_A in all 16 tasks (lang:fr 0.994 vs 1.000).
+- The accuracy loss is entirely a **shift of the decision offset**: the mean decision value on lang:fr is −2.77 transferred vs +0.03 native, and on amazon_cat:2 −3.07 vs +0.08.
+- Plausible cause: the stitch is fitted on English OpenWebText, so non-English or domain-shifted inputs get a mean shift under T↓. In the §2 terms: *the intervention reaches the representation's direction but not its calibration*.
+
+**Verdict:** a failed reproduction under the pre-registered accuracy criterion. The paper's qualitative claim (a linear direction transfers) is supported on a threshold-free metric, but that metric was chosen after looking.
+
+**Decision (D-055):** stage 2 (the floors) runs as **exploratory**, not confirmatory. Accuracy stays primary as pre-registered; AUC is added as secondary. P2–P4 are kept as written and scored on both metrics.

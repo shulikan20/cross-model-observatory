@@ -119,12 +119,17 @@ def accumulate(donors, docs, a_model, a_tok, bs=8):
         ba = enc(a_tok, texts, CTX_FIT)
         mask = ba["attention_mask"].bool()
         a = hidden(a_model, ba, LA)[mask].double()
+        hs_cache = {}  # one forward per distinct donor model per batch
         for nm, (m, layer, shuf) in donors.items():
-            b = hidden(m, ba, layer)[mask].double()  # same tokenizer (Pythia family): same token ids
+            if id(m) not in hs_cache:
+                with torch.no_grad():
+                    hs_cache[id(m)] = m(**ba, output_hidden_states=True).hidden_states
+            b = hs_cache[id(m)][layer].float()[mask].double()  # same tokenizer (Pythia family): same token ids
             if shuf:
                 b = b[torch.randperm(len(b), generator=rng)]
             z = torch.cat([a, b, torch.ones(len(a), 1, dtype=torch.float64)], 1)
             S[nm] = S.get(nm, 0) + z.T @ z
+        del hs_cache
         n += len(a)
         if (i // bs) % 50 == 0:
             log(f"moments {i + len(texts)}/{len(docs)} docs, {n} tokens")
@@ -212,16 +217,18 @@ def ce_eval(A, B, tok, st, docs, bs=4):
 
 # ---------------------------------------------------------------- probes
 @torch.no_grad()
-def pooled(m, tok, texts, layer, bs=32):
-    """mean over non-padding tokens; also the mean excluding position 0 (secondary)."""
-    out_all, out_no0 = [], []
+def pooled(m, tok, texts, layers, bs=32):
+    """per layer: mean over non-padding tokens, and the mean excluding position 0 (secondary)."""
+    out = {l: ([], []) for l in layers}
     for i in range(0, len(texts), bs):
         b = enc(tok, texts[i:i + bs], CTX_PROBE)
-        h = hidden(m, b, layer).double(); msk = b["attention_mask"].double()[..., None]
-        out_all.append(((h * msk).sum(1) / msk.sum(1)).numpy())
-        m0 = msk.clone(); m0[:, 0] = 0
-        out_no0.append(((h * m0).sum(1) / m0.sum(1).clamp(min=1)).numpy())
-    return np.concatenate(out_all), np.concatenate(out_no0)
+        hs = m(**b, output_hidden_states=True).hidden_states
+        msk = b["attention_mask"].double()[..., None]; m0 = msk.clone(); m0[:, 0] = 0
+        for l in layers:
+            h = hs[l].double()
+            out[l][0].append(((h * msk).sum(1) / msk.sum(1)).numpy())
+            out[l][1].append(((h * m0).sum(1) / m0.sum(1).clamp(min=1)).numpy())
+    return {l: (np.concatenate(a), np.concatenate(b)) for l, (a, b) in out.items()}
 
 
 def fit_probe(X, y, seed=0):
@@ -254,26 +261,30 @@ def main():
     os.makedirs(os.path.dirname(pool_path), exist_ok=True)
     pools = dict(np.load(pool_path)) if os.path.exists(pool_path) else {}
 
-    def get_pool(key, m, layer):
-        if f"{key}|tr" not in pools:
-            t0 = time.time()
-            (pools[f"{key}|tr"], pools[f"{key}|tr0"]) = pooled(m, tok, tr, layer)
-            (pools[f"{key}|te"], pools[f"{key}|te0"]) = pooled(m, tok, te, layer)
-            np.savez(pool_path, **pools); log(f"pooled {key} ({time.time() - t0:.0f}s)")
-    get_pool("A", A, LA)
+    def get_pool(m, keys_layers):
+        todo = [(k, l) for k, l in keys_layers if f"{k}|tr" not in pools]
+        if not todo:
+            return
+        t0 = time.time()
+        ptr, pte = pooled(m, tok, tr, [l for _, l in todo]), pooled(m, tok, te, [l for _, l in todo])
+        for k, l in todo:
+            pools[f"{k}|tr"], pools[f"{k}|tr0"] = ptr[l]
+            pools[f"{k}|te"], pools[f"{k}|te0"] = pte[l]
+        np.savez(pool_path, **pools); log(f"pooled {[k for k, _ in todo]} ({time.time() - t0:.0f}s)")
+    get_pool(A, [("A", LA)])
 
     if args.stage == 1:
         B, _ = load(B_NAME)
         donors = {"trained": (B, LB, False)}
-        get_pool("trained", B, LB)
+        get_pool(B, [("trained", LB)])
     else:
         B, _ = load(B_NAME)
         donors = {"emb": (B, 0, False), "shuf": (B, LB, True)}
-        get_pool("emb", B, 0)
+        get_pool(B, [("emb", 0), ("trained", LB)])
         for k in (1, 2, 3):
             R, _ = load(f"rand{k}:{B_NAME}")
             donors[f"rand{k}"] = (R, LB, False)
-            get_pool(f"rand{k}", R, LB)
+            get_pool(R, [(f"rand{k}", LB)])
         pools["shuf|tr"], pools["shuf|te"] = pools["trained|tr"], pools["trained|te"]
         pools["shuf|tr0"], pools["shuf|te0"] = pools["trained|tr0"], pools["trained|te0"]
 
@@ -312,16 +323,28 @@ def main():
                             pb = fit_probe(pools[f"trained|tr{pk}"][itr], ytr)
                             r["Bgt"] = (pb.predict(pools[f"trained|te{pk}"][ite]) == yte).astype(int).tolist()
                     pa = r["_probeA"]
+                    if "dec:A" not in r:  # decision scores (D-055: AUC added after stage 1, exploratory)
+                        r["dec:A"] = pa.decision_function(pools[f"A|te{pk}"][ite]).tolist()
+                        if args.stage == 2:  # self-contained: trained transfer + Bgt from the stage-1 stitch
+                            stt = dict(np.load(os.path.join(out, "cache", "stitch_trained_a1.npz")))
+                            Xt = pools[f"trained|te{pk}"][ite] @ stt["P_dn"] + stt["b_dn"]
+                            r["dec:transfer:trained|a1"] = pa.decision_function(Xt).tolist()
+                            r["transfer:trained|a1"] = (pa.predict(Xt) == yte).astype(int).tolist()
+                            pb = fit_probe(pools[f"trained|tr{pk}"][itr], ytr)
+                            r["dec:Bgt"] = pb.decision_function(pools[f"trained|te{pk}"][ite]).tolist()
+                            r["Bgt"] = (pb.predict(pools[f"trained|te{pk}"][ite]) == yte).astype(int).tolist()
                     Xd = pools[f"{nm}|te{pk}"][ite] @ st["P_dn"] + st["b_dn"]
                     r[f"transfer:{key}"] = (pa.predict(Xd) == yte).astype(int).tolist()
+                    r[f"dec:transfer:{key}"] = pa.decision_function(Xd).tolist()
                     if f"direct:{nm}" not in r:
                         pd_ = fit_probe(pools[f"{nm}|tr{pk}"][itr], ytr)
                         r[f"direct:{nm}"] = (pd_.predict(pools[f"{nm}|te{pk}"][ite]) == yte).astype(int).tolist()
+                        r[f"dec:direct:{nm}"] = pd_.decision_function(pools[f"{nm}|te{pk}"][ite]).tolist()
     for r in res["probe"].values():
         r.pop("_probeA", None)
     for tk, r in res["probe"].items():
         if tk.endswith("poolall"):
-            log(tk, {k: round(float(np.mean(v)), 3) for k, v in r.items() if k != "y"})
+            log(tk, {k: round(float(np.mean(v)), 3) for k, v in r.items() if k != "y" and not k.startswith("dec:")})
     json.dump(res, open(os.path.join(out, f"stage{args.stage}.json"), "w"))
     log("done")
 

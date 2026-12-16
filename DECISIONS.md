@@ -609,3 +609,10 @@ In answer to your request for an independent reassessment; full reasoning in `do
   - H-091 is the most exposed: degraded deep states and intact embeddings would bias it in exactly its own direction (embedding-only ≥ trained).
   - V-1 test is re-run in fp32 as an audit (FINDINGS entry). Nothing else changes, and no new test look is used for selection.
   - The other Pythia results are listed as "bf16-exposed" in REPORT until re-run.
+
+## D-055 (2026-12-16): R1-X-1 stage 1 failed narrowly; stage 2 runs as exploratory
+- Under protocol §6.2, baselines are added only after a successful reproduction. Stage 1 failed the accuracy criterion (−0.066 vs −0.05), but:
+  - the stitch fidelity reproduces the paper's Table 1;
+  - the shortfall is a pure offset error (AUC preserved within 0.02 on every task).
+- Running the floors anyway is informative about the R1 question (does a random-init donor's stitch also preserve the ranking?), so stage 2 runs, labelled **exploratory**.
+- AUC is added after the look, as secondary. The stage-1 verdict stays "failed reproduction (accuracy criterion)".
