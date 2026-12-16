@@ -1,0 +1,6 @@
+EXPLORATORY floor diagnostic, run p2-org4-w1, K=20 random nets, positions [2, 3, 4], layer 0
+same      n= 40  cos mean +0.74  |cos| mean 0.78  frac cos>0 0.97  rho@0.5 0.94 (n40)  rho@1 0.94 (n40)  rho@2 0.91 (n40)  sign(cos)==sign(sX*sY) 0.42
+disjoint  n= 50  cos mean +0.75  |cos| mean 0.79  frac cos>0 0.98  rho@0.5 0.91 (n50)  rho@1 0.93 (n50)  rho@2 0.91 (n50)  sign(cos)==sign(sX*sY) 0.54
+floor     n=200  cos mean +0.07  |cos| mean 0.64  frac cos>0 0.54  rho@0.5 0.45 (n200)  rho@1 0.45 (n200)  rho@2 0.42 (n200)  sign(cos)==sign(sX*sY) 0.57
+per-net s = cos(pos code, size code): A0:-0.50, A2:+0.23, A3:-0.61, A4:+0.12, A6:+0.79, B1:+0.71, B2:+0.08, B3:-0.43, B4:-0.43, B5:+0.56, rand0:-0.08, rand1:+0.14, rand2:+0.08, rand3:+0.20, rand4:+0.06, rand5:+0.14
+random nets: frac s>0 0.60
