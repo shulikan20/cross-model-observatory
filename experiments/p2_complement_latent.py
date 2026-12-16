@@ -279,7 +279,7 @@ def main():
     log(f"[c2] train variants {len(train)}, eval variants {len(evalw)} ({cfg['splits']})")
     for m in cfg["models"]:
         donor_pass(m, cfg, train, evalw, run, log)
-    for B in cfg["models"]:
+    for B in cfg.get("recipients", cfg["models"]):  # 2026-12-16 (D-047): random-init donors are never recipients
         run_recipient(B, cfg, evalw, run, log)
     log("[c2] done")
 

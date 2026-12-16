@@ -7494,3 +7494,13 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 - **Statistic** (`experiments/p2_stitch_randdonor_score.py`): operator rows, median map_full (C1's quantity) and map_rest (C2's), by donor kind. The permuted-map control is reported alongside.
 - **Readings on map_full:** generic if random ≥ 0.5 × trained; donor-specific if ≤ 0.2 ×.
 - **Expectation:** this is the riskiest case so far for a *full-sequence* stitch. At f 0.5 the recipient's state is partly determined by the token sequence, which any donor encodes. So: generic 45%, intermediate 35%, donor-specific 20%. For map_rest (the "digested part" claim) I expect a lower random value.
+
+## 2026-12-16 01:44 — Prediction: random-init donors for H-034 (exploratory, val; D-047)
+- **Why:** H-034's specificity control (a third object through the same map) cannot catch a donor that carries *token identity* only. At f 0.08 any network, including an untrained one, carries the object token's identity.
+- **Design:** `configs/p2_complement_latent_randdonor.yaml`. Same as the H-034 val run.
+  - Recipients: Qwen-1.5B and SmolLM-1.7B.
+  - Donors: 4 trained models plus rand0/rand1:qwen1.5b and rand0:smollm1.7b.
+  - Depths: f 0.08 and 0.5.
+- **Statistic** (`experiments/p2_complement_randdonor_score.py`): at f 0.08, mean over donors of E(lat) and E(lat) − E(third) (H-034's P1/P2 quantities), by donor kind.
+- **Readings:** generic if random ≥ 0.5 × trained; donor-specific if ≤ 0.2 ×.
+- **Expectation:** generic 65%. A shallow state is mostly lexical identity, so a random donor should pass the object about as well as a trained one. If so, H-034 is reworded as "token identity can be passed through a map" and its "between model families" reading carries no learned-structure content.

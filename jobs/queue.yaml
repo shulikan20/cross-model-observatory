@@ -3,6 +3,11 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-complement-latent-randdonor
+    where: mac   # D-047 audit of H-034 (FINDINGS 2026-12-16 prediction); val only
+    deps: [p2-stitch-arith-randdonor]
+    done: runs/p2-complement-latent-randdonor/score.txt
+    cmd: python3 -u -m experiments.p2_complement_latent --config configs/p2_complement_latent_randdonor.yaml && python3 experiments/p2_complement_latent_score.py runs/p2-complement-latent-randdonor && python3 experiments/p2_complement_randdonor_score.py runs/p2-complement-latent-randdonor
   - id: p2-stitch-arith-randdonor
     where: mac   # D-047 audit of H-029/H-031 (FINDINGS 2026-12-16 prediction); val only
     deps: [p2-rule-transplant-randdonor]
