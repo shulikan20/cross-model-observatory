@@ -507,3 +507,31 @@ In answer to your request for an independent reassessment; full reasoning in `do
   - the board counts lines of evidence.
 - **Your unification view:** not testable with frozen models in context. It is tested by merging and distilling organisms (E5).
 - **Order:** H-085 → token one-hot donor → P1 package (external method + H-001) → E3 Pythia pilot → E5 organism pilot → P2 DAS and composition.
+
+## D-050 (2026-12-16): Research Direction Review, one primary programme ("Calibrated Correspondence")
+- **Document:** `docs/research_programme_v2_2026-12-16.md`, written at the owner's request for an independent review.
+- **Primary programme:** which causally used variables are learned and shared across independently trained LMs after subtracting the floor ladder:
+  - sham;
+  - random direction;
+  - shuffled map;
+  - token identity (embedding-only donor);
+  - corpus statistics (PPMI-SVD donor, new);
+  - multi-seed random-init architecture;
+  - trained same-family;
+  - trained cross-family.
+- **Reserve:** line T (format before behaviour), gated by R4. R4 applies Kim, Raj & Vosoughi's controls (NeurIPS 2026: task reassignment, fixed-step alarm, grid dependence) plus a corpus floor. Kill: unrelated ordered variables reach format at the same step and a fixed alarm predicts as well → H-086 relabelled as a generic early format.
+- **Why not T as primary:**
+  - Tigges et al. 2024 already date greater-than emergence on Pythia;
+  - He et al. 2026 explain decodable-before-expressed by readout lag (window 0.4–1.1% of training);
+  - Kim et al. 2026 show such leads often survive task reassignment;
+  - our t_format = 512 is identical in all 8 runs.
+- **Evidence honesty:** the registry's "replicated" for H-086 contradicts the ledger definition (new generator from frozen spec plus held-out family). Action: introduce `replicated_seeds`.
+- **Stopped:**
+  - new rule-code band mechanics;
+  - integration and emergence;
+  - vision, affect and the communication lines (archive with closing summaries);
+  - nature/convention as a headline;
+  - UI features;
+  - new organism worlds before R2.
+- **Order:** registry relabel → V-1 val/test → H-089 scoring → R4 pilot → `lab/floors.py` and the R1 pre-registration → corpus donor → independent stimuli spec (R2) → P1 outline.
+- **Supersedes:** the order in D-049. D-049's paper lines remain, with P1 first.
