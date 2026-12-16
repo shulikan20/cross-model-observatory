@@ -19,6 +19,8 @@ MODELS = {
     "qwen3b": ("Qwen/Qwen2.5-3B", "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"),
     # phase 2 population (CLAUDE.md section 5)
     # R1-X-1 (Chen et al. reproduction, D-053): deduped Pythia as in the paper
+    "gpt2": ("openai-community/gpt2", "607a30d783dfa663caf39e06633721c8d4cfcd7e"),
+    "gpt2-medium": ("openai-community/gpt2-medium", "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"),
     "pythia70m-dd": ("EleutherAI/pythia-70m-deduped", "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c"),
     "pythia160m-dd": ("EleutherAI/pythia-160m-deduped", "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e"),
     "qwen0.5b": ("Qwen/Qwen2.5-0.5B", "060db6499f32faf8b98477b0a26969ef7d8b9987"),
@@ -129,6 +131,8 @@ def n_layers(model) -> int:
 def blocks(model):
     if hasattr(model, "gpt_neox"):  # Pythia
         return model.gpt_neox.layers
+    if hasattr(model, "transformer") and hasattr(model.transformer, "h"):  # GPT-2 (R1-X-1 confirmatory)
+        return model.transformer.h
     return model.model.layers
 
 

@@ -8673,3 +8673,26 @@ For these mean-pooled topic, language, profession and sentiment tasks, what tran
 **Caveat:** the AUC analysis and the global-shuffle control were both chosen after looking, so this reading is exploratory. A confirmatory version would pre-register AUC and the global shuffle on a fresh model pair, e.g. GPT-2 small → medium (Chen's second ungated setting).
 
 **XS descriptive note (H-096, same data that generated it, so not a test):** across 22 eligible XS-1/XS-2 cells, the shuffled-map E and the other-code E correlate (Spearman ρ = 0.51, p = 0.016). Random-init E does not correlate with the shuffled-map E (ρ = −0.13).
+
+## 2026-12-16 22:12 UTC: R1-X-1b pre-registration: confirmatory test of "learned but lexical" on Chen's GPT-2 setting, mode: confirmatory (held-out model pair)
+**Why:** the Pythia result (embedding-only ≈ trained on AUC, random-init far below) used a metric and a control chosen after looking. This run fixes both beforehand, on the paper's second ungated pair, which no lab experiment has used: gpt2-small L6 ↔ gpt2-medium L10, from Table 1.
+
+**Method:** `experiments/r1x_chen2.py`. Same stitch objective (loss 3, α = 1, exact optimum on moments of 4,000 OpenWebText docs), same 16 probe tasks and probe procedure, fp32.
+
+**Floors replacing B:**
+- random-init gpt2-medium, 3 seeds (L10);
+- gpt2-medium embedding output (`hidden_states[0]`, token + position);
+- a global token shuffle (exact).
+
+**Primary metric:** task-mean AUC, E_auc = (AUC − 0.5)/(AUC_Bgt − 0.5), with bootstrap over test items within tasks. Accuracy is secondary.
+
+**Fidelity check:** CE for A, B, A→B, B→A against the paper's 3.07 / 2.77 / 3.08 / 3.35 (reported).
+
+**Reproduction criterion:** mean AUC_transfer ≥ mean AUC_Bgt − 0.03.
+
+**Predictions** (ratios to trained E_auc):
+- **P1 (lexical):** embedding-only ratio ≥ 0.8. **Kill:** < 0.6.
+- **P2 (learned):** random-init pooled ratio ≤ 0.5. **Kill:** > 0.7.
+- **P3 (control):** global-shuffle ratio ≤ 0.1. **Kill:** > 0.3.
+
+If P1 and P2 both hold, "learned but lexical" counts as confirmed on a held-out model pair. That is not an independent replication.
