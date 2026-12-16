@@ -1018,5 +1018,41 @@
   "kill": "token-identical positions give random/trained >= 0.5, or token-differing give <= 0.2",
   "family": "intervention",
   "updated": "2026-12-16T11:18:39"
+ },
+ {
+  "id": "H-086",
+  "plain": "",
+  "evidence": "",
+  "statement": "Over training (Pythia 160M/410M, greater-than task), token identity of a number is linearly readable at initialisation, a linear magnitude code generalising to unseen values and contexts forms before the behaviour that uses it, and once behaviour exists a rank-1 swap of that code moves a large part of it.",
+  "mode": "confirmatory",
+  "status": "replicated",
+  "prediction": "P1-P5 of E3 pre-registration (FINDINGS 2026-12-16)",
+  "kill": "identity M1<0.5 or magnitude M2>=0.5 at step 0",
+  "family": "formation",
+  "updated": "2026-12-16T12:33:55"
+ },
+ {
+  "id": "H-087",
+  "plain": "",
+  "evidence": "",
+  "statement": "A learned format is first computed by the transformer blocks and only later written into the input embedding (magnitude code mid-layer at step 512, embedding later).",
+  "mode": "exploratory",
+  "status": "supported",
+  "prediction": "in another family/variable, mid-layer format precedes embedding format by >= 1 checkpoint",
+  "kill": "embedding format reaches half-final at or before mid-layer format",
+  "family": "formation",
+  "updated": "2026-12-16T12:33:55"
+ },
+ {
+  "id": "H-088",
+  "plain": "",
+  "evidence": "",
+  "statement": "When a model starts using a learned format for a behaviour, the format is reorganised (early readout transfers poorly to later states), after which it stabilises; the reorganisation coincides with behavioural onset.",
+  "mode": "exploratory",
+  "status": "supported",
+  "prediction": "With checkpoints every 100-250 steps between 512 and 2000, the drop in cross-checkpoint readout transfer is concentrated within +-1 checkpoint of the steepest rise in behaviour, in both Pythia sizes",
+  "kill": "readout transfer drop is spread evenly or precedes/follows behavioural onset by > 2 checkpoints",
+  "family": "formation",
+  "updated": "2026-12-16T12:33:55"
  }
 ]

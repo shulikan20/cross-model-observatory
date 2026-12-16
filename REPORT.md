@@ -16,6 +16,23 @@
 
 ---
 
+## Latest (16 December, afternoon): first direct evidence that organisation is learned on top of available information
+**E3 and E3b: Pythia training curves, greater-than task** (H-086 replicated; H-087 and H-088 supported).
+- **At initialisation,** the year a prompt mentions ("from 1732 to 17__") can be read perfectly from the untrained network. Its *magnitude*, as a linear direction that works on unseen years and sentences, cannot (R² ≈ 0).
+- **By training step 512,** that magnitude code exists, while the greater-than behaviour is still at chance. The behaviour follows at steps 2000–4000.
+- **Once the behaviour exists, the model uses the code:** swapping only that one direction between prompts moves 35–58% of the full effect; a random direction moves about 0.
+- **The early code is partly reorganised at the moment behaviour appears** (steps 512 → 1000), and stays stable afterwards.
+- **The code is computed in the middle layers first** and written into the word-embedding table later.
+- **Replication:** all of this held in the original run and in 6 independently trained Pythia runs (2 sizes). Pre-registered, one look.
+  - It is replication across training runs, *not* a second model family or a second implementation.
+- **Limits:**
+  - one task;
+  - linear readouts only;
+  - coarse checkpoints;
+  - a mundane mechanism (the comparison circuit is simply learned later than a general number-order feature) is still possible.
+
+---
+
 ## Latest (16 December, midday)
 - **H-085 could not be scored as pre-registered (untestable).** On 8 new rules, even trained donors barely move the recipient through token-identical positions (0.02, below the 0.05 floor I fixed in advance).
   - The one exception is the rule that swaps an operator symbol, the same kind as H-031's rules (0.19).
