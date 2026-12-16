@@ -63,7 +63,8 @@
   - Edits that push *one direction* at a few positions can be supplied by any network's word differences (generic).
   - Replacing the *whole* internal state, or subtracting a different-content donor sent through the same map, needs a donor that actually computed the thing (specific).
 - From now on, every map experiment includes random-network donors.
-- Still unaudited: H-020 and H-031 (same family as H-024), H-035 (vision → language; it already had a random-ViT baseline of 0.62).
+- Queued on the Mac: H-031 (replacement transplant), and H-035 with 6 random-ViT seeds instead of one. On explore pairs the single seed already sits on the "generic" boundary (ratio 0.50).
+- Not at risk, by reasoning: H-020 and H-023 claim weak or no transfer, so a random donor can only fail to beat them; H-057 involves no cross-model map. H-020's label-position part is the H-024 mechanism, already audited.
 
 **5. Gemma-2-2B: H-081 confirmed in a second held-out family**, on both the lab and the independently written stimuli.
 - The stated max/min code moves the new numeric max/min task (0.38 / 0.46). The code built from a bare size word does not (−0.03 / −0.01).
