@@ -353,3 +353,5 @@
   text: 'D-048: with the layer chosen on val and read on test, H-024 stays generic and H-031 is intermediate (restored).
     H-085 pre-registered (token-visible vs processed contrasts). The H-085 run exhausted the Mac memory; cause fixed
     (per-rule map cache), donor order made deterministic, worker now uses its own Python. Re-queued.'
+- time: "2026-12-16T09:45Z"
+  what: "Independent programme reassessment written (docs/strategic_review_2026-12-16.md, D-049): central question -> information vs learned organisation; P1 untrained-donor floors, P2 criterion variable, P3 format over training; E2 token one-hot donor, E5 organism merging/distillation for the unification question."
