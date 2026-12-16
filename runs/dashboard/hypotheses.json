@@ -285,7 +285,7 @@
   "prediction": "Test twins, val-chosen layers: classify1 diffw cross-model median >= 0.60",
   "kill": "median < 0.30",
   "family": "D",
-  "updated": "2026-12-16T02:13:47"
+  "updated": "2026-12-16T06:49:36"
  },
  {
   "id": "H-025",
@@ -365,11 +365,11 @@
   "evidence": "Confirmed on held-out prompts: the part of the arithmetic rule a model has already processed can be moved into a model from a different family (Qwen <-> SmolLM <-> OLMo) and still works - about 60% as well as between Qwen models. Models take it up just as readily from other families as from their own. It works when the foreign states REPLACE the recipient's; added on top of the recipient's own reading it barely moves it. (I loosened the success threshold after the first look, and said so; the held-out data were new.)",
   "statement": "Measured by replacement (carried information, not override), the digested operator state transplants across model families with arithmetic-covering maps.",
   "mode": "investigative",
-  "status": "alive",
+  "status": "confirmed_heldout",
   "prediction": "M: qwen-qwen restw rep>=0.15; H: cross-fam >=0.15 and >=0.5x qwen-qwen; repsh<=0.05",
   "kill": "M holds and cross-fam <=0.08",
   "family": "D",
-  "updated": "2026-12-16T05:16:24"
+  "updated": "2026-12-16T06:49:36"
  },
  {
   "id": "H-032",
@@ -1006,5 +1006,17 @@
   "kill": "sign consistent (>=0.9) or |cos|<0.3",
   "family": "methods",
   "updated": "2026-12-16T01:22:17"
+ },
+ {
+  "id": "H-085",
+  "plain": "",
+  "evidence": "",
+  "statement": "A random-init donor reproduces a mapped cross-model transfer to the extent that the donor-side contrast is present in token identity at the patched positions; contrasts that exist only through processed context are donor-specific.",
+  "mode": "exploratory",
+  "status": "proposed",
+  "prediction": "On a new design with token-differing vs token-identical patched positions for the same contrast, random/trained >= 0.5 for token-differing and <= 0.2 for token-identical, with layer chosen on val and read on test.",
+  "kill": "token-identical positions give random/trained >= 0.5, or token-differing give <= 0.2",
+  "family": "intervention",
+  "updated": "2026-12-16T06:49:36"
  }
 ]
