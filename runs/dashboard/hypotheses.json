@@ -281,11 +281,11 @@
   "evidence": "Confirmed on held-out items: yes, 0.85 of the full effect across models (0.84 even between different families). What crosses is the label identity; the rest of the rule text carries ~0.",
   "statement": "A rule whose label is a single token: its in-context state transplanted at the label positions changes another model's answer (label identity transfers across models).",
   "mode": "confirmatory",
-  "status": "confirmed_heldout",
+  "status": "alive",
   "prediction": "Test twins, val-chosen layers: classify1 diffw cross-model median >= 0.60",
   "kill": "median < 0.30",
   "family": "D",
-  "updated": "2026-12-13T05:24:43"
+  "updated": "2026-12-16T02:13:47"
  },
  {
   "id": "H-025",
@@ -297,7 +297,7 @@
   "prediction": "Test twins: self T>=0.30; cross-family task-map T >= 0.75*self; task - bank cross T >= 0.15",
   "kill": "cross-family task T < 0.5*self T",
   "family": "E",
-  "updated": "2026-12-13T05:03:40"
+  "updated": "2026-12-16T01:43:14"
  },
  {
   "id": "H-026",
@@ -437,11 +437,11 @@
   "evidence": "Confirmed on held-out twins (Qwen family): 0.84 of the full switch vs 0.14 random and 0.10 with the general-purpose map. Cross-family not yet tested.",
   "statement": "At 75% depth the rule-dependent part of the query-token state transfers between Qwen models when the map is fit on twin differences of other rules (not with a whole-state map)",
   "mode": "confirmatory",
-  "status": "confirmed_heldout",
+  "status": "alive",
   "prediction": "Q1 diff_out x2 >= 0.5 and >= rand x2 + 0.3; Q0 own >= 0.8; Q2 ridge x1 <= 0.15; Q3 each recipient >= 0.4 (test twins)",
   "kill": "Q1 fails with Q0 met",
   "family": "A. Shared structure that works",
-  "updated": "2026-12-13T21:20:35"
+  "updated": "2026-12-16T01:22:16"
  },
  {
   "id": "H-038",
@@ -449,11 +449,11 @@
   "evidence": "Confirmed on held-out twins: 0.86 of a full switch across families vs 0.13 for random directions (Qwen 0.87, SmolLM 0.53, OLMo 1.13). All tested rules share the add/subtract contrast, so rule-specific transfer is still untested.",
   "statement": "At 75% depth the rule-dependent part of the query-token state transfers between model families (Qwen, SmolLM, OLMo) through a linear map fit on other rules' twin differences",
   "mode": "confirmatory",
-  "status": "confirmed_heldout",
+  "status": "alive",
   "prediction": "R1 cross-family diff_out x2 >= 0.5 and >= rand x2 + 0.3; R0 own >= 0.8; R2 each recipient (n>=10) >= 0.4 (test twins)",
   "kill": "R1 fails with R0 met",
   "family": "A. Shared structure that works",
-  "updated": "2026-12-13T22:34:11"
+  "updated": "2026-12-16T01:22:16"
  },
  {
   "id": "H-039",
@@ -969,7 +969,7 @@
   "prediction": "Pre-registered in FINDINGS 2026-12-15 RQ1 + RQ1 confirmation: NOT_K in >= 2/3 dev models and >= 1 held-out family (registry entry added after the result).",
   "kill": "size = K (S3/S1 >= 0.7) under the confirmation rule.",
   "family": "",
-  "updated": "2026-12-15T23:02:34"
+  "updated": "2026-12-16T00:54:11"
  },
  {
   "id": "H-082",
@@ -981,7 +981,7 @@
   "prediction": "Secondary criterion pre-registered in ORG-1/ORG-2 (H-080 rule applied to the position code): rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3.",
   "kill": "rho_disjoint < 0.5*rho_same.",
   "family": "",
-  "updated": "2026-12-15T23:48:04"
+  "updated": "2026-12-16T00:44:18"
  },
  {
   "id": "H-083",
@@ -989,11 +989,11 @@
   "evidence": "",
   "statement": "In model organisms trained on disjoint halves of the same world, the per-operand-order size (max/min) code transfers across models via a linear map fit without the size contrast as well as between same-data models, and not from random-init models.",
   "mode": "investigative",
-  "status": "supported",
+  "status": "alive",
   "prediction": "rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3 (p2-4, alpha*, per-order codes); method check M3-a prime must pass.",
   "kill": "rho_disjoint < 0.5*rho_same.",
   "family": "",
-  "updated": "2026-12-15T23:48:04"
+  "updated": "2026-12-16T00:44:18"
  },
  {
   "id": "H-084",
@@ -1005,6 +1005,6 @@
   "prediction": "20 random nets: |cos|>=0.5, sign fraction 0.25-0.75, wide rho spread",
   "kill": "sign consistent (>=0.9) or |cos|<0.3",
   "family": "methods",
-  "updated": "2026-12-15T23:38:23"
+  "updated": "2026-12-16T01:22:17"
  }
 ]
