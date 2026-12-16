@@ -1,11 +1,11 @@
 """H-089 test (FINDINGS 2026-12-16 pre-registration): across unseen PolyPythia seeds (finals only), Spearman rho between
 mid-depth (0.5) full-patch dependence and depth-0.75 identity M1; and between read-out dependence and behaviour M4.
     python3 experiments/p2_h089_score.py"""
-import json, os, glob
+import json, os, glob, sys
 import numpy as np
 from scipy.stats import spearmanr
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUN = os.path.join(ROOT, "runs/p2-h089")
+RUN = os.path.join(ROOT, sys.argv[1] if len(sys.argv) > 1 else "runs/p2-h089")  # arg: D-054 fp32 audit
 SEEDS = [f"pythia160m-s{k}" for k in range(5, 10)] + [f"pythia410m-s{k}" for k in range(3, 10)]
 rows = []
 for b in SEEDS:

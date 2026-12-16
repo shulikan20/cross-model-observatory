@@ -8544,3 +8544,12 @@ Cosine stays ≥ 0.99 throughout.
 The error accumulates with depth, which fits both audits: depth ≤ 0.5 measurements were unchanged.
 
 **Rule from now on (D-054):** Pythia ≤ 160m runs in fp32. Any earlier bf16 Pythia-160m result that relies on layers ≥ 5 is flagged; H-089 is the main one.
+
+## 2026-12-16 18:51 UTC: H-089 fp32 audit pre-registration (D-054), mode: investigative (audit)
+**Method:** re-run the H-089 measurement (12 unseen PolyPythia seeds, test split) with `LAB_DTYPE=float32` into `runs/p2-h089-fp32`. Score with the same script.
+
+**Prediction:** the conclusions are unchanged:
+- the within-size coupling ρ stays |ρ| < 0.3;
+- the descriptor spread (read-out dependence across 410m seeds with similar behaviour) persists.
+
+**Kill:** within-size ρ ≥ 0.5 in either size in fp32. That would reverse "coupling not supported".
