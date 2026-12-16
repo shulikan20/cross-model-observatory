@@ -8696,3 +8696,16 @@ For these mean-pooled topic, language, profession and sentiment tasks, what tran
 - **P3 (control):** global-shuffle ratio ≤ 0.1. **Kill:** > 0.3.
 
 If P1 and P2 both hold, "learned but lexical" counts as confirmed on a held-out model pair. That is not an independent replication.
+
+## 2026-12-16 22:20 UTC: R1-X-1c pre-registration: corpus-statistics floor (PPMI-SVD) for the Chen Pythia setting, mode: exploratory
+**Donor:** static PPMI-SVD token vectors in place of pythia-160m-dd L4 states.
+- Counts: OpenWebText shard docs 4,200–24,199 (disjoint from the stitch-fit and CE docs), Pythia tokenizer.
+- Vocabulary: the top 20k token ids; others get a zero vector.
+- Window: symmetric ±5.
+- Weighting: PPMI with context smoothing 0.75, then truncated SVD to 256 dims (U·√S).
+
+Same stitch objective (α = 1) on the same 4,000 fit docs, and the same 16 probe tasks. Metrics: AUC (as in R1-X-1b) and accuracy. A probe trained directly on pooled PPMI vectors is also reported.
+
+**Prediction:** PPMI AUC ratio to trained ≥ 0.8. These tasks are lexical, so plain co-occurrence statistics should carry most of what transfers.
+
+**Kill:** ratio < 0.5. Then learned embeddings carry something beyond window co-occurrence statistics.
