@@ -8746,3 +8746,23 @@ Same stitch objective (α = 1) on the same 4,000 fit docs, and the same 16 probe
 **Partial:** if exactly one OLMo ↔ SmolLM cell is robust and the other is specific only at 0.3, H-093 stays alive as threshold-dependent.
 
 **Caveat (written now):** this tests item generalisation within one stimulus family only. It is not a new model family (Granite, Phi-2 and Danube2 are reserved for R2).
+
+## 2026-12-16 22:38 UTC: Result: R1-X-1c, PPMI-SVD corpus-statistics floor in the Chen Pythia setting. Prediction met
+**Run:** `runs/r1x-chen/ppmi.json` (container, `experiments/r1x_chen_ppmi.py`). Counts: 17.9M tokens from OWT docs 4,200–24,199; top-20k vocabulary covers 96.4% of tokens; window ±5; PPMI with 0.75 smoothing; SVD k = 256. Stitch loss (α = 1): 0.72 at the OLS start, 0.43 at the optimum.
+
+| donor into the 70m-L3 probe | mean AUC | E_auc | ratio to trained |
+|---|---|---|---|
+| trained (160m-dd L4) | 0.964 | 0.977 | 1.00 |
+| embedding-only | 0.957 | 0.962 | 0.98 |
+| **PPMI-SVD (static, no network)** | **0.935** | **0.916** | **0.94** |
+| within-batch shuffle | 0.900 | 0.843 | 0.86 |
+| random-init (3 seeds) | 0.66 | 0.34 | 0.35 |
+| global shuffle | 0.39 | −0.24 | ≤ 0 |
+
+- **Prediction (ratio ≥ 0.8) met; kill (< 0.5) not met.**
+- Accuracy with the A probe's own threshold is 0.61; with a probe fitted directly on pooled PPMI it is 0.92. The mapped PPMI vectors carry the ranking but sit off the A probe's offset, the same failure mode as stage 1, only larger.
+- Per task, PPMI trails trained most on sentiment (AUC 0.80 vs 0.92) and on Amazon category (0.87 vs 0.93). It matches on topic and language.
+
+**Interpretation (Hypothesis):** in this setting, linear probe transfer through a stitch is almost fully reproduced by a donor with no network at all, only window co-occurrence statistics. The metric therefore cannot separate "learned shared representation" from "shared lexical statistics" on these tasks. The small remaining gap (0.06 of trained) concentrates on sentiment, the least lexical task here.
+
+**Status:** H-097 stays alive pending R1-X-1b (GPT-2, queued). The floor ladder for this family is now R_token-t 0.98 → R_stats 0.94 → R_arch 0.35. A trained-specific claim would need a margin over 0.98, not over 0.35.

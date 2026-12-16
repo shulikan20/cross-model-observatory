@@ -16,6 +16,33 @@
 
 ---
 
+## R1, continued (16 December, just before midnight): a no-network floor matches Chen's transfer; H-089 audit clean
+
+**Plain summary:**
+- A donor with **no neural network at all** reproduces 0.94 of the Chen probe transfer. It is static word vectors built from co-occurrence counts (PPMI-SVD over 18M OpenWebText tokens).
+- So on these 16 lexical tasks, probe transfer through a stitch cannot tell a shared learned representation from shared word statistics.
+- The H-089 fp32 re-run changes nothing: the bf16 flag is cleared.
+- **Next:** the H-093 fresh-items test and the GPT-2 replication (R1-X-1b) are queued on the Mac.
+
+**Numbers (R1-X-1c, exploratory, pre-registered):** AUC ratio to the trained donor.
+
+| donor | AUC ratio |
+|---|---|
+| trained | 1.00 |
+| embedding-only | 0.98 |
+| PPMI-SVD | **0.94** (prediction ≥ 0.8 met) |
+| random-init | 0.35 |
+
+PPMI trails trained mainly on sentiment (AUC 0.80 vs 0.92). Accuracy at the original probe's threshold is only 0.61: the ranking transfers, the offset does not.
+
+**H-089 audit:**
+- Within-size coupling ρ = −0.10 (160M) and 0.09 (410M); the bf16 values were 0.10 and 0.09.
+- The read-out-dependence spread is unchanged at 0.32–0.99.
+
+**Housekeeping:** fixed a bug that repeated the D-047 notes on the hypothesis board at every regeneration.
+
+---
+
 ## R1, continued (16 December, late night): two external reproductions, the position code, audits
 
 **Plain summary:** both external claims reproduce in their own terms, and both shrink under our floors, in different ways.
