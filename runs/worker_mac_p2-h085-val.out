@@ -117,3 +117,15 @@ ModuleNotFoundError: No module named 'numpy'
 10:14:40 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
 10:16:43 [mem] footprint 18.0 GB (settled 17.0, RAM 19 GB)
 10:18:47 [mem] footprint 18.0 GB (settled 17.0, RAM 19 GB)
+10:20:50 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:22:54 [mem] footprint 16.0 GB (settled 17.0, RAM 19 GB)
+10:24:57 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:27:00 [mem] footprint 18.0 GB (settled 17.0, RAM 19 GB)
+10:29:03 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:31:07 [mem] footprint 18.0 GB (settled 17.0, RAM 19 GB)
+10:32:50 [transplant] smollm1.7b 80/148 operator/maxmin gap 3.15
+10:33:10 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:35:13 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:37:16 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
+10:37:26 [transplant] smollm1.7b 90/148 operator/maxmin gap 4.06
+10:39:20 [mem] footprint 17.0 GB (settled 17.0, RAM 19 GB)
