@@ -23,3 +23,10 @@
 20:51:23 [oozeer] 10 {'normal': True, 'replace': False, 'own': False, 'transfer': False, 'noise': False, 'own_clean': True, 'map_clean': True, 'rand_src': False}
 20:54:12 [oozeer] 20 {'normal': True, 'replace': False, 'own': True, 'transfer': True, 'noise': False, 'own_clean': True, 'map_clean': True, 'rand_src': True}
 20:56:55 [oozeer] 30 {'normal': True, 'replace': False, 'own': False, 'transfer': False, 'noise': False, 'own_clean': True, 'map_clean': True, 'rand_src': False}
+20:59:58 [oozeer] 40 {'normal': True, 'replace': False, 'own': False, 'transfer': False, 'noise': False, 'own_clean': True, 'map_clean': True, 'rand_src': False}
+21:02:53 [oozeer] 50 {'normal': True, 'replace': False, 'own': False, 'transfer': False, 'noise': False, 'own_clean': False, 'map_clean': False, 'rand_src': False}
+21:05:42 [oozeer] 60 {'normal': True, 'replace': False, 'own': True, 'transfer': True, 'noise': True, 'own_clean': True, 'map_clean': True, 'rand_src': True}
+21:08:13 [oozeer] 70 {'normal': True, 'replace': False, 'own': False, 'transfer': False, 'noise': False, 'own_clean': False, 'map_clean': False, 'rand_src': False}
+21:10:40 [oozeer] 80 {'normal': True, 'replace': False, 'own': False, 'transfer': False, 'noise': True, 'own_clean': True, 'map_clean': True, 'rand_src': False}
+21:13:29 [oozeer] 90 {'normal': True, 'replace': False, 'own': False, 'transfer': False, 'noise': True, 'own_clean': True, 'map_clean': True, 'rand_src': False}
+21:16:21 [oozeer] 100 {'normal': True, 'replace': False, 'own': False, 'transfer': False, 'noise': False, 'own_clean': True, 'map_clean': True, 'rand_src': False}
