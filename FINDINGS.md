@@ -7486,3 +7486,11 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 - **Reading:** the late final-position state carries world-specific content that only a trained donor supplies. The shuffled-world subtraction already removes any generic push from the map. H-025 stands.
 - **Limit:** one random seed. A low value is less ambiguous than a high one here: a generic effect would have to be absent in this seed *and* cancelled by the shuffled control.
 - **Design lesson:** a content-specific control (the same map applied to another item's state) protects against the H-084 artefact. H-038 reported such a control ("other") but did not subtract it. So "subtract an other-content donor through the same map" is a second acceptable floor alongside random-init donors.
+
+## 2026-12-16 01:43 — Prediction: random-init donors for the H-029/H-031 operator stitch (exploratory, val; D-047)
+- **Design:** `configs/p2_stitch_arith_randdonor.yaml`. Same as the H-029 val stitching run (arith-covering ridge map, rule holdout), at f 0.5 only.
+  - Recipient: Qwen-1.5B.
+  - Donors: Qwen-0.5B and Qwen-3B (trained), plus rand0/rand1:qwen0.5b and rand0:qwen1.5b. All share the tokenizer, so tokens align exactly.
+- **Statistic** (`experiments/p2_stitch_randdonor_score.py`): operator rows, median map_full (C1's quantity) and map_rest (C2's), by donor kind. The permuted-map control is reported alongside.
+- **Readings on map_full:** generic if random ≥ 0.5 × trained; donor-specific if ≤ 0.2 ×.
+- **Expectation:** this is the riskiest case so far for a *full-sequence* stitch. At f 0.5 the recipient's state is partly determined by the token sequence, which any donor encodes. So: generic 45%, intermediate 35%, donor-specific 20%. For map_rest (the "digested part" claim) I expect a lower random value.
