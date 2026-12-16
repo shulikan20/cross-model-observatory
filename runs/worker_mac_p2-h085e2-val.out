@@ -49,3 +49,16 @@
 12:52:59 [transplant] smollm1.7b 10/148 operator/opswap gap 4.98
 12:54:02 [mem] footprint 10.0 GB (settled 10.0, RAM 19 GB)
 12:56:05 [mem] footprint 11.0 GB (settled 10.0, RAM 19 GB)
+12:58:08 [mem] footprint 12.0 GB (settled 10.0, RAM 19 GB)
+13:00:11 [mem] footprint 12.0 GB (settled 10.0, RAM 19 GB)
+13:02:15 [mem] footprint 12.0 GB (settled 10.0, RAM 19 GB)
+13:03:15 [transplant] smollm1.7b 80/148 operator/maxmin gap 3.15
+13:04:18 [mem] footprint 11.0 GB (settled 10.0, RAM 19 GB)
+13:06:16 [transplant] smollm1.7b 90/148 operator/maxmin gap 4.06
+13:06:21 [mem] footprint 10.0 GB (settled 10.0, RAM 19 GB)
+13:08:16 [transplant] smollm1.7b 100/148 operator/sqswap gap 1.14
+13:08:24 [mem] footprint 11.0 GB (settled 10.0, RAM 19 GB)
+13:10:27 [mem] footprint 11.0 GB (settled 10.0, RAM 19 GB)
+13:11:28 [transplant] smollm1.7b 120/148 operator/tens gap 1.22
+13:12:30 [mem] footprint 11.0 GB (settled 10.0, RAM 19 GB)
+13:13:22 [transplant] recipient smollm1.7b done in 1464s
