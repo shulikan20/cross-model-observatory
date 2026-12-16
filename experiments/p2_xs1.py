@@ -191,13 +191,15 @@ def main():
                 u = rng.standard_normal(own[-k:].shape)
                 vecs[f"rand{j}"] = u
             for (A, la, kind), v in tv.items():
-                if len(v) >= k:
-                    vecs[f"{kind}:{A}|{la}"] = v[-k:]
+                vecs[f"{kind}:{A}|{la}"] = v[-min(k, len(v)):]
             row["sham"] = E(margin(p["if_"], pr, Q, fb))
             for nm, v in vecs.items():
-                v = v * (tn / (np.linalg.norm(v) + 1e-12))
+                # 2026-12-16 fix (after val; SmolLM splits the rule symbol, so donors' codes can have fewer query
+                # positions than B): apply each vector at B's last len(v) positions, norm-matched to B's own code there.
+                kv = len(v)
+                v = v * (np.linalg.norm(own[-kv:]) / (np.linalg.norm(v) + 1e-12))
                 for al in cfg["alphas"]:
-                    row[f"{nm}|{al:g}"] = E(margin(p["if_"], pr, Q, fb + al * v))
+                    row[f"{nm}|{al:g}"] = E(margin(p["if_"], pr, Q, fb + al * np.vstack([np.zeros((k - kv, v.shape[1])), v])))
             rows.append(row)
         dump(dict(B=B, layer_b=lb, rows=rows, info=info), path)
         log(f"[xs1] B={B} done: {sum(r['used'] for r in rows)} used rows ({time.time() - t0:.0f}s)")

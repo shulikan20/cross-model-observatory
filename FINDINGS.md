@@ -8250,3 +8250,10 @@ Early-layer max M2 across steps 0 / 64 / 128 / 256 / 512 / 1k / 2k / 3k / 4k / 8
 **Kill for the candidate:** XS-1b or XS-1c on test. The size criterion then does not advance, and H-081 remains a within-model result.
 
 **Val disclosure:** the val read is development material. It may inform layer selection only; the metric, classification and thresholds above are fixed now.
+
+## 2026-12-16 16:35 UTC: Note: XS-1 val bug fix (data loss for the SmolLM recipient)
+- **The bug:** SmolLM's tokenizer splits the rule symbol, so its maxmin twins have 9 query positions where Qwen and OLMo have 8. The script required a donor code to be at least as long as B's position count, so every donor vector for B = SmolLM was silently skipped (no rows).
+- **The fix:** each vector is applied at B's last len(v) positions (alignment from the end, as for the map), norm-matched to B's own code there.
+- **Effect on other recipients:** none; for them len(v) ≥ k always held.
+- **What is re-run:** only `B_smollm1.7b` on val, from cached states.
+- **What does not change:** the metric, conditions and thresholds.
