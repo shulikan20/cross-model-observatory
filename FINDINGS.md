@@ -8028,3 +8028,40 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
   - **Descriptor:** the spread of depth-0.5 dependence is ≥ 0.3 (max − min). Expectation: 75%.
 - **Kill:** ρ in P1 ≤ 0.2 refutes the read-out/identity coupling. The seed-specific depth itself is the descriptor.
 - **Disclosure:** both variables come from the same forward-pass family of measures (M1 and M5 at the same model). A shared dependence on "how deep the YY token stays relevant" is exactly what the hypothesis claims, not a confound.
+
+## 2026-12-16 13:11 — Result: E2, at token-differing positions cross-model "transfer" is token identity: a mapped embedding lookup does as well as a trained network
+**Run:** `runs/p2-h085e2-test/score.txt`. Same pairs, recipients, maps, statistic and selection as H-085. Layer chosen on val, read on test once.
+
+| donor kind (diffw) | median | ratio to trained full networks | cells |
+|---|---|---|---|
+| trained full networks | 0.659 | 1.00 | 60 |
+| random-init full networks | 0.311 | 0.47 | 60 |
+| **trained input embeddings only** | **0.740** | **1.12** | 45 |
+| — of which another model's embeddings | 0.709 | 1.08 | 30 |
+| random-init input embeddings only | 0.527 | 0.80 | 30 |
+
+**Against the pre-registration:**
+- **Sanity met:** embedding donors give exactly 0 at restw, as they must.
+- **E2a met, "token identity suffices":** q = 0.80 / 0.47 = 1.69 ≥ 0.8.
+- **E2b met:** trained embeddings ≥ random embeddings (0.74 vs 0.53).
+
+**Result (investigative, held-out rules):**
+- At positions where the two prompts differ in their tokens, everything a full trained donor transfers through a fitted map is also transferred by that token's *input embedding*, with no transformer processing at all. Another model's embedding table does as well.
+- An untrained network transfers *less* than its own raw embeddings (0.31 vs 0.53). Random processing scrambles identity; it does not add anything.
+- Learned word embeddings add over random ones (0.74 vs 0.53). That is lexical semantics, still with no context processing.
+
+**Per recipient:** SmolLM-1.7B receives about 0.8 from *any* embedding, random included. Qwen-1.5B receives 0.23–0.51. How much a recipient can be steered at the token positions depends mostly on the recipient.
+
+**"Both" groups (observation):**
+- Embedding donors 0.40 / 0.27, against random-init networks 0.11 and trained networks 0.61.
+- At restw, embedding donors carry no contrast either, but damage B less than random-init network states do.
+- That is consistent with the damage-asymmetry hypothesis (H-085 entry): the "both" gap between trained and random-init networks is partly off-distribution damage.
+
+**Consequences:**
+- **For P1:** the minimal floor for any map-based cross-model claim at token-differing positions is a mapped embedding lookup. Such claims carry no evidence about shared *processing*.
+- **Claims affected:**
+  - H-024 (already generic);
+  - the diffw parts of H-020 and H-031 (H-031's own claim is restw);
+  - and, by the same logic, any steering or patching transfer at positions whose tokens differ.
+- Claims at token-identical or late final positions with content subtraction (H-025, H-029, H-031 restw) are not touched.
+- **H-090 added:** confirmed_heldout, investigative, one design.

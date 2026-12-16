@@ -1067,6 +1067,18 @@
    "findings_ref": "",
    "created": "2026-12-16T12:35:12",
    "updated": "2026-12-16T12:35:12"
+  },
+  {
+   "id": "H-090",
+   "statement": "At positions where two prompts differ in their tokens, map-based cross-model transfer is reproduced by a token-identity donor (the input embedding, no processing; also another model's embeddings), so such transfer carries no evidence of shared processing; untrained networks transfer less than their own embeddings.",
+   "mode": "investigative",
+   "prediction": "E2 (FINDINGS 2026-12-16): emb-random ratio >= 0.8 x random-init ratio at diffw; emb-trained >= emb-random",
+   "kill_criterion": "emb-random ratio <= 0.5 x random-init ratio",
+   "status": "confirmed_heldout",
+   "family": "audit",
+   "findings_ref": "",
+   "created": "2026-12-16T13:11:30",
+   "updated": "2026-12-16T13:11:30"
   }
  ],
  "hypothesis_runs": [
@@ -1763,6 +1775,16 @@
   [
    "H-088",
    "runs/p2-e3-drift",
+   "evidence"
+  ],
+  [
+   "H-090",
+   "runs/p2-h085e2-test",
+   "evidence"
+  ],
+  [
+   "H-090",
+   "runs/p2-h085e2-val",
    "evidence"
   ]
  ],
@@ -3164,6 +3186,18 @@
    "alive",
    "created",
    "2026-12-16T12:35:12"
+  ],
+  [
+   "H-090",
+   "confirmed_heldout",
+   "created",
+   "2026-12-16T13:11:30"
+  ],
+  [
+   "H-090",
+   "confirmed_heldout",
+   "E2 test: diffw trained 0.659, random-init 0.311, emb-trained 0.740 (other-model 0.709), emb-random 0.527; q=1.69. One design (8 rules, 2 recipients).",
+   "2026-12-16T13:11:30"
   ]
  ]
 }

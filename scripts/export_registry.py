@@ -23,7 +23,7 @@ LINE_NAMES = {
     "T": "formation over training (Pythia checkpoints; E3/E3b)",
     "O": "model organisms (synthetic worlds)",
 }
-EXTRA_LINES = {"H-084": "P", "H-085": "P", "H-086": "T", "H-087": "T", "H-088": "T", "H-089": "T",
+EXTRA_LINES = {"H-084": "P", "H-085": "P", "H-086": "T", "H-087": "T", "H-088": "T", "H-089": "T", "H-090": "P",
                "H-080": "O", "H-082": "O", "H-083": "O"}
 EVIDENCE_NOTES = {
     "H-001": "independently replicated (our replication of an external paper)",
