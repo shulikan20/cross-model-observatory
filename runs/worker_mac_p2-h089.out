@@ -1,0 +1,68 @@
+
+=== 2026-12-16T13:09:30+00:00 mac start: python3 -u -m experiments.p2_e3_format --split test --out runs/p2-h089 --models pythia160m-s5,pythia160m-s6,pythia160m-s7,pythia160m-s8,pythia160m-s9,pythia410m-s3,pythia410m-s4,pythia410m-s5,pythia410m-s6,pythia410m-s7,pythia410m-s8,pythia410m-s9 && python3 experiments/p2_h089_score.py
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 8895.15it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPTNeoXTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_e3_format.py", line 222, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_e3_format.py", line 186, in main
+    Htr, _ = run(model, tr, yy_ids, layers)
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_e3_format.py", line 67, in run
+    o = model(input_ids=ids, attention_mask=mask, output_hidden_states=True)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py", line 434, in forward
+    outputs: BaseModelOutputWithPast = self.gpt_neox(
+                                       ~~~~~~~~~~~~~^
+        input_ids,
+        ^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py", line 326, in forward
+    inputs_embeds = self.embed_in(input_ids)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+    return F.embedding(
+           ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<5 lines>...
+        self.sparse,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/nazar/Claude/Projects/cross-model-observatory/.venv/lib/python3.14/site-packages/torch/nn/functional.py", line 2621, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Passed CPU tensor to MPS op
