@@ -8766,3 +8766,20 @@ Same stitch objective (α = 1) on the same 4,000 fit docs, and the same 16 probe
 **Interpretation (Hypothesis):** in this setting, linear probe transfer through a stitch is almost fully reproduced by a donor with no network at all, only window co-occurrence statistics. The metric therefore cannot separate "learned shared representation" from "shared lexical statistics" on these tasks. The small remaining gap (0.06 of trained) concentrates on sentiment, the least lexical task here.
 
 **Status:** H-097 stays alive pending R1-X-1b (GPT-2, queued). The floor ladder for this family is now R_token-t 0.98 → R_stats 0.94 → R_arch 0.35. A trained-specific claim would need a margin over 0.98, not over 0.35.
+
+## 2026-12-16 22:40 UTC: R1-X-1d pre-registration: PPMI-SVD floor in the GPT-2 setting, mode: exploratory
+Written before any R1-X-1b (GPT-2) result exists; the Mac job is still running.
+
+**Question:** does the R1-X-1c finding (a no-network co-occurrence donor reaches 0.94 of trained AUC) hold in a second model family and tokenizer?
+
+**Method:** `experiments/r1x_chen2_ppmi.py` (container, CPU, fp32), using `lab/floors.py`.
+- Recipient A = GPT-2 small, layer 6, as in R1-X-1b.
+- PPMI-SVD built exactly as in 1c (OWT docs 4,200–24,199, GPT-2 tokenizer, top-20k, window ±5, smoothing 0.75, k = 256).
+- Stitch α = 1 on the same 4,000 fit docs.
+- The A probe is refit on CPU A pools. The trained-donor AUC and the Bgt normaliser come from R1-X-1b's `results.json` decision scores (same deterministic tasks).
+
+**Prediction:** PPMI AUC ratio to trained ≥ 0.8.
+
+**Kill:** < 0.5.
+
+**Not a replacement:** this does not alter R1-X-1b's pre-registered P1–P3. It adds one rung (R_stats) to its ladder.
