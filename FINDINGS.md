@@ -7659,3 +7659,7 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - **Diagnosis:** insufficient measurement sensitivity. The intervention is weak in this model at this depth and α, so the target cannot discriminate sources. It is not a failure of H-081.
 - **No re-run with a different α or layer on test.** That would be tuning after the look. A Llama check would need a new pre-registration with settings chosen on train/val. It is not planned: H-081 already holds in two held-out families.
 - **H-081 status unchanged:** confirmed in Falcon3-3B and Gemma-2-2B; not tested in Llama-3.2-3B.
+
+## 2026-12-16 04:27 — Observation: Llama-3.2-3B screen on the independent stimuli (TRAIN only)
+- `runs/p2-rq1-indep-screen-llama`: maxmin 22/22 and mm2 22/22 pass the size rules. nm_more 0/22, an_big 0/22, firstsec 15/22 and ex_mm 12/22 fail.
+- The pre-registered independent-stimuli test (`p2-rq1-llama-indep`) therefore runs as queued. The lab test was unreadable because the reach gate failed, not because of competence. So the same reach failure is likely here; my expectation for "unreadable" on this set is now 60%. This is a post-look update of the expectation only; the rule is unchanged.
