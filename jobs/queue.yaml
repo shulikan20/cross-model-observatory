@@ -3,6 +3,16 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-h085-val
+    where: mac   # H-085 (FINDINGS 2026-12-16 pre-registration): held-out rules, new random seeds; val run selects layer pairs
+    deps: []
+    done: runs/p2-h085-val/smollm1.7b.json
+    cmd: python3 -u -m experiments.p2_rule_transplant --config configs/p2_h085_val.yaml
+  - id: p2-h085-test
+    where: mac   # H-085 test run, read once with layer pairs chosen on val
+    deps: [p2-h085-val]
+    done: runs/p2-h085-test/score.txt
+    cmd: python3 -u -m experiments.p2_rule_transplant --config configs/p2_h085_test.yaml && python3 experiments/p2_h085_score.py
   - id: p2-rule-transplant-randdonor-test
     where: mac   # D-048 cross-validated random-donor audit of H-024 (FINDINGS 2026-12-16 pre-registration); test twins, one look
     deps: []

@@ -7750,3 +7750,26 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - **H-031:** partly supported (intermediate after cross-validation).
 - The two differ in the way the token-identity account predicts: H-024's patched positions differ in tokens between twins, so any network carries the contrast; H-031's restw positions don't, so the contrast has to come from processing.
 - **Hypothesis H-085** (proposed, exploratory, from these two results only): a random-init donor reproduces a mapped transfer to the extent that the contrast is present in token identity at the patched positions.
+
+## 2026-12-16 06:53 — Pre-registration: H-085, do random-init donors reach only the token-visible part of a transfer? (val selects, test read once; held-out rules and new seeds)
+- **H-085 (proposed after the D-048 results):** a random-init donor reproduces a mapped transfer to the extent that the contrast is present in token identity at the patched positions.
+- **Derivation data:** in the H-031 operator runs, with the layer pair chosen on val and read on test:
+  - diffw (positions where twin tokens differ): ratio 0.85;
+  - restw (token-identical positions after the difference): ratio 0.37.
+- **This test uses new material only:**
+  - 8 operator rules never used in any transplant run (opswap, ordswap, pk5, off10, maxmin, sqswap, tens, abab; opt-in flags `contrast_items` / `footprint_items`, earlier runs unchanged). All 8 give usable twins in all 3 tokenisers (17–20 val pairs each).
+  - 4 new random-init donors: rand2:qwen1.5b, rand3:qwen1.5b, rand2:smollm1.7b, rand2:olmo1b.
+- **Design:**
+  - Same transplant code as H-031: replacement contrast, arith-covering maps, layer fracs 0.25/0.4/0.55/0.7.
+  - Trained donors: the 5 models. Recipients: qwen1.5b and smollm1.7b.
+  - Two runs: `p2-h085-val` chooses the layer pair per (rule, donor, recipient, group); `p2-h085-test` is read once.
+- **Scorer:** `experiments/p2_h085_score.py`, written now. It uses `xval` from `p2_randdonor_xval_score.py`, which was refactored and still reproduces the H-031 numbers (0.37).
+  - Statistic: (rep_c − rep_f) − (repsh_c − repsh_f). Ratio = random median / trained median.
+- **Predictions:**
+  - **Precondition:** trained median > 0.05 in both groups; otherwise untestable.
+  - **P1 (key):** ratio_restw ≤ ratio_diffw − 0.20.
+  - **P2 (strong form):** ratio_diffw ≥ 0.5 and ratio_restw ≤ 0.2.
+  - **Kill:** ratio_restw ≥ ratio_diffw.
+- **Expectation:** P1 60%, P2 20%, kill 10%, untestable (small restw effect on new rules) 15%.
+- **Why it could fail:** random-init transformers still mix earlier tokens into later positions through attention. So restw states of a random net carry some of the token difference (H-031 restw random 0.05 was not 0).
+- **Meaning if supported:** the random-donor floor separates what crosses because tokens differ from what crosses because a trained donor processed the context. Future cross-model claims would be stated per token group.

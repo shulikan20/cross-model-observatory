@@ -21,7 +21,7 @@ from collections import defaultdict
 import numpy as np
 
 
-def cells(run, mode):
+def cells(run, mode, group="restw"):
     """(rule, A, B) -> {layer: statistic}."""
     out = defaultdict(dict)
     for p in glob.glob(os.path.join(run, "*.json")):
@@ -36,20 +36,21 @@ def cells(run, mode):
             rule, A, lay, g, stat = parts
             if mode == "h024" and rule.startswith("classify1/") and g == "diffw":
                 c[(rule, A, lay)][stat] = v["mean"]
-            elif mode == "h031" and rule.startswith("operator/") and g == "restw":
+            elif mode in ("h031", "rep") and rule.startswith("operator/") and g == (group if mode == "rep" else "restw"):
                 c[(rule, A, lay)][stat] = v["mean"]
         for (rule, A, lay), x in c.items():
             if A == B:
                 continue
             if mode == "h024" and "a1" in x:
                 out[(rule, A, B)][lay] = x["a1"] - max(x.get(y, 0) for y in ("randrot", "noise", "shuffit"))
-            elif mode == "h031" and "rep_c" in x:
+            elif mode in ("h031", "rep") and "rep_c" in x:
                 out[(rule, A, B)][lay] = (x["rep_c"] - x["rep_f"]) - (x["repsh_c"] - x["repsh_f"])
     return out
 
 
-def main(mode, val_run, test_run):
-    V, T = cells(val_run, mode), cells(test_run, mode)
+def xval(mode, val_run, test_run, group="restw"):
+    """Choose the layer on val per cell, read test; -> dict of medians (no file written)."""
+    V, T = cells(val_run, mode, group), cells(test_run, mode, group)
     read = {}
     for key, lv in V.items():
         if key not in T:
@@ -72,6 +73,11 @@ def main(mode, val_run, test_run):
     else:
         out["ratio"] = r / t
         out["reading"] = "generic" if r >= 0.5 * t else ("donor-specific" if r <= 0.2 * t else "intermediate")
+    return out
+
+
+def main(mode, val_run, test_run):
+    out = xval(mode, val_run, test_run)
     s = json.dumps(out, indent=1)
     print(s); open(os.path.join(test_run, "score.txt"), "w").write(s + "\n")
 

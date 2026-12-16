@@ -1018,7 +1018,7 @@
    "family": "intervention",
    "findings_ref": "",
    "created": "2026-12-16T06:49:36",
-   "updated": "2026-12-16T06:49:36"
+   "updated": "2026-12-16T06:53:20"
   }
  ],
  "hypothesis_runs": [
@@ -3015,6 +3015,12 @@
    "proposed",
    "created",
    "2026-12-16T06:49:36"
+  ],
+  [
+   "H-085",
+   "proposed",
+   "pre-registered test: held-out rules, new seeds, val-selects/test-read (p2-h085-val/test)",
+   "2026-12-16T06:53:20"
   ]
  ]
 }

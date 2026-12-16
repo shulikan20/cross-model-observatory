@@ -285,7 +285,9 @@ if __name__ == "__main__":
     make_run_dir(cfg, run)
     log = Logger(os.path.join(run, "log.txt"))
     rng = np.random.default_rng(cfg["seed"])
-    items = [i for i in all_items(cfg["seed"]) if i["split"] in cfg["splits"]
+    # 2026-12-16 (H-085): opt-in held-out rule sets; the map-fitting corpus (corpus_texts) is unchanged
+    items = [i for i in all_items(cfg["seed"], contrast=cfg.get("contrast_items", False),
+                                  footprint=cfg.get("footprint_items", False)) if i["split"] in cfg["splits"]
              and f"{i['family']}/{i['rule']}" in cfg["rules"]]
     pairs = pair_items(items)
     cap = a.limit or cfg.get("max_pairs_per_rule")
