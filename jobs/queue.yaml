@@ -3,6 +3,11 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-h089
+    where: mac   # H-089 (FINDINGS 2026-12-16 pre-registration): read-out depth vs identity across 12 unseen PolyPythia seeds (finals only)
+    deps: [p2-h085e2-test]
+    done: runs/p2-h089/score.txt
+    cmd: python3 -u -m experiments.p2_e3_format --split test --out runs/p2-h089 --models pythia160m-s5,pythia160m-s6,pythia160m-s7,pythia160m-s8,pythia160m-s9,pythia410m-s3,pythia410m-s4,pythia410m-s5,pythia410m-s6,pythia410m-s7,pythia410m-s8,pythia410m-s9 && python3 experiments/p2_h089_score.py
   - id: p2-h085e2-val
     where: mac   # E2 (D-049; FINDINGS 2026-12-16 pre-registration): token-identity (embedding-only) donors on the H-085 val pairs
     deps: [p2-h085-test]

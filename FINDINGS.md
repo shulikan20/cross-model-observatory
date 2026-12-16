@@ -8018,3 +8018,13 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
   - *Where* the variable is handed on is not.
   - This is a mild "same function, different internal routing" (framework F6) **within one architecture and dataset**, and a caution for cross-model work: even identical-architecture seeds do not use the same depth.
 - **Hypothesis H-089 (to test):** across seeds, the final read-out depth is not predicted by behaviour level. Seeds with a deeper read-out keep more identity detail at depth 0.75. Test: rank correlation over ≥ 8 seeds; prediction ρ > 0.5.
+
+## 2026-12-16 12:35 — Pre-registration: H-089 on 12 unseen PolyPythia seeds (exploratory → investigative)
+- **Models (never looked at, finals only):** Pythia-160M seeds 5–9 and Pythia-410M seeds 3–9, pinned step143000 commits in `lab/models.py`.
+- **Method:** the E3 script on test frames, unchanged. The job runs on the Mac (`p2-h089`), because the container disk is nearly full. Scorer: `experiments/p2_h089_score.py`.
+- **Predictions** (pooled over both sizes; the n = 7 seen runs are excluded):
+  - **P1:** Spearman ρ(depth-0.5 full-patch dependence, depth-0.75 identity M1) > 0.5. Expectation: 45%.
+  - **P2:** |ρ(depth-0.5 dependence, M4)| < 0.3. Expectation: 60%.
+  - **Descriptor:** the spread of depth-0.5 dependence is ≥ 0.3 (max − min). Expectation: 75%.
+- **Kill:** ρ in P1 ≤ 0.2 refutes the read-out/identity coupling. The seed-specific depth itself is the descriptor.
+- **Disclosure:** both variables come from the same forward-pass family of measures (M1 and M5 at the same model). A shared dependence on "how deep the YY token stays relevant" is exactly what the hypothesis claims, not a confound.
