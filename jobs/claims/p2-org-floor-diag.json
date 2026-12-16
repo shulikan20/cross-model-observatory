@@ -1,7 +1,0 @@
-{
- "worker": "mac",
- "host": "Nazars-MacBook-Pro.local",
- "started": "2026-12-16T00:57:38+00:00",
- "heartbeat": "2026-12-16T00:57:38+00:00",
- "cmd": "python3 experiments/p2_org_floor.py p2-org4-w1 20 && python3 experiments/p2_org_floor.py p2-org4-w2 20 && python3 experiments/p2_org_floor.py p2-org4-w3 20"
-}
