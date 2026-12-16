@@ -7568,3 +7568,11 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 | H-029 | donor-specific | stands |
 
 - Not yet audited: H-031, H-020 (same transplant family as H-024; likely affected), H-035 (vision → LM; it already had a random-ViT floor of 0.62), and the low-risk H-001/H-006/H-007.
+
+## 2026-12-16 02:35 — Prediction: random-init donors for H-031 (exploratory, val; D-047)
+- **Design:** `configs/p2_rule_transplant_op_rep_randdonor.yaml`. Same as the H-031 val run (operator rules, arith-covering maps, replacement contrast at restw/diffw, shuffled-row map control).
+  - Recipients: Qwen-1.5B and SmolLM-1.7B.
+  - Donors: the 5 trained models plus 3 random-init donors.
+- **Statistic** (`experiments/p2_rule_transplant_rep_randdonor_score.py`): best layer pair of rep − repsh, median for restw, by donor kind.
+- **Readings:** generic if random ≥ 0.5 × trained; donor-specific if ≤ 0.2 ×.
+- **Expectation:** donor-specific 55%. restw holds positions whose tokens are identical in both prompts, so the contrast must come from processed context (as in H-029, which was donor-specific), not from a token difference.

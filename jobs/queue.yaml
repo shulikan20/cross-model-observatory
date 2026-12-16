@@ -13,6 +13,11 @@ jobs:
     deps: [p2-rq1-screen-llama]
     done: runs/p2-rq1-indep-screen-llama/score.txt
     cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_indep_screen_llama.yaml && python3 experiments/p2_rq1_score.py p2-rq1-indep-screen-llama
+  - id: p2-rule-transplant-op-rep-randdonor
+    where: mac   # D-047 audit of H-031 (FINDINGS 2026-12-16 prediction); val only
+    deps: []
+    done: runs/p2-rule-transplant-op-rep-randdonor/score.txt
+    cmd: python3 -u -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_op_rep_randdonor.yaml && python3 experiments/p2_rule_transplant_rep_randdonor_score.py runs/p2-rule-transplant-op-rep-randdonor
   - id: p2-complement-latent-randdonor
     where: mac   # D-047 audit of H-034 (FINDINGS 2026-12-16 prediction); val only
     deps: [p2-stitch-arith-randdonor]
