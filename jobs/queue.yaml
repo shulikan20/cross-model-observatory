@@ -5,7 +5,7 @@
 jobs:
   - id: p2-xs1-val
     where: mac   # XS-1 val (FINDINGS 2026-12-16 pre-registration; docs/r1_protocol.md): cross-family size code, donor layer selection
-    done: runs/p2-xs1-val/B_olmo1b.json
+    done: runs/p2-xs1-val/B_smollm1.7b.json
     cmd: python3 -u -m experiments.p2_xs1 --config configs/p2_xs1_val.yaml
   - id: p2-h089
     where: mac   # H-089 (FINDINGS 2026-12-16 pre-registration): read-out depth vs identity across 12 unseen PolyPythia seeds (finals only)
