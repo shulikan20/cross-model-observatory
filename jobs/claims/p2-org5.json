@@ -1,0 +1,7 @@
+{
+ "worker": "mac",
+ "host": "Nazars-MacBook-Pro.local",
+ "started": "2026-12-16T00:42:34+00:00",
+ "heartbeat": "2026-12-16T00:42:34+00:00",
+ "cmd": "python3 experiments/p2_org5.py --config configs/p2_org5.yaml"
+}
