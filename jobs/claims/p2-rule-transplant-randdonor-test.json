@@ -1,0 +1,7 @@
+{
+ "worker": "mac",
+ "host": "Nazars-MacBook-Pro.local",
+ "started": "2026-12-16T05:20:25+00:00",
+ "heartbeat": "2026-12-16T05:20:25+00:00",
+ "cmd": "python3 -u -m experiments.p2_rule_transplant --config configs/p2_rule_transplant_randdonor_test.yaml && python3 experiments/p2_randdonor_xval_score.py h024 runs/p2-rule-transplant-randdonor runs/p2-rule-transplant-randdonor-test"
+}
