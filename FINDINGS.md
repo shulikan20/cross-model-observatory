@@ -7847,3 +7847,32 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - **Limits stated in advance:**
   - one task and one family (Pythia), so nothing about cross-family convergence;
   - M5 is rank-1 only, so a multi-dimensional number code (e.g. periodic features) would read as "partial use", not "no use".
+
+## 2026-12-16 11:18 — Result: H-085 (held-out rules, new random seeds; val selects, test read once): UNTESTABLE as pre-registered
+**Run:** `runs/p2-h085-test/score.txt`. 8 held-out rules, 2 recipients, 5 trained and 4 random-init donors, 60 cells per kind.
+
+| group | trained median | random median | ratio | per random seed |
+|---|---|---|---|---|
+| diffw (token-differing positions) | 0.659 | 0.311 | 0.47 | 0.13 / 0.32 / 0.31 / 0.43 |
+| restw (token-identical, after the difference) | **0.021** | 0.027 | (1.33) | 0.02–0.06 |
+| both | 0.613 | 0.106 | 0.17 | 0.04–0.39 |
+
+**Verdict:** the precondition (trained median > 0.05 in both groups) fails at restw (0.021), so P1, P2 and the kill are **not evaluated**. H-085 stays proposed/alive; it is neither supported nor refuted.
+
+**Diagnosis:** *no detectable structure* in the measured quantity at restw.
+- On these held-out rules, even trained donors move B almost not at all through the token-identical positions.
+- Per rule (trained, test, layer mean): opswap 0.19; every other rule between −0.13 and 0.06 (ordswap, pk5, off10, maxmin, sqswap, tens, abab).
+- The one rule that replaces an operator symbol, like H-031's own rules, is the only one with a processed-position transfer.
+
+**Observations (exploratory; not pre-registered readings):**
+1. **H-031's scope narrows.** Its processed-part transfer (0.14 vs random 0.05) does not generalise to new rule kinds. It appears only for operator-identity swaps. H-031 stays confirmed for its own rules (held-out items), with this scope note.
+2. **At token-differing positions, random donors reach about half of trained ones** (0.47 on new rules; 0.85 on H-031's rules). The seed spread is wide (0.13–0.43), as H-084 predicts. Token positions sit at the generic/intermediate border, not cleanly generic as I expected (P2 assumed ≥ 0.5).
+3. **"both" is donor-specific (0.17), but probably not because trained donors carry more processed information.**
+   - Trained donors give the same value with or without restw (0.66 vs 0.61).
+   - Random donors drop from 0.31 to 0.11 once their mapped states also replace the restw positions. Those states are identical for clean and flip, so they can carry no contrast; they can only damage.
+   - **Hypothesis:** in replacement mode, random-donor maps put B's positions off-distribution, so part of any trained-vs-random gap is *distribution match*, not shared content. This fits H-034's note ("trained donors match B's own state; random ones don't").
+   - **Needed control:** a distribution-matched replacement, e.g. B's own state from a third, unrelated prompt, mapped through the same pipeline. Without it, donor-specific readings from replacement designs are upper bounds on shared content.
+
+**Consequences:**
+- P1 (methods) gains a second confound to report besides token visibility: damage asymmetry in replacement mode.
+- E2 (token-identity donors) proceeds. Its diffw comparison is unaffected; its restw comparison is now uninformative.

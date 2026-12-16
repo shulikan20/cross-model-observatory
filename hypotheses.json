@@ -370,7 +370,7 @@
    "family": "D",
    "findings_ref": "2026-12-13 H-031 expectations",
    "created": "2026-12-13T12:35:30",
-   "updated": "2026-12-16T06:49:36"
+   "updated": "2026-12-16T11:18:39"
   },
   {
    "id": "H-032",
@@ -1014,11 +1014,11 @@
    "mode": "exploratory",
    "prediction": "On a new design with token-differing vs token-identical patched positions for the same contrast, random/trained >= 0.5 for token-differing and <= 0.2 for token-identical, with layer chosen on val and read on test.",
    "kill_criterion": "token-identical positions give random/trained >= 0.5, or token-differing give <= 0.2",
-   "status": "proposed",
+   "status": "alive",
    "family": "intervention",
    "findings_ref": "",
    "created": "2026-12-16T06:49:36",
-   "updated": "2026-12-16T06:53:20"
+   "updated": "2026-12-16T11:18:39"
   }
  ],
  "hypothesis_runs": [
@@ -1180,6 +1180,11 @@
   [
    "H-031",
    "p2-rule-transplant-op-rep-randdonor-test",
+   "evidence"
+  ],
+  [
+   "H-031",
+   "runs/p2-h085-test",
    "evidence"
   ],
   [
@@ -1680,6 +1685,16 @@
   [
    "H-084",
    "p2-org5",
+   "evidence"
+  ],
+  [
+   "H-085",
+   "runs/p2-h085-test",
+   "evidence"
+  ],
+  [
+   "H-085",
+   "runs/p2-h085-val",
    "evidence"
   ]
  ],
@@ -3021,6 +3036,18 @@
    "proposed",
    "pre-registered test: held-out rules, new seeds, val-selects/test-read (p2-h085-val/test)",
    "2026-12-16T06:53:20"
+  ],
+  [
+   "H-031",
+   "confirmed_heldout",
+   "Scope note (H-085 test, exploratory): processed-part transfer absent on 7 of 8 new rule kinds; present only for operator-identity swap (opswap 0.19). Confirmation holds for its own rules only.",
+   "2026-12-16T11:18:39"
+  ],
+  [
+   "H-085",
+   "alive",
+   "Pre-registered test untestable: trained restw median 0.021 <= 0.05 precondition. diffw ratio 0.47, both 0.17 (likely damage asymmetry). FINDINGS 2026-12-16.",
+   "2026-12-16T11:18:39"
   ]
  ]
 }
