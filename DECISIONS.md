@@ -632,3 +632,9 @@ In answer to your request for an independent reassessment; full reasoning in `do
   - the mapped source clean-trigger states (right map, wrong content);
   - a random-init source through the same mapper, norm-matched.
 - The paper itself reports that noise on the trigger activations removes the backdoor, so the noise and scale floors are the decisive comparisons.
+
+## D-057 (2026-12-16): R_stats becomes a required rung for pooled-representation transfer claims
+- **Trigger:** R1-X-1c. A static PPMI-SVD donor (no network) reaches 0.94 of the trained donor's AUC in the Chen Pythia setting; embedding-only reaches 0.98.
+- **Rule:** any transfer claim measured on sequence-pooled states (probe transfer, pooled similarity, retrieval) must report R_stats (`lab.floors.ppmi_vectors`, same tokenizer, same stitch) next to R_token-t and R_arch. "Trained-specific" is judged against the *strongest* rung, which in that setting is R_token-t.
+- **Scope:** position-specific interventions on twin items (XS family, rule codes) are not pooled. There the twins share all tokens except the rule word, so R_stats is not a meaningful donor, and the existing floors stay (other-code, shuffled map, random direction, random-init).
+- **Not changed:** the protocol's class definitions and cut grids. This adds a baseline; it does not move a threshold.
