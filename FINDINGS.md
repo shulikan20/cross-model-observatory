@@ -7930,3 +7930,30 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 - **Expectation (exploratory, no kill criterion):**
   - at depth 0.25, the step-512 readout keeps R² ≥ 0.5 on final states (preserved and refined). My expectation: 50%.
   - Readout cosines across checkpoints will be low (< 0.3) even where R² transfers, because the ridge weights spread over many correlated directions. So R² is the measure to read, not cosine.
+
+## 2026-12-16 11:30 — Observation (exploratory): the early magnitude code is partly replaced when behaviour appears, then stable
+**Run:** `runs/p2-e3-drift/`. Readout R² (row checkpoint's readout on column checkpoint's test states; 1-D calibration). Readouts are fit on all values here, so the diagonals (~0.98) are higher than E3's held-out-value M2.
+
+**Depth 0.25:**
+
+| readout from → states at | step 1000 | final |
+|---|---|---|
+| 160M, step 512 | 0.83 | **0.57** |
+| 160M, step 1000 | — | 0.88 |
+| 410M, step 512 | 0.89 | **0.71** |
+| 410M, step 1000 | — | 0.93 |
+
+- **Backward:** the final readout on step-512 states gives 0.35 (160M) and 0.41 (410M).
+- **From step 1000 onward, every pair transfers at ≥ 0.87 (160M) and ≥ 0.91 (410M).**
+- Readout cosines between step 512 and later are 0.13–0.50. From step 1000 on, neighbours are 0.6–0.8.
+
+**Embedding:** smooth, gradual drift. The step-512 readout still gives 0.52 / 0.64 on final states, and neighbouring checkpoints transfer at ≥ 0.93.
+
+**Reading (Observation):**
+- My expectation (step-512 readout ≥ 0.5 on final) is met in both sizes, but that is not the interesting part.
+- The structure is *staged*: a first linear magnitude code at step 512 is partly reorganised between 512 and 1000. That is exactly when greater-than behaviour appears (E3: 0.2 at step 1000).
+- After that, the code is stable and drifts slowly.
+- So "format before use" splits into a proto-format, then reorganisation at the onset of use, then a stable format.
+- **Hypothesis (H-088):** the onset of use reorganises a pre-existing format. Test it with finer checkpoints between 512 and 2000, and with a second variable.
+
+**Limits:** same run and same coordinates assumed (one training run, so reasonable). Readouts are linear only. Checkpoint spacing is coarse.
