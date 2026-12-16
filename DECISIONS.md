@@ -457,3 +457,13 @@ The user granted gated access on the Mac (HF login there only; the token is neve
 - **Procedure:** same as D-045. Screen on TRAIN for competence on every RQ1 rule (lab and independent stimuli). No effects are measured. Only families passing the size gates get a pre-registered test-split confirmation of H-081 / H-078.
 - **Llama-3.2-3B** (sha pinned) is registered in `lab/models.py` and is screened once access is granted.
 - Phi-2 stays excluded: the lm_head bias is a different readout gap, and we have enough families.
+
+## D-047 (2026-12-16): random-init donor audit of every confirmed cross-model map claim
+ORG-5 (organisms) and the H-038 audit (LLMs, val) showed that a linear map from an untrained network can reproduce much of a "transfer". The recipient's decision is read off a few dominant or contrast directions that any consistent donor-side difference can be mapped onto. Floors based on random *directions* did not catch this.
+- **Decision:** every confirmed cross-model *map* claim gets a multi-seed random-init donor floor on its val split before it is cited again.
+  - Same scripts and maps; seeded random-init donors `rand<k>:<base>`.
+  - Reading per claim: generic if random ≥ 0.5 × trained, donor-specific if ≤ 0.2 ×, otherwise intermediate.
+  - A generic reading rewords the claim (what transfers is a generic component); it does not delete the measured effect.
+- **Order, by risk** (binary or label outcomes through fitted maps first): H-038 (done: generic), H-024/H-020, H-025, H-029/H-031, H-034, H-057 (cross-family part).
+- **Low risk, audited last:** claims whose outcome is a specific fact out of many (H-001, H-006, H-007), and H-023, which is itself a negative result.
+- **Process rule from now on:** a random-init donor floor (≥ 3 seeds) is part of every new cross-model map experiment.

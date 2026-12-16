@@ -7455,3 +7455,13 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 - **Diagnosis class:** insufficient specificity of the floor. The intervention reached the recipient's representation, but the donor did not need to contain the rule.
 
 **Next (H-084 audit):** every confirmed cross-model *map* claim gets a multi-seed random-init donor floor on val before it is cited again: H-020, H-023, H-024, H-025, H-029, H-031, H-034, H-057 (cross-family part), H-006, H-001/H-007.
+
+## 2026-12-16 01:23 — Prediction: random-init donors for the H-024 rule transplant (exploratory, val; D-047)
+- **Design:** `configs/p2_rule_transplant_randdonor.yaml`.
+  - Identical to the H-024 val run, but classify1 rules only (the single-token-label rules H-024 is about).
+  - Recipients: Qwen-1.5B and SmolLM-1.7B.
+  - Donors: the 5 trained models plus rand0/rand1:qwen1.5b and rand0:smollm1.7b.
+  - The map is fit on general corpus word states, as before.
+- **Statistic** (`experiments/p2_rule_transplant_randdonor_score.py`, written now): per (rule, donor, recipient), diffw group, the best layer pair by a1 − max(randrot, noise, shuffit), selected identically for both donor kinds. Median by donor kind.
+- **Readings:** generic if random ≥ 0.5 × trained; donor-specific if ≤ 0.2 ×; otherwise intermediate.
+- **Expectation:** generic 55%. The transplanted difference is a *label-token* contrast, and a corpus-fit map from any network should carry token identity. Donor-specific 20%.
