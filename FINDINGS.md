@@ -7663,3 +7663,17 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
 ## 2026-12-16 04:27 — Observation: Llama-3.2-3B screen on the independent stimuli (TRAIN only)
 - `runs/p2-rq1-indep-screen-llama`: maxmin 22/22 and mm2 22/22 pass the size rules. nm_more 0/22, an_big 0/22, firstsec 15/22 and ex_mm 12/22 fail.
 - The pre-registered independent-stimuli test (`p2-rq1-llama-indep`) therefore runs as queued. The lab test was unreadable because the reach gate failed, not because of competence. So the same reach failure is likely here; my expectation for "unreadable" on this set is now 60%. This is a post-look update of the expectation only; the rule is unchanged.
+
+## 2026-12-16 04:33 — Result (Llama-3.2-3B on independently written stimuli, test split, one look): NOT_K for size
+**Run:** `runs/p2-rq1-llama-indep/score.txt` (Mac). Scorer unchanged.
+- **Competence on test:** maxmin 21/22 and mm2 17/21 pass; an_big 9/21 and nm_more 1/21 fail. mm2 is the only size target.
+- **Reach passes here:** maxmin moves mm2 by E 0.36 [0.27, 0.44].
+- **Verdict: NOT_K (S2 ineligible).**
+  - S3/S1 = 0.09 (cx_size E 0.03 vs maxmin 0.36).
+  - Interchange x1: S1 0.28, S3 0.05.
+  - The x1 clause ("S3 x1 < 0.2 where S1 x1 ≥ 0.5") has no qualifying target, because S1 x1 is below 0.5, so the verdict rests on the dose ratio. The same applied in Gemma (S1 x1 0.38). This is how the frozen scorer reads the rule, and it is stated here so it is not mistaken for a two-part pass.
+- **Against the pre-registration:**
+  - The primary (lab) test was UNREADABLE, so **H-081 is not confirmed in Llama.**
+  - The independent-stimuli test, reported separately, gives NOT_K, the direction H-081 predicts. It is supporting evidence from one set, not a confirmation in this family.
+- **Plain words:** in Llama, as in Falcon and Gemma, a code that only carries "which number is bigger" in a different task does not stand in for the max/min rule code. On our own stimuli the intervention was too weak to judge.
+- **H-081:** confirmed in 2 held-out families (Falcon3-3B, Gemma-2-2B). In Llama-3.2-3B, one stimulus set is consistent and one is unreadable. Not independently replicated.

@@ -44,7 +44,7 @@
 - **Gemma-2-2B:** your login works.
   - Our readout skips Gemma-2's cap on output scores. Fixed and unit-tested (D-046); a check against Gemma's own outputs runs first.
   - It passed the screen and confirmed H-081 on both stimulus sets (item 5).
-- **Llama-3.2-3B:** access works. On the test split the size rule moves the target too weakly (0.28 vs the 0.30 gate), so the verdict is "unreadable" and H-081 is **not tested** in Llama. This is a sensitivity limit, not a failure, and the test is not re-run with tuned settings. The run on the independent stimuli is still queued.
+- **Llama-3.2-3B:** access works. On our own stimuli the size rule moves the target too weakly (0.28 vs the 0.30 gate): **unreadable**. On the independently written stimuli the gate passes and the verdict is **NOT_K**, as H-081 predicts (contrast code at 0.09 of the rule code). The primary test was unreadable, so H-081 counts as confirmed in two families, with Llama consistent on one set.
 
 ---
 
