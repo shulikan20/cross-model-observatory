@@ -8370,3 +8370,16 @@ None of XS-1a/b/c holds. Under protocol §5, the size code does **not** advance 
 **Diagnosis:** this is not "no structure" (trained ≫ random-init everywhere) and not insufficient sensitivity (CIs are tight). The intervention reaches a learned direction, but in Qwen-involved pairs that direction is not specific to the size variable.
 
 **Hypothesis (exploratory, post hoc, new):** H-093: the size code is variable-specific between OLMo-2 and SmolLM2 but not between either of them and Qwen2.5. This came from looking at test data, so it needs a fresh test on new items (and ideally a new family) before it means anything.
+
+## 2026-12-16 17:27 UTC: XS-1 diagnosis pre-registration, mode: exploratory (after the test look)
+**Question:** is the size/opswap overlap in Qwen pairs already present inside the models, or created by the cross-model map?
+
+**Method:** `experiments/p2_xs1_diag.py` on the XS-1 test cache.
+- Causal: E of each recipient's *own* opswap code (norm-matched to its own maxmin code) on its own size items.
+- Geometric: cosines of the native and mapped maxmin and opswap codes.
+
+**Expectation (not a test):**
+- Qwen's own opswap/maxmin ratio ≥ 0.3, and its native code cosine is the highest of the three models.
+- OLMo and SmolLM ratios ≤ 0.2.
+
+**Interpretation rule:** if the overlap is native to Qwen, the XS-1 "other" baseline was not a clean specificity control for Qwen pairs. That is a design diagnosis, not a reversal of the XS-1 verdict, which stands as pre-registered.
