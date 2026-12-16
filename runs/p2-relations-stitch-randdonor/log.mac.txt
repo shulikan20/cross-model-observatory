@@ -80,3 +80,29 @@
 05:04:49 [mem] footprint 8.4 GB (settled 7.9, RAM 19 GB)
 05:05:18 [g4] smollm1.7b pair fish|leaf done
 05:05:54 [g4] smollm1.7b pair frog|gift done
+05:06:30 [g4] smollm1.7b pair frog|pencil done
+05:06:55 [mem] footprint 9.4 GB (settled 7.9, RAM 19 GB)
+05:07:05 [g4] smollm1.7b pair frog|scissors done
+05:07:41 [g4] smollm1.7b pair gift|backpack done
+05:08:17 [g4] smollm1.7b pair gift|fish done
+05:08:53 [g4] smollm1.7b pair gift|scissors done
+05:09:00 [mem] footprint 8.4 GB (settled 7.9, RAM 19 GB)
+05:09:28 [g4] smollm1.7b pair leaf|frog done
+05:10:04 [g4] smollm1.7b pair leaf|gift done
+05:10:39 [g4] smollm1.7b pair leaf|mushroom done
+05:11:05 [mem] footprint 9.4 GB (settled 7.9, RAM 19 GB)
+05:11:15 [g4] smollm1.7b pair leaf|pencil done
+05:11:51 [g4] smollm1.7b pair pencil|backpack done
+05:12:26 [g4] smollm1.7b pair pencil|frog done
+05:13:02 [g4] smollm1.7b pair pencil|gift done
+05:13:10 [mem] footprint 9.4 GB (settled 7.9, RAM 19 GB)
+05:13:37 [g4] smollm1.7b pair pencil|scissors done
+05:14:13 [g4] smollm1.7b pair scissors|cactus done
+05:14:48 [g4] smollm1.7b pair scissors|fish done
+05:15:15 [mem] footprint 9.4 GB (settled 7.9, RAM 19 GB)
+05:15:24 [g4] smollm1.7b pair scissors|frog done
+05:16:00 [g4] smollm1.7b pair scissors|gift done
+05:16:35 [g4] smollm1.7b pair scissors|mushroom done
+05:17:11 [g4] smollm1.7b pair scissors|pencil done
+05:17:11 [g4] smollm1.7b done: oracle 0.98 text 1.00 dinov2s|mean@1 0.81 vit-sup|mean@1 0.79 vit-rand|mean@1 0.62 vit-rand1|mean@1 0.63 vit-rand2|mean@1 0.63 vit-rand3|mean@1 0.66 vit-rand4|mean@1 0.66 vit-rand5|mean@1 0.64
+05:17:11 [g4] done
