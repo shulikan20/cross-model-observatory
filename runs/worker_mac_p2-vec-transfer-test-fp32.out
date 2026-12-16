@@ -65,3 +65,17 @@ Traceback (most recent call last):
     return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 RuntimeError: Passed CPU tensor to MPS op
+
+=== 2026-12-16T17:38:54+00:00 mac start: LAB_DTYPE=float32 python3 -u -m experiments.p2_vec_transfer --split test --out runs/p2-vec-transfer-test-fp32
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:59,  4.93it/s]Loading weights:  53%|█████▎    | 156/292 [00:00<00:00, 629.01it/s]Loading weights:  83%|████████▎ | 243/292 [00:00<00:00, 694.37it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 617.46it/s]
+own 0.024969256669282913
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:20,  7.21it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 924.89it/s]
+pythia160m {"slope": 0.008, "ratio": 0.338, "rand_slope": 0.0, "rand_ratio": 0.012, "map_r2": 0.818, "norm": 0.407, "cos_with_own": 0.559, "n_fit": 9488, "seconds": 34.492}
+rand1:pythia160m {"slope": 0.002, "ratio": 0.067, "rand_slope": 0.0, "rand_ratio": 0.008, "map_r2": 0.707, "norm": 0.265, "cos_with_own": 0.258, "n_fit": 10028, "seconds": 35.531}
+rand2:pythia160m {"slope": 0.001, "ratio": 0.04, "rand_slope": 0.0, "rand_ratio": 0.008, "map_r2": 0.706, "norm": 0.262, "cos_with_own": 0.229, "n_fit": 10028, "seconds": 35.682}
+rand3:pythia160m {"slope": 0.002, "ratio": 0.081, "rand_slope": 0.0, "rand_ratio": 0.008, "map_r2": 0.704, "norm": 0.283, "cos_with_own": 0.205, "n_fit": 10028, "seconds": 35.856}
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14458.74it/s]
+pythia160m@step0 {"slope": 0.002, "ratio": 0.074, "rand_slope": 0.0, "rand_ratio": 0.008, "map_r2": 0.706, "norm": 0.293, "cos_with_own": 0.283, "n_fit": 10028, "seconds": 194.302}
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:17,  8.51it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1035.20it/s]
+emb:pythia160m {"slope": 0.012, "ratio": 0.468, "rand_slope": 0.0, "rand_ratio": 0.016, "map_r2": 0.716, "norm": 0.553, "cos_with_own": 0.623, "n_fit": 10028, "seconds": 34.531}
+emb:rand1:pythia160m {"slope": 0.001, "ratio": 0.033, "rand_slope": 0.0, "rand_ratio": 0.008, "map_r2": 0.658, "norm": 0.263, "cos_with_own": 0.299, "n_fit": 10028, "seconds": 36.72}
