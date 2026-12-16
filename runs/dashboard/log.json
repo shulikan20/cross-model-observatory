@@ -294,5 +294,9 @@
  {
   "at": "2026-12-15T23:15:00Z",
   "text": "ORG-3: the size code works when defined per operand order, but transfers between organisms only weakly (H-083 partial, missed by 0.002); shared data never helped. Falcon3-3B on independent stimuli repeats H-081 and H-078. Intermediate results file: docs/intermediate_results_2026-12-15.md."
+ },
+ {
+  "at": "2026-12-15T23:50:00Z",
+  "text": "ORG-4: size code transfers between organisms in 2/3 new worlds (H-083 supported); shared data never matter. The one-seed random floor was sign luck (20 random nets give 0.00-0.99), so H-082 is back to alive (H-084 methods lesson). Gemma-2-2B access works; readout fixed for its logit cap; competence screen running on the Mac. ORG-5 queued."
  }
 ]

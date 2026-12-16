@@ -977,11 +977,11 @@
   "evidence": "",
   "statement": "In model organisms trained on disjoint halves of the same world, the first/second (position) code transfers between models through a linear map fit without the position contrast as well as between same-data models, and not from random-init models.",
   "mode": "investigative",
-  "status": "supported",
+  "status": "alive",
   "prediction": "Secondary criterion pre-registered in ORG-1/ORG-2 (H-080 rule applied to the position code): rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3.",
   "kill": "rho_disjoint < 0.5*rho_same.",
   "family": "",
-  "updated": "2026-12-15T21:47:05"
+  "updated": "2026-12-15T23:48:04"
  },
  {
   "id": "H-083",
@@ -989,10 +989,22 @@
   "evidence": "",
   "statement": "In model organisms trained on disjoint halves of the same world, the per-operand-order size (max/min) code transfers across models via a linear map fit without the size contrast as well as between same-data models, and not from random-init models.",
   "mode": "investigative",
-  "status": "alive",
+  "status": "supported",
   "prediction": "rho_disjoint >= 0.8*rho_same and >= rho_floor + 0.3 (p2-4, alpha*, per-order codes); method check M3-a prime must pass.",
   "kill": "rho_disjoint < 0.5*rho_same.",
   "family": "",
-  "updated": "2026-12-15T23:06:25"
+  "updated": "2026-12-15T23:48:04"
+ },
+ {
+  "id": "H-084",
+  "plain": "",
+  "evidence": "",
+  "statement": "A single random-init seed is not a valid floor for map-based code transfer when the recipient's target subspace is low-dimensional: across random donors the floor ranges ~0-1 with arbitrary sign.",
+  "mode": "exploratory",
+  "status": "supported",
+  "prediction": "20 random nets: |cos|>=0.5, sign fraction 0.25-0.75, wide rho spread",
+  "kill": "sign consistent (>=0.9) or |cos|<0.3",
+  "family": "methods",
+  "updated": "2026-12-15T23:38:23"
  }
 ]

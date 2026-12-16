@@ -16,7 +16,39 @@
 
 ---
 
-## Latest (15 December, evening; read this first)
+## Latest (15 December, night; read this first)
+
+**1. The random-network baseline for organism transfer was misleading.**
+*Exploratory; H-084.*
+- Item 5 below says a random network's code "does nothing (0.03)". That was luck with one random seed.
+- **Why:** at the prediction position, a model's internal state is nearly one-dimensional. A linear map from *any* network, even an untrained one, lands on that one axis, pointing the right or the wrong way at random.
+- **Across 20 random networks:** the baseline ranges from 0.00 to 0.99 (mean ≈ 0.48).
+- **What still separates trained donors:** their maps point the right way 97–100% of the time (random: 62%). Their transfer (0.84) is about 0.35 above the mean random baseline.
+- **Verdict:** **H-082 is downgraded from "supported" to "alive".**
+- **Method lesson:** never use one random seed as the baseline for map-based transfer. Phase-1 random baselines also used one seed, but for similarity scores, not maps; re-checking the ones that carry claims is on the list.
+
+**2. ORG-4: three new synthetic worlds, scored against the pre-registration.**
+
+| world | position code (H-082) | size code (H-083) |
+|---|---|---|
+| 1 | partial (baseline 0.86) | **supported** (0.48 vs 0.17) |
+| 2 | partial (baseline 0.65) | partial (0.24; the code is weak in its own models) |
+| 3 | **supported** (0.82 vs 0.04) | **supported** (0.51 vs 0.05) |
+
+- **Position:** the prediction "supported in ≥ 2/3 worlds" **failed**. Both misses come only from the one-seed baseline (item 1). So this is a measurement-specificity failure, not evidence against transfer.
+- **Size: supported** in 2/3 worlds (I expected 25%). The max/min code learned by one tiny model works in another at about half the strength of that model's own code.
+- **Shared data never matter:** a code from a model trained on the other half of the data transfers as well as one from a same-data model, for both codes in every world.
+- **Next (ORG-5, pre-registered, queued on the Mac):** the same test with 20-network baselines. A second version removes each recipient's 3 dominant directions, so a transfer can only succeed off the dominant axis.
+
+**3. Gated models.**
+- **Gemma-2-2B:** your login works.
+  - Our readout skips Gemma-2's cap on output scores. Fixed and unit-tested (D-046); a check against Gemma's own outputs runs first.
+  - Its competence screen is running on the Mac. If it passes, it becomes a second held-out family for H-081 / H-078.
+- **Llama-3.2-3B:** still awaiting Meta's licence approval.
+
+---
+
+## Latest (15 December, evening)
 
 **1. An earlier claim is withdrawn.**
 - I re-analysed the held-out runs with confidence intervals and an equivalence test (exploratory; `docs/retrofit_ci.md`).
@@ -56,7 +88,7 @@
 
 **5. Model organisms (tiny transformers on a synthetic world with known hidden magnitudes).**
 - **ORG-1:** no verdict (too few competent seeds). The useful finding was that the rule is held at the operand positions, not where I had placed the edits. I also found that my cross-model map design made transfer nearly automatic.
-- **ORG-2** fixed both and used 10 seeds per data half. **Result:** the first/second code of one model, mapped into another model trained on the *other half* of the data, works as well as a code from a same-data model (0.84 vs 0.84 of the model's own code). A random network's code does nothing (0.03). **H-082 supported:** shared world and task suffice, shared data are not needed. Limits: one world, and the easy criterion.
+- **ORG-2** fixed both and used 10 seeds per data half. **Result:** the first/second code of one model, mapped into another model trained on the *other half* of the data, works as well as a code from a same-data model (0.84 vs 0.84 of the model's own code). A random network's code does nothing (0.03; *later found to be one-seed luck, see the night section*). **H-082 supported:** shared world and task suffice, shared data are not needed. Limits: one world, and the easy criterion.
 - The max/min code could not be read. The ground truth shows why: the variable is "this operand is selected", which flips with operand order, so the averaged code cancels out. This is the same artefact that misled the LLM analysis earlier, now explained.
 - **ORG-3:** defining the max/min code per operand order makes it a working causal variable. But it transfers between models only weakly (0.34 same-data, 0.44 disjoint-data, 0.14 floor). **H-083 is partial**, missing "supported" by 0.002. Shared data never helped. Each training run seems to find its own coordinates for magnitude-based selection, but not for position.
 

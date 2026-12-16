@@ -3,6 +3,11 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-org5
+    where: mac   # ORG-5 (FINDINGS 2026-12-15 "Pre-registration: ORG-5"); needs ORG-4 weights (Mac only); CPU, ~minutes
+    deps: [p2-org4-w3]
+    done: runs/p2-org5/score.txt
+    cmd: python3 experiments/p2_org5.py --config configs/p2_org5.yaml
   - id: p2-rq1-screen-gemma
     where: mac   # D-046: Gemma-2-2B (gated; HF login only on the Mac). Readout check, then TRAIN-only competence screen; no effects measured
     deps: []
