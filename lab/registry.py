@@ -21,7 +21,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DB = os.environ.get("LAB_DB", os.path.join(ROOT, "lab.db"))  # local, not committed (rebuilt from text)
 BOARD_JSON = os.path.join(ROOT, "hypotheses.json")  # committed source of truth for the board
 MODES = ("exploratory", "investigative", "confirmatory")
-STATUSES = ("proposed", "running", "alive", "supported", "confirmed_heldout", "replicated", "refuted", "dropped")
+STATUSES = ("proposed", "running", "alive", "supported", "confirmed_heldout", "replicated_seeds", "replicated", "refuted", "dropped")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (

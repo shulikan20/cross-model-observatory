@@ -8065,3 +8065,68 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
   - and, by the same logic, any steering or patching transfer at positions whose tokens differ.
 - Claims at token-identical or late final positions with content subtraction (H-025, H-029, H-031 restw) are not touched.
 - **H-090 added:** confirmed_heldout, investigative, one design.
+
+## 2026-12-16 13:28 UTC: Result (exploratory, val): V-1, steering-vector transfer through an affine stitch against untrained and embedding-only donors
+**Status:** not pre-registered (the design was fixed before the run but no prediction was written), so this is exploratory.
+
+**Setup:** donor Pythia-160M variants → recipient Pythia-410M at depth 0.25.
+- Vector: the donor's year-magnitude readout direction (+10 years), mapped by a ridge stitch fitted on generic text.
+- Score: steering slope on the greater-than score, as a ratio to the recipient's own direction (own slope −0.035).
+- Run: `runs/p2-vec-transfer-val`.
+
+| donor | ratio to own | random direction (same norm) | stitch R² |
+|---|---|---|---|
+| trained Pythia-160M | 0.349 | 0.009 | 0.82 |
+| random init, seeds 1/2/3 | 0.062 / 0.036 / 0.075 | ≈0.01 | 0.70 |
+| Pythia step 0 (true init) | 0.115 | 0.012 | 0.71 |
+| trained input embedding only | **0.506** | 0.025 | 0.72 |
+| random embedding only | 0.044 | 0.013 | 0.66 |
+
+**Observations:**
+- **Untrained architecture:** the transferred vector works (0.35 of own; random direction about 0). Untrained networks reach 0.04–0.12, i.e. 0.10–0.33× trained, mean 0.17×. By the D-047 bands that is donor-specific to borderline relative to untrained architecture.
+- **Trained embeddings:** the *trained embedding table alone* transfers more than the full trained network (0.51 vs 0.35). Untrained embeddings do not (0.04).
+
+**Interpretation (Hypothesis):** what crosses is learned *lexical* geometry. The year-magnitude format sits in the trained token embeddings (consistent with H-087: the format gets written into the embedding over training), not in depth computation. This adds a rung to the D-050 floor ladder that I had not separated: **trained token identity** sits between random token identity and the full trained donor.
+
+**Consequence for P1:** a steering-transfer success at shallow depth can be fully explained by learned embeddings. Published claims of this kind need an embedding-only donor floor as well as an untrained one.
+
+## 2026-12-16 13:28 UTC: Pre-registration (confirmatory, test frames festival/museum, one look): V-1 test
+**Run:** identical config except `--split test` (vector readout fitted on train frames; steering scored on test frames).
+
+**Predictions:**
+- **P1:** trained ratio ≥ 0.20, and the random direction is below 0.05.
+- **P2:** mean of the 3 random-init ratios ≤ 0.2 × trained (donor-specific relative to untrained architecture).
+- **P3:** emb:trained ratio ≥ 0.8 × trained (learned embeddings explain the transfer).
+- **P4:** emb:rand1 ≤ 0.2 × trained.
+
+**Kill criteria:**
+- If P3 fails (emb:trained < 0.5 × trained), the "learned lexical geometry" reading is dead and the transfer needs depth computation.
+- If P1 fails, the val effect did not generalise across frames.
+
+The val numbers above were seen. These thresholds are set from them; that is stated openly, and the test frames are unseen.
+
+## 2026-12-16 13:31 UTC: Pre-registration (investigative): R4 pilot, is the step-512 format onset task-specific? (D-050)
+**Why:** Kim, Raj & Vosoughi (NeurIPS 2026) show that "internal before behaviour" leads on Pythia often survive task reassignment. H-086's t_format = 512 is identical in all 8 runs.
+
+**Observation from existing data, before any new run:**
+- Across the 8 E3/E3b runs, behaviour onset varies (2000–4000) while format onset is constant (512).
+- So format onset carries no information about *when* behaviour appears beyond what a fixed step-512 alarm gives.
+- The "format before behaviour" ordering is therefore, so far, a fixed-order claim, not a predictive one.
+
+**Design:** `experiments/p2_r4_reassign.py`, Pythia-160M (original run).
+- Grid: steps 0, 64, 128, 256, 512, 1000, 2000, 3000, 4000, 8000, 143000. This is denser early than E3's.
+- Measure: E3's M2 (held-out-value, held-out-frame ridge R²), for the year variable (E3 train frames and E3 *val* frames) and three unrelated ordered single-token variables: months (12), number words one–twenty (20), letters A–Z (26). Each has 4 train frames and 2 eval frames.
+- Onset rule: E3's (max over layers ≤ 0.5 depth reaches half its final value).
+
+**Smoke check (final checkpoint only, run before writing this):** early-layer max M2 is year 0.96, month 0.66, number 0.88, letter 0.49. All are usable for the onset rule.
+
+**Prediction (generic-event hypothesis):** all four onsets fall within one grid point of each other.
+
+**Verdicts:**
+- **Generic:** at least 2 of the 3 control variables have onset within one grid point of the year onset. Then H-086's timing is not task-specific; relabel H-086 as "early generic ordinal format", and T does not become a primary line.
+- **Task-specific:** at least 2 of 3 controls differ from the year onset by ≥ 2 grid points.
+- **Otherwise:** unclear; extend to 2 PolyPythia seeds before deciding.
+
+**Caveats, stated now:**
+- This is one run (pilot).
+- Year onset here is measured on val frames, not E3's test frames.

@@ -16,6 +16,13 @@
 
 ---
 
+## Research Direction Review (16 December, evening; read this first)
+- **Document:** `docs/research_programme_v2_2026-12-16.md`, decision D-050.
+- **Primary programme:** "Calibrated Correspondence". What do models share *after* subtracting what token identity, corpus statistics, untrained architecture and the fitted map supply on their own?
+- **Reserve:** format before behaviour (H-086). It is gated by the controls of a NeurIPS 2026 paper (Kim, Raj & Vosoughi) that it has not yet passed.
+- **First paper:** untrained and token-identity floors for cross-model transfer, nearly ready.
+- **Stopped or archived:** integration and emergence, vision, affect, communication, rule-code band mechanics, and UI features.
+
 ## Latest (16 December, ~15:00 UTC): E2, where the tokens differ, "transfer" is just token identity
 - I replaced the donor model with nothing but its word-embedding table: no transformer processing at all. Mapped into the recipient, these embeddings transfer the rule contrast **as well as or better than full trained models** (0.74 vs 0.66; another model's embedding table 0.71). Random embeddings give 0.53; whole untrained networks give only 0.31, because random processing scrambles identity.
 - **Consequence:** at positions where the two prompts use different words, a cross-model map transfer says nothing about shared processing. The cheapest valid floor is an embedding lookup. Only token-identical positions (and designs with content subtraction, H-025/H-029) can show shared processing, and on new rules trained donors barely transfer there (H-085).
