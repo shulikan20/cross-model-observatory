@@ -3,6 +3,16 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: p2-rq1-llama-test
+    where: mac   # RQ1 third held-out family Llama-3.2-3B, lab test split, one look (FINDINGS 2026-12-16 pre-registration)
+    deps: [p2-rq1-screen-llama]
+    done: runs/p2-rq1-llama-test/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_llama_test.yaml && python3 experiments/p2_rq1_score.py p2-rq1-llama-test
+  - id: p2-rq1-llama-indep
+    where: mac   # same, independent stimuli test split
+    deps: [p2-rq1-indep-screen-llama]
+    done: runs/p2-rq1-llama-indep/score.txt
+    cmd: python3 -u -m experiments.p2_rq1 --config configs/p2_rq1_llama_indep.yaml && python3 experiments/p2_rq1_score.py p2-rq1-llama-indep
   - id: p2-relations-stitch-randdonor
     where: mac   # D-047 audit of H-035 (FINDINGS 2026-12-16 prediction); explore pairs only; needs cache/relations_v2 (Mac)
     deps: []
