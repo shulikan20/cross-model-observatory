@@ -7717,3 +7717,17 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
   - Generic → the D-047 downgrade stands.
   - Intermediate or donor-specific → the D-047 generic verdict is attributed to selection bias. The claim returns to confirmed on held-out, with the random-donor floor quoted next to it.
   - No trained effect (H-031) → H-031 stays alive and its test effect is called not reproduced.
+
+## 2026-12-16 06:06 — Result: cross-validated random-donor audit of H-024 (test twins, one look; D-048): still generic, downgrade stands
+**Run:** `runs/p2-rule-transplant-randdonor-test/score.txt` (Mac). Scorer as pre-registered.
+
+| donor kind | n cells | test, val-chosen layer | val, same layer | test, layer mean (secondary) |
+|---|---|---|---|---|
+| trained | 28 | **1.03** | 1.05 | 0.75 |
+| random-init (3) | 21 | **0.77** | 0.72 | 0.38 |
+
+- **Reading (pre-registered):** ratio 0.75 → **generic.** My expectation (intermediate, 55%) failed. Per random donor: rand0:qwen 0.77, rand0:smollm 1.01, rand1:qwen 0.24.
+- **The D-048 bias hypothesis is wrong for H-024.** Random donors' best val layer holds out of sample (0.72 on val, 0.77 on test). Their lower layer means come from working at specific layers, not from noise selected by a maximum.
+- **Diagnosis:** the random-donor effect is a real, reproducible property of the map. A difference map fit on other rules' label twins sends any network's label-token difference to the recipient's label direction at the right depth.
+- **Status:** H-024 stays **alive**, as D-047 set it. What crosses is label-token identity, not a donor's rule state.
+- **Lesson:** a post-look pattern (layer means vs maxima) suggested a bias. The held-out test did not support it. The selection rule in D-048 stays, because selection on one split and reading on another is still the right procedure. But the D-047 verdicts were not artefacts of it, at least for H-024.
