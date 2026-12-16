@@ -7472,3 +7472,17 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 - **Statistic** (`experiments/p2_h025_randdonor_score.py`): H-025's own per-cell statistic, (a1 − shuffled)/d, pooled by donor group.
 - **Reading on the task map:** generic if random ≥ 0.5 × trained cross-model; donor-specific if ≤ 0.2 ×.
 - **Expectation:** donor-specific 60%. Unlike H-038, H-025's statistic subtracts a *shuffled-world* donor through the same map, which removes a generic dominant-axis push. So a random donor should only score if it carries world-specific content.
+
+## 2026-12-16 01:43 — Result (exploratory, val, one random seed): H-025 is donor-specific
+**Run:** `runs/p2-integration-latent-randdonor/score.txt`. Statistic (a1 − shuffled)/d, means over 80–240 cells.
+
+| donor | task map | bank map |
+|---|---|---|
+| self | 0.47 | — |
+| trained cross-model | **0.44** | 0.12 |
+| random-init (rand:qwen1.5b) | **0.04** | 0.03 |
+
+- **Ratio random/trained on the task map: 0.09 ≤ 0.2 → donor-specific.** Expectation (60%) met.
+- **Reading:** the late final-position state carries world-specific content that only a trained donor supplies. The shuffled-world subtraction already removes any generic push from the map. H-025 stands.
+- **Limit:** one random seed. A low value is less ambiguous than a high one here: a generic effect would have to be absent in this seed *and* cancelled by the shuffled control.
+- **Design lesson:** a content-specific control (the same map applied to another item's state) protects against the H-084 artefact. H-038 reported such a control ("other") but did not subtract it. So "subtract an other-content donor through the same map" is a second acceptable floor alongside random-init donors.

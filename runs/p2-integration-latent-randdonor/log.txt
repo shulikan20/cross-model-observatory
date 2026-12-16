@@ -1,3 +1,21 @@
 01:24:27 [latent] 20 pairs, models ['qwen1.5b', 'qwen3b', 'smollm1.7b', 'olmo1b', 'rand:qwen1.5b'], fracs [0.9]
 01:24:27 [mem] footprint 0.3 GB (settled None, RAM 16 GB)
 01:24:41 [latent] states qwen1.5b 13s
+01:26:28 [mem] footprint 2.8 GB (settled None, RAM 16 GB)
+01:28:21 [latent] states qwen3b 221s
+01:28:28 [mem] footprint 3.9 GB (settled None, RAM 16 GB)
+01:28:33 [latent] states smollm1.7b 12s
+01:28:43 [latent] states olmo1b 10s
+01:29:10 [latent] states rand:qwen1.5b 27s
+01:30:28 [mem] footprint 5.5 GB (settled None, RAM 16 GB)
+01:32:28 [mem] footprint 5.5 GB (settled None, RAM 16 GB)
+01:32:59 [latent] B=qwen1.5b done in 229s
+01:34:28 [mem] footprint 8.9 GB (settled 8.9, RAM 16 GB)
+01:36:28 [mem] footprint 8.9 GB (settled 8.9, RAM 16 GB)
+01:37:59 [latent] B=qwen3b done in 300s
+01:38:28 [mem] footprint 5.3 GB (settled 8.9, RAM 16 GB)
+01:40:28 [mem] footprint 5.3 GB (settled 8.9, RAM 16 GB)
+01:40:47 [latent] B=smollm1.7b done in 168s
+01:42:28 [mem] footprint 5.1 GB (settled 8.9, RAM 16 GB)
+01:43:01 [latent] B=olmo1b done in 134s
+01:43:01 [latent] done
