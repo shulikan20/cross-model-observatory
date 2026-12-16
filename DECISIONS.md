@@ -482,3 +482,28 @@ ORG-5 (organisms) and the H-038 audit (LLMs, val) showed that a linear map from 
   - H-038 used one fixed layer, so its generic verdict stands.
   - H-029 (donor-specific) and H-034, H-035 (intermediate) could only move toward donor-specific if the selection bias were removed.
 - **Rule from now on:** random-donor floors use the same selection procedure as the claim they test (selection on one split, reading on another). Never a maximum on the scored split.
+
+## D-049 (2026-12-16): programme reassessment — information vs learned organisation
+In answer to your request for an independent reassessment; full reasoning in `docs/strategic_review_2026-12-16.md`.
+- **Central question revised.** Old: "what do models share". New: *when does learning turn information that is present into a variable the model computes with; is it the same across independently trained systems, judged by causal role rather than a fitted map; does it compose?*
+  - Why: D-047/D-048, ORG-5 and H-084 show untrained donors reproduce much of map-based transfer. A fitted map acts as a supervised probe onto the recipient's low-dimensional readout.
+- **Paper-level lines:**
+  - **P1:** untrained-donor floors for cross-model transfer (methods; nearly ready, waits on H-085).
+  - **P2:** criterion variable (RQ1); needs DAS identification, a composition test and a second implementation.
+  - **P3:** learned format vs information over training and across objectives.
+  - All else exploratory.
+- **Dropped as explanatory variables or evidence:**
+  - nature/convention (kept as a tag only);
+  - raw global geometric convergence;
+  - single-direction cross-model steering without untrained floors;
+  - organism map-transfer claims.
+
+  The organisms are kept, for formation and weight-level integration.
+- **New standing method rules:**
+  - every cross-model number carries a multi-seed untrained-donor floor, a token one-hot donor floor and the sham/noise set, with selection matched to the claim;
+  - token-visible and processed positions are reported separately;
+  - interchange interventions come before additive steering for "uses X" claims;
+  - TOST for nulls;
+  - the board counts lines of evidence.
+- **Your unification view:** not testable with frozen models in context. It is tested by merging and distilling organisms (E5).
+- **Order:** H-085 → token one-hot donor → P1 package (external method + H-001) → E3 Pythia pilot → E5 organism pilot → P2 DAS and composition.

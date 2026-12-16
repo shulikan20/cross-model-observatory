@@ -16,6 +16,28 @@
 
 ---
 
+## Reassessment of the programme (16 December, ~09:40 UTC; read this first)
+*Full document: `docs/strategic_review_2026-12-16.md`. Decision D-049.*
+
+- **Main conclusion:** *information is cheap; organisation is learned.* Untrained networks reproduce much of our cross-model "transfer", because a fitted map lands any consistent difference on the recipient's few readout directions. So the central question is now about what learning adds:
+  - **format:** linear, abstract, invariant;
+  - **causal use;**
+  - **composition;**
+  - and whether *that* is shared, judged without a fitted map.
+- **Paper-level lines:**
+  - **P1:** untrained-donor floors (methods; nearly ready).
+  - **P2:** the criterion variable (needs a map-free identification and a second implementation).
+  - **P3:** learned format vs information over training.
+- **Dropped or demoted:**
+  - nature/convention as an explanation;
+  - raw geometric convergence;
+  - single-vector cross-model steering without floors;
+  - organism map-transfer claims.
+- **Your unification view** needs interaction that changes weights. The test is merging and distilling small trained-from-scratch models (E5).
+- **Applications:** none established. The audit protocol is a methodological contribution.
+
+---
+
 ## Latest (16 December, morning; read this first)
 *Full summary for this round: `docs/intermediate_results_2026-12-16.md`.*
 
