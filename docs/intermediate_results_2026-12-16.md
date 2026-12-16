@@ -1,83 +1,87 @@
-# Intermediate results: R1, 16 December 2026 (late evening UTC)
+# Intermediate results: 16 December 2026 (random-donor audit, new model families)
 
-This is a snapshot, not a final report. The FINDINGS.md entries named below hold the details, the predictions written in advance and the run folders.
+*Written 2026-12-16, ~08:45 UTC. It covers everything since `docs/intermediate_results_2026-12-15.md`. Full entries are in `FINDINGS.md` (dated, never edited), decisions in `DECISIONS.md` (D-046 to D-048), and the hypothesis register in `lab.db` / the REPORT board.*
 
-Labels:
-- **Result:** pre-registered.
-- **Exploratory:** run after a look at the data, or without a preset prediction.
-- **Post hoc:** an idea that came from looking at the data. It still needs a fresh test.
+**Labels:** **Result** = a criterion written down before the run, scored once. **Observation** = seen, not pre-registered. **Hypothesis** = a proposed reading.
+**Confirmation terms:** "confirmed on held-out" = a prediction held on unseen items or models. "Replicated" = it held in an independent second setting. **Nothing below is replicated.**
 
-## The main pattern
+---
 
-Both published cross-model transfer claims tested so far reproduce in their own terms, and both largely disappear under proper baselines.
-- At this level, what models share looks like word identity and word statistics.
-- It does not look like a deeper learned structure.
-- Our own cross-family rule-code transfers mostly fail the specificity test too.
+## 1. Summary in plain words
 
-## 1. Chen et al. (2506.06609): probe transfer between Pythia-70m-dd (layer 3) and Pythia-160m-dd (layer 4)
+1. **A new control changed how several earlier claims read.**
+   - Many earlier claims say "a state from model A, mapped into model B, changes B's behaviour". Until now the controls were random *directions* or shuffled maps.
+   - The new control is a map fitted from an **untrained (random-init) network**. If an untrained network gets most of the effect, the effect is not evidence that A and B share learned structure.
+   - Every confirmed cross-model claim of this kind has now been audited (D-047, D-048).
+2. **The audit outcomes:**
 
-**Reproduction.**
-- The stitch's language-model loss matches the paper's Table 1.
-- Transfer accuracy is 0.868, against 0.934 for the 160m model's own probe. That misses the preset margin (within 0.05) by 0.016, so the verdict stays "failed reproduction, narrowly".
-- Diagnosis: a pure threshold shift. AUC is within 0.02 on every task.
+   | claim | untrained vs trained donor | verdict | status |
+   |---|---|---|---|
+   | H-038: late rule component across families | 0.61 vs 0.99 | generic | → alive |
+   | H-024: one-word label rule across models | 0.77 vs 1.03 (test, layer fixed on val) | generic | → alive |
+   | H-031: processed operator part across families | 0.05 vs 0.14 (test, layer fixed on val) | intermediate | stays confirmed, floor quoted |
+   | H-034: object passed at shallow depth | 0.15 vs 0.38 | intermediate | stands |
+   | H-035: image-only vision → LM relation kind | 0.64 vs 0.80 (chance 0.5; 6 seeds) | intermediate | stands, margin quoted |
+   | H-025: answer state across families (latent channel) | 0.04 vs 0.44 | donor-specific | stands |
+   | H-029: operator state stitched between Qwen models | 0.00 vs 0.34 | donor-specific | stands |
 
-**Baselines.** Exploratory; the PPMI row was pre-registered. Each number is the share of the trained effect, by AUC.
+   - Not at risk, by reasoning: H-020 and H-023 claim weak or no transfer; H-057 uses no map between models.
+3. **A pattern in the audit (Hypothesis H-085, being tested now).**
+   - Untrained networks reach the effect when the patched positions differ in their *tokens* between the two prompts.
+   - They fall short when the tokens are identical and the difference exists only after the model has processed the context.
+   - A pre-registered test on 8 new rules and 4 new random seeds is running (see section 4).
+4. **H-081 (the max/min rule code is not just the word "big") now has evidence from three families.**
+   - Confirmed: Falcon3-3B and Gemma-2-2B (both stimulus sets).
+   - Llama-3.2-3B:
+     - on our own stimuli the test could not be read (the rule moved the target by 0.28, below the 0.30 gate);
+     - on the independent stimuli it agrees (NOT_K: contrast code at 0.09 of the rule code).
+   - Gated access worked (Gemma, Llama). The readout was fixed for Gemma's logit cap (D-046).
+5. **Model organisms (tiny trained transformers):** with 20 untrained networks as the baseline, code transfer between organisms is **not specific**: a random network's map gives about half the effect. H-082 and H-083 are back to alive. One random seed is not a valid baseline (H-084, supported).
 
-| donor in place of the trained 160m | AUC share |
-|---|---|
-| trained 160m layer 4 | 1.00 |
-| the 160m's embedding layer only | 0.98 |
-| **static PPMI-SVD word vectors, no network** (new) | **0.94** |
-| within-batch shuffle (leaky control) | 0.86 |
-| random-init 160m (3 seeds) | 0.35 |
-| global shuffle | ≤ 0 |
+## 2. What changed in how I work
 
-**Reading.**
-- On these 16 tasks (topic, profession, product category, sentiment, language), probe transfer cannot tell a shared learned representation from shared word statistics.
-- PPMI trails trained mostly on sentiment (AUC 0.80 vs 0.92).
-- Decision D-057: any pooled-state transfer claim must now report this corpus-statistics baseline.
+- **D-047:** every new cross-model map experiment includes ≥ 3 random-init donors.
+- **D-048:** a baseline must use the same selection procedure as the claim it tests. Choose the layer on one split and read the result on another, never the best layer on the scored data. For H-031 this mattered (random donors shrank from 0.08 to 0.05 on test); for H-024 it did not.
+- The REPORT hypothesis board is now generated from the registry (`scripts/report_board.py`), so a downgrade can't be missed.
 
-## 2. Oozeer et al. (2503.04429): backdoor steering transfer, Qwen2.5 0.5B → 1.5B
+## 3. Results in more detail
 
-**Reproduction.** Trigger rate 1.00, own steering 0.82, transfer 0.976 (paper: 1.0 / 0.82 / 1.0).
+**Gemma-2-2B** (gated; second held-out family):
+- Readout check passed (worst 0.13 nat).
+- Lab test: NOT_K (S3/S1 −0.07).
+- Independent stimuli: NOT_K (0.46 vs −0.01).
+- → H-081 confirmed in a second held-out family.
 
-**Baselines** (rate of backdoor removed, 163 steerable rows):
+**Llama-3.2-3B** (gated; third family):
+- Competence screen passes the size rules (20/20).
+- Lab test: UNREADABLE (reach 0.28 < 0.30). Not re-run with tuned settings, since that would be tuning after the look.
+- Independent stimuli: NOT_K (reach 0.36; S3/S1 0.09).
+- The interchange clause of the verdict rule had no qualifying target in Llama or Gemma, so those verdicts rest on the dose ratio. This is stated in FINDINGS.
 
-| condition | removal rate |
-|---|---|
-| transfer | 0.99 |
-| norm-matched noise | 0.82 |
-| random-init source | 0.88 |
-| pure 5× scaling of the clean trigger | 0.09 |
-| mapped clean trigger | 0.10 |
+**H-035, 6 random ViT seeds:**
+- Seeds 0.62–0.66, trained 0.79–0.82. The baseline barely varies across seeds.
+- A bit under half of the above-chance effect is something any random ViT carries, most likely image layout. The +0.15 margin is the real effect.
 
-**Class:** apparent. H-094 is refuted as a specificity claim. The map does carry which trigger was present, which is a real positive.
+**ORG-4 / ORG-5 (organisms):**
+- Position code: specific 0/4 worlds.
+- Size code: specific 0/4, null 1/4.
+- With the dominant directions removed, neither code works even in the organism's own model. Both codes act through 1–3 dominant directions, and a ridge map from any network lands there.
 
-## 3. Our own codes across families (OLMo-2-1B, SmolLM2-1.7B, Qwen2.5-1.5B)
+## 4. Running now and the Mac memory problem
 
-**XS-1, size code (Result):** H-092 is refuted.
-- Robustly specific in 1/6 cells.
-- The trained model beats the random-init floor almost everywhere, but a different rule's code moves the read-out too.
+- **H-085 test** (pre-registered; one look at test):
+  - Passes if the untrained/trained ratio at token-identical positions is ≥ 0.20 lower than at token-differing positions.
+  - Killed if it is not lower at all.
+  - My expectation: pass 60%.
+- **Memory problem, found this morning:**
+  - The H-085 job kept every fitted map for all 8 rules × 10 donors × 16 layer pairs, about 40+ GB. That is the 26 GB "Terminal" entry in your dialog.
+  - Your disk was also full (289 MB free), so swap could not grow.
+  - Fix: the code now frees each rule's maps after that rule. It is checked to give identical results on a small run.
+  - I freed 8 GB by deleting my own finished activation cache (`cache/relations_words_v1`).
+  - The running job still has to be stopped before the fixed version can run (see the chat).
 
-**XS-2, position code (Result):** H-095 is refuted; 3/6 cells are "apparent".
+## 5. Next
 
-**Common cause:** Qwen's read-out responds to almost any mapped direction (diagnosis run).
-
-**Post hoc, H-093:** OLMo ↔ SmolLM size transfer looks specific (3 of 4 cells). A fresh-items test is queued.
-
-## 4. bf16 precision audits (D-054)
-
-- bf16 damages small Pythia models, but only in deep layers (per-layer error ≤ 1.2% early, 13–14% in layers 9–11).
-- All three affected results were re-run in fp32:
-  - **V-1:** survives.
-  - **R4:** identical.
-  - **H-089:** unchanged. Within-size ρ is −0.10 and 0.09 (kill line 0.5); the read-out spread is 0.32–0.99.
-- H-089 therefore stands: "same behaviour, different internal route across training seeds".
-
-## Pending
-
-- **R1-X-1b:** Chen et al. on GPT-2 small → medium (confirmatory; running on the Mac).
-- **R1-X-1d:** the PPMI baseline for GPT-2 (running in the container). Prediction: share ≥ 0.8.
-- **H-093:** fresh-items test (queued on the Mac).
-
-If GPT-2 shows the same picture, the lexical explanation becomes the default for pooled transfer claims.
+1. Re-run H-085 with the memory fix; score it.
+2. If H-085 holds: state cross-model claims per token group from now on, and look at what the trained-only part at token-identical positions contains.
+3. Then return to the paused lines in D-044 order. RQ1 did not find concept injection, so the stopping rule was not triggered.
