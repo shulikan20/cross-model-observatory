@@ -1,0 +1,5 @@
+
+=== 2026-12-16T22:20:23+00:00 mac start: python3 -u -m experiments.r1x_chen2 --out runs/r1x-chen-gpt2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 18168.32it/s]
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 13327.86it/s]
+23:37:46 [r1x2] pooled ['A'] (143s)
