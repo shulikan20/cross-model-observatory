@@ -8519,3 +8519,37 @@ Donor layers are selected on val by the max mean E on firstsec. Test is read onc
 **Prediction:** given XS-1, neither XS-2a nor XS-2b holds. More specifically, I expect the same pattern: trained ≫ random-init, with the other-code (maxmin) baseline limiting the Qwen pairs.
 
 **Kill for that prediction:** XS-2a holds.
+
+## 2026-12-16 18:51 UTC: R4 fp32 audit result (D-054): unchanged; the R4 verdict holds
+**Result** (`runs/p2-r4-fp32/score.json`): onsets in fp32 are identical to bf16 (year 512, number 512, letter 1000, month 2000). Every M2 curve value agrees to within 0.002. The prediction is met and the kill is not.
+
+**Observation across both audits:** bf16 raises Pythia-160m's next-token loss by 0.5 nats. Yet early-layer residual-state measurements are unchanged at three decimals (R4 ridge R², depth ≤ 0.5), and so is depth-0.25 vector transfer (V-1).
+
+**Hypothesis (untested):** the bf16 damage enters late in the network (late layers or the unembedding), not in early residual states. H-089 (read-out depth across seeds) was not re-run. It uses later layers and behaviour, so it stays flagged.
+
+## 2026-12-16 18:51 UTC: Observation: where bf16 damages Pythia-160m (D-054)
+Hidden states, bf16 vs fp32, 6 OpenWebText docs × 256 tokens, median relative error per layer (`hidden_states[l]`):
+
+| layer | rel. error (median) | rel. error (p95) |
+|---|---|---|
+| 0 | 0.002 | — |
+| 1–4 | 0.005–0.012 | ≤ 0.05 |
+| 5–6 | 0.04 | 0.12 |
+| 7–8 | 0.07–0.08 | 0.14–0.17 |
+| 9–11 | 0.13–0.14 | up to 0.28 |
+| 12 (after final LN) | 0.03 | — |
+
+Cosine stays ≥ 0.99 throughout.
+
+The error accumulates with depth, which fits both audits: depth ≤ 0.5 measurements were unchanged.
+
+**Rule from now on (D-054):** Pythia ≤ 160m runs in fp32. Any earlier bf16 Pythia-160m result that relies on layers ≥ 5 is flagged; H-089 is the main one.
+
+## 2026-12-16 18:51 UTC: H-089 fp32 audit pre-registration (D-054), mode: investigative (audit)
+**Method:** re-run the H-089 measurement (12 unseen PolyPythia seeds, test split) with `LAB_DTYPE=float32` into `runs/p2-h089-fp32`. Score with the same script.
+
+**Prediction:** the conclusions are unchanged:
+- the within-size coupling ρ stays |ρ| < 0.3;
+- the descriptor spread (read-out dependence across 410m seeds with similar behaviour) persists.
+
+**Kill:** within-size ρ ≥ 0.5 in either size in fp32. That would reverse "coupling not supported".

@@ -602,3 +602,8 @@ jobs:
     deps: [p2-select-compute-smoke]
     done: runs/p2-lang-stages2/smollm1.7b.json
     cmd: python3 -m experiments.p2_lang_stages --config configs/p2_lang_stages2.yaml && python3 experiments/p2_lang_stages2_score.py > runs/p2-lang-stages2/score.txt
+  - id: p2-h089-fp32
+    where: mac   # D-054 audit: H-089 re-run in fp32 (low priority; runs after everything above)
+    deps: [r1x-oozeer]
+    done: runs/p2-h089-fp32/score.txt
+    cmd: LAB_DTYPE=float32 python3 -u -m experiments.p2_e3_format --split test --out runs/p2-h089-fp32 --models pythia160m-s5,pythia160m-s6,pythia160m-s7,pythia160m-s8,pythia160m-s9,pythia410m-s3,pythia410m-s4,pythia410m-s5,pythia410m-s6,pythia410m-s7,pythia410m-s8,pythia410m-s9 && python3 experiments/p2_h089_score.py runs/p2-h089-fp32
