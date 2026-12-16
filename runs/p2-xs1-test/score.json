@@ -1,6 +1,8 @@
 {
  "verdict": {
   "n_pairs": 6,
+  "primary": "maxmin",
+  "consistency": "mm2",
   "robust_specific_maxmin": 1,
   "specific_mm2": 2,
   "apparent_maxmin": 1,

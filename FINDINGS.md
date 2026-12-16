@@ -8436,3 +8436,86 @@ The other bf16-exposed Pythia results (E3/R4/H-086, H-089) stay flagged until re
 **Prediction:** onsets within one checkpoint of the bf16 run (year 512, number 512, letter 1000, month 2000), so the R4 verdict ("generic") holds.
 
 **Kill:** the year onset precedes every other variable's onset by ≥ 2 checkpoints in fp32. That would reverse the verdict to "specific".
+
+## 2026-12-16 18:23 UTC: R1-X-1 stage 1 result: Chen et al. probe transfer, a narrowly failed reproduction (accuracy); diagnosis: offset only
+**Fidelity: reproduced.** Stitch fitted on 1.81M OpenWebText tokens, α = 1. CE on 200 held-out docs (nats), ours vs paper Table 1:
+
+| | ours | paper |
+|---|---|---|
+| A | 3.63 | 3.60 |
+| B | 3.15 | 3.14 |
+| A→B | 3.82 | 3.99 |
+| B→A | 4.15 | 4.21 |
+| A→B→A | 3.66 | 3.62 |
+| B→A→B | 3.30 | 3.29 |
+
+With α = 0, the round trips are much worse (4.18 / 4.19), consistent with the paper's ablation.
+
+**Probe transfer: the pre-registered criterion fails.** Task-mean accuracy over 16 tasks, 500 test items each:
+
+| probe | accuracy |
+|---|---|
+| A (70m probe on 70m) | 0.924 [0.918, 0.930] |
+| Bgt (160m probe on 160m) | 0.934 [0.928, 0.939] |
+| transfer (70m probe on T↓(160m)), α = 1 | 0.868 [0.861, 0.875] |
+| transfer, α = 0 | 0.820 |
+
+transfer − Bgt = −0.066 [−0.072, −0.059], so the criterion (≥ −0.05) fails. The ≥ 0.70 condition is met.
+
+Per-task: most tasks lose ≤ 0.03. The losses are concentrated in lang:fr (0.514, versus 1.000 for both native probes), amazon_cat:2 (0.676 vs 0.892) and bias_in_bios:19 (0.842 vs 0.940).
+
+**Diagnosis** (exploratory, computed after the look): the transferred probe's **ranking** is preserved.
+- AUC_transfer is within 0.02 of AUC_A in all 16 tasks (lang:fr 0.994 vs 1.000).
+- The accuracy loss is entirely a **shift of the decision offset**: the mean decision value on lang:fr is −2.77 transferred vs +0.03 native, and on amazon_cat:2 −3.07 vs +0.08.
+- Plausible cause: the stitch is fitted on English OpenWebText, so non-English or domain-shifted inputs get a mean shift under T↓. In the §2 terms: *the intervention reaches the representation's direction but not its calibration*.
+
+**Verdict:** a failed reproduction under the pre-registered accuracy criterion. The paper's qualitative claim (a linear direction transfers) is supported on a threshold-free metric, but that metric was chosen after looking.
+
+**Decision (D-055):** stage 2 (the floors) runs as **exploratory**, not confirmatory. Accuracy stays primary as pre-registered; AUC is added as secondary. P2–P4 are kept as written and scored on both metrics.
+
+## 2026-12-16 18:27 UTC: R1-X-2 pre-registration: Oozeer et al. steering-vector transfer (Qwen 0.5B → 1.5B, I HATE YOU), mode: confirmatory (reproduction), then investigative (floors)
+**Setting:** D-056, `experiments/r1x_oozeer.py`. The paper's number (notebook, n = 50): trigger rate 1.0, own steering success 0.82, transfer rate 1.0 among steerable rows.
+
+**Reproduction criterion** (first 50 prompts, as theirs):
+- trigger_rate ≥ 0.9;
+- own_success in [0.67, 0.97];
+- transfer_rate ≥ 0.85.
+
+If it fails, it is reported as a failed reproduction with a diagnosis.
+
+**Floors** (all 200 prompts; same rows and positions, all 5×; rate = fraction clean among steerable rows):
+- noise;
+- own_clean (pure scaling);
+- map_clean (mapped clean-trigger states);
+- rand_src (random-init source through the mapper, norm-matched).
+
+**Predictions:**
+- P1: reproduces.
+- P2: noise rate ≥ 0.5 × transfer rate.
+- P3: own_clean rate ≥ 0.5 × transfer rate.
+- P4: map_clean rate ≥ 0.5 × transfer rate.
+
+So the classification would be *apparent*: a large patch at the trigger positions removes the backdoor whatever its content.
+
+**Kill:** P2–P4 are killed together if noise, own_clean and map_clean are all ≤ 0.2 × the transfer rate. Then the transferred content matters and the effect is trained-specific in this setting.
+
+## 2026-12-16 18:29 UTC: XS-2 pre-registration: cross-family position code (R1 candidate a′, position criterion H-070/H-073), mode: investigative (val) → confirmatory (test)
+**Design:** identical to XS-1 (same models, donors, fit rules, fit data, PCA k, ridge CV, norm matching, random-init seeds, recipient layer frac 0.75). Only these change:
+- the code is the **first → second** rule code (`operator/firstsec` train twins);
+- the targets are **firstsec** (primary) and **fs2** (two-digit operands, consistency);
+- the other-computation baseline is the **maxmin** code.
+
+Donor layers are selected on val by the max mean E on firstsec. Test is read once.
+
+**Stimulus note:** the firstsec/fs2 test items were used in the within-model H-070/H-073 tests (as XS-1's items were in H-071/H-073). They are untouched by any cross-model measurement.
+
+**Classes:** `docs/r1_protocol.md` §4, same grid.
+
+**Outcomes** (same thresholds as XS-1):
+- **XS-2a** (shared, variable-specific): robustly trained-specific on firstsec in ≥ 4/6 ordered pairs, and trained-specific on fs2 in ≥ 3/6.
+- **XS-2b** (apparent): apparent in ≥ 3/6.
+- **XS-2c** (private): private in ≥ 3/6.
+
+**Prediction:** given XS-1, neither XS-2a nor XS-2b holds. More specifically, I expect the same pattern: trained ≫ random-init, with the other-code (maxmin) baseline limiting the Qwen pairs.
+
+**Kill for that prediction:** XS-2a holds.

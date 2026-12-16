@@ -16,6 +16,43 @@
 
 ---
 
+## R1 begins (16 December, night): first three R1 measurements and a precision bug
+
+**In one paragraph:** the first R1 test asked whether the size rule is a shared, size-specific variable across three model families. Its answer is "learned, but not size-specific".
+- The transferred code beats every floor in 10 of 12 cells, and random-init donors do nothing.
+- But a different rule's code, sent through the same map, moves the size read-out too whenever Qwen is involved.
+- By the rule fixed beforehand, the size code does **not** advance to R2.
+
+We also found that bf16 badly degrades the small Pythia models. An audit shows the key earlier Pythia result (H-091) is unaffected. Finally, the first external reproduction (Chen et al., NeurIPS 2025) reproduces their stitch exactly but narrowly fails our probe-accuracy criterion. The failure is a pure calibration offset: the transferred probe still ranks examples almost perfectly.
+
+**Results:**
+- **XS-1 test (Result, pre-registered, one look).**
+  - Cross-family size code, Qwen2.5-1.5B / SmolLM2-1.7B / OLMo-2-1B, 6 ordered pairs.
+  - Transferred effect E = 0.22–0.81 (CI lower bounds 0.14–0.75). Random-init donors: E −0.02 to 0.06.
+  - Robustly trained-specific in only 1 of 6 pairs (≥ 4 needed). XS-1a, b and c all fail, so H-092 is **refuted**.
+  - *Diagnosis (exploratory):* inside Qwen, the opswap code is geometrically orthogonal to the size code (cos 0.02) yet moves the size read-out to 26% of the size code's own effect. When Qwen is the donor, the map itself makes the codes non-specific. OLMo ↔ SmolLM pairs are clean in both directions.
+  - That last observation is post hoc (H-093) and needs fresh items.
+- **Precision bug (Observation, D-054).** bf16 raises OpenWebText loss of pythia-70m-deduped by 1.85 nats and of pythia-160m by 0.51 nats, against 0.03 for 410m. The fp32 numbers match the literature.
+  - *Audit:* V-1 re-run in fp32 gives the same answer: trained donor 0.338, embedding-only donor 0.468 (1.38×), random-init 0.063. **H-091 survives.**
+  - The other bf16-exposed Pythia results (E3, R4/H-086, H-089) stay flagged. The R4 fp32 re-run is running on the Mac.
+- **R1-X-1: Chen et al. probe transfer (Result: failed reproduction by our criterion).**
+  - The stitch reproduces their CE table to within 0.03–0.17 nats.
+  - The 70m probe on stitched 160m states reaches 0.868 accuracy, against 0.934 for a probe trained on 160m. The gap is −0.066; we allowed −0.05.
+  - *Diagnosis:* ranking is preserved (AUC within 0.02 on all 16 tasks); only the decision offset shifts. The worst case is French language ID, where the stitch was fitted on English text.
+  - The floors (random-init, embedding-only and shuffled-map donors) are running now as exploratory (D-055).
+- **R1-X-2: Oozeer et al. (queued).**
+  - Their mapper checkpoint is not public, so it is retrained with their recipe.
+  - The paper itself notes that noise removes the backdoor, so the decisive comparison is the transferred patch against noise and pure-scaling patches of the same size.
+
+**Where this leaves the programme:**
+- **Alive:** "learned" over "random" (XS-1, V-1, Chen fidelity).
+- **Not supported:** "variable-specific and shared" for the size code.
+- **Next:**
+  1. the Chen floors;
+  2. the Oozeer reproduction;
+  3. fresh items for H-093 (OLMo ↔ SmolLM) as a properly pre-registered follow-up;
+  4. the PPMI corpus baseline.
+
 ## Plan revision 2 (16 December, late evening)
 - **Document:** `docs/research_programme_v2_2026-12-16.md`, rev. 2; decision D-051.
 - **What changed:**

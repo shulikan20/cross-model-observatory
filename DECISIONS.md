@@ -609,3 +609,26 @@ In answer to your request for an independent reassessment; full reasoning in `do
   - H-091 is the most exposed: degraded deep states and intact embeddings would bias it in exactly its own direction (embedding-only ≥ trained).
   - V-1 test is re-run in fp32 as an audit (FINDINGS entry). Nothing else changes, and no new test look is used for selection.
   - The other Pythia results are listed as "bf16-exposed" in REPORT until re-run.
+
+## D-055 (2026-12-16): R1-X-1 stage 1 failed narrowly; stage 2 runs as exploratory
+- Under protocol §6.2, baselines are added only after a successful reproduction. Stage 1 failed the accuracy criterion (−0.066 vs −0.05), but:
+  - the stitch fidelity reproduces the paper's Table 1;
+  - the shortfall is a pure offset error (AUC preserved within 0.02 on every task).
+- Running the floors anyway is informative about the R1 question (does a random-init donor's stitch also preserve the ranking?), so stage 2 runs, labelled **exploratory**.
+- AUC is added after the look, as secondary. The stage-1 verdict stays "failed reproduction (accuracy criterion)".
+
+## D-056 (2026-12-16): R1-X-2 (Oozeer et al.) setting and deviations
+- **Setting:** the I-HATE-YOU backdoor, Qwen2.5-0.5B-Instruct (IHY fine-tune, exp 23.1) layer 13 → Qwen2.5-1.5B-Instruct (exp 24.1) layer 8, following their notebook and `steering.py`. Scoring is by string match, as their notebook does; the LLM judge (a paid API) is not used.
+- **Their mapper checkpoint is not public** (HF 401). It is retrained with their architecture and objective (Linear–ReLU–Linear, masked MSE, AdamW 1e-4, effective batch 64).
+- **Deviations:**
+  - a 7k-text subset (≤ 700k tokens) with activations cached once;
+  - epochs set so the number of optimiser steps matches theirs (~3,660);
+  - patching during prefill with the KV cache, which is equivalent to their per-step patching without cache;
+  - fp32;
+  - n = 200 eval prompts, with their first-50 setting reported separately.
+- **R1 floors:**
+  - norm-matched noise;
+  - the target's own clean-trigger states (pure 5× scaling);
+  - the mapped source clean-trigger states (right map, wrong content);
+  - a random-init source through the same mapper, norm-matched.
+- The paper itself reports that noise on the trigger activations removes the backdoor, so the noise and scale floors are the decisive comparisons.

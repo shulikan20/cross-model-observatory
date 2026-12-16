@@ -54,7 +54,8 @@ def extract(cfg, m, cache):
     la = sorted({layer_for(L, f) for f in cfg["fracs_a"]} | {layer_for(L, cfg["frac_b"])})
     out = dict(L=L, layers=la)
     sets = dict(fit=pcfg(cfg, "train", cfg["fit_rules"], cfg["max_fit_pairs"]),
-                code=pcfg(cfg, "train", ["operator/maxmin", "operator/opswap"], cfg["max_code_pairs"]),
+                code=pcfg(cfg, "train", [cfg.get("code_rule", "operator/maxmin"), cfg.get("other_rule", "operator/opswap")],
+                          cfg["max_code_pairs"]),
                 ev=pcfg(cfg, cfg["eval_split"], [f"operator/{t}" for t in cfg["targets"]], cfg["max_eval_pairs"]))
     for nm, c in sets.items():
         ps = build_pairs(c, tok)
@@ -109,11 +110,11 @@ def fit_map(XA, XB, la, lb, k, rng, shuffle=False):
     return (lambda D: D.astype(np.float64) @ P @ W), dict(n_rows=len(A), lam=lam, cv_r2=float(cv[lam]), k=k)
 
 
-def auc(XA, la, code):
+def auc(XA, la, code, rule="operator/maxmin"):
     u = code.ravel() / (np.linalg.norm(code) + 1e-12); n = len(code)
     pos, neg = [], []
     for p in XA["ev"]:
-        if p["key"] != "operator/maxmin" or len(p["q"]) < n:
+        if p["key"] != rule or len(p["q"]) < n:
             continue
         pos.append(p["c"][la][-n:].ravel() @ u); neg.append(p["f"][la][-n:].ravel() @ u)
     if not pos:
@@ -156,7 +157,8 @@ def main():
                     lp = last_logprobs(model, x)[0]
             return float(lp[pr[0]] - lp[pr[1]])
 
-        own = code_of(X[B], "operator/maxmin", lb)
+        CODE, OTHER = cfg.get("code_rule", "operator/maxmin"), cfg.get("other_rule", "operator/opswap")  # XS-2 generalisation
+        own = code_of(X[B], CODE, lb)
         # transferred codes per donor and donor layer (val: all candidate layers; test: the val-selected layer)
         tv, info = {}, {}
         for A in cfg["donors"][B]:
@@ -164,12 +166,12 @@ def main():
                   [layer_for(X[A]["L"], cfg["selected"][B][A])]
             for la in las:
                 M, mi = fit_map(X[A], X[B], la, lb, cfg["pca_k"], np.random.default_rng(cfg["seed"]))
-                cA = code_of(X[A], "operator/maxmin", la); oA = code_of(X[A], "operator/opswap", la)
+                cA = code_of(X[A], CODE, la); oA = code_of(X[A], OTHER, la)
                 tv[(A, la, "code")] = M(cA); tv[(A, la, "other")] = M(oA)
                 if cfg.get("shuffle") and not A.startswith(("rand", "emb:")):
                     Ms, _ = fit_map(X[A], X[B], la, lb, cfg["pca_k"], np.random.default_rng(cfg["seed"]), shuffle=True)
                     tv[(A, la, "shuf")] = Ms(cA)
-                info[f"{A}|{la}"] = dict(mi, auc=auc(X[A], la, cA), code_norm=float(np.linalg.norm(cA)),
+                info[f"{A}|{la}"] = dict(mi, auc=auc(X[A], la, cA, CODE), code_norm=float(np.linalg.norm(cA)),
                                          cos_own=float((M(cA)[-min(len(own), len(cA)):].ravel() @ own[-min(len(own), len(cA)):].ravel())
                                                        / (np.linalg.norm(M(cA)[-min(len(own), len(cA)):]) * np.linalg.norm(own[-min(len(own), len(cA)):]) + 1e-12)))
         log(f"[xs1] B={B}: {len(tv)} transferred vectors ({time.time() - t0:.0f}s)")
