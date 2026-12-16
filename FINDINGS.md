@@ -7597,3 +7597,32 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
   - H-020 and H-023 claim *non*-transfer, or weak transfer, through a map. A random donor can only fail to exceed them.
   - H-057 is within-model (each model's own rule codes). There is no cross-model map in it.
   - H-020's "label at label position" cross-model part is the H-024 mechanism, already audited (generic).
+
+## 2026-12-16 03:06 — Observation (Llama-3.2-3B screen, TRAIN only) and pre-registration: RQ1 in a third held-out family (Llama-3.2-3B), one look
+**Access and readout (D-046):**
+- Llama-3.2-3B loads with the user's access.
+- `scripts/check_readout.py llama3b` exited 0, so the worst |Δlog p| over the reference top-20 was ≤ 0.15. The exact numbers went to the worker's console and were not saved; this is a logging gap, not a failure.
+- Llama has no logit softcap or scaling, so the readout path is the plain one used for all earlier models.
+
+**Screen** (`runs/p2-rq1-screen-llama`, competence only, no effects measured; the "UNREADABLE (no reach target)" lines are expected for a screen):
+- **Passes the size rules:** maxmin 20/20 (10/10 per order), **mm2 20/20** (9/9, 11/11).
+- **Fails:** firstsec 13/20, **nm_more 0/20**, an_big 0/20, nm_first 6/20, ex_mm 11/20.
+- Passes nm_ftie 16/20, fs2 19/20, ex_fs 18/20.
+- So H-081 (size) is readable if test competence holds. H-078 (stated quantities) is not. Position C is expected unreadable (firstsec under 80%).
+
+**Runs, test split, one look, Llama-3.2-3B only:**
+- `configs/p2_rq1_llama_test.yaml` (lab stimuli);
+- `configs/p2_rq1_llama_indep.yaml` (independent stimuli, after its train-split screen).
+
+Both are identical to the Gemma and Falcon test configs except for the model (checked by diff). Scorer unchanged.
+
+**Predictions:**
+
+| claim | prediction | outcome |
+|---|---|---|
+| **H-081 (size)** | NOT_K on the lab test split | met → **confirmed in a third held-out family** (same stimuli and environment; not an independent replication). K (S3/S1 ≥ 0.7) → counts against H-081 in this family, reported as a family-level failure. UNREADABLE → not tested |
+| H-078 | — | expected unreadable (nm_more 0/20); reported only |
+| Position C | — | expected unreadable (firstsec 13/20); reported only |
+| independent stimuli | same verdict | reported separately |
+
+**Expectation:** H-081 NOT_K 65%, unreadable on test 20%, K 15%. Same as for Gemma: one passing family does not raise my prior much, because the readability gate is the main risk.
