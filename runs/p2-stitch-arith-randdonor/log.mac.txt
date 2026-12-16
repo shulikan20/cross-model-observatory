@@ -1,0 +1,16 @@
+03:13:18 [mem] footprint 0.4 GB (settled None, RAM 19 GB)
+03:13:20 [stitch] 60 pairs: {'operator/plusk': 12, 'operator/plus2': 12, 'operator/times1': 12, 'classify1/fly': 12, 'classify1/water': 12}
+03:13:27 [stitch] states qwen0.5b 11s
+03:13:50 [stitch] states qwen1.5b 23s
+03:14:37 [stitch] states qwen3b 47s
+03:14:54 [stitch] states rand0:qwen0.5b 17s
+03:15:10 [stitch] states rand1:qwen0.5b 16s
+03:15:23 [mem] footprint 10.0 GB (settled None, RAM 19 GB)
+03:15:58 [stitch] states rand0:qwen1.5b 48s
+03:16:39 [stitch] B=qwen1.5b 0/60
+03:17:28 [mem] footprint 9.7 GB (settled None, RAM 19 GB)
+03:18:15 [stitch] B=qwen1.5b 20/60
+03:19:09 [stitch] B=qwen1.5b 40/60
+03:19:33 [mem] footprint 9.7 GB (settled None, RAM 19 GB)
+03:20:49 [stitch] B=qwen1.5b done 291s
+03:20:49 [stitch] done

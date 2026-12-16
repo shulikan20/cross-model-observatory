@@ -1,0 +1,1 @@
+2026-12-16T03:13:16 0603d3b62d20ca9dc8faf4de5795be850ef5b52e argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_stitch.py --config configs/p2_stitch_arith_randdonor.yaml

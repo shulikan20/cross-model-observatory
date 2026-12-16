@@ -1,0 +1,64 @@
+{
+ "per_donor qwen0.5b": {
+  "median": 0.18308670115355438,
+  "n": 35
+ },
+ "per_donor qwen3b": {
+  "median": 0.5882981672300374,
+  "n": 35
+ },
+ "per_donor rand0:qwen0.5b": {
+  "median": -0.0015445866414086414,
+  "n": 35
+ },
+ "per_donor rand0:qwen1.5b": {
+  "median": -0.006062792683223401,
+  "n": 35
+ },
+ "per_donor rand1:qwen0.5b": {
+  "median": 0.012116290700094944,
+  "n": 35
+ },
+ "random fid_cos": {
+  "median": 0.7785909253357575,
+  "n": 105
+ },
+ "random map_full": {
+  "median": 0.002447743957012153,
+  "n": 105
+ },
+ "random map_rest": {
+  "median": 0.03079820400882982,
+  "n": 105
+ },
+ "random rand_full": {
+  "median": -0.003177088321933119,
+  "n": 105
+ },
+ "random rand_rest": {
+  "median": 0.004835107781302516,
+  "n": 105
+ },
+ "trained fid_cos": {
+  "median": 0.9444681830693623,
+  "n": 70
+ },
+ "trained map_full": {
+  "median": 0.3400407152419879,
+  "n": 70
+ },
+ "trained map_rest": {
+  "median": 0.26905208166370376,
+  "n": 70
+ },
+ "trained rand_full": {
+  "median": 0.0023464361069857626,
+  "n": 70
+ },
+ "trained rand_rest": {
+  "median": 0.004654094901809489,
+  "n": 70
+ },
+ "ratio random/trained map_full": 0.007198384920671135,
+ "reading": "donor-specific"
+}

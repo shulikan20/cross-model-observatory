@@ -1,0 +1,30 @@
+name: p2-stitch-arith-randdonor
+date: '2026-12-16'
+mode: exploratory
+seed: 0
+splits:
+- val
+rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+- classify1/fly
+- classify1/water
+max_pairs_per_rule: 12
+min_gap: 1.0
+fracs:
+- 0.5
+ridge: 0.1
+holdout: rule
+extra_corpus: arith
+models:
+- qwen0.5b
+- qwen1.5b
+- qwen3b
+- rand0:qwen0.5b
+- rand1:qwen0.5b
+- rand0:qwen1.5b
+recipients:
+- qwen1.5b
+_note: 'D-047 audit of H-029/H-031: random-init Qwen donors through the same arith-covering
+  stitch map, val, f 0.5'

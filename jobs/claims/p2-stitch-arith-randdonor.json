@@ -1,7 +1,0 @@
-{
- "worker": "mac",
- "host": "Nazars-MacBook-Pro.local",
- "started": "2026-12-16T02:13:11+00:00",
- "heartbeat": "2026-12-16T02:13:11+00:00",
- "cmd": "python3 -u -m experiments.p2_stitch --config configs/p2_stitch_arith_randdonor.yaml && python3 experiments/p2_stitch_randdonor_score.py runs/p2-stitch-arith-randdonor"
-}
