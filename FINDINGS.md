@@ -8257,3 +8257,25 @@ Early-layer max M2 across steps 0 / 64 / 128 / 256 / 512 / 1k / 2k / 3k / 4k / 8
 - **Effect on other recipients:** none; for them len(v) ≥ k always held.
 - **What is re-run:** only `B_smollm1.7b` on val, from cached states.
 - **What does not change:** the metric, conditions and thresholds.
+
+## 2026-12-16 16:40 UTC: XS-1 val complete; layers selected; clarification before the test read
+**Val (development) summary, at α = 1 and each donor's best layer:**
+
+| pair | maxmin | mm2 |
+|---|---|---|
+| smollm → qwen | 0.33 | 0.20 |
+| olmo → qwen | 0.21 | 0.23 |
+| qwen → olmo | 0.32 | 0.31 |
+| smollm → olmo | 0.40 | 0.48 |
+| qwen → smollm | 0.53 | 0.22 |
+| olmo → smollm | 0.85 | 0.61 |
+
+- Recipients' own codes: 0.88–1.12.
+- Random-init donors, at their own best layers: −0.13 to +0.10.
+- The "other" code and the shuffled map are non-trivial at some layers, up to about 0.38.
+
+**Status of these numbers:** development material, maximised on these items. They are not evidence.
+
+**Selected donor layers:** `runs/p2-xs1-val/selection.json`; the test config is `configs/p2_xs1_test.yaml`.
+
+**Clarification, written before the test read:** in protocol §3, "random-init baselines pooled over seeds and architectures" is applied per ordered pair as **the 3 random-init seeds of the donor's own architecture**. That is the R_arch definition in plan §4. The pooled-over-both-architectures value is also reported, as secondary. Everything else is unchanged.

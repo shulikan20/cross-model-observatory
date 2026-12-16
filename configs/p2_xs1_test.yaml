@@ -1,0 +1,101 @@
+# XS-1 test (FINDINGS 2026-12-16 pre-registration): donor layers selected on val (runs/p2-xs1-val/selection.json); read once
+name: p2-xs1-test
+date: 2026-12-16
+mode: confirmatory
+seed: 0
+contrast_items: true
+footprint_items: true
+fact_items: true
+order_items: true
+example_items: true
+fit_rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+- classify1/euro
+- classify1/eurocap
+- classify1/fly
+- classify1/metal
+- classify1/water
+targets:
+- maxmin
+- mm2
+max_fit_pairs: 20
+max_code_pairs: 30
+max_eval_pairs: 20
+fracs_a:
+- 0.5
+- 0.625
+- 0.75
+- 0.875
+frac_b: 0.75
+pca_k: 256
+alphas:
+- 0.5
+- 1
+- 2
+n_rand: 3
+min_gap: 1.0
+shuffle: true
+eval_split: test
+cache: cache/xs1
+recipients:
+- qwen1.5b
+- smollm1.7b
+- olmo1b
+donors:
+  qwen1.5b:
+  - smollm1.7b
+  - olmo1b
+  - rand1:smollm1.7b
+  - rand2:smollm1.7b
+  - rand3:smollm1.7b
+  - rand1:olmo1b
+  - rand2:olmo1b
+  - rand3:olmo1b
+  smollm1.7b:
+  - qwen1.5b
+  - olmo1b
+  - rand1:qwen1.5b
+  - rand2:qwen1.5b
+  - rand3:qwen1.5b
+  - rand1:olmo1b
+  - rand2:olmo1b
+  - rand3:olmo1b
+  olmo1b:
+  - qwen1.5b
+  - smollm1.7b
+  - rand1:qwen1.5b
+  - rand2:qwen1.5b
+  - rand3:qwen1.5b
+  - rand1:smollm1.7b
+  - rand2:smollm1.7b
+  - rand3:smollm1.7b
+selected:
+  olmo1b:
+    qwen1.5b: 0.625
+    rand1:qwen1.5b: 0.625
+    rand1:smollm1.7b: 0.75
+    rand2:qwen1.5b: 0.5
+    rand2:smollm1.7b: 0.5
+    rand3:qwen1.5b: 0.875
+    rand3:smollm1.7b: 0.625
+    smollm1.7b: 0.75
+  qwen1.5b:
+    olmo1b: 0.75
+    rand1:olmo1b: 0.5
+    rand1:smollm1.7b: 0.875
+    rand2:olmo1b: 0.625
+    rand2:smollm1.7b: 0.5
+    rand3:olmo1b: 0.75
+    rand3:smollm1.7b: 0.875
+    smollm1.7b: 0.75
+  smollm1.7b:
+    olmo1b: 0.75
+    qwen1.5b: 0.875
+    rand1:olmo1b: 0.5
+    rand1:qwen1.5b: 0.875
+    rand2:olmo1b: 0.625
+    rand2:qwen1.5b: 0.5
+    rand3:olmo1b: 0.75
+    rand3:qwen1.5b: 0.5
