@@ -3,6 +3,10 @@
 # done: file whose existence means the job is finished (jobs are resumable; re-running a done job is a no-op)
 # Jobs that read the phase-1 activation caches (cache/, ~16 GB, not in git) run where those caches are: cloud.
 jobs:
+  - id: r1x-chen-gpt2
+    where: mac   # R1-X-1b confirmatory (FINDINGS 2026-12-16 pre-registration): Chen GPT-2 setting, AUC primary, floors
+    done: runs/r1x-chen-gpt2/results.json
+    cmd: python3 -u -m experiments.r1x_chen2 --out runs/r1x-chen-gpt2
   - id: p2-xs2-val
     where: mac   # XS-2 val (FINDINGS 2026-12-16 pre-registration): cross-family position code, donor layer selection
     deps: [p2-r4-fp32]
