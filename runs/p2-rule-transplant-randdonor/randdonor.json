@@ -1,0 +1,15 @@
+{
+ "trained n": 32,
+ "trained median a1-ctrl": 1.0623741403532525,
+ "trained median a1": 1.1292240516179137,
+ "random n": 24,
+ "random median a1-ctrl": 0.8319791083573365,
+ "random median a1": 1.0000613821670412,
+ "per random donor (median a1-ctrl)": {
+  "rand0:qwen1.5b": 0.7920193878817372,
+  "rand0:smollm1.7b": 0.9891258817308992,
+  "rand1:qwen1.5b": 0.598335287902349
+ },
+ "ratio": 0.7831319275906821,
+ "reading": "generic"
+}
