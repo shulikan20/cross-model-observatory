@@ -7301,3 +7301,12 @@ The scorer is unchanged since the RQ1 confirmation.
 **Disclosure:**
 - The ORG-2 position|full floor distribution was already seen (floor diagnostic). All proj results, all size results and all of worlds 1–3 at 20 nets are unseen.
 - A 2-net smoke run on ORG-2 checked the code ran; its output was deleted unread.
+
+## 2026-12-16 00:21 — Audit (H-084): where else does a single random-init *network* serve as a floor?
+- **Distinction:** most `n_rand` settings in the repo are random *directions*, i.e. norm-matched noise added to a state. They are a damage control and are not affected by H-084.
+- **H-084 applies to a random-init network used as the donor of a fitted linear map** into a recipient with a low-dimensional target. In this repo that is only ORG-1..4. ORG-5 replaces it with 20 nets.
+- **Other single-seed random-init networks, lower risk** (no map; the floor is a similarity score or a partialled RDM):
+  - vit-rand in G1/G2 (H-027, H-028): Spearman partial controlling for its RDM;
+  - `rand:qwen1.5b` in structure, emotion and formation: RSA/CKA floors;
+  - the random-init residual in the stability measure.
+  - Seed-to-seed spread of these floors is unmeasured. It is a cheap exploratory check worth doing before any of them is cited as replicated, but not urgent: a sign flip cannot occur without a map.
