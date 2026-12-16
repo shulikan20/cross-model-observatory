@@ -8725,3 +8725,24 @@ Same stitch objective (α = 1) on the same 4,000 fit docs, and the same 16 probe
 - Per-seed changes: 410M seeds are within 0.02 of bf16 on dependence. 160M seeds move by up to 0.04 (dependence) and 0.15 (M1; s8 0.90 → 0.75). This matches D-054: the late-layer error is in 160M.
 - **Observation (post hoc, not pre-registered, n = 5):** within 160M, ρ(dep, M4) = 1.00 (bf16 0.90). M4 spans only 0.84–0.94 there. Recorded; it changes nothing above.
 - H-089: the descriptor survives; the coupling remains unsupported. The bf16 flag is removed.
+
+## 2026-12-16 22:32 UTC: H-093 fresh-items test pre-registration, mode: investigative
+**Question:** is the size code variable-specific between OLMo-2-1B and SmolLM2-1.7B (H-093, post hoc from the XS-1 test), on items the hypothesis never saw?
+
+**Why only mm2.** maxmin uses all 72 one-digit operand pairs under every seed, so it has no fresh items. mm2 (two-digit operands, same "larger of a and b" rule, symbol ⊞) does.
+
+**Method:** `configs/p2_xs1_fresh.yaml`, run on the Mac.
+- XS-1 test setting unchanged: same models, donors, random-init seeds, fit and code sets (seed-0 train), and layer selection from XS-1 val.
+- Eval: 30 mm2 twins drawn from item seeds 1–5, keeping only items whose text never occurs under seed 0 (any split). Code: `fresh_pairs` in `experiments/p2_xs1.py`.
+- Scored by the unchanged `experiments/p2_xs1_score.py` classifier: §4 classes, cut grid 0.1/0.2/0.3 × 0.4/0.5/0.6; baselines other-code, shuffled map, random direction, random-init donors.
+- One look.
+
+**Predictions:**
+- **P1 (H-093 core):** smollm → olmo and olmo → smollm are both "trained-specific (robust)".
+- **P2 (the Qwen half):** at most 1 of the 4 Qwen-involved cells is "trained-specific (robust)".
+
+**Kill (H-093 refuted):** either OLMo ↔ SmolLM cell fails to be trained-specific at cut 0.3 (any generic cut).
+
+**Partial:** if exactly one OLMo ↔ SmolLM cell is robust and the other is specific only at 0.3, H-093 stays alive as threshold-dependent.
+
+**Caveat (written now):** this tests item generalisation within one stimulus family only. It is not a new model family (Granite, Phi-2 and Danube2 are reserved for R2).

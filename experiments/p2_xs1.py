@@ -45,6 +45,19 @@ def pcfg(cfg, split, rules, n):
     return dict(cfg, splits=[split], rules=rules, max_pairs_per_rule=n)
 
 
+def fresh_pairs(c, tok):
+    """2026-12-16 (H-093 fresh test): eval twins from other item seeds whose item string never occurs under seed 0
+    (any split); de-duplicated across seeds, capped per rule as usual."""
+    seen = {p["item"] for p in build_pairs(dict(c, seed=0, splits=["train", "val", "test"], max_pairs_per_rule=10**6), tok)}
+    out, k = [], Counter()
+    for s in c["fresh_seeds"]:
+        for p in build_pairs(dict(c, seed=s, max_pairs_per_rule=10**6), tok):
+            if p["item"] in seen or k[p["key"]] >= c["max_pairs_per_rule"]:
+                continue
+            seen.add(p["item"]); out.append(p); k[p["key"]] += 1
+    return out
+
+
 def extract(cfg, m, cache):
     """Query-position states (float32) at all candidate layers for fit / code / eval twins. Cached per model."""
     path = os.path.join(cache, m.replace(":", "_") + f".{cfg['eval_split']}.npz")
@@ -58,7 +71,7 @@ def extract(cfg, m, cache):
                           cfg["max_code_pairs"]),
                 ev=pcfg(cfg, cfg["eval_split"], [f"operator/{t}" for t in cfg["targets"]], cfg["max_eval_pairs"]))
     for nm, c in sets.items():
-        ps = build_pairs(c, tok)
+        ps = fresh_pairs(c, tok) if (nm == "ev" and cfg.get("fresh_seeds")) else build_pairs(c, tok)
         Sc = all_states(model, tok, [p["ic"] for p in ps], la)
         Sf = all_states(model, tok, [p["if_"] for p in ps], la)
         out[nm] = [dict(item=p["item"], key=p["key"], ic=p["ic"], if_=p["if_"], a_c=p["a_c"], a_f=p["a_f"], q=qpos(p),
