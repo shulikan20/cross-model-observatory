@@ -16,7 +16,34 @@
 
 ---
 
-## Latest (15 December, night; read this first)
+## Latest (16 December, morning; read this first)
+*Full summary for this round: `docs/intermediate_results_2026-12-16.md`.*
+
+**1. The random-network audit is complete (D-047, D-048; table in item 4 of the next section).**
+- Downgraded: H-038 and H-024. What crosses there is a word or contrast difference that any network, even an untrained one, can supply.
+- Standing: H-025 and H-029 (donor-specific); H-031, H-034 and H-035 (intermediate, with the random floor quoted next to the effect).
+- **Method lesson (D-048):** a random floor must use the same selection as the claim. Choose the layer on one split and read it on another. For H-031, picking the best layer on the scored data had made random donors look twice as good as they are.
+
+**2. A pattern, now being tested (H-085, pre-registered).**
+- Untrained networks reproduce a transfer where the two prompts differ in their *tokens* at the patched positions.
+- They fall short where the tokens are identical and the difference only exists after the model has read the context.
+- The test uses 8 new rules, 4 new random seeds, and one look at test. If it holds, every cross-model claim will be stated separately for the two kinds of position.
+
+**3. Llama-3.2-3B (third family for H-081):**
+- On our own stimuli the test was unreadable: the rule moved the target by 0.28, below the 0.30 gate.
+- On the independent stimuli it agrees with H-081.
+- H-081 stays confirmed in two held-out families (Falcon3-3B, Gemma-2-2B).
+
+**4. Mac incident.**
+- The H-085 job ran out of memory on your Mac: about 26 GB, with a full disk.
+- **Cause:** it kept every fitted map for all 8 rules. It now frees them per rule, with identical results on a check run.
+- A second bug made the random controls depend on Python's hash order. They now repeat exactly.
+- The worker also failed to find numpy when launched as `.venv/bin/python`. Job commands now use the worker's own interpreter.
+- I deleted my own finished 8 GB cache on the Mac.
+
+---
+
+## Latest (15 December, night)
 
 **1. The random-network baseline for organism transfer was misleading.**
 *Exploratory; H-084.*
