@@ -564,3 +564,28 @@ In answer to your request for an independent reassessment; full reasoning in `do
 - **Correction 1:** H-081/H-071 are within-model results replicated across families, not cross-model transfers (plan rev. 2b).
 - **Correction 2:** StableLM-2, Falcon3 and Gemma-2 were already used in the RQ1 screens and tests, so they are not R2 held-out candidates. Never-used candidates are Granite, Phi-2 and Danube2. `data/indep_rq1` is development material (plan rev. 2c).
 - **H-089:** the coupling claim is not supported (within-size ρ ≈ 0.1); the descriptor holds. The training-dynamics line stays in reserve.
+
+## D-053 (2026-12-16): R1-X qualifying list (rule: `docs/r1_protocol.md` §6)
+- **Searches** (2026-12-16):
+  - firecrawl: "transferring steering vectors features between language models affine mapping residual stream NeurIPS 2025";
+  - firecrawl: "cross-model transfer of representations language models shared features universal sparse autoencoder model stitching 2025 2026 arXiv";
+  - arXiv API: `abs:"steering vector" AND abs:transfer AND abs:"across models"`.
+- **Qualify** (3, so no random draw is needed):
+  1. Chen, Merullo, Stolfo & Pavlick, arXiv 2506.06609 (NeurIPS 2025): an affine map between residual streams transfers SAEs, probes and steering vectors. Ungated ≤ 3B settings: Pythia-70m → 160m and GPT-2 small → medium. **Reproduce first:** it is closest to V-1/H-091, which already showed that a trained embedding-only donor beats the full model in our version of this construct.
+  2. Oozeer et al., arXiv 2503.04429 (ICML 2025): steering-vector transfer for backdoor removal and refusal. Public code (withmartian). Ungated setting: Qwen2.5 0.5B → 1.5B.
+  3. Lan et al., arXiv 2410.06981: SAE feature-space similarity (SVCCA/RSA) across Pythia and Gemma. No venue verified, so it qualifies only through the "≥ 1 major revision" clause (v1 Oct 2024 → v4 May 2025). I cannot verify how large the revisions are. **Included on the literal version count, flagged as borderline.** It is a similarity claim, not a transfer claim, so its R1 test is the floor ladder applied to its similarity metric.
+- **Excluded:**
+
+  | paper | reason |
+  |---|---|
+  | Armstrong et al. 2603.20406 | all source models ≥ 7B |
+  | Bello et al. 2506.00653 | arXiv only; v2 and v3 were corrections within days |
+  | Agarwal 2608.05164 | v1 only |
+  | SharedSAE 2609.04344 | v1 only |
+  | Universal Activation Bus 2608.09521 | v1 only |
+  | Master Key 2604.06377 | no venue; models 4B–14B |
+  | Zhuang 2604.02113 | v1 only |
+  | Armstrong et al. 2611.12675 ("Interpretability Is Not Model-Specific") | v1 only (Nov 2026) |
+
+  2611.12675 is substantively close: 110 pairs from 1B to 72B, and control directions recover ≤ 1%. It goes in the literature notes, not in R1-X.
+- **This is not a claim about the literature.** R1-X asks whether *these specific results*, reproduced faithfully, survive our floor ladder (random-init donors, embedding-only donors, shuffled maps). A failed reproduction is reported as a failed reproduction, not as a refutation.
