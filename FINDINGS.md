@@ -7975,3 +7975,31 @@ Both are identical to the Gemma and Falcon test configs except for the model (ch
   - R2 fails in ≥ 3/6: "format before use" is seed-specific, so H-086 is downgraded to its own seed.
   - R3 fails in ≥ 3/6: H-088 is refuted.
 - **Status note:** passing makes H-086 "replicated across independent training runs, same code and same family". That is not an independent implementation and not a second family.
+
+## 2026-12-16 12:33 — Result: E3b, format before use and reorganisation at onset recur in 6/6 independently trained Pythia runs
+**Run:** `runs/p2-e3/score_e3b.txt` and `runs/p2-e3-drift/`. PolyPythia 160M seeds 1–4 and 410M seeds 1–2, test frames, one look.
+
+| run | t_format | t_behaviour | R²(512→1000) vs min later | rank-1 use at final (dir / rand / full) |
+|---|---|---|---|---|
+| 160M s1 | 512 | 2000 | 0.82 vs 0.96 | 0.35 / −0.02 / 0.97 |
+| 160M s2 | 512 | 2000 | 0.88 vs 0.96 | 0.47 / −0.03 / 1.01 |
+| 160M s3 | 512 | 4000 | 0.85 vs 0.96 | 0.58 / 0.02 / 0.99 |
+| 160M s4 | 512 | 2000 | 0.87 vs 0.94 | 0.38 / −0.01 / 0.94 |
+| 410M s1 | 512 | 2000 | 0.81 vs 0.94 | 0.54 / −0.01 / 1.00 |
+| 410M s2 | 512 | 4000 | 0.85 vs 0.95 | 0.42 / −0.01 / 1.00 |
+
+**Against the pre-registration:**
+- **R1** (identity at init, no format at init, format at final): **6/6**. Step-0 M2 ranged −0.13 to 0.11; step-0 M1 = 1.00.
+- **R2** (format no later than behaviour): **6/6**. Format reaches half-final at step 512 in every run, while behaviour is still at or below chance (−0.02 to −0.08). Behaviour reaches half-final at step 2000 or 4000.
+- **R3** (H-088: the step-512 code transfers worse to step 1000 than any later consecutive pair, margin ≥ 0.05): **6/6**. Margins 0.07–0.14.
+- No kill triggered.
+
+**Result:**
+- **H-086 replicated across 7 independent training runs** (the original seed plus 6), in 2 sizes. This is replication across training runs with the same code, family and task, *not* an independent implementation or a second family.
+- **H-088 supported on held-out models.** Its criterion was fixed after seeing the original seed.
+
+**Observations (not pre-registered):**
+- The embedding format lags the mid-layer format in every run (at step 512: embedding −0.06 to 0.13, mid-layers 0.49–0.66). That is H-087's pattern, 6/6.
+- E3's P4 bound (rank-1 use ≤ half of the full swap) would fail in 2/6 runs (0.58, 0.54). The rank-1 magnitude direction carries 35–58% of the effect. That is a substantial share, but the code is not fully captured by one direction.
+
+**Competing explanation still open:** "format before use" may just reflect that the readout circuit (attention from the final position to YY, then an MLP comparison) is learned later than a general number-order feature serving next-token prediction. That is compatible with H-086 but gives it a mundane mechanism. Testing it needs the readout circuit traced over checkpoints.
