@@ -8324,3 +8324,20 @@ Measure: E_x = (acc_x − 0.5)/(acc_Bgt − 0.5) per task. Classes follow `docs/
 - P2 is killed if the R_arch ratio is ≤ 0.2 at all grid points (then the claim is trained-specific in this setting).
 - P3 is killed if the ratio is < 0.5.
 - P4 is killed if the ratio is > 0.5.
+
+## 2026-12-16 16:57 UTC: Observation: bf16 degrades small Pythia models (D-054); pre-registration of the V-1 fp32 audit, mode: investigative (audit)
+**Observation** (OpenWebText CE, bf16 → fp32):
+- pythia-70m-deduped: 5.60 → 3.75;
+- pythia-160m: 3.82 → 3.31;
+- pythia-410m: 2.95 → 2.92.
+
+The gap is uniform over positions.
+
+**Audit:** re-run V-1 test (`experiments/p2_vec_transfer.py --split test`) with `LAB_DTYPE=float32`. Everything else is identical: layers, stimuli, donors, scale.
+
+**Predictions:**
+- If bf16 biased H-091, then in fp32 the trained donor's ratio rises and the emb/trained ratio falls.
+- **H-091's specific claim** "trained embedding-only donor ≥ trained full donor" is **killed** if fp32 emb/trained < 0.8.
+- **H-091's weaker claim** "random-init donors far below trained" is killed if the fp32 random-init mean ratio is > 0.5 × trained.
+
+The bf16 values were trained 0.358, emb 0.480 (1.34×) and random-init mean 0.064.

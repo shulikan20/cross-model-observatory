@@ -18,6 +18,9 @@ MODELS = {
     "olmo1b": ("allenai/OLMo-2-0425-1B", "a1847dff35000b4271fa70afc5db10fd29fedbdf"),
     "qwen3b": ("Qwen/Qwen2.5-3B", "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"),
     # phase 2 population (CLAUDE.md section 5)
+    # R1-X-1 (Chen et al. reproduction, D-053): deduped Pythia as in the paper
+    "pythia70m-dd": ("EleutherAI/pythia-70m-deduped", "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c"),
+    "pythia160m-dd": ("EleutherAI/pythia-160m-deduped", "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e"),
     "qwen0.5b": ("Qwen/Qwen2.5-0.5B", "060db6499f32faf8b98477b0a26969ef7d8b9987"),
     "smollm360m": ("HuggingFaceTB/SmolLM2-360M", "f8027fd0eaeea54caa13c31d31b9fdc459c38b49"),
     "pythia160m": ("EleutherAI/pythia-160m", "50f5173d932e8e61f858120bcb800b97af589f46"),
@@ -71,6 +74,10 @@ def default_device() -> str:
 
 
 def default_dtype(device: str):
+    """bf16 by default (standing rule). LAB_DTYPE=float32 overrides it: bf16 degrades small Pythia models
+    (D-054: +0.5 nats OWT CE for pythia-160m, +1.9 for pythia-70m-deduped, +0.03 for pythia-410m)."""
+    if os.environ.get("LAB_DTYPE") == "float32":
+        return torch.float32
     return torch.bfloat16
 
 
