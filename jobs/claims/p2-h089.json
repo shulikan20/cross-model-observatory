@@ -2,6 +2,6 @@
  "worker": "mac",
  "host": "Nazars-MacBook-Pro.local",
  "started": "2026-12-16T13:18:58+00:00",
- "heartbeat": "2026-12-16T13:39:00+00:00",
+ "heartbeat": "2026-12-16T14:19:15+00:00",
  "cmd": "python3 -u -m experiments.p2_e3_format --split test --out runs/p2-h089 --models pythia160m-s5,pythia160m-s6,pythia160m-s7,pythia160m-s8,pythia160m-s9,pythia410m-s3,pythia410m-s4,pythia410m-s5,pythia410m-s6,pythia410m-s7,pythia410m-s8,pythia410m-s9 && python3 experiments/p2_h089_score.py"
 }
