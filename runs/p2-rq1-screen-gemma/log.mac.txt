@@ -1,0 +1,5 @@
+01:41:10 [mem] footprint 0.5 GB (settled None, RAM 19 GB)
+01:41:19 [rq1] gemma2b: train pairs {'operator/opswap': 30, 'operator/maxmin': 30, 'operator/firstsec': 30, 'operator/nm_more': 30, 'operator/nm_first': 30, 'operator/nm_ftie': 30, 'operator/an_big': 30, 'operator/mm2': 30, 'operator/fs2': 30, 'operator/ex_mm': 30, 'operator/ex_fs': 30, 'operator/cx_size': 30, 'operator/cx_pos': 30}; eval pairs {'operator/maxmin': 20, 'operator/firstsec': 20, 'operator/nm_more': 20, 'operator/nm_first': 20, 'operator/nm_ftie': 20, 'operator/an_big': 20, 'operator/mm2': 20, 'operator/fs2': 20, 'operator/ex_mm': 20, 'operator/ex_fs': 20}
+01:42:30 [rq1] gemma2b dose+interchange done (81s)
+01:42:30 [rq1] gemma2b done (81s); neutral items {}
+01:42:30 [rq1] done

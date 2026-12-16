@@ -1,0 +1,1 @@
+2026-12-16T01:41:09 61cb7ad7e2dc374724639cfda1c0ca585e45e4fb-dirty argv=/Users/nazar/Claude/Projects/cross-model-observatory/experiments/p2_rq1.py --config configs/p2_rq1_screen_gemma.yaml

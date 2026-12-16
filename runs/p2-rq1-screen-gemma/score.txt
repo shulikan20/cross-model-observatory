@@ -1,0 +1,6 @@
+== gemma2b
+  eligibility: maxmin:Y(19/20), firstsec:n(1/20), nm_more:n(0/20), nm_first:Y(20/20), nm_ftie:Y(20/20), an_big:n(0/20), mm2:Y(20/20), fs2:n(0/20), ex_mm:n(12/20), ex_fs:Y(20/20)
+  S2 source eligible: {'ex_mm': False, 'ex_fs': True}
+  VERDICT size: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": false, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT pos: {"verdict": "UNREADABLE (no reach target)", "reach_targets": [], "s2_eligible": true, "r_s2": {}, "r_s3": {}, "x1_s1_s3": {}}
+  VERDICT H-078: {"verdict": "unreadable (nm_more ineligible or mm2 missing)"}
