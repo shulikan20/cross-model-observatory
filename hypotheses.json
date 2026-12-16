@@ -282,11 +282,11 @@
    "mode": "confirmatory",
    "prediction": "Test twins, val-chosen layers: classify1 diffw cross-model median >= 0.60",
    "kill_criterion": "median < 0.30",
-   "status": "confirmed_heldout",
+   "status": "alive",
    "family": "D",
    "findings_ref": "FINDINGS 2026-12-13 03:05",
    "created": "2026-12-13T03:05:52",
-   "updated": "2026-12-13T05:24:43"
+   "updated": "2026-12-16T02:13:47"
   },
   {
    "id": "H-025",
@@ -1083,6 +1083,11 @@
   [
    "H-024",
    "p2-rule-transplant",
+   "evidence"
+  ],
+  [
+   "H-024",
+   "p2-rule-transplant-randdonor",
    "evidence"
   ],
   [
@@ -2898,6 +2903,12 @@
    "confirmed_heldout",
    "D-047 audit (val, one random-init seed): random donor (a1-shuffled)/d 0.04 vs trained 0.44 on the task map -> donor-specific; claim stands.",
    "2026-12-16T01:43:14"
+  ],
+  [
+   "H-024",
+   "alive",
+   "D-047 audit (val): random-init donors reach median a1-ctrl 0.83 vs trained 1.06 (ratio 0.78) -> generic. Transfer is lexical label identity; cross-model shared-structure reading withdrawn.",
+   "2026-12-16T02:13:47"
   ]
  ]
 }

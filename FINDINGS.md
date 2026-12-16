@@ -7504,3 +7504,22 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
 - **Statistic** (`experiments/p2_complement_randdonor_score.py`): at f 0.08, mean over donors of E(lat) and E(lat) − E(third) (H-034's P1/P2 quantities), by donor kind.
 - **Readings:** generic if random ≥ 0.5 × trained; donor-specific if ≤ 0.2 ×.
 - **Expectation:** generic 65%. A shallow state is mostly lexical identity, so a random donor should pass the object about as well as a trained one. If so, H-034 is reworded as "token identity can be passed through a map" and its "between model families" reading carries no learned-structure content.
+
+## 2026-12-16 02:13 — Result (exploratory, val): the H-024 label transplant is reached by random-init donors (generic)
+**Run:** `runs/p2-rule-transplant-randdonor/score.txt` (Mac). classify1 rules; recipients Qwen-1.5B and SmolLM-1.7B. Same layer selection rule for both donor kinds.
+
+| donor | cells | median a1 − max(control) | median a1 |
+|---|---|---|---|
+| trained cross-model | 32 | **1.06** | 1.13 |
+| random-init (3) | 24 | **0.83** | 1.00 |
+
+- Per random donor: 0.60, 0.79, 0.99.
+- **Ratio 0.78 ≥ 0.5 → generic.** Expectation (55%) met.
+- **Reading:** a map fit on corpus word states from an *untrained* network transplants the single-token label contrast nearly as well as a trained donor. What crosses is lexical (token) identity at the label positions, which every network encodes. It is not a learned rule state.
+- **Status:**
+  - H-024 → **alive**, reworded: "a single-token label contrast passes between models through a corpus-fit map; random-init donors do this at 0.78 of trained". The cross-model / shared-structure reading is withdrawn.
+  - H-020 ("transplanted rule states carry the label assignment at the label position") remains a claim about *where* the decision is read in the recipient. As a locus claim it is unaffected, but its cross-model part rests on the same mechanism.
+- **Pattern so far (D-047):**
+  - generic: H-038, H-024 (and the organism codes);
+  - donor-specific: H-025.
+  - The difference matches the controls: H-025 subtracts an other-content donor through the same map; H-038 and H-024 did not.
