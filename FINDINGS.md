@@ -7523,3 +7523,21 @@ Both are identical to the Falcon test configs except for the model. Scorer uncha
   - generic: H-038, H-024 (and the organism codes);
   - donor-specific: H-025.
   - The difference matches the controls: H-025 subtracts an other-content donor through the same map; H-038 and H-024 did not.
+
+## 2026-12-16 02:21 — Result (exploratory, val): the H-029 operator stitch is donor-specific
+**Run:** `runs/p2-stitch-arith-randdonor/score.txt` (Mac). Operator rows, f 0.5, recipient Qwen-1.5B.
+
+| donor | map_full | map_rest | permuted-map control (full) | fidelity cos |
+|---|---|---|---|---|
+| trained (Qwen-0.5B, Qwen-3B) | **0.34** | **0.27** | 0.00 | 0.94 |
+| random-init Qwen (3) | **0.00** | 0.03 | −0.00 | 0.78 |
+
+- Per donor map_full: Qwen-0.5B 0.18, Qwen-3B 0.59; random −0.01, 0.00, 0.01.
+- **Ratio 0.01 → donor-specific.** My lean was "generic", wrong (I gave donor-specific 20%).
+- **Reading:** a whole-sequence stitch at mid depth carries the operator only from a *trained* donor. The contrast design (clean-source − flipped-source) cancels the damage common to both sources, so the random donors' 0.00 means no rule information arrives, not just disruption.
+- Why this differs from H-024/H-038: those moved a *single contrast direction* (label or sign) at a few positions, which a token difference can supply. Here the recipient's whole mid-depth state is replaced, and only a donor that computed the operator supplies a usable one.
+- **H-029 stands.** H-031 (same map family, transplant-style replacement) is not directly audited. It shares the transplant script that was generic for labels (H-024), but its claim concerns the digested operator state, so it stays as is, with an audit pending.
+
+**D-047 tally:** generic H-038, H-024; donor-specific H-025, H-029. A working rule:
+- edits of a *single direction* at few positions are vulnerable;
+- whole-state replacement and designs that subtract an other-content donor are not.
