@@ -31,7 +31,7 @@ EVIDENCE_NOTES = {
     "H-081": "held-out families (Falcon3-3B, Gemma-2-2B) + independently written stimuli; same code",
     "H-086": "replicated across 7 independent training runs (PolyPythia); same code, family, task",
 }
-LEVEL = {"replicated": "replicated", "confirmed_heldout": "held-out confirmation", "supported": "investigative support",
+LEVEL = {"replicated": "replicated", "replicated_seeds": "repeated across training seeds (one implementation)", "confirmed_heldout": "held-out confirmation", "supported": "investigative support",
          "alive": "open", "proposed": "open (not yet tested)", "refuted": "refuted", "dropped": "dropped"}
 
 
@@ -141,7 +141,7 @@ def main():
     by = defaultdict(list)
     for r in rows:
         by[r["status"]].append(r["id"])
-    for s in ("replicated", "confirmed_heldout", "supported", "alive", "proposed", "refuted", "dropped"):
+    for s in ("replicated", "replicated_seeds", "confirmed_heldout", "supported", "alive", "proposed", "refuted", "dropped"):
         out.append(f"- **{s}** ({len(by[s])}): {', '.join(by[s])}")
     out += ["", "## Table (one row per hypothesis)", "",
             "| id | line | status / evidence | statement | prediction & kill (pre-registered) | models · design | runs | latest note | cited by |",
