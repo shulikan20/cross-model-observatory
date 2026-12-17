@@ -8995,3 +8995,71 @@ The references' own RSA with PPMI is 0.53–0.54.
 - Only 5 answer pairs remain for each lopo fit, so a fall could partly reflect fewer fit worlds. Diagnostic: the in-vocabulary map refit with one *other* pair removed (same number of fit worlds), computed for a random 25% of rows.
 - One random seed for the shuffled control.
 - Container run, bf16 Qwen/SmolLM/OLMo, as in the original H-025.
+
+## 2026-12-17 01:01 UTC: E3R stage 1 (val frames, exploratory): routing maps across PolyPythia seeds
+**Question (Line 2):** seeds of one architecture reach the same greater-than behaviour with different read-out dependence (H-089). Is that a different algorithm, the same algorithm at a different depth, or the same algorithm with different redundancy?
+
+**Measurement:** `experiments/p2_e3r_routing.py`. Within each model only, no maps.
+- For base/source prompt pairs (same frame, |ΔY| ≥ 20), the residual at layer l is replaced by the source's at a position group G (YY token; post-YY tokens; last token; post + last).
+- D(G, l) is the fraction of the source's behaviour moved.
+- Redundancy R(l) = D(yy, l) + D(after, l) − 1.
+- Fine behaviour profiles: per-year residual curves on eval frames and on new out-of-distribution frames.
+- Pythia-70m smoke test: D(yy) ≈ 1 through layer 3, then hands over to the last position; mid-depth R ≈ 0.4–0.65.
+
+**Stage 1 (this entry):**
+- Val frames; the 12 H-089 seeds (160M s5–s9, 410M s3–s9); fp32; 48 pairs.
+- Purpose:
+  - estimate per-seed noise from per-pair bootstraps;
+  - fix the depth-shift statistic (best integer layer shift within ±0.2 relative depth vs no shift);
+  - fix the redundancy and behaviour-similarity statistics before the test frames.
+- No predictions are scored on stage 1. The test-frame predictions will be written after stage 1 and before stage 2 runs.
+- Queued on the Mac after the current jobs.
+
+## 2026-12-17 01:04 UTC: E4 groundwork: donor-free susceptibility conditions added to the H-093 fresh run (no prediction yet)
+- `experiments/p2_xs1.py` gains two condition types when `susc: true`:
+  - **srand0–2:** directions drawn from the recipient's own state distribution, each the difference of two of B's own fit-set states at the same query offsets;
+  - **ownother:** B's own other-rule (opswap) code.
+- Both are norm-matched and dosed like every other condition.
+- These are the ingredients of E4's susceptibility index (reassessment §E4). The isotropic rand0–2 already in XS-1 barely touch the read-out, while mapped vectors live in B's state distribution, so srand is the fairer donor-free reference.
+- A separate RNG (seed + 17) leaves every pre-registered H-093 condition unchanged; the conditions only add forward passes.
+- Enabled in `configs/p2_xs1_fresh.yaml` before that job started.
+- **Limitation, stated now:** the fresh run yields only 6 trained-donor cells (3 recipients × 2 donors, target mm2). That is too few for E4's pre-registered ρ test, so E4 proper needs more cells. The prediction and the cell set will be written before any index value is looked at.
+
+## 2026-12-17 01:07 UTC: E4 pre-registration: H-096 recipient susceptibility, mode: confirmatory (new rules, new cells)
+**Question:** is the strength of the baselines that make cross-model transfers "apparent" predicted by the recipient alone, measured with no donor?
+
+**Design:**
+- The XS-1 protocol (`experiments/p2_xs1.py`) with four code rules never used in an XS run:
+  - opswap (other: maxmin);
+  - tens (other: opswap);
+  - an_big, animal size from world knowledge (other: an_first);
+  - nm_more, coin counts (other: nm_first).
+- Configs `configs/p2_e4_{opswap,tens,anbig,nmmore}.yaml`, test split.
+- Recipients Qwen-1.5B, SmolLM2-1.7B, OLMo-2-1B. Each recipient gets the other two as trained donors, plus one random-init seed per donor architecture.
+- Donor layer fixed at depth 0.75 for every donor (no selection); recipient layer 0.75; α = 1.
+- `susc: true` adds the donor-free conditions: srand0–2 (from B's own state distribution) and ownother.
+- The H-093 fresh run (mm2, with the same conditions) contributes its 3 units.
+- Up to 15 units (recipient × rule) in total.
+
+**Statistics:** `experiments/p2_e4_score.py`, written and tested on synthetic data before any E4 data exists.
+- Per unit, used rows are split by order: odd rows feed the index, even rows the outcome (disjoint items).
+- S_srand = mean |E| of srand.
+- Y = per trained donor, the maximum of the other-code, shuffled-map and random-init cell means; then the mean over donors.
+- Eligible units: ≥ 6 used rows per half and own E ≥ 0.3.
+
+**Prediction (H-096 (a)):** Spearman ρ(S_srand, Y) ≥ 0.5 over eligible units.
+
+**Kill:** ρ < 0.2. Between 0.2 and 0.5: undetermined.
+
+**Power caveat, stated now:** n ≤ 15, so the bootstrap CI will be wide (about ±0.4 at ρ = 0.5). A supported result is one test on 15 units, not a law.
+
+**Secondary (descriptive, not scored):**
+- ρ with S_ownother in place of S_srand.
+- ρ(S_srand, Ycode): if susceptibility also predicts the transfer itself, much of what XS-type experiments measure is a recipient property.
+
+**If the kill holds:** apparent transfers depend on the donor/map combination (H-096 (b)). Diagnosis would then turn to map quality and donor code norms.
+
+## 2026-12-17 01:15 UTC: operational note: R1-X-1d and E1 moved to the Mac
+- A second container restart killed the GPT-2 PPMI job (R1-X-1d) in its moments pass. E1, chained after it, never started.
+- No outputs existed, so nothing was looked at. Both jobs are now queued on the Mac (`jobs/queue.yaml`) with unchanged code, configs and pre-registrations.
+- R1-X-1d now depends on R1-X-1b's results.
