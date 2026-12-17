@@ -49,6 +49,19 @@ def ppmi_words(targets, window, n_docs=None):
     return {w: E[idx[w]] for w in targets if w in idx}, info
 
 
+def glove_words(targets, window=None, n_docs=None):
+    """E2c baseline: GloVe 6B-300d vectors for the targets, from cache/glove6b300_subset.npz (built by
+    scripts/glove_subset.py from the Stanford text file; plain-text parse, no pickle)."""
+    z = np.load(os.path.join(ROOT, "cache", "glove6b300_subset.npz"))
+    words = list(z["words"]); V = z["vecs"].astype(np.float64); idx = {w: i for i, w in enumerate(words)}
+    return {w: V[idx[w]] for w in targets if w in idx}, dict(source="glove.6B.300d", target_counts={w: (100 if w in idx else 0) for w in targets})
+
+
+BASE = os.environ.get("E2_BASELINE", "ppmi")
+if BASE == "glove":
+    OUT = OUT + "-glove"
+
+
 def rdm(X):
     Xc = X - X.mean(0); Xn = Xc / np.linalg.norm(Xc, axis=1, keepdims=True)
     D = 1 - Xn @ Xn.T
@@ -89,11 +102,11 @@ def main():
     tgt = {c: WORD.findall(rows[c]["target"].lower()) for c in core}
     words = sorted({w for v in tgt.values() for w in v})
     res = dict(n_core_h019_mask=len(core), variants={})
-    for window in (5, 2):
-        Ew, info = ppmi_words(words, window, n_docs=40000)
+    for window in ((5, 2) if BASE == "ppmi" else (0,)):
+        Ew, info = ppmi_words(words, window, n_docs=40000) if BASE == "ppmi" else glove_words(words)
         use = [c for c in core if tgt[c] and all(w in Ew for w in tgt[c])]
         P = np.array([np.mean([Ew[w] for w in tgt[c]], 0) for c in use])
-        log(f"window {window}: {info['n_tokens']} tokens; rows {len(use)}/{len(core)}")
+        log(f"window {window}: rows {len(use)}/{len(core)}")
         dP = rdm(P)
         X = {m: H[m][0][use] for m in ms}
         dX = {m: rdm(X[m]) for m in ms}

@@ -8927,3 +8927,71 @@ The references' own RSA with PPMI is 0.53–0.54.
 **What would change the reading:** a kill on either means the "survives corpus statistics" statement from E2/E2b holds only against a weak baseline. It would be withdrawn.
 
 **Handling:** the download is kept in its own directory, parsed as plain text (no pickle), reduced to the needed words, and the large file deleted.
+
+## 2026-12-17 00:43 UTC: Result: E2c, GloVe 6B-300d baseline. H-019 unchanged; vision–LM survives, but GloVe alone matches vision as well as the LMs
+**Runs:** `runs/p2-e2-conv-ppmi-glove/` and `runs/p2-e2b-vision-ppmi-glove/`. GloVe covers all 289 E2 rows and all 101 Tiny-ImageNet classes.
+
+**H-019:**
+- Final partial/raw RSA = 0.90 (PPMI: 0.90).
+- Partial gain fraction 0.89 / 0.92; trend 1.0 in both sizes.
+- **P1 and P2 met; kill not met.**
+- Model–GloVe RSA is 0.53–0.55 for the Pythia finals and the references, versus model–model RSA of 0.79–0.83.
+
+**Vision–LM (Tiny-ImageNet):**
+
+| | partial vs vit-rand | also controlling GloVe | ratio | GloVe substituted for the LM |
+|---|---|---|---|---|
+| all 101 | 0.384 | 0.279 | **0.72** | **0.92** |
+| 69 single-word | 0.349 | 0.226 | 0.64 | 0.99 |
+
+- **P1 met** (ratio ≥ 0.5); **P2 failed** (substitution ≥ 0.8); kill not met.
+- My expectation was a fall to 0.6–0.8 for both. Vision–LM matches it; H-019 stayed higher than expected.
+
+**Reading:**
+1. **Across language models:** the cross-family similarity of word states is not explained by static distributional statistics, even from 6B tokens. LMs agree with each other far more (≈ 0.8) than any of them agrees with GloVe (≈ 0.55), and the excess grows over training.
+2. **Vision vs language:** a static word-embedding model with no network matches image-only vision class structure as well as a 1–3B LM does (0.92–0.99 of it). The LMs' match to vision is still partly beyond GloVe (0.64–0.72 survives partialling), so the LMs and GloVe match *different parts* of vision structure to a similar total degree.
+   - Practical consequence: "LMs and vision models converge" claims need a static-embedding substitution baseline. GloVe is as "convergent" with vision as the LMs are.
+
+**Open rival (post hoc, not tested):** word frequency, which is known to shape embedding geometry, could drive part of the LM–LM agreement.
+
+## 2026-12-17 00:44 UTC: E2d (exploratory, post hoc): word-frequency control for H-019
+- **Control set:** the GloVe RDM plus a log-frequency RDM, |log f_i − log f_j|, with frequencies from the same 40k OWT docs (mean over the words of a target).
+- **Reported:** final partial/raw ratio and the training trend, as in E2.
+- **Expectation:** small change (ratio ≥ 0.8).
+- No kill. Exploratory only.
+
+## 2026-12-17 00:50 UTC: E2d result (exploratory): frequency adds nothing
+- `runs/p2-e2-conv-ppmi-glove/e2d_freq.json`; script `scripts/adhoc/e2d_freq.py`.
+- Controlling GloVe plus log-frequency, the final partial/raw ratio is 0.89 (160M) and 0.92 (410M); the trend is 1.0.
+- The frequency RDM correlates weakly with the model RDMs (see json), so the frequency control changes the partial by ≤ 0.002.
+- **Conclusion for E2:** the cross-family agreement of word states and its growth over training survive window co-occurrence (32M words), GloVe (6B tokens) and word frequency.
+
+## 2026-12-17 00:51 UTC: E1 pre-registration: does H-025's transfer generalise to answers the map never saw? (investigative)
+**Correction to the reassessment (D-058, §3 and §5):**
+- I listed H-029 as needing an embedding-only floor. That was wrong for its surviving part. H-029's "rest" statistic (0.245; random-init 0.00) is measured at positions where the twin prompts have identical tokens, so an embedding-only donor carries no difference there by construction (H-085/H-090 logic).
+- H-029's limit is that it is within one family (Qwen). Its cross-family version, H-031, is intermediate and absent on 7 of 8 new rule kinds.
+- So E1 concerns H-025 only.
+
+**H-025's open rival:**
+- The task map is fit on train worlds that reuse the same 12 answer words (6 contrast pairs) as the evaluation worlds.
+- The map may therefore be a supervised lookup from "A's state for answer X" to "B's state for answer X": discrete fact transfer through a learned label map.
+- The alternative is a shared answer-space geometry that a linear map aligns in general.
+
+**Design:** `experiments/p2_e1_h025_lopo.py`, a copy of `p2_integration_latent.py` with one added map kind.
+- **task_lopo:** for each evaluation row, the A→B task map is refit excluding every train world whose answer pair matches the row's pair. The map has never seen either answer.
+- Everything else is as in the D-047 H-025 audit: val worlds (n_worlds 40); f 0.9; donors and recipients qwen1.5b, qwen3b, smollm1.7b, olmo1b; α 1; shuffled-world and noise controls; same statistic (E(α1) − E(shuffled)) / (own_P − own_Q) with |d| ≥ 0.5.
+- The in-vocabulary task map runs in the same job for the ratio.
+
+**Hypotheses:**
+- (a) Shared answer geometry: trained cross-model task_lopo ≥ 0.5 × trained cross-model task.
+- (b) Learned label lookup: task_lopo ≤ 0.2 × task.
+- In between: intermediate.
+
+**My expectation:** intermediate, around 0.3.
+
+**Also reported:** self (identity), and noise.
+
+**Caveats written now:**
+- Only 5 answer pairs remain for each lopo fit, so a fall could partly reflect fewer fit worlds. Diagnostic: the in-vocabulary map refit with one *other* pair removed (same number of fit worlds), computed for a random 25% of rows.
+- One random seed for the shuffled control.
+- Container run, bf16 Qwen/SmolLM/OLMo, as in the original H-025.
