@@ -5,3 +5,4 @@
 23:37:46 [r1x2] pooled ['A'] (143s)
 23:57:19 [r1x2] pooled ['trained', 'emb'] (1173s)
 04:36:24 [r1x2] pooled ['rand1'] (16745s)
+09:07:06 [r1x2] pooled ['rand2'] (16242s)
