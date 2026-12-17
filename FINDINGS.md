@@ -8783,3 +8783,39 @@ Written before any R1-X-1b (GPT-2) result exists; the Mac job is still running.
 **Kill:** < 0.5.
 
 **Not a replacement:** this does not alter R1-X-1b's pre-registered P1–P3. It adds one rung (R_stats) to its ladder.
+
+## 2026-12-17 00:08 UTC: E2 pre-registration: corpus-statistics baseline for H-019 (convergence over training), mode: investigative
+From D-058. **Question:** is "models grow more alike over training" more than each model independently absorbing the same word co-occurrence statistics?
+
+**Data:**
+- The H-019 caches: bank_v1 core rows, the word state at the target token, mid depth.
+- Same checkpoints (Pythia-160M/410M at 7 steps), references (qwen1.5b, smollm1.7b, olmo1b) and outlier mask as `experiments/p2_convergence.py`.
+
+**Baseline:**
+- Word-level PPMI-SVD from OpenWebText (shard 0; lowercased word tokens; window ±5; context smoothing 0.75; SVD k = 256), using `lab.floors`.
+- Each stimulus is represented by its target word's vector. Multi-word targets use the mean of their words.
+- Rows whose target word is missing from the PPMI vocabulary are dropped from *all* measures, and the count is reported.
+- Robustness variant: window ±2. Both are reported; the ±5 baseline is primary.
+
+**Measures, per checkpoint × reference:**
+- raw RSA: Spearman correlation of the cosine-distance RDMs;
+- **primary, partial RSA:** Spearman partial correlation of the two model RDMs, controlling the PPMI RDM;
+- secondary: linear CKA raw, and CKA after projecting out the top-r PCs of the PPMI space from both representations, r ∈ {8, 32};
+- also CKA(model, PPMI) per checkpoint.
+
+**Hypotheses:**
+- (a) Shared learned structure beyond corpus statistics.
+- (b) Similarity mediated by co-occurrence statistics.
+
+**Predictions** (my expectation is (a), with partial/raw ≈ 0.5–0.7):
+- **P1 (a):** at the final checkpoints, mean partial RSA / raw RSA ≥ 0.5 over 2 sizes × 3 references.
+- **P2 (a):** the training rise persists after partialling: Spearman(step, partial RSA) ≥ 0.8 in both sizes, and the partial gain from step 0 to 143k is ≥ 0.5 × the raw gain.
+
+**Kill for (a), i.e. (b) supported:** final partial/raw < 0.3, *or* the partial gain < 0.3 × the raw gain in both sizes.
+
+**In between:** an intermediate reading, reported as such.
+
+**Caveats written now:**
+- A PPMI baseline from one OWT shard is weaker than the models' training corpora, which favours (a). A failed (b) is therefore weaker evidence than a passed (b).
+- RSA on about 290 single words.
+- This is an analysis of cached states. No new forward passes.
