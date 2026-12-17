@@ -6,3 +6,5 @@
 23:57:19 [r1x2] pooled ['trained', 'emb'] (1173s)
 04:36:24 [r1x2] pooled ['rand1'] (16745s)
 09:07:06 [r1x2] pooled ['rand2'] (16242s)
+11:48:08 [r1x2] pooled ['rand3'] (9662s)
+11:53:13 [r1x2] moments 8/4000 docs, 4096 tokens (305s)
