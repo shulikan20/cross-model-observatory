@@ -23,6 +23,7 @@ The project is paused at your request.
 - **Main new result:** cross-family agreement of word representations survives PPMI, GloVe and frequency baselines (about 90% remains, and it still grows over training). In the vision comparison, GloVe alone matches vision as well as the LMs do.
 - **Not yet run:** E1, E3R, E4 and H-093 fresh are pre-registered and queued (paused).
 - **Lost time:** about 12 h, to container restarts and a Mac job that slowed about 14× (probably memory pressure), which I did not catch in time.
+- **Mac cleanup:** free space went from 17 GB to 92 GB. Removed: project caches and this project's model downloads. Kept: your gated Gemma and Llama models and two models that aren't this project's. No worker is running.
 
 ## Reassessment and first follow-ups (17 December, early morning)
 

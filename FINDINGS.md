@@ -9070,3 +9070,12 @@ The references' own RSA with PPMI is 0.53–0.54.
 - **Fix:** `experiments/r1x_chen2.py` now keeps at most two models resident and checkpoints the moments pass. Data, sums and statistics are unchanged. Not yet smoke-tested: the test was stopped at the pause.
 - **Pause:** all pending Mac jobs are set to `where: paused-mac`. Nothing was scored and no new outputs were looked at.
 - Intermediate results: `docs/intermediate_results_2026-12-17.md`.
+
+## 2026-12-17 14:03 UTC: operational: Mac cleanup done (owner-approved), worker stopped
+- **Removed:**
+  - repo caches marked by .gitignore: 8.3 GB, including R1-X-1b's pooled cache, so R1-X-1b restarts from zero;
+  - this project's Hugging Face downloads: 34 model and dataset folders, plus the shared content-store blobs only they used.
+- **Kept:** gated Gemma-2-2B and Llama-3.2-3B, and two models that are not this project's (15.7 GB in total).
+- **Free space:** 17 GB → 92 GB.
+- **Bug found and fixed during the run:** a blob shared by two dropped folders crashed the first pass. It was completed on a second pass.
+- No worker or experiment process is running on the Mac.
