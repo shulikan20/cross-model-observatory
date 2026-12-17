@@ -56,18 +56,21 @@ def main():
             return m(**{k: v.to(dev) for k, v in b.items()}, output_hidden_states=True).hidden_states
 
     A, tok = load(args.a); B, _ = load(args.b)
-    R = {k: load(f"rand{k}:{args.b}")[0] for k in (1, 2, 3)}
-    donors = {"trained": (B, args.lb), "emb": (B, 0), **{f"rand{k}": (R[k], args.lb) for k in (1, 2, 3)}}
+    # 2026-12-17 (operational, no change to data or statistics): random-init models are loaded only for their own
+    # pooling / moments pass and freed afterwards (all five resident at once made the Mac run ~14x slower).
+    R = {k: (lambda k=k: load(f"rand{k}:{args.b}")[0]) for k in (1, 2, 3)}
+    groups = [("B", lambda: B, [("trained", args.lb), ("emb", 0)])] + \
+             [(f"rand{k}", R[k], [(f"rand{k}", args.lb)]) for k in (1, 2, 3)]
 
     # pooled probe states
     pool_path = os.path.join(out, "cache", "pooled.npz")
     pools = dict(np.load(pool_path)) if os.path.exists(pool_path) else {}
-    jobs = [("A", A, [("A", args.la)]), ("B", B, [("trained", args.lb), ("emb", 0)])] + \
-           [(f"rand{k}", R[k], [(f"rand{k}", args.lb)]) for k in (1, 2, 3)]
-    for _, m, kl in jobs:
+    jobs = [("A", lambda: A, [("A", args.la)])] + groups
+    for _, getm, kl in jobs:
         todo = [(k, l) for k, l in kl if f"{k}|te" not in pools]
         if not todo:
             continue
+        m = getm()
         t0 = time.time()
         for split, texts in (("tr", tr), ("te", te)):
             acc = {k: [] for k, _ in todo}
@@ -80,26 +83,58 @@ def main():
             for k, _ in todo:
                 pools[f"{k}|{split}"] = np.concatenate(acc[k])
         np.savez(pool_path, **pools); log(f"pooled {[k for k, _ in todo]} ({time.time() - t0:.0f}s)")
+        m = None
 
-    # moments (all donors share each batch; one forward per distinct model)
+    # moments. 2026-12-17 (operational): one donor model at a time (A + that model resident), partial sums
+    # checkpointed every 25 batches so a killed job resumes; same documents, same sums as before.
     mom_path = os.path.join(out, "cache", "moments.npz")
+    part_path = os.path.join(out, "cache", "moments_partial.npz")
     if os.path.exists(mom_path):
         z = np.load(mom_path); Ms = {k: z[k] for k in z.files if k != "_n"}; ntok = int(z["_n"])
     else:
-        S, ntok, t0 = {}, 0, time.time()
-        for i in range(0, len(fit_docs), 8):
-            b = C.enc(tok, fit_docs[i:i + 8], C.CTX_FIT); mask = b["attention_mask"].bool()
-            a = fwd(A, b)[args.la].float().cpu()[mask].double()
-            cache = {}
-            for nm, (m, l) in donors.items():
-                if id(m) not in cache:
-                    cache[id(m)] = fwd(m, b)
-                bb = cache[id(m)][l].float().cpu()[mask].double()
-                z = torch.cat([a, bb, torch.ones(len(a), 1, dtype=torch.float64)], 1)
-                S[nm] = S.get(nm, 0) + z.T @ z
-            ntok += len(a)
-            if (i // 8) % 50 == 0:
-                log(f"moments {i + 8}/{len(fit_docs)} docs, {ntok} tokens ({time.time() - t0:.0f}s)")
+        S, done, ntok = {}, [], None
+        if os.path.exists(part_path):
+            z = np.load(part_path, allow_pickle=False)
+            S = {k[2:]: torch.from_numpy(z[k]) for k in z.files if k.startswith("S:")}
+            done = [str(x) for x in z["done"]] if "done" in z.files else []
+            ntok = int(z["ntok"]) if int(z["ntok"]) > 0 else None
+            start, cur = int(z["next_i"]), str(z["cur"])
+            log(f"moments resume: done {done}, {cur} at doc {start}")
+        else:
+            start, cur = 0, ""
+        for gname, getm, kl in groups:
+            if gname in done:
+                continue
+            m = getm(); i0 = start if gname == cur else 0
+            if gname != cur:
+                for k, _ in kl:
+                    S.pop(k, None)
+            n_g, t0 = 0 if i0 == 0 else None, time.time()
+            n_g = n_g if n_g is not None else int(z["ntok_g"])
+            for i in range(i0, len(fit_docs), 8):
+                b = C.enc(tok, fit_docs[i:i + 8], C.CTX_FIT); mask = b["attention_mask"].bool()
+                a = fwd(A, b)[args.la].float().cpu()[mask].double()
+                hs = fwd(m, b)
+                for k, l in kl:
+                    bb = hs[l].float().cpu()[mask].double()
+                    zz = torch.cat([a, bb, torch.ones(len(a), 1, dtype=torch.float64)], 1)
+                    S[k] = S.get(k, 0) + zz.T @ zz
+                n_g += len(a)
+                CK = int(os.environ.get("R1X_CKPT", 25))
+                if (i // 8) % CK == CK - 1:
+                    np.savez(part_path, done=np.array(done), cur=np.array(gname), next_i=np.array(i + 8),
+                             ntok=np.array(ntok or 0), ntok_g=np.array(n_g), **{f"S:{k}": v.numpy() for k, v in S.items()})
+                if os.environ.get("R1X_STOP_AT") == f"{gname}:{i + 8}":  # resume test only
+                    raise SystemExit("debug stop")
+                if (i // 8) % 50 == 0:
+                    log(f"moments [{gname}] {i + 8}/{len(fit_docs)} docs, {n_g} tokens ({time.time() - t0:.0f}s)")
+            assert ntok is None or ntok == n_g, (ntok, n_g)
+            ntok = n_g; done.append(gname)
+            np.savez(part_path, done=np.array(done), cur=np.array(""), next_i=np.array(0), ntok=np.array(ntok),
+                     ntok_g=np.array(0), **{f"S:{k}": v.numpy() for k, v in S.items()})
+            if gname != "B":
+                del m
+            log(f"moments [{gname}] done ({time.time() - t0:.0f}s)")
         Ms = {k: (v / ntok).numpy() for k, v in S.items()}
         np.savez(mom_path, _n=ntok, **Ms)
     da = A.config.hidden_size

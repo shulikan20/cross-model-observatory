@@ -16,6 +16,14 @@
 
 ---
 
+
+## Paused (17 December 2026)
+The project is paused at your request.
+- **Latest results:** `docs/intermediate_results_2026-12-17.md`.
+- **Main new result:** cross-family agreement of word representations survives PPMI, GloVe and frequency baselines (about 90% remains, and it still grows over training). In the vision comparison, GloVe alone matches vision as well as the LMs do.
+- **Not yet run:** E1, E3R, E4 and H-093 fresh are pre-registered and queued (paused).
+- **Lost time:** about 12 h, to container restarts and a Mac job that slowed about 14× (probably memory pressure), which I did not catch in time.
+
 ## Reassessment and first follow-ups (17 December, early morning)
 
 **Reassessment:** `docs/reassessment_r1_2026-12-16.md` (D-058).

@@ -9063,3 +9063,10 @@ The references' own RSA with PPMI is 0.53–0.54.
 - A second container restart killed the GPT-2 PPMI job (R1-X-1d) in its moments pass. E1, chained after it, never started.
 - No outputs existed, so nothing was looked at. Both jobs are now queued on the Mac (`jobs/queue.yaml`) with unchanged code, configs and pre-registrations.
 - R1-X-1d now depends on R1-X-1b's results.
+
+## 2026-12-17 13:09 UTC: operational: Mac slowdown diagnosed (probable), project paused at the owner's request
+- **Observation:** R1-X-1b on the Mac ran its random-init pooling about 14× slower than the identical trained step (about 16,000 s vs 1,173 s). Its moments pass ran at 8 docs per 305 s, projecting to about 42 h.
+- **Probable cause (not confirmed; I could not inspect the Mac):** memory pressure. The script kept 5 GPT-2 models resident, against the standing one-model rule, on a Mac with almost no free disk.
+- **Fix:** `experiments/r1x_chen2.py` now keeps at most two models resident and checkpoints the moments pass. Data, sums and statistics are unchanged. Not yet smoke-tested: the test was stopped at the pause.
+- **Pause:** all pending Mac jobs are set to `where: paused-mac`. Nothing was scored and no new outputs were looked at.
+- Intermediate results: `docs/intermediate_results_2026-12-17.md`.

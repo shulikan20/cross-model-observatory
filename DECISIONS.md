@@ -652,3 +652,8 @@ In answer to your request for an independent reassessment; full reasoning in `do
   - E4: a proper test of H-096 (recipient susceptibility);
   - E5: conditional.
 - **Programme document:** rev. 3 is proposed in §8 of the reassessment. It is not applied until the owner has compared the reassessment with the other input.
+
+## D-059 (2026-12-17): pause at the owner's request; Mac cleanup limited to regenerable project data
+- **Pause:** pending Mac jobs are set to `paused-mac`, so no work runs until resumed.
+- **Cleanup:** `scripts/mac_cleanup.sh` deletes only what the repo's .gitignore marks as caches, plus this project's Hugging Face downloads. ORG-4 organism weights and all tracked files are kept.
+- **Lesson recorded:** long jobs must checkpoint and respect the one-model rule; the Mac queue needs regular checks, not "wait for the result".
