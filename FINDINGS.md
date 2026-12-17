@@ -8953,3 +8953,15 @@ The references' own RSA with PPMI is 0.53–0.54.
    - Practical consequence: "LMs and vision models converge" claims need a static-embedding substitution baseline. GloVe is as "convergent" with vision as the LMs are.
 
 **Open rival (post hoc, not tested):** word frequency, which is known to shape embedding geometry, could drive part of the LM–LM agreement.
+
+## 2026-12-17 00:44 UTC: E2d (exploratory, post hoc): word-frequency control for H-019
+- **Control set:** the GloVe RDM plus a log-frequency RDM, |log f_i − log f_j|, with frequencies from the same 40k OWT docs (mean over the words of a target).
+- **Reported:** final partial/raw ratio and the training trend, as in E2.
+- **Expectation:** small change (ratio ≥ 0.8).
+- No kill. Exploratory only.
+
+## 2026-12-17 00:50 UTC: E2d result (exploratory): frequency adds nothing
+- `runs/p2-e2-conv-ppmi-glove/e2d_freq.json`; script `scripts/adhoc/e2d_freq.py`.
+- Controlling GloVe plus log-frequency, the final partial/raw ratio is 0.89 (160M) and 0.92 (410M); the trend is 1.0.
+- The frequency RDM correlates weakly with the model RDMs (see json), so the frequency control changes the partial by ≤ 0.002.
+- **Conclusion for E2:** the cross-family agreement of word states and its growth over training survive window co-occurrence (32M words), GloVe (6B tokens) and word frequency.
