@@ -8855,3 +8855,29 @@ The references' own RSA with PPMI is 0.53–0.54.
 - One implementation, one stimulus set.
 
 **Status:** H-019 stands. Note added: "survives R_stats (PPMI) baseline".
+
+## 2026-12-17 00:27 UTC: E2b pre-registration: corpus-statistics baseline for vision–language class structure (H-027 type), on Tiny-ImageNet, mode: investigative
+**Why Tiny-ImageNet.** The H-027 CIFAR caches are on the Mac, while the Tiny-ImageNet caches (101 classes, 50 images each; image-only vision models and the same 5 LMs) are in the container. This is a different item set from H-027's test: an extension of the claim type, not an audit of H-027's own numbers. The Tiny-ImageNet set was used before only for group comparisons (G5/H-056), never for an overall vision–LM claim.
+
+**Measures,** per cell (dinov2s, vit-sup × qwen0.5b, qwen1.5b, qwen3b, smollm1.7b, olmo1b; LM depth 0.5; class prototypes; cosine RDMs):
+- **P0:** RSA, and partial RSA controlling the vit-rand RDM (the original H-027 statistic).
+- **Primary:** partial RSA controlling *both* the vit-rand RDM and the PPMI RDM of the class names. PPMI is word-level, built as in E2 (window ±5, 40k OWT docs); a multi-word name is the mean of its words' vectors.
+- **Secondary (substitution):** partial RSA(vision, PPMI | vit-rand) / partial RSA(vision, LM | vit-rand). This measures how much of the LM's vision-matching structure plain word statistics already give.
+- Also reported: the single-word-name subset; the random-init LM.
+
+**Hypotheses:**
+- (a) LMs share class structure with image-only vision models beyond word co-occurrence.
+- (b) The LM side of the match is carried by word statistics.
+
+**Predictions:**
+- **P1 (a):** mean over the 10 cells of (doubly-partial / vit-rand-partial) ≥ 0.5.
+- **P2:** the substitution ratio is < 0.8.
+
+**Kill for (a):** doubly-partial / vit-rand-partial < 0.3.
+
+**My expectation:** (a), with a ratio around 0.6. Word statistics should capture taxonomic similarity (animals with animals), which is also what vision encodes, so the drop could be larger than in E2.
+
+**Caveats:**
+- Averaging word vectors for multi-word names is crude.
+- The PPMI corpus is 32M words.
+- One look.
