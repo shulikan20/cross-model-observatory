@@ -60,7 +60,8 @@ def shift_gain(A, Bm, kmax):
         return float(np.mean((a - b) ** 2))
     ms = {k: mse(k) for k in range(-kmax, kmax + 1)}
     k = min(ms, key=ms.get)
-    return k, (1 - ms[k] / ms[0]) if ms[0] > 0 else 0.0, ms[0]
+    return -k,  # positive = B's profile sits deeper than A's
+            (1 - ms[k] / ms[0]) if ms[0] > 0 else 0.0, ms[0]
 
 
 def flat_profile(prof, frame):
