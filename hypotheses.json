@@ -226,7 +226,7 @@
    "family": "convergence",
    "findings_ref": "FINDINGS 2026-12-12 20:00",
    "created": "2026-12-12T19:59:44",
-   "updated": "2026-12-16T13:22:06"
+   "updated": "2026-12-17T00:26:33"
   },
   {
    "id": "H-020",
@@ -1224,6 +1224,11 @@
   [
    "H-018",
    "p2-formation",
+   "evidence"
+  ],
+  [
+   "H-019",
+   "runs/p2-e2-conv-ppmi",
    "evidence"
   ],
   [
@@ -3446,6 +3451,12 @@
    "alive",
    "R1-X-1c: PPMI-SVD static donor reaches 0.94 of trained AUC (emb 0.98); metric does not separate learned from lexical statistics here",
    "2026-12-16T22:38:20"
+  ],
+  [
+   "H-019",
+   "replicated_seeds",
+   "E2 (runs/p2-e2-conv-ppmi): survives word-level PPMI baseline; partial/raw RSA 0.90 at final, rise persists (gain frac 0.90/0.92). Geometry only; stronger distributional baselines untested.",
+   "2026-12-17T00:26:33"
   ]
  ]
 }

@@ -8819,3 +8819,39 @@ From D-058. **Question:** is "models grow more alike over training" more than ea
 - A PPMI baseline from one OWT shard is weaker than the models' training corpora, which favours (a). A failed (b) is therefore weaker evidence than a passed (b).
 - RSA on about 290 single words.
 - This is an analysis of cached states. No new forward passes.
+
+## 2026-12-17 00:26 UTC: Result: E2, H-019 survives the corpus-statistics baseline
+**Run:** `runs/p2-e2-conv-ppmi/results.json` (container; cached states).
+- PPMI built from 32.5M words (the first 40k OWT shard-0 docs; the doc count was fixed before running, for memory).
+- All 289 core rows are covered. 10 target words have < 20 corpus occurrences.
+- After a container restart, the script was changed (before any output) to keep only the mid layer per model, for memory. The measures are unchanged.
+
+**Window ±5 (primary):**
+
+| | step 0 | step 512 | final 160M | final 410M | random-init 410M |
+|---|---|---|---|---|---|
+| raw RSA with the 3 references | 0.01 | 0.52 | 0.79 | 0.83 | 0.00 |
+| partial RSA (controlling PPMI) | 0.00 | 0.39 | 0.70 | 0.75 | 0.00 |
+| RSA(model, PPMI) | 0.02 | 0.41 | 0.54 | 0.57 | 0.01 |
+| CKA raw / after removing the top-32 PPMI PCs | 0.33 / 0.43 | 0.67 / 0.53 | 0.87 / 0.74 | 0.90 / 0.81 | 0.33 / 0.44 |
+
+The references' own RSA with PPMI is 0.53–0.54.
+
+**Against the predictions:**
+- **P1 met:** final partial/raw = 0.90.
+- **P2 met:** Spearman(step, partial) = 1.0 in both sizes; partial gain is 0.90 (160M) and 0.92 (410M) of the raw gain.
+- **Kill not met.**
+- Window ±2 gives the same picture: ratio 0.88, P1 and P2 met.
+
+**Reading:**
+- Word co-occurrence statistics account for some of the cross-family similarity (each model's RSA with PPMI is about 0.55), but only a small part of the *shared* structure.
+- About 90% of the cross-family RSA remains after controlling for them, and it grows over training exactly as the raw measure does.
+- This is the first cross-model result that has passed a corpus-statistics baseline.
+
+**Limits (stated plainly):**
+- This is geometry of single-word states at mid depth. It says nothing about causal use.
+- The baseline is first-order window co-occurrence from 32M words. A stronger distributional baseline (static embeddings trained on billions of tokens, e.g. GloVe or fastText) could explain more. That is the next rung, and it is exploratory.
+- The Pythia caches were extracted in bf16; mid depth is where D-054 found the error small.
+- One implementation, one stimulus set.
+
+**Status:** H-019 stands. Note added: "survives R_stats (PPMI) baseline".
