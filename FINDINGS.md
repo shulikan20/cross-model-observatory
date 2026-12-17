@@ -8965,3 +8965,33 @@ The references' own RSA with PPMI is 0.53–0.54.
 - Controlling GloVe plus log-frequency, the final partial/raw ratio is 0.89 (160M) and 0.92 (410M); the trend is 1.0.
 - The frequency RDM correlates weakly with the model RDMs (see json), so the frequency control changes the partial by ≤ 0.002.
 - **Conclusion for E2:** the cross-family agreement of word states and its growth over training survive window co-occurrence (32M words), GloVe (6B tokens) and word frequency.
+
+## 2026-12-17 00:51 UTC: E1 pre-registration: does H-025's transfer generalise to answers the map never saw? (investigative)
+**Correction to the reassessment (D-058, §3 and §5):**
+- I listed H-029 as needing an embedding-only floor. That was wrong for its surviving part. H-029's "rest" statistic (0.245; random-init 0.00) is measured at positions where the twin prompts have identical tokens, so an embedding-only donor carries no difference there by construction (H-085/H-090 logic).
+- H-029's limit is that it is within one family (Qwen). Its cross-family version, H-031, is intermediate and absent on 7 of 8 new rule kinds.
+- So E1 concerns H-025 only.
+
+**H-025's open rival:**
+- The task map is fit on train worlds that reuse the same 12 answer words (6 contrast pairs) as the evaluation worlds.
+- The map may therefore be a supervised lookup from "A's state for answer X" to "B's state for answer X": discrete fact transfer through a learned label map.
+- The alternative is a shared answer-space geometry that a linear map aligns in general.
+
+**Design:** `experiments/p2_e1_h025_lopo.py`, a copy of `p2_integration_latent.py` with one added map kind.
+- **task_lopo:** for each evaluation row, the A→B task map is refit excluding every train world whose answer pair matches the row's pair. The map has never seen either answer.
+- Everything else is as in the D-047 H-025 audit: val worlds (n_worlds 40); f 0.9; donors and recipients qwen1.5b, qwen3b, smollm1.7b, olmo1b; α 1; shuffled-world and noise controls; same statistic (E(α1) − E(shuffled)) / (own_P − own_Q) with |d| ≥ 0.5.
+- The in-vocabulary task map runs in the same job for the ratio.
+
+**Hypotheses:**
+- (a) Shared answer geometry: trained cross-model task_lopo ≥ 0.5 × trained cross-model task.
+- (b) Learned label lookup: task_lopo ≤ 0.2 × task.
+- In between: intermediate.
+
+**My expectation:** intermediate, around 0.3.
+
+**Also reported:** self (identity), and noise.
+
+**Caveats written now:**
+- Only 5 answer pairs remain for each lopo fit, so a fall could partly reflect fewer fit worlds. Diagnostic: the in-vocabulary map refit with one *other* pair removed (same number of fit worlds), computed for a random 25% of rows.
+- One random seed for the shuffled control.
+- Container run, bf16 Qwen/SmolLM/OLMo, as in the original H-025.
