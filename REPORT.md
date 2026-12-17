@@ -16,6 +16,30 @@
 
 ---
 
+## Reassessment and first follow-ups (17 December, early morning)
+
+**Reassessment:** `docs/reassessment_r1_2026-12-16.md` (D-058).
+- No cross-model *transfer* case survives the full baseline set.
+- Proposed split:
+  - Line 1, calibration of correspondence evidence (deliverable);
+  - Line 2, functional equivalence vs internal organisation.
+- Programme rev. 3 is proposed, not applied.
+
+**E2/E2b/E2c/E2d: geometry survives corpus statistics (Result, pre-registered).**
+- **Across LMs (H-019):** cross-family similarity of word states, and its rise over training, keeps 0.90 of its size after controlling for word co-occurrence statistics. This holds for PPMI from 32M words, for GloVe from 6B tokens, and with word frequency added. LMs agree with each other at RSA ≈ 0.8 but with GloVe only at ≈ 0.55.
+- **Vision vs LMs (Tiny-ImageNet, image-only encoders):** 0.89 survives PPMI and 0.72 survives GloVe. But GloVe *by itself* matches the vision models as well as the LMs do (0.92–0.99 of the LM value). So "LMs converge with vision" needs a static-embedding baseline: a no-network word model is as convergent.
+
+**The contrast this exposes (Observation):**
+- Geometric agreement between models survives statistical baselines.
+- Causal transfer through maps did not (Chen: PPMI alone gives 0.94 of the transfer).
+- Shared structure is visible to similarity measures, but our transfer instruments cannot show that it is *used*.
+
+**Correction:**
+- My reassessment wrongly listed H-029 as needing an embedding-only floor. Its surviving part is at token-identical positions, where that floor is zero by construction.
+- H-025 is the remaining test: does its transfer survive when the map has never seen the answer words (E1, running)?
+
+---
+
 ## R1, continued (16 December, just before midnight): a no-network floor matches Chen's transfer; H-089 audit clean
 
 **Plain summary:**

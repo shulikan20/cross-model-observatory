@@ -1,0 +1,29 @@
+name: p2-e1-h025-lopo
+date: '2026-12-17'
+mode: investigative
+seed: 0
+n_worlds: 40
+splits:
+- val
+models:
+- qwen1.5b
+- qwen3b
+- smollm1.7b
+- olmo1b
+fracs:
+- 0.9
+alphas:
+- 1.0
+maps:
+- bank
+- task
+map_cache: cache/p2-formation
+map_worlds: runs/p2-formation/worlds.json
+map_splits:
+- train
+recipients:
+- qwen1.5b
+- qwen3b
+- smollm1.7b
+- olmo1b
+_note: 'E1 (FINDINGS 2026-12-17): H-025 leave-one-answer-pair-out task maps'
