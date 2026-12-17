@@ -1,0 +1,76 @@
+# E4 pre-registration (FINDINGS 2026-12-17, confirmatory): XS design with code rule operator/tens, other operator/opswap; donor-free susceptibility
+# conditions (srand, ownother); donor layer fixed at 0.75 for every donor; one random-init seed per architecture.
+name: p2-e4-tens
+date: '2026-12-17'
+mode: confirmatory
+seed: 0
+contrast_items: true
+footprint_items: true
+fact_items: true
+order_items: true
+example_items: true
+fit_rules:
+- operator/plusk
+- operator/plus2
+- operator/times1
+- classify1/euro
+- classify1/eurocap
+- classify1/fly
+- classify1/metal
+- classify1/water
+targets:
+- tens
+max_fit_pairs: 20
+max_code_pairs: 30
+max_eval_pairs: 30
+fracs_a:
+- 0.75
+frac_b: 0.75
+pca_k: 256
+alphas:
+- 1
+n_rand: 3
+susc: true
+min_gap: 1.0
+shuffle: true
+eval_split: test
+cache: cache/e4_tens
+recipients:
+- qwen1.5b
+- smollm1.7b
+- olmo1b
+donors:
+  qwen1.5b:
+  - smollm1.7b
+  - olmo1b
+  - rand1:smollm1.7b
+  - rand1:olmo1b
+  smollm1.7b:
+  - qwen1.5b
+  - olmo1b
+  - rand1:qwen1.5b
+  - rand1:olmo1b
+  olmo1b:
+  - qwen1.5b
+  - smollm1.7b
+  - rand1:qwen1.5b
+  - rand1:smollm1.7b
+code_rule: operator/tens
+other_rule: operator/opswap
+n_srand: 3
+selected:
+  qwen1.5b:
+    smollm1.7b: 0.75
+    olmo1b: 0.75
+    rand1:smollm1.7b: 0.75
+    rand1:olmo1b: 0.75
+  smollm1.7b:
+    qwen1.5b: 0.75
+    olmo1b: 0.75
+    rand1:qwen1.5b: 0.75
+    rand1:olmo1b: 0.75
+  olmo1b:
+    qwen1.5b: 0.75
+    smollm1.7b: 0.75
+    rand1:qwen1.5b: 0.75
+    rand1:smollm1.7b: 0.75

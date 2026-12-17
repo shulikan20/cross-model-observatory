@@ -9024,3 +9024,37 @@ The references' own RSA with PPMI is 0.53–0.54.
 - A separate RNG (seed + 17) leaves every pre-registered H-093 condition unchanged; the conditions only add forward passes.
 - Enabled in `configs/p2_xs1_fresh.yaml` before that job started.
 - **Limitation, stated now:** the fresh run yields only 6 trained-donor cells (3 recipients × 2 donors, target mm2). That is too few for E4's pre-registered ρ test, so E4 proper needs more cells. The prediction and the cell set will be written before any index value is looked at.
+
+## 2026-12-17 01:07 UTC: E4 pre-registration: H-096 recipient susceptibility, mode: confirmatory (new rules, new cells)
+**Question:** is the strength of the baselines that make cross-model transfers "apparent" predicted by the recipient alone, measured with no donor?
+
+**Design:**
+- The XS-1 protocol (`experiments/p2_xs1.py`) with four code rules never used in an XS run:
+  - opswap (other: maxmin);
+  - tens (other: opswap);
+  - an_big, animal size from world knowledge (other: an_first);
+  - nm_more, coin counts (other: nm_first).
+- Configs `configs/p2_e4_{opswap,tens,anbig,nmmore}.yaml`, test split.
+- Recipients Qwen-1.5B, SmolLM2-1.7B, OLMo-2-1B. Each recipient gets the other two as trained donors, plus one random-init seed per donor architecture.
+- Donor layer fixed at depth 0.75 for every donor (no selection); recipient layer 0.75; α = 1.
+- `susc: true` adds the donor-free conditions: srand0–2 (from B's own state distribution) and ownother.
+- The H-093 fresh run (mm2, with the same conditions) contributes its 3 units.
+- Up to 15 units (recipient × rule) in total.
+
+**Statistics:** `experiments/p2_e4_score.py`, written and tested on synthetic data before any E4 data exists.
+- Per unit, used rows are split by order: odd rows feed the index, even rows the outcome (disjoint items).
+- S_srand = mean |E| of srand.
+- Y = per trained donor, the maximum of the other-code, shuffled-map and random-init cell means; then the mean over donors.
+- Eligible units: ≥ 6 used rows per half and own E ≥ 0.3.
+
+**Prediction (H-096 (a)):** Spearman ρ(S_srand, Y) ≥ 0.5 over eligible units.
+
+**Kill:** ρ < 0.2. Between 0.2 and 0.5: undetermined.
+
+**Power caveat, stated now:** n ≤ 15, so the bootstrap CI will be wide (about ±0.4 at ρ = 0.5). A supported result is one test on 15 units, not a law.
+
+**Secondary (descriptive, not scored):**
+- ρ with S_ownother in place of S_srand.
+- ρ(S_srand, Ycode): if susceptibility also predicts the transfer itself, much of what XS-type experiments measure is a recipient property.
+
+**If the kill holds:** apparent transfers depend on the donor/map combination (H-096 (b)). Diagnosis would then turn to map quality and donor code norms.
