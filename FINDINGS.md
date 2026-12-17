@@ -8819,3 +8819,111 @@ From D-058. **Question:** is "models grow more alike over training" more than ea
 - A PPMI baseline from one OWT shard is weaker than the models' training corpora, which favours (a). A failed (b) is therefore weaker evidence than a passed (b).
 - RSA on about 290 single words.
 - This is an analysis of cached states. No new forward passes.
+
+## 2026-12-17 00:26 UTC: Result: E2, H-019 survives the corpus-statistics baseline
+**Run:** `runs/p2-e2-conv-ppmi/results.json` (container; cached states).
+- PPMI built from 32.5M words (the first 40k OWT shard-0 docs; the doc count was fixed before running, for memory).
+- All 289 core rows are covered. 10 target words have < 20 corpus occurrences.
+- After a container restart, the script was changed (before any output) to keep only the mid layer per model, for memory. The measures are unchanged.
+
+**Window ±5 (primary):**
+
+| | step 0 | step 512 | final 160M | final 410M | random-init 410M |
+|---|---|---|---|---|---|
+| raw RSA with the 3 references | 0.01 | 0.52 | 0.79 | 0.83 | 0.00 |
+| partial RSA (controlling PPMI) | 0.00 | 0.39 | 0.70 | 0.75 | 0.00 |
+| RSA(model, PPMI) | 0.02 | 0.41 | 0.54 | 0.57 | 0.01 |
+| CKA raw / after removing the top-32 PPMI PCs | 0.33 / 0.43 | 0.67 / 0.53 | 0.87 / 0.74 | 0.90 / 0.81 | 0.33 / 0.44 |
+
+The references' own RSA with PPMI is 0.53–0.54.
+
+**Against the predictions:**
+- **P1 met:** final partial/raw = 0.90.
+- **P2 met:** Spearman(step, partial) = 1.0 in both sizes; partial gain is 0.90 (160M) and 0.92 (410M) of the raw gain.
+- **Kill not met.**
+- Window ±2 gives the same picture: ratio 0.88, P1 and P2 met.
+
+**Reading:**
+- Word co-occurrence statistics account for some of the cross-family similarity (each model's RSA with PPMI is about 0.55), but only a small part of the *shared* structure.
+- About 90% of the cross-family RSA remains after controlling for them, and it grows over training exactly as the raw measure does.
+- This is the first cross-model result that has passed a corpus-statistics baseline.
+
+**Limits (stated plainly):**
+- This is geometry of single-word states at mid depth. It says nothing about causal use.
+- The baseline is first-order window co-occurrence from 32M words. A stronger distributional baseline (static embeddings trained on billions of tokens, e.g. GloVe or fastText) could explain more. That is the next rung, and it is exploratory.
+- The Pythia caches were extracted in bf16; mid depth is where D-054 found the error small.
+- One implementation, one stimulus set.
+
+**Status:** H-019 stands. Note added: "survives R_stats (PPMI) baseline".
+
+## 2026-12-17 00:27 UTC: E2b pre-registration: corpus-statistics baseline for vision–language class structure (H-027 type), on Tiny-ImageNet, mode: investigative
+**Why Tiny-ImageNet.** The H-027 CIFAR caches are on the Mac, while the Tiny-ImageNet caches (101 classes, 50 images each; image-only vision models and the same 5 LMs) are in the container. This is a different item set from H-027's test: an extension of the claim type, not an audit of H-027's own numbers. The Tiny-ImageNet set was used before only for group comparisons (G5/H-056), never for an overall vision–LM claim.
+
+**Measures,** per cell (dinov2s, vit-sup × qwen0.5b, qwen1.5b, qwen3b, smollm1.7b, olmo1b; LM depth 0.5; class prototypes; cosine RDMs):
+- **P0:** RSA, and partial RSA controlling the vit-rand RDM (the original H-027 statistic).
+- **Primary:** partial RSA controlling *both* the vit-rand RDM and the PPMI RDM of the class names. PPMI is word-level, built as in E2 (window ±5, 40k OWT docs); a multi-word name is the mean of its words' vectors.
+- **Secondary (substitution):** partial RSA(vision, PPMI | vit-rand) / partial RSA(vision, LM | vit-rand). This measures how much of the LM's vision-matching structure plain word statistics already give.
+- Also reported: the single-word-name subset; the random-init LM.
+
+**Hypotheses:**
+- (a) LMs share class structure with image-only vision models beyond word co-occurrence.
+- (b) The LM side of the match is carried by word statistics.
+
+**Predictions:**
+- **P1 (a):** mean over the 10 cells of (doubly-partial / vit-rand-partial) ≥ 0.5.
+- **P2:** the substitution ratio is < 0.8.
+
+**Kill for (a):** doubly-partial / vit-rand-partial < 0.3.
+
+**My expectation:** (a), with a ratio around 0.6. Word statistics should capture taxonomic similarity (animals with animals), which is also what vision encodes, so the drop could be larger than in E2.
+
+**Caveats:**
+- Averaging word vectors for multi-word names is crude.
+- The PPMI corpus is 32M words.
+- One look.
+
+## 2026-12-17 00:33 UTC: Result: E2b, vision–LM class structure (Tiny-ImageNet) survives the PPMI baseline
+**Run:** `runs/p2-e2b-vision-ppmi/`. 100 of 101 classes (one name has a word missing from the PPMI vocabulary); 10 trained cells.
+
+| subset | partial RSA vs vit-rand (original statistic) | also controlling PPMI | ratio | PPMI substituted for the LM |
+|---|---|---|---|---|
+| all 100 classes | 0.385 | 0.344 | **0.89** | 0.56 of the LM's value |
+| 68 single-word names | 0.348 | 0.314 | 0.90 | 0.47 |
+
+- The random-init LM is ≈ 0 throughout.
+- Per cell, the doubly-partial RSA ranges 0.27–0.43; every cell keeps ≥ 0.85 of its vit-rand-partial value.
+
+**Against the predictions:**
+- **P1 met:** ratio 0.89 ≥ 0.5.
+- **P2 met:** substitution 0.56 < 0.8.
+- **Kill not met.**
+- My expected ratio was about 0.6, so the result is stronger than I predicted.
+
+**Reading:**
+- Word co-occurrence alone matches image-only vision structure moderately: PPMI vs vision partial RSA is 0.19–0.23, about half of what an LM achieves.
+- What the LMs share with vision is mostly *not* that part: about 90% survives controlling for it.
+- Together with E2, the geometric correspondence results are the ones that survive corpus statistics. The causal-transfer results did not (Chen 0.94 from PPMI alone).
+
+**Limits:**
+- A geometric measure, not causal.
+- A first-order co-occurrence baseline from 32M words.
+- Multi-word names averaged.
+- This is an extension to a new item set, not a re-test of H-027's own numbers.
+
+## 2026-12-17 00:34 UTC: E2c pre-registration: a stronger distributional baseline (GloVe 6B-300d) for E2 and E2b, mode: investigative
+**Why.** E2 and E2b survived a PPMI baseline built from 32M words. A baseline from far more text is the obvious next rung.
+- GloVe 6B-300d: a static co-occurrence factorisation of 6B tokens of Wikipedia + Gigaword, from the Stanford NLP download.
+- It still has no context and no network, so it is a corpus-statistics model, at about 200× the corpus size.
+
+**Method:**
+- Identical scripts and measures to E2 (H-019 partial RSA, both sizes, 7 steps) and E2b (Tiny-ImageNet doubly-partial).
+- The PPMI vectors are replaced by GloVe vectors: a multi-word target uses the mean of its words; missing words are dropped and counted.
+- Same predictions and kill thresholds:
+  - E2: P1 final partial/raw ≥ 0.5; P2 trend ≥ 0.8 and gain fraction ≥ 0.5; kill < 0.3.
+  - E2b: P1 ratio ≥ 0.5; P2 substitution < 0.8; kill < 0.3.
+
+**Expectation:** the ratios fall from about 0.9 to 0.6–0.8 for both. GloVe captures more taxonomic structure than small-corpus PPMI.
+
+**What would change the reading:** a kill on either means the "survives corpus statistics" statement from E2/E2b holds only against a weak baseline. It would be withdrawn.
+
+**Handling:** the download is kept in its own directory, parsed as plain text (no pickle), reduced to the needed words, and the large file deleted.
