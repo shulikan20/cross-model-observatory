@@ -38,7 +38,8 @@ def main():
         print("(preview only)"); return
     for d, p, excl, _ in plan:
         for t in excl:
-            os.remove(t)
+            if os.path.exists(t):  # a blob can be shared by two dropped folders
+                os.remove(t)
         shutil.rmtree(p)
     print("deleted")
 
