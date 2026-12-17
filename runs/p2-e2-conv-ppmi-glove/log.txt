@@ -1,0 +1,17 @@
+00:39:35 [e2] window 0: rows 289/289
+00:39:40 [e2] 0 pythia160m@step0 {'cka_ppmi': 0.365, 'rsa_ppmi': 0.009, 'rsa': 0.011, 'prsa': 0.007, 'cka': 0.326, 'cka_po8': 0.42, 'cka_po32': 0.45}
+00:39:50 [e2] 0 pythia160m@step64 {'cka_ppmi': 0.285, 'rsa_ppmi': 0.01, 'rsa': 0.014, 'prsa': 0.01, 'cka': 0.258, 'cka_po8': 0.335, 'cka_po32': 0.363}
+00:40:02 [e2] 0 pythia160m@step512 {'cka_ppmi': 0.57, 'rsa_ppmi': 0.416, 'rsa': 0.522, 'prsa': 0.389, 'cka': 0.669, 'cka_po8': 0.531, 'cka_po32': 0.54}
+00:40:15 [e2] 0 pythia160m@step2000 {'cka_ppmi': 0.698, 'rsa_ppmi': 0.521, 'rsa': 0.686, 'prsa': 0.564, 'cka': 0.808, 'cka_po8': 0.679, 'cka_po32': 0.657}
+00:40:28 [e2] 0 pythia160m@step8000 {'cka_ppmi': 0.711, 'rsa_ppmi': 0.528, 'rsa': 0.743, 'prsa': 0.641, 'cka': 0.85, 'cka_po8': 0.74, 'cka_po32': 0.715}
+00:40:41 [e2] 0 pythia160m@step32000 {'cka_ppmi': 0.702, 'rsa_ppmi': 0.52, 'rsa': 0.773, 'prsa': 0.685, 'cka': 0.868, 'cka_po8': 0.76, 'cka_po32': 0.735}
+00:40:53 [e2] 0 pythia160m@step143000 {'cka_ppmi': 0.687, 'rsa_ppmi': 0.529, 'rsa': 0.785, 'prsa': 0.7, 'cka': 0.87, 'cka_po8': 0.755, 'cka_po32': 0.726}
+00:41:06 [e2] 0 pythia410m@step0 {'cka_ppmi': 0.375, 'rsa_ppmi': 0.011, 'rsa': 0.005, 'prsa': -0.001, 'cka': 0.331, 'cka_po8': 0.43, 'cka_po32': 0.461}
+00:41:18 [e2] 0 pythia410m@step64 {'cka_ppmi': 0.285, 'rsa_ppmi': 0.019, 'rsa': 0.018, 'prsa': 0.01, 'cka': 0.26, 'cka_po8': 0.328, 'cka_po32': 0.352}
+00:41:32 [e2] 0 pythia410m@step512 {'cka_ppmi': 0.468, 'rsa_ppmi': 0.312, 'rsa': 0.485, 'prsa': 0.396, 'cka': 0.625, 'cka_po8': 0.455, 'cka_po32': 0.457}
+00:41:45 [e2] 0 pythia410m@step2000 {'cka_ppmi': 0.687, 'rsa_ppmi': 0.513, 'rsa': 0.665, 'prsa': 0.538, 'cka': 0.787, 'cka_po8': 0.651, 'cka_po32': 0.63}
+00:41:56 [e2] 0 pythia410m@step8000 {'cka_ppmi': 0.707, 'rsa_ppmi': 0.527, 'rsa': 0.764, 'prsa': 0.67, 'cka': 0.861, 'cka_po8': 0.749, 'cka_po32': 0.726}
+00:42:09 [e2] 0 pythia410m@step32000 {'cka_ppmi': 0.724, 'rsa_ppmi': 0.544, 'rsa': 0.801, 'prsa': 0.719, 'cka': 0.887, 'cka_po8': 0.792, 'cka_po32': 0.772}
+00:42:21 [e2] 0 pythia410m@step143000 {'cka_ppmi': 0.716, 'rsa_ppmi': 0.547, 'rsa': 0.828, 'prsa': 0.757, 'cka': 0.902, 'cka_po8': 0.816, 'cka_po32': 0.793}
+00:42:34 [e2] 0 rand:pythia410m {'cka_ppmi': 0.37, 'rsa_ppmi': 0.005, 'rsa': 0.004, 'prsa': 0.001, 'cka': 0.329, 'cka_po8': 0.428, 'cka_po32': 0.463}
+00:42:35 [e2] 0 ratio_final 0.902 trend {'pythia160m': {'raw': 1.0, 'partial': 1.0, 'cka_ppmi': 0.7142857142857144}, 'pythia410m': {'raw': 1.0, 'partial': 1.0, 'cka_ppmi': 0.9285714285714288}} gain {'pythia160m': {'raw': 0.7742307423831871, 'partial': 0.6925132326233692, 'frac': 0.8944532872612622}, 'pythia410m': {'raw': 0.8235560303548777, 'partial': 0.7583492151981656, 'frac': 0.9208228550902433}} P1 True P2 True kill False

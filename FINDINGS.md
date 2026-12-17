@@ -8927,3 +8927,29 @@ The references' own RSA with PPMI is 0.53–0.54.
 **What would change the reading:** a kill on either means the "survives corpus statistics" statement from E2/E2b holds only against a weak baseline. It would be withdrawn.
 
 **Handling:** the download is kept in its own directory, parsed as plain text (no pickle), reduced to the needed words, and the large file deleted.
+
+## 2026-12-17 00:43 UTC: Result: E2c, GloVe 6B-300d baseline. H-019 unchanged; vision–LM survives, but GloVe alone matches vision as well as the LMs
+**Runs:** `runs/p2-e2-conv-ppmi-glove/` and `runs/p2-e2b-vision-ppmi-glove/`. GloVe covers all 289 E2 rows and all 101 Tiny-ImageNet classes.
+
+**H-019:**
+- Final partial/raw RSA = 0.90 (PPMI: 0.90).
+- Partial gain fraction 0.89 / 0.92; trend 1.0 in both sizes.
+- **P1 and P2 met; kill not met.**
+- Model–GloVe RSA is 0.53–0.55 for the Pythia finals and the references, versus model–model RSA of 0.79–0.83.
+
+**Vision–LM (Tiny-ImageNet):**
+
+| | partial vs vit-rand | also controlling GloVe | ratio | GloVe substituted for the LM |
+|---|---|---|---|---|
+| all 101 | 0.384 | 0.279 | **0.72** | **0.92** |
+| 69 single-word | 0.349 | 0.226 | 0.64 | 0.99 |
+
+- **P1 met** (ratio ≥ 0.5); **P2 failed** (substitution ≥ 0.8); kill not met.
+- My expectation was a fall to 0.6–0.8 for both. Vision–LM matches it; H-019 stayed higher than expected.
+
+**Reading:**
+1. **Across language models:** the cross-family similarity of word states is not explained by static distributional statistics, even from 6B tokens. LMs agree with each other far more (≈ 0.8) than any of them agrees with GloVe (≈ 0.55), and the excess grows over training.
+2. **Vision vs language:** a static word-embedding model with no network matches image-only vision class structure as well as a 1–3B LM does (0.92–0.99 of it). The LMs' match to vision is still partly beyond GloVe (0.64–0.72 survives partialling), so the LMs and GloVe match *different parts* of vision structure to a similar total degree.
+   - Practical consequence: "LMs and vision models converge" claims need a static-embedding substitution baseline. GloVe is as "convergent" with vision as the LMs are.
+
+**Open rival (post hoc, not tested):** word frequency, which is known to shape embedding geometry, could drive part of the LM–LM agreement.

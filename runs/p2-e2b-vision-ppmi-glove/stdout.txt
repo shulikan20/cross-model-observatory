@@ -1,0 +1,26 @@
+all {"n": 101, "mean_p_vr": 0.38377611469676487, "mean_p_vr_ppmi": 0.27894822690591586, "mean_ratio": 0.7219345263778855, "mean_subst": 0.9168118481502712, "P1": true, "P2": false, "kill": false}
+  dinov2s|qwen0.5b       rsa +0.356 p|vr +0.338 p|vr,ppmi +0.235 ppmi|vr +0.318 lm~ppmi +0.437
+  dinov2s|qwen1.5b       rsa +0.322 p|vr +0.308 p|vr,ppmi +0.203 ppmi|vr +0.318 lm~ppmi +0.423
+  dinov2s|qwen3b         rsa +0.344 p|vr +0.328 p|vr,ppmi +0.223 ppmi|vr +0.318 lm~ppmi +0.435
+  dinov2s|smollm1.7b     rsa +0.363 p|vr +0.347 p|vr,ppmi +0.251 ppmi|vr +0.318 lm~ppmi +0.414
+  dinov2s|olmo1b         rsa +0.370 p|vr +0.352 p|vr,ppmi +0.252 ppmi|vr +0.318 lm~ppmi +0.434
+  dinov2s|rand:qwen1.5b  rsa -0.019 p|vr -0.016 p|vr,ppmi -0.018 ppmi|vr +0.318 lm~ppmi +0.002
+  vit-sup|qwen0.5b       rsa +0.463 p|vr +0.448 p|vr,ppmi +0.341 ppmi|vr +0.379 lm~ppmi +0.437
+  vit-sup|qwen1.5b       rsa +0.402 p|vr +0.390 p|vr,ppmi +0.276 ppmi|vr +0.379 lm~ppmi +0.423
+  vit-sup|qwen3b         rsa +0.431 p|vr +0.417 p|vr,ppmi +0.304 ppmi|vr +0.379 lm~ppmi +0.435
+  vit-sup|smollm1.7b     rsa +0.457 p|vr +0.443 p|vr,ppmi +0.342 ppmi|vr +0.379 lm~ppmi +0.414
+  vit-sup|olmo1b         rsa +0.481 p|vr +0.467 p|vr,ppmi +0.364 ppmi|vr +0.379 lm~ppmi +0.434
+  vit-sup|rand:qwen1.5b  rsa -0.017 p|vr -0.013 p|vr,ppmi -0.015 ppmi|vr +0.379 lm~ppmi +0.002
+single_word {"n": 69, "mean_p_vr": 0.34879063774680374, "mean_p_vr_ppmi": 0.22562448926419423, "mean_ratio": 0.6410690623565392, "mean_subst": 0.9852845613743788, "P1": true, "P2": false, "kill": false}
+  dinov2s|qwen0.5b       rsa +0.340 p|vr +0.320 p|vr,ppmi +0.208 ppmi|vr +0.308 lm~ppmi +0.482
+  dinov2s|qwen1.5b       rsa +0.279 p|vr +0.266 p|vr,ppmi +0.144 ppmi|vr +0.308 lm~ppmi +0.477
+  dinov2s|qwen3b         rsa +0.332 p|vr +0.313 p|vr,ppmi +0.205 ppmi|vr +0.308 lm~ppmi +0.460
+  dinov2s|smollm1.7b     rsa +0.334 p|vr +0.316 p|vr,ppmi +0.199 ppmi|vr +0.308 lm~ppmi +0.497
+  dinov2s|olmo1b         rsa +0.361 p|vr +0.341 p|vr,ppmi +0.226 ppmi|vr +0.308 lm~ppmi +0.510
+  dinov2s|rand:qwen1.5b  rsa -0.022 p|vr -0.016 p|vr,ppmi -0.018 ppmi|vr +0.308 lm~ppmi +0.003
+  vit-sup|qwen0.5b       rsa +0.426 p|vr +0.409 p|vr,ppmi +0.284 ppmi|vr +0.373 lm~ppmi +0.482
+  vit-sup|qwen1.5b       rsa +0.333 p|vr +0.321 p|vr,ppmi +0.177 ppmi|vr +0.373 lm~ppmi +0.477
+  vit-sup|qwen3b         rsa +0.397 p|vr +0.380 p|vr,ppmi +0.255 ppmi|vr +0.373 lm~ppmi +0.460
+  vit-sup|smollm1.7b     rsa +0.405 p|vr +0.389 p|vr,ppmi +0.255 ppmi|vr +0.373 lm~ppmi +0.497
+  vit-sup|olmo1b         rsa +0.449 p|vr +0.432 p|vr,ppmi +0.305 ppmi|vr +0.373 lm~ppmi +0.510
+  vit-sup|rand:qwen1.5b  rsa -0.042 p|vr -0.036 p|vr,ppmi -0.041 ppmi|vr +0.373 lm~ppmi +0.003
