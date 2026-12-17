@@ -9058,3 +9058,8 @@ The references' own RSA with PPMI is 0.53–0.54.
 - ρ(S_srand, Ycode): if susceptibility also predicts the transfer itself, much of what XS-type experiments measure is a recipient property.
 
 **If the kill holds:** apparent transfers depend on the donor/map combination (H-096 (b)). Diagnosis would then turn to map quality and donor code norms.
+
+## 2026-12-17 01:15 UTC: operational note: R1-X-1d and E1 moved to the Mac
+- A second container restart killed the GPT-2 PPMI job (R1-X-1d) in its moments pass. E1, chained after it, never started.
+- No outputs existed, so nothing was looked at. Both jobs are now queued on the Mac (`jobs/queue.yaml`) with unchanged code, configs and pre-registrations.
+- R1-X-1d now depends on R1-X-1b's results.

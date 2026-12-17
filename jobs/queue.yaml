@@ -31,6 +31,15 @@ jobs:
     where: mac   # R1-X-1b confirmatory (FINDINGS 2026-12-16 pre-registration): Chen GPT-2 setting, AUC primary, floors
     done: runs/r1x-chen-gpt2/results.json
     cmd: python3 -u -m experiments.r1x_chen2 --out runs/r1x-chen-gpt2
+  - id: r1x-chen-gpt2-ppmi
+    where: mac   # R1-X-1d (FINDINGS 2026-12-17 pre-registration): PPMI floor for GPT-2 L6; moved from the container after two restarts killed it
+    deps: [r1x-chen-gpt2]
+    done: runs/r1x-chen-gpt2-ppmi/score.json
+    cmd: python3 -u experiments/r1x_chen2_ppmi.py --out runs/r1x-chen-gpt2-ppmi && python3 experiments/r1x_chen2_ppmi.py --out runs/r1x-chen-gpt2-ppmi --score runs/r1x-chen-gpt2/results.json
+  - id: p2-e1-h025-lopo
+    where: mac   # E1 (FINDINGS 2026-12-17 pre-registration): H-025 leave-one-answer-pair-out; moved from the container after restarts
+    done: runs/p2-e1-h025-lopo/score.json
+    cmd: python3 -u -m experiments.p2_e1_h025_lopo --config configs/p2_e1_h025_lopo.yaml && python3 experiments/p2_e1_h025_score.py runs/p2-e1-h025-lopo
   - id: p2-xs2-val
     where: mac   # XS-2 val (FINDINGS 2026-12-16 pre-registration): cross-family position code, donor layer selection
     deps: [p2-r4-fp32]
