@@ -8881,3 +8881,31 @@ The references' own RSA with PPMI is 0.53–0.54.
 - Averaging word vectors for multi-word names is crude.
 - The PPMI corpus is 32M words.
 - One look.
+
+## 2026-12-17 00:33 UTC: Result: E2b, vision–LM class structure (Tiny-ImageNet) survives the PPMI baseline
+**Run:** `runs/p2-e2b-vision-ppmi/`. 100 of 101 classes (one name has a word missing from the PPMI vocabulary); 10 trained cells.
+
+| subset | partial RSA vs vit-rand (original statistic) | also controlling PPMI | ratio | PPMI substituted for the LM |
+|---|---|---|---|---|
+| all 100 classes | 0.385 | 0.344 | **0.89** | 0.56 of the LM's value |
+| 68 single-word names | 0.348 | 0.314 | 0.90 | 0.47 |
+
+- The random-init LM is ≈ 0 throughout.
+- Per cell, the doubly-partial RSA ranges 0.27–0.43; every cell keeps ≥ 0.85 of its vit-rand-partial value.
+
+**Against the predictions:**
+- **P1 met:** ratio 0.89 ≥ 0.5.
+- **P2 met:** substitution 0.56 < 0.8.
+- **Kill not met.**
+- My expected ratio was about 0.6, so the result is stronger than I predicted.
+
+**Reading:**
+- Word co-occurrence alone matches image-only vision structure moderately: PPMI vs vision partial RSA is 0.19–0.23, about half of what an LM achieves.
+- What the LMs share with vision is mostly *not* that part: about 90% survives controlling for it.
+- Together with E2, the geometric correspondence results are the ones that survive corpus statistics. The causal-transfer results did not (Chen 0.94 from PPMI alone).
+
+**Limits:**
+- A geometric measure, not causal.
+- A first-order co-occurrence baseline from 32M words.
+- Multi-word names averaged.
+- This is an extension to a new item set, not a re-test of H-027's own numbers.
