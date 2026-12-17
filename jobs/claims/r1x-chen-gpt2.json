@@ -2,6 +2,6 @@
  "worker": "mac",
  "host": "Nazars-MacBook-Pro.local",
  "started": "2026-12-16T22:20:22+00:00",
- "heartbeat": "2026-12-17T04:01:29+00:00",
+ "heartbeat": "2026-12-17T04:21:31+00:00",
  "cmd": "python3 -u -m experiments.r1x_chen2 --out runs/r1x-chen-gpt2"
 }
