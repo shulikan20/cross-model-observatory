@@ -8909,3 +8909,21 @@ The references' own RSA with PPMI is 0.53–0.54.
 - A first-order co-occurrence baseline from 32M words.
 - Multi-word names averaged.
 - This is an extension to a new item set, not a re-test of H-027's own numbers.
+
+## 2026-12-17 00:34 UTC: E2c pre-registration: a stronger distributional baseline (GloVe 6B-300d) for E2 and E2b, mode: investigative
+**Why.** E2 and E2b survived a PPMI baseline built from 32M words. A baseline from far more text is the obvious next rung.
+- GloVe 6B-300d: a static co-occurrence factorisation of 6B tokens of Wikipedia + Gigaword, from the Stanford NLP download.
+- It still has no context and no network, so it is a corpus-statistics model, at about 200× the corpus size.
+
+**Method:**
+- Identical scripts and measures to E2 (H-019 partial RSA, both sizes, 7 steps) and E2b (Tiny-ImageNet doubly-partial).
+- The PPMI vectors are replaced by GloVe vectors: a multi-word target uses the mean of its words; missing words are dropped and counted.
+- Same predictions and kill thresholds:
+  - E2: P1 final partial/raw ≥ 0.5; P2 trend ≥ 0.8 and gain fraction ≥ 0.5; kill < 0.3.
+  - E2b: P1 ratio ≥ 0.5; P2 substitution < 0.8; kill < 0.3.
+
+**Expectation:** the ratios fall from about 0.9 to 0.6–0.8 for both. GloVe captures more taxonomic structure than small-corpus PPMI.
+
+**What would change the reading:** a kill on either means the "survives corpus statistics" statement from E2/E2b holds only against a weak baseline. It would be withdrawn.
+
+**Handling:** the download is kept in its own directory, parsed as plain text (no pickle), reduced to the needed words, and the large file deleted.
