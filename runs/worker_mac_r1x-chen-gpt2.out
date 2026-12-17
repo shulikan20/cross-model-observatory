@@ -4,3 +4,4 @@
 Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 13327.86it/s]
 23:37:46 [r1x2] pooled ['A'] (143s)
 23:57:19 [r1x2] pooled ['trained', 'emb'] (1173s)
+04:36:24 [r1x2] pooled ['rand1'] (16745s)
