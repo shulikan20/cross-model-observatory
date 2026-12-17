@@ -8995,3 +8995,22 @@ The references' own RSA with PPMI is 0.53–0.54.
 - Only 5 answer pairs remain for each lopo fit, so a fall could partly reflect fewer fit worlds. Diagnostic: the in-vocabulary map refit with one *other* pair removed (same number of fit worlds), computed for a random 25% of rows.
 - One random seed for the shuffled control.
 - Container run, bf16 Qwen/SmolLM/OLMo, as in the original H-025.
+
+## 2026-12-17 01:01 UTC: E3R stage 1 (val frames, exploratory): routing maps across PolyPythia seeds
+**Question (Line 2):** seeds of one architecture reach the same greater-than behaviour with different read-out dependence (H-089). Is that a different algorithm, the same algorithm at a different depth, or the same algorithm with different redundancy?
+
+**Measurement:** `experiments/p2_e3r_routing.py`. Within each model only, no maps.
+- For base/source prompt pairs (same frame, |ΔY| ≥ 20), the residual at layer l is replaced by the source's at a position group G (YY token; post-YY tokens; last token; post + last).
+- D(G, l) is the fraction of the source's behaviour moved.
+- Redundancy R(l) = D(yy, l) + D(after, l) − 1.
+- Fine behaviour profiles: per-year residual curves on eval frames and on new out-of-distribution frames.
+- Pythia-70m smoke test: D(yy) ≈ 1 through layer 3, then hands over to the last position; mid-depth R ≈ 0.4–0.65.
+
+**Stage 1 (this entry):**
+- Val frames; the 12 H-089 seeds (160M s5–s9, 410M s3–s9); fp32; 48 pairs.
+- Purpose:
+  - estimate per-seed noise from per-pair bootstraps;
+  - fix the depth-shift statistic (best integer layer shift within ±0.2 relative depth vs no shift);
+  - fix the redundancy and behaviour-similarity statistics before the test frames.
+- No predictions are scored on stage 1. The test-frame predictions will be written after stage 1 and before stage 2 runs.
+- Queued on the Mac after the current jobs.

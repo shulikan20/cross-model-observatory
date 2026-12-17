@@ -7,6 +7,10 @@ jobs:
     where: mac   # H-093 fresh-items test (FINDINGS 2026-12-16 pre-registration); one look
     done: runs/p2-xs1-fresh/B_olmo1b.json
     cmd: python3 -u -m experiments.p2_xs1 --config configs/p2_xs1_fresh.yaml
+  - id: p2-e3r-val
+    where: mac   # E3R stage 1 (FINDINGS 2026-12-17, exploratory): within-model routing maps across PolyPythia seeds, val frames, fp32
+    done: runs/p2-e3r-val/pythia410m-s9.val.json
+    cmd: LAB_DTYPE=float32 python3 -u -m experiments.p2_e3r_routing --split val --out runs/p2-e3r-val --models pythia160m-s5,pythia160m-s6,pythia160m-s7,pythia160m-s8,pythia160m-s9,pythia410m-s3,pythia410m-s4,pythia410m-s5,pythia410m-s6,pythia410m-s7,pythia410m-s8,pythia410m-s9
   - id: r1x-chen-gpt2
     where: mac   # R1-X-1b confirmatory (FINDINGS 2026-12-16 pre-registration): Chen GPT-2 setting, AUC primary, floors
     done: runs/r1x-chen-gpt2/results.json
