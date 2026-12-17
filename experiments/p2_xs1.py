@@ -172,6 +172,11 @@ def main():
 
         CODE, OTHER = cfg.get("code_rule", "operator/maxmin"), cfg.get("other_rule", "operator/opswap")  # XS-2 generalisation
         own = code_of(X[B], CODE, lb)
+        # 2026-12-17 (E4, donor-free susceptibility; off unless cfg susc): directions drawn from B's own state
+        # distribution (difference of two of B's fit states at the same query offsets) and B's own other-rule code.
+        # Separate rng, so every pre-registered condition is unchanged.
+        srng = np.random.default_rng(cfg["seed"] + 17)
+        own_other = code_of(X[B], OTHER, lb) if cfg.get("susc") else None
         # transferred codes per donor and donor layer (val: all candidate layers; test: the val-selected layer)
         tv, info = {}, {}
         for A in cfg["donors"][B]:
@@ -205,6 +210,12 @@ def main():
             for j in range(cfg["n_rand"]):
                 u = rng.standard_normal(own[-k:].shape)
                 vecs[f"rand{j}"] = u
+            if cfg.get("susc"):
+                fitk = [q for q in X[B]["fit"] if len(q["q"]) >= k]
+                for j in range(cfg.get("n_srand", 3) if len(fitk) >= 2 else 0):
+                    i1, i2 = srng.choice(len(fitk), 2, replace=False)
+                    vecs[f"srand{j}"] = fitk[i1]["c"][lb][-k:].astype(np.float64) - fitk[i2]["c"][lb][-k:]
+                kk = min(k, len(own_other)); vecs["ownother"] = own_other[-kk:]
             for (A, la, kind), v in tv.items():
                 vecs[f"{kind}:{A}|{la}"] = v[-min(k, len(v)):]
             row["sham"] = E(margin(p["if_"], pr, Q, fb))

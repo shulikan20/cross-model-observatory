@@ -36,6 +36,7 @@ alphas:
 - 1
 - 2
 n_rand: 3
+susc: true   # 2026-12-17 E4 index conditions (srand, ownother); extra forward passes only
 min_gap: 1.0
 shuffle: true
 eval_split: test

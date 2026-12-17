@@ -9014,3 +9014,13 @@ The references' own RSA with PPMI is 0.53–0.54.
   - fix the redundancy and behaviour-similarity statistics before the test frames.
 - No predictions are scored on stage 1. The test-frame predictions will be written after stage 1 and before stage 2 runs.
 - Queued on the Mac after the current jobs.
+
+## 2026-12-17 01:04 UTC: E4 groundwork: donor-free susceptibility conditions added to the H-093 fresh run (no prediction yet)
+- `experiments/p2_xs1.py` gains two condition types when `susc: true`:
+  - **srand0–2:** directions drawn from the recipient's own state distribution, each the difference of two of B's own fit-set states at the same query offsets;
+  - **ownother:** B's own other-rule (opswap) code.
+- Both are norm-matched and dosed like every other condition.
+- These are the ingredients of E4's susceptibility index (reassessment §E4). The isotropic rand0–2 already in XS-1 barely touch the read-out, while mapped vectors live in B's state distribution, so srand is the fairer donor-free reference.
+- A separate RNG (seed + 17) leaves every pre-registered H-093 condition unchanged; the conditions only add forward passes.
+- Enabled in `configs/p2_xs1_fresh.yaml` before that job started.
+- **Limitation, stated now:** the fresh run yields only 6 trained-donor cells (3 recipients × 2 donors, target mm2). That is too few for E4's pre-registered ρ test, so E4 proper needs more cells. The prediction and the cell set will be written before any index value is looked at.
