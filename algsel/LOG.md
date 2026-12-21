@@ -136,3 +136,24 @@
 - **Combined reading of E1b + E2 (hypothesis level).**
   - For same-kind strategies, the race law holds even in shared-unit networks.
   - For an abrupt strategy plus a gradual cue, shared units produce strong cooperation: the early-learned cue speeds up the later one instead of explaining it away. A mechanism candidate is H4, tested in P3.
+
+## 2026-12-21: P3 mechanism pilot for H4 (INVESTIGATIVE; initialisations 3100–3109)
+- **TowerZ** (two-tower where the parity tower also receives z; the z tower is unchanged):
+  - α = 0.03: median R = −0.58 (n = 10);
+  - α = 0.1: median R = −1.17 (n = 10; the clock predicts no transition in 8/10, yet the parity is learned at 2,600–10,000 steps).
+  - **Compare** the plain two-tower in E2: R ≈ −0.05 and −0.09.
+  - **Result (investigative):** facilitation appears when, and only when, the cue enters the units that must learn the parity. Shared output alone does not produce it. This supports H4's qualitative claim.
+- **Degree reference** (MLP width 128, α = 0.1):
+
+  | quantity | median steps |
+  |---|---|
+  | isolated 2-sparse parity | 200 |
+  | isolated 3-sparse parity | 2,425 |
+  | 3-parity in mixed runs | 1,350 |
+  | isolated linear cue | 1,500 |
+
+  - **Result:** the strict quantitative form of H4 ("effective degree drops to 2, so T_mix ≈ T_2-parity") is **falsified**. Facilitation is about 1.8× in speed, not about 12×.
+  - **Observation:** the parity in mixed runs finishes *before* the cue reaches 90% in isolation. The facilitation therefore starts while the cue is only partly learned.
+  - **Revised hypothesis H4′ (registered as new, not a rewrite of H4).** The cue's partial representation in shared hidden units supplies a y-correlated gating signal. That signal adds a lower-order gradient component on the parity bits whose strength grows with how far the cue has been learned. Predicted consequences:
+    - the parity's gradient signal at fixed parameters should rise with cue strength (measurable by gradient decomposition);
+    - facilitation should grow with α at small α. Consistent so far: towerZ R −0.58 at α 0.03, −1.17 at α 0.1.

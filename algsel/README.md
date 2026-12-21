@@ -10,7 +10,8 @@ A new, self-contained research project, started 21 December 2026. It is independ
 3. `docs/03_research_specification.md`: question, framework, hypotheses H0–H3, predictions and falsifiers.
 4. `docs/04_protocol_E1.md`: pre-registered first confirmatory experiment.
 5. `docs/05_implementation_and_roadmap.md`: implementation status and prioritised roadmap.
-6. `LOG.md`: dated research log. `DECISIONS.md`: decisions. `hypotheses.json`: registry.
+6. `REPORT.md`: current results in plain language.
+7. `LOG.md`: dated research log. `DECISIONS.md`: decisions. `hypotheses.json`: registry.
 
 **Reproduce:**
 ```bash
