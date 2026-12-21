@@ -1,0 +1,5 @@
+{"name": "P4_switch",
+ "purpose": "EXPLORATORY dose-response for H4-prime. Pretrain on cue-only (B) for k steps, then switch to mixed (cue valid) or A (cue now uninformative). T_P measured from the switch. Clock/explained-away predicts: post=mixed slows with k; H4-prime predicts post=mixed speeds with k and post=A does not. Smoke test (init 1, k=1000) showed post=A ALSO fast -> possible pretraining-generic effect. Two-tower as separated comparator. Gradient diagnostics (65536 samples) at matched parameters under mixed vs A data.",
+ "base": {"n": 30, "SA": [0,1,2], "SB": [15,16,17], "lr": 0.1, "bs": 32, "steps": 20000, "eval_every": 50, "split": 30, "lin": {"d": 10, "alpha": 0.1}, "stop_A0": 10, "gdiag": {"every": 250, "until": 4000, "bs": 65536}},
+ "grid": [{"arch": ["mlp"], "width": [128]}, {"arch": ["twotower"], "width": [128]}],
+ "axes": {"pre": [null, {"cond": "B", "steps": 250}, {"cond": "B", "steps": 500}, {"cond": "B", "steps": 1000}, {"cond": "B", "steps": 2000}], "cond": ["mixed", "A"], "init_seed": [3200,3201,3202,3203,3204,3205,3206,3207,3208,3209], "data_seed": [0]}}

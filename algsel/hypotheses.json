@@ -119,11 +119,31 @@
    "gradient decomposition at fixed params vs cue strength",
    "alpha dose-response in towerZ/MLP"
   ],
-  "status": "proposed",
+  "status": "not necessary (P4: facilitation persists when cue invalid during parity learning)",
   "history": [
    [
     "2026-12-21",
     "proposed after P3; H4 strict form kept as falsified, not rewritten"
+   ],
+   [
+    "2026-12-21",
+    "P4 switch design"
+   ]
+  ]
+ },
+ {
+  "id": "H5",
+  "statement": "Facilitation of the parity by a previously learned cue in shared-unit networks is carried by growth of the shared output weights (scale), not by the cue's content or validity.",
+  "mode": "investigative",
+  "registered": "2026-12-21",
+  "tests": [
+   "P5 reset-out / reset-hidden / random-label sham / out_scale"
+  ],
+  "status": "proposed",
+  "history": [
+   [
+    "2026-12-21",
+    "proposed after P4 + smoke test"
    ]
   ]
  }

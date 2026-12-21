@@ -25,6 +25,7 @@ def sample_lin(n, SA, cond, bs, g, d=10, alpha=1.0, useed=777):
         pb = torch.sign(z @ u); y = pa
     elif cond == "A": y = pa
     elif cond == "B": y = pb
+    elif cond == "R": y = torch.randint(0, 2, (bs,), generator=g).float() * 2 - 1
     else: raise ValueError(cond)
     return torch.cat([x, alpha * z], 1), y
 
@@ -72,14 +73,47 @@ def run(cfg):
     torch.manual_seed(cfg["init_seed"])
     lin = cfg.get("lin"); nin = n + (lin["d"] if lin else 0)
     m = TwoTower(nin, cfg["width"], cfg.get("split"), cfg.get("t1_all", False)) if cfg.get("arch") == "twotower" else MLP(nin, cfg["width"], cfg.get("depth", 1))
+    if cfg.get("out_scale"):
+        with torch.no_grad():
+            for mod in ([m.a.out, m.b.out] if isinstance(m, TwoTower) else [m.out]): mod.weight.mul_(cfg["out_scale"])
+    init_state = {k: v.clone() for k, v in m.state_dict().items()}
     opt = torch.optim.SGD(m.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0), weight_decay=cfg.get("wd", 0.0))
     g = torch.Generator().manual_seed(cfg["data_seed"])
     gp = torch.Generator().manual_seed(12345)
     probes = {k: sample(n, SA, SB, k, 2000, gp, lin) for k in ["A", "B", "conflict", "mixed"]}
     if lin:   # cue-ablation probe: parity data with the linear block zeroed (isolates the parity pathway's output)
         xa, ya = sample(n, SA, SB, "A", 2000, gp, lin); xa = xa.clone(); xa[:, n:] = 0; probes["A0"] = (xa, ya)
-    log = []; t0 = time.time()
+    log = []; gdlog = []; t0 = time.time()
+    pre = cfg.get("pre") or {"cond": None, "steps": 0}
+    gdiag = cfg.get("gdiag")   # {"every": k, "until": T}: gradient on first-layer bit columns under mixed vs A data
+    if gdiag:
+        gg = torch.Generator().manual_seed(999)
+        gsets = {k: sample(n, SA, SB, k, gdiag.get("bs", 8192), gg, lin) for k in ("mixed", "A")}
+        W1 = (m.a.f[0].weight if isinstance(m, TwoTower) else m.f[0].weight)
+        other = [i for i in range(n) if i not in SA and i not in SB]
+    norms = {}
+    def nrm(tag):
+        W1 = m.a.f[0].weight if isinstance(m, TwoTower) else m.f[0].weight; a = m.a.out.weight if isinstance(m, TwoTower) else m.out.weight
+        norms[tag] = dict(a=a.norm().item(), W1_bits=W1[:, :n].norm().item(), W1_z=W1[:, n:].norm().item(),
+                          b1=(m.a.f[0].bias if isinstance(m, TwoTower) else m.f[0].bias).norm().item())
+    nrm("init")
     for step in range(cfg["steps"] + 1):
+        if step == pre["steps"] and step > 0:
+            nrm("switch")
+            rs = cfg.get("reset_after_pre")
+            if rs:
+                with torch.no_grad():
+                    sd = m.state_dict()
+                    for k in sd:
+                        if (rs == "out" and k.startswith("out")) or (rs == "hidden" and k.startswith("f.")): sd[k].copy_(init_state[k])
+                nrm("after_reset")
+        if gdiag and step % gdiag["every"] == 0 and step <= gdiag["until"]:
+            d = {"step": step}
+            for k, (xg, yg) in gsets.items():
+                m.zero_grad(); torch.nn.functional.softplus(-yg * m(xg)).mean().backward()
+                G = W1.grad.detach()
+                d["gS_" + k] = G[:, SA].pow(2).mean().sqrt().item(); d["gN_" + k] = G[:, other].pow(2).mean().sqrt().item()
+            m.zero_grad(); gdlog.append(d)
         if step % cfg["eval_every"] == 0:
             with torch.no_grad():
                 r = {"step": step}
@@ -92,15 +126,18 @@ def run(cfg):
                     yp, fp = probes["conflict"][1], m(probes["conflict"][0])
                     r["mA"] = (fp * yp).mean().item()        # mean signed margin toward A on conflict inputs
                 log.append(r)
+            if cfg.get("stop_A0") and step > pre["steps"]:
+                k = cfg["stop_A0"]; post = [l for l in log if "accA0" in l and l["step"] > pre["steps"]]
+                if len(post) >= k and all(l["accA0"] >= 0.95 for l in post[-k:]): break
             if cfg.get("early_stop") and step > 0:
                 last = log[-1]
                 if last["accM"] > 0.99 and len(log) > cfg["early_stop"]:
                     if all(l["accM"] > 0.99 for l in log[-cfg["early_stop"]:]): break
-        x, y = sample(n, SA, SB, cfg["cond"], cfg["bs"], g, lin)
+        x, y = sample(n, SA, SB, pre["cond"] if step < pre["steps"] else cfg["cond"], cfg["bs"], g, lin)
         loss = torch.nn.functional.softplus(-y * m(x)).mean() if cfg.get("loss", "logistic") == "logistic" \
             else torch.clamp(1 - y * m(x), min=0).mean()
         opt.zero_grad(); loss.backward(); opt.step()
-    return {"cfg": cfg, "log": log, "secs": time.time() - t0}
+    return {"cfg": cfg, "log": log, "gdiag": gdlog, "norms": norms, "secs": time.time() - t0}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--cfg", required=True); ap.add_argument("--out", required=True)

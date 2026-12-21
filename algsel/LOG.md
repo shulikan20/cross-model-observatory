@@ -157,3 +157,26 @@
   - **Revised hypothesis H4′ (registered as new, not a rewrite of H4).** The cue's partial representation in shared hidden units supplies a y-correlated gating signal. That signal adds a lower-order gradient component on the parity bits whose strength grows with how far the cue has been learned. Predicted consequences:
     - the parity's gradient signal at fixed parameters should rise with cue strength (measurable by gradient decomposition);
     - facilitation should grow with α at small α. Consistent so far: towerZ R −0.58 at α 0.03, −1.17 at α 0.1.
+
+## 2026-12-21: P4 switch dose-response (EXPLORATORY; `runs/P4_output.txt`)
+- Design: pretrain on the cue alone (B) for k steps, then switch to mixed or to A (the cue no longer predicts y). Width 128, α 0.1, initialisations 3200–3209.
+- **MLP, median steps to learn the parity after the switch:**
+
+  | post-switch data | k=0 | k=250 | k=500 | k=1000 | k=2000 |
+  |---|---|---|---|---|---|
+  | A (cue invalid) | 2,275 | 2,050 | 1,700 | 875 | 725 |
+  | mixed | 1,325 | 1,150 | 950 | 825 | 1,650 |
+
+  - Under mixed, k=2000 is slower than k=1000: explaining-away appears once the cue is fully learned (residual 0.165).
+- **Two-tower, A after pretraining:** no change (2,800 → 2,600).
+- **Result (exploratory):** cue pretraining speeds up later parity learning about 3×, dose-dependently, *even when the cue is invalid while the parity is learned*. This holds only with shared units.
+  - H4′ (a y-correlated gating signal during parity learning) is therefore **not necessary** to explain the facilitation.
+  - The facilitation is a lasting change left in the shared network by having learned the cue.
+- The gradient-ratio diagnostic (gS/gN on the parity-bit columns, 65,536 samples) stayed about 1 everywhere. It was too insensitive to show the early parity signal, so it is dropped as a measure. Diagnosis: insufficient measurement sensitivity.
+- **Smoke test (1 initialisation):**
+  - pretraining grows ‖a‖ (output weights) from 0.59 to 5.6;
+  - resetting the output layer after pretraining abolishes the speed-up (3,350 steps vs 700);
+  - random-label pretraining: no speed-up (2,300);
+  - output scaled ×4 at initialisation, no pretraining: 950 steps.
+- **New hypothesis H5 (scale mechanism):** the cue facilitates the parity because learning it inflates the output weights of the shared hidden units. That raises the effective learning rate of their input weights (gradient on W1 ∝ a). This is the "unbalanced initialisation speeds feature learning" mechanism (Kunin et al. 2024, arXiv 2406.06158), triggered here by an earlier-learned strategy.
+- Next: P5 (20 initialisations × 2 widths) on the user's Mac.
