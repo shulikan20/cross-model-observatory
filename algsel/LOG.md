@@ -32,3 +32,10 @@
 
 ## 2026-12-21: E1 pre-registered
 - `docs/04_protocol_E1.md`, `analysis/e1_analysis.py`, `configs/E1_*.json` committed before any E1 run.
+
+## 2026-12-21: E1 running; code extended mid-run (no effect on E1)
+- While E1_main was running, `src/parity_race.py` gained:
+  - the linear-cue strategy for E2 (`sample_lin`, active only when `cfg["lin"]` is set);
+  - logging of the residual factor c = E[σ(−y·f)] on each probe.
+- E1_main workers were forked from the pre-change module. E1_control will start with the new code.
+- **Check:** a P1 configuration rerun with the new code reproduces the stored trajectory exactly (31/31 evaluations identical). E1 results are unaffected.

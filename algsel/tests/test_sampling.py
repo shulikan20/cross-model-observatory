@@ -32,3 +32,14 @@ def test_streams_synchronised_across_conditions():
     xa, _ = sample(n, SA, SB, "A", 1000, gen(4)); xm, _ = sample(n, SA, SB, "mixed", 1000, gen(4))
     other = [i for i in range(n) if i not in SA + SB]
     assert torch.equal(xa[:, other], xm[:, other])
+
+def test_linear_cue_conditions():
+    lin = dict(d=10, alpha=1.0)
+    u = torch.randn(10, generator=torch.Generator().manual_seed(777)); u = u / u.norm()
+    for cond, rel in (("mixed", 1), ("conflict", -1)):
+        x, y = sample(n, SA, SB, cond, 4000, gen(5), lin)
+        assert torch.all(torch.sign(x[:, n:] @ u) == rel * x[:, SA].prod(1)) and torch.all(y == x[:, SA].prod(1))
+    x, y = sample(n, SA, SB, "A", 100000, gen(6), lin)
+    assert abs((torch.sign(x[:, n:] @ u) * y).mean()) < 0.02
+    x, y = sample(n, SA, SB, "mixed", 100000, gen(6), lin)
+    for i in range(n): assert abs((x[:, i] * y).mean()) < 0.02   # no single-bit leak

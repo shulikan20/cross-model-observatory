@@ -8,7 +8,27 @@ conflict preference prefA = fraction following par(S_A) when par(S_A) != par(S_B
 """
 import argparse, json, time, numpy as np, torch, torch.nn as nn
 
-def sample(n, SA, SB, cond, bs, g):
+def sample(n, SA, SB, cond, bs, g, lin=None):
+    if lin is not None: return sample_lin(n, SA, cond, bs, g, **lin)
+    return sample_par(n, SA, SB, cond, bs, g)
+
+def sample_lin(n, SA, cond, bs, g, d=10, alpha=1.0, useed=777):
+    """Strategy A = parity of S_A bits (abrupt); strategy B = sign(u.z) on a Gaussian block z (gradual).
+    Input = [bits (n), alpha * z (d)]. Mixed/conflict: reflect z through the hyperplane u.z=0 where needed."""
+    x = torch.randint(0, 2, (bs, n), generator=g).float() * 2 - 1
+    z = torch.randn(bs, d, generator=g)
+    u = torch.randn(d, generator=torch.Generator().manual_seed(useed)); u = u / u.norm()
+    pa = x[:, SA].prod(1); pb = torch.sign(z @ u)
+    if cond in ("mixed", "conflict"):
+        bad = (pa != pb) if cond == "mixed" else (pa == pb)
+        z[bad] = z[bad] - 2 * (z[bad] @ u)[:, None] * u[None]
+        pb = torch.sign(z @ u); y = pa
+    elif cond == "A": y = pa
+    elif cond == "B": y = pb
+    else: raise ValueError(cond)
+    return torch.cat([x, alpha * z], 1), y
+
+def sample_par(n, SA, SB, cond, bs, g):
     """All conditions consume the generator identically, so that runs with the same
     data_seed see the same base bits (only the S_A / S_B bits touched below differ)."""
     x = torch.randint(0, 2, (bs, n), generator=g).float() * 2 - 1
@@ -50,11 +70,12 @@ def run(cfg):
     torch.set_num_threads(1)
     n, SA, SB = cfg["n"], cfg["SA"], cfg["SB"]
     torch.manual_seed(cfg["init_seed"])
-    m = TwoTower(n, cfg["width"]) if cfg.get("arch") == "twotower" else MLP(n, cfg["width"], cfg.get("depth", 1))
+    lin = cfg.get("lin"); nin = n + (lin["d"] if lin else 0)
+    m = TwoTower(nin, cfg["width"]) if cfg.get("arch") == "twotower" else MLP(nin, cfg["width"], cfg.get("depth", 1))
     opt = torch.optim.SGD(m.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0), weight_decay=cfg.get("wd", 0.0))
     g = torch.Generator().manual_seed(cfg["data_seed"])
     gp = torch.Generator().manual_seed(12345)
-    probes = {k: sample(n, SA, SB, k, 2000, gp) for k in ["A", "B", "conflict", "mixed"]}
+    probes = {k: sample(n, SA, SB, k, 2000, gp, lin) for k in ["A", "B", "conflict", "mixed"]}
     log = []; t0 = time.time()
     for step in range(cfg["steps"] + 1):
         if step % cfg["eval_every"] == 0:
@@ -64,6 +85,7 @@ def run(cfg):
                     p = torch.sign(m(xp))
 
                     r[{"A":"accA","B":"accB","conflict":"prefA","mixed":"accM"}[k]] = (p == yp).float().mean().item()
+                    r["c" + k[0].upper()] = torch.sigmoid(-yp * m(xp)).mean().item()
                 with torch.no_grad():
                     yp, fp = probes["conflict"][1], m(probes["conflict"][0])
                     r["mA"] = (fp * yp).mean().item()        # mean signed margin toward A on conflict inputs
@@ -72,7 +94,7 @@ def run(cfg):
                 last = log[-1]
                 if last["accM"] > 0.99 and len(log) > cfg["early_stop"]:
                     if all(l["accM"] > 0.99 for l in log[-cfg["early_stop"]:]): break
-        x, y = sample(n, SA, SB, cfg["cond"], cfg["bs"], g)
+        x, y = sample(n, SA, SB, cfg["cond"], cfg["bs"], g, lin)
         loss = torch.nn.functional.softplus(-y * m(x)).mean() if cfg.get("loss", "logistic") == "logistic" \
             else torch.clamp(1 - y * m(x), min=0).mean()
         opt.zero_grad(); loss.backward(); opt.step()
