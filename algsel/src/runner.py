@@ -21,9 +21,11 @@ if __name__ == "__main__":
     meta["pip_freeze"] = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout.splitlines()
     json.dump(meta, open(d + "/meta.json", "w"), indent=1)
     jobs = []
-    for vals in itertools.product(*axes.values()):
-        cfg = dict(base); cfg.update(dict(zip(axes.keys(), vals)))
-        jobs.append((cfg, f"{d}/raw/{key(cfg)}.json"))
+    for sub in G.get("grid", [{}]):   # optional union of sub-grids, each crossed with the common axes
+        ax = dict(sub); ax.update(axes)
+        for vals in itertools.product(*ax.values()):
+            cfg = dict(base); cfg.update(dict(zip(ax.keys(), vals)))
+            jobs.append((cfg, f"{d}/raw/{key(cfg)}.json"))
     t0 = time.time()
     with Pool(a.procs) as p:
         for i, _ in enumerate(p.imap_unordered(job, jobs)):

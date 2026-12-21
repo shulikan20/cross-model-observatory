@@ -71,3 +71,29 @@
 - **Decision (D-006).** Do not reinterpret E1. Register E1b on fresh initialisations with:
   - interpolated crossing times (removing grid ties);
   - a pre-specified difference-in-differences criterion that calibrates the predictor-vs-ceiling gap against the positive control.
+
+## 2026-12-21: P2 pilot, parity (abrupt) vs linear cue (gradual) (EXPLORATORY)
+- Config `configs/P2_lin_calibration.json`; output `runs/P2_clock.txt` (`analysis/clock.py`).
+  - Width 128, initialisations 200–205.
+  - Amplitude α ∈ {0.03, 0.1, 0.3}.
+  - MLP (shared units) vs two-tower (tower 1 sees the 30 bits, tower 2 sees z; outputs add).
+- **Measures:**
+  - observed T_P^mix: parity probe with z zeroed (accA0 ≥ 0.9) in the mixed run;
+  - clock prediction: first t with ∫ 2·c_L(s) ds ≥ T_P^iso, where c_L comes from the isolated linear-cue run.
+- **Observation (two-tower: interaction only through the error).** The clock tracks the observed parity transition. Pairs (observed / clock):
+
+  | α | observed / clock |
+  |---|---|
+  | 0.03 | 5150/5750, 10800/11950, 2450/2450, 2400/2500, 4250/4750, 2700/2850 |
+  | 0.1 | 17500/15750, 11900/15600, 19400/19800; three runs never transition, and the clock also predicts ∞ |
+  | 0.3 | never, and the clock agrees |
+
+  - The clock overestimates by about 0–10%.
+  - The explained-away clock, a first-principles prediction from isolated runs only, works where its assumptions hold.
+- **Observation (MLP: shared hidden units).** The clock fails grossly, in the direction of facilitation.
+  - **α = 0.1:** the cue is learned first (T_L^iso ≈ 1,500), yet the parity transition comes *earlier* than in isolation (about 1,250–1,550 vs T_P^iso 1,750–3,150). The clock predicted 3,000–12,000. The parity is then adopted (prefA ≈ 0.9).
+  - **α = 0.3:** the cue is learned by step 350, and the residual is tiny. The parity is still learned at about its isolated time (2,050–3,850), where the clock predicts never. Final conflict preference is about 0.2, so both pathways are present and the cue dominates conflicts. This looks like coexistence, not winner-take-all.
+  - **α = 0.03:** the parity is learned slightly faster than in isolation (median observed/iso about 0.85).
+- **Hypothesis (new, H4: shared-unit staircase).** Once hidden units carry the cue (which equals y on mixed data), the gradient on the bit weights picks up terms where y·x_i = product of the other two bits (degree 2). The effective search degree for the parity drops from 3 to 2, as in the merged-staircase property (Abbe et al. 2022/2023). This requires shared units, so it predicts no facilitation in the two-tower, which matches the pilot.
+  - **Testable consequence:** in mixed MLP runs, T_P should approach the isolated learning time of a 2-sparse parity.
+- **Decision (D-007).** Pre-register E2 as a confirmatory test of H1-e vs H2-fac, with the two-tower as the clock's positive control. Run the H4 mechanism tests afterwards as investigative work.

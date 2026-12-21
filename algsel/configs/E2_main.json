@@ -1,0 +1,6 @@
+{"name": "E2_main", "purpose": "CONFIRMATORY E2 (docs/04c_protocol_E2.md)",
+ "base": {"n": 30, "SA": [0,1,2], "SB": [15,16,17], "lr": 0.1, "bs": 32, "steps": 20000, "eval_every": 50, "split": 30},
+ "grid": [
+   {"arch": ["mlp"], "width": [128, 512], "lin": [{"d": 10, "alpha": 0.1}, {"d": 10, "alpha": 0.3}]},
+   {"arch": ["twotower"], "width": [128], "lin": [{"d": 10, "alpha": 0.03}, {"d": 10, "alpha": 0.1}]}],
+ "axes": {"cond": ["A", "B", "mixed"], "init_seed": [3000,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3013,3014,3015,3016,3017,3018,3019], "data_seed": [0]}}
