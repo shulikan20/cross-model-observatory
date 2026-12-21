@@ -1,0 +1,118 @@
+{
+ "name": "P3_mechanism",
+ "purpose": "INVESTIGATIVE (H4 shared-unit staircase). (a) towerZ: two-tower where the parity tower also sees z (tower 2 sees z). H4 predicts facilitation returns (parity faster than clock); pure-separation predicts clock holds. (b) reference: isolated 2-sparse parity (SA=[0,1]) and 3-sparse parity at same width in MLP, to compare with mixed T_P. Inits 3100-3109 (not used elsewhere).",
+ "base": {
+  "n": 30,
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "lr": 0.1,
+  "bs": 32,
+  "steps": 20000,
+  "eval_every": 50,
+  "split": 30
+ },
+ "grid": [
+  {
+   "arch": [
+    "twotower"
+   ],
+   "t1_all": [
+    true
+   ],
+   "width": [
+    128
+   ],
+   "SA": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "lin": [
+    {
+     "d": 10,
+     "alpha": 0.03
+    },
+    {
+     "d": 10,
+     "alpha": 0.1
+    }
+   ],
+   "cond": [
+    "A",
+    "B",
+    "mixed"
+   ]
+  },
+  {
+   "arch": [
+    "mlp"
+   ],
+   "width": [
+    128
+   ],
+   "SA": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "lin": [
+    {
+     "d": 10,
+     "alpha": 0.1
+    }
+   ],
+   "cond": [
+    "A",
+    "B",
+    "mixed"
+   ]
+  },
+  {
+   "arch": [
+    "mlp"
+   ],
+   "width": [
+    128
+   ],
+   "SA": [
+    [
+     0,
+     1
+    ]
+   ],
+   "lin": [
+    {
+     "d": 10,
+     "alpha": 0.1
+    }
+   ],
+   "cond": [
+    "A"
+   ]
+  }
+ ],
+ "axes": {
+  "init_seed": [
+   3100,
+   3101,
+   3102,
+   3103,
+   3104,
+   3105,
+   3106,
+   3107,
+   3108,
+   3109
+  ],
+  "data_seed": [
+   0
+  ]
+ }
+}

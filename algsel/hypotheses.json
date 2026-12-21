@@ -10,7 +10,7 @@
    "E3"
   ],
   "kill": "see docs/03 section 8",
-  "status": "alive",
+  "status": "supported for abrupt-abrupt pairs (E1b); under test for abrupt-gradual (E2)",
   "history": [
    [
     "2026-12-21",
@@ -19,6 +19,10 @@
    [
     "2026-12-21",
     "E1: pre-registered control failed narrowly (measurement artefact diagnosed post hoc); MLP criteria all passed but not counted; E1b registered"
+   ],
+   [
+    "2026-12-21",
+    "E1b (fresh inits, pre-registered DiD): supported, 3/3 widths"
    ]
   ]
  },
@@ -64,11 +68,33 @@
   "tests": [
    "E1"
   ],
-  "status": "proposed",
+  "status": "rejected for abrupt-abrupt (E1,E1b: paired >> base and shuffled)",
   "history": [
    [
     "2026-12-21",
     "proposed"
+   ],
+   [
+    "2026-12-21",
+    "rejected by E1b"
+   ]
+  ]
+ },
+ {
+  "id": "H4",
+  "statement": "Shared-unit staircase: when a fast cue is carried by the same hidden units that must learn the parity, it lowers the parity's effective degree and accelerates it (facilitation), violating the explained-away clock; absent when the parity units do not see the cue.",
+  "mode": "investigative",
+  "registered": "2026-12-21",
+  "tests": [
+   "E2 (indirect)",
+   "P3 towerZ",
+   "P3 degree reference"
+  ],
+  "status": "proposed (from P2 pilot)",
+  "history": [
+   [
+    "2026-12-21",
+    "proposed after P2"
    ]
   ]
  }

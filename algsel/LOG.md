@@ -97,3 +97,19 @@
 - **Hypothesis (new, H4: shared-unit staircase).** Once hidden units carry the cue (which equals y on mixed data), the gradient on the bit weights picks up terms where y·x_i = product of the other two bits (degree 2). The effective search degree for the parity drops from 3 to 2, as in the merged-staircase property (Abbe et al. 2022/2023). This requires shared units, so it predicts no facilitation in the two-tower, which matches the pilot.
   - **Testable consequence:** in mixed MLP runs, T_P should approach the isolated learning time of a 2-sparse parity.
 - **Decision (D-007).** Pre-register E2 as a confirmatory test of H1-e vs H2-fac, with the two-tower as the clock's positive control. Run the H4 mechanism tests afterwards as investigative work.
+
+## 2026-12-21: E1b result (CONFIRMATORY, pre-registered, run once)
+- Output: `runs/E1b_analysis_output.txt`, `runs/E1b_results.json`. Fresh initialisations 2000–2039.
+- **Pre-registered verdict: H1 supported for two abrupt strategies.**
+  - Positive control valid: paired 0.905, ceiling 0.897, paired − base +0.22 [0.08, 0.37], log-ratio −0.011 [−0.022, −0.004].
+  - H1-a′ passed at 3/3 widths and H1-b was within ±0.15 at 3/3 widths.
+
+  | width | paired | ceiling | DiD | median log(T_mix / min T_iso) | coexistence |
+  |---|---|---|---|---|---|
+  | 32 | 0.81 | 0.75 | +0.06 [−0.07, 0.19] | −0.02 | 1.7% |
+  | 128 | 0.80 | 0.76 | +0.03 [−0.07, 0.12] | −0.01 | 2.5% |
+  | 512 | 0.83 | 0.71 | +0.11 [−0.03, 0.24] | −0.01 | 1.7% |
+
+- **Status:** this is confirmed on held-out initialisations, *not* independently replicated. The E1b criterion was designed after seeing E1.
+- **Observation.** The shuffled-pairing control is higher in E1b than in E1 (0.58 / 0.42 / 0.51). At width 32 it is close to the base rate (0.56). The comparison paired > shuffled held at every width in both experiments.
+- **Scope.** This supports the race law only for two strategies of the *same kind* (two 3-parities). E2 tests different kinds.

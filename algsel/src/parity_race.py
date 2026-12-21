@@ -53,10 +53,10 @@ class TwoTower(nn.Module):
     """Positive control: tower 1 sees only the first half of the bits, tower 2 only the second
     half; outputs add. With S_A in the first half and S_B in the second, the two strategies can
     interact only through the shared error, so H1 holds by construction."""
-    def __init__(s, n, w, split=None):
-        super().__init__(); s.h = n // 2 if split is None else split
-        s.a = MLP(s.h, w // 2); s.b = MLP(n - s.h, w // 2)
-    def forward(s, x): return s.a(x[:, :s.h]) + s.b(x[:, s.h:])
+    def __init__(s, n, w, split=None, t1_all=False):
+        super().__init__(); s.h = n // 2 if split is None else split; s.t1_all = t1_all
+        s.a = MLP(n if t1_all else s.h, w // 2); s.b = MLP(n - s.h, w // 2)
+    def forward(s, x): return s.a(x if s.t1_all else x[:, :s.h]) + s.b(x[:, s.h:])
 
 class MLP(nn.Module):
     def __init__(s, n, w, depth=1):
@@ -71,7 +71,7 @@ def run(cfg):
     n, SA, SB = cfg["n"], cfg["SA"], cfg["SB"]
     torch.manual_seed(cfg["init_seed"])
     lin = cfg.get("lin"); nin = n + (lin["d"] if lin else 0)
-    m = TwoTower(nin, cfg["width"], cfg.get("split")) if cfg.get("arch") == "twotower" else MLP(nin, cfg["width"], cfg.get("depth", 1))
+    m = TwoTower(nin, cfg["width"], cfg.get("split"), cfg.get("t1_all", False)) if cfg.get("arch") == "twotower" else MLP(nin, cfg["width"], cfg.get("depth", 1))
     opt = torch.optim.SGD(m.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0), weight_decay=cfg.get("wd", 0.0))
     g = torch.Generator().manual_seed(cfg["data_seed"])
     gp = torch.Generator().manual_seed(12345)
