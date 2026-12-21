@@ -1,0 +1,279 @@
+{
+ "name": "P6_generality",
+ "purpose": "EXPLORATORY generality of (i) facilitation vs plain clock and (ii) the output-scale speed-up across optimiser, lr, depth, activation. MLP width 128, alpha 0.1. Prediction written before running (LOG): under Adam, out_scale effect small AND facilitation weaker if facilitation is scale-mediated.",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "lr": 0.1,
+  "bs": 32,
+  "steps": 20000,
+  "eval_every": 50,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "arch": "mlp",
+  "width": 128,
+  "stop_A0": 10
+ },
+ "grid": [
+  {
+   "variant": [
+    "ref"
+   ],
+   "cond": [
+    "A",
+    "B",
+    "mixed"
+   ]
+  },
+  {
+   "variant": [
+    "ref"
+   ],
+   "cond": [
+    "A"
+   ],
+   "out_scale": [
+    8
+   ]
+  },
+  {
+   "lr": [
+    0.03
+   ],
+   "variant": [
+    "lr0.03"
+   ],
+   "cond": [
+    "A",
+    "B",
+    "mixed"
+   ]
+  },
+  {
+   "lr": [
+    0.03
+   ],
+   "variant": [
+    "lr0.03"
+   ],
+   "cond": [
+    "A"
+   ],
+   "out_scale": [
+    8
+   ]
+  },
+  {
+   "lr": [
+    0.3
+   ],
+   "variant": [
+    "lr0.3"
+   ],
+   "cond": [
+    "A",
+    "B",
+    "mixed"
+   ]
+  },
+  {
+   "lr": [
+    0.3
+   ],
+   "variant": [
+    "lr0.3"
+   ],
+   "cond": [
+    "A"
+   ],
+   "out_scale": [
+    8
+   ]
+  },
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ],
+   "variant": [
+    "adam1e-3"
+   ],
+   "cond": [
+    "A",
+    "B",
+    "mixed"
+   ]
+  },
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ],
+   "variant": [
+    "adam1e-3"
+   ],
+   "cond": [
+    "A"
+   ],
+   "out_scale": [
+    8
+   ]
+  },
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.003
+   ],
+   "variant": [
+    "adam3e-3"
+   ],
+   "cond": [
+    "A",
+    "B",
+    "mixed"
+   ]
+  },
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.003
+   ],
+   "variant": [
+    "adam3e-3"
+   ],
+   "cond": [
+    "A"
+   ],
+   "out_scale": [
+    8
+   ]
+  },
+  {
+   "depth": [
+    2
+   ],
+   "variant": [
+    "depth2"
+   ],
+   "cond": [
+    "A",
+    "B",
+    "mixed"
+   ]
+  },
+  {
+   "depth": [
+    2
+   ],
+   "variant": [
+    "depth2"
+   ],
+   "cond": [
+    "A"
+   ],
+   "out_scale": [
+    8
+   ]
+  },
+  {
+   "act": [
+    "tanh"
+   ],
+   "variant": [
+    "tanh"
+   ],
+   "cond": [
+    "A",
+    "B",
+    "mixed"
+   ]
+  },
+  {
+   "act": [
+    "tanh"
+   ],
+   "variant": [
+    "tanh"
+   ],
+   "cond": [
+    "A"
+   ],
+   "out_scale": [
+    8
+   ]
+  },
+  {
+   "act": [
+    "gelu"
+   ],
+   "variant": [
+    "gelu"
+   ],
+   "cond": [
+    "A",
+    "B",
+    "mixed"
+   ]
+  },
+  {
+   "act": [
+    "gelu"
+   ],
+   "variant": [
+    "gelu"
+   ],
+   "cond": [
+    "A"
+   ],
+   "out_scale": [
+    8
+   ]
+  }
+ ],
+ "axes": {
+  "init_seed": [
+   5000,
+   5001,
+   5002,
+   5003,
+   5004,
+   5005,
+   5006,
+   5007,
+   5008,
+   5009,
+   5010,
+   5011,
+   5012,
+   5013,
+   5014,
+   5015,
+   5016,
+   5017,
+   5018,
+   5019
+  ],
+  "data_seed": [
+   0
+  ]
+ }
+}

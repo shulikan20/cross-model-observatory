@@ -1,0 +1,9 @@
+calibration width 512: s=1: g=1.00, s=2: g=1.14, s=4: g=1.61, s=8: g=2.47, s=16: g=4.11
+calibration width 128: s=1: g=1.00, s=2: g=1.31, s=4: g=2.09, s=8: g=4.00, s=16: g=7.08
+('mlp', 128, 0.1): n=40 undef=0 | R_scale -0.154 [-0.271,-0.125] -> straddles | R_plain -1.639 [-1.760,-1.452]
+('mlp', 128, 0.3): n=40 undef=0 | R_scale -0.345 [-0.478,-0.250] -> straddles | R_plain -2.021 [-2.131,-1.948]
+('mlp', 512, 0.1): n=40 undef=0 | R_scale -0.189 [-0.251,-0.152] -> straddles | R_plain -1.309 [-1.400,-1.239]
+('mlp', 512, 0.3): n=40 undef=0 | R_scale -0.693 [-0.785,-0.594] -> outside | R_plain -2.163 [-2.212,-2.131]
+('twotower', 128, 0.03): n=40 undef=0 | R_scale -0.025 [-0.058,+0.000] -> inside | R_plain -0.025 [-0.058,+0.000]
+OVERALL: partial (MLP verdicts ['straddles', 'straddles', 'straddles', 'outside'], control ['inside'])
+(run on user's Mac, 600 runs in 473 s)

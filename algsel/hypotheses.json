@@ -139,11 +139,19 @@
   "tests": [
    "P5 reset-out / reset-hidden / random-label sham / out_scale"
   ],
-  "status": "proposed",
+  "status": "supported qualitatively (P5); quantitative scale-aware clock partial (E3: explains ~70-90% of log deviation, residual facilitation x1.2-2)",
   "history": [
    [
     "2026-12-21",
     "proposed after P4 + smoke test"
+   ],
+   [
+    "2026-12-21",
+    "P5 causal decomposition supports"
+   ],
+   [
+    "2026-12-21",
+    "E3 confirmatory: partial"
    ]
   ]
  }

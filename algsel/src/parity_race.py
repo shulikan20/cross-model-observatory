@@ -59,17 +59,21 @@ class TwoTower(nn.Module):
         s.a = MLP(n if t1_all else s.h, w // 2); s.b = MLP(n - s.h, w // 2)
     def forward(s, x): return s.a(x if s.t1_all else x[:, :s.h]) + s.b(x[:, s.h:])
 
+ACT = {"relu": nn.ReLU, "tanh": nn.Tanh, "gelu": nn.GELU}
+s_act = ["relu"]   # module-level activation switch, set per run in run()
+
 class MLP(nn.Module):
     def __init__(s, n, w, depth=1):
         super().__init__()
         L = []; d = n
-        for _ in range(depth): L += [nn.Linear(d, w), nn.ReLU()]; d = w
+        for _ in range(depth): L += [nn.Linear(d, w), ACT[s_act[0]]()]; d = w
         s.f = nn.Sequential(*L); s.out = nn.Linear(d, 1)
     def forward(s, x): return s.out(s.f(x)).squeeze(-1)
 
 def run(cfg):
     torch.set_num_threads(1)
     n, SA, SB = cfg["n"], cfg["SA"], cfg["SB"]
+    s_act[0] = cfg.get("act", "relu")
     torch.manual_seed(cfg["init_seed"])
     lin = cfg.get("lin"); nin = n + (lin["d"] if lin else 0)
     m = TwoTower(nin, cfg["width"], cfg.get("split"), cfg.get("t1_all", False)) if cfg.get("arch") == "twotower" else MLP(nin, cfg["width"], cfg.get("depth", 1))
@@ -77,7 +81,8 @@ def run(cfg):
         with torch.no_grad():
             for mod in ([m.a.out, m.b.out] if isinstance(m, TwoTower) else [m.out]): mod.weight.mul_(cfg["out_scale"])
     init_state = {k: v.clone() for k, v in m.state_dict().items()}
-    opt = torch.optim.SGD(m.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0), weight_decay=cfg.get("wd", 0.0))
+    opt = torch.optim.Adam(m.parameters(), lr=cfg["lr"]) if cfg.get("opt") == "adam" else \
+        torch.optim.SGD(m.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0), weight_decay=cfg.get("wd", 0.0))
     g = torch.Generator().manual_seed(cfg["data_seed"])
     gp = torch.Generator().manual_seed(12345)
     probes = {k: sample(n, SA, SB, k, 2000, gp, lin) for k in ["A", "B", "conflict", "mixed"]}

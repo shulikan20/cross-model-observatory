@@ -180,3 +180,47 @@
   - output scaled ×4 at initialisation, no pretraining: 950 steps.
 - **New hypothesis H5 (scale mechanism):** the cue facilitates the parity because learning it inflates the output weights of the shared hidden units. That raises the effective learning rate of their input weights (gradient on W1 ∝ a). This is the "unbalanced initialisation speeds feature learning" mechanism (Kunin et al. 2024, arXiv 2406.06158), triggered here by an earlier-learned strategy.
 - Next: P5 (20 initialisations × 2 widths) on the user's Mac.
+
+## 2026-12-21: P5 scale mechanism (INVESTIGATIVE; Mac; initialisations 3300–3319, widths 128 and 512)
+- Design: post = A (the cue is uninformative while the parity is learned).
+- **Pretrain on the cue alone for k steps (speed-up of parity learning vs no pretraining):**
+
+  | k | width 128 | width 512 |
+  |---|---|---|
+  | 500 | ×1.39 | ×1.23 |
+  | 1000 | ×2.71 | ×1.85 |
+  | 2000 | ×3.41 | ×2.55 |
+
+- **Reset the output layer after k = 2000:** ×1.35 / ×1.12, so about 85–90% of the log speed-up is removed.
+- **Reset the hidden layer after k = 2000:** ×5.75 / ×2.96. The speed-up is kept, and enlarged at width 128.
+- **Random-label pretraining, 2,000 steps:** ×0.96 / ×0.97, no effect.
+- **Output scaling at initialisation, no pretraining:**
+
+  | s | width 128 | width 512 |
+  |---|---|---|
+  | 2 | ×1.31 | ×1.14 |
+  | 4 | ×2.09 | ×1.61 |
+  | 8 | ×4.00 | ×2.47 |
+  | 16 | ×7.08 | ×4.11 |
+
+- **Result (investigative):** H5 is supported. The facilitation from a previously learned cue is carried mainly by the grown output weights.
+- **Observation:** with the hidden layer reset at width 128, the grown a gives *more* speed-up than norm-matched random scaling (×5.75 at ρ ≈ 10 vs ×4.0–7.1 for s = 8–16). So the distribution of a across units may matter beyond its norm.
+
+## 2026-12-21: E3 scale-aware clock (CONFIRMATORY, pre-registered, run once on the Mac; `runs/E3_analysis_output.txt`)
+- Fresh initialisations 4000–4039.
+
+  | cell | R_scale (median [CI]) | verdict | plain clock R |
+  |---|---|---|---|
+  | MLP 128, α 0.1 | −0.15 [−0.27, −0.13] | straddles | −1.64 |
+  | MLP 128, α 0.3 | −0.35 [−0.48, −0.25] | straddles | −2.02 |
+  | MLP 512, α 0.1 | −0.19 [−0.25, −0.15] | straddles | −1.31 |
+  | MLP 512, α 0.3 | −0.69 [−0.79, −0.59] | outside | −2.16 |
+  | two-tower control 128, α 0.03 | −0.03 [−0.06, 0.00] | inside | — |
+
+- **Pre-registered verdict: partial.** Neither the support nor the falsification criterion is met.
+- **Interpretation:** the scale term removes about 90% (α 0.1) and 68–83% (α 0.3) of the plain clock's log deviation, with no fitted parameters on the test set. A consistent residual facilitation of ×1.2–2.0 remains, and it grows with cue strength.
+- **Post-hoc check (exploratory):** the output-scale ratio ρ during cue learning stays at ≤ 13, inside the calibrated range (1–16). The miss is not extrapolation.
+- **Diagnosis candidates for the residual, each a new hypothesis:**
+  - (i) the distribution of a over units matters beyond the norm (P5 hidden-reset observation);
+  - (ii) a small extra contribution from the valid cue during mixed training (H4′-type gating). It is not necessary (P4) but could add;
+  - (iii) growth of W1_z and bias changes unit activation statistics.
