@@ -1,0 +1,7 @@
+('mlp', 128, 0.1): n=20 undefined=0 median R -1.715 [-1.917, -1.591] -> H2-fac | mean prefA 0.91 coexist 0.00
+('mlp', 128, 0.3): n=20 undefined=0 median R -2.070 [-2.141, -1.890] -> H2-fac | mean prefA 0.21 coexist 0.10
+('mlp', 512, 0.1): n=20 undefined=0 median R -1.449 [-1.623, -1.119] -> H2-fac | mean prefA 0.89 coexist 0.00
+('mlp', 512, 0.3): n=20 undefined=0 median R -2.163 [-2.225, -2.131] -> H2-fac | mean prefA 0.25 coexist 0.60
+('twotower', 128, 0.03): n=20 undefined=0 median R -0.049 [-0.095, -0.020] -> H1-e | mean prefA 0.85 coexist 0.15
+('twotower', 128, 0.1): n=20 undefined=13 median R -0.086 [-0.206, -0.052] -> H1-e | mean prefA 0.05 coexist 0.00  (UNINTERPRETABLE: >30% undefined)
+OVERALL: H1-e falsified in shared-unit MLPs (facilitation) (control ok=True, fac 4/4, H1-e 0/4)

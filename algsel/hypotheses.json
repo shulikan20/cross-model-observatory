@@ -10,7 +10,7 @@
    "E3"
   ],
   "kill": "see docs/03 section 8",
-  "status": "supported for abrupt-abrupt pairs (E1b); under test for abrupt-gradual (E2)",
+  "status": "supported abrupt-abrupt (E1b); H1-e falsified for abrupt+gradual in shared-unit MLPs (E2), holds in two-tower",
   "history": [
    [
     "2026-12-21",
@@ -23,6 +23,10 @@
    [
     "2026-12-21",
     "E1b (fresh inits, pre-registered DiD): supported, 3/3 widths"
+   ],
+   [
+    "2026-12-21",
+    "E2: H1-e falsified (4/4 cells facilitation, R about -1.5..-2.2); clock validated in two-tower alpha 0.03"
    ]
   ]
  },
@@ -35,11 +39,15 @@
    "E1",
    "E2"
   ],
-  "status": "proposed",
+  "status": "H2-fac supported for abrupt+gradual in shared-unit MLPs (E2)",
   "history": [
    [
     "2026-12-21",
     "proposed"
+   ],
+   [
+    "2026-12-21",
+    "E2: facilitation 4/4 MLP cells"
    ]
   ]
  },

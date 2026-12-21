@@ -113,3 +113,26 @@
 - **Status:** this is confirmed on held-out initialisations, *not* independently replicated. The E1b criterion was designed after seeing E1.
 - **Observation.** The shuffled-pairing control is higher in E1b than in E1 (0.58 / 0.42 / 0.51). At width 32 it is close to the base rate (0.56). The comparison paired > shuffled held at every width in both experiments.
 - **Scope.** This supports the race law only for two strategies of the *same kind* (two 3-parities). E2 tests different kinds.
+
+## 2026-12-21: E2 result (CONFIRMATORY, pre-registered, run once)
+- Output: `runs/E2_analysis_output.txt`, `runs/E2_results.json`. Fresh initialisations 3000–3019.
+- **MLP (shared units): R = log(T_P^mix / clock prediction), median [95% CI]:**
+
+  | width | α | median R | mean prefA | coexistence |
+  |---|---|---|---|---|
+  | 128 | 0.1 | −1.72 [−1.92, −1.59] | 0.91 | 0% |
+  | 128 | 0.3 | −2.07 [−2.14, −1.89] | 0.21 | 10% |
+  | 512 | 0.1 | −1.45 [−1.62, −1.12] | 0.89 | 0% |
+  | 512 | 0.3 | −2.16 [−2.23, −2.13] | 0.25 | 60% |
+
+  All four cells are H2-fac: the parity is learned 4–9× sooner than the explained-away clock predicts. No run was undefined.
+- **Two-tower clock control:**
+  - α = 0.03: median R −0.05 [−0.10, −0.02], inside ±0.25. The clock is validated.
+  - α = 0.1: 13/20 runs undefined. In all 13, the clock predicts no transition and none occurs, which is agreement, but undefined by rule. By the pre-registered rule (more than 30% undefined) this cell is **uninterpretable**. Its 7 defined runs give R −0.09 [−0.21, −0.05].
+- **Deviation, disclosed.** The script's OVERALL line ("control ok") did not implement the "uninterpretable cell" exclusion. Read strictly by the protocol, the clock control is validated in one of its two cells and uninterpretable (not failed) in the other.
+- **Verdict.** H1-e is falsified in shared-unit MLPs, in the direction of facilitation: 4/4 cells, with effect sizes about 6–9× the margin. The clock is validated where it was interpretable.
+- **Status:** confirmed on held-out initialisations, not independently replicated.
+- **Observation.** At α = 0.3 with width 512, 60% of mixed runs end in coexistence (prefA in 0.25–0.75). The race picture's winner-take-all also fails here.
+- **Combined reading of E1b + E2 (hypothesis level).**
+  - For same-kind strategies, the race law holds even in shared-unit networks.
+  - For an abrupt strategy plus a gradual cue, shared units produce strong cooperation: the early-learned cue speeds up the later one instead of explaining it away. A mechanism candidate is H4, tested in P3.
