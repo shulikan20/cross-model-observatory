@@ -1,0 +1,3 @@
+runs/*/raw/
+__pycache__/
+*.tmp

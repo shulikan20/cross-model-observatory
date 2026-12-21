@@ -1,0 +1,4 @@
+{"name": "P1_noisefloor",
+ "purpose": "EXPLORATORY feasibility: how much of the strategy outcome is fixed by the initialisation (vs the data stream)? Gives the ceiling for any init-based predictor and the replicate noise of learning times. Not a hypothesis test.",
+ "base": {"n": 30, "SA": [0,1,2], "SB": [3,4,5], "lr": 0.1, "bs": 32, "steps": 30000, "eval_every": 50, "early_stop": 20},
+ "axes": {"width": [32, 512], "cond": ["A", "B", "mixed"], "init_seed": [100,101,102,103,104,105,106,107,108,109], "data_seed": [0,1,2,3]}}

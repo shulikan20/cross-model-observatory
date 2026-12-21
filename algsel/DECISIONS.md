@@ -1,0 +1,12 @@
+# Decision log
+
+- **D-001 (2026-12-21). Direction.** Candidate A is selected, sharpened to "race vs interaction". B is folded in as a secondary output. C is rejected (novelty, CPU feasibility). D is deferred to E5. Reasons: `docs/02_candidate_directions.md`.
+- **D-002. Readout of strategy use.** Behaviour on conflict inputs (where the strategies disagree) plus probes on single-cue data. No alignment maps or similarity metrics as the primary readout, because flexible alignment is vacuous (Sutter et al. 2025) and representations ≠ use (Lampinen et al. 2024).
+- **D-003. First testbed: two disjoint 3-sparse parities.** Reasons: known learning-time theory (Barak et al. 2022); large seed variance in learning times; loss-invisible progress (a clean case for H1); ground truth by construction. Limitation, stated up front: the two strategies are instances of one algorithm class on different inputs.
+- **D-004. Pilots P0/P1 changed the design before any confirmatory test:**
+  - mixed probe and conflict margin added;
+  - sampler synchronised across conditions;
+  - E1 demoted to a low-risk confirmation;
+  - E2 promoted to the risky test.
+  This is all logged as exploratory.
+- **D-005. Location.** The project lives in `algsel/` inside the existing repository and branch, because this session's GitHub scope is that repository. It is self-contained and shares no code with the parent project. The user will be offered a separate repository.

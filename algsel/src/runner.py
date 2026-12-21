@@ -1,0 +1,31 @@
+"""Run a grid of parity_race configs in parallel; one JSON per run under runs/<name>/raw/."""
+import argparse, json, os, itertools, subprocess, sys, time, hashlib, platform
+from multiprocessing import Pool
+sys.path.insert(0, os.path.dirname(__file__))
+from parity_race import run
+
+def key(cfg): return hashlib.md5(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
+
+def job(args):
+    cfg, out = args
+    if os.path.exists(out): return out
+    r = run(cfg); json.dump(r, open(out + ".tmp", "w")); os.replace(out + ".tmp", out); return out
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("grid"); ap.add_argument("--procs", type=int, default=4)
+    a = ap.parse_args(); G = json.load(open(a.grid))
+    name = G["name"]; base = G["base"]; axes = G["axes"]
+    d = f"runs/{name}"; os.makedirs(d + "/raw", exist_ok=True)
+    meta = {"grid": G, "git": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
+            "python": platform.python_version(), "started": time.strftime("%Y-%m-%d %H:%M:%S")}
+    meta["pip_freeze"] = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout.splitlines()
+    json.dump(meta, open(d + "/meta.json", "w"), indent=1)
+    jobs = []
+    for vals in itertools.product(*axes.values()):
+        cfg = dict(base); cfg.update(dict(zip(axes.keys(), vals)))
+        jobs.append((cfg, f"{d}/raw/{key(cfg)}.json"))
+    t0 = time.time()
+    with Pool(a.procs) as p:
+        for i, _ in enumerate(p.imap_unordered(job, jobs)):
+            if (i + 1) % 20 == 0: print(f"{i+1}/{len(jobs)} {time.time()-t0:.0f}s", flush=True)
+    print("done", len(jobs), f"{time.time()-t0:.0f}s")

@@ -1,0 +1,84 @@
+"""Two redundant sparse-parity strategies; train an MLP under three data conditions
+with identical initialisation and data-sampling seeds:
+  mixed : y = par(S_A) = par(S_B)       (both strategies valid)
+  A     : y = par(S_A), S_B bits independent of y
+  B     : y = par(S_B), S_A bits independent of y
+Probes (fresh samples, fixed seed): accA (A-only data), accB (B-only data),
+conflict preference prefA = fraction following par(S_A) when par(S_A) != par(S_B).
+"""
+import argparse, json, time, numpy as np, torch, torch.nn as nn
+
+def sample(n, SA, SB, cond, bs, g):
+    """All conditions consume the generator identically, so that runs with the same
+    data_seed see the same base bits (only the S_A / S_B bits touched below differ)."""
+    x = torch.randint(0, 2, (bs, n), generator=g).float() * 2 - 1
+    side = torch.randint(0, 2, (bs,), generator=g)            # which set to edit (0: S_A, 1: S_B)
+    ja = torch.randint(0, len(SA), (bs,), generator=g)
+    jb = torch.randint(0, len(SB), (bs,), generator=g)
+    tA, tB = torch.tensor(SA), torch.tensor(SB)
+    pa = x[:, SA].prod(1); pb = x[:, SB].prod(1)
+    if cond in ("mixed", "conflict"):
+        bad = (pa != pb) if cond == "mixed" else (pa == pb)
+        rows = torch.arange(bs)
+        ra = rows[bad & (side == 0)]; rb = rows[bad & (side == 1)]
+        x[ra, tA[ja[ra]]] *= -1; x[rb, tB[jb[rb]]] *= -1
+        pa = x[:, SA].prod(1); pb = x[:, SB].prod(1)
+        y = pa
+    elif cond == "A": y = pa
+    elif cond == "B": y = pb
+    else: raise ValueError(cond)
+    return x, y
+
+class TwoTower(nn.Module):
+    """Positive control: tower 1 sees only the first half of the bits, tower 2 only the second
+    half; outputs add. With S_A in the first half and S_B in the second, the two strategies can
+    interact only through the shared error, so H1 holds by construction."""
+    def __init__(s, n, w):
+        super().__init__(); s.h = n // 2
+        s.a = MLP(s.h, w // 2); s.b = MLP(n - s.h, w // 2)
+    def forward(s, x): return s.a(x[:, :s.h]) + s.b(x[:, s.h:])
+
+class MLP(nn.Module):
+    def __init__(s, n, w, depth=1):
+        super().__init__()
+        L = []; d = n
+        for _ in range(depth): L += [nn.Linear(d, w), nn.ReLU()]; d = w
+        s.f = nn.Sequential(*L); s.out = nn.Linear(d, 1)
+    def forward(s, x): return s.out(s.f(x)).squeeze(-1)
+
+def run(cfg):
+    torch.set_num_threads(1)
+    n, SA, SB = cfg["n"], cfg["SA"], cfg["SB"]
+    torch.manual_seed(cfg["init_seed"])
+    m = TwoTower(n, cfg["width"]) if cfg.get("arch") == "twotower" else MLP(n, cfg["width"], cfg.get("depth", 1))
+    opt = torch.optim.SGD(m.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0), weight_decay=cfg.get("wd", 0.0))
+    g = torch.Generator().manual_seed(cfg["data_seed"])
+    gp = torch.Generator().manual_seed(12345)
+    probes = {k: sample(n, SA, SB, k, 2000, gp) for k in ["A", "B", "conflict", "mixed"]}
+    log = []; t0 = time.time()
+    for step in range(cfg["steps"] + 1):
+        if step % cfg["eval_every"] == 0:
+            with torch.no_grad():
+                r = {"step": step}
+                for k, (xp, yp) in probes.items():
+                    p = torch.sign(m(xp))
+
+                    r[{"A":"accA","B":"accB","conflict":"prefA","mixed":"accM"}[k]] = (p == yp).float().mean().item()
+                with torch.no_grad():
+                    yp, fp = probes["conflict"][1], m(probes["conflict"][0])
+                    r["mA"] = (fp * yp).mean().item()        # mean signed margin toward A on conflict inputs
+                log.append(r)
+            if cfg.get("early_stop") and step > 0:
+                last = log[-1]
+                if last["accM"] > 0.99 and len(log) > cfg["early_stop"]:
+                    if all(l["accM"] > 0.99 for l in log[-cfg["early_stop"]:]): break
+        x, y = sample(n, SA, SB, cfg["cond"], cfg["bs"], g)
+        loss = torch.nn.functional.softplus(-y * m(x)).mean() if cfg.get("loss", "logistic") == "logistic" \
+            else torch.clamp(1 - y * m(x), min=0).mean()
+        opt.zero_grad(); loss.backward(); opt.step()
+    return {"cfg": cfg, "log": log, "secs": time.time() - t0}
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--cfg", required=True); ap.add_argument("--out", required=True)
+    a = ap.parse_args(); cfg = json.loads(a.cfg)
+    json.dump(run(cfg), open(a.out, "w"))
