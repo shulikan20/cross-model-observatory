@@ -39,3 +39,35 @@
   - logging of the residual factor c = E[σ(−y·f)] on each probe.
 - E1_main workers were forked from the pre-change module. E1_control will start with the new code.
 - **Check:** a P1 configuration rerun with the new code reproduces the stored trajectory exactly (31/31 evaluations identical). E1 results are unaffected.
+
+## 2026-12-21: E1 result (CONFIRMATORY, pre-registered analysis, run once)
+- Output: `runs/E1_analysis_output.txt`, `runs/E1_results.json`.
+- **Pre-registered overall verdict: "CONTROL FAILED - no MLP conclusion".**
+  - The positive control (two-tower) missed H1-a non-inferiority narrowly: paired − ceiling = −0.055, CI [−0.106, −0.013], against a margin of −0.10.
+  - By the pre-registered rule, no MLP conclusion is drawn from E1.
+- **For the record (not a conclusion), the MLP numbers** (paired race accuracy; ceiling; base; shuffled-pairing control):
+
+  | width | paired | ceiling | base | shuffled | paired − ceiling | median log(T_mix / min T_iso) | coexistence |
+  |---|---|---|---|---|---|---|---|
+  | 32 | 0.84 | 0.78 | 0.53 | 0.42 | +0.06 [−0.05, 0.17] | −0.02 | 3.3% |
+  | 128 | 0.89 | 0.83 | 0.57 | 0.42 | +0.06 [−0.05, 0.16] | −0.02 | 2.5% |
+  | 512 | 0.84 | 0.69 | 0.52 | 0.42 | +0.15 [0.04, 0.25] | −0.027 [−0.030, −0.021] | 6.7% (H1-c fails) |
+
+  - Every MLP width passed H1-a and H1-b.
+  - The shuffled-pairing control sits below the base rate at every width (0.42), so the per-network information is real.
+- **Post-hoc diagnosis of the control failure (EXPLORATORY; `analysis/e1_diagnostics.py`).** Two artefacts of the pre-registered comparison, not of the training pipeline:
+  1. **Ties.** 4.2% of two-tower isolated races were ties at the 50-step evaluation grid. Each counts 0.5, which costs the predictor about 0.02. The ceiling has no such penalty.
+  2. **Unequal noise.** An isolation-based race combines threshold-crossing noise from two separate runs. In the two-tower, isolated-race replicate agreement (iso-iso) is 0.937, mixed-mixed agreement is 0.957, and isolation→mixed agreement is 0.912 (same stream) / 0.925 (other stream). The isolation-based prediction is as consistent with mixed outcomes as isolated races are with each other. That is what a pure race with run-level noise predicts.
+- **Exploratory observation.** In MLPs, prediction from the isolated runs with the *same* data stream beats prediction from *other* streams:
+
+  | width | same stream | other stream |
+  |---|---|---|
+  | 32 | 0.84 | 0.76 |
+  | 128 | 0.89 | 0.75 |
+  | 512 | 0.86 | 0.70 |
+
+  The data stream carries outcome information beyond the initialisation, and the isolated runs reproduce it. The two-tower shows no such effect (0.91 vs 0.93), because its outcomes are almost fully fixed by the initialisation.
+- **Exploratory observation.** MLP mixed runs are about 2–3% faster than min(T_iso) (the two-tower is exactly 0). This is a small facilitation, far inside the ±0.15 margin.
+- **Decision (D-006).** Do not reinterpret E1. Register E1b on fresh initialisations with:
+  - interpolated crossing times (removing grid ties);
+  - a pre-specified difference-in-differences criterion that calibrates the predictor-vs-ceiling gap against the positive control.

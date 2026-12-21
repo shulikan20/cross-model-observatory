@@ -1,6 +1,75 @@
 [
- {"id": "H1", "statement": "Selection between sufficient strategies is a race decided by isolated learning kinetics; strategies interact only through the shared error (explained-away coupling).", "mode": "confirmatory", "registered": "2026-12-21", "tests": ["E1 (H1-a,b,c)", "E2 (H1-d,e)", "E3"], "kill": "see docs/03 section 8", "status": "proposed", "history": [["2026-12-21", "proposed; pilots P0/P1 exploratory-consistent"]]},
- {"id": "H2", "statement": "Strategies interact directly through shared parameters (facilitation or competition) beyond the error.", "mode": "confirmatory", "registered": "2026-12-21", "tests": ["E1", "E2"], "status": "proposed", "history": [["2026-12-21", "proposed"]]},
- {"id": "H3", "statement": "First strategy to reach competence is not final; long training re-selects toward lower loss+complexity.", "mode": "confirmatory", "registered": "2026-12-21", "tests": ["E2-long", "E5"], "status": "proposed", "history": [["2026-12-21", "proposed"]]},
- {"id": "H0", "statement": "Selection unrelated to isolated kinetics.", "mode": "confirmatory", "registered": "2026-12-21", "tests": ["E1"], "status": "proposed", "history": [["2026-12-21", "proposed"]]}
+ {
+  "id": "H1",
+  "statement": "Selection between sufficient strategies is a race decided by isolated learning kinetics; strategies interact only through the shared error (explained-away coupling).",
+  "mode": "confirmatory",
+  "registered": "2026-12-21",
+  "tests": [
+   "E1 (H1-a,b,c)",
+   "E2 (H1-d,e)",
+   "E3"
+  ],
+  "kill": "see docs/03 section 8",
+  "status": "alive",
+  "history": [
+   [
+    "2026-12-21",
+    "proposed; pilots P0/P1 exploratory-consistent"
+   ],
+   [
+    "2026-12-21",
+    "E1: pre-registered control failed narrowly (measurement artefact diagnosed post hoc); MLP criteria all passed but not counted; E1b registered"
+   ]
+  ]
+ },
+ {
+  "id": "H2",
+  "statement": "Strategies interact directly through shared parameters (facilitation or competition) beyond the error.",
+  "mode": "confirmatory",
+  "registered": "2026-12-21",
+  "tests": [
+   "E1",
+   "E2"
+  ],
+  "status": "proposed",
+  "history": [
+   [
+    "2026-12-21",
+    "proposed"
+   ]
+  ]
+ },
+ {
+  "id": "H3",
+  "statement": "First strategy to reach competence is not final; long training re-selects toward lower loss+complexity.",
+  "mode": "confirmatory",
+  "registered": "2026-12-21",
+  "tests": [
+   "E2-long",
+   "E5"
+  ],
+  "status": "proposed",
+  "history": [
+   [
+    "2026-12-21",
+    "proposed"
+   ]
+  ]
+ },
+ {
+  "id": "H0",
+  "statement": "Selection unrelated to isolated kinetics.",
+  "mode": "confirmatory",
+  "registered": "2026-12-21",
+  "tests": [
+   "E1"
+  ],
+  "status": "proposed",
+  "history": [
+   [
+    "2026-12-21",
+    "proposed"
+   ]
+  ]
+ }
 ]

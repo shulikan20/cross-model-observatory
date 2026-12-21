@@ -1,0 +1,40 @@
+key,authors,year,venue,link,relevance,how_read
+Nanda2023,"Nanda, Chan, Lieberum, Smith, Steinhardt",2023,ICLR,https://arxiv.org/abs/2301.05217,coexisting memorisation/algorithm; replacement over training,prior-knowledge+abstract
+Zhong2023,"Zhong, Liu, Tegmark, Andreas",2023,NeurIPS,https://arxiv.org/abs/2306.17844,hyperparameters/init select Clock vs Pizza,abstract
+Chughtai2023,"Chughtai, Chan, Nanda",2023,ICML,https://arxiv.org/abs/2302.03025,universality mixed; arbitrary choice of representations,abstract
+Ding2024,"Ding, Guo, Michaud, Liu, Tegmark",2024,preprint,https://arxiv.org/abs/2405.17420,Lotka-Volterra competition among frequencies (direct interaction),abstract
+Gatmiry2026,"Gatmiry, Henry, Su, Abbe, Bengio, Weber, Kelner, Bartlett",2026,preprint,https://arxiv.org/abs/2610.26974,init decides sorting solution; per-run prediction open,fulltext-passages
+Huang2025,"Huang, Singh, Martinelli, Rajan",2025,PMC (NeurIPS),https://pmc.ncbi.nlm.nih.gov/articles/PMC13151944/,solution degeneracy; multi-solution tasks as future work,fulltext
+McCoy2020,"McCoy, Min, Linzen",2020,BlackboxNLP,https://arxiv.org/abs/1911.02969,seed-level OOD strategy variance,abstract
+DAmour2022,D'Amour et al.,2022,JMLR,https://arxiv.org/abs/2011.03395,underspecification,abstract
+Juneja2023,"Juneja, Bansal, Cho, Sedoc, Saphra",2023,ICLR,https://arxiv.org/abs/2205.12411,basins = strategies,abstract
+Lubana2023,"Lubana, Bigelow, Dick, Krueger, Tanaka",2023,ICML,https://arxiv.org/abs/2211.08422,mechanistic mode connectivity,abstract
+Kawata2025,"Kawata, Song, Bietti, Nishikawa, Suzuki, Vaiter, Wu",2025,preprint,https://arxiv.org/abs/2512.18634,data diversity selects induction head vs positional shortcut; E3 testbed,fulltext-first9pp
+NguyenReddy2025,"Nguyen, Reddy",2025,ICLR,https://pmc.ncbi.nlm.nih.gov/articles/PMC11661294/,independence ansatz = explained-away coupling (H1 origin),fulltext-passages
+Wurgaft2025,"Wurgaft, Lubana, Park, Tanaka, Reddy, Goodman",2025,preprint,https://arxiv.org/abs/2506.17859,Bayesian loss-complexity selection (H3),abstract
+Park2025,"Park, Lubana, Pres, Tanaka",2025,ICLR,https://arxiv.org/abs/2412.01003,competition dynamics of ICL algorithms,abstract
+Singh2023,"Singh, Chan, Moskovitz, Grant, Saxe, Hill",2023,NeurIPS,https://arxiv.org/abs/2311.08360,transient ICL; first-learned not final,abstract
+Reddy2024,Reddy,2024,ICLR,https://arxiv.org/abs/2312.03002,abrupt induction-head emergence,abstract
+Raventos2023,"Raventos, Paul, Chen, Ganguli",2023,NeurIPS,https://arxiv.org/abs/2306.15063,task-diversity threshold,abstract
+Chan2024,"Chan, Chen, Gyorgy, Schuurmans",2024,preprint,https://arxiv.org/abs/2410.23042,ICL vs IWL conditions,abstract
+WangMurfet2026,"Wang, Murfet",2026,preprint,https://arxiv.org/abs/2601.13548,patterning: data steering via LLC selects algorithm,abstract
+WangT2026,Tongxi Wang,2026,preprint,https://arxiv.org/abs/2608.06766,winner reduces error driving others (explained-away),fulltext-passages
+Hwang2026,"Hwang, Park, Choi, Hwang",2026,preprint,https://arxiv.org/abs/2611.11165,race with kernel spillover; per-instance prediction,abstract
+Pezeshki2021,"Pezeshki, Kaba, Bengio, Courville, Precup, Lajoie",2021,NeurIPS,https://arxiv.org/abs/2011.09468,gradient starvation,abstract
+Shah2020,"Shah, Tamuly, Raghunathan, Jain, Netrapalli",2020,NeurIPS,https://arxiv.org/abs/2006.07710,extreme simplicity bias,abstract
+Hermann2024,"Hermann, Mobahi, Fel, Mozer",2024,ICLR,https://arxiv.org/abs/2310.16228,availability vs predictivity; redundant-cue design,abstract
+HermannLampinen2020,"Hermann, Lampinen",2020,NeurIPS,https://arxiv.org/abs/2006.12433,easier features dominate,abstract
+Lampinen2024,"Lampinen, Chan, Hermann",2024,TMLR,https://arxiv.org/abs/2405.05847,representation biased by complexity/order; decodable != used,abstract
+Qiu2024,"Qiu, Kuang, Goel",2024,preprint,https://arxiv.org/abs/2403.03375,spurious slows core; subnetworks,abstract
+Barak2022,"Barak, Edelman, Goel, Kakade, Malach, Zhang",2022,NeurIPS,https://arxiv.org/abs/2207.08799,parity learning times; hidden progress (testbed),abstract+prior-knowledge
+Edelman2023,"Edelman, Goel, Kakade, Malach, Zhang",2023,NeurIPS,https://arxiv.org/abs/2309.03800,"width as parallel search, luck",abstract
+Merrill2023,"Merrill, Tsilivis, Shukla",2023,preprint,https://arxiv.org/abs/2303.11873,sparse vs dense subnetwork competition,abstract
+Arditi2026,"Arditi, Xie, Bau, Ziyin",2026,preprint,https://arxiv.org/abs/2610.00615,SGD noise selects decompositions,abstract
+Geiger2025,Geiger et al.,2025,JMLR 26(83),https://www.jmlr.org/beta/papers/v26/23-0058.html,causal abstraction theory,page-summary+prior-knowledge
+Sutter2025,"Sutter, Minder, Hofmann, Pimentel",2025,NeurIPS,https://arxiv.org/abs/2507.08802,unrestricted alignment vacuous,fulltext-first6pp
+Pislar2025,"Pislar, Magliacane, Geiger",2025,CLeaR (PMLR 275),https://proceedings.mlr.press/v275/pislar25a.html,combined causal models; input-dependent algorithms,page-summary
+Meloux2025,"Meloux, Maniu, Portet, Peyrard",2025,preprint,https://arxiv.org/abs/2502.20914,non-identifiability of MI,abstract
+SunToneva2026,"Sun, Toneva",2026,ICLR,https://arxiv.org/abs/2603.30002,interpretive equivalence via congruity,fulltext-first7pp
+UsamaChang2026,"Usama, Chang",2026,preprint,https://arxiv.org/abs/2605.23315,convergence without shared reasoning,fulltext-first6pp
+Alleman2024,"Alleman, Lindsey, Fusi",2024,ICLR,https://proceedings.iclr.cc/paper_files/paper/2024/hash/713051bc96d98f3a8e35a27823bf2813-Abstract-Conference.html,nonlinearity shapes geometry,page-summary
+BoixAdsera2024,"Boix-Adsera, Saremi, Abbe, Bengio, Littwin, Susskind",2024,ICLR,https://arxiv.org/abs/2310.09753,architecture limits relational generalisation,abstract

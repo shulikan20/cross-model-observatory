@@ -1,0 +1,4 @@
+{"name": "P2_lin_calibration",
+ "purpose": "EXPLORATORY E2 calibration: parity (abrupt) vs linear cue (gradual) with amplitude alpha; MLP vs two-tower (bits | z). Checks (a) range of alpha giving both outcomes, (b) whether the explained-away clock is in the right ballpark in either architecture. Smoke test (MLP, alpha 0.3) suggested the parity is barely slowed despite a 6x smaller residual.",
+ "base": {"n": 30, "SA": [0,1,2], "SB": [15,16,17], "lr": 0.1, "bs": 32, "steps": 20000, "eval_every": 50, "width": 128, "split": 30},
+ "axes": {"lin": [{"d": 10, "alpha": 0.03}, {"d": 10, "alpha": 0.1}, {"d": 10, "alpha": 0.3}], "arch": ["mlp", "twotower"], "cond": ["A", "B", "mixed"], "init_seed": [200,201,202,203,204,205], "data_seed": [0]}}

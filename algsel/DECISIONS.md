@@ -10,3 +10,4 @@
   - E2 promoted to the risky test.
   This is all logged as exploratory.
 - **D-005. Location.** The project lives in `algsel/` inside the existing repository and branch, because this session's GitHub scope is that repository. It is self-contained and shares no code with the parent project. The user will be offered a separate repository.
+- **D-006 (E1 control failure).** E1's pre-registered verdict stands: control failed, no MLP conclusion. The diagnosis points to the measurement (grid ties, asymmetric noise between predictor and ceiling), not the training code. **Fix:** interpolate crossing times, and add a difference-in-differences criterion against the two-tower control. Then re-test confirmatorily on fresh seeds (E1b). The E1 MLP numbers are reported but not used as confirmation.
