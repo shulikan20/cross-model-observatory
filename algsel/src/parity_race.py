@@ -125,6 +125,7 @@ def run(cfg):
                 with torch.no_grad():
                     yp, fp = probes["conflict"][1], m(probes["conflict"][0])
                     r["mA"] = (fp * yp).mean().item()        # mean signed margin toward A on conflict inputs
+                r["a_norm"] = (m.a.out.weight if isinstance(m, TwoTower) else m.out.weight).norm().item()   # parity-pathway output scale
                 log.append(r)
             if cfg.get("stop_A0") and step > pre["steps"]:
                 k = cfg["stop_A0"]; post = [l for l in log if "accA0" in l and l["step"] > pre["steps"]]
