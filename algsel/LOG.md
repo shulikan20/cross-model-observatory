@@ -224,3 +224,10 @@
   - (i) the distribution of a over units matters beyond the norm (P5 hidden-reset observation);
   - (ii) a small extra contribution from the valid cue during mixed training (H4′-type gating). It is not necessary (P4) but could add;
   - (iii) growth of W1_z and bias changes unit activation statistics.
+
+## 2026-12-21: P6 generality, prediction written before running (EXPLORATORY)
+- Variants: SGD learning rate 0.03 / 0.1 / 0.3; Adam 1e-3 / 3e-3; depth 2; tanh; GELU. Width 128, α 0.1, initialisations 5000–5019.
+- **Prediction:** if the facilitation is scale-mediated (H5), then under Adam, whose updates are roughly invariant to gradient scale:
+  - (a) the output-scale ×8 speed-up should be small (< ×1.5);
+  - (b) the facilitation (T_P^iso / T_P^mix) should also be weak.
+- If the facilitation stays strong under Adam while the scale effect vanishes, then H5 is not the general mechanism.
