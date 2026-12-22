@@ -622,3 +622,21 @@
 - **Observation (not pre-registered):** facilitation grows with lookup difficulty (K), i.e. the harder lookup is alone, the more the induction pathway helps.
 - **Process note:** the first E8 launch on the Mac was stopped and restarted once (cause unknown; one runner was active at the end). Runs are deterministic and files are keyed by config hash, so the restart overwrote partial outputs with identical runs. 360/360 completed.
 - **Status:** confirmed on held-out initialisations, not independently replicated. Together with E4 (MLP), the optimiser-dependent sign of strategy interaction now holds in two architectures. The mechanism differs, though: in the MLP the readout scale carries almost all of it (P9), in the transformer only about 35–40%.
+
+## 2026-12-22: T11 result (EXPLORATORY; Mac; `runs/T11_output.txt`) and the T12 prediction
+- **T11.**
+
+  | arm | log(T_mix / T_P) | T_P |
+  |---|---|---|
+  | normal | −0.47 | 1,775 |
+  | attention frozen | **−0.61** [−0.68, −0.56] | 7,550 |
+  | attention and readout frozen | −0.32 | – |
+
+  - The facilitation does not need attention learning, so it cannot be carried by a forming induction circuit.
+- **Confound identified (this concerns how E8 is interpreted, not its numbers).** In the mixed condition the answer token is also *present in the context*. Even with random, frozen attention, a pooled bag of context tokens carries weak evidence about the label. The mixed condition may therefore be faster because it contains extra evidence, not because two strategies interact.
+- **T12 control.** New condition `Pbag`: lookup with π(t) planted at a random context position other than after the trigger (unit-tested). Its presence is available as evidence, but copying from after the trigger does not work.
+  - Arms: SGD 0.01 normal; SGD attention-frozen; Adam 1e-3. Conditions P, Pbag, mixed; K 20; binary; initialisations 7900–7909.
+- **Prediction:**
+  - **(bag-evidence account)** log(T_Pbag / T_P) is at least 70% of log(T_mix / T_P) under SGD;
+  - **(interaction account)** log(T_Pbag / T_P) ≈ 0 (CI includes 0) while log(T_mix / T_P) < 0.
+  - Whichever holds decides how E8 must be described.

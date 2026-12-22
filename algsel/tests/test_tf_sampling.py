@@ -39,3 +39,14 @@ def test_tables():
         if cond == "P": assert torch.all(a == pt)
         if cond in ("I", "conflict"): assert torch.all(a == ctx)
         if cond == "conflict": assert torch.all(ctx != pt)
+
+
+def test_pbag_plants_answer_off_trigger():
+    import torch, tf_race
+    pi = tf_race.make_pi(32, 20); g = torch.Generator().manual_seed(0)
+    x, a, r, piT = tf_race.sample("Pbag", 256, 32, 16, pi, g)
+    for i in range(256):
+        p = int((x[i, 1:15] == x[i, 15]).nonzero()[0]) + 1          # trigger position
+        assert x[i, p + 1] == r[i] and a[i] == piT[i]                 # target after trigger is random r; answer is lookup
+        others = [j for j in range(1, 15) if j not in (p, p + 1)]
+        assert (x[i, others] == piT[i]).any()                         # answer token present elsewhere in context

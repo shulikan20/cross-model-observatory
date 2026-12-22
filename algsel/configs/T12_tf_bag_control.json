@@ -1,0 +1,64 @@
+{
+ "name": "T12_tf_bag_control",
+ "purpose": "INVESTIGATIVE T12: is the binary-transformer 'facilitation' just extra evidence from the answer token being present in context?",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "layers": 2,
+  "data_seed": 0,
+  "K": 20,
+  "binary": true,
+  "steps": 10000,
+  "stop": 5
+ },
+ "grid": [
+  {
+   "arm_bundle": [
+    {
+     "arm": "sgd",
+     "opt": "sgd",
+     "lr": 0.01,
+     "mom": 0.9
+    },
+    {
+     "arm": "sgd_attn_frozen",
+     "opt": "sgd",
+     "lr": 0.01,
+     "mom": 0.9,
+     "lr_mult": {
+      "attn": 0.0
+     }
+    },
+    {
+     "arm": "adam",
+     "opt": "adam",
+     "lr": 0.001
+    }
+   ]
+  }
+ ],
+ "axes": {
+  "cond": [
+   "P",
+   "Pbag",
+   "mixed"
+  ],
+  "init_seed": [
+   7900,
+   7901,
+   7902,
+   7903,
+   7904,
+   7905,
+   7906,
+   7907,
+   7908,
+   7909
+  ]
+ }
+}

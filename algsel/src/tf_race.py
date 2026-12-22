@@ -38,7 +38,11 @@ def sample(cond, bs, V, L, pi, g):
     rows = torch.arange(bs)
     x[rows, p] = t; x[rows, p + 1] = tgt; x[:, L - 1] = t
     if K: x[:, 0] = V + k
-    ans = torch.randint(0, V, (bs,), generator=g) if cond == "R" else {"mixed": piT, "I": r, "P": piT, "conflict": r}[cond]   # R: random-label sham
+    if cond == "Pbag":   # lookup with the in-weights answer planted at a random context position (not after the trigger)
+        for i in range(bs):
+            av = [j for j in range(1 if K else 0, L - 1) if j not in (int(p[i]), int(p[i]) + 1)]
+            x[i, av[int(torch.randint(0, len(av), (1,), generator=g))]] = piT[i]
+    ans = torch.randint(0, V, (bs,), generator=g) if cond == "R" else {"mixed": piT, "I": r, "P": piT, "Pbag": piT, "conflict": r}[cond]   # R: random-label sham
     return x, ans, r, piT
 
 class Block(nn.Module):
@@ -99,6 +103,8 @@ def run(cfg):
         xc, ac, rc, pc = sample("conflict", 4000, V, L, pi, gp); keep = bmap[rc] != bmap[pc]
         probes = {k: (xp, bmap[ap], bmap[rp], bmap[pp]) for k, (xp, ap, rp, pp) in probes.items() if k != "conflict"}
         probes["conflict"] = (xc[keep][:1000], bmap[ac[keep]][:1000], bmap[rc[keep]][:1000], bmap[pc[keep]][:1000])
+    if cfg.get("probe_pbag") or cfg["cond"] == "Pbag":
+        xb, ab, rb, pb = sample("Pbag", 1000, V, L, pi, gp); probes["Pbag"] = (xb, lab(ab), lab(rb), lab(pb))
     log = []; t0 = time.time(); nclip = 0; gsum = 0.0; nst = 0
     for step in range(cfg["steps"] + 1):
         if step % cfg["eval_every"] == 0:
@@ -116,7 +122,7 @@ def run(cfg):
                 r["a_norm"] = m.out.weight.norm().item()
                 log.append(r)
             if cfg.get("stop") and step > 0:
-                k = cfg["stop"]; key = cfg.get("stop_key", {"I": "accI", "P": "accP", "mixed": "accmixed"}[cfg["cond"]])
+                k = cfg["stop"]; key = cfg.get("stop_key", {"I": "accI", "P": "accP", "mixed": "accmixed", "Pbag": "accPbag"}[cfg["cond"]])
                 if len(log) > k and all(l.get(key, 0) >= 0.95 for l in log[-k:]): break
         x, a, _, _ = sample(cfg["cond"], cfg["bs"], V, L, pi, g); a = lab(a)
         loss = F.cross_entropy(m(x), a)
