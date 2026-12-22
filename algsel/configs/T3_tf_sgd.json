@@ -16,7 +16,7 @@
   "layers": 2,
   "steps": 10000,
   "stop": 5,
-  "K": 1,
+  "K": 20,
   "data_seed": 0
  },
  "axes": {
