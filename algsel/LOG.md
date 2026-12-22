@@ -347,3 +347,8 @@
   - Any non-scale facilitation is at most about ×1.15, at the edge of the ±0.15 band.
   - With a strong cue and no scale channel, the cue *prevents* parity learning, which is classic competition.
 - **Implication for E3's residual:** it is unlikely to be a large non-scale mechanism. The more likely cause is calibration mismatch: g was calibrated with a constant initial scale and applied to a scale that grows during learning, and the distribution of a across units may also differ.
+
+## 2026-12-22: Independent re-implementation check of E2 (`analysis/reimpl_e2.py`)
+- A fresh numpy script was written from the E2 protocol text only. It imports no project code and computes the clock as a cumulative sum.
+- It reproduces all six E2 cell medians exactly (−1.715, −2.070, −1.449, −2.163, −0.049, −0.086).
+- **Scope of the check:** it rules out analysis-code bugs in the primary statistic. It is *not* an independent replication of the experiment: same raw data, same author.
