@@ -660,3 +660,14 @@
 - **Predictions:**
   - **(a)** Adam corrected statistic > 0 with a CI excluding 0, i.e. E5's competition survives the corrected baseline. **Kill:** CI includes 0 or lies below it, in which case E5's competition claim must be withdrawn.
   - **(b)** SGD corrected ≥ SGD original. Whether SGD then shows competition is left open.
+
+## 2026-12-22: T13 result (INVESTIGATIVE; Mac; `runs/T13_output.txt`)
+- **(a) supported:** E5's competition survives the evidence-matched baseline. Adam corrected statistic +0.420 [+0.243, +0.435], identical to the original.
+  - In the 32-way task the planted answer token does not help lookup: it slightly slows it under Adam (T_Pbag 625–900 vs T_P 500–675). So the confound that created E8's "facilitation" does not inflate the mixed condition here.
+- **(b) supported:** SGD corrected = original = +0.057 [+0.026, +0.080]. That is small but non-zero competition under SGD, consistent with T4's +0.00 [0, +0.07].
+- **Transformer bottom line after the correction:**
+  - Adam: clear competition between induction and lookup (E5 confirmed; T13 robust to the confound).
+  - SGD: weak competition (+0.06).
+  - Facilitation between strategies: not observed in any transformer setting tested.
+  - So the optimiser *weakens* competition in the transformer but does not flip its sign, unlike in the MLP.
+- **Audit of the MLP results for the same flaw:** E4/E6/P4/P5 measure facilitation as the time for the *parity* probe with the cue zeroed (accA0) to rise, or as pretraining effects with an invalid cue. Neither can be sped up by extra evidence in the input, because the probe removes the cue and the P4 cue is invalid. The MLP facilitation claims are not affected by this confound.

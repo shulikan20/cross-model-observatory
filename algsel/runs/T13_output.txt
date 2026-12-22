@@ -1,0 +1,11 @@
+adam K=16: median T  I 550  P 500  Pbag 625  mixed 650
+adam K=20: median T  I 550  P 600  Pbag 750  mixed 850
+adam K=24: median T  I 550  P 675  Pbag 900  mixed 900
+  adam: original statistic log(T_mix/min(T_I,T_P)) +0.420 [+0.286,+0.435] n=30
+  adam: corrected statistic log(T_mix/min(T_I,T_Pbag)) +0.420 [+0.243,+0.435] n=30
+sgd K=16: median T  I 875  P 850  Pbag 850  mixed 875
+sgd K=20: median T  I 900  P 950  Pbag 1000  mixed 1050
+sgd K=24: median T  I 875  P 1150  Pbag 1150  mixed 900
+  sgd: original statistic log(T_mix/min(T_I,T_P)) +0.057 [+0.053,+0.105] n=30
+  sgd: corrected statistic log(T_mix/min(T_I,T_Pbag)) +0.057 [+0.026,+0.080] n=30
+(user's Mac; 240 runs; 485 s)

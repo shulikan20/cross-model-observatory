@@ -13,7 +13,7 @@
 - **Partial:** the quantitative model of the speed-up captures 70–90% of it (E3).
 
 ## Correction
-- **E8 replicated, but its conclusion was wrong.** The speed-up came from a weak extra clue (the answer token also sits in the context), not from the two strategies helping each other. An evidence-matched control (T12) shows no interaction in the binary transformer under SGD or Adam. So the MLP's optimiser-dependent help between strategies has **not** been shown in transformers.
+- **E8 replicated, but its conclusion was wrong.** The speed-up came from a weak extra clue (the answer token also sits in the context), not from the two strategies helping each other. An evidence-matched control (T12) shows no interaction in the binary transformer under SGD or Adam. So the MLP's optimiser-dependent help between strategies has **not** been shown in transformers. A re-check (T13) confirms that Adam's competition in the transformer (E5) is real (+0.42); SGD weakens it to +0.06 but never turns it into help.
 
 ## Investigative findings (designed after earlier results, so weaker evidence)
 - **Transformer, 32-way output:** SGD removes Adam's competition but gives no speed-up (T4).
@@ -23,10 +23,10 @@
   - cause unknown.
 
 ## Running now
-- **T13:** re-measure transformer competition (E5/T4 design) against the evidence-matched baseline.
+- Nothing running.
 
 ## Next
-1. T13; if competition under Adam survives the corrected baseline, E5's competition finding stands.
+1. Write up: MLP results (solid), transformer results (competition and its weakening under SGD), and the E8 correction as a methods lesson.
 2. Why induction ignores output scale: track how the network cancels the gradient boost in the first ~200 steps.
 3. Later: use these networks, where the strategy in use is known, as a benchmark for representational-similarity methods.
 

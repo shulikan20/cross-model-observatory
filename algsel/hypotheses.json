@@ -265,11 +265,15 @@
   "mode": "investigative",
   "prediction": "T4: SGD log(T_mix/min T_iso) <= 0 and below Adam",
   "kill": "SGD >= Adam",
-  "status": "partly supported: SGD abolishes competition (+0.00 vs Adam +0.35) but no facilitation",
+  "status": "not supported as stated: transformer competition under Adam (+0.42, robust to evidence-matched baseline, T13); SGD weakens it to +0.06 but no facilitation in any setting (T4, T12, T13)",
   "history": [
    [
     "2026-12-22",
     "T4"
+   ],
+   [
+    "2026-12-22",
+    "T13"
    ]
   ]
  },
