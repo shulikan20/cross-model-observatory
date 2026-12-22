@@ -1,0 +1,74 @@
+{
+ "name": "P9_freeze_out",
+ "purpose": "INVESTIGATIVE (E3 residual): with output weights frozen (no scale channel), is the parity in mixed still faster than the explained-away clock? Scale-only account predicts R ~ 0. Also out_scale 4 + frozen to keep learning feasible.",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "lr": 0.1,
+  "bs": 32,
+  "steps": 20000,
+  "eval_every": 50,
+  "arch": "mlp",
+  "width": 128,
+  "freeze_out": true
+ },
+ "grid": [
+  {
+   "out_scale": [
+    1,
+    4
+   ]
+  }
+ ],
+ "axes": {
+  "lin": [
+   {
+    "d": 10,
+    "alpha": 0.1
+   },
+   {
+    "d": 10,
+    "alpha": 0.3
+   }
+  ],
+  "cond": [
+   "A",
+   "B",
+   "mixed"
+  ],
+  "init_seed": [
+   9000,
+   9001,
+   9002,
+   9003,
+   9004,
+   9005,
+   9006,
+   9007,
+   9008,
+   9009,
+   9010,
+   9011,
+   9012,
+   9013,
+   9014,
+   9015,
+   9016,
+   9017,
+   9018,
+   9019
+  ],
+  "data_seed": [
+   0
+  ]
+ }
+}

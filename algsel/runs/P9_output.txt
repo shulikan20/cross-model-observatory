@@ -1,0 +1,4 @@
+{'out_scale': 1, 'alpha': 0.1}: n=20 undef=0 T_P_iso 5675 T_P_mix 5500 | plain-clock R -0.12 [-0.18,-0.04]
+{'out_scale': 1, 'alpha': 0.3}: n=20 undef=0 T_P_iso 5825 T_P_mix inf | plain-clock R +0.52 [+0.47,+0.63]
+{'out_scale': 4, 'alpha': 0.1}: n=20 undef=0 T_P_iso 1325 T_P_mix 1500 | plain-clock R -0.12 [-0.15,+0.00]
+{'out_scale': 4, 'alpha': 0.3}: n=20 undef=0 T_P_iso 1375 T_P_mix 4300 | plain-clock R -0.16 [-0.26,-0.06]

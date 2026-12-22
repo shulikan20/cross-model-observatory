@@ -329,3 +329,21 @@
   - the signed correlation "corr" is at chance (0.39–0.58).
 - **Result (exploratory, replicated on one held-out set):** the per-unit alignment of initial weights with each parity carries modest information about which strategy is faster (rank correlation about 0.3–0.6). It predicts the adopted strategy only about 60% of the time, against about 85% for the isolated-run race predictor and a 50% base.
 - **Diagnosis:** most of the outcome-relevant variance is created during training (and by the data stream, per E1). The initial weights only partly determine it. This is consistent with E1's finding that the data stream carries outcome information beyond the initialisation.
+
+## 2026-12-22: P9 frozen output layer (INVESTIGATIVE; container; `runs/P9_output.txt`)
+- Design: MLP width 128, output weights frozen at their initial values, which removes the scale channel. Optional ×4 initial scale so the parity is learnable within budget. Initialisations 9000–9019.
+- **Plain explained-away clock, R (median [CI]):**
+
+  | initial scale | α | R | note |
+  |---|---|---|---|
+  | ×1 | 0.1 | −0.12 [−0.18, −0.04] | |
+  | ×1 | 0.3 | +0.52 [+0.47, +0.63] | the parity is never learned in mixed runs; R is a lower bound from censoring, i.e. competition |
+  | ×4 | 0.1 | −0.12 [−0.15, 0.00] | |
+  | ×4 | 0.3 | −0.16 [−0.26, −0.06] | |
+
+  - **Compare** the free output layer: R −1.3 to −2.2 (E2/E3).
+- **Result (investigative):**
+  - Removing the scale channel removes nearly all of the facilitation; the clock is approximately right again.
+  - Any non-scale facilitation is at most about ×1.15, at the edge of the ±0.15 band.
+  - With a strong cue and no scale channel, the cue *prevents* parity learning, which is classic competition.
+- **Implication for E3's residual:** it is unlikely to be a large non-scale mechanism. The more likely cause is calibration mismatch: g was calibrated with a constant initial scale and applied to a scale that grows during learning, and the distribution of a across units may also differ.

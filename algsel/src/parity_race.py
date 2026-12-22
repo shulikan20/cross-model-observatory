@@ -81,8 +81,11 @@ def run(cfg):
         with torch.no_grad():
             for mod in ([m.a.out, m.b.out] if isinstance(m, TwoTower) else [m.out]): mod.weight.mul_(cfg["out_scale"])
     init_state = {k: v.clone() for k, v in m.state_dict().items()}
-    opt = torch.optim.Adam(m.parameters(), lr=cfg["lr"], eps=cfg.get("eps", 1e-8)) if cfg.get("opt") == "adam" else \
-        torch.optim.SGD(m.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0), weight_decay=cfg.get("wd", 0.0))
+    if cfg.get("freeze_out"):   # remove the scale channel: output weights fixed at their initial values
+        for mod in ([m.a.out, m.b.out] if isinstance(m, TwoTower) else [m.out]):
+            for p_ in mod.parameters(): p_.requires_grad_(False)
+    opt = torch.optim.Adam([p_ for p_ in m.parameters() if p_.requires_grad], lr=cfg["lr"], eps=cfg.get("eps", 1e-8)) if cfg.get("opt") == "adam" else \
+        torch.optim.SGD([p_ for p_ in m.parameters() if p_.requires_grad], lr=cfg["lr"], momentum=cfg.get("mom", 0.0), weight_decay=cfg.get("wd", 0.0))
     g = torch.Generator().manual_seed(cfg["data_seed"])
     gp = torch.Generator().manual_seed(12345)
     probes = {k: sample(n, SA, SB, k, 2000, gp, lin) for k in ["A", "B", "conflict", "mixed"]}
