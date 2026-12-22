@@ -1,0 +1,92 @@
+{
+ "name": "T14_tf_preI_to_P",
+ "purpose": "INVESTIGATIVE T14: does learning induction first facilitate later lookup via readout scale (the direction where the scale channel exists)?",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "layers": 2,
+  "data_seed": 0,
+  "K": 20,
+  "cond": "P",
+  "steps": 8000,
+  "stop": 5
+ },
+ "grid": [
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ]
+  },
+  {
+   "opt": [
+    "sgd"
+   ],
+   "lr": [
+    0.03
+   ],
+   "mom": [
+    0.9
+   ],
+   "warmup": [
+    500
+   ]
+  }
+ ],
+ "axes": {
+  "arm_bundle": [
+   {
+    "arm": "scratch"
+   },
+   {
+    "arm": "preI",
+    "pre": {
+     "cond": "I",
+     "steps": 2000
+    }
+   },
+   {
+    "arm": "preI_reset",
+    "pre": {
+     "cond": "I",
+     "steps": 2000
+    },
+    "reset_after_pre": "out"
+   },
+   {
+    "arm": "preI_reset_rescaled",
+    "pre": {
+     "cond": "I",
+     "steps": 2000
+    },
+    "reset_after_pre": "out_rescaled"
+   },
+   {
+    "arm": "preR_sham",
+    "pre": {
+     "cond": "R",
+     "steps": 2000
+    }
+   }
+  ],
+  "init_seed": [
+   8200,
+   8201,
+   8202,
+   8203,
+   8204,
+   8205,
+   8206,
+   8207,
+   8208,
+   8209
+  ]
+ }
+}

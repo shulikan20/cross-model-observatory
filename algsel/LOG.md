@@ -671,3 +671,16 @@
   - Facilitation between strategies: not observed in any transformer setting tested.
   - So the optimiser *weakens* competition in the transformer but does not flip its sign, unlike in the MLP.
 - **Audit of the MLP results for the same flaw:** E4/E6/P4/P5 measure facilitation as the time for the *parity* probe with the cue zeroed (accA0) to rise, or as pretraining effects with an invalid cue. Neither can be sped up by extra evidence in the input, because the probe removes the cue and the P4 cue is invalid. The MLP facilitation claims are not affected by this confound.
+
+## 2026-12-22: T14 prediction (written before running)
+- **Question:** does learning induction first speed up later lookup through readout scale, under SGD? This is the one direction in which the transformer's scale channel exists (T7, T10).
+- **Design:** 32-way, K 20, 2 layers. Pretrain on I for 2,000 steps, then train on P (where copying is invalid). Arms:
+  - scratch;
+  - preI;
+  - preI + readout reset to init (`preI_reset`);
+  - preI + readout reset to the init direction but rescaled to the post-pretraining norm (`preI_reset_rescaled`);
+  - random-label sham.
+
+  Adam 1e-3 vs SGD 0.03 (momentum 0.9, warm-up 500); initialisations 8200–8209.
+- **Key statistic:** paired T_P(`preI_reset_rescaled`) / T_P(`preI_reset`). The body is identical in both; only the readout norm differs.
+- **Prediction:** SGD ratio < 0.85 with CI < 1 (scale facilitates lookup after induction learning); Adam ratio within [0.9, 1.1]. **Kill (SGD):** ratio ≥ 0.95.

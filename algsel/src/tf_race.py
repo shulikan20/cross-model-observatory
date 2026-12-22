@@ -95,7 +95,9 @@ def run(cfg):
                 for pg in opt.param_groups: pg["lr"] = cfg["lr"] * pg["mult"] * min(1.0, (step + 1) / cfg["warmup"])
             opt.step()
         norms["switch"] = m.out.weight.norm().item()
-        if cfg.get("reset_after_pre") == "out": m.out.load_state_dict(out0)
+        if cfg.get("reset_after_pre") in ("out", "out_rescaled"): m.out.load_state_dict(out0)
+        if cfg.get("reset_after_pre") == "out_rescaled":   # fresh (init) readout direction, but with the post-pretraining norm
+            with torch.no_grad(): m.out.weight.mul_(norms["switch"] / norms["init"])
         norms["after_reset"] = m.out.weight.norm().item()
     opt = mkopt()
     probes = {k: sample(k, 1000, V, L, pi, gp) for k in ("I", "P", "mixed", "conflict")}
