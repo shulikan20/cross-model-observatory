@@ -2,14 +2,14 @@
 import argparse, json, os, itertools, subprocess, sys, time, hashlib, platform
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(__file__))
-from parity_race import run
+import importlib
 
 def key(cfg): return hashlib.md5(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
 
 def job(args):
     cfg, out = args
     if os.path.exists(out): return out
-    r = run(cfg); json.dump(r, open(out + ".tmp", "w")); os.replace(out + ".tmp", out); return out
+    r = importlib.import_module(cfg.get("module", "parity_race")).run(cfg); json.dump(r, open(out + ".tmp", "w")); os.replace(out + ".tmp", out); return out
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("grid"); ap.add_argument("--procs", type=int, default=4)

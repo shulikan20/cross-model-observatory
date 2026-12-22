@@ -1,0 +1,52 @@
+{
+ "name": "T0_tf_pilot",
+ "purpose": "EXPLORATORY transformer pilot: isolated and mixed learning times for induction (I) vs in-weights (P); Adam vs SGD; vocab 32 vs 128.",
+ "base": {
+  "module": "tf_race",
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "layers": 2,
+  "bs": 64,
+  "steps": 20000,
+  "eval_every": 100
+ },
+ "grid": [
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ]
+  },
+  {
+   "opt": [
+    "sgd"
+   ],
+   "lr": [
+    0.1,
+    0.5
+   ]
+  }
+ ],
+ "axes": {
+  "V": [
+   32,
+   128
+  ],
+  "cond": [
+   "I",
+   "P",
+   "mixed"
+  ],
+  "init_seed": [
+   0,
+   1,
+   2
+  ],
+  "data_seed": [
+   0
+  ]
+ }
+}
