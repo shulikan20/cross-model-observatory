@@ -38,3 +38,6 @@ SunToneva2026,"Sun, Toneva",2026,ICLR,https://arxiv.org/abs/2603.30002,interpret
 UsamaChang2026,"Usama, Chang",2026,preprint,https://arxiv.org/abs/2605.23315,convergence without shared reasoning,fulltext-first6pp
 Alleman2024,"Alleman, Lindsey, Fusi",2024,ICLR,https://proceedings.iclr.cc/paper_files/paper/2024/hash/713051bc96d98f3a8e35a27823bf2813-Abstract-Conference.html,nonlinearity shapes geometry,page-summary
 BoixAdsera2024,"Boix-Adsera, Saremi, Abbe, Bengio, Littwin, Susskind",2024,ICLR,https://arxiv.org/abs/2310.09753,architecture limits relational generalisation,abstract
+Kunin2024,"Kunin, Raventos, Domine, Chen, Klindt, Saxe, Ganguli",2024,NeurIPS,https://arxiv.org/abs/2406.06158,unbalanced (large output) init speeds feature learning; our P5/P9 mechanism arises endogenously,abstract
+Vasudeva2025,"Vasudeva, Lee, Sharan, Soltanolkotabi",2025,NeurIPS,https://arxiv.org/abs/2505.24022,"SGD simplicity bias vs Adam rich features; consistent with Adam coexistence, contrasts with SGD facilitation",abstract
+Abbe2023curr,"Abbe, Cornacchia, Lotfi",2023,preprint,https://arxiv.org/abs/2306.16921,curriculum advantage on parity; P4 is curriculum-like but mechanism is scale,abstract

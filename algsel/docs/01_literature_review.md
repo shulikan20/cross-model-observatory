@@ -118,3 +118,19 @@ Columns: (1) paper and authors; (2) year and venue; (3) research question; (4) m
   - "faithfulness of chain-of-thought" (for candidate C).
 - Metadata was verified through the arXiv API (titles, authors, dates).
 - The full-text extracts I read are kept outside the repository, to respect licences.
+
+---
+## Addendum, 22 December 2026: positioning the results (searched after the results; not used to design the confirmatory tests)
+
+| paper | relation to our findings |
+|---|---|
+| Kunin, Raventós et al. 2024, *Get rich quick: exact solutions reveal how unbalanced initializations promote rapid feature learning*, NeurIPS ([2406.06158](https://arxiv.org/abs/2406.06158)) | Larger downstream (output) weights relative to upstream ones speed up feature learning. Our P5/P9 show that an *earlier-learned strategy* creates exactly this imbalance, which turns the Kunin mechanism into a channel of interaction between strategies. Their work concerns initialisation; ours shows the imbalance arising endogenously during training. |
+| Vasudeva, Lee, Sharan, Soltanolkotabi 2025, *The Rich and the Simple: On the Implicit Bias of Adam and SGD*, NeurIPS ([2505.24022](https://arxiv.org/abs/2505.24022)) | SGD shows simplicity bias; Adam learns richer, more diverse features. Consistent with our finding that Adam keeps both pathways (E6, P11, P12). The tension: in our SGD runs the simple cue *accelerates* the complex parity, and at weak cue strength the parity takes over completely (E6, P11). That is the opposite of suppression of complex features, and it is caused by output scale. |
+| Abbe, Cornacchia, Lotfi 2023, *Provable advantage of curriculum learning on parity targets with mixed inputs* ([2306.16921](https://arxiv.org/abs/2306.16921)) | Ordering the data can speed up parity learning. Our P4 is a curriculum-like design (cue first) and shows a speed-up whose cause is output scale, not the data order itself: a random-label sham gives none, and an output reset removes it. |
+| Abbe, Boix-Adserà, Misiakiewicz 2022, *The merged-staircase property* (COLT) | Motivated H4 (lower-degree stepping stones). The strict version of H4 is falsified in our setting (P3). |
+
+**What seems new (to be checked further before any publication claim):**
+1. An earlier-learned strategy can facilitate a later one through endogenous output-scale growth. This can reverse the outcome predicted by isolated learning speeds (E6).
+2. The optimiser determines the sign of the interaction between strategies: SGD facilitates, Adam competes (E4).
+3. A parameter-free explained-away clock is accurate for separated pathways and fails in a predictable direction with shared ones (E2).
+4. Long-run mixtures of abrupt and gradual strategies divide the input space at a single margin threshold (P12, E7 pending).

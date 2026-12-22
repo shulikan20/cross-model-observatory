@@ -91,7 +91,11 @@ def run(cfg):
                 if len(log) > k and all(l.get(key, 0) >= 0.95 for l in log[-k:]): break
         x, a, _, _ = sample(cfg["cond"], cfg["bs"], V, L, pi, g)
         loss = F.cross_entropy(m(x), a)
-        opt.zero_grad(); loss.backward(); opt.step()
+        opt.zero_grad(); loss.backward()
+        if cfg.get("clip"): torch.nn.utils.clip_grad_norm_(m.parameters(), cfg["clip"])
+        if cfg.get("warmup"):
+            for pg in opt.param_groups: pg["lr"] = cfg["lr"] * min(1.0, (step + 1) / cfg["warmup"])
+        opt.step()
     return {"cfg": cfg, "log": log, "secs": time.time() - t0}
 
 if __name__ == "__main__":
