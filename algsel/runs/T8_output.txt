@@ -1,0 +1,7 @@
+adam0.001      K=20: median T_I   1600  T_P    350  T_mix    350
+  adam0.001: log(T_mix/min T_iso) all n=10 +0.000 [+0.000,+0.144] | close races n=0 +nan [+nan,+nan] | adoption I/P/C 0/10/0 | clip active 0.00 of steps
+
+sgd0.01        K=20: median T_I   8500  T_P   1825  T_mix   1250
+  sgd0.01: log(T_mix/min T_iso) all n=10 -0.447 [-0.504,-0.361] | close races n=0 +nan [+nan,+nan] | adoption I/P/C 0/10/0 | clip active 0.00 of steps
+
+(container; 60 runs; 1294 s)

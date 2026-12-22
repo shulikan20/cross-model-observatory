@@ -1,0 +1,44 @@
+{
+ "name": "T8b_tf_binary_race_freeze",
+ "purpose": "INVESTIGATIVE T8b: does the SGD race facilitation in the binary transformer need a trainable readout?",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "layers": 2,
+  "data_seed": 0,
+  "K": 20,
+  "binary": true,
+  "opt": "sgd",
+  "lr": 0.01,
+  "mom": 0.9,
+  "steps": 10000,
+  "stop": 5
+ },
+ "axes": {
+  "freeze_out": [
+   false,
+   true
+  ],
+  "cond": [
+   "P",
+   "mixed"
+  ],
+  "init_seed": [
+   7500,
+   7501,
+   7502,
+   7503,
+   7504,
+   7505,
+   7506,
+   7507,
+   7508,
+   7509
+  ]
+ }
+}

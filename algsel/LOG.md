@@ -576,3 +576,18 @@
   - induction `scale4_ro4` ratio < 0.7 (gain restored), well below `scale4`;
   - readout lr alone (×4, ×16) speeds induction more than lookup.
   - **Kill:** `scale4_ro4` ≥ 0.9 for induction.
+
+## 2026-12-22: T8 and T9 results; gradient diagnosis; T10 and T8b predictions
+- **T8 (INVESTIGATIVE; container; `runs/T8_output.txt`): prediction supported.**
+  - The binary transformer shows race facilitation under SGD: T_mix 1,250 vs T_P 1,825 (T_I 8,500). log(T_mix / min T_iso) = −0.447 [−0.504, −0.361].
+  - Adam: 0.000 [0.000, +0.144].
+  - Lookup is adopted in 10/10 runs under both optimisers. There are no close races, so this is facilitation of the faster strategy by the slower one, not a race-outcome change.
+- **T9 (INVESTIGATIVE; Mac; `runs/T9_output.txt`): H12 falsified (kill met).** Induction: `scale4_ro4` 1.05, readout lr ×4 1.04, ×16 1.14. Readout learning speed is irrelevant for induction.
+- **Gradient diagnosis (exploratory, 2 initialisations, container):**
+  - With out_scale 4, gradients to attention and to the rest of the body are about 5× baseline at step 0, but only about 1.1–1.5× by step 200.
+  - The readout norm stays about 3.5× baseline throughout, so the scale manipulation persists but its gradient effect does not.
+  - The residual norm before the final LayerNorm grows only 1.13× (scale 4) and 1.68× (scale 8), too little alone to cancel ×4 through LayerNorm's 1/σ factor. The projection part of the LayerNorm Jacobian remains a candidate.
+- **T10 (Mac):** the T7 design without the final LayerNorm. Initialisations 7700–7709.
+  - **Prediction:** if the final LayerNorm cancels the scale channel, induction out_scale 4 ratio < 0.7. **Kill:** ≥ 0.9.
+- **T8b (container):** SGD binary race, conditions P and mixed, readout trainable vs frozen; initialisations 7500–7509.
+  - **Prediction (MLP analogy, P9):** the facilitation log(T_mix / T_P) ≈ −0.45 with a trainable readout shrinks towards 0 when frozen (|frozen| < half of trainable). **Kill:** frozen ≤ trainable, i.e. facilitation as large or larger.

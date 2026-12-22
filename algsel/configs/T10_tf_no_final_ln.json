@@ -1,0 +1,65 @@
+{
+ "name": "T10_tf_no_final_ln",
+ "purpose": "INVESTIGATIVE T10: does removing the final LayerNorm restore the output-scale channel for induction?",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "layers": 2,
+  "data_seed": 0,
+  "K": 20,
+  "steps": 10000,
+  "stop": 5,
+  "binary": true,
+  "opt": "sgd",
+  "lr": 0.01,
+  "mom": 0.9,
+  "final_ln": false
+ },
+ "axes": {
+  "arm_bundle": [
+   {
+    "arm": "scratch"
+   },
+   {
+    "arm": "scale2",
+    "out_scale": 2
+   },
+   {
+    "arm": "scale4",
+    "out_scale": 4
+   },
+   {
+    "arm": "scale8",
+    "out_scale": 8
+   },
+   {
+    "arm": "bodyx4",
+    "lr_mult": {
+     "attn": 4,
+     "rest": 4
+    }
+   }
+  ],
+  "cond": [
+   "I",
+   "P"
+  ],
+  "init_seed": [
+   7700,
+   7701,
+   7702,
+   7703,
+   7704,
+   7705,
+   7706,
+   7707,
+   7708,
+   7709
+  ]
+ }
+}

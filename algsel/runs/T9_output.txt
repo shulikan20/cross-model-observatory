@@ -1,0 +1,11 @@
+sgd I: scratch median T 8150 (not reached 0/10)
+   scale4  T/T_scratch 1.03 [0.98,1.04] n=10
+   scale4_ro4 T/T_scratch 1.05 [1.04,1.06] n=10
+   readoutx4 T/T_scratch 1.04 [1.02,1.06] n=10
+   readoutx16 T/T_scratch 1.14 [1.06,1.18] n=9
+sgd P: scratch median T 2050 (not reached 0/10)
+   scale4  T/T_scratch 0.77 [0.69,0.80] n=10
+   scale4_ro4 T/T_scratch 0.94 [0.92,0.95] n=10
+   readoutx4 T/T_scratch 0.90 [0.89,0.97] n=10
+   readoutx16 T/T_scratch 1.14 [1.06,1.24] n=10
+(user's Mac; 100 runs; 923 s)

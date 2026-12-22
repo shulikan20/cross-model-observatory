@@ -50,9 +50,9 @@ class Block(nn.Module):
         return x + s.mlp(s.l2(x))
 
 class TF(nn.Module):
-    def __init__(s, V, L, d, h, nl, K=0, nout=None):
+    def __init__(s, V, L, d, h, nl, K=0, nout=None, final_ln=True):
         super().__init__(); s.emb = nn.Embedding(V + K, d); s.pos = nn.Parameter(torch.randn(L, d) * 0.02)
-        s.blocks = nn.ModuleList([Block(d, h) for _ in range(nl)]); s.ln = nn.LayerNorm(d); s.out = nn.Linear(d, nout or V)
+        s.blocks = nn.ModuleList([Block(d, h) for _ in range(nl)]); s.ln = nn.LayerNorm(d) if final_ln else nn.Identity(); s.out = nn.Linear(d, nout or V)
         s.register_buffer("mask", torch.triu(torch.ones(L, L, dtype=torch.bool), 1))
     def forward(s, x):
         z = s.emb(x) + s.pos[: x.shape[1]]
@@ -66,14 +66,17 @@ def run(cfg):
     B = cfg.get("binary", False)   # binary readout: the label is a fixed random balanced bit of the answer token
     bmap = torch.randperm(V, generator=torch.Generator().manual_seed(999)) % 2 if B else None
     lab = (lambda a: bmap[a]) if B else (lambda a: a)
-    m = TF(V, L, cfg["d"], cfg["heads"], cfg["layers"], K if K > 1 else 0, 2 if B else None)
+    m = TF(V, L, cfg["d"], cfg["heads"], cfg["layers"], K if K > 1 else 0, 2 if B else None, cfg.get("final_ln", True))
+    if cfg.get("freeze_out"):
+        for p in m.out.parameters(): p.requires_grad_(False)
     if cfg.get("out_scale"):
         with torch.no_grad(): m.out.weight.mul_(cfg["out_scale"])
     LM = cfg.get("lr_mult", {})   # per-group learning-rate multipliers: attn (attention sublayers), out (readout), rest
     def grp(n): return "attn" if ".att." in n else "out" if n.startswith("out.") else "rest"
     def mkopt():
         G = {}
-        for n, p in m.named_parameters(): G.setdefault(grp(n), []).append(p)
+        for n, p in m.named_parameters():
+            if p.requires_grad: G.setdefault(grp(n), []).append(p)
         pgs = [{"params": v, "lr": cfg["lr"] * LM.get(k, 1.0), "mult": LM.get(k, 1.0)} for k, v in G.items()]
         return torch.optim.Adam(pgs, lr=cfg["lr"]) if cfg["opt"] == "adam" else torch.optim.SGD(pgs, lr=cfg["lr"], momentum=cfg.get("mom", 0.0))
     g = torch.Generator().manual_seed(cfg["data_seed"]); gp = torch.Generator().manual_seed(12345)
@@ -122,6 +125,11 @@ def run(cfg):
         nclip += int(bool(cfg.get("clip")) and gn.item() > cfg["clip"]); gsum += gn.item(); nst += 1
         if cfg.get("warmup"):
             for pg in opt.param_groups: pg["lr"] = cfg["lr"] * pg["mult"] * min(1.0, (step + 1) / cfg["warmup"])
+        if cfg.get("gdiag") and step % cfg["eval_every"] == 0:   # per-group gradient norms (before the optimiser step)
+            gd = {}
+            for n, p in m.named_parameters():
+                if p.grad is not None: gd[grp(n)] = gd.get(grp(n), 0.0) + p.grad.norm().item() ** 2
+            log[-1]["gn"] = {k: v ** 0.5 for k, v in gd.items()}
         opt.step()
     return {"cfg": cfg, "log": log, "secs": time.time() - t0, "norms": norms, "clip_frac": nclip / max(nst, 1), "mean_gnorm": gsum / max(nst, 1)}
 
