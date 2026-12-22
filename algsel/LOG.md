@@ -314,3 +314,18 @@
 - **Observation:** mixed learning is slower than the faster isolated strategy, with log(T_mix / min T_iso) of about +0.2 to +0.5. Under Adam the two algorithms compete. This matches the MLP finding under Adam (E4).
 - **SGD** (learning rate 0.3 or 1.0, momentum 0.9) did not train the transformer within 8,000 steps. SGD vs Adam cannot be compared in this testbed as configured; the leftover SGD runs were stopped.
 - **Isolated times vary little across seeds** (inter-seed spread of about 50 steps). Per-seed prediction is therefore weakly testable here. The strong test is population-level: does adoption flip where the isolated times cross?
+
+## 2026-12-22: Initialisation-time prediction of same-kind races (EXPLORATORY; `analysis/init_predict.py`)
+- **Scores, computed in closed form from the initial weights** (the other 27 inputs approximated by a Gaussian):
+  - **corr:** the network's initial correlation with each parity, E[f0·χ_S];
+  - **align** = Σ_j |a_j|·|coef_{j,S}|;
+  - **align2** = ‖a ⊙ coef_S‖.
+- **Fitting set, E1b initialisations 2000–2039 (three scores tried, so multiple comparisons):**
+  - Spearman(log align2_A/align2_B, log T_B^iso / T_A^iso) = +0.59 / +0.48 / +0.42 (widths 32 / 128 / 512).
+  - Winner accuracy: 0.60–0.68.
+- **Held-out set, E1 initialisations 1000–1039 (same scores, no changes):**
+  - align2 Spearman +0.49 / +0.59 / +0.26; mixed-adoption accuracy 0.54–0.60;
+  - align (L1): 0.57–0.69;
+  - the signed correlation "corr" is at chance (0.39–0.58).
+- **Result (exploratory, replicated on one held-out set):** the per-unit alignment of initial weights with each parity carries modest information about which strategy is faster (rank correlation about 0.3–0.6). It predicts the adopted strategy only about 60% of the time, against about 85% for the isolated-run race predictor and a 50% base.
+- **Diagnosis:** most of the outcome-relevant variance is created during training (and by the data stream, per E1). The initial weights only partly determine it. This is consistent with E1's finding that the data stream carries outcome information beyond the initialisation.
