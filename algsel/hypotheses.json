@@ -10,7 +10,7 @@
    "E3"
   ],
   "kill": "see docs/03 section 8",
-  "status": "supported abrupt-abrupt (E1b); H1-e falsified for abrupt+gradual in shared-unit MLPs (E2), holds in two-tower",
+  "status": "winner-prediction (race) supported: same-kind MLP (E1b) and induction-vs-lookup transformer (E5); timing law (clock/H1-b) fails when strategies interact (E2, E5)",
   "history": [
    [
     "2026-12-21",
@@ -31,6 +31,10 @@
    [
     "2026-12-22",
     "P6: explained-away clock is SGD-specific; under Adam parity much faster than clock"
+   ],
+   [
+    "2026-12-22",
+    "E5: H1-pop 10/10, per-seed 0.94"
    ]
   ]
  },
@@ -56,6 +60,10 @@
    [
     "2026-12-22",
     "E4: sign of interaction depends on optimiser"
+   ],
+   [
+    "2026-12-22",
+    "E5: competition in transformer under Adam, +0.37 log"
    ]
   ]
  },

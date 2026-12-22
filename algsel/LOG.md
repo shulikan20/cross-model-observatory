@@ -369,3 +369,16 @@
   - P7's coexistence rates were measured at an early stop and reflect resolution speed.
   - Selection is eventually winner-take-all under both optimisers.
 - **Diagnosis of P7/P8:** the measurement time was confounded with resolution speed. This was the problem flagged in P8.
+
+## 2026-12-22: E5 transformer race, induction vs in-weights lookup (CONFIRMATORY, pre-registered, run once on the Mac; `runs/E5_analysis_output.txt`)
+- Fresh initialisations 20–39. 2- and 3-layer transformers, K = 12–32, Adam.
+- **H1-pop: supported.** In 10/10 non-tie cells, the majority adopted strategy is the one with the shorter median isolated learning time.
+  - Adoption flips between K = 16 and K = 24 in both architectures.
+  - At the exact-tie cells (K = 20) the lookup dominates in L3 (19/20). In L2, 9/20 runs end in coexistence.
+- **H1-a (secondary):** per-seed paired accuracy 0.94 [0.91, 0.96]. This is inflated by the many far-from-tie cells, so it is not a strong test.
+- **H2-comp supported** (close races, n = 144): median log(T_mix / min T_iso) = +0.37 [+0.34, +0.39]. The mixed task is learned about 1.45× slower than the faster strategy alone, so the two algorithms compete under Adam.
+- **Winner-take-all:** coexistence 6.2% overall, concentrated at ties.
+- **Status:** confirmed on held-out initialisations, not independently replicated. A single task family, a single optimiser (Adam; SGD did not train this transformer).
+- **Combined picture:**
+  - **Which** strategy wins follows the race law: the faster one in isolation wins. This holds for two parities in MLPs and for induction vs lookup in transformers.
+  - **How fast** the winner is learned depends on how the strategies interact through shared parameters. SGD with a shared output scale gives facilitation; Adam gives competition, here and in the MLP (E4).

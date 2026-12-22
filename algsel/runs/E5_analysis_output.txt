@@ -1,0 +1,18 @@
+L2 K=12: T_I    500 T_P    350 log-ratio +0.36 -> pred P   | adopted I/P/C 0/20/0 majority P correct=True | censored 0.00 | median T_mix 475
+L2 K=16: T_I    550 T_P    500 log-ratio +0.10 -> pred P   | adopted I/P/C 0/20/0 majority P correct=True | censored 0.00 | median T_mix 650
+L2 K=20: T_I    550 T_P    575 log-ratio -0.04 -> pred tie | adopted I/P/C 2/9/9 majority P correct=None | censored 0.00 | median T_mix 800
+L2 K=24: T_I    550 T_P    675 log-ratio -0.20 -> pred I   | adopted I/P/C 18/0/2 majority I correct=True | censored 0.00 | median T_mix 850
+L2 K=28: T_I    550 T_P    750 log-ratio -0.31 -> pred I   | adopted I/P/C 20/0/0 majority I correct=True | censored 0.00 | median T_mix 750
+L2 K=32: T_I    550 T_P    850 log-ratio -0.44 -> pred I   | adopted I/P/C 20/0/0 majority I correct=True | censored 0.00 | median T_mix 750
+L3 K=12: T_I    450 T_P    350 log-ratio +0.25 -> pred P   | adopted I/P/C 0/20/0 majority P correct=True | censored 0.00 | median T_mix 400
+L3 K=16: T_I    450 T_P    400 log-ratio +0.12 -> pred P   | adopted I/P/C 0/20/0 majority P correct=True | censored 0.00 | median T_mix 550
+L3 K=20: T_I    500 T_P    500 log-ratio +0.00 -> pred tie | adopted I/P/C 0/19/1 majority P correct=None | censored 0.00 | median T_mix 700
+L3 K=24: T_I    500 T_P    600 log-ratio -0.18 -> pred I   | adopted I/P/C 17/0/3 majority I correct=True | censored 0.00 | median T_mix 800
+L3 K=28: T_I    500 T_P    650 log-ratio -0.26 -> pred I   | adopted I/P/C 20/0/0 majority I correct=True | censored 0.00 | median T_mix 700
+L3 K=32: T_I    500 T_P    750 log-ratio -0.41 -> pred I   | adopted I/P/C 20/0/0 majority I correct=True | censored 0.00 | median T_mix 625
+
+H1-pop: 10/10 non-tie cells correct -> supported
+H1-a per-seed paired accuracy 0.937 [0.910,0.964] (n=205)
+Close races (n=144): median log(T_mix/min T_iso) +0.368 [+0.336,+0.390] -> H2-comp
+Coexistence rate 0.062 -> winner-take-all yes
+(user's Mac, 720 runs)

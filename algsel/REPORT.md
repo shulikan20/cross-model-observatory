@@ -23,6 +23,14 @@ When two different strategies can each solve the training data, I asked whether 
 
 5. **A combined model only partly predicts the size of the effect.** "Explaining-away × scale speed-up", with the scale speed-up calibrated separately, removes about 70–90% of the clock's error on fresh seeds. It still misses the pre-registered ±0.25 band, always in the facilitation direction. *(E3: partial.)*
 
+6. **Removing the scale channel removes the facilitation.** *(Investigative, P9.)* With the output layer frozen, the plain clock is roughly right again (R ≈ −0.12 to −0.16), and a strong cue then *blocks* the parity entirely. Any facilitation that doesn't go through scale is at most about ×1.15.
+
+7. **Under Adam, mixed preferences are only a slower transient.** *(Investigative, P7, P8, P10.)* Early stops make Adam look like it produces lasting coexistence of both strategies. With a long fixed budget, every network still ends up using one strategy (H6 falsified).
+
+8. **The initial weights carry only part of the outcome.** *(Exploratory, replicated on one held-out set.)* A closed-form alignment score computed from the initial weights rank-correlates about 0.3–0.6 with which parity is learned faster. It predicts the adopted strategy only about 60% of the time, against about 85% from the isolated runs.
+
+9. **The analysis code checks out.** An independent re-implementation of E2's statistic, written from the protocol text alone, reproduces every number. This rules out analysis bugs; it is not an independent replication.
+
 ## Hypothesis board
 
 | id | claim | status |
@@ -34,6 +42,7 @@ When two different strategies can each solve the training data, I asked whether 
 | H4 | facilitation through the cue's input to the parity units, strict "degree 3 → 2" version | strict form **falsified** (P3) |
 | H4′ | facilitation needs the valid cue during parity learning | **not necessary** (P4) |
 | H5 | facilitation is carried by output-weight growth (scale) | **supported**: causal decomposition (P5), optimiser dependence confirmed (E4); quantitative model partial (E3) |
+| H6 | gradient-normalising optimisers produce lasting coexistence | **falsified** (P10: transient only) |
 | H3 | long training re-selects toward the simpler solution | not yet tested |
 
 ## Failures and diagnoses
