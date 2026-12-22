@@ -1,0 +1,110 @@
+{
+ "name": "T15c_mlp_same_settings",
+ "purpose": "INVESTIGATIVE T15c: E4's MLP under T15's exact settings (n, batch, optimiser)",
+ "base": {
+  "arch": "mlp",
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "bs": 64,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000
+ },
+ "grid": [
+  {
+   "o_bundle": [
+    {
+     "opt": "adam",
+     "lr": 0.0003,
+     "eval_every": 25,
+     "steps": 4000,
+     "stop_A0": 10
+    }
+   ]
+  },
+  {
+   "o_bundle": [
+    {
+     "opt": "sgd",
+     "lr": 0.003,
+     "mom": 0.9,
+     "eval_every": 100,
+     "steps": 10000,
+     "stop_A0": 3
+    }
+   ]
+  },
+  {
+   "o_bundle": [
+    {
+     "opt": "sgd",
+     "lr": 0.03,
+     "mom": 0.9,
+     "eval_every": 100,
+     "steps": 10000,
+     "stop_A0": 3
+    }
+   ]
+  }
+ ],
+ "axes": {
+  "width": [
+   128,
+   512
+  ],
+  "arm_bundle": [
+   {
+    "arm": "A",
+    "cond": "A"
+   },
+   {
+    "arm": "B",
+    "cond": "B",
+    "stop_B": 3
+   },
+   {
+    "arm": "mixed",
+    "cond": "mixed"
+   },
+   {
+    "arm": "A_s8",
+    "cond": "A",
+    "out_scale": 8
+   }
+  ],
+  "init_seed": [
+   9100,
+   9101,
+   9102,
+   9103,
+   9104,
+   9105,
+   9106,
+   9107,
+   9108,
+   9109,
+   9110,
+   9111,
+   9112,
+   9113,
+   9114,
+   9115,
+   9116,
+   9117,
+   9118,
+   9119
+  ]
+ }
+}

@@ -720,3 +720,8 @@
 - The user asked to pause experiments on the Mac. T15b was stopped partway (at least 40 of 80 runs finished). **No T15b result has been computed or looked at**, so the pre-stated decision rule still applies unchanged.
 - To resume: rerun the same config for all 40 initialisations. The finished runs are deterministic and will be reproduced.
 - Until then, whether SGD facilitates the parity in a transformer stays **open** (T15: +0.28 [-0.94, +0.70]).
+
+## 2026-12-22: T15b resumed; T15c prediction (written before running)
+- The user lifted the pause. T15b resumes on the Mac: the runner skips finished runs (55 intact), so the remaining 25 complete the same 40 pairs. This corrects two earlier notes (E8 process note, T15b pause note) that said a restart overwrites finished runs; it skips them. Results are unaffected. No T15b outcome has been viewed.
+- **T15c (container):** the MLP (width 128, 512) under T15's settings: n 16, batch 64, Adam 3e-4 and SGD 0.003 with momentum 0.9, plus SGD 0.03 with momentum as a learning-rate check. Arms A, B, mixed, A_s8; initialisations 9100-9119. T15 differs from E4 in n, batch, momentum and learning rate, so this checks whether the MLP's facilitation survives those settings.
+- **Prediction:** SGD F > 0 and S > 0 (CIs above 0) at both widths; Adam F < 0. **If SGD F is not > 0 at lr 0.003, T15/T15b say nothing about architecture**, because the MLP itself would not facilitate in that regime.
