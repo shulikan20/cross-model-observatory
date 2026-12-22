@@ -1,0 +1,68 @@
+{
+ "name": "T8_tf_binary_race",
+ "purpose": "INVESTIGATIVE T8: interaction sign in the binary-readout transformer race, SGD vs Adam",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "layers": 2,
+  "data_seed": 0,
+  "K": 20,
+  "binary": true
+ },
+ "grid": [
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ]
+  },
+  {
+   "opt": [
+    "sgd"
+   ],
+   "lr": [
+    0.01
+   ],
+   "mom": [
+    0.9
+   ]
+  }
+ ],
+ "axes": {
+  "cond_bundle": [
+   {
+    "cond": "I",
+    "steps": 10000,
+    "stop": 5
+   },
+   {
+    "cond": "P",
+    "steps": 10000,
+    "stop": 5
+   },
+   {
+    "cond": "mixed",
+    "steps": 6000
+   }
+  ],
+  "init_seed": [
+   7500,
+   7501,
+   7502,
+   7503,
+   7504,
+   7505,
+   7506,
+   7507,
+   7508,
+   7509
+  ]
+ }
+}

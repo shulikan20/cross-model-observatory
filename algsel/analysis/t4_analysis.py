@@ -1,18 +1,19 @@
 """T4 analysis: interaction sign in the transformer under Adam vs SGD (same statistic as E5)."""
-import json, glob, collections, numpy as np
+import json, glob, collections, sys, numpy as np
+RUN = sys.argv[1] if len(sys.argv) > 1 else "T4_tf_optimizer"
 INF = float("inf"); rng = np.random.default_rng(0)
 def first(L, k, t=0.9): return next((l["step"] for l in L if l.get(k, 0) >= t), INF)
 D = collections.defaultdict(dict); CL = collections.defaultdict(list)
-for f in glob.glob("runs/T4_tf_optimizer/raw/*.json"):
+for f in glob.glob(f"runs/{RUN}/raw/*.json"):
     r = json.load(open(f)); c = r["cfg"]; arm = f"{c['opt']}{c['lr']}{'+clip' if c.get('clip') else ''}"
     D[(arm, c["K"], c["init_seed"])][c["cond"]] = r["log"]; CL[arm].append(r.get("clip_frac", 0))
 def boot(x, nb=10000):
     x = np.asarray(x); return float(np.median(x)), *np.percentile([np.median(rng.choice(x, len(x))) for _ in range(nb)], [2.5, 97.5]).tolist()
 for arm in sorted({k[0] for k in D}):
     allr, close, adopt = [], [], collections.Counter()
-    for K in (12, 20, 28):
+    for K in sorted({k[1] for k in D if k[0] == arm}):
         TI, TP, TM = [], [], []
-        for s in range(7100, 7110):
+        for s in sorted({k[2] for k in D if k[0] == arm}):
             L = D.get((arm, K, s), {})
             if len(L) < 3: continue
             ti, tp, tm = first(L["I"], "accI"), first(L["P"], "accP"), first(L["mixed"], "accmixed")

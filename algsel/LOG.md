@@ -558,3 +558,8 @@
   - `temp4` cost for induction < 2.0 (vs 2.65 for 32-way).
   - **Kill:** induction out_scale 4 ≥ 0.85, i.e. no better than the 32-way 0.90.
   - Adam: out_scale ratios within [0.85, 1.15].
+
+## 2026-12-22: T8 prediction, binary-readout transformer race (INVESTIGATIVE; container, in parallel with T7 on the Mac; written before running)
+- **Design:** binary readout; conditions I, P, mixed; K 20; Adam 1e-3 vs SGD 0.01 (momentum 0.9, no warm-up); initialisations 7500–7509. Statistic as in T4: median log(T_mix / min T_iso).
+- **Prediction:** SGD statistic < Adam's (CI-separated) and ≤ 0. Kill: SGD ≥ Adam.
+- **Caveat:** lookup is far faster than induction in the binary task (smoke test), so few races will be close. The facilitation that matters here is lookup → induction, which shows only if the mixed condition is learned faster than lookup alone. That is the facilitation the MLP showed.
