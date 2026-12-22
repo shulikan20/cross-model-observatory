@@ -4,7 +4,7 @@ INF = float("inf"); rng = np.random.default_rng(0)
 import sys
 RUN = sys.argv[1] if len(sys.argv) > 1 else "T5_tf_scale"; KEY = "accP" if "lookup" in RUN else "accI"
 def first(L, k=None, t=0.9):
-    k = k or KEY;:
+    k = k or KEY
     return next((l["step"] for l in L if l.get(k, 0) >= t), INF)
 D = collections.defaultdict(dict); N = collections.defaultdict(list)
 for f in glob.glob(f"runs/{RUN}/raw/*.json"):
