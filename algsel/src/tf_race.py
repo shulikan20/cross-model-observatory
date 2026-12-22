@@ -11,25 +11,35 @@ pi is a fixed random permutation (seed 4242). Trigger tokens are drawn from [0, 
 import argparse, json, math, time
 import torch, torch.nn as nn, torch.nn.functional as F
 
-def make_pi(V):
-    """Random cyclic permutation (no fixed points, so pi(t) != t)."""
-    p = torch.randperm(V, generator=torch.Generator().manual_seed(4242)); pi = torch.empty(V, dtype=torch.long)
-    pi[p] = p.roll(-1); return pi
+def make_pi(V, K=1):
+    """K random cyclic permutations (no fixed points, so pi_k(t) != t). Returns (K, V), or (V,) if K == 1."""
+    gen = torch.Generator().manual_seed(4242); out = []
+    for _ in range(K):
+        p = torch.randperm(V, generator=gen); pi = torch.empty(V, dtype=torch.long); pi[p] = p.roll(-1); out.append(pi)
+    return out[0] if K == 1 else torch.stack(out)
 
 def sample(cond, bs, V, L, pi, g):
+    """If pi is (K, V): position 0 holds a table token V + k (k uniform), and the in-weights answer is pi[k, t]."""
+    K = pi.shape[0] if pi.dim() == 2 else 0
     t = torch.randint(0, V, (bs,), generator=g)
+    if K:
+        k = torch.randint(0, K, (bs,), generator=g); piT = pi[k, t]
+    else:
+        piT = pi[t]
     x = torch.randint(0, V - 1, (bs, L), generator=g)
     x = x + (x >= t[:, None]).long()                 # context tokens avoid t
     p = torch.randint(0, L - 3, (bs,), generator=g)  # trigger position (target at p+1, query at L-1)
     r = torch.randint(0, V - 1, (bs,), generator=g); r = r + (r >= t).long()   # r != t (trigger stays unique)
     if cond == "conflict":   # r != t and r != pi(t)
-        lo, hi = torch.minimum(t, pi[t]), torch.maximum(t, pi[t])
+        lo, hi = torch.minimum(t, piT), torch.maximum(t, piT)
         r = torch.randint(0, V - 2, (bs,), generator=g); r = r + (r >= lo).long(); r = r + (r >= hi).long()
-    tgt = pi[t] if cond == "mixed" else r
+    if K: p = 1 + torch.randint(0, L - 4, (bs,), generator=g)   # keep position 0 for the table token
+    tgt = piT if cond == "mixed" else r
     rows = torch.arange(bs)
     x[rows, p] = t; x[rows, p + 1] = tgt; x[:, L - 1] = t
-    ans = {"mixed": pi[t], "I": r, "P": pi[t], "conflict": r}[cond]
-    return x, ans, r, pi[t]
+    if K: x[:, 0] = V + k
+    ans = {"mixed": piT, "I": r, "P": piT, "conflict": r}[cond]
+    return x, ans, r, piT
 
 class Block(nn.Module):
     def __init__(s, d, h):
@@ -40,8 +50,8 @@ class Block(nn.Module):
         return x + s.mlp(s.l2(x))
 
 class TF(nn.Module):
-    def __init__(s, V, L, d, h, nl):
-        super().__init__(); s.emb = nn.Embedding(V, d); s.pos = nn.Parameter(torch.randn(L, d) * 0.02)
+    def __init__(s, V, L, d, h, nl, K=0):
+        super().__init__(); s.emb = nn.Embedding(V + K, d); s.pos = nn.Parameter(torch.randn(L, d) * 0.02)
         s.blocks = nn.ModuleList([Block(d, h) for _ in range(nl)]); s.ln = nn.LayerNorm(d); s.out = nn.Linear(d, V)
         s.register_buffer("mask", torch.triu(torch.ones(L, L, dtype=torch.bool), 1))
     def forward(s, x):
@@ -51,9 +61,9 @@ class TF(nn.Module):
 
 def run(cfg):
     torch.set_num_threads(1)
-    V, L = cfg["V"], cfg["L"]; pi = make_pi(V)
+    V, L, K = cfg["V"], cfg["L"], cfg.get("K", 1); pi = make_pi(V, K)
     torch.manual_seed(cfg["init_seed"])
-    m = TF(V, L, cfg["d"], cfg["heads"], cfg["layers"])
+    m = TF(V, L, cfg["d"], cfg["heads"], cfg["layers"], K if K > 1 else 0)
     if cfg.get("out_scale"):
         with torch.no_grad(): m.out.weight.mul_(cfg["out_scale"])
     opt = torch.optim.Adam(m.parameters(), lr=cfg["lr"]) if cfg["opt"] == "adam" else \
@@ -77,7 +87,7 @@ def run(cfg):
                 r["a_norm"] = m.out.weight.norm().item()
                 log.append(r)
             if cfg.get("stop") and step > 0:
-                k = cfg["stop"]; key = cfg.get("stop_key", "accM")
+                k = cfg["stop"]; key = cfg.get("stop_key", {"I": "accI", "P": "accP", "mixed": "accmixed"}[cfg["cond"]])
                 if len(log) > k and all(l.get(key, 0) >= 0.95 for l in log[-k:]): break
         x, a, _, _ = sample(cfg["cond"], cfg["bs"], V, L, pi, g)
         loss = F.cross_entropy(m(x), a)

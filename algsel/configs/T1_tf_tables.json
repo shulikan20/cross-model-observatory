@@ -1,0 +1,38 @@
+{
+ "name": "T1_tf_tables",
+ "purpose": "EXPLORATORY: tune in-weights difficulty K (number of mapping tables) so isolated T_P ~ T_I. Adam 1e-3.",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "layers": 2,
+  "bs": 64,
+  "steps": 6000,
+  "eval_every": 100,
+  "opt": "adam",
+  "lr": 0.001,
+  "stop": 5
+ },
+ "axes": {
+  "K": [
+   4,
+   16,
+   64
+  ],
+  "cond": [
+   "I",
+   "P",
+   "mixed"
+  ],
+  "init_seed": [
+   0,
+   1,
+   2
+  ],
+  "data_seed": [
+   0
+  ]
+ }
+}

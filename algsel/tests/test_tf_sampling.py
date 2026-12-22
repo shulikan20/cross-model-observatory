@@ -25,3 +25,17 @@ def test_isolated_other_strategy_at_chance():
     assert abs((a == pt).float().mean().item() - 1 / V) < 0.004      # in-weights answer right only at chance
     x, a, r, pt = sample("P", 200000, V, L, pi, g)
     assert abs((r == a).float().mean().item() - 1 / V) < 0.004       # copying right only at chance
+
+
+def test_tables():
+    piK = make_pi(V, 8); g = torch.Generator().manual_seed(2)
+    for cond in ("mixed", "I", "P", "conflict"):
+        x, a, r, pt = sample(cond, 2000, V, L, piK, g)
+        k = x[:, 0] - V; t = x[:, -1]
+        assert torch.all((k >= 0) & (k < 8)) and torch.all(pt == piK[k, t])
+        assert torch.all((x[:, 1:-1] == t[:, None]).sum(1) == 1)
+        pos = 1 + (x[:, 1:-1] == t[:, None]).float().argmax(1); ctx = x[torch.arange(2000), pos + 1]
+        if cond == "mixed": assert torch.all(ctx == pt) and torch.all(a == pt)
+        if cond == "P": assert torch.all(a == pt)
+        if cond in ("I", "conflict"): assert torch.all(a == ctx)
+        if cond == "conflict": assert torch.all(ctx != pt)
