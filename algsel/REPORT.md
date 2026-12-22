@@ -35,6 +35,7 @@ When two different strategies can each solve the training data, I asked whether 
 
 | id | claim | status |
 |---|---|---|
+| H1-pop | the strategy that is faster in isolation is adopted (population level) | **confirmed** for induction vs lookup in transformers (E5, 10/10) |
 | H1 a–c | same-kind strategies race (winner predictable from isolated runs; no speed-up or slow-down; winner-take-all) | **confirmed** on held-out initialisations (E1b); not independently replicated |
 | H1-e | explained-away clock for abrupt + gradual strategies | **falsified** in shared-unit SGD networks (E2); holds with separated pathways; SGD-specific (P6) |
 | H2 | strategies interact through shared parameters | **supported**: facilitation under SGD, competition under Adam (E2, E4) |
@@ -59,9 +60,12 @@ When two different strategies can each solve the training data, I asked whether 
 2. The sign of the interaction flips with the optimiser.
 3. Same-kind strategies still race cleanly, even in fully shared networks.
 
+10. **The race law for *who wins* extends to two genuinely different algorithms in a transformer.** *(Confirmed, E5.)* The algorithms are in-context induction (copy what followed the trigger earlier) and an in-weights lookup table.
+    - I tuned the lookup's difficulty with the number of tables K. Adoption flips exactly where the isolated learning times cross, in 10/10 non-tie cells across 2- and 3-layer models.
+    - *How fast* the winner is learned shows competition: close races take about 1.45× longer than the faster algorithm alone (Adam; SGD did not train these transformers).
+
 ## In progress
-- **Transformer test:** in-context induction vs an in-weights lookup, a pair of genuinely different algorithms, run on the Mac. The first pilot was too unbalanced (the lookup was learned in 100 steps); I'm tuning the lookup's difficulty.
-- **Same-kind race under Adam (P7):** running in the container.
+- **E6:** does SGD's facilitation overturn the race law's winner prediction? Post hoc, the slower parity won every decided SGD run, while the faster cue won 60/60 Adam runs. Now being tested on fresh seeds.
 
 ## Next
 1. Transformer race: per-seed prediction, clock, and SGD-vs-Adam interaction sign.
