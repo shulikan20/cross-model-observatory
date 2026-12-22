@@ -270,3 +270,10 @@
 - **Status:** confirmed on held-out initialisations, not independently replicated.
 - **Protocol typo, disclosed:** the protocol said "960 runs". The grid as specified (2 optimisers × 2 widths × 4 conditions × 30) is 480 runs, which is what ran. The design is otherwise as written.
 - **Combined reading (hypothesis level).** Whether two strategies cooperate or compete during learning is not a property of the strategies alone. It depends on the optimiser's sensitivity to parameter scale. Under SGD, learning one strategy inflates shared output weights and so speeds up learning of the other. Adam's normalisation removes that channel, and plain competition remains.
+
+## 2026-12-22: P7 same-kind race under Adam (EXPLORATORY; container; `runs/P7_output.txt`)
+- Two 3-parities, Adam 1e-3, MLP and two-tower at width 128. Initialisations 7000–7019 × 3 data streams. Analysed with the E1b code restricted to width 128. The "OVERALL" line counts 3 widths and is not meaningful here.
+- **Observation: coexistence is common under Adam.** 40% of two-tower mixed runs and 17% of MLP mixed runs end with prefA in 0.25–0.75. Under SGD the figure was ≤ 3% (two-tower) and ≤ 7% (MLP).
+  - As a result, the race prediction loses most of its value: paired − base is +0.11 (two-tower) and +0.06 (MLP), with CIs including 0.
+- **Interpretation (hypothesis level), consistent with P6/E4:** under Adam the shrinking residual does not slow the second strategy, because the normalised updates keep their size. So the losing strategy keeps being learned, and the two end up coexisting. Winner-take-all selection is a property of SGD-like dynamics, not of the task.
+- **New hypothesis H6:** the fraction of runs ending in coexistence rises with how strongly the optimiser normalises gradients. Test: interpolate between SGD and Adam, e.g. Adam with large ε, or Adam's β2 → 0 vs SGD with momentum.

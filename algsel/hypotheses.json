@@ -170,5 +170,21 @@
     "E4 confirmatory supported 8/8"
    ]
   ]
+ },
+ {
+  "id": "H6",
+  "statement": "Winner-take-all selection requires residual-proportional (SGD-like) updates; with gradient-normalising optimisers (Adam) both sufficient strategies keep being learned and coexist.",
+  "mode": "investigative",
+  "registered": "2026-12-22",
+  "tests": [
+   "Adam epsilon interpolation (large eps ~ SGD)"
+  ],
+  "status": "proposed (P7: coexistence 40%/17% under Adam vs <=7% SGD)",
+  "history": [
+   [
+    "2026-12-22",
+    "proposed after P7"
+   ]
+  ]
  }
 ]
