@@ -504,3 +504,14 @@
   - It is much weaker than in the MLP: width 128 gave g = 1.31 at s = 2 to 7.08 at s = 16 (speed-up factors). Here it is at most about 1.25×, and it saturates by s = 4.
   - The final LayerNorm is shared by both targets, so it cannot alone explain why induction gets no benefit. Candidate (i), the attention bottleneck, is favoured but not tested directly.
 - **This explains T4 (hypothesis):** in transformer races between induction and lookup, the only scale channel runs from induction to lookup, and it is weak. SGD therefore removes Adam's competition without producing net facilitation.
+
+## 2026-12-22: T6 prediction, attention-bottleneck test (INVESTIGATIVE; written before running)
+- **Second candidate explanation, noticed while designing T6.** Behind the final LayerNorm, scaling the readout ×s multiplies the gradient to *every* upstream parameter by s. Under SGD it is therefore close to a body-wide ×s learning-rate increase, plus a ×s logit temperature. T3 showed that induction's learning time barely depends on lr between 0.03 and 0.1, and T5 used a 500-step warm-up that dominates SGD timing (scratch ≈ 875 steps). So the T5 null may be a sensitivity problem: induction was not lr-limited in that regime. This is not necessarily an attention-specific bottleneck.
+- **Design:**
+  - SGD with momentum 0.9, **no warm-up**, no clip; targets I and P; K 20; initialisations 7300–7309.
+  - Part 1: lr ∈ {0.003, 0.01, 0.03, 0.1}.
+  - Part 2, at lr 0.01: out_scale 4; lr ×4 only for attention sublayers (`attnx4`); lr ×4 for everything except attention and readout (`restx4`: embeddings, MLPs, LayerNorms); lr ×4 for the readout only (`readoutx4`).
+- **Predictions:**
+  - **H9 (attention bottleneck for induction):** for I, `attnx4` ratio < 0.6 and below `restx4`. Kill: `attnx4` ≥ `restx4`.
+  - **Effective-lr account of output scale:** if I is lr-limited at lr 0.01 (T ∝ lr^-β with β > 0.5 between 0.003 and 0.03), then outscale4 on I gives ratio < 0.8. If outscale4 ≈ 1 even then, the null in T5 is not a sensitivity artefact.
+  - For P, `restx4` should help more than `attnx4`. Lookup lives in the embeddings and MLPs; this is a lower-confidence guess.

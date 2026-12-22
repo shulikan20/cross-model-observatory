@@ -1,0 +1,82 @@
+{
+ "name": "T6_tf_bottleneck",
+ "purpose": "INVESTIGATIVE T6: which parameter group limits induction learning under SGD? (attention-bottleneck test)",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "layers": 2,
+  "data_seed": 0,
+  "K": 20,
+  "steps": 8000,
+  "stop": 5,
+  "opt": "sgd",
+  "mom": 0.9
+ },
+ "axes": {
+  "arm_bundle": [
+   {
+    "arm": "lr0.003",
+    "lr": 0.003
+   },
+   {
+    "arm": "lr0.01",
+    "lr": 0.01
+   },
+   {
+    "arm": "lr0.03",
+    "lr": 0.03
+   },
+   {
+    "arm": "lr0.1",
+    "lr": 0.1
+   },
+   {
+    "arm": "outscale4",
+    "lr": 0.01,
+    "out_scale": 4
+   },
+   {
+    "arm": "attnx4",
+    "lr": 0.01,
+    "lr_mult": {
+     "attn": 4
+    }
+   },
+   {
+    "arm": "restx4",
+    "lr": 0.01,
+    "lr_mult": {
+     "rest": 4
+    }
+   },
+   {
+    "arm": "readoutx4",
+    "lr": 0.01,
+    "lr_mult": {
+     "out": 4
+    }
+   }
+  ],
+  "cond": [
+   "I",
+   "P"
+  ],
+  "init_seed": [
+   7300,
+   7301,
+   7302,
+   7303,
+   7304,
+   7305,
+   7306,
+   7307,
+   7308,
+   7309
+  ]
+ }
+}

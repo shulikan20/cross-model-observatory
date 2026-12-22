@@ -66,8 +66,13 @@ def run(cfg):
     m = TF(V, L, cfg["d"], cfg["heads"], cfg["layers"], K if K > 1 else 0)
     if cfg.get("out_scale"):
         with torch.no_grad(): m.out.weight.mul_(cfg["out_scale"])
-    mkopt = lambda: torch.optim.Adam(m.parameters(), lr=cfg["lr"]) if cfg["opt"] == "adam" else \
-        torch.optim.SGD(m.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0))
+    LM = cfg.get("lr_mult", {})   # per-group learning-rate multipliers: attn (attention sublayers), out (readout), rest
+    def grp(n): return "attn" if ".att." in n else "out" if n.startswith("out.") else "rest"
+    def mkopt():
+        G = {}
+        for n, p in m.named_parameters(): G.setdefault(grp(n), []).append(p)
+        pgs = [{"params": v, "lr": cfg["lr"] * LM.get(k, 1.0), "mult": LM.get(k, 1.0)} for k, v in G.items()]
+        return torch.optim.Adam(pgs, lr=cfg["lr"]) if cfg["opt"] == "adam" else torch.optim.SGD(pgs, lr=cfg["lr"], momentum=cfg.get("mom", 0.0))
     g = torch.Generator().manual_seed(cfg["data_seed"]); gp = torch.Generator().manual_seed(12345)
     norms = {"init": m.out.weight.norm().item()}
     if cfg.get("pre"):   # pretraining phase on another condition; the optimiser (and warm-up) restart at the switch
@@ -77,7 +82,7 @@ def run(cfg):
             loss = F.cross_entropy(m(x), a); opt.zero_grad(); loss.backward()
             if cfg.get("clip"): torch.nn.utils.clip_grad_norm_(m.parameters(), cfg["clip"])
             if cfg.get("warmup"):
-                for pg in opt.param_groups: pg["lr"] = cfg["lr"] * min(1.0, (step + 1) / cfg["warmup"])
+                for pg in opt.param_groups: pg["lr"] = cfg["lr"] * pg["mult"] * min(1.0, (step + 1) / cfg["warmup"])
             opt.step()
         norms["switch"] = m.out.weight.norm().item()
         if cfg.get("reset_after_pre") == "out": m.out.load_state_dict(out0)
@@ -109,7 +114,7 @@ def run(cfg):
         gn = torch.nn.utils.clip_grad_norm_(m.parameters(), cfg["clip"] if cfg.get("clip") else float("inf"))
         nclip += int(bool(cfg.get("clip")) and gn.item() > cfg["clip"]); gsum += gn.item(); nst += 1
         if cfg.get("warmup"):
-            for pg in opt.param_groups: pg["lr"] = cfg["lr"] * min(1.0, (step + 1) / cfg["warmup"])
+            for pg in opt.param_groups: pg["lr"] = cfg["lr"] * pg["mult"] * min(1.0, (step + 1) / cfg["warmup"])
         opt.step()
     return {"cfg": cfg, "log": log, "secs": time.time() - t0, "norms": norms, "clip_frac": nclip / max(nst, 1), "mean_gnorm": gsum / max(nst, 1)}
 
