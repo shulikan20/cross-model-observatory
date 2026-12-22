@@ -1,0 +1,6 @@
+T18m_nocue_mlp adam: log(T_A/T_mixed) -0.435 [-0.496,-0.364] = x0.65  medians 1375 vs 2175  n=20
+T18m_nocue_mlp adam: log(T_nocue/T_mixed) -0.434 [-0.485,-0.321] = x0.65  medians 1425 vs 2175  n=20
+T18m_nocue_mlp adam: log(T_A/T_nocue) +0.000 [+0.000,+0.015] = x1.00  medians 1375 vs 1425  n=20
+T18m_nocue_mlp sgd: log(T_A/T_mixed) +0.667 [+0.510,+0.755] = x1.95  medians 2500 vs 1300  n=20
+T18m_nocue_mlp sgd: log(T_nocue/T_mixed) +0.645 [+0.483,+0.770] = x1.91  medians 2475 vs 1300  n=20
+T18m_nocue_mlp sgd: log(T_A/T_nocue) +0.000 [+0.000,+0.024] = x1.00  medians 2500 vs 2475  n=20

@@ -10,10 +10,12 @@
 - **The speed-up can reverse the race** (E6). The cue is faster on its own in all 120 seeds, yet under SGD the parity wins 60/60.
 - **The timing law fails when strategies interact:** it holds with separate pathways and breaks with shared ones (E2).
 - **Stable mixtures follow a threshold rule** (E7). When both strategies survive, a single cutoff on the cue's strength decides which one answers each input (94–99% of decisions explained).
+- **SGD's help also appears in a transformer** on the same task (E9, 160 seeds): the cue speeds up the parity ×1.31. This overturns my earlier impression that it was an MLP-only effect.
+- **Partial:** cue speed sets the sign under SGD: slow cues help, very fast cues harm. The strict test (E10) passed 5 of 6 cells, so it counts as not confirmed. Its Adam part, always harm, was confirmed.
 - **Partial:** the quantitative model of the speed-up captures 70–90% of it (E3).
 
 ## Correction
-- **E8 replicated, but its conclusion was wrong.** The speed-up came from a weak extra clue (the answer token also sits in the context), not from the two strategies helping each other. An evidence-matched control (T12) shows no interaction in the binary transformer under SGD or Adam. So the MLP's optimiser-dependent help between strategies has **not** been shown in transformers. A re-check (T13) confirms that Adam's competition in the transformer (E5) is real (+0.42); SGD weakens it to +0.06 but never turns it into help.
+- **E8 replicated, but its conclusion was wrong.** The speed-up came from a weak extra clue (the answer token also sits in the context), not from the two strategies helping each other. An evidence-matched control (T12) shows no interaction in the binary transformer under SGD or Adam. So for that task pair (induction vs lookup), help between strategies has **not** been shown. A re-check (T13) confirms that Adam's competition in the transformer (E5) is real (+0.42); SGD weakens it to +0.06 but never turns it into help.
 
 ## Investigative findings (designed after earlier results, so weaker evidence)
 - **Transformer, 32-way output:** SGD removes Adam's competition but gives no speed-up (T4).
@@ -22,17 +24,21 @@
   - five explanations ruled out: attention bottleneck, warm-up, 32-way output, output-layer learning speed, final LayerNorm (T6–T10);
   - cause unknown.
 
-- **The MLP's own task in a transformer (T15, 10 seeds):** under Adam the cue slows parity learning ×2.6, as in the MLP. Under SGD the result is inconclusive (interval from strong slowing to strong help). Larger output weights slow the parity, the opposite of the MLP.
+- **Different mechanism in the transformer:** the MLP's help works through larger output weights; in the transformer those show no clear effect (T16).
 - **Learning induction first doesn't speed up lookup** through larger output weights (T14).
 
 ## Running now
-- Nothing. Experiments on the Mac are paused at the user's request. T15b (does SGD make the cue help the parity in a *transformer*? 40 fresh seeds) was stopped partway; no result was looked at.
+- **T18 (Mac):** is E9's baseline fair? It removes the cue completely instead of randomising it. The MLP already passed this check.
+- **E11 (Mac):** confirms Adam's competition on this task in the transformer, 40 fresh seeds.
+
+## How far from a discovery
+- Easy features slowing hard ones is already known (Qiu et al. 2024). What may be new is that optimiser and cue speed *together* decide between help and harm. That needs a full literature check, a rule that predicts the crossover, and a test beyond synthetic tasks.
 
 ## Next
-0. When the Mac is available again: finish T15b. It decides whether the MLP/transformer difference comes from the architecture or from the task.
-1. Write up: MLP results (solid), transformer results (competition and its weakening under SGD), and the E8 correction as a methods lesson.
-2. Why induction ignores output scale: track how the network cancels the gradient boost in the first ~200 steps.
-3. Later: use these networks, where the strategy in use is known, as a benchmark for representational-similarity methods.
+1. Find what carries SGD's help in the transformer.
+2. Build and test a rule for where help turns into harm.
+3. Repeat the design on images with a planted shortcut.
+4. Write up, including the E8 correction as a methods lesson.
 
 ## Where to look
 - `REPORT.md`: plain-language results and the hypothesis board.

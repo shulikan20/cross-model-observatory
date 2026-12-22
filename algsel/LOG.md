@@ -757,3 +757,6 @@
 - **T18 (INVESTIGATIVE; Mac), baseline check:** in "alone" runs the cue block is random noise, which might slow the parity and fake a facilitation (the kind of flaw that sank E8). New arm: no cue at all (alpha 0), same initialisations as E9's Mac half. **T18m:** the same for the MLP (T17 settings, SGD and Adam, initialisations 9500-9519).
   - **Prediction:** log(T_nocue / T_mixed) stays above 0 under SGD in both (CI excluding 0). **Kill:** CI includes 0 or is negative in either; that architecture's "SGD help" is then withdrawn as help relative to having no cue.
 - **E11 (CONFIRMATORY; Mac):** Adam 3e-4, MLP task in the transformer, 40 fresh initialisations 10200-10239 (T15 had 10: F = -0.96). **Prediction:** F < 0, CI upper bound < 0. **Fails** otherwise. No seeds will be added.
+
+## 2026-12-22: T18m result (MLP baseline check)
+- **T18m (INVESTIGATIVE; container, 120 runs): prediction supported.** log(T_nocue / T_mixed) under SGD +0.645 [+0.483, +0.770] = x1.91, the same as against the random cue (x1.95). A random slow cue does not slow the parity (ratio 1.00 for both optimisers). Adam competition also unchanged (-0.434 vs -0.435). The MLP facilitation is help relative to having no cue at all.
