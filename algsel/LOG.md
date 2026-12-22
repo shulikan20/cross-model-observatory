@@ -253,3 +253,20 @@
   - The explained-away clock assumes progress ∝ residual, which is true for SGD but not for Adam, whose per-parameter normalisation keeps step sizes up as the residual shrinks.
   - **Result:** the clock is an SGD-specific law. For Adam, "explaining away" is weaker than the residual predicts.
 - **Observation:** depth 2 shows weak facilitation (R −0.34) despite a strong ×3.9 scale effect. The link between the scale effect and facilitation is not one-to-one. A candidate reason: in depth 2 the cue's growth is spread over two layers.
+
+## 2026-12-22: E4 optimiser dependence (CONFIRMATORY, pre-registered, run once on the Mac; `runs/E4_analysis_output.txt`)
+- Fresh initialisations 6000–6029.
+
+  | optimiser | width | facilitation (T_iso / T_mix) | output ×8 speed-up |
+  |---|---|---|---|
+  | SGD | 128 | ×1.86 [1.76, 2.06] | ×4.37 |
+  | SGD | 512 | ×1.52 [1.44, 1.60] | ×2.42 |
+  | Adam | 128 | ×0.66 [0.63, 0.69] | ×0.94 |
+  | Adam | 512 | ×0.51 [0.48, 0.53] | ×0.82 |
+
+- **Pre-registered verdict: supported, 8/8 criteria.**
+  - Under SGD, a previously learned cue accelerates the parity, and output scale accelerates it too.
+  - Under Adam, the same cue *slows* the parity (classic competition), and output scale has no accelerating effect.
+- **Status:** confirmed on held-out initialisations, not independently replicated.
+- **Protocol typo, disclosed:** the protocol said "960 runs". The grid as specified (2 optimisers × 2 widths × 4 conditions × 30) is 480 runs, which is what ran. The design is otherwise as written.
+- **Combined reading (hypothesis level).** Whether two strategies cooperate or compete during learning is not a property of the strategies alone. It depends on the optimiser's sensitivity to parameter scale. Under SGD, learning one strategy inflates shared output weights and so speeds up learning of the other. Adam's normalisation removes that channel, and plain competition remains.

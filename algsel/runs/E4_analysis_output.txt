@@ -1,0 +1,6 @@
+sgd  w128: n=30  F (log T_iso/T_mix) +0.619 [+0.567,+0.724] (x1.86) crit=True | S (log scale-8 speed-up) +1.476 [+1.407,+1.496] (x4.37) crit=True
+sgd  w512: n=30  F (log T_iso/T_mix) +0.418 [+0.365,+0.473] (x1.52) crit=True | S (log scale-8 speed-up) +0.885 [+0.838,+0.934] (x2.42) crit=True
+adam w128: n=30  F (log T_iso/T_mix) -0.418 [-0.460,-0.365] (x0.66) crit=True | S (log scale-8 speed-up) -0.063 [-0.076,-0.015] (x0.94) crit=True
+adam w512: n=30  F (log T_iso/T_mix) -0.681 [-0.743,-0.629] (x0.51) crit=True | S (log scale-8 speed-up) -0.193 [-0.234,-0.140] (x0.82) crit=True
+OVERALL: supported (8/8 criteria)
+(user's Mac, 480 runs, 135 s)

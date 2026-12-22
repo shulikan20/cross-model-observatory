@@ -43,7 +43,7 @@
    "E1",
    "E2"
   ],
-  "status": "H2-fac supported for abrupt+gradual in shared-unit MLPs (E2)",
+  "status": "H2-fac under SGD (E2,E4); H2-comp under Adam (E4) for abrupt+gradual",
   "history": [
    [
     "2026-12-21",
@@ -52,6 +52,10 @@
    [
     "2026-12-21",
     "E2: facilitation 4/4 MLP cells"
+   ],
+   [
+    "2026-12-22",
+    "E4: sign of interaction depends on optimiser"
    ]
   ]
  },
@@ -143,7 +147,7 @@
   "tests": [
    "P5 reset-out / reset-hidden / random-label sham / out_scale"
   ],
-  "status": "supported qualitatively (P5); quantitative scale-aware clock partial (E3: explains ~70-90% of log deviation, residual facilitation x1.2-2)",
+  "status": "supported: qualitative causal (P5), optimiser dependence confirmed (E4 8/8); quantitative clock partial (E3)",
   "history": [
    [
     "2026-12-21",
@@ -160,6 +164,10 @@
    [
     "2026-12-22",
     "P6: Adam removes both scale effect and facilitation (prediction confirmed, exploratory); SGD variants all show both; depth2 weak facilitation"
+   ],
+   [
+    "2026-12-22",
+    "E4 confirmatory supported 8/8"
    ]
   ]
  }
