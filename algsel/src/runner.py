@@ -25,6 +25,7 @@ if __name__ == "__main__":
         ax = dict(sub); ax.update(axes)
         for vals in itertools.product(*ax.values()):
             cfg = dict(base); cfg.update(dict(zip(ax.keys(), vals)))
+            for kb in [k for k in cfg if k.endswith("_bundle")]: cfg.update(cfg.pop(kb))   # axis value that sets several keys together
             jobs.append((cfg, f"{d}/raw/{key(cfg)}.json"))
     t0 = time.time()
     with Pool(a.procs) as p:

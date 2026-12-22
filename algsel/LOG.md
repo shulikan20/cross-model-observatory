@@ -442,3 +442,21 @@
 - **Question:** does SGD with momentum 0.9, linear warm-up (500 steps) and gradient clipping (1.0) train the E5 transformer (2 layers) on induction (I) and lookup (P) alone?
 - **Grid:** lr ∈ {0.03, 0.1, 0.3, 1.0}, 3 initialisations, 10k steps.
 - **Purpose:** a prerequisite for testing the output-scale account in transformers. No prediction; a setting is chosen from this run for later work.
+
+## 2026-12-22: T3 result, and the T4 prediction (written before T4 runs)
+- **T3 (exploratory, Mac).** SGD with momentum 0.9 and 500 warm-up steps trains the E5 transformer:
+  - **lr 0.03 and 0.1:** induction and lookup alone each reach 95% in 700–1,200 steps.
+  - **lr 0.3:** induction stalls at 0.76–0.90; lookup still reaches 95%.
+  - **lr 1.0:** fails.
+  - **Observation:** the output-weight norm grows much more for lookup (10–28) than for induction (7–9).
+  - **Caveat found in the smoke test:** with clip 1.0, clipping is active on about 100% of early steps. That makes "SGD + clip" close to normalised-gradient descent, which could remove the scale channel just as Adam does. T4 therefore includes an unclipped SGD arm (lr 0.03).
+- **T4 (INVESTIGATIVE).** Three arms:
+  - Adam 1e-3;
+  - SGD 0.1 + clip;
+  - SGD 0.03 without clip.
+
+  K ∈ {12, 20, 28}, initialisations 7100–7109, 2 layers. Statistic as in E5: median log(T_mix / min T_iso), times to 90%.
+- **Predictions:**
+  - **(a)** Adam replicates E5: competition, statistic > 0.
+  - **(b)** If the output-scale mechanism carries over, unclipped SGD gives a statistic below Adam's, with a CI that excludes Adam's median, and ≤ 0. Kill: unclipped SGD ≥ Adam.
+  - **(c)** SGD + clip is no lower than Adam, because normalisation removes scale. This one is a guess at low confidence.

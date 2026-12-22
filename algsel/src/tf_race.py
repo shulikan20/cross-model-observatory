@@ -70,7 +70,7 @@ def run(cfg):
         torch.optim.SGD(m.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0))
     g = torch.Generator().manual_seed(cfg["data_seed"]); gp = torch.Generator().manual_seed(12345)
     probes = {k: sample(k, 1000, V, L, pi, gp) for k in ("I", "P", "mixed", "conflict")}
-    log = []; t0 = time.time()
+    log = []; t0 = time.time(); nclip = 0; gsum = 0.0; nst = 0
     for step in range(cfg["steps"] + 1):
         if step % cfg["eval_every"] == 0:
             with torch.no_grad():
@@ -92,11 +92,12 @@ def run(cfg):
         x, a, _, _ = sample(cfg["cond"], cfg["bs"], V, L, pi, g)
         loss = F.cross_entropy(m(x), a)
         opt.zero_grad(); loss.backward()
-        if cfg.get("clip"): torch.nn.utils.clip_grad_norm_(m.parameters(), cfg["clip"])
+        gn = torch.nn.utils.clip_grad_norm_(m.parameters(), cfg["clip"] if cfg.get("clip") else float("inf"))
+        nclip += int(bool(cfg.get("clip")) and gn.item() > cfg["clip"]); gsum += gn.item(); nst += 1
         if cfg.get("warmup"):
             for pg in opt.param_groups: pg["lr"] = cfg["lr"] * min(1.0, (step + 1) / cfg["warmup"])
         opt.step()
-    return {"cfg": cfg, "log": log, "secs": time.time() - t0}
+    return {"cfg": cfg, "log": log, "secs": time.time() - t0, "clip_frac": nclip / max(nst, 1), "mean_gnorm": gsum / max(nst, 1)}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--cfg", required=True); ap.add_argument("--out")
