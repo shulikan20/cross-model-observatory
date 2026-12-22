@@ -1,0 +1,74 @@
+{
+ "name": "T13_tf_competition_corrected",
+ "purpose": "INVESTIGATIVE T13: 32-way transformer interaction against an evidence-matched baseline (min(T_I, T_Pbag))",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "layers": 2,
+  "data_seed": 0
+ },
+ "grid": [
+  {
+   "arm_bundle": [
+    {
+     "arm": "adam",
+     "opt": "adam",
+     "lr": 0.001
+    },
+    {
+     "arm": "sgd",
+     "opt": "sgd",
+     "lr": 0.03,
+     "mom": 0.9,
+     "warmup": 500
+    }
+   ]
+  }
+ ],
+ "axes": {
+  "cond_bundle": [
+   {
+    "cond": "I",
+    "steps": 8000,
+    "stop": 5
+   },
+   {
+    "cond": "P",
+    "steps": 8000,
+    "stop": 5
+   },
+   {
+    "cond": "Pbag",
+    "steps": 8000,
+    "stop": 5
+   },
+   {
+    "cond": "mixed",
+    "steps": 8000,
+    "stop": 5
+   }
+  ],
+  "K": [
+   16,
+   20,
+   24
+  ],
+  "init_seed": [
+   8100,
+   8101,
+   8102,
+   8103,
+   8104,
+   8105,
+   8106,
+   8107,
+   8108,
+   8109
+  ]
+ }
+}

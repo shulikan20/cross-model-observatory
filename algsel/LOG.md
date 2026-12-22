@@ -653,3 +653,10 @@
 - **Knock-on concern:** E5 and T4 (32-way) measured competition as T_mix vs min(T_I, T_P). The mixed condition carries the same extra cue, which should *speed up* mixed. So the competition E5 found under Adam (+0.37) is, if anything, an underestimate. But T4's "SGD ≈ 0" could be real competition cancelled by the cue.
 - **Next:** T13 re-measures 32-way transformer interaction against an evidence-matched baseline, min(T_I, T_Pbag), under Adam and SGD.
 - **Diagnosis category for the original misreading:** the measurement did not isolate the variable. The control "lookup alone" removed both the second strategy *and* the extra evidence. This violates "a control should destroy only the information under test".
+
+## 2026-12-22: T13 prediction (written before running)
+- **Design:** 32-way transformer as in E5/T4 (2 layers); K ∈ {16, 20, 24}; Adam 1e-3 vs SGD 0.03 (momentum 0.9, warm-up 500); conditions I, P, Pbag, mixed; initialisations 8100–8109.
+- **Statistics:** the original, log(T_mix / min(T_I, T_P)), and the corrected, log(T_mix / min(T_I, T_Pbag)).
+- **Predictions:**
+  - **(a)** Adam corrected statistic > 0 with a CI excluding 0, i.e. E5's competition survives the corrected baseline. **Kill:** CI includes 0 or lies below it, in which case E5's competition claim must be withdrawn.
+  - **(b)** SGD corrected ≥ SGD original. Whether SGD then shows competition is left open.
