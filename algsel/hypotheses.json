@@ -35,6 +35,10 @@
    [
     "2026-12-22",
     "E5: H1-pop 10/10, per-seed 0.94"
+   ],
+   [
+    "2026-12-22",
+    "E6: race winner prediction reversed under SGD facilitation (0/60 correct); under Adam both strategies coexist at 20k (partial)"
    ]
   ]
  },
@@ -200,6 +204,22 @@
    [
     "2026-12-22",
     "P10 long-budget test"
+   ]
+  ]
+ },
+ {
+  "id": "H3-prime",
+  "statement": "Under logistic loss, the parity is slowly re-selected over the linear cue (uniform margin vs boundary-limited margin): conflict preference drifts toward parity with long training, under both optimisers.",
+  "mode": "investigative",
+  "registered": "2026-12-22",
+  "tests": [
+   "long runs 100k steps, Adam alpha 0.1 and SGD alpha 0.3"
+  ],
+  "status": "proposed (E6 post-hoc drift)",
+  "history": [
+   [
+    "2026-12-22",
+    "proposed after E6"
    ]
   ]
  }

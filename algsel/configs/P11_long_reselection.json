@@ -1,0 +1,78 @@
+{
+ "name": "P11_long_reselection",
+ "purpose": "INVESTIGATIVE H3-prime: long training (100k steps) mixed parity+cue; does prefA drift toward parity? Adam alpha 0.1; SGD alpha 0.3; plus SGD alpha 0.1 reference.",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "bs": 32,
+  "steps": 100000,
+  "eval_every": 1000,
+  "arch": "mlp",
+  "width": 128,
+  "cond": "mixed"
+ },
+ "grid": [
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ],
+   "lin": [
+    {
+     "d": 10,
+     "alpha": 0.1
+    },
+    {
+     "d": 10,
+     "alpha": 0.3
+    }
+   ]
+  },
+  {
+   "opt": [
+    "sgd"
+   ],
+   "lr": [
+    0.1
+   ],
+   "lin": [
+    {
+     "d": 10,
+     "alpha": 0.1
+    },
+    {
+     "d": 10,
+     "alpha": 0.3
+    }
+   ]
+  }
+ ],
+ "axes": {
+  "init_seed": [
+   6200,
+   6201,
+   6202,
+   6203,
+   6204,
+   6205,
+   6206,
+   6207,
+   6208,
+   6209
+  ],
+  "data_seed": [
+   0
+  ]
+ }
+}

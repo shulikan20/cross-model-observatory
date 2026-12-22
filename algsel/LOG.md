@@ -382,3 +382,15 @@
 - **Combined picture:**
   - **Which** strategy wins follows the race law: the faster one in isolation wins. This holds for two parities in MLPs and for induction vs lookup in transformers.
   - **How fast** the winner is learned depends on how the strategies interact through shared parameters. SGD with a shared output scale gives facilitation; Adam gives competition, here and in the MLP (E4).
+
+## 2026-12-22: E6 race reversal (CONFIRMATORY, pre-registered, run once on the Mac; `runs/E6_analysis_output.txt`)
+- Fresh initialisations 6100–6129. In 120/120 initialisations the cue is faster in isolation (precondition met in all cells).
+- **SGD: the reversal is confirmed.** The slower parity wins in 60/60 runs; race-winner accuracy 0/30 at both widths, Wilson upper bound 0.11.
+- **Adam: the prediction is not met,** and not because the race law held: 60/60 runs end with intermediate conflict preference (prefA about 0.4), so no run is "decided".
+- **Pre-registered verdict: partial.**
+- **Post-hoc diagnostics (exploratory):**
+  - **Adam:** the cue dominates early (prefA 0.05 at 1k steps). The parity is nevertheless learned fully (accA0 = 1.0 by 5k). At 20k both strategies work alone (parity probe with the cue zeroed 1.00; cue-only probe 0.79). This is functional coexistence of two pathways, with conflict preference drifting toward the parity (0.05 → 0.4).
+  - **SGD:** the cue-only probe falls to 0.54 (near chance). The parity takes over and the cue's contribution largely disappears.
+- **Diagnosis:** the binary adoption readout (thresholds 0.25/0.75) assumes winner-take-all with two constant-magnitude features. With a continuous cue whose margin varies with |u·z|, an additive mixture of both pathways gives intermediate prefA. The readout failed to classify; it did not misclassify.
+- **New hypothesis H3′ (a specific form of H3):** under logistic loss, the parity is gradually re-selected over the linear cue on long timescales. The parity can give every input the same margin, while the cue's margin shrinks near its decision boundary, so the loss keeps pushing weight toward the parity.
+  - **Predictions:** prefA keeps rising under Adam toward > 0.75 with long training; under SGD at α 0.3 (cue-dominated at 20k, E2), prefA rises with long training.

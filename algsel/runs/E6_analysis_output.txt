@@ -1,0 +1,10 @@
+('sgd', 128): n=30 L faster in isolation 1.00 (precondition ok) | decided 30, coexist 0 | race-winner accuracy 0/30 = 0.00 Wilson [-0.00,0.11] | parity adopted 1.00 | prediction met: True
+('sgd', 512): n=30 L faster in isolation 1.00 (precondition ok) | decided 30, coexist 0 | race-winner accuracy 0/30 = 0.00 Wilson [-0.00,0.11] | parity adopted 1.00 | prediction met: True
+('adam', 128): n=30 L faster in isolation 1.00 (precondition ok) | decided 0, coexist 30 | race-winner accuracy 0/0 = 0.00 Wilson [nan,nan] | parity adopted 0.00 | prediction met: False
+('adam', 512): n=30 L faster in isolation 1.00 (precondition ok) | decided 0, coexist 30 | race-winner accuracy 0/0 = 0.00 Wilson [nan,nan] | parity adopted 0.00 | prediction met: False
+OVERALL: partial
+-- post-hoc diagnostics (exploratory) --
+('adam', 128) prefA median @1k/2k/5k/10k/20k [0.05, 0.07, 0.19, 0.28, 0.39] | accA0 [0.57, 0.84, 1.0, 1.0, 1.0] | final cue-only probe accB 0.79
+('adam', 512) prefA median @1k/2k/5k/10k/20k [0.04, 0.08, 0.2, 0.3, 0.42] | accA0 [0.57, 0.86, 1.0, 1.0, 1.0] | final accB 0.78
+('sgd', 128)  prefA median @1k/2k/5k/10k/20k [0.29, 0.68, 0.83, 0.88, 0.91] | accA0 [0.62, 1.0, 1.0, 1.0, 1.0] | final accB 0.54
+('sgd', 512)  prefA median @1k/2k/5k/10k/20k [0.23, 0.6, 0.79, 0.84, 0.88] | accA0 [0.61, 1.0, 1.0, 1.0, 1.0] | final accB 0.55
