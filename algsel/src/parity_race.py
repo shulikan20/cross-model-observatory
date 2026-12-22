@@ -70,13 +70,26 @@ class MLP(nn.Module):
         s.f = nn.Sequential(*L); s.out = nn.Linear(d, 1)
     def forward(s, x): return s.out(s.f(x)).squeeze(-1)
 
+class BitTF(nn.Module):
+    """Transformer on the MLP task: one token per bit (bit value * learned vector + position), one token for the
+    linear-cue block (also the read-out position). The scalar read-out matches the MLP's."""
+    def __init__(s, n, dz, d=64, h=2, nl=2):
+        super().__init__(); from tf_race import Block
+        s.n = n; s.val = nn.Parameter(torch.randn(n, d) * 0.2); s.pos = nn.Parameter(torch.randn(n + 1, d) * 0.2)
+        s.cue = nn.Linear(dz, d, bias=False); s.blocks = nn.ModuleList([Block(d, h) for _ in range(nl)])
+        s.ln = nn.LayerNorm(d); s.out = nn.Linear(d, 1)
+    def forward(s, x):
+        z = torch.cat([x[:, :s.n, None] * s.val, s.cue(x[:, s.n:])[:, None]], 1) + s.pos
+        for b in s.blocks: z = b(z, None)
+        return s.out(s.ln(z[:, -1])).squeeze(-1)
+
 def run(cfg):
     torch.set_num_threads(1)
     n, SA, SB = cfg["n"], cfg["SA"], cfg["SB"]
     s_act[0] = cfg.get("act", "relu")
     torch.manual_seed(cfg["init_seed"])
     lin = cfg.get("lin"); nin = n + (lin["d"] if lin else 0)
-    m = TwoTower(nin, cfg["width"], cfg.get("split"), cfg.get("t1_all", False)) if cfg.get("arch") == "twotower" else MLP(nin, cfg["width"], cfg.get("depth", 1))
+    m = BitTF(n, lin["d"], cfg.get("d", 64), cfg.get("heads", 2), cfg.get("layers", 2)) if cfg.get("arch") == "tf" else TwoTower(nin, cfg["width"], cfg.get("split"), cfg.get("t1_all", False)) if cfg.get("arch") == "twotower" else MLP(nin, cfg["width"], cfg.get("depth", 1))
     if cfg.get("out_scale"):
         with torch.no_grad():
             for mod in ([m.a.out, m.b.out] if isinstance(m, TwoTower) else [m.out]): mod.weight.mul_(cfg["out_scale"])
@@ -101,6 +114,7 @@ def run(cfg):
         other = [i for i in range(n) if i not in SA and i not in SB]
     norms = {}
     def nrm(tag):
+        if isinstance(m, BitTF): norms[tag] = dict(a=m.out.weight.norm().item()); return
         W1 = m.a.f[0].weight if isinstance(m, TwoTower) else m.f[0].weight; a = m.a.out.weight if isinstance(m, TwoTower) else m.out.weight
         norms[tag] = dict(a=a.norm().item(), W1_bits=W1[:, :n].norm().item(), W1_z=W1[:, n:].norm().item(),
                           b1=(m.a.f[0].bias if isinstance(m, TwoTower) else m.f[0].bias).norm().item())
@@ -145,6 +159,8 @@ def run(cfg):
         x, y = sample(n, SA, SB, pre["cond"] if step < pre["steps"] else cfg["cond"], cfg["bs"], g, lin)
         loss = torch.nn.functional.softplus(-y * m(x)).mean() if cfg.get("loss", "logistic") == "logistic" \
             else torch.clamp(1 - y * m(x), min=0).mean()
+        if cfg.get("warmup"):
+            for pg in opt.param_groups: pg["lr"] = cfg["lr"] * min(1.0, (step + 1) / cfg["warmup"])
         opt.zero_grad(); loss.backward(); opt.step()
     final = None
     if lin and cfg.get("final_bins"):   # H7: conflict preference as a function of |u.z| at the end of training

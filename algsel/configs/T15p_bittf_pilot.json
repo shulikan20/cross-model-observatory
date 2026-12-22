@@ -1,0 +1,61 @@
+{
+ "name": "T15p_bittf_pilot",
+ "purpose": "EXPLORATORY T15 pilot: which settings let a transformer learn the parity (A) alone?",
+ "base": {
+  "arch": "tf",
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "bs": 64,
+  "eval_every": 200,
+  "steps": 10000,
+  "stop_A0": 3,
+  "cond": "A",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0
+ },
+ "grid": [
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.0003,
+    0.001
+   ]
+  },
+  {
+   "opt": [
+    "sgd"
+   ],
+   "mom": [
+    0.9
+   ],
+   "lr": [
+    0.003,
+    0.01,
+    0.03
+   ]
+  }
+ ],
+ "axes": {
+  "n": [
+   10,
+   16
+  ],
+  "init_seed": [
+   9000,
+   9001
+  ]
+ }
+}

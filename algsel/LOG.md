@@ -691,3 +691,7 @@
 - **Observation:** from scratch, a larger readout does speed lookup under SGD (T5b: 0.90 at x2, 0.80 at x4). After induction pretraining, a x2.5 norm does not. The channel therefore depends on the state of the body, not only on readout norm.
 - **Conclusion:** no route by which one strategy facilitates the other has been found in this transformer, in either direction (T5, T14).
 - **Open:** whether the MLP/transformer difference comes from the architecture or from the task pair. All MLP results use parity + linear cue; all transformer results use induction + lookup, so the two are confounded.
+
+## 2026-12-22: T15 pilot (EXPLORATORY): the MLP's task in a transformer
+- **Why:** MLP results use parity + linear cue, transformer results use induction + lookup. "Facilitation does not carry over to transformers" therefore confounds architecture with task.
+- **Pilot:** a 2-layer transformer with one token per bit plus one cue token (scalar read-out, logistic loss, as in the MLP), trained on the parity alone. n in {10, 16}; Adam 3e-4 / 1e-3; SGD momentum 0.9, lr 0.003 / 0.01 / 0.03; 2 initialisations; 10k steps. No prediction; it only selects a trainable setting per optimiser, from the parity-alone condition.
