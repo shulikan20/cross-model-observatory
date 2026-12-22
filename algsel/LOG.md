@@ -482,3 +482,16 @@
   - **(1) SGD:** out_scale 8 ratio < 0.8, monotonic in scale. **Kill:** ratio ≥ 0.9, meaning the scale channel does not carry over.
   - **(2) SGD:** preP ratio < 1, and the output reset brings it back towards 1; sham ≈ 1.
   - **(3) Adam:** out_scale ratios within [0.85, 1.15].
+
+## 2026-12-22: T5 result (INVESTIGATIVE; Mac; `runs/T5_output.txt`)
+- **(1) falsified (kill criterion met).** Under SGD, out_scale 2 / 4 / 8 gives induction speed ratios 0.94 / 0.94 / 1.00. The output-scale channel that carries MLP facilitation is absent for induction in this transformer.
+- **(2) falsified in direction.** Pretraining on lookup *slows* induction: SGD ×2.74, Adam ×3.74.
+  - The random-label sham also slows it (×1.80 / ×1.55), so part of the slowdown is a generic cost of a previously trained network.
+  - Under SGD, resetting the output layer removes most of the lookup-specific slowdown (×2.74 → ×1.37, near or below the sham). Under Adam it barely helps (×3.23).
+  - **Interpretation (hypothesis):** under SGD, interference sits mostly in the committed readout; under Adam, in the body.
+- **(3) falsified.** Adam out_scale slows induction monotonically (×1.09 / ×1.22 / ×1.45), outside the predicted ±15% band.
+- **Diagnosis:** the intervention reached its target (the output norm was changed as intended) but learning speed did not change, i.e. "representation changed, behaviour didn't". Candidate causes, to be tested rather than assumed:
+  - **(i)** induction is bottlenecked by attention (QK) learning, whose gradient is not simply proportional to readout scale;
+  - **(ii)** the final LayerNorm before the readout.
+- **Next:** T5b, the same scale manipulation on the *lookup* target (a feed-forward in-weights mapping, closer to the MLP case). If lookup speeds up with scale under SGD, the channel is circuit-specific.
+- **Transformer conclusion so far:** SGD removes the competition seen under Adam (T4) but produces no facilitation. The MLP mechanism does not transfer.

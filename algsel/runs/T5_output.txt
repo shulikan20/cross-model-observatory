@@ -1,0 +1,15 @@
+adam: scratch median T_I 550
+  preP           speed ratio T/T_scratch 3.74 [3.13,3.91] n=10 | out-norm at switch / init 2.19
+  preP_resetout  speed ratio T/T_scratch 3.23 [3.00,3.73] n=10 | out-norm at switch / init 2.19
+  preR_sham      speed ratio T/T_scratch 1.55 [1.50,1.62] n=10 | out-norm at switch / init 0.81
+  scale2         speed ratio T/T_scratch 1.09 [1.04,1.09] n=10 | out-norm at switch / init 1.00
+  scale4         speed ratio T/T_scratch 1.22 [1.18,1.27] n=10 | out-norm at switch / init 1.00
+  scale8         speed ratio T/T_scratch 1.45 [1.41,1.55] n=10 | out-norm at switch / init 1.00
+sgd: scratch median T_I 875
+  preP           speed ratio T/T_scratch 2.74 [2.56,3.24] n=10 | out-norm at switch / init 3.52
+  preP_resetout  speed ratio T/T_scratch 1.37 [1.32,1.41] n=10 | out-norm at switch / init 3.52
+  preR_sham      speed ratio T/T_scratch 1.80 [1.75,1.85] n=10 | out-norm at switch / init 0.60
+  scale2         speed ratio T/T_scratch 0.94 [0.94,1.00] n=10 | out-norm at switch / init 1.00
+  scale4         speed ratio T/T_scratch 0.94 [0.91,1.00] n=10 | out-norm at switch / init 1.00
+  scale8         speed ratio T/T_scratch 1.00 [0.97,1.06] n=10 | out-norm at switch / init 1.00
+(user's Mac; 140 runs; 509 s)
