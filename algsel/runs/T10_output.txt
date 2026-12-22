@@ -1,0 +1,11 @@
+sgd I: scratch median T 7750 (not reached 0/10)
+   scale2  T/T_scratch 1.00 [0.99,1.02] n=10
+   scale4  T/T_scratch 0.98 [0.97,1.00] n=10
+   scale8  T/T_scratch 0.98 [0.97,1.00] n=10
+   bodyx4  T/T_scratch 0.39 [0.38,0.40] n=10
+sgd P: scratch median T 1925 (not reached 0/10)
+   scale2  T/T_scratch 0.90 [0.87,0.91] n=10
+   scale4  T/T_scratch 0.69 [0.63,0.72] n=10
+   scale8  T/T_scratch 0.46 [0.44,0.51] n=10
+   bodyx4  T/T_scratch 0.45 [0.43,0.46] n=10
+(user's Mac; 100 runs; 708 s; no final LayerNorm)

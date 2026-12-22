@@ -591,3 +591,19 @@
   - **Prediction:** if the final LayerNorm cancels the scale channel, induction out_scale 4 ratio < 0.7. **Kill:** ≥ 0.9.
 - **T8b (container):** SGD binary race, conditions P and mixed, readout trainable vs frozen; initialisations 7500–7509.
   - **Prediction (MLP analogy, P9):** the facilitation log(T_mix / T_P) ≈ −0.45 with a trainable readout shrinks towards 0 when frozen (|frozen| < half of trainable). **Kill:** frozen ≤ trainable, i.e. facilitation as large or larger.
+
+## 2026-12-22: T8b and T10 results; E8 pre-registered
+- **T8b (INVESTIGATIVE; container; `runs/T8b_output.txt`): prediction not met, kill not met.**
+  - Freezing the readout reduces SGD race facilitation from −0.447 [−0.504, −0.361] to −0.275 [−0.345, −0.215], a 38% reduction against a predicted > 50%.
+  - Unlike the MLP (P9, where freezing abolished it), most of the transformer facilitation does not need readout learning. The non-readout channel is unidentified.
+- **T10 (INVESTIGATIVE; Mac; `runs/T10_output.txt`): kill met.** Without the final LayerNorm, induction's out_scale ratios are 1.00 / 0.98 / 0.98. The LayerNorm is not why induction ignores readout scale.
+  - Lookup's channel becomes stronger and MLP-like: 0.90 / 0.69 / 0.46.
+- **Summary of the induction-insensitivity hunt.** Ruled out:
+  - 32-way output (T7);
+  - attention-specific bottleneck (T6);
+  - warm-up (T6);
+  - readout relative learning speed (T9);
+  - final LayerNorm (T10).
+
+  Observed (diagnosis, 2 initialisations): the readout scale persists, but its gradient boost to the body collapses from about 5× to about 1.2× within about 200 steps. The body adapts in a way that cancels the readout gain for induction. Cause unidentified; the thread is parked.
+- **E8 pre-registered** (`docs/04i_protocol_E8.md`): a confirmatory test of T8/T8b on fresh initialisations 8000–8019 across K 12 / 20 / 28.

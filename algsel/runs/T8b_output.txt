@@ -1,0 +1,3 @@
+freeze_out=False: median T_P 1825  T_mix 1250 | log(T_mix/T_P) -0.447 [-0.504,-0.361] n=10
+freeze_out=True: median T_P 1800  T_mix 1375 | log(T_mix/T_P) -0.275 [-0.345,-0.215] n=10
+(container; 40 runs; 369 s)
