@@ -1,0 +1,84 @@
+{
+ "name": "P20_degree_pilot",
+ "purpose": "PILOT: parity-alone learning times by degree",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "bs": 32,
+  "steps": 40000,
+  "eval_every": 50,
+  "lin": {
+   "d": 10,
+   "alpha": 0.0
+  },
+  "arch": "mlp",
+  "stop_A0": 3,
+  "width": 128,
+  "data_seed": 0,
+  "zero_B_probe": true,
+  "opt": "sgd",
+  "lr": 0.1,
+  "cond": "A"
+ },
+ "axes": {
+  "init_seed": [
+   1,
+   2,
+   3
+  ],
+  "k_bundle": [
+   {
+    "deg": 4,
+    "SA": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "n": 16,
+    "SB": [
+     15
+    ],
+    "width": 256,
+    "lr": 0.1,
+    "bs": 64
+   },
+   {
+    "deg": 4,
+    "SA": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "n": 20,
+    "SB": [
+     19
+    ],
+    "width": 256,
+    "lr": 0.1,
+    "bs": 64
+   },
+   {
+    "deg": 2,
+    "SA": [
+     0,
+     1
+    ],
+    "n": 60,
+    "SB": [
+     59
+    ]
+   }
+  ]
+ }
+}

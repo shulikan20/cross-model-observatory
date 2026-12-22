@@ -1,0 +1,76 @@
+{
+ "name": "T20_exponent",
+ "purpose": "INVESTIGATIVE T20: does freezing the output layer double the exponent",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "bs": 32,
+  "steps": 20000,
+  "eval_every": 50,
+  "lin": {
+   "d": 10,
+   "alpha": 0.0
+  },
+  "arch": "mlp",
+  "stop_A0": 3,
+  "width": 128,
+  "data_seed": 0,
+  "zero_B_probe": true,
+  "opt": "sgd",
+  "lr": 0.1,
+  "cond": "A"
+ },
+ "axes": {
+  "init_seed": [
+   9700,
+   9701,
+   9702,
+   9703,
+   9704,
+   9705,
+   9706,
+   9707,
+   9708,
+   9709,
+   9710,
+   9711
+  ],
+  "k_bundle": [
+   {
+    "deg": 2,
+    "SA": [
+     0,
+     1
+    ]
+   },
+   {
+    "deg": 3,
+    "SA": [
+     0,
+     1,
+     2
+    ]
+   }
+  ],
+  "freeze_out": [
+   false,
+   true
+  ],
+  "out_scale": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ]
+ }
+}
