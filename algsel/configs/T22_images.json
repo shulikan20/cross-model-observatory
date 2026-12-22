@@ -1,0 +1,211 @@
+{
+ "name": "T22_images",
+ "purpose": "INVESTIGATIVE T22: rule B unchanged on MNIST odd/even with a planted patch",
+ "base": {
+  "module": "img_race",
+  "size": 2,
+  "width": 128,
+  "bs": 32,
+  "data_seed": 0,
+  "eval_every": 50,
+  "steps": 12000,
+  "thr": 0.95,
+  "stop_A0": 0.955
+ },
+ "grid": [
+  {
+   "o_bundle": [
+    {
+     "grp": "img_sgd",
+     "opt": "sgd",
+     "lr": 0.05
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "A",
+     "cond": "A"
+    },
+    {
+     "arm": "R",
+     "cond": "R",
+     "steps": 6000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 6000,
+      "lam": 0.5,
+      "n": 8192
+     }
+    },
+    {
+     "arm": "mixed0.8",
+     "cond": "mixed",
+     "lam": 0.8
+    },
+    {
+     "arm": "cue0.8",
+     "cond": "B",
+     "lam": 0.8,
+     "steps": 6000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 6000,
+      "lam": 0.8,
+      "n": 8192
+     }
+    },
+    {
+     "arm": "mixed0.9",
+     "cond": "mixed",
+     "lam": 0.9
+    },
+    {
+     "arm": "cue0.9",
+     "cond": "B",
+     "lam": 0.9,
+     "steps": 6000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 6000,
+      "lam": 0.9,
+      "n": 8192
+     }
+    },
+    {
+     "arm": "mixed1.0",
+     "cond": "mixed",
+     "lam": 1.0
+    },
+    {
+     "arm": "cue1.0",
+     "cond": "B",
+     "lam": 1.0,
+     "steps": 6000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 6000,
+      "lam": 1.0,
+      "n": 8192
+     }
+    }
+   ]
+  },
+  {
+   "o_bundle": [
+    {
+     "grp": "img_adam",
+     "opt": "adam",
+     "lr": 0.0005
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "A",
+     "cond": "A"
+    },
+    {
+     "arm": "R",
+     "cond": "R",
+     "steps": 6000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 6000,
+      "lam": 0.5,
+      "n": 8192
+     }
+    },
+    {
+     "arm": "mixed0.8",
+     "cond": "mixed",
+     "lam": 0.8
+    },
+    {
+     "arm": "cue0.8",
+     "cond": "B",
+     "lam": 0.8,
+     "steps": 6000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 6000,
+      "lam": 0.8,
+      "n": 8192
+     }
+    },
+    {
+     "arm": "mixed0.9",
+     "cond": "mixed",
+     "lam": 0.9
+    },
+    {
+     "arm": "cue0.9",
+     "cond": "B",
+     "lam": 0.9,
+     "steps": 6000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 6000,
+      "lam": 0.9,
+      "n": 8192
+     }
+    },
+    {
+     "arm": "mixed1.0",
+     "cond": "mixed",
+     "lam": 1.0
+    },
+    {
+     "arm": "cue1.0",
+     "cond": "B",
+     "lam": 1.0,
+     "steps": 6000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 6000,
+      "lam": 1.0,
+      "n": 8192
+     }
+    }
+   ]
+  }
+ ],
+ "axes": {
+  "init_seed": [
+   15000,
+   15001,
+   15002,
+   15003,
+   15004,
+   15005,
+   15006,
+   15007,
+   15008,
+   15009
+  ],
+  "cue_bundle": [
+   {
+    "cue": "amp0.1",
+    "amp": 0.1
+   },
+   {
+    "cue": "amp0.3",
+    "amp": 0.3
+   },
+   {
+    "cue": "amp1.0",
+    "amp": 1.0
+   },
+   {
+    "cue": "amp3.0",
+    "amp": 3.0
+   }
+  ]
+ }
+}
