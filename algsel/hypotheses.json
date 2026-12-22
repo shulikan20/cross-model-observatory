@@ -300,5 +300,47 @@
     "T6b"
    ]
   ]
+ },
+ {
+  "id": "H11",
+  "statement": "A binary readout restores the output-scale channel for induction",
+  "mode": "investigative",
+  "prediction": "T7: I scale4 <0.75",
+  "kill": ">=0.85",
+  "status": "falsified (T7: 1.04)",
+  "history": [
+   [
+    "2026-12-22",
+    "T7"
+   ]
+  ]
+ },
+ {
+  "id": "H12",
+  "statement": "Induction is bottlenecked by readout alignment speed",
+  "mode": "investigative",
+  "prediction": "T9: scale4_ro4 <0.7",
+  "kill": ">=0.9",
+  "status": "falsified (T9: 1.05)",
+  "history": [
+   [
+    "2026-12-22",
+    "T9"
+   ]
+  ]
+ },
+ {
+  "id": "H8b",
+  "statement": "Binary-readout transformer shows SGD race facilitation, partly readout-dependent",
+  "mode": "confirmatory",
+  "prediction": "E8 P1-P3",
+  "kill": "P1 fails in >=2 K",
+  "status": "supported investigatively (T8, T8b); E8 running",
+  "history": [
+   [
+    "2026-12-22",
+    "T8, T8b, E8 pre-registered"
+   ]
+  ]
  }
 ]

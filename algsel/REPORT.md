@@ -26,9 +26,10 @@ When two strategies can each solve the training data, there are two separate que
 | 6 | **Facilitation can reverse the race.** In all 120 initialisations the cue is faster in isolation, yet under SGD the parity wins 60/60 times. | Confirmed for SGD (E6); E6 as a whole is partial (see #7) |
 | 7 | **Stable mixtures (now confirmed, E7).** Under Adam (and under SGD with a strong cue), both pathways stay functional. Conflict preference drifts and then plateaus at 0.28–0.52 for 100k steps; there is no full re-selection. Which pathway decides each input is a step function of the cue's magnitude (98–99% accuracy for a single threshold). A stronger cue moves the threshold so the cue decides more inputs. | Confirmed on held-out initialisations (E7: 5/5 mixture cells; plateau ordering and the SGD takeover as predicted); P11/P12 investigative |
 | 8 | **A combined scale + explaining-away model** predicts 70–90% of the facilitation on fresh seeds, but misses the pre-registered band. | Partial (E3) |
-| 10 | **Transformer: SGD removes competition but doesn't facilitate.** SGD (with momentum and warm-up) trains the transformer. Adam's competition between induction and lookup (+0.35 log slower when both are available) drops to about 0 under unclipped SGD. Scaling the output weights doesn't speed induction at all, and speeds lookup only up to about 1.25× (vs up to 7× in MLPs). The output-scale mechanism exists there but depends on the circuit: weak for a feed-forward mapping, absent for an attention-based one. | Investigative (T3–T5b) |
-| 11 | **Learning one strategy first slows the other in the transformer** (×2.7 SGD, ×3.7 Adam), opposite to the MLP. Under SGD most of this slowdown sits in the trained output layer (resetting it brings ×2.7 down to ×1.4); under Adam it sits in the rest of the network. | Investigative (T5) |
-| 12 | **Why induction doesn't benefit from output scale.** It isn't that attention specifically limits induction: a faster attention learning rate helps lookup just as much. It also isn't only the warm-up. Scaling the output does two opposing things: stronger gradients for the rest of the network (helps), and sharper output probabilities (hurts). Induction pays more for the second (2.65× vs 1.89× slowdown in a control that isolates it), so its net gain is small. The two parts don't combine cleanly, so this is qualitative. | Investigative / exploratory (T6, T6b) |
+| 10 | **Transformer, 32-way output: SGD removes competition but doesn't facilitate.** With momentum and warm-up, SGD trains the transformer. Adam's competition (+0.35 log slower when both strategies are available) drops to about 0 under unclipped SGD, with no speed-up. | Investigative (T3, T4) |
+| 11 | **Transformer, binary output: SGD facilitates.** With a 2-way output, the mixed task is learned faster than lookup alone under SGD (log −0.45, i.e. about 1.5× faster); Adam shows no effect. Freezing the output layer reduces this only by about 40%, so unlike in the MLP, most of it doesn't run through output scale. | Investigative (T8, T8b); **confirmatory test E8 running** |
+| 12 | **Output scale is target-specific in the transformer.** Under SGD, bigger output weights speed lookup (up to about 2× without the final LayerNorm, MLP-like) but never induction. Ruled out as reasons: attention bottleneck, warm-up, 32-way output, output-layer learning speed, final LayerNorm. Observed: the gradient boost to the rest of the network collapses from about 5× to about 1.2× within about 200 steps, although the output weights stay large. Cause unidentified. | Investigative (T5–T10) |
+| 13 | **Learning one strategy first slows the other in the transformer** (×2.7 SGD, ×3.7 Adam), opposite to the MLP. Under SGD most of this slowdown sits in the trained output layer (resetting it brings ×2.7 down to ×1.4); under Adam it sits in the rest of the network. | Investigative (T5) |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
 ## Hypothesis board
@@ -45,7 +46,10 @@ When two strategies can each solve the training data, there are two separate que
 | H4 (strict degree-3 → 2) | facilitation as a strict staircase | **falsified** (P3) |
 | H8 | in transformers the optimiser flips the interaction as in MLPs | **partly supported**: SGD abolishes competition, but no facilitation (T4); scale channel absent for induction (T5) |
 | H9 | attention is an induction-specific bottleneck | **not supported** (T6) |
-| H10 | output scale = gradient boost minus output-sharpening cost (bigger for induction) | exploratory support (T6b) |
+| H10 | output scale = gradient boost minus output-sharpening cost (bigger for induction) | exploratory support (T6b), but as an explanation for induction **undercut** by T7 |
+| H11 | a binary readout restores the scale channel for induction | **falsified** (T7) |
+| H12 | induction waits for the readout to align (readout learning-speed bottleneck) | **falsified** (T9) |
+| H8b | the binary transformer shows SGD race facilitation | supported (T8); confirmatory E8 running |
 | H0 | adoption unrelated to isolated kinetics | **rejected** |
 
 ## Failures and diagnoses
@@ -63,13 +67,14 @@ When two strategies can each solve the training data, there are two separate que
 ## What is solid and what isn't
 - **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part). None is independently replicated. All use small synthetic tasks, one MLP family and one small transformer family.
 - **Investigative:** the mechanism results (P4–P12). They are consistent across many controls, but most were designed after seeing earlier results.
-- **Transformer results depend on the setup:** SGD needs momentum and warm-up to train; with gradient clipping active, results sit between plain SGD and Adam (T4).
+- **Transformer results depend on the setup** (output size, optimiser details): SGD needs momentum and warm-up to train; with gradient clipping active, results sit between plain SGD and Adam (T4).
 
 ## Next
-1. **Binary-output transformer:** if the output-sharpening cost is what blunts the scale channel, a transformer with a 2-way output (like the MLP) should show MLP-strength facilitation under SGD.
+1. **E8 result** (running), then the non-readout part of the transformer facilitation (T8b): which parameters carry it.
+2. **Why induction ignores output scale:** track how the network cancels the gradient boost in the first ~200 steps (which weights shrink or rotate).
 3. **The E3 residual:** calibrate the scale effect under *growing* scale (e.g. a ramped output scale) and re-test on fresh seeds.
 4. **Equivalence benchmark:** use these networks, with known strategy use, to evaluate representational-similarity methods (candidate B from the planning docs).
 
-Compute: the CPU container plus the user's Mac (about 20× faster per MLP run). The Mac is currently blocked by a deny rule in the Claude Code settings on the Mac, so work continues on the container. No cloud compute.
+Compute: the CPU container and the user's Mac, used in parallel. No paid cloud compute.
 
 Positioning against the literature (Kunin et al. 2024; Vasudeva et al. 2025; Abbe et al. 2023) is in the addendum to `docs/01_literature_review.md`.
