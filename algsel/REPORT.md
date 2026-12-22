@@ -1,76 +1,68 @@
-# algsel report: is algorithm selection in neural networks a race?
+# algsel report: how networks choose between strategies that both work
 
-Updated 22 December 2026. Every number is in `LOG.md`, with run folders under `runs/`.
+Updated 22 December 2026. Every number is in `LOG.md`, with protocols in `docs/` and run folders under `runs/`.
 
-## In plain language
+## The short version
 
-When two different strategies can each solve the training data, I asked whether the network's choice is a **race**: each strategy grows at its own speed, the faster one wins, and they meet only because, once one strategy fits the data, there is less error left to drive the other (they get "explained away").
+When two strategies can each solve the training data, there are two separate questions: **which one** the network ends up using, and **how fast** it gets there.
 
-1. **Two strategies of the same kind (two parities on different bits) do race.** From two separate runs, each with only one strategy available, I can predict which strategy an individual network will adopt. The prediction is as accurate as knowing what repeat runs of the same network did. Training on the combined task takes as long as the faster strategy alone. *(Confirmed on held-out initialisations, E1b.)*
+- **Which one:** if the strategies don't help each other, the one that would be learned faster on its own wins. That held for two parities in MLPs, and for two genuinely different algorithms in a transformer.
+- **How fast:** the strategies are never independent. Whether they speed each other up or slow each other down depends on the optimiser, through a concrete mechanism:
+  - Under SGD, learning one strategy inflates the shared output weights, and that speeds up learning of the other. The help can be strong enough to **reverse** the race: the slower strategy overtakes and wins.
+  - Under Adam, which normalises away gradient scale, the strategies compete.
+- **The end state:**
+  - Two strategies of the same kind end winner-take-all.
+  - An abrupt strategy (parity) paired with a gradual one (a linear cue) often ends as a **stable mixture**. Both pathways stay fully functional, and a single threshold on the cue's strength decides which one controls each input.
 
-2. **An abrupt strategy (parity) paired with a gradual one (a linear cue) does not race.** The race model, written as a parameter-free "clock", says the parity should be delayed many-fold once the cue is learned. Instead, in ordinary networks trained with SGD, the parity is learned 4–9× *sooner* than that. In a control network where the two pathways are physically separated, the clock is accurate to about 5%. *(Confirmed, E2.)*
+## Results, plain language first
 
-3. **Why: the first strategy inflates shared output weights, and that speeds up the second.** *(Investigative, P4–P5.)*
-   - Learning the cue grows the output weights of the shared hidden units about 10×. Under SGD, the update to a unit's input weights is proportional to its output weight, so the later parity is learned faster.
-   - The speed-up survives even when the cue is useless while the parity is being learned.
-   - Resetting just the output layer removes 85–90% of it; resetting the hidden layer does not.
-   - Random-label pretraining does nothing.
-   - Simply multiplying the output weights at initialisation reproduces it.
-
-4. **Whether strategies cooperate or compete depends on the optimiser, not only on the strategies.** *(Confirmed, E4, 8/8 criteria.)*
-   - Under SGD, the cue accelerates the parity (×1.5–1.9).
-   - Under Adam, which normalises away gradient scale, the same cue *slows* the parity (×0.5–0.7), and output scaling has no effect.
-
-5. **A combined model only partly predicts the size of the effect.** "Explaining-away × scale speed-up", with the scale speed-up calibrated separately, removes about 70–90% of the clock's error on fresh seeds. It still misses the pre-registered ±0.25 band, always in the facilitation direction. *(E3: partial.)*
-
-6. **Removing the scale channel removes the facilitation.** *(Investigative, P9.)* With the output layer frozen, the plain clock is roughly right again (R ≈ −0.12 to −0.16), and a strong cue then *blocks* the parity entirely. Any facilitation that doesn't go through scale is at most about ×1.15.
-
-7. **Under Adam, mixed preferences are only a slower transient.** *(Investigative, P7, P8, P10.)* Early stops make Adam look like it produces lasting coexistence of both strategies. With a long fixed budget, every network still ends up using one strategy (H6 falsified).
-
-8. **The initial weights carry only part of the outcome.** *(Exploratory, replicated on one held-out set.)* A closed-form alignment score computed from the initial weights rank-correlates about 0.3–0.6 with which parity is learned faster. It predicts the adopted strategy only about 60% of the time, against about 85% from the isolated runs.
-
-9. **The analysis code checks out.** An independent re-implementation of E2's statistic, written from the protocol text alone, reproduces every number. This rules out analysis bugs; it is not an independent replication.
+| # | finding | status |
+|---|---|---|
+| 1 | **Same-kind race.** For two parities on different bits, the adopted strategy can be predicted from two separate isolated runs about as well as from repeat runs of the same network. The mixed task is learned as fast as the faster strategy alone. | Confirmed on held-out initialisations (E1b) |
+| 2 | **Different algorithms race too.** Induction (copying from context) vs an in-weights lookup table in a 2- or 3-layer transformer: adoption flips exactly where the isolated learning times cross, in 10/10 conditions. | Confirmed (E5) |
+| 3 | **The timing law fails when strategies interact.** A parameter-free "explained-away clock" predicts the parity's timing well when the pathways are separated (within about 5%). In ordinary SGD networks the parity arrives 4–9× sooner. | Confirmed (E2); re-implementation check passed |
+| 4 | **Mechanism: output scale.** Learning the cue inflates the output weights about 10×, and that speeds up later parity learning even if the cue is now useless. Resetting the output layer removes 85–90% of the effect; resetting the hidden layer doesn't; random-label pretraining does nothing; scaling the output at initialisation reproduces it; freezing the output layer abolishes the facilitation. | Investigative (P4, P5, P9) |
+| 5 | **The optimiser sets the sign.** SGD: the cue speeds the parity up (×1.5–1.9). Adam: the same cue slows it (×0.5–0.7), and output scale has no effect. | Confirmed, 8/8 criteria (E4) |
+| 6 | **Facilitation can reverse the race.** In all 120 initialisations the cue is faster in isolation, yet under SGD the parity wins 60/60 times. | Confirmed for SGD (E6); E6 as a whole is partial (see #7) |
+| 7 | **Stable mixtures.** Under Adam (and under SGD with a strong cue), both pathways stay functional. Conflict preference drifts and then plateaus at 0.28–0.52 for 100k steps; there is no full re-selection. Which pathway decides each input is a step function of the cue's magnitude (98–99% accuracy for a single threshold). | Investigative (P11, P12) |
+| 8 | **A combined scale + explaining-away model** predicts 70–90% of the facilitation on fresh seeds, but misses the pre-registered band. | Partial (E3) |
+| 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
 ## Hypothesis board
 
 | id | claim | status |
 |---|---|---|
-| H1-pop | the strategy that is faster in isolation is adopted (population level) | **confirmed** for induction vs lookup in transformers (E5, 10/10) |
-| H1 a–c | same-kind strategies race (winner predictable from isolated runs; no speed-up or slow-down; winner-take-all) | **confirmed** on held-out initialisations (E1b); not independently replicated |
-| H1-e | explained-away clock for abrupt + gradual strategies | **falsified** in shared-unit SGD networks (E2); holds with separated pathways; SGD-specific (P6) |
-| H2 | strategies interact through shared parameters | **supported**: facilitation under SGD, competition under Adam (E2, E4) |
-| H0 | adoption unrelated to isolated kinetics | **rejected** for same-kind pairs |
-| H4 | facilitation through the cue's input to the parity units, strict "degree 3 → 2" version | strict form **falsified** (P3) |
-| H4′ | facilitation needs the valid cue during parity learning | **not necessary** (P4) |
-| H5 | facilitation is carried by output-weight growth (scale) | **supported**: causal decomposition (P5), optimiser dependence confirmed (E4); quantitative model partial (E3) |
-| H6 | gradient-normalising optimisers produce lasting coexistence | **falsified** (P10: transient only) |
-| H3 | long training re-selects toward the simpler solution | not yet tested |
+| H1-pop / H1-a | the strategy faster in isolation is adopted | **confirmed** where interaction is neutral or competitive (E1b, E5, Adam in E4); **reversed** under SGD facilitation (E6) |
+| H1-b / H1-e | timing follows isolated kinetics (explained-away clock) | holds with separated pathways; **fails** with shared parameters (E2, E5) |
+| H2 | strategies interact through shared parameters | **supported**: SGD facilitation, Adam competition (E2, E4, E5) |
+| H5 | SGD facilitation is carried by output-weight scale | **supported** (P5, P9, E4); quantitative model partial (E3) |
+| H6 | Adam produces lasting coexistence (same-kind) | **falsified**: transient (P10) |
+| H3′ | long training re-selects the parity | **falsified**: plateaus (P11) |
+| H7 | mixtures split inputs by a single cue-magnitude threshold | **supported** (P12) |
+| H4 (strict degree-3 → 2) | facilitation as a strict staircase | **falsified** (P3) |
+| H0 | adoption unrelated to isolated kinetics | **rejected** |
 
 ## Failures and diagnoses
-- **E1: positive control failed narrowly.** Diagnosis: grid ties in the measurement. Fixed, and re-tested on fresh seeds (E1b).
-- **E2: one control cell was uninterpretable** (too many runs where neither the network nor the clock reached the threshold); the summary line missed this rule. Disclosed.
-- **E3: partial.** The calibration range was checked and is not the cause. Remaining candidates:
-  - (i) the distribution of the output weights across units, beyond their norm;
-  - (ii) a small extra push from the valid cue;
-  - (iii) changes in the hidden layer's activation statistics.
-- **Gradient-signal diagnostic (P4):** too insensitive; dropped. Diagnosis: measurement sensitivity.
 
-## Most surprising
-1. Standard shortcut-learning results predict that an easy cue *suppresses* a harder feature. Under SGD with shared units it does the opposite, and the reason is a plain scale effect, not anything about what the cue means.
-2. The sign of the interaction flips with the optimiser.
-3. Same-kind strategies still race cleanly, even in fully shared networks.
+| experiment | what went wrong | diagnosis and fix |
+|---|---|---|
+| E1 | the control failed narrowly | measurement grid ties; fixed in E1b on fresh seeds |
+| E2 | one control cell uninterpretable | the summary line missed the rule; disclosed |
+| E3 | partial | not a calibration-range problem. P9 shows little non-scale facilitation, so the likely cause is a mismatch between constant initial scale (calibration) and growing scale (test) |
+| E6 | partial | the binary adoption readout can't classify additive mixtures; it didn't misclassify them. Diagnosed with dedicated probes (P11, P12) |
+| P7/P8 | coexistence looked persistent under Adam | early-stop timing confound; resolved by P10 |
+| P4 | gradient-signal diagnostic | too insensitive; dropped |
+| E4 protocol | stated 960 runs | the specified grid is 480; disclosed |
 
-10. **The race law for *who wins* extends to two genuinely different algorithms in a transformer.** *(Confirmed, E5.)* The algorithms are in-context induction (copy what followed the trigger earlier) and an in-weights lookup table.
-    - I tuned the lookup's difficulty with the number of tables K. Adoption flips exactly where the isolated learning times cross, in 10/10 non-tie cells across 2- and 3-layer models.
-    - *How fast* the winner is learned shows competition: close races take about 1.45× longer than the faster algorithm alone (Adam; SGD did not train these transformers).
-
-## In progress
-- **E6:** does SGD's facilitation overturn the race law's winner prediction? Post hoc, the slower parity won every decided SGD run, while the faster cue won 60/60 Adam runs. Now being tested on fresh seeds.
+## What is solid and what isn't
+- **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part). None is independently replicated. All use small synthetic tasks, one MLP family and one small transformer family.
+- **Investigative:** the mechanism results (P4–P12). They are consistent across many controls, but most were designed after seeing earlier results.
+- **The transformer work used only Adam**, because SGD did not train it. The SGD-facilitation story has not been tested in transformers.
 
 ## Next
-1. Transformer race: per-seed prediction, clock, and SGD-vs-Adam interaction sign.
-2. Diagnose E3's residual (distribution of output weights).
-3. Initialisation-time prediction of same-kind race winners.
-4. An independent re-implementation of the key analyses.
+1. **SGD-trainable transformer** (e.g. SGD with warm-up or normalised-SGD variants) to test the scale-facilitation account outside MLPs.
+2. **A confirmatory test of H7** (margin balance) and of the plateau value as a function of cue strength.
+3. **The E3 residual:** calibrate the scale effect under *growing* scale (e.g. a ramped output scale) and re-test on fresh seeds.
+4. **Equivalence benchmark:** use these networks, with known strategy use, to evaluate representational-similarity methods (candidate B from the planning docs).
 
-Compute: everything ran on the CPU container and the user's Mac. No cloud compute.
+Compute: the CPU container plus the user's Mac (about 20× faster per MLP run). No cloud compute.
