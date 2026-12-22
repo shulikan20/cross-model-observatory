@@ -607,3 +607,9 @@
 
   Observed (diagnosis, 2 initialisations): the readout scale persists, but its gradient boost to the body collapses from about 5× to about 1.2× within about 200 steps. The body adapts in a way that cancels the readout gain for induction. Cause unidentified; the thread is parked.
 - **E8 pre-registered** (`docs/04i_protocol_E8.md`): a confirmatory test of T8/T8b on fresh initialisations 8000–8019 across K 12 / 20 / 28.
+
+## 2026-12-22: T11 (EXPLORATORY; container, in parallel with E8 on the Mac)
+- **Question:** the 60% of SGD race facilitation that survives a frozen readout (T8b) may come from partial induction progress adding evidence in the mixed condition. If so, it needs attention learning.
+- **Arms:** normal; attention frozen (lr ×0); attention and readout frozen. Conditions P and mixed; K 20; initialisations 7800–7809.
+- **Expectation (not a formal prediction):** with attention frozen, log(T_mix / T_P) moves towards 0.
+- **Caveat:** lookup may also need attention to read the table token, so T_P may change. The within-arm comparison remains valid only if P is still learned.

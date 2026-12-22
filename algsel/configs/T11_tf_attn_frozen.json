@@ -1,0 +1,58 @@
+{
+ "name": "T11_tf_attn_frozen",
+ "purpose": "EXPLORATORY T11: does the readout-independent SGD facilitation need attention learning?",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "layers": 2,
+  "data_seed": 0,
+  "K": 20,
+  "binary": true,
+  "opt": "sgd",
+  "lr": 0.01,
+  "mom": 0.9,
+  "steps": 10000,
+  "stop": 5
+ },
+ "axes": {
+  "arm_bundle": [
+   {
+    "arm": "normal"
+   },
+   {
+    "arm": "attn_frozen",
+    "lr_mult": {
+     "attn": 0.0
+    }
+   },
+   {
+    "arm": "attn_and_out_frozen",
+    "lr_mult": {
+     "attn": 0.0
+    },
+    "freeze_out": true
+   }
+  ],
+  "cond": [
+   "P",
+   "mixed"
+  ],
+  "init_seed": [
+   7800,
+   7801,
+   7802,
+   7803,
+   7804,
+   7805,
+   7806,
+   7807,
+   7808,
+   7809
+  ]
+ }
+}
