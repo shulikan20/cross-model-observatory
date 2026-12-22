@@ -1,0 +1,9 @@
+K=12: F sgd -0.314 [-0.360,-0.281] n=20 | F adam +0.000 | adam-sgd +0.347 [+0.288,+0.471] | F frozen -0.241 [-0.287,-0.211] | median T_P sgd/frozen/adam 1025/1100/200
+K=20: F sgd -0.460 [-0.525,-0.383] n=20 | F adam +0.000 | adam-sgd +0.483 [+0.398,+0.614] | F frozen -0.265 [-0.342,-0.235] | median T_P sgd/frozen/adam 1850/1750/300
+K=28: F sgd -0.579 [-0.595,-0.543] n=20 | F adam +0.105 | adam-sgd +0.648 [+0.582,+0.707] | F frozen -0.359 [-0.405,-0.332] | median T_P sgd/frozen/adam 2750/2375/450
+
+P1 SGD facilitation in all K: True (3/3)
+P2 optimiser dependence in all K: True (3/3)
+P3 frozen readout: F frozen pooled -0.301 [-0.335,-0.261]; frozen - trainable +0.160 [+0.128,+0.189] -> supported
+E8 decision: CONFIRMED
+(user's Mac; 360 runs; 883 s)

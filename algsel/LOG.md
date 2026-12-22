@@ -613,3 +613,12 @@
 - **Arms:** normal; attention frozen (lr ×0); attention and readout frozen. Conditions P and mixed; K 20; initialisations 7800–7809.
 - **Expectation (not a formal prediction):** with attention frozen, log(T_mix / T_P) moves towards 0.
 - **Caveat:** lookup may also need attention to read the table token, so T_P may change. The within-arm comparison remains valid only if P is still learned.
+
+## 2026-12-22: E8, binary-transformer SGD facilitation (CONFIRMATORY, pre-registered, run once; Mac; `runs/E8_analysis_output.txt`)
+- **Decision: CONFIRMED.**
+  - **P1:** SGD facilitation in 3/3 K. F = −0.31 / −0.46 / −0.58 for K 12 / 20 / 28, all CIs < 0.
+  - **P2:** optimiser dependence in 3/3 K. Adam − SGD = +0.35 / +0.48 / +0.65, CIs > 0. Adam F = 0.00 / 0.00 / +0.10.
+  - **P3: supported.** A frozen readout reduces but does not abolish facilitation: pooled F −0.30 [−0.34, −0.26]; frozen − trainable +0.16 [+0.13, +0.19].
+- **Observation (not pre-registered):** facilitation grows with lookup difficulty (K), i.e. the harder lookup is alone, the more the induction pathway helps.
+- **Process note:** the first E8 launch on the Mac was stopped and restarted once (cause unknown; one runner was active at the end). Runs are deterministic and files are keyed by config hash, so the restart overwrote partial outputs with identical runs. 360/360 completed.
+- **Status:** confirmed on held-out initialisations, not independently replicated. Together with E4 (MLP), the optimiser-dependent sign of strategy interaction now holds in two architectures. The mechanism differs, though: in the MLP the readout scale carries almost all of it (P9), in the transformer only about 35–40%.

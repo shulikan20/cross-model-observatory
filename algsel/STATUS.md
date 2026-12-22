@@ -10,25 +10,23 @@
 - **The speed-up can reverse the race** (E6). The cue is faster on its own in all 120 seeds, yet under SGD the parity wins 60/60.
 - **The timing law fails when strategies interact:** it holds with separate pathways and breaks with shared ones (E2).
 - **Stable mixtures follow a threshold rule** (E7). When both strategies survive, a single cutoff on the cue's strength decides which one answers each input (94–99% of decisions explained).
+- **The optimiser effect holds in transformers too** (E8): in a binary-output transformer, SGD speeds up the race at all 3 table sizes and Adam doesn't. About 35–40% of it runs through the output layer, against nearly all in the MLP.
 - **Partial:** the quantitative model of the speed-up captures 70–90% of it (E3).
 
 ## Investigative findings (designed after earlier results, so weaker evidence)
 - **Transformer, 32-way output:** SGD removes Adam's competition but gives no speed-up (T4).
-- **Transformer, binary output:** SGD speeds up the race (about 1.5×), Adam doesn't (T8). Freezing the output layer removes only about 40% of this (T8b), so most of it doesn't come from output scale, unlike in the MLP.
 - **Output scale is strategy-specific in the transformer:**
   - bigger output weights speed up lookup but never induction;
   - five explanations ruled out: attention bottleneck, warm-up, 32-way output, output-layer learning speed, final LayerNorm (T6–T10);
   - cause unknown.
 
 ## Running now
-- **E8 (Mac, pre-registered):** confirmatory replication of the binary-transformer SGD speed-up on 20 fresh seeds and 3 table sizes, including the frozen-output-layer arm.
 - **T11 (container, exploratory):** does the remaining speed-up need the attention layers to learn?
 
 ## Next
-1. Read E8. If confirmed, the optimiser-dependent interaction holds in transformers as well as MLPs.
-2. Locate what carries the non-output-layer part of the transformer speed-up (T11, then per-layer freezing).
-3. Why induction ignores output scale: track how the network cancels the gradient boost in the first ~200 steps.
-4. Later: use these networks, where the strategy in use is known, as a benchmark for representational-similarity methods.
+1. Locate what carries the non-output-layer part of the transformer speed-up (T11, then per-layer freezing).
+2. Why induction ignores output scale: track how the network cancels the gradient boost in the first ~200 steps.
+3. Later: use these networks, where the strategy in use is known, as a benchmark for representational-similarity methods.
 
 ## Where to look
 - `REPORT.md`: plain-language results and the hypothesis board.
