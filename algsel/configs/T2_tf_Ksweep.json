@@ -1,0 +1,102 @@
+{
+ "name": "T2_tf_Ksweep",
+ "purpose": "EXPLORATORY: population-level race test in transformer. Does adoption (final prefI in mixed) flip at the K where isolated T_I = T_P? Mixed runs fixed 4000 steps (no stop). Plus SGD feasibility at K=16.",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "layers": 2,
+  "bs": 64,
+  "eval_every": 50
+ },
+ "grid": [
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ],
+   "K": [
+    8,
+    12,
+    16,
+    24,
+    32,
+    48
+   ],
+   "cond": [
+    "I",
+    "P"
+   ],
+   "steps": [
+    6000
+   ],
+   "stop": [
+    5
+   ]
+  },
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ],
+   "K": [
+    8,
+    12,
+    16,
+    24,
+    32,
+    48
+   ],
+   "cond": [
+    "mixed"
+   ],
+   "steps": [
+    4000
+   ]
+  },
+  {
+   "opt": [
+    "sgd"
+   ],
+   "lr": [
+    0.3,
+    1.0
+   ],
+   "mom": [
+    0.9
+   ],
+   "K": [
+    16
+   ],
+   "cond": [
+    "I",
+    "P",
+    "mixed"
+   ],
+   "steps": [
+    8000
+   ],
+   "stop": [
+    5
+   ]
+  }
+ ],
+ "axes": {
+  "init_seed": [
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "data_seed": [
+   0
+  ]
+ }
+}

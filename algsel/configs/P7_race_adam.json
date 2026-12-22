@@ -1,0 +1,75 @@
+{
+ "name": "P7_race_adam",
+ "purpose": "EXPLORATORY: does the same-kind race law (E1b) hold under Adam? Two 3-parities, MLP128 + two-tower128, Adam 1e-3. Analysis with E1b code.",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "lr": 0.001,
+  "opt": "adam",
+  "bs": 32,
+  "steps": 30000,
+  "eval_every": 50,
+  "early_stop": 20
+ },
+ "grid": [
+  {
+   "arch": [
+    "mlp"
+   ],
+   "width": [
+    128
+   ]
+  },
+  {
+   "arch": [
+    "twotower"
+   ],
+   "width": [
+    128
+   ]
+  }
+ ],
+ "axes": {
+  "cond": [
+   "A",
+   "B",
+   "mixed"
+  ],
+  "init_seed": [
+   7000,
+   7001,
+   7002,
+   7003,
+   7004,
+   7005,
+   7006,
+   7007,
+   7008,
+   7009,
+   7010,
+   7011,
+   7012,
+   7013,
+   7014,
+   7015,
+   7016,
+   7017,
+   7018,
+   7019
+  ],
+  "data_seed": [
+   0,
+   1,
+   2
+  ]
+ }
+}
