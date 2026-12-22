@@ -1,0 +1,21 @@
+sgd I: scratch median T 7900 (not reached 0/10)
+   scale2  T/T_scratch 1.01 [0.99,1.01] n=10
+   scale4  T/T_scratch 1.04 [1.00,1.06] n=10
+   scale8  T/T_scratch 1.18 [1.09,1.26] n=8
+   temp4   T/T_scratch nan (0/10 reached 90% within 10000 steps)
+   bodyx4  T/T_scratch 0.39 [0.38,0.40] n=10
+sgd P: scratch median T 1725 (not reached 0/10)
+   scale2  T/T_scratch 0.91 [0.90,0.92] n=10
+   scale4  T/T_scratch 0.76 [0.70,0.80] n=10
+   scale8  T/T_scratch 0.64 [0.54,0.69] n=10
+   temp4   T/T_scratch 1.79 [1.73,1.84] n=10
+   bodyx4  T/T_scratch 0.48 [0.46,0.49] n=10
+adam I: scratch median T 1600 (not reached 0/10)
+   scale2  T/T_scratch 1.10 [1.08,1.13] n=10
+   scale4  T/T_scratch 1.26 [1.19,1.32] n=10
+   scale8  T/T_scratch 1.56 [1.48,1.64] n=10
+adam P: scratch median T 300 (not reached 0/10)
+   scale2  T/T_scratch 1.00 [1.00,1.10] n=10
+   scale4  T/T_scratch 1.07 [1.00,1.18] n=10
+   scale8  T/T_scratch 1.17 [1.14,1.33] n=10
+(user's Mac; 200 runs; 1240 s)

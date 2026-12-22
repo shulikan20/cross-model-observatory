@@ -563,3 +563,16 @@
 - **Design:** binary readout; conditions I, P, mixed; K 20; Adam 1e-3 vs SGD 0.01 (momentum 0.9, no warm-up); initialisations 7500–7509. Statistic as in T4: median log(T_mix / min T_iso).
 - **Prediction:** SGD statistic < Adam's (CI-separated) and ≤ 0. Kill: SGD ≥ Adam.
 - **Caveat:** lookup is far faster than induction in the binary task (smoke test), so few races will be close. The facilitation that matters here is lookup → induction, which shows only if the mixed condition is learned faster than lookup alone. That is the facilitation the MLP showed.
+
+## 2026-12-22: T7 result (INVESTIGATIVE; Mac; `runs/T7_output.txt`) and the T9 prediction
+- **H11 falsified (kill criterion met).** With a binary readout under SGD, induction's out_scale ratios are 1.01 / 1.04 / 1.18 for scale 2 / 4 / 8. The 32-way output-sharpening cost is not why induction ignores readout scale.
+  - Lookup now shows a clean, monotonic, MLP-like channel: 0.91 / 0.76 / 0.64.
+  - Adam: induction slows with scale (1.10 / 1.26 / 1.56); lookup ≈ 1 to 1.17.
+  - `temp4` for induction: no run reached 90% within 10k steps. This is uninformative (body lr ×¼ on a slow baseline of 7,900 steps); a budget issue, not a finding.
+- **Key contrast:** `bodyx4` speeds induction 2.6× (0.39), yet out_scale 4 (which multiplies body gradients ×4 under SGD) does nothing. Body learning rate is not the limit. Something specific to a larger readout cancels the gain for induction only.
+- **New candidate (H12, readout-alignment bottleneck):** induction can only form once the readout maps copied-token features to the right bits. Under SGD the readout's gradient does not grow with its own scale, so a ×s readout re-aligns s× more slowly in relative terms. Lookup does not need this, because the embedding table can adapt to any fixed readout direction.
+- **T9 design:** SGD 0.01, binary; arms scratch, out_scale 4, out_scale 4 + readout lr ×4 (`scale4_ro4`, keeping the readout's relative learning speed constant), readout lr ×4, readout lr ×16; targets I and P; initialisations 7600–7609.
+- **Prediction (H12):**
+  - induction `scale4_ro4` ratio < 0.7 (gain restored), well below `scale4`;
+  - readout lr alone (×4, ×16) speeds induction more than lookup.
+  - **Kill:** `scale4_ro4` ≥ 0.9 for induction.

@@ -1,0 +1,68 @@
+{
+ "name": "T9_tf_readout_align",
+ "purpose": "INVESTIGATIVE T9: is induction's insensitivity to readout scale caused by slower relative readout learning (readout-alignment bottleneck)?",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "layers": 2,
+  "data_seed": 0,
+  "K": 20,
+  "steps": 10000,
+  "stop": 5,
+  "binary": true,
+  "opt": "sgd",
+  "lr": 0.01,
+  "mom": 0.9
+ },
+ "axes": {
+  "arm_bundle": [
+   {
+    "arm": "scratch"
+   },
+   {
+    "arm": "scale4",
+    "out_scale": 4
+   },
+   {
+    "arm": "scale4_ro4",
+    "out_scale": 4,
+    "lr_mult": {
+     "out": 4
+    }
+   },
+   {
+    "arm": "readoutx4",
+    "lr_mult": {
+     "out": 4
+    }
+   },
+   {
+    "arm": "readoutx16",
+    "lr_mult": {
+     "out": 16
+    }
+   }
+  ],
+  "cond": [
+   "I",
+   "P"
+  ],
+  "init_seed": [
+   7600,
+   7601,
+   7602,
+   7603,
+   7604,
+   7605,
+   7606,
+   7607,
+   7608,
+   7609
+  ]
+ }
+}

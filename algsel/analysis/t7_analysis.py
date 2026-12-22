@@ -10,7 +10,7 @@ for opt in ("sgd", "adam"):
         b = D.get((opt, cond, "scratch"))
         if not b: continue
         print(f"{opt} {cond}: scratch median T {np.median(list(b.values())):.0f} (not reached {sum(not np.isfinite(v) for v in b.values())}/10)")
-        for arm in ("scale2", "scale4", "scale8", "temp4", "bodyx4"):
+        for arm in ("scale2", "scale4", "scale8", "temp4", "bodyx4", "scale4_ro4", "readoutx4", "readoutx16"):
             a = D.get((opt, cond, arm))
             if not a: continue
             v = [np.log(a[s] / b[s]) for s in b if s in a and np.isfinite(a[s]) and np.isfinite(b[s])]
