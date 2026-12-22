@@ -515,3 +515,18 @@
   - **H9 (attention bottleneck for induction):** for I, `attnx4` ratio < 0.6 and below `restx4`. Kill: `attnx4` ≥ `restx4`.
   - **Effective-lr account of output scale:** if I is lr-limited at lr 0.01 (T ∝ lr^-β with β > 0.5 between 0.003 and 0.03), then outscale4 on I gives ratio < 0.8. If outscale4 ≈ 1 even then, the null in T5 is not a sensitivity artefact.
   - For P, `restx4` should help more than `attnx4`. Lookup lives in the embeddings and MLPs; this is a lower-confidence guess.
+
+## 2026-12-22: T6 result (INVESTIGATIVE; Mac; `runs/T6_output.txt`)
+- **H9 (attention bottleneck specific to induction): not supported.**
+  - For I, `attnx4` = 0.67 [0.64, 0.68]. That is below `restx4` (0.76), so the kill criterion is not met, but it misses the < 0.6 target.
+  - Lookup shows the same pattern (`attnx4` 0.68, `restx4` 0.76), so attention learning rate does not limit induction more than lookup.
+  - Learning speed is limited in a distributed way: no single group ×4 matches a global ×3 (0.55 for both targets).
+- **Effective-lr account of output scale: prediction failed.**
+  - Induction *is* lr-limited without warm-up (T ∝ lr^-0.72; lr 0.1 diverges).
+  - Even so, outscale4 gives only 0.90 for I, against 0.76 for P.
+  - So T5's null for induction was not only a warm-up sensitivity artefact. Output scale helps lookup more than induction in both regimes (T5/T5b: 1.00 vs 0.84; T6: 0.90 vs 0.76).
+- **Remaining candidate:** out_scale changes two things, the gradient to the body (×s) and the logit temperature (×s). The temperature part may hurt induction specifically.
+- **Next:** T6b (exploratory) separates them at lr 0.01:
+  - `temp4` = out_scale 4 with body lr ×¼, so the body's gradient steps match baseline and only the temperature changes;
+  - `bodyx4` = attention and rest lr ×4 with no output scaling.
+  - **Prediction:** I: `temp4` > 1 (temperature slows induction); P: `temp4` ≈ 1. Low confidence.
