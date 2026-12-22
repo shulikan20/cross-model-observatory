@@ -10,7 +10,7 @@
 - **The speed-up can reverse the race** (E6). The cue is faster on its own in all 120 seeds, yet under SGD the parity wins 60/60.
 - **The timing law fails when strategies interact:** it holds with separate pathways and breaks with shared ones (E2).
 - **Stable mixtures follow a threshold rule** (E7). When both strategies survive, a single cutoff on the cue's strength decides which one answers each input (94–99% of decisions explained).
-- **SGD's help also appears in a transformer** on the same task (E9, 160 seeds): the cue speeds up the parity ×1.31. This overturns my earlier impression that it was an MLP-only effect.
+- **The same sign flip appears in a transformer** on the same task. SGD: the cue speeds up the parity ×1.31 (E9, 160 seeds), or ×1.21 against a fairer no-cue baseline (T18). Adam: it slows the parity ×2.7 (E11, 40 seeds). This overturns my earlier impression that it was an MLP-only effect.
 - **Partial:** cue speed sets the sign under SGD: slow cues help, very fast cues harm. The strict test (E10) passed 5 of 6 cells, so it counts as not confirmed. Its Adam part, always harm, was confirmed.
 - **Partial:** the quantitative model of the speed-up captures 70–90% of it (E3).
 
@@ -28,8 +28,7 @@
 - **Learning induction first doesn't speed up lookup** through larger output weights (T14).
 
 ## Running now
-- **T18 (Mac):** is E9's baseline fair? It removes the cue completely instead of randomising it. The MLP already passed this check.
-- **E11 (Mac):** confirms Adam's competition on this task in the transformer, 40 fresh seeds.
+- Nothing. Both machines are idle.
 
 ## How far from a discovery
 - Easy features slowing hard ones is already known (Qiu et al. 2024). What may be new is that optimiser and cue speed *together* decide between help and harm. That needs a full literature check, a rule that predicts the crossover, and a test beyond synthetic tasks.

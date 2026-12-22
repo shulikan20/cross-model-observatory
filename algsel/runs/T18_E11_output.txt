@@ -1,0 +1,5 @@
+T18_nocue_tf sgd: log(T_A/T_mixed) +0.312 [+0.139,+0.442] = x1.37  medians 2000 vs 1600  n=120
+T18_nocue_tf sgd: log(T_nocue/T_mixed) +0.188 [+0.044,+0.296] = x1.21  medians 1950 vs 1600  n=120
+T18_nocue_tf sgd: log(T_A/T_nocue) +0.125 [+0.105,+0.141] = x1.13  medians 2000 vs 1950  n=120
+E11_adam_tf adam: log(T_A/T_mixed) -0.980 [-1.288,-0.821] = x0.38  medians 325 vs 875  n=40
+(user's Mac; 120 + 80 runs)

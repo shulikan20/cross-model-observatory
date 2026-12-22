@@ -760,3 +760,8 @@
 
 ## 2026-12-22: T18m result (MLP baseline check)
 - **T18m (INVESTIGATIVE; container, 120 runs): prediction supported.** log(T_nocue / T_mixed) under SGD +0.645 [+0.483, +0.770] = x1.91, the same as against the random cue (x1.95). A random slow cue does not slow the parity (ratio 1.00 for both optimisers). Adam competition also unchanged (-0.434 vs -0.435). The MLP facilitation is help relative to having no cue at all.
+
+## 2026-12-22: T18 and E11 results (`runs/T18_E11_output.txt`)
+- **T18 (INVESTIGATIVE; Mac, 120 runs): prediction supported, effect smaller.** SGD transformer, log(T_nocue / T_mixed) = +0.188 [+0.044, +0.296] = x1.21, against x1.37 with the random-cue baseline on the same initialisations. The random cue itself slows the parity by x1.13 [+0.105, +0.141], so part of E9's effect was baseline slowing. The help relative to no cue is real but modest. In the MLP the random cue costs nothing (T18m).
+- **E11 (CONFIRMATORY; Mac, 80 runs): CONFIRMED.** Adam, F = -0.980 [-1.288, -0.821], n = 40: the cue slows the parity x2.7. A random-cue cost in the baseline, if present under Adam, would understate this.
+- So on the MLP's task the optimiser flips the sign in both architectures: SGD helps, Adam harms.
