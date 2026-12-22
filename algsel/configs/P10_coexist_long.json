@@ -1,0 +1,71 @@
+{
+ "name": "P10_coexist_long",
+ "purpose": "INVESTIGATIVE H6 without early-stop confound: same-kind race, mixed only, fixed 30000 steps; SGD 0.1 vs Adam 1e-3; MLP128 and two-tower128. Coexistence measured at end and its trajectory.",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "bs": 32,
+  "steps": 30000,
+  "eval_every": 250,
+  "cond": "mixed",
+  "width": 128
+ },
+ "grid": [
+  {
+   "opt": [
+    "sgd"
+   ],
+   "lr": [
+    0.1
+   ]
+  },
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ]
+  }
+ ],
+ "axes": {
+  "arch": [
+   "mlp",
+   "twotower"
+  ],
+  "init_seed": [
+   8100,
+   8101,
+   8102,
+   8103,
+   8104,
+   8105,
+   8106,
+   8107,
+   8108,
+   8109,
+   8110,
+   8111,
+   8112,
+   8113,
+   8114,
+   8115,
+   8116,
+   8117,
+   8118,
+   8119
+  ],
+  "data_seed": [
+   0
+  ]
+ }
+}

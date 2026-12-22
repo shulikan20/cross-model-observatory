@@ -352,3 +352,20 @@
 - A fresh numpy script was written from the E2 protocol text only. It imports no project code and computes the clock as a cumulative sum.
 - It reproduces all six E2 cell medians exactly (−1.715, −2.070, −1.449, −2.163, −0.049, −0.086).
 - **Scope of the check:** it rules out analysis-code bugs in the primary statistic. It is *not* an independent replication of the experiment: same raw data, same author.
+
+## 2026-12-22: P10 long-budget coexistence (INVESTIGATIVE; container; `runs/P10_output.txt`)
+- Same-kind race, mixed condition only, a fixed 30,000 steps with no early stop. Initialisations 8100–8119.
+- **Coexistence fraction (prefA in 0.25–0.75) at 2.5k / 5k / 10k / 20k / 30k steps:**
+
+  | | 2.5k | 5k | 10k | 20k | 30k |
+  |---|---|---|---|---|---|
+  | MLP, Adam | 0.20 | 0.00 | 0.05 | 0.00 | 0.00 |
+  | MLP, SGD | 0.10 | 0.00 | 0.00 | 0.00 | 0.00 |
+  | two-tower, Adam | 0.15 | 0.20 | 0.05 | 0.05 | 0.00 |
+  | two-tower, SGD | 0.10 | 0.10 | 0.10 | 0.05 | 0.05 |
+
+  - In the two-tower under Adam, 30% of runs stay at intermediate preference (0.1–0.9) up to 10k steps and resolve by 30k.
+- **Result:** H6 ("persistent coexistence under Adam") is **falsified**. Under Adam, coexistence is a slower-resolving transient, not a stable end state.
+  - P7's coexistence rates were measured at an early stop and reflect resolution speed.
+  - Selection is eventually winner-take-all under both optimisers.
+- **Diagnosis of P7/P8:** the measurement time was confounded with resolution speed. This was the problem flagged in P8.

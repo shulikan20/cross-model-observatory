@@ -183,11 +183,15 @@
   "tests": [
    "Adam epsilon interpolation (large eps ~ SGD)"
   ],
-  "status": "proposed (P7: coexistence 40%/17% under Adam vs <=7% SGD)",
+  "status": "falsified (P10: coexistence under Adam is transient; resolves by 30k steps)",
   "history": [
    [
     "2026-12-22",
     "proposed after P7"
+   ],
+   [
+    "2026-12-22",
+    "P10 long-budget test"
    ]
   ]
  }
