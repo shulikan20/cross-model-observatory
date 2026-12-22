@@ -548,3 +548,13 @@
   - **Observations:** the readout-scale facilitation is weak in the transformer (T5b, T6). This is not because attention specifically limits induction (T6), and not only a warm-up artefact (T6).
   - **Hypothesis:** in this pre-LN transformer with softmax over 32 tokens, output scale also sharpens the predictions, and that cost offsets most of the gradient gain. The MLP (binary output, no LayerNorm) has no comparable cost.
   - **Untested:** whether a binary-output transformer would show MLP-strength facilitation.
+
+## 2026-12-22: T7 prediction, binary-readout transformer (INVESTIGATIVE; written before running)
+- **Task:** the same induction / lookup tasks, but the label is a fixed random balanced bit of the answer token (seed 999), read out through 2 logits. Lookup now only needs a K×V bit table. Induction must copy the token and then map it to its bit. Smoke test: Adam learns lookup in 500 steps; induction reaches 77% at 1,500 steps.
+- **Design:** SGD lr 0.01, momentum 0.9, no warm-up; arms scratch, out_scale 2 / 4 / 8, `temp4`, `bodyx4` (as in T6b). Adam 1e-3 with scratch and out_scale 2 / 4 / 8. Targets I and P; initialisations 7400–7409.
+- **Prediction (H11, a corollary of H10):** if the 32-way output-sharpening cost is what blunts the scale channel, then with a binary readout under SGD:
+  - induction out_scale 4 ratio < 0.75;
+  - out_scale 8 < out_scale 4 (monotonic, as in the MLP);
+  - `temp4` cost for induction < 2.0 (vs 2.65 for 32-way).
+  - **Kill:** induction out_scale 4 ≥ 0.85, i.e. no better than the 32-way 0.90.
+  - Adam: out_scale ratios within [0.85, 1.15].

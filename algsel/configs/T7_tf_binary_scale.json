@@ -1,0 +1,107 @@
+{
+ "name": "T7_tf_binary_scale",
+ "purpose": "INVESTIGATIVE T7: does a binary readout restore MLP-strength output-scale facilitation in the transformer?",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "layers": 2,
+  "data_seed": 0,
+  "K": 20,
+  "steps": 10000,
+  "stop": 5,
+  "binary": true
+ },
+ "grid": [
+  {
+   "opt": [
+    "sgd"
+   ],
+   "lr": [
+    0.01
+   ],
+   "mom": [
+    0.9
+   ],
+   "arm_bundle": [
+    {
+     "arm": "scratch"
+    },
+    {
+     "arm": "scale2",
+     "out_scale": 2
+    },
+    {
+     "arm": "scale4",
+     "out_scale": 4
+    },
+    {
+     "arm": "scale8",
+     "out_scale": 8
+    },
+    {
+     "arm": "temp4",
+     "out_scale": 4,
+     "lr_mult": {
+      "attn": 0.25,
+      "rest": 0.25
+     }
+    },
+    {
+     "arm": "bodyx4",
+     "lr_mult": {
+      "attn": 4,
+      "rest": 4
+     }
+    }
+   ]
+  },
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ],
+   "arm_bundle": [
+    {
+     "arm": "scratch"
+    },
+    {
+     "arm": "scale2",
+     "out_scale": 2
+    },
+    {
+     "arm": "scale4",
+     "out_scale": 4
+    },
+    {
+     "arm": "scale8",
+     "out_scale": 8
+    }
+   ]
+  }
+ ],
+ "axes": {
+  "cond": [
+   "I",
+   "P"
+  ],
+  "init_seed": [
+   7400,
+   7401,
+   7402,
+   7403,
+   7404,
+   7405,
+   7406,
+   7407,
+   7408,
+   7409
+  ]
+ }
+}

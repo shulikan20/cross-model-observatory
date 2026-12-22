@@ -50,9 +50,9 @@ class Block(nn.Module):
         return x + s.mlp(s.l2(x))
 
 class TF(nn.Module):
-    def __init__(s, V, L, d, h, nl, K=0):
+    def __init__(s, V, L, d, h, nl, K=0, nout=None):
         super().__init__(); s.emb = nn.Embedding(V + K, d); s.pos = nn.Parameter(torch.randn(L, d) * 0.02)
-        s.blocks = nn.ModuleList([Block(d, h) for _ in range(nl)]); s.ln = nn.LayerNorm(d); s.out = nn.Linear(d, V)
+        s.blocks = nn.ModuleList([Block(d, h) for _ in range(nl)]); s.ln = nn.LayerNorm(d); s.out = nn.Linear(d, nout or V)
         s.register_buffer("mask", torch.triu(torch.ones(L, L, dtype=torch.bool), 1))
     def forward(s, x):
         z = s.emb(x) + s.pos[: x.shape[1]]
@@ -63,7 +63,10 @@ def run(cfg):
     torch.set_num_threads(1)
     V, L, K = cfg["V"], cfg["L"], cfg.get("K", 1); pi = make_pi(V, K)
     torch.manual_seed(cfg["init_seed"])
-    m = TF(V, L, cfg["d"], cfg["heads"], cfg["layers"], K if K > 1 else 0)
+    B = cfg.get("binary", False)   # binary readout: the label is a fixed random balanced bit of the answer token
+    bmap = torch.randperm(V, generator=torch.Generator().manual_seed(999)) % 2 if B else None
+    lab = (lambda a: bmap[a]) if B else (lambda a: a)
+    m = TF(V, L, cfg["d"], cfg["heads"], cfg["layers"], K if K > 1 else 0, 2 if B else None)
     if cfg.get("out_scale"):
         with torch.no_grad(): m.out.weight.mul_(cfg["out_scale"])
     LM = cfg.get("lr_mult", {})   # per-group learning-rate multipliers: attn (attention sublayers), out (readout), rest
@@ -78,7 +81,7 @@ def run(cfg):
     if cfg.get("pre"):   # pretraining phase on another condition; the optimiser (and warm-up) restart at the switch
         out0 = {k: v.clone() for k, v in m.out.state_dict().items()}; opt = mkopt()
         for step in range(cfg["pre"]["steps"]):
-            x, a, _, _ = sample(cfg["pre"]["cond"], cfg["bs"], V, L, pi, g)
+            x, a, _, _ = sample(cfg["pre"]["cond"], cfg["bs"], V, L, pi, g); a = lab(a)
             loss = F.cross_entropy(m(x), a); opt.zero_grad(); loss.backward()
             if cfg.get("clip"): torch.nn.utils.clip_grad_norm_(m.parameters(), cfg["clip"])
             if cfg.get("warmup"):
@@ -89,6 +92,10 @@ def run(cfg):
         norms["after_reset"] = m.out.weight.norm().item()
     opt = mkopt()
     probes = {k: sample(k, 1000, V, L, pi, gp) for k in ("I", "P", "mixed", "conflict")}
+    if B:   # map labels to bits; the conflict probe keeps only items where the two strategies give different bits
+        xc, ac, rc, pc = sample("conflict", 4000, V, L, pi, gp); keep = bmap[rc] != bmap[pc]
+        probes = {k: (xp, bmap[ap], bmap[rp], bmap[pp]) for k, (xp, ap, rp, pp) in probes.items() if k != "conflict"}
+        probes["conflict"] = (xc[keep][:1000], bmap[ac[keep]][:1000], bmap[rc[keep]][:1000], bmap[pc[keep]][:1000])
     log = []; t0 = time.time(); nclip = 0; gsum = 0.0; nst = 0
     for step in range(cfg["steps"] + 1):
         if step % cfg["eval_every"] == 0:
@@ -108,7 +115,7 @@ def run(cfg):
             if cfg.get("stop") and step > 0:
                 k = cfg["stop"]; key = cfg.get("stop_key", {"I": "accI", "P": "accP", "mixed": "accmixed"}[cfg["cond"]])
                 if len(log) > k and all(l.get(key, 0) >= 0.95 for l in log[-k:]): break
-        x, a, _, _ = sample(cfg["cond"], cfg["bs"], V, L, pi, g)
+        x, a, _, _ = sample(cfg["cond"], cfg["bs"], V, L, pi, g); a = lab(a)
         loss = F.cross_entropy(m(x), a)
         opt.zero_grad(); loss.backward()
         gn = torch.nn.utils.clip_grad_norm_(m.parameters(), cfg["clip"] if cfg.get("clip") else float("inf"))
