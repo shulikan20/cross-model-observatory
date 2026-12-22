@@ -1,0 +1,96 @@
+{
+ "name": "T5_tf_scale",
+ "purpose": "INVESTIGATIVE T5: does the output-scale channel exist in the transformer? (target: induction)",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "layers": 2,
+  "data_seed": 0,
+  "K": 20,
+  "cond": "I",
+  "steps": 6000,
+  "stop": 5
+ },
+ "grid": [
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ]
+  },
+  {
+   "opt": [
+    "sgd"
+   ],
+   "lr": [
+    0.03
+   ],
+   "mom": [
+    0.9
+   ],
+   "warmup": [
+    500
+   ]
+  }
+ ],
+ "axes": {
+  "arm_bundle": [
+   {
+    "arm": "scratch"
+   },
+   {
+    "arm": "preP",
+    "pre": {
+     "cond": "P",
+     "steps": 2000
+    }
+   },
+   {
+    "arm": "preP_resetout",
+    "pre": {
+     "cond": "P",
+     "steps": 2000
+    },
+    "reset_after_pre": "out"
+   },
+   {
+    "arm": "preR_sham",
+    "pre": {
+     "cond": "R",
+     "steps": 2000
+    }
+   },
+   {
+    "arm": "scale2",
+    "out_scale": 2
+   },
+   {
+    "arm": "scale4",
+    "out_scale": 4
+   },
+   {
+    "arm": "scale8",
+    "out_scale": 8
+   }
+  ],
+  "init_seed": [
+   7200,
+   7201,
+   7202,
+   7203,
+   7204,
+   7205,
+   7206,
+   7207,
+   7208,
+   7209
+  ]
+ }
+}

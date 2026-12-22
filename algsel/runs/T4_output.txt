@@ -1,0 +1,13 @@
+adam0.001      K=12: median T_I    550  T_P    400  T_mix    500
+adam0.001      K=20: median T_I    550  T_P    600  T_mix    800
+adam0.001      K=28: median T_I    550  T_P    750  T_mix    750
+  adam0.001: log(T_mix/min T_iso) all n=30 +0.347 [+0.310,+0.375] | close races n=14 +0.375 [+0.267,+0.435] | adoption I/P/C 12/15/3 | clip active 0.00 of steps
+sgd0.03        K=12: median T_I    850  T_P    700  T_mix    700
+sgd0.03        K=20: median T_I    900  T_P    950  T_mix   1025
+sgd0.03        K=28: median T_I    900  T_P   1325  T_mix    900
+  sgd0.03: log(T_mix/min T_iso) all n=30 +0.000 [+0.000,+0.074] | close races n=18 +0.090 [+0.000,+0.154] | adoption I/P/C 18/11/1 | clip active 0.00 of steps
+sgd0.1+clip    K=12: median T_I    650  T_P    550  T_mix    600
+sgd0.1+clip    K=20: median T_I    675  T_P    750  T_mix    900
+sgd0.1+clip    K=28: median T_I    700  T_P   1000  T_mix    725
+  sgd0.1+clip: log(T_mix/min T_iso) all n=30 +0.167 [+0.087,+0.201] | close races n=20 +0.188 [+0.167,+0.251] | adoption I/P/C 19/11/0 | clip active 0.76 of steps
+(user's Mac; 270 runs; 958 s)

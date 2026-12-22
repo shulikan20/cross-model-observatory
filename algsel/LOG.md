@@ -460,3 +460,25 @@
   - **(a)** Adam replicates E5: competition, statistic > 0.
   - **(b)** If the output-scale mechanism carries over, unclipped SGD gives a statistic below Adam's, with a CI that excludes Adam's median, and ≤ 0. Kill: unclipped SGD ≥ Adam.
   - **(c)** SGD + clip is no lower than Adam, because normalisation removes scale. This one is a guess at low confidence.
+
+## 2026-12-22: T4 result (INVESTIGATIVE; Mac; `runs/T4_output.txt`) and the T5 prediction
+- **T4 result.** Statistic: median log(T_mix / min T_iso), all runs | close races.
+
+  | arm | all runs | close races | clipping active | E5 (Adam) |
+  |---|---|---|---|---|
+  | Adam 1e-3 | +0.35 [+0.31, +0.38] | +0.375 | – | +0.37 |
+  | SGD 0.03, no clip | +0.00 [0.00, +0.07] | +0.09 [0.00, +0.15] | – | – |
+  | SGD 0.1 + clip | +0.17 [+0.09, +0.20] | +0.19 | 76% of steps | – |
+
+  - **(a) supported:** Adam replicates E5's competition on new initialisations.
+  - **(b) partly supported:** unclipped SGD sits well below Adam (CI excludes it), so the competition is abolished, but there is no facilitation (statistic ≈ 0, not < 0).
+  - **(c) falsified:** clipped SGD is intermediate, not Adam-like.
+- **Diagnosis (insufficient sensitivity, likely):** in close races both strategies arrive at about the same time, and under SGD near the end of the 500-step warm-up. Facilitation needs one strategy to finish first so it can inflate scale, so this design can hardly show it.
+- **T5 (INVESTIGATIVE).** A direct test of the scale channel in the transformer, with induction (I) as the target:
+  - arms: scratch; pretrain on lookup (P) 2000 steps; same plus output-layer reset; random-label sham pretraining; out_scale 2 / 4 / 8;
+  - Adam 1e-3 vs SGD 0.03 (momentum 0.9, warm-up 500, no clip); initialisations 7200–7209;
+  - pairwise speed ratio T_I / T_I(scratch).
+- **Predictions (from the MLP results P4/P5/P6):**
+  - **(1) SGD:** out_scale 8 ratio < 0.8, monotonic in scale. **Kill:** ratio ≥ 0.9, meaning the scale channel does not carry over.
+  - **(2) SGD:** preP ratio < 1, and the output reset brings it back towards 1; sham ≈ 1.
+  - **(3) Adam:** out_scale ratios within [0.85, 1.15].
