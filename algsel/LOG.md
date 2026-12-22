@@ -231,3 +231,25 @@
   - (a) the output-scale ×8 speed-up should be small (< ×1.5);
   - (b) the facilitation (T_P^iso / T_P^mix) should also be weak.
 - If the facilitation stays strong under Adam while the scale effect vanishes, then H5 is not the general mechanism.
+
+## 2026-12-22: P6 generality result (EXPLORATORY; Mac, 640 runs in 146 s)
+
+| variant | T_P^iso | T_L^iso | T_P^mix | facilitation T_P^iso / T_P^mix | plain-clock R | output ×8 speed-up | final prefA |
+|---|---|---|---|---|---|---|---|
+| SGD 0.1 (ref) | 2,400 | 1,500 | 1,250 | ×1.92 | −1.65 | ×4.00 | 0.72 |
+| SGD 0.03 | 7,350 | 3,650 | 3,850 | ×1.91 | −1.58 | ×4.59 | 0.56 |
+| SGD 0.3 | 850 | 1,150 | 550 | ×1.55 | −1.03 | ×3.40 | 0.84 |
+| tanh | 1,100 | 1,100 | 775 | ×1.42 | −0.80 | ×3.14 | 0.93 |
+| GELU | 11,650 | 1,500 | 2,700 | ×4.31 | −2.00 | ×5.75 | 0.32 |
+| depth 2 | 1,375 | 2,075 | 1,150 | ×1.20 | −0.34 | ×3.93 | 0.93 |
+| Adam 1e-3 | 1,325 | 500 | 2,200 | ×0.60 | −1.37 | ×0.91 | 0.11 |
+| Adam 3e-3 | 550 | 250 | 950 | ×0.58 | −1.21 | ×0.92 | 0.16 |
+
+- **Prediction check.**
+  - (a) Under Adam the output-scale speed-up vanishes (×0.91–0.92). Confirmed.
+  - (b) Under Adam the absolute facilitation vanishes: the parity is slowed ×1.7 by the cue, and the cue wins conflicts. Confirmed.
+- **Interpretation (hypothesis level):** absolute facilitation goes with the existence of the scale effect. Every SGD variant has both; Adam has neither. This supports H5 as the cause of the facilitation, across activations and learning rates.
+- **Observation:** under Adam, the parity is still learned much sooner than the plain clock predicts (R ≈ −1.3).
+  - The explained-away clock assumes progress ∝ residual, which is true for SGD but not for Adam, whose per-parameter normalisation keeps step sizes up as the residual shrinks.
+  - **Result:** the clock is an SGD-specific law. For Adam, "explaining away" is weaker than the residual predicts.
+- **Observation:** depth 2 shows weak facilitation (R −0.34) despite a strong ×3.9 scale effect. The link between the scale effect and facilitation is not one-to-one. A candidate reason: in depth 2 the cue's growth is spread over two layers.
