@@ -408,5 +408,23 @@
     "T14"
    ]
   ]
+ },
+ {
+  "id": "H16",
+  "statement": "The integral over learning time of r*(K_hid*K_out)^(1/4), from cue-only runs, predicts whether and how much the cue helps the parity (MLP, SGD)",
+  "mode": "confirmatory",
+  "prediction": "E12: sign >= 85%, Spearman >= 0.8, median |err| <= 0.25",
+  "kill": "any of the three fails",
+  "status": "supported (E12: 20/21, +0.91, 0.24); rules A and C not supported",
+  "history": [
+   [
+    "2026-12-22",
+    "T19 exploratory; exponent chosen"
+   ],
+   [
+    "2026-12-22",
+    "E12"
+   ]
+  ]
  }
 ]

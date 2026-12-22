@@ -33,6 +33,7 @@ When two strategies can each solve the training data, there are two separate que
 | 14 | **On the MLP's own task, the optimiser flips the sign in the transformer too: SGD helps, Adam harms.** With 160 fresh seeds, the cue speeds up the parity ×1.31 (log +0.27 [+0.11, +0.43]). Part of that is the baseline: against runs with no cue at all, the help is ×1.21 [1.05, 1.34] (T18). Adam slows the parity ×2.7 (40 fresh seeds, E11). The MLP's SGD help is ×1.3 in the same settings (T15c). So the earlier MLP/transformer difference looks like a difference of task, not architecture. The mechanism is not the same: larger output weights speed the MLP's parity ×2.4–4 but show no clear effect in the transformer (T16). | Confirmed on held-out initialisations (E9, E11); T15c, T16, T18 investigative |
 | 15 | **Learning induction first doesn't speed up lookup through output scale** (ratio 1.04 [1.00, 1.08] under SGD; a clear speed-up was predicted). | Investigative, prediction falsified (T14) |
 | 16 | **How fast the cue is learned sets the sign under SGD.** In the same MLP, a slow cue helps the parity (×2.0–2.1 in E10) and a very fast cue slows it or blocks it. Adam never helps: a clear slowdown in all 6 confirmatory cells. This reconciles our result with Qiu et al. (ICML 2024), who found that easy features slow a harder parity under SGD. | E10 primary **not confirmed**: 5 of 6 cells passed; the sixth points the right way but its interval includes 0. Adam part confirmed. T17 investigative |
+| 17 | **A rule for where help turns into harm (MLP, SGD).** A cue does two things: it removes error the network could learn from (bad for the parity) and makes the hidden layer more responsive to the parity (good). Multiply *error left* by *responsiveness to the power ¼*; if the average over the parity's learning time is above 1, the cue helps. Measured only in runs where the network learns the cue alone, this got the sign right in **20 of 21** new cases, including a new kind of cue, and predicted the size within about 27%. "How fast the cue is learned" alone got 15 of 21. | Confirmed on held-out cues, setting and seeds (E12). The ¼ was picked on earlier data (T19) and has no derivation yet |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
 ## Hypothesis board
@@ -55,6 +56,7 @@ When two strategies can each solve the training data, there are two separate que
 | H8b | the binary transformer shows SGD race facilitation | **retracted**: explained by extra in-context evidence (T12) |
 | H13 | SGD helps on the MLP's task in a transformer too | **confirmed** (E9) |
 | H14 | cue speed sets the sign of the interaction under SGD | **mostly supported**, strict criterion missed by one cell (T17, E10) |
+| H16 | error left × parity responsiveness^¼ predicts help vs harm | **confirmed** on held-out cells (E12, rule B); two simpler rules failed |
 | H0 | adoption unrelated to isolated kinetics | **rejected** |
 
 ## Failures and diagnoses
@@ -73,7 +75,7 @@ When two strategies can each solve the training data, there are two separate que
 | E4 protocol | stated 960 runs | the specified grid is 480; disclosed |
 
 ## What is solid and what isn't
-- **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part), E7, E9, E11. E8's numbers replicated, but the conclusion drawn from them was wrong (see #11).
+- **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part), E7, E9, E11, E12 (rule B). E8's numbers replicated, but the conclusion drawn from them was wrong (see #11).
 - **Concern resolved:** transformer competition (E5) was re-measured with an evidence-matched baseline and is unchanged (T13). The MLP facilitation results use probes that exclude the confound (the cue zeroed, or an invalid cue). None is independently replicated. All use small synthetic tasks, one MLP family and one small transformer family.
 - **Novelty is limited.** Easy features slowing hard ones (Qiu et al. 2024) and strategies both cooperating and competing (Singh et al. 2025) are already published. A short search did not find prior work where the *optimiser and cue speed together* decide the sign; that needs a fuller check before any claim.
 - **Baseline check:** the MLP's SGD help (×1.9) is unchanged when the "alone" runs have no cue at all (T18m). The transformer's shrinks from ×1.37 to ×1.21 but stays above 1 (T18).
@@ -82,7 +84,7 @@ When two strategies can each solve the training data, there are two separate que
 
 ## Next
 1. **What carries SGD's help in the transformer**, given that output scale doesn't: freeze or reset parts after cue learning, as was done in the MLP.
-2. **Predict the crossover:** a quantitative rule for the cue speed at which help turns into harm. This is the most likely route to something new.
+2. **Derive and stretch the rule** (#17): explain the ¼ from the learning dynamics, then test the rule on harder parities, Adam and the transformer without re-fitting.
 3. **Beyond synthetic tasks:** the same optimiser × cue-speed design on images with a planted shortcut.
 
 Compute: the CPU container and the user's Mac, used in parallel. No paid cloud compute.

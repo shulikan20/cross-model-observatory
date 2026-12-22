@@ -782,3 +782,20 @@
 - My expectations: (1) right. (2) wrong for the one-bit cues, which r g(rho) gets right; it fails on the two-bit cue at 0.8 and a linear cue (alpha 0.6) at 0.9. (3) my favourite form, sqrt(K), was the worst of the K rules.
 - Help is largest for intermediate cue speeds and shrinks again for very slow cues, which grow the output too late to matter.
 - **E12 pre-registered** (`docs/04l_protocol_E12.md`): rules A, B, C on 24 new cells, a new cue type and a new network setting.
+
+## 2026-12-22: E12 result: rule B supported, A and C not (CONFIRMATORY; Mac; 740 runs; `runs/E12_output.txt`)
+- 21 decisive cells, 11 help and 10 harm (always guessing the majority: 0.52).
+
+| rule | sign | Spearman | median abs. error | verdict |
+|---|---|---|---|---|
+| A: r g(rho) | 18/21 | +0.93 | 0.33 | not supported (error > 0.25) |
+| **B: r (K_hid K_out)^(1/4)** | **20/21** | +0.91 | 0.24 | **supported** |
+| C: T_cue / T_alone > 0.12 | 15/21 | +0.77 | - | not supported |
+| r only | 10/21 | +0.52 | 1.07 | fails, as expected |
+
+- **Margins:** B's error is just inside the 0.25 limit. Without the 4 cells where the parity is never learned (easy for B): B 16/17, A 14/17, C 11/17. B's one miss is a weak effect (linear alpha 0.8 at 0.85: +0.17 observed, -0.13 predicted).
+- C looked as good as B on T19 (18/20) and failed on new cues: the crossover is not at a fixed cue speed. A single bit at scale 0.3 helps at reliability 0.85 although the cue takes only 6% of the parity's time.
+- Speed with cue type held fixed (single bit, reliability 0.85): scale 0.1 +0.69, 0.3 +0.48, 1.0 -0.41. This removes the type/speed confound noted for E10.
+- Held out in cues, setting and seeds; same code and author, so not an independent replication. MLP + SGD + three-bit parity only.
+- **Exploratory ablation (`runs/E12_ablation_output.txt`):** K_out is unnecessary: r K_hid^(1/4) scores the same (20/21, error 0.24). Dropping r gives 11/21, dropping K_hid 10/21; both factors are needed. Raw output growth instead of K (r rho^(1/2)) gives 17/21. Exponents 0.2 and 0.33 give 17/21 and 19/21; there is no derivation of 1/4 yet.
+- **Hypothesis:** the cue leaves less error to learn from (r down) but makes the hidden layer more responsive to the parity (K_hid up, through larger output weights). The balance of the two, accumulated over the parity's learning time, sets the sign.

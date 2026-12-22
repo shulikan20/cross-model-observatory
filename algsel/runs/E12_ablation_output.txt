@@ -1,0 +1,24 @@
+== E12_rule
+calibration g: {1: np.float64(1.0), 2: np.float64(1.26), 4: np.float64(2.11), 8: np.float64(3.85), 16: np.float64(6.89)}
+A                sign all 18/21  uncapped 14/17  spearman +0.93  median |err| 0.33  median err -0.31
+B                sign all 20/21  uncapped 16/17  spearman +0.91  median |err| 0.24  median err -0.11
+r only           sign all 10/21  uncapped 6/17  spearman +0.52  median |err| 1.07  median err -1.07
+r rho^.5         sign all 17/21  uncapped 13/17  spearman +0.83  median |err| 0.45  median err -0.35
+r Khid^.25       sign all 20/21  uncapped 16/17  spearman +0.90  median |err| 0.24  median err -0.18
+r Kout^.25       sign all 10/21  uncapped 6/17  spearman +0.53  median |err| 1.01  median err -1.01
+(Khid Kout)^.25  sign all 11/21  uncapped 11/17  spearman +0.15  median |err| 0.56  median err +0.56
+r (KK)^.2        sign all 17/21  uncapped 13/17  spearman +0.88  median |err| 0.33  median err -0.33
+r (KK)^.33       sign all 19/21  uncapped 15/17  spearman +0.70  median |err| 0.23  median err +0.20
+C                sign all 15/21  uncapped 11/17  spearman +0.78  median |err| nan  median err +nan
+== T19_rule
+calibration g: {1: np.float64(1.0), 2: np.float64(1.26), 4: np.float64(2.11), 8: np.float64(3.85), 16: np.float64(6.89)}
+A                sign all 17/18  uncapped 15/16  spearman +0.91  median |err| 0.19  median err -0.14
+B                sign all 17/18  uncapped 15/16  spearman +0.87  median |err| 0.10  median err -0.00
+r only           sign all 7/18  uncapped 5/16  spearman +0.38  median |err| 0.66  median err -0.66
+r rho^.5         sign all 16/18  uncapped 14/16  spearman +0.85  median |err| 0.24  median err -0.16
+r Khid^.25       sign all 17/18  uncapped 15/16  spearman +0.87  median |err| 0.11  median err -0.01
+r Kout^.25       sign all 7/18  uncapped 5/16  spearman +0.43  median |err| 0.66  median err -0.66
+(Khid Kout)^.25  sign all 11/18  uncapped 11/16  spearman +0.28  median |err| 0.25  median err +0.25
+r (KK)^.2        sign all 15/18  uncapped 13/16  spearman +0.85  median |err| 0.19  median err -0.18
+r (KK)^.33       sign all 16/18  uncapped 14/16  spearman +0.89  median |err| 0.19  median err +0.11
+C                sign all 17/18  uncapped 15/16  spearman +0.64  median |err| nan  median err +nan
