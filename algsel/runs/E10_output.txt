@@ -1,0 +1,19 @@
+sgd  lin0.1  parity alone   5950 cue alone   2775 | lam0.9 F +0.68 [+0.55,+0.75] capped 0/20 | lam1.0 F +0.76 [+0.66,+0.84] capped 0/20
+sgd  lin1.0  parity alone   9900 cue alone    150 | lam0.9 F -0.22 [-0.40,+0.11] capped 1/20 | lam1.0 F -0.65 [-0.71,-0.50] capped 9/20
+sgd  par1    parity alone   7125 cue alone     50 | lam0.9 F -0.54 [-0.61,-0.44] capped 0/20 | lam1.0 F -1.03 [-1.11,-0.94] capped 20/20
+adam lin0.1  parity alone   2900 cue alone    750 | lam0.9 F -0.24 [-0.32,-0.17] capped 0/20 | lam1.0 F -0.58 [-0.65,-0.47] capped 0/20
+adam lin1.0  parity alone   4050 cue alone    150 | lam0.9 F -0.48 [-0.54,-0.38] capped 0/20 | lam1.0 F -1.31 [-1.35,-1.20] capped 0/20
+adam par1    parity alone   3150 cue alone    100 | lam0.9 F -0.70 [-0.78,-0.64] capped 0/20 | lam1.0 F -1.85 [-1.91,-1.80] capped 20/20
+   P1 SGD slow cue helps, lam0.9 PASS
+   P1 SGD slow cue helps, lam1.0 PASS
+   P2 SGD fast cue lin1.0 harms, lam0.9 FAIL
+   P2 SGD fast cue lin1.0 harms, lam1.0 PASS
+   P2 SGD fast cue par1 harms, lam0.9 PASS
+   P2 SGD fast cue par1 harms, lam1.0 PASS
+   P3 Adam lin0.1 harms, lam0.9 PASS
+   P3 Adam lin0.1 harms, lam1.0 PASS
+   P3 Adam lin1.0 harms, lam0.9 PASS
+   P3 Adam lin1.0 harms, lam1.0 PASS
+   P3 Adam par1 harms, lam0.9 PASS
+   P3 Adam par1 harms, lam1.0 PASS
+PRIMARY (P1 and P2): NOT CONFIRMED | SECONDARY (P3): CONFIRMED

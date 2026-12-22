@@ -1,0 +1,90 @@
+{
+ "name": "T18m_nocue_mlp",
+ "purpose": "INVESTIGATIVE T18m: no-cue baseline for the MLP (E4/T17 settings)",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "bs": 32,
+  "steps": 20000,
+  "eval_every": 50,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "arch": "mlp",
+  "stop_A0": 3,
+  "width": 128,
+  "data_seed": 0,
+  "zero_B_probe": true
+ },
+ "axes": {
+  "init_seed": [
+   9500,
+   9501,
+   9502,
+   9503,
+   9504,
+   9505,
+   9506,
+   9507,
+   9508,
+   9509,
+   9510,
+   9511,
+   9512,
+   9513,
+   9514,
+   9515,
+   9516,
+   9517,
+   9518,
+   9519
+  ],
+  "cue_bundle": [
+   {
+    "cue": "lin0.1",
+    "lin": {
+     "d": 10,
+     "alpha": 0.1
+    }
+   }
+  ],
+  "arm_bundle": [
+   {
+    "arm": "A",
+    "cond": "A"
+   },
+   {
+    "arm": "mixed",
+    "cond": "mixed"
+   },
+   {
+    "arm": "nocue",
+    "cond": "A",
+    "lin": {
+     "d": 10,
+     "alpha": 0.0
+    }
+   }
+  ],
+  "o_bundle": [
+   {
+    "opt": "sgd",
+    "lr": 0.1
+   },
+   {
+    "opt": "adam",
+    "lr": 0.001
+   }
+  ]
+ }
+}

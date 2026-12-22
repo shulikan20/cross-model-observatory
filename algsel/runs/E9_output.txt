@@ -1,0 +1,5 @@
+all: n=160 median T alone 2200 mixed 1700 | F +0.270 [+0.111,+0.431] = x1.31
+  Mac: n=120 median T alone 2000 mixed 1600 | F +0.312 [+0.139,+0.442] = x1.37
+  container: n=40 median T alone 2400 mixed 2100 | F +0.147 [-0.095,+0.509] = x1.16
+PRIMARY: FACILITATION
+SECONDARY: unreached mixed 7 alone 4 of 160; discordant 7 vs 4, one-sided p = 0.27 -> not supported
