@@ -19,7 +19,8 @@
    "d": 10,
    "alpha": 0.1
   },
-  "data_seed": 0
+  "data_seed": 0,
+  "probe_n": 1000
  },
  "grid": [
   {
@@ -54,7 +55,8 @@
    },
    {
     "arm": "B",
-    "cond": "B"
+    "cond": "B",
+    "stop_B": 3
    },
    {
     "arm": "mixed",

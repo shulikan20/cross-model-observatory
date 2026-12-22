@@ -705,3 +705,4 @@
   - **Architecture account:** SGD F <= 0 (CI upper bound <= 0 or CI including 0).
   - I expect the architecture account, because scale effects were weak in T5-T14. S under SGD is expected to be smaller than the MLP's (E4: > log 2).
 - **Disclosed limits:** optimiser settings, n and batch size differ from E4, so only signs are comparable, not magnitudes.
+- **T15 change before any comparison was seen:** the first launch was stopped after 10 Adam parity-alone runs because evaluation dominated the run time (1.9 s each) and the cue-only arm never met its stopping rule. Now: probes of 1,000 items instead of 2,000, and the cue-only arm stops after 3 evaluations with accB >= 0.95. No mixed or out_scale result had been produced or read. All arms are rerun from scratch; the partial output is kept aside and not used. Statistics and predictions are unchanged.

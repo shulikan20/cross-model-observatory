@@ -101,9 +101,9 @@ def run(cfg):
         torch.optim.SGD([p_ for p_ in m.parameters() if p_.requires_grad], lr=cfg["lr"], momentum=cfg.get("mom", 0.0), weight_decay=cfg.get("wd", 0.0))
     g = torch.Generator().manual_seed(cfg["data_seed"])
     gp = torch.Generator().manual_seed(12345)
-    probes = {k: sample(n, SA, SB, k, 2000, gp, lin) for k in ["A", "B", "conflict", "mixed"]}
+    probes = {k: sample(n, SA, SB, k, cfg.get("probe_n", 2000), gp, lin) for k in ["A", "B", "conflict", "mixed"]}
     if lin:   # cue-ablation probe: parity data with the linear block zeroed (isolates the parity pathway's output)
-        xa, ya = sample(n, SA, SB, "A", 2000, gp, lin); xa = xa.clone(); xa[:, n:] = 0; probes["A0"] = (xa, ya)
+        xa, ya = sample(n, SA, SB, "A", cfg.get("probe_n", 2000), gp, lin); xa = xa.clone(); xa[:, n:] = 0; probes["A0"] = (xa, ya)
     log = []; gdlog = []; t0 = time.time()
     pre = cfg.get("pre") or {"cond": None, "steps": 0}
     gdiag = cfg.get("gdiag")   # {"every": k, "until": T}: gradient on first-layer bit columns under mixed vs A data
@@ -152,6 +152,7 @@ def run(cfg):
             if cfg.get("stop_A0") and step > pre["steps"]:
                 k = cfg["stop_A0"]; post = [l for l in log if "accA0" in l and l["step"] > pre["steps"]]
                 if len(post) >= k and all(l["accA0"] >= 0.95 for l in post[-k:]): break
+            if cfg.get("stop_B") and len(log) >= cfg["stop_B"] and all(l["accB"] >= 0.95 for l in log[-cfg["stop_B"]:]): break
             if cfg.get("early_stop") and step > 0:
                 last = log[-1]
                 if last["accM"] > 0.99 and len(log) > cfg["early_stop"]:
