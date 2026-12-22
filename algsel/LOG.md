@@ -495,3 +495,12 @@
   - **(ii)** the final LayerNorm before the readout.
 - **Next:** T5b, the same scale manipulation on the *lookup* target (a feed-forward in-weights mapping, closer to the MLP case). If lookup speeds up with scale under SGD, the channel is circuit-specific.
 - **Transformer conclusion so far:** SGD removes the competition seen under Adam (T4) but produces no facilitation. The MLP mechanism does not transfer.
+
+## 2026-12-22: T5b result (EXPLORATORY; Mac; `runs/T5b_output.txt`)
+- **Lookup target:**
+  - SGD out_scale 2 / 4 / 8 → speed ratios 0.90 / 0.80 / 0.84 (CIs below 1).
+  - Adam → 1.00 / 1.00 / 1.13.
+- **Result (exploratory):** the output-scale channel exists in the transformer for the feed-forward lookup but not for attention-based induction (T5), and only under SGD.
+  - It is much weaker than in the MLP: width 128 gave g = 1.31 at s = 2 to 7.08 at s = 16 (speed-up factors). Here it is at most about 1.25×, and it saturates by s = 4.
+  - The final LayerNorm is shared by both targets, so it cannot alone explain why induction gets no benefit. Candidate (i), the attention bottleneck, is favoured but not tested directly.
+- **This explains T4 (hypothesis):** in transformer races between induction and lookup, the only scale channel runs from induction to lookup, and it is weak. SGD therefore removes Adam's competition without producing net facilitation.

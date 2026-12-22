@@ -1,0 +1,6 @@
+(target: lookup P; times are to accP 0.9)
+adam: scratch median T 575
+  scale2  ratio 1.00 [1.00,1.09] | scale4 1.00 [1.00,1.08] | scale8 1.13 [1.08,1.18]
+sgd: scratch median T 1000
+  scale2  ratio 0.90 [0.89,0.92] | scale4 0.80 [0.80,0.84] | scale8 0.84 [0.80,0.85]
+(user's Mac; 80 runs; 134 s)

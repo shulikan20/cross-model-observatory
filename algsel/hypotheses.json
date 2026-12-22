@@ -163,7 +163,7 @@
   "tests": [
    "P5 reset-out / reset-hidden / random-label sham / out_scale"
   ],
-  "status": "supported: qualitative causal (P5), optimiser dependence confirmed (E4 8/8); quantitative clock partial (E3)",
+  "status": "supported: qualitative causal (P5), optimiser dependence confirmed (E4 8/8); quantitative clock partial (E3); transformer: absent for induction, weak (<=1.25x) for lookup under SGD (T5, T5b) - circuit-specific",
   "history": [
    [
     "2026-12-21",
@@ -188,6 +188,10 @@
    [
     "2026-12-22",
     "P9: freezing output layer removes nearly all facilitation (R -0.12..-0.16 vs -1.3..-2.2); strong cue without scale channel -> competition"
+   ],
+   [
+    "2026-12-22",
+    "T4/T5/T5b transformer tests"
    ]
   ]
  },
@@ -252,6 +256,20 @@
    [
     "2026-12-22",
     "E7 confirmatory: P1,P2,P3 supported"
+   ]
+  ]
+ },
+ {
+  "id": "H8",
+  "statement": "In transformers the optimiser changes the sign of strategy interaction as in MLPs (SGD facilitates, Adam competes)",
+  "mode": "investigative",
+  "prediction": "T4: SGD log(T_mix/min T_iso) <= 0 and below Adam",
+  "kill": "SGD >= Adam",
+  "status": "partly supported: SGD abolishes competition (+0.00 vs Adam +0.35) but no facilitation",
+  "history": [
+   [
+    "2026-12-22",
+    "T4"
    ]
   ]
  }

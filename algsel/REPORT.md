@@ -26,6 +26,8 @@ When two strategies can each solve the training data, there are two separate que
 | 6 | **Facilitation can reverse the race.** In all 120 initialisations the cue is faster in isolation, yet under SGD the parity wins 60/60 times. | Confirmed for SGD (E6); E6 as a whole is partial (see #7) |
 | 7 | **Stable mixtures (now confirmed, E7).** Under Adam (and under SGD with a strong cue), both pathways stay functional. Conflict preference drifts and then plateaus at 0.28–0.52 for 100k steps; there is no full re-selection. Which pathway decides each input is a step function of the cue's magnitude (98–99% accuracy for a single threshold). A stronger cue moves the threshold so the cue decides more inputs. | Confirmed on held-out initialisations (E7: 5/5 mixture cells; plateau ordering and the SGD takeover as predicted); P11/P12 investigative |
 | 8 | **A combined scale + explaining-away model** predicts 70–90% of the facilitation on fresh seeds, but misses the pre-registered band. | Partial (E3) |
+| 10 | **Transformer: SGD removes competition but doesn't facilitate.** SGD (with momentum and warm-up) trains the transformer. Adam's competition between induction and lookup (+0.35 log slower when both are available) drops to about 0 under unclipped SGD. Scaling the output weights doesn't speed induction at all, and speeds lookup only up to about 1.25× (vs up to 7× in MLPs). The output-scale mechanism exists there but depends on the circuit: weak for a feed-forward mapping, absent for an attention-based one. | Investigative (T3–T5b) |
+| 11 | **Learning one strategy first slows the other in the transformer** (×2.7 SGD, ×3.7 Adam), opposite to the MLP. Under SGD most of this slowdown sits in the trained output layer (resetting it brings ×2.7 down to ×1.4); under Adam it sits in the rest of the network. | Investigative (T5) |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
 ## Hypothesis board
@@ -40,6 +42,7 @@ When two strategies can each solve the training data, there are two separate que
 | H3′ | long training re-selects the parity | **falsified**: plateaus (P11) |
 | H7 | mixtures split inputs by a single cue-magnitude threshold | **confirmed** on held-out initialisations (E7) |
 | H4 (strict degree-3 → 2) | facilitation as a strict staircase | **falsified** (P3) |
+| H8 | in transformers the optimiser flips the interaction as in MLPs | **partly supported**: SGD abolishes competition, but no facilitation (T4); scale channel absent for induction (T5) |
 | H0 | adoption unrelated to isolated kinetics | **rejected** |
 
 ## Failures and diagnoses
@@ -57,10 +60,10 @@ When two strategies can each solve the training data, there are two separate que
 ## What is solid and what isn't
 - **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part). None is independently replicated. All use small synthetic tasks, one MLP family and one small transformer family.
 - **Investigative:** the mechanism results (P4–P12). They are consistent across many controls, but most were designed after seeing earlier results.
-- **The transformer work used only Adam**, because SGD did not train it. The SGD-facilitation story has not been tested in transformers.
+- **Transformer results depend on the setup:** SGD needs momentum and warm-up to train; with gradient clipping active, results sit between plain SGD and Adam (T4).
 
 ## Next
-1. **SGD-trainable transformer** (e.g. SGD with warm-up or normalised-SGD variants) to test the scale-facilitation account outside MLPs.
+1. **Why induction ignores output scale:** test the attention-bottleneck explanation directly (e.g. scale the attention value/output weights instead of the readout, or freeze attention patterns).
 3. **The E3 residual:** calibrate the scale effect under *growing* scale (e.g. a ramped output scale) and re-test on fresh seeds.
 4. **Equivalence benchmark:** use these networks, with known strategy use, to evaluate representational-similarity methods (candidate B from the planning docs).
 
