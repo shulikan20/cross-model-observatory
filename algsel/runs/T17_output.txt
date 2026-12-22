@@ -1,0 +1,12 @@
+sgd  lin0.03 parity alone   2500 cue alone  13700 | lam0.9 F +0.13 [+0.05,+0.26] capped 0/10 | lam1.0 F +0.21 [+0.05,+0.33] capped 0/10
+sgd  lin0.1  parity alone   2550 cue alone   1500 | lam0.9 F +0.54 [+0.45,+0.69] capped 0/10 | lam1.0 F +0.60 [+0.59,+0.72] capped 0/10
+sgd  lin0.3  parity alone   2750 cue alone    350 | lam0.9 F +0.65 [+0.57,+0.73] capped 0/10 | lam1.0 F +0.08 [-0.05,+0.37] capped 0/10
+sgd  lin1.0  parity alone   4525 cue alone    100 | lam0.9 F -0.36 [-0.53,-0.02] capped 0/10 | lam1.0 F -0.78 [-1.00,-0.56] capped 0/10
+sgd  par2    parity alone   2325 cue alone    200 | lam0.9 F -0.33 [-0.52,-0.24] capped 0/10 | lam1.0 F -2.15 [-2.28,-1.91] capped 10/10
+sgd  par1    parity alone   2325 cue alone     50 | lam0.9 F -0.55 [-0.73,-0.34] capped 0/10 | lam1.0 F -2.15 [-2.26,-1.91] capped 10/10
+adam lin0.03 parity alone   1475 cue alone   1100 | lam0.9 F +0.09 [-0.08,+0.13] capped 0/10 | lam1.0 F -0.02 [-0.14,+0.05] capped 0/10
+adam lin0.1  parity alone   1500 cue alone    500 | lam0.9 F -0.18 [-0.28,-0.08] capped 0/10 | lam1.0 F -0.44 [-0.60,-0.29] capped 0/10
+adam lin0.3  parity alone   1600 cue alone    250 | lam0.9 F -0.32 [-0.44,-0.26] capped 0/10 | lam1.0 F -0.81 [-0.96,-0.69] capped 0/10
+adam lin1.0  parity alone   2350 cue alone    100 | lam0.9 F -0.35 [-0.56,-0.26] capped 0/10 | lam1.0 F -1.09 [-1.18,-0.96] capped 0/10
+adam par2    parity alone   1325 cue alone    200 | lam0.9 F -0.69 [-0.77,-0.60] capped 0/10 | lam1.0 F -2.71 [-2.79,-2.61] capped 10/10
+adam par1    parity alone   1325 cue alone     50 | lam0.9 F -0.75 [-0.93,-0.64] capped 0/10 | lam1.0 F -2.71 [-2.79,-2.61] capped 10/10

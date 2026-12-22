@@ -1,0 +1,107 @@
+{
+ "name": "E10_cue_speed",
+ "purpose": "CONFIRMATORY E10 (docs/04k_protocol_E10.md)",
+ "base": {
+  "n": 40,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   25,
+   26,
+   27
+  ],
+  "bs": 32,
+  "steps": 20000,
+  "eval_every": 50,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "arch": "mlp",
+  "stop_A0": 3,
+  "width": 256,
+  "data_seed": 0,
+  "zero_B_probe": true
+ },
+ "axes": {
+  "init_seed": [
+   11000,
+   11001,
+   11002,
+   11003,
+   11004,
+   11005,
+   11006,
+   11007,
+   11008,
+   11009,
+   11010,
+   11011,
+   11012,
+   11013,
+   11014,
+   11015,
+   11016,
+   11017,
+   11018,
+   11019
+  ],
+  "cue_bundle": [
+   {
+    "cue": "lin0.1",
+    "lin": {
+     "d": 10,
+     "alpha": 0.1
+    }
+   },
+   {
+    "cue": "lin1.0",
+    "lin": {
+     "d": 10,
+     "alpha": 1.0
+    }
+   },
+   {
+    "cue": "par1",
+    "lin": null,
+    "SB": [
+     25
+    ]
+   }
+  ],
+  "arm_bundle": [
+   {
+    "arm": "A",
+    "cond": "A"
+   },
+   {
+    "arm": "B",
+    "cond": "B",
+    "stop_B": 3
+   },
+   {
+    "arm": "lam0.9",
+    "cond": "mixed",
+    "lam": 0.9
+   },
+   {
+    "arm": "lam1.0",
+    "cond": "mixed",
+    "lam": 1.0
+   }
+  ],
+  "o_bundle": [
+   {
+    "opt": "sgd",
+    "lr": 0.05
+   },
+   {
+    "opt": "adam",
+    "lr": 0.0005
+   }
+  ]
+ }
+}
