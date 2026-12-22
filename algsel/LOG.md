@@ -411,3 +411,12 @@
 - **Observation:** at α 0.3, SGD and Adam reach the same plateau (0.28). The end-state balance is set by the task and loss, not the optimiser. At α 0.1 they differ sharply: SGD's scale-driven takeover drops the cue entirely.
 - **Hypothesis (H7):** the plateau is where the two pathways' margins balance on conflict inputs. The parity wins inputs with |u·z| below a threshold set by the ratio of output magnitudes, and the cue wins above it.
   - **Testable prediction:** prefA at the plateau equals P(|u·z| < θ) for a single θ per run. This could be checked by conditioning conflict preference on |u·z|.
+
+## 2026-12-22: P12 margin balance, test of H7 (INVESTIGATIVE; Mac; `runs/P12_output.txt`)
+- Design: P11 repeated on new initialisations 6300–6309. At the end of training, conflict preference is measured as a function of |u·z| over 50,000 inputs.
+- **Result: H7 is supported.** In the mixture cells (Adam α 0.1 / 0.3, SGD α 0.3):
+  - the rule "the parity decides iff |u·z| < θ" classifies 98–99% of conflict decisions;
+  - it explains 93–98% of the disagreement beyond the trivial rule (minimum over runs 0.90).
+  - Conflict preference by |u·z| decile is a sharp step: for example, Adam α 0.1 gives [1, 1, 1, 1, 1, 0.19, 0, 0, 0, 0].
+- **Observation:** under SGD at α 0.1 the parity decides everywhere except the top decile of |u·z| (0.49). The cue survives only as a vestige at extreme magnitudes.
+- **Interpretation:** "coexistence" in abrupt + gradual pairs is an additive combination of two fully working pathways. Their relative output magnitude sets a single decision boundary in input space. Optimiser and cue strength move the boundary.

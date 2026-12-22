@@ -239,11 +239,15 @@
   "tests": [
    "condition conflict preference on |u.z|"
   ],
-  "status": "proposed",
+  "status": "supported (P12: single-threshold rule explains 93-98% of non-trivial conflict decisions)",
   "history": [
    [
     "2026-12-22",
     "proposed after P11"
+   ],
+   [
+    "2026-12-22",
+    "P12"
    ]
   ]
  }

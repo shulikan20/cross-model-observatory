@@ -1,0 +1,5 @@
+('adam', 0.1) prefA 0.52 | best single-threshold acc 0.991 vs trivial 0.519 | fraction of non-trivial disagreement explained 0.98 (min 0.97) | prefA by |u.z| decile [1.0, 1.0, 1.0, 1.0, 1.0, 0.19, 0.0, 0.0, 0.0, 0.0]
+('adam', 0.3) prefA 0.27 | best single-threshold acc 0.994 vs trivial 0.731 | fraction of non-trivial disagreement explained 0.98 (min 0.97) | prefA by |u.z| decile [1.0, 1.0, 0.69, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+('sgd', 0.1) prefA 0.95 | best single-threshold acc 0.981 vs trivial 0.949 | fraction of non-trivial disagreement explained 0.60 (min 0.40) | prefA by |u.z| decile [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.49]
+('sgd', 0.3) prefA 0.27 | best single-threshold acc 0.981 vs trivial 0.728 | fraction of non-trivial disagreement explained 0.93 (min 0.90) | prefA by |u.z| decile [1.0, 1.0, 0.67, 0.03, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+(user's Mac; MLP width 128; initialisations 6300-6309; 100k steps; 50,000 conflict inputs per run)
