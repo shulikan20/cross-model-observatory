@@ -17,8 +17,21 @@ def sample(n, SA, SB, cond, bs, g, lin=None, lam=None):
         return torch.where(keep[:, None], x1, x0), torch.where(keep, y1, y0)
     if lam is not None and lam < 1 and cond == "B":   # cue-only data with an imperfect cue: labels flipped
         x, y = sample(n, SA, SB, "B", bs, g, lin); return x, torch.where(torch.rand(bs, generator=g) < lam, y, -y)
+    if lin is not None and lin.get("kind") == "maj": return sample_maj(n, SA, cond, bs, g, lin["d"], lin["alpha"])
     if lin is not None: return sample_lin(n, SA, cond, bs, g, **lin)
     return sample_par(n, SA, SB, cond, bs, g)
+
+def sample_maj(n, SA, cond, bs, g, d=1, alpha=1.0):
+    """Cue = majority of d (odd) separate +-1 bits, scaled by alpha; d=1 is a single bit. Same layout as sample_lin."""
+    x = torch.randint(0, 2, (bs, n), generator=g).float() * 2 - 1; z = torch.randint(0, 2, (bs, d), generator=g).float() * 2 - 1
+    pa = x[:, SA].prod(1); pb = torch.sign(z.sum(1))
+    if cond in ("mixed", "conflict"):
+        bad = (pa != pb) if cond == "mixed" else (pa == pb); z[bad] = -z[bad]; y = pa
+    elif cond == "A": y = pa
+    elif cond == "B": y = pb
+    elif cond == "R": y = torch.randint(0, 2, (bs,), generator=g).float() * 2 - 1
+    else: raise ValueError(cond)
+    return torch.cat([x, alpha * z], 1), y
 
 def sample_lin(n, SA, cond, bs, g, d=10, alpha=1.0, useed=777):
     """Strategy A = parity of S_A bits (abrupt); strategy B = sign(u.z) on a Gaussian block z (gradual).

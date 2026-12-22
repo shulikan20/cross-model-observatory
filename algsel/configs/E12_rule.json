@@ -1,0 +1,176 @@
+{
+ "name": "E12_rule",
+ "purpose": "CONFIRMATORY E12 (docs/04l_protocol_E12.md)",
+ "base": {
+  "n": 40,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   25,
+   26,
+   27
+  ],
+  "bs": 64,
+  "steps": 20000,
+  "eval_every": 50,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "arch": "mlp",
+  "stop_A0": 3,
+  "width": 256,
+  "data_seed": 0,
+  "zero_B_probe": true,
+  "opt": "sgd",
+  "lr": 0.1
+ },
+ "axes": {
+  "init_seed": [
+   12000,
+   12001,
+   12002,
+   12003,
+   12004,
+   12005,
+   12006,
+   12007,
+   12008,
+   12009
+  ],
+  "cue_bundle": [
+   {
+    "cue": "lin0.15",
+    "lin": {
+     "d": 10,
+     "alpha": 0.15
+    }
+   },
+   {
+    "cue": "lin0.4",
+    "lin": {
+     "d": 10,
+     "alpha": 0.4
+    }
+   },
+   {
+    "cue": "lin0.8",
+    "lin": {
+     "d": 10,
+     "alpha": 0.8
+    }
+   },
+   {
+    "cue": "maj1_0.1",
+    "lin": {
+     "kind": "maj",
+     "d": 1,
+     "alpha": 0.1
+    }
+   },
+   {
+    "cue": "maj1_0.3",
+    "lin": {
+     "kind": "maj",
+     "d": 1,
+     "alpha": 0.3
+    }
+   },
+   {
+    "cue": "maj1_1.0",
+    "lin": {
+     "kind": "maj",
+     "d": 1,
+     "alpha": 1.0
+    }
+   },
+   {
+    "cue": "maj5_0.3",
+    "lin": {
+     "kind": "maj",
+     "d": 5,
+     "alpha": 0.3
+    }
+   },
+   {
+    "cue": "maj5_1.0",
+    "lin": {
+     "kind": "maj",
+     "d": 5,
+     "alpha": 1.0
+    }
+   }
+  ],
+  "arm_bundle": [
+   {
+    "arm": "A",
+    "cond": "A"
+   },
+   {
+    "arm": "R",
+    "cond": "R",
+    "steps": 10000,
+    "stop_A0": 0,
+    "pdiag": {
+     "every": 100,
+     "until": 10000,
+     "lam": 0.5
+    }
+   },
+   {
+    "arm": "mixed0.85",
+    "cond": "mixed",
+    "lam": 0.85
+   },
+   {
+    "arm": "cue0.85",
+    "cond": "B",
+    "lam": 0.85,
+    "steps": 10000,
+    "stop_A0": 0,
+    "pdiag": {
+     "every": 100,
+     "until": 10000,
+     "lam": 0.85
+    }
+   },
+   {
+    "arm": "mixed0.95",
+    "cond": "mixed",
+    "lam": 0.95
+   },
+   {
+    "arm": "cue0.95",
+    "cond": "B",
+    "lam": 0.95,
+    "steps": 10000,
+    "stop_A0": 0,
+    "pdiag": {
+     "every": 100,
+     "until": 10000,
+     "lam": 0.95
+    }
+   },
+   {
+    "arm": "mixed1.0",
+    "cond": "mixed",
+    "lam": 1.0
+   },
+   {
+    "arm": "cue1.0",
+    "cond": "B",
+    "lam": 1.0,
+    "steps": 10000,
+    "stop_A0": 0,
+    "pdiag": {
+     "every": 100,
+     "until": 10000,
+     "lam": 1.0
+    }
+   }
+  ]
+ }
+}

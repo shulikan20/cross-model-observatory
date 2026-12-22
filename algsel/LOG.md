@@ -775,3 +775,10 @@
   4. the ratio of learning times T_cue / T_alone, as a simple descriptive rule.
 - **Expectation:** (1) fails wherever there is help; (2) wrongly predicts help for the one-bit cues, whose output weights sit on units dominated by the cue; (3) is my favourite. In a first look at single test runs (initialisation 1), K also rises for a two-bit cue that harms, so (3) may fail too.
 - Selection happens on T19. Whatever wins is then pre-registered on different cells and settings.
+
+## 2026-12-22: T19 result (EXPLORATORY; Mac, 640 runs; `runs/T19_output.txt`); E12 pre-registered
+- Sign correct in cells with |F| > 0.1 (20 of 24), Spearman, median |error|: r only 0.45, +0.52, 0.59; **r g(rho) 0.90, +0.93, 0.17**; r sqrt(K) 0.85, +0.85, 0.39; r K^0.25 0.90, +0.90, 0.11; **r (K_hid K_out)^0.25 0.90, +0.90, 0.07**. The K exponents were compared after seeing the data.
+- A purely descriptive rule, T_cue / T_alone > 0.108, also gets 18/20. The mechanistic rules have therefore not yet earned anything on the sign; they do predict size.
+- My expectations: (1) right. (2) wrong for the one-bit cues, which r g(rho) gets right; it fails on the two-bit cue at 0.8 and a linear cue (alpha 0.6) at 0.9. (3) my favourite form, sqrt(K), was the worst of the K rules.
+- Help is largest for intermediate cue speeds and shrinks again for very slow cues, which grow the output too late to matter.
+- **E12 pre-registered** (`docs/04l_protocol_E12.md`): rules A, B, C on 24 new cells, a new cue type and a new network setting.

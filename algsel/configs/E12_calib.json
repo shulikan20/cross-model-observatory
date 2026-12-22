@@ -1,0 +1,107 @@
+{
+ "name": "E12_calib",
+ "purpose": "CONFIRMATORY E12 (docs/04l_protocol_E12.md)",
+ "base": {
+  "n": 40,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   25,
+   26,
+   27
+  ],
+  "bs": 64,
+  "steps": 20000,
+  "eval_every": 50,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "arch": "mlp",
+  "stop_A0": 3,
+  "width": 256,
+  "data_seed": 0,
+  "zero_B_probe": true,
+  "opt": "sgd",
+  "lr": 0.1
+ },
+ "axes": {
+  "init_seed": [
+   12100,
+   12101,
+   12102,
+   12103,
+   12104,
+   12105,
+   12106,
+   12107,
+   12108,
+   12109,
+   12110,
+   12111,
+   12112,
+   12113,
+   12114,
+   12115,
+   12116,
+   12117,
+   12118,
+   12119
+  ],
+  "arm_bundle": [
+   {
+    "arm": "s1",
+    "cue": "none",
+    "cond": "A",
+    "lin": {
+     "d": 10,
+     "alpha": 0.0
+    },
+    "out_scale": 1
+   },
+   {
+    "arm": "s2",
+    "cue": "none",
+    "cond": "A",
+    "lin": {
+     "d": 10,
+     "alpha": 0.0
+    },
+    "out_scale": 2
+   },
+   {
+    "arm": "s4",
+    "cue": "none",
+    "cond": "A",
+    "lin": {
+     "d": 10,
+     "alpha": 0.0
+    },
+    "out_scale": 4
+   },
+   {
+    "arm": "s8",
+    "cue": "none",
+    "cond": "A",
+    "lin": {
+     "d": 10,
+     "alpha": 0.0
+    },
+    "out_scale": 8
+   },
+   {
+    "arm": "s16",
+    "cue": "none",
+    "cond": "A",
+    "lin": {
+     "d": 10,
+     "alpha": 0.0
+    },
+    "out_scale": 16
+   }
+  ]
+ }
+}
