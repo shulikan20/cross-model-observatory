@@ -715,3 +715,8 @@
 - **T15b:** SGD only, arms A and mixed, 40 fresh initialisations 9200-9239, same settings. The decision uses the fresh runs only (T15 is not pooled).
   - **Decision rule:** facilitation if the CI lower bound > 0; competition if the upper bound < 0; no MLP-sized facilitation if the upper bound < log 1.25; otherwise inconclusive.
   - **Prediction:** no facilitation (low confidence, since T15's point estimate is positive).
+
+## 2026-12-22: T15b stopped before completion (user request)
+- The user asked to pause experiments on the Mac. T15b was stopped partway (at least 40 of 80 runs finished). **No T15b result has been computed or looked at**, so the pre-stated decision rule still applies unchanged.
+- To resume: rerun the same config for all 40 initialisations. The finished runs are deterministic and will be reproduced.
+- Until then, whether SGD facilitates the parity in a transformer stays **open** (T15: +0.28 [-0.94, +0.70]).

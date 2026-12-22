@@ -22,10 +22,14 @@
   - five explanations ruled out: attention bottleneck, warm-up, 32-way output, output-layer learning speed, final LayerNorm (T6–T10);
   - cause unknown.
 
+- **The MLP's own task in a transformer (T15, 10 seeds):** under Adam the cue slows parity learning ×2.6, as in the MLP. Under SGD the result is inconclusive (interval from strong slowing to strong help). Larger output weights slow the parity, the opposite of the MLP.
+- **Learning induction first doesn't speed up lookup** through larger output weights (T14).
+
 ## Running now
-- Nothing running.
+- Nothing. Experiments on the Mac are paused at the user's request. T15b (does SGD make the cue help the parity in a *transformer*? 40 fresh seeds) was stopped partway; no result was looked at.
 
 ## Next
+0. When the Mac is available again: finish T15b. It decides whether the MLP/transformer difference comes from the architecture or from the task.
 1. Write up: MLP results (solid), transformer results (competition and its weakening under SGD), and the E8 correction as a methods lesson.
 2. Why induction ignores output scale: track how the network cancels the gradient boost in the first ~200 steps.
 3. Later: use these networks, where the strategy in use is known, as a benchmark for representational-similarity methods.

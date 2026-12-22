@@ -30,6 +30,8 @@ When two strategies can each solve the training data, there are two separate que
 | 11 | **Correction: the binary-transformer "facilitation" (E8) is not a strategy interaction.** E8 confirmed that the both-strategies condition is learned faster than lookup alone under SGD (not Adam). A control showed why: in that condition the answer token also appears in the context, a weak extra clue. Planting it anywhere in the context gives the same speed-up, and once the clue is matched the both-strategies condition is no faster at all (0.000). So SGD exploits a weak extra clue that Adam doesn't need; the two strategies don't help each other. E8's comparison removed the second strategy *and* the clue at once, a flawed control. | E8 numbers confirmed; **interpretation retracted** after T12 |
 | 12 | **Output scale is target-specific in the transformer.** Under SGD, bigger output weights speed lookup (up to about 2× without the final LayerNorm, MLP-like) but never induction. Ruled out as reasons: attention bottleneck, warm-up, 32-way output, output-layer learning speed, final LayerNorm. Observed: the gradient boost to the rest of the network collapses from about 5× to about 1.2× within about 200 steps, although the output weights stay large. Cause unidentified. | Investigative (T5–T10) |
 | 13 | **Learning one strategy first slows the other in the transformer** (×2.7 SGD, ×3.7 Adam), opposite to the MLP. Under SGD most of this slowdown sits in the trained output layer (resetting it brings ×2.7 down to ×1.4); under Adam it sits in the rest of the network. | Investigative (T5) |
+| 14 | **The MLP's own task in a transformer.** Earlier transformer tests also used a different task pair, so architecture and task were mixed up. On the MLP's task (parity + cue), Adam gives competition as in the MLP (parity ×2.6 slower with the cue). Under SGD the result is inconclusive (log +0.28, interval −0.94 to +0.70, 10 seeds). Output weights ×8 slow the parity (0.46×), the opposite of the MLP. | Investigative (T15); the 40-seed follow-up (T15b) is paused |
+| 15 | **Learning induction first doesn't speed up lookup through output scale** (ratio 1.04 [1.00, 1.08] under SGD; a clear speed-up was predicted). | Investigative, prediction falsified (T14) |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
 ## Hypothesis board
@@ -72,6 +74,7 @@ When two strategies can each solve the training data, there are two separate que
 - **Transformer results depend on the setup** (output size, optimiser details): SGD needs momentum and warm-up to train; with gradient clipping active, results sit between plain SGD and Adam (T4).
 
 ## Next
+0. **Finish T15b** (paused): 40 fresh seeds on whether SGD facilitation appears when a transformer gets the MLP's task.
 1. **Why the transformer doesn't show facilitation while the MLP does:** the output-scale channel exists for lookup (T7, T10) but is too weak, and absent for induction, to overturn competition.
 2. **Why induction ignores output scale:** track how the network cancels the gradient boost in the first ~200 steps (which weights shrink or rotate).
 3. **The E3 residual:** calibrate the scale effect under *growing* scale (e.g. a ramped output scale) and re-test on fresh seeds.
