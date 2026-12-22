@@ -684,3 +684,10 @@
   Adam 1e-3 vs SGD 0.03 (momentum 0.9, warm-up 500); initialisations 8200–8209.
 - **Key statistic:** paired T_P(`preI_reset_rescaled`) / T_P(`preI_reset`). The body is identical in both; only the readout norm differs.
 - **Prediction:** SGD ratio < 0.85 with CI < 1 (scale facilitates lookup after induction learning); Adam ratio within [0.9, 1.1]. **Kill (SGD):** ratio ≥ 0.95.
+
+## 2026-12-22: T14 result (INVESTIGATIVE; Mac; `runs/T14_output.txt`)
+- **Prediction falsified (SGD kill criterion met).** Rescaled vs reset readout, same body: SGD 1.04 [1.00, 1.08] (predicted < 0.85). Adam 1.19 [1.13, 1.24], also outside its predicted [0.9, 1.1].
+- Pretraining on induction slows later lookup: SGD x1.30, Adam x1.65. Under SGD the random-label sham slows it just as much (x1.26), so there is no sign of an induction-specific effect there.
+- **Observation:** from scratch, a larger readout does speed lookup under SGD (T5b: 0.90 at x2, 0.80 at x4). After induction pretraining, a x2.5 norm does not. The channel therefore depends on the state of the body, not only on readout norm.
+- **Conclusion:** no route by which one strategy facilitates the other has been found in this transformer, in either direction (T5, T14).
+- **Open:** whether the MLP/transformer difference comes from the architecture or from the task pair. All MLP results use parity + linear cue; all transformer results use induction + lookup, so the two are confounded.

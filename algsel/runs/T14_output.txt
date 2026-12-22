@@ -1,0 +1,14 @@
+(target: lookup P; ratios are T_P / T_P(scratch), paired by initialisation)
+adam: scratch median T 550
+  preI                1.65 [1.56,1.73] | out-norm at switch / init 1.87
+  preI_reset          1.32 [1.25,1.41]
+  preI_reset_rescaled 1.64 [1.42,1.64]
+  >> scale effect, rescaled vs reset (same body): 1.19 [1.13,1.24]
+  preR_sham           1.13 [1.08,1.18] | out-norm 0.80
+sgd: scratch median T 975
+  preI                1.30 [1.20,1.40] | out-norm at switch / init 2.51
+  preI_reset          1.24 [1.21,1.32]
+  preI_reset_rescaled 1.32 [1.28,1.37]
+  >> scale effect, rescaled vs reset (same body): 1.04 [1.00,1.08]
+  preR_sham           1.26 [1.22,1.30] | out-norm 0.60
+(user's Mac; 100 runs; 391 s; n=10 per arm)
