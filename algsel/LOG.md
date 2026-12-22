@@ -706,3 +706,12 @@
   - I expect the architecture account, because scale effects were weak in T5-T14. S under SGD is expected to be smaller than the MLP's (E4: > log 2).
 - **Disclosed limits:** optimiser settings, n and batch size differ from E4, so only signs are comparable, not magnitudes.
 - **T15 change before any comparison was seen:** the first launch was stopped after 10 Adam parity-alone runs because evaluation dominated the run time (1.9 s each) and the cue-only arm never met its stopping rule. Now: probes of 1,000 items instead of 2,000, and the cue-only arm stops after 3 evaluations with accB >= 0.95. No mixed or out_scale result had been produced or read. All arms are rerun from scratch; the partial output is kept aside and not used. Statistics and predictions are unchanged.
+
+## 2026-12-22: T15 result (INVESTIGATIVE; Mac; `runs/T15_output.txt`) and T15b prediction
+- **Adam:** F = -0.964 [-1.488, -0.593]. The cue slows parity learning x2.6: competition, as in the MLP (E4).
+- **SGD: inconclusive.** F = +0.282 [-0.944, +0.701], n = 10. The written criterion counted "CI includes 0" as support for the architecture account. That criterion was badly chosen: this interval also contains MLP-sized facilitation (E4: x1.5-1.9), so no conclusion is drawn.
+- **Scale:** out_scale 8 slows the parity under SGD (x0.46 [0.21, 0.72]; 4/10 runs capped), the opposite of the MLP. The pilot also found larger SGD learning rates slower at n = 16, so this may be instability from an effectively larger step (hypothesis).
+- **Process note:** 10 cue-only Adam files from the aborted launch were written into the new folder by leftover workers. They were identified by config and moved out before the analysis.
+- **T15b:** SGD only, arms A and mixed, 40 fresh initialisations 9200-9239, same settings. The decision uses the fresh runs only (T15 is not pooled).
+  - **Decision rule:** facilitation if the CI lower bound > 0; competition if the upper bound < 0; no MLP-sized facilitation if the upper bound < log 1.25; otherwise inconclusive.
+  - **Prediction:** no facilitation (low confidence, since T15's point estimate is positive).

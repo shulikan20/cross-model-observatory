@@ -1,0 +1,9 @@
+adam: median parity T  alone 400  mixed 1050  alone,out x8 488 | cue alone 50 | not reached {'A': 0, 'mixed': 0, 'A_s8': 0}
+   F  mixed  log(T_alone/T) -0.964 [-1.488,-0.593] = x0.38
+   S  out x8 log(T_alone/T) -0.174 [-0.347,-0.038] = x0.84
+   final prefA (mixed) median 0.12 | readout growth  alone x1.2  cue x1.1  mixed x1.5
+sgd: median parity T  alone 2100  mixed 1550  alone,out x8 6850 | cue alone 100 | not reached {'A': 0, 'mixed': 0, 'A_s8': 4}
+   F  mixed  log(T_alone/T) +0.282 [-0.944,+0.701] = x1.33
+   S  out x8 log(T_alone/T) -0.781 [-1.563,-0.330] = x0.46
+   final prefA (mixed) median 0.12 | readout growth  alone x1.8  cue x1.7  mixed x1.9
+(user's Mac; 80 runs, 10 initialisations per arm; 481 s; the 4 unreached out x8 runs are set to the 10,000-step cap)

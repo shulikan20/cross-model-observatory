@@ -1,0 +1,93 @@
+{
+ "name": "T15b_bittf_sgd",
+ "purpose": "INVESTIGATIVE T15b: SGD facilitation of the parity in a transformer, 40 fresh initialisations",
+ "base": {
+  "arch": "tf",
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "bs": 64,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000
+ },
+ "grid": [
+  {
+   "o_bundle": [
+    {
+     "opt": "sgd",
+     "lr": 0.003,
+     "mom": 0.9,
+     "eval_every": 100,
+     "steps": 10000,
+     "stop_A0": 3
+    }
+   ]
+  }
+ ],
+ "axes": {
+  "arm_bundle": [
+   {
+    "arm": "A",
+    "cond": "A"
+   },
+   {
+    "arm": "mixed",
+    "cond": "mixed"
+   }
+  ],
+  "init_seed": [
+   9200,
+   9201,
+   9202,
+   9203,
+   9204,
+   9205,
+   9206,
+   9207,
+   9208,
+   9209,
+   9210,
+   9211,
+   9212,
+   9213,
+   9214,
+   9215,
+   9216,
+   9217,
+   9218,
+   9219,
+   9220,
+   9221,
+   9222,
+   9223,
+   9224,
+   9225,
+   9226,
+   9227,
+   9228,
+   9229,
+   9230,
+   9231,
+   9232,
+   9233,
+   9234,
+   9235,
+   9236,
+   9237,
+   9238,
+   9239
+  ]
+ }
+}
