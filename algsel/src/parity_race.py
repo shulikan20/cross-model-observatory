@@ -137,7 +137,7 @@ def run(cfg):
         W1 = (m.a.f[0].weight if isinstance(m, TwoTower) else m.f[0].weight)
         other = [i for i in range(n) if i not in SA and i not in SB]
     pd = cfg.get("pdiag"); pdlog = []   # {"every", "until", "lam"}: parity drive (src/pardrive.py) along the run
-    if pd: from pardrive import Drive; drive = Drive(sample, n, SA, SB, lin, pd.get("n", 8192))
+    if pd: from pardrive import Drive; drive = Drive(sample, n, SA, SB, lin, pd.get("n", 8192), chunk=pd.get("chunk"))
     norms = {}
     def nrm(tag):
         if isinstance(m, BitTF): norms[tag] = dict(a=m.out.weight.norm().item()); return

@@ -13,3 +13,11 @@ def test_drive_matches_one_gradient_step():
     with torch.no_grad():
         for p, q in zip(m.parameters(), g): p -= lr * q
     assert abs((f() - m0) / lr / (d["D_out"] + d["D_hid"]) - 1) < 0.1
+
+def test_chunks_do_not_change_the_measurement():
+    torch.manual_seed(0); m = MLP(16, 32).double(); a = {"d": 4, "alpha": 0.5}
+    from pardrive import Drive as D
+    def mk(ch):
+        d = D(sample, 12, [0, 1, 2], [9], a, N=1024, chunk=ch); d.h = [tuple(t.double() for t in h) for h in d.h]; return d(m, 0.9)
+    u, v = mk(None), mk(100)
+    assert all(abs(u[k] - v[k]) < 1e-10 for k in u)

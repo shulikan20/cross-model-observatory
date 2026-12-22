@@ -45,13 +45,14 @@
     {
      "arm": "R",
      "cond": "R",
-     "steps": 6000,
+     "steps": 4000,
      "stop_A0": 0,
      "pdiag": {
       "every": 200,
-      "until": 6000,
+      "until": 4000,
       "lam": 0.5,
-      "n": 4096
+      "n": 4096,
+      "chunk": 256
      },
      "eval_every": 200
     },
@@ -59,13 +60,14 @@
      "arm": "cue0.9",
      "cond": "B",
      "lam": 0.9,
-     "steps": 6000,
+     "steps": 4000,
      "stop_A0": 0,
      "pdiag": {
       "every": 200,
-      "until": 6000,
+      "until": 4000,
       "lam": 0.9,
-      "n": 4096
+      "n": 4096,
+      "chunk": 256
      },
      "eval_every": 200
     },
@@ -73,13 +75,14 @@
      "arm": "cue1.0",
      "cond": "B",
      "lam": 1.0,
-     "steps": 6000,
+     "steps": 4000,
      "stop_A0": 0,
      "pdiag": {
       "every": 200,
-      "until": 6000,
+      "until": 4000,
       "lam": 1.0,
-      "n": 4096
+      "n": 4096,
+      "chunk": 256
      },
      "eval_every": 200
     }

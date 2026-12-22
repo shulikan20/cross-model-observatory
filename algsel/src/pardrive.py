@@ -5,7 +5,8 @@ The S bits are enumerated, and m and L use independent halves, so <grad m, -grad
 import itertools, torch
 
 class Drive:
-    def __init__(s, sample, n, SA, SB, lin, N=8192, seed=2024):
+    def __init__(s, sample, n, SA, SB, lin, N=8192, seed=2024, chunk=None):
+        s.chunk = chunk   # rows per forward pass (memory only; results are the same averages)
         g = torch.Generator().manual_seed(seed); k = 2 ** len(SA); pat = torch.tensor(list(itertools.product([-1., 1.], repeat=len(SA))))
         s.h = []
         for _ in range(2):
@@ -14,12 +15,16 @@ class Drive:
             s.h.append((x, x[:, SA].prod(1), c.repeat_interleave(k)))
     def __call__(s, m, lam):
         P = [(n_, p) for n_, p in m.named_parameters() if p.requires_grad]; ps = [p for _, p in P]; out = [n_.startswith("out") for n_, _ in P]
-        def grad(v): return torch.autograd.grad(v, ps)
-        gm, gl, gn, r = [], [], [], []
+        gm, gl, r = [], [], []; F = torch.nn.functional
         for x, chi, c in s.h:
-            f = m(x); gm.append(torch.autograd.grad((chi * f).mean(), ps, retain_graph=True))
-            w = torch.where(c == chi, 2 * lam, 2 * (1 - lam)); L = lambda w_: (w_ * torch.nn.functional.softplus(-chi * f)).mean()
-            gl.append(torch.autograd.grad(-L(w), ps, retain_graph=True)); r.append((2 * w * torch.sigmoid(-chi * f)).mean().item())
+            Gm, Gl, rr, N = [torch.zeros_like(p) for p in ps], [torch.zeros_like(p) for p in ps], 0.0, len(x)
+            for i in range(0, N, s.chunk or N):
+                X, h, C = x[i:i + (s.chunk or N)], chi[i:i + (s.chunk or N)], c[i:i + (s.chunk or N)]
+                f = m(X); w = torch.where(C == h, 2 * lam, 2 * (1 - lam))
+                for G, v, keep in ((Gm, (h * f).sum() / N, True), (Gl, -(w * F.softplus(-h * f)).sum() / N, False)):
+                    for a, b in zip(G, torch.autograd.grad(v, ps, retain_graph=keep)): a += b
+                rr += (2 * w * torch.sigmoid(-h * f)).sum().item() / N
+            gm.append(Gm); gl.append(Gl); r.append(rr)
         dot = lambda a, b, o: sum((x * y).sum().item() for x, y, q in zip(a, b, out) if q == o)
         d = {"r": sum(r) / 2}
         for o, tag in ((True, "out"), (False, "hid")):
