@@ -437,3 +437,8 @@
 - **P3: supported.** SGD α 0.1: the parity takes over (median prefA 0.94; the cue decides only in the top |u·z| decile). SGD α 0.2 / 0.3: mixtures (0.45 / 0.26).
 - **Observation:** at α 0.3, SGD and Adam reach the same plateau (0.26), replicating P11. At α 0.1 and 0.2 they differ, with SGD favouring the parity. The optimiser matters where the scale channel can tip the balance.
 - **Status:** confirmed on held-out initialisations, not independently replicated.
+
+## 2026-12-22: T3, SGD-trainable transformer (EXPLORATORY; Mac)
+- **Question:** does SGD with momentum 0.9, linear warm-up (500 steps) and gradient clipping (1.0) train the E5 transformer (2 layers) on induction (I) and lookup (P) alone?
+- **Grid:** lr ∈ {0.03, 0.1, 0.3, 1.0}, 3 initialisations, 10k steps.
+- **Purpose:** a prerequisite for testing the output-scale account in transformers. No prediction; a setting is chosen from this run for later work.

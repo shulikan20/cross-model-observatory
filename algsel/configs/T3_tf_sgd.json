@@ -1,0 +1,39 @@
+{
+ "name": "T3_tf_sgd",
+ "purpose": "EXPLORATORY: find an SGD setting that trains the transformer (isolated conditions)",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 100,
+  "opt": "sgd",
+  "mom": 0.9,
+  "warmup": 500,
+  "clip": 1.0,
+  "layers": 2,
+  "steps": 10000,
+  "stop": 5,
+  "K": 1,
+  "data_seed": 0
+ },
+ "axes": {
+  "cond": [
+   "I",
+   "P"
+  ],
+  "lr": [
+   0.03,
+   0.1,
+   0.3,
+   1.0
+  ],
+  "init_seed": [
+   7000,
+   7001,
+   7002
+  ]
+ }
+}
