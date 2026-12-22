@@ -80,11 +80,15 @@
    "E2-long",
    "E5"
   ],
-  "status": "proposed",
+  "status": "not supported in its general form for abrupt+gradual pairs (P11: stable mixtures)",
   "history": [
    [
     "2026-12-21",
     "proposed"
+   ],
+   [
+    "2026-12-22",
+    "P11"
    ]
   ]
  },
@@ -215,11 +219,31 @@
   "tests": [
    "long runs 100k steps, Adam alpha 0.1 and SGD alpha 0.3"
   ],
-  "status": "proposed (E6 post-hoc drift)",
+  "status": "falsified (P11: drift plateaus at stable mixture, prefA 0.28-0.52, except SGD alpha 0.1 full takeover)",
   "history": [
    [
     "2026-12-22",
     "proposed after E6"
+   ],
+   [
+    "2026-12-22",
+    "P11 100k steps"
+   ]
+  ]
+ },
+ {
+  "id": "H7",
+  "statement": "Long-run abrupt+gradual mixtures are margin-balanced: on conflict inputs the parity wins iff |u.z| is below a per-run threshold.",
+  "mode": "investigative",
+  "registered": "2026-12-22",
+  "tests": [
+   "condition conflict preference on |u.z|"
+  ],
+  "status": "proposed",
+  "history": [
+   [
+    "2026-12-22",
+    "proposed after P11"
    ]
   ]
  }

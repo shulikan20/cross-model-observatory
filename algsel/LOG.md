@@ -394,3 +394,20 @@
 - **Diagnosis:** the binary adoption readout (thresholds 0.25/0.75) assumes winner-take-all with two constant-magnitude features. With a continuous cue whose margin varies with |u·z|, an additive mixture of both pathways gives intermediate prefA. The readout failed to classify; it did not misclassify.
 - **New hypothesis H3′ (a specific form of H3):** under logistic loss, the parity is gradually re-selected over the linear cue on long timescales. The parity can give every input the same margin, while the cue's margin shrinks near its decision boundary, so the loss keeps pushing weight toward the parity.
   - **Predictions:** prefA keeps rising under Adam toward > 0.75 with long training; under SGD at α 0.3 (cue-dominated at 20k, E2), prefA rises with long training.
+
+## 2026-12-22: P11 long training, re-selection test of H3′ (INVESTIGATIVE; Mac; `runs/P11_output.txt`)
+- Mixed condition, parity plus linear cue, MLP width 128, 100,000 steps, initialisations 6200–6209.
+- **Median prefA at 1k / 5k / 20k / 50k / 100k steps:**
+
+  | optimiser, α | 1k | 5k | 20k | 50k | 100k | note |
+  |---|---|---|---|---|---|---|
+  | Adam, 0.1 | 0.05 | 0.19 | 0.39 | 0.51 | 0.52 | cue-only probe stays at 0.72 |
+  | Adam, 0.3 | 0.02 | 0.08 | 0.19 | 0.27 | 0.28 | |
+  | SGD, 0.3 | 0.04 | 0.15 | 0.23 | 0.26 | 0.28 | |
+  | SGD, 0.1 | 0.38 | 0.88 | 0.94 | 0.96 | 0.97 | cue-only probe 0.51: the cue is dropped |
+
+  - The parity is fully functional on its own in every case (accA0 = 1.0).
+- **Result:** H3′ (full re-selection toward the parity) is **falsified**. The drift plateaus by about 50k steps at a stable mixture in which both pathways stay functional.
+- **Observation:** at α 0.3, SGD and Adam reach the same plateau (0.28). The end-state balance is set by the task and loss, not the optimiser. At α 0.1 they differ sharply: SGD's scale-driven takeover drops the cue entirely.
+- **Hypothesis (H7):** the plateau is where the two pathways' margins balance on conflict inputs. The parity wins inputs with |u·z| below a threshold set by the ratio of output magnitudes, and the cue wins above it.
+  - **Testable prediction:** prefA at the plateau equals P(|u·z| < θ) for a single θ per run. This could be checked by conditioning conflict preference on |u·z|.
