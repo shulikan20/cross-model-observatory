@@ -640,3 +640,16 @@
   - **(bag-evidence account)** log(T_Pbag / T_P) is at least 70% of log(T_mix / T_P) under SGD;
   - **(interaction account)** log(T_Pbag / T_P) ≈ 0 (CI includes 0) while log(T_mix / T_P) < 0.
   - Whichever holds decides how E8 must be described.
+
+## 2026-12-22: T12 result (INVESTIGATIVE; Mac; `runs/T12_output.txt`): **E8 reinterpreted**
+- **Bag-evidence account supported; interaction account rejected.**
+  - SGD: log(T_Pbag / T_P) = −0.451 [−0.514, −0.397] vs log(T_mix / T_P) = −0.470. With evidence matched, log(T_mix / T_Pbag) = +0.000 [−0.043, 0.000].
+  - Attention frozen: −0.658 vs −0.621; mixed vs Pbag −0.012.
+  - Adam: no effect in either comparison.
+- **Correction (E8's numbers stand; its interpretation changes):**
+  - E8 confirmed that the *mixed* condition is learned faster than lookup alone under SGD and not under Adam. T12 shows the whole difference comes from the answer token being present in the context, a weak extra cue that SGD exploits (via pooled context, even with frozen attention) and Adam does not need, because its lookup is learned in about 300 steps.
+  - It is **not** evidence that the induction strategy facilitates the lookup strategy. With an evidence-matched baseline (Pbag), there is no strategy interaction in the binary transformer under either optimiser.
+  - The E8 P3 result (partly readout-dependent) describes how the extra cue is exploited, not a strategy interaction.
+- **Knock-on concern:** E5 and T4 (32-way) measured competition as T_mix vs min(T_I, T_P). The mixed condition carries the same extra cue, which should *speed up* mixed. So the competition E5 found under Adam (+0.37) is, if anything, an underestimate. But T4's "SGD ≈ 0" could be real competition cancelled by the cue.
+- **Next:** T13 re-measures 32-way transformer interaction against an evidence-matched baseline, min(T_I, T_Pbag), under Adam and SGD.
+- **Diagnosis category for the original misreading:** the measurement did not isolate the variable. The control "lookup alone" removed both the second strategy *and* the extra evidence. This violates "a control should destroy only the information under test".

@@ -27,7 +27,7 @@ When two strategies can each solve the training data, there are two separate que
 | 7 | **Stable mixtures (now confirmed, E7).** Under Adam (and under SGD with a strong cue), both pathways stay functional. Conflict preference drifts and then plateaus at 0.28–0.52 for 100k steps; there is no full re-selection. Which pathway decides each input is a step function of the cue's magnitude (98–99% accuracy for a single threshold). A stronger cue moves the threshold so the cue decides more inputs. | Confirmed on held-out initialisations (E7: 5/5 mixture cells; plateau ordering and the SGD takeover as predicted); P11/P12 investigative |
 | 8 | **A combined scale + explaining-away model** predicts 70–90% of the facilitation on fresh seeds, but misses the pre-registered band. | Partial (E3) |
 | 10 | **Transformer, 32-way output: SGD removes competition but doesn't facilitate.** With momentum and warm-up, SGD trains the transformer. Adam's competition (+0.35 log slower when both strategies are available) drops to about 0 under unclipped SGD, with no speed-up. | Investigative (T3, T4) |
-| 11 | **Transformer, binary output: SGD facilitates.** With a 2-way output, the mixed task is learned faster than lookup alone under SGD (log −0.45, i.e. about 1.5× faster); Adam shows no effect. Freezing the output layer reduces this only by about 40%, so unlike in the MLP, most of it doesn't run through output scale. | **Confirmed** on held-out initialisations (E8: all 3 table sizes; Adam no effect; frozen output layer reduces but doesn't remove it). The effect grows with lookup difficulty (−0.31 / −0.46 / −0.58). T8/T8b investigative |
+| 11 | **Correction: the binary-transformer "facilitation" (E8) is not a strategy interaction.** E8 confirmed that the both-strategies condition is learned faster than lookup alone under SGD (not Adam). A control showed why: in that condition the answer token also appears in the context, a weak extra clue. Planting it anywhere in the context gives the same speed-up, and once the clue is matched the both-strategies condition is no faster at all (0.000). So SGD exploits a weak extra clue that Adam doesn't need; the two strategies don't help each other. E8's comparison removed the second strategy *and* the clue at once, a flawed control. | E8 numbers confirmed; **interpretation retracted** after T12 |
 | 12 | **Output scale is target-specific in the transformer.** Under SGD, bigger output weights speed lookup (up to about 2× without the final LayerNorm, MLP-like) but never induction. Ruled out as reasons: attention bottleneck, warm-up, 32-way output, output-layer learning speed, final LayerNorm. Observed: the gradient boost to the rest of the network collapses from about 5× to about 1.2× within about 200 steps, although the output weights stay large. Cause unidentified. | Investigative (T5–T10) |
 | 13 | **Learning one strategy first slows the other in the transformer** (×2.7 SGD, ×3.7 Adam), opposite to the MLP. Under SGD most of this slowdown sits in the trained output layer (resetting it brings ×2.7 down to ×1.4); under Adam it sits in the rest of the network. | Investigative (T5) |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
@@ -49,7 +49,7 @@ When two strategies can each solve the training data, there are two separate que
 | H10 | output scale = gradient boost minus output-sharpening cost (bigger for induction) | exploratory support (T6b), but as an explanation for induction **undercut** by T7 |
 | H11 | a binary readout restores the scale channel for induction | **falsified** (T7) |
 | H12 | induction waits for the readout to align (readout learning-speed bottleneck) | **falsified** (T9) |
-| H8b | the binary transformer shows SGD race facilitation | **confirmed** (E8) |
+| H8b | the binary transformer shows SGD race facilitation | **retracted**: explained by extra in-context evidence (T12) |
 | H0 | adoption unrelated to isolated kinetics | **rejected** |
 
 ## Failures and diagnoses
@@ -62,15 +62,17 @@ When two strategies can each solve the training data, there are two separate que
 | E6 | partial | the binary adoption readout can't classify additive mixtures; it didn't misclassify them. Diagnosed with dedicated probes (P11, P12) |
 | P7/P8 | coexistence looked persistent under Adam | early-stop timing confound; resolved by P10 |
 | P4 | gradient-signal diagnostic | too insensitive; dropped |
+| E8 | interpretation wrong | the baseline (lookup alone) removed both the second strategy and an extra in-context clue; an evidence-matched control (T12) shows no interaction |
 | E4 protocol | stated 960 runs | the specified grid is 480; disclosed |
 
 ## What is solid and what isn't
-- **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part), E7, E8. None is independently replicated. All use small synthetic tasks, one MLP family and one small transformer family.
+- **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part), E7. E8's numbers replicated, but the conclusion drawn from them was wrong (see #11).
+- **Open concern:** transformer competition (E5, T4) was measured with the same flawed baseline. The extra clue should make the both-strategies condition faster, so Adam's competition is if anything underestimated. Re-measurement (T13) is running. None is independently replicated. All use small synthetic tasks, one MLP family and one small transformer family.
 - **Investigative:** the mechanism results (P4–P12). They are consistent across many controls, but most were designed after seeing earlier results.
 - **Transformer results depend on the setup** (output size, optimiser details): SGD needs momentum and warm-up to train; with gradient clipping active, results sit between plain SGD and Adam (T4).
 
 ## Next
-1. **The non-readout part of the transformer facilitation** (E8 P3): which parameters carry it (T11 running).
+1. **Re-measure transformer competition against an evidence-matched baseline** (T13).
 2. **Why induction ignores output scale:** track how the network cancels the gradient boost in the first ~200 steps (which weights shrink or rotate).
 3. **The E3 residual:** calibrate the scale effect under *growing* scale (e.g. a ramped output scale) and re-test on fresh seeds.
 4. **Equivalence benchmark:** use these networks, with known strategy use, to evaluate representational-similarity methods (candidate B from the planning docs).

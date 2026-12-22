@@ -10,8 +10,10 @@
 - **The speed-up can reverse the race** (E6). The cue is faster on its own in all 120 seeds, yet under SGD the parity wins 60/60.
 - **The timing law fails when strategies interact:** it holds with separate pathways and breaks with shared ones (E2).
 - **Stable mixtures follow a threshold rule** (E7). When both strategies survive, a single cutoff on the cue's strength decides which one answers each input (94–99% of decisions explained).
-- **The optimiser effect holds in transformers too** (E8): in a binary-output transformer, SGD speeds up the race at all 3 table sizes and Adam doesn't. About 35–40% of it runs through the output layer, against nearly all in the MLP.
 - **Partial:** the quantitative model of the speed-up captures 70–90% of it (E3).
+
+## Correction
+- **E8 replicated, but its conclusion was wrong.** The speed-up came from a weak extra clue (the answer token also sits in the context), not from the two strategies helping each other. An evidence-matched control (T12) shows no interaction in the binary transformer under SGD or Adam. So the MLP's optimiser-dependent help between strategies has **not** been shown in transformers.
 
 ## Investigative findings (designed after earlier results, so weaker evidence)
 - **Transformer, 32-way output:** SGD removes Adam's competition but gives no speed-up (T4).
@@ -21,10 +23,10 @@
   - cause unknown.
 
 ## Running now
-- **T11 (container, exploratory):** does the remaining speed-up need the attention layers to learn?
+- **T13:** re-measure transformer competition (E5/T4 design) against the evidence-matched baseline.
 
 ## Next
-1. Locate what carries the non-output-layer part of the transformer speed-up (T11, then per-layer freezing).
+1. T13; if competition under Adam survives the corrected baseline, E5's competition finding stands.
 2. Why induction ignores output scale: track how the network cancels the gradient boost in the first ~200 steps.
 3. Later: use these networks, where the strategy in use is known, as a benchmark for representational-similarity methods.
 

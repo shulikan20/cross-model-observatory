@@ -1,0 +1,7 @@
+sgd              median T  P 1850  Pbag 1175  mixed 1150
+   log(T_Pbag/T_P) -0.451 [-0.514,-0.397] n=10 | log(T_mix/T_P) -0.470 [-0.553,-0.404] n=10 | log(T_mix/T_Pbag) +0.000 [-0.043,+0.000] n=10
+sgd_attn_frozen  median T  P 7575  Pbag 3900  mixed 3900
+   log(T_Pbag/T_P) -0.658 [-0.734,-0.506] n=10 | log(T_mix/T_P) -0.621 [-0.748,-0.519] n=10 | log(T_mix/T_Pbag) -0.012 [-0.013,+0.018] n=10
+adam             median T  P 300  Pbag 350  mixed 325
+   log(T_Pbag/T_P) +0.067 [+0.000,+0.168] n=10 | log(T_mix/T_P) +0.000 [-0.077,+0.168] n=10 | log(T_mix/T_Pbag) +0.000 [-0.154,+0.077] n=10
+(user's Mac; 90 runs; 421 s)
