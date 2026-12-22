@@ -1,0 +1,165 @@
+{
+ "name": "P8_eps",
+ "purpose": "EXPLORATORY H6: coexistence rate vs Adam epsilon (large eps ~ momentum SGD with lr_eff = lr/eps = 0.1). Mixed only, two 3-parities.",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "opt": "adam",
+  "bs": 32,
+  "steps": 30000,
+  "eval_every": 50,
+  "early_stop": 20,
+  "cond": "mixed"
+ },
+ "grid": [
+  {
+   "eps": [
+    1e-08
+   ],
+   "lr": [
+    0.001
+   ],
+   "arch": [
+    "mlp"
+   ]
+  },
+  {
+   "eps": [
+    1e-08
+   ],
+   "lr": [
+    0.001
+   ],
+   "arch": [
+    "twotower"
+   ]
+  },
+  {
+   "eps": [
+    0.0001
+   ],
+   "lr": [
+    0.001
+   ],
+   "arch": [
+    "mlp"
+   ]
+  },
+  {
+   "eps": [
+    0.0001
+   ],
+   "lr": [
+    0.001
+   ],
+   "arch": [
+    "twotower"
+   ]
+  },
+  {
+   "eps": [
+    0.001
+   ],
+   "lr": [
+    0.001
+   ],
+   "arch": [
+    "mlp"
+   ]
+  },
+  {
+   "eps": [
+    0.001
+   ],
+   "lr": [
+    0.001
+   ],
+   "arch": [
+    "twotower"
+   ]
+  },
+  {
+   "eps": [
+    0.01
+   ],
+   "lr": [
+    0.001
+   ],
+   "arch": [
+    "mlp"
+   ]
+  },
+  {
+   "eps": [
+    0.01
+   ],
+   "lr": [
+    0.001
+   ],
+   "arch": [
+    "twotower"
+   ]
+  },
+  {
+   "eps": [
+    0.1
+   ],
+   "lr": [
+    0.010000000000000002
+   ],
+   "arch": [
+    "mlp"
+   ]
+  },
+  {
+   "eps": [
+    0.1
+   ],
+   "lr": [
+    0.010000000000000002
+   ],
+   "arch": [
+    "twotower"
+   ]
+  }
+ ],
+ "axes": {
+  "width": [
+   128
+  ],
+  "init_seed": [
+   8000,
+   8001,
+   8002,
+   8003,
+   8004,
+   8005,
+   8006,
+   8007,
+   8008,
+   8009,
+   8010,
+   8011,
+   8012,
+   8013,
+   8014,
+   8015,
+   8016,
+   8017,
+   8018,
+   8019
+  ],
+  "data_seed": [
+   0
+  ]
+ }
+}

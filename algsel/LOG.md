@@ -277,3 +277,17 @@
   - As a result, the race prediction loses most of its value: paired − base is +0.11 (two-tower) and +0.06 (MLP), with CIs including 0.
 - **Interpretation (hypothesis level), consistent with P6/E4:** under Adam the shrinking residual does not slow the second strategy, because the normalised updates keep their size. So the losing strategy keeps being learned, and the two end up coexisting. Winner-take-all selection is a property of SGD-like dynamics, not of the task.
 - **New hypothesis H6:** the fraction of runs ending in coexistence rises with how strongly the optimiser normalises gradients. Test: interpolate between SGD and Adam, e.g. Adam with large ε, or Adam's β2 → 0 vs SGD with momentum.
+
+## 2026-12-22: P8 Adam-ε sweep for H6 (EXPLORATORY; container; `runs/P8_output.txt`)
+- Mixed condition only, two 3-parities, width 128, initialisations 8000–8019. Learning rate = max(1e-3, 0.1·ε), so large ε behaves like momentum SGD with learning rate about 0.1.
+- **Coexistence rate (prefA in 0.25–0.75) by ε:**
+
+  | ε | 1e-8 | 1e-4 | 1e-3 | 1e-2 | 1e-1 |
+  |---|---|---|---|---|---|
+  | two-tower | 0.20 | 0.20 | 0.35 | 0.15 | 0.00 |
+  | MLP | 0.10 | 0.10 | 0.00 | 0.10 | 0.10 |
+
+- **Result:** inconclusive for H6. The two-tower reaches 0 coexistence only at the SGD-like extreme; the MLP shows no trend.
+- **Diagnosis: likely insufficient measurement validity.** Runs stop early once mixed accuracy has been above 0.99 for 20 evaluations. Under Adam both pathways may still be moving at that moment, so "coexistence" is confounded with the time of measurement.
+  - A proper test needs a fixed long budget with no early stop.
+- H6 stays "proposed".

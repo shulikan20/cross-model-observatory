@@ -81,7 +81,7 @@ def run(cfg):
         with torch.no_grad():
             for mod in ([m.a.out, m.b.out] if isinstance(m, TwoTower) else [m.out]): mod.weight.mul_(cfg["out_scale"])
     init_state = {k: v.clone() for k, v in m.state_dict().items()}
-    opt = torch.optim.Adam(m.parameters(), lr=cfg["lr"]) if cfg.get("opt") == "adam" else \
+    opt = torch.optim.Adam(m.parameters(), lr=cfg["lr"], eps=cfg.get("eps", 1e-8)) if cfg.get("opt") == "adam" else \
         torch.optim.SGD(m.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0), weight_decay=cfg.get("wd", 0.0))
     g = torch.Generator().manual_seed(cfg["data_seed"])
     gp = torch.Generator().manual_seed(12345)
