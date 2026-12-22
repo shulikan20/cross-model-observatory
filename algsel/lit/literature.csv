@@ -25,7 +25,7 @@ Shah2020,"Shah, Tamuly, Raghunathan, Jain, Netrapalli",2020,NeurIPS,https://arxi
 Hermann2024,"Hermann, Mobahi, Fel, Mozer",2024,ICLR,https://arxiv.org/abs/2310.16228,availability vs predictivity; redundant-cue design,abstract
 HermannLampinen2020,"Hermann, Lampinen",2020,NeurIPS,https://arxiv.org/abs/2006.12433,easier features dominate,abstract
 Lampinen2024,"Lampinen, Chan, Hermann",2024,TMLR,https://arxiv.org/abs/2405.05847,representation biased by complexity/order; decodable != used,abstract
-Qiu2024,"Qiu, Kuang, Goel",2024,ICML,https://arxiv.org/abs/2403.03375,simpler spurious feature slows core parity under SGD; separate subnetworks; T17 tests reconciliation,full text (HTML; key passages)
+Qiu2024,"Qiu, Kuang, Goel",2024,ICML,https://arxiv.org/abs/2403.03375,simpler spurious feature slows core parity under SGD; separate subnetworks; T17 reconciles by cue speed,full text (HTML; key passages)
 Barak2022,"Barak, Edelman, Goel, Kakade, Malach, Zhang",2022,NeurIPS,https://arxiv.org/abs/2207.08799,parity learning times; hidden progress (testbed),abstract+prior-knowledge
 Edelman2023,"Edelman, Goel, Kakade, Malach, Zhang",2023,NeurIPS,https://arxiv.org/abs/2309.03800,"width as parallel search, luck",abstract
 Merrill2023,"Merrill, Tsilivis, Shukla",2023,preprint,https://arxiv.org/abs/2303.11873,sparse vs dense subnetwork competition,abstract

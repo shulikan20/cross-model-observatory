@@ -739,3 +739,10 @@
 - **T17 (INVESTIGATIVE; container):** E4's MLP (width 128, SGD 0.1, batch 32; and Adam 0.001) with cues of different speed: linear alpha 0.03/0.1/0.3/1.0, or a parity of 1 or 2 bits; cue reliability lambda 0.9 or 1.0. Initialisations 9400-9409. New option `lam`; unit test confirms the default data stream is unchanged.
 - **Prediction:** under SGD, F > 0 only when the cue is about as slow as the parity (alpha 0.1), and F < 0 for fast cues (alpha 1.0 and the 1-bit cue), at both lambdas. Under Adam F <= 0 throughout. **Kill:** F > 0 under SGD for the fast cues at lambda 0.9 (then cue speed does not reconcile us with Qiu et al.).
 - Known beforehand: pilot P9 showed the parity unlearned at alpha 0.3, lambda 1, so the lambda 1 fast-cue cells are weak tests; the lambda 0.9 cells carry the weight.
+
+## 2026-12-22: T17 and T16 results; E10 pre-registered
+- **T17 (INVESTIGATIVE; container, 480 runs): prediction largely supported.** SGD, F by cue (lambda 0.9 / 1.0): alpha 0.03 +0.13 / +0.21; 0.1 +0.54 / +0.60; 0.3 +0.65 / +0.08 (CI includes 0); 1.0 -0.36 / -0.78; two-bit -0.33 / -2.15 (never learned); one-bit -0.55 / -2.15 (never learned). Adam: no cell has a CI above 0; both alpha 0.03 cells include 0 and the other ten are below 0.
+  - So facilitation and Qiu et al.'s slowing both occur in the same MLP under SGD; the cue decides which. This is a reconciliation in our set-up, not a replication of their experiment.
+  - Partly wrong: I said F > 0 "only when the cue is about as slow as the parity". At lambda 0.9 facilitation also holds at alpha 0.3, where the cue alone is learned 8 times faster.
+- **T16 (INVESTIGATIVE; Mac, 70 runs): prediction not supported.** At lr 0.001, out_scale 4 and 8 give x1.14 [0.79, 1.40] and x1.15 [0.68, 1.34]; CIs include 1. The stated kill (both <= 1) is not met either: inconclusive about step size. At lr 0.003, scale 8 gives x0.85 [0.36, 1.32], so T15's slow-down (x0.46) did not reproduce and may have been seed noise. What stands: no sign of the MLP's x2.4-4 speed-up (T15c) in the transformer.
+- **E10 pre-registered** (`docs/04k_protocol_E10.md`).
