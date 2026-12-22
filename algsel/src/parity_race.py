@@ -146,7 +146,19 @@ def run(cfg):
         loss = torch.nn.functional.softplus(-y * m(x)).mean() if cfg.get("loss", "logistic") == "logistic" \
             else torch.clamp(1 - y * m(x), min=0).mean()
         opt.zero_grad(); loss.backward(); opt.step()
-    return {"cfg": cfg, "log": log, "gdiag": gdlog, "norms": norms, "secs": time.time() - t0}
+    final = None
+    if lin and cfg.get("final_bins"):   # H7: conflict preference as a function of |u.z| at the end of training
+        gq = torch.Generator().manual_seed(4321); xc, yc = sample(n, SA, SB, "conflict", 50000, gq, lin)
+        u = torch.randn(lin["d"], generator=torch.Generator().manual_seed(lin.get("useed", 777))); u = u / u.norm()
+        with torch.no_grad(): agreeP = (torch.sign(m(xc)) == yc).float()
+        mag = (xc[:, n:] / lin["alpha"] @ u).abs(); order = torch.argsort(mag); ag = agreeP[order]; mg = mag[order]
+        # best single threshold: parity iff |u.z| < theta  (accuracy over all thresholds)
+        cum = torch.cumsum(ag, 0); N = len(ag); k = torch.arange(1, N + 1).float()
+        acc = (cum + ((1 - ag).sum() - (k - cum))) / N      # parity-agree below, cue-agree above
+        best = int(torch.argmax(acc)); bins = torch.tensor_split(ag, 10)
+        final = dict(prefA=agreeP.mean().item(), best_threshold_acc=acc[best].item(), theta=mg[best].item(),
+                     theta_quantile=(best + 1) / N, prefA_by_decile=[b.mean().item() for b in bins])
+    return {"cfg": cfg, "log": log, "gdiag": gdlog, "norms": norms, "final": final, "secs": time.time() - t0}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--cfg", required=True); ap.add_argument("--out", required=True)

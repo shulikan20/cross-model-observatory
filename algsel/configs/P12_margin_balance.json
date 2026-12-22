@@ -1,0 +1,79 @@
+{
+ "name": "P12_margin_balance",
+ "purpose": "INVESTIGATIVE H7: same as P11 (new inits 6300-6309) plus end-of-run conflict preference vs |u.z|. H7 predicts best single-threshold accuracy > 0.95 in mixture runs.",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "bs": 32,
+  "steps": 100000,
+  "eval_every": 1000,
+  "arch": "mlp",
+  "width": 128,
+  "cond": "mixed",
+  "final_bins": true
+ },
+ "grid": [
+  {
+   "opt": [
+    "adam"
+   ],
+   "lr": [
+    0.001
+   ],
+   "lin": [
+    {
+     "d": 10,
+     "alpha": 0.1
+    },
+    {
+     "d": 10,
+     "alpha": 0.3
+    }
+   ]
+  },
+  {
+   "opt": [
+    "sgd"
+   ],
+   "lr": [
+    0.1
+   ],
+   "lin": [
+    {
+     "d": 10,
+     "alpha": 0.1
+    },
+    {
+     "d": 10,
+     "alpha": 0.3
+    }
+   ]
+  }
+ ],
+ "axes": {
+  "init_seed": [
+   6300,
+   6301,
+   6302,
+   6303,
+   6304,
+   6305,
+   6306,
+   6307,
+   6308,
+   6309
+  ],
+  "data_seed": [
+   0
+  ]
+ }
+}
