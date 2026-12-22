@@ -804,3 +804,11 @@
 - **Argument (heuristic).** Near the start the parity signal grows because the two layers feed each other: d(hidden) = r A (output part), d(output) = r B (hidden part). The growth rate of such a pair is r sqrt(A B). K_hid and K_out are squared sensitivities, so sqrt(A B) corresponds to (K_hid K_out)^(1/4), which is rule B. This is a motivation after the fact, not a proof: A and B are not constant for a three-bit parity.
 - **T20 (INVESTIGATIVE; container):** the argument says the 1/4 needs a *trainable* output layer. With it frozen only the hidden layer moves, at rate r sqrt(K_hid): the exponent doubles. K_hid scales as (output scale)^2, so learning speed should scale as s^(1/2) with a trainable and s^1 with a frozen output layer. Parity of 2 and 3 bits alone, no cue, scales 1-16, 12 initialisations 9700-9711.
 - **Prediction:** slope 0.8-1.2 frozen, clearly lower when trainable (difference CI above 0) for both degrees. Known beforehand: E12's trainable calibration gives about 0.7 overall, rising with scale, so exactly 1/2 is not expected. **Kill:** the difference CI includes 0 in either degree.
+
+## 2026-12-22 (23:30 UTC): T20 result; E13 pre-registered; T21 prediction
+- **T20 (INVESTIGATIVE; container, 240 runs; `runs/T20_output.txt`): prediction largely supported.** Slope of learning speed against output scale:
+  - three-bit: trainable 0.71 [0.68, 0.73], frozen **1.00 [0.97, 1.03]**; difference +0.29 [+0.24, +0.35];
+  - two-bit: trainable 0.46 [0.46, 0.48], frozen 0.78 [0.75, 0.81] (just under the predicted 0.8-1.2; times of 50-200 steps on a 50-step grid are coarse); difference +0.31 [+0.29, +0.33].
+  - Three-bit trainable slope rises from 0.44 (scale 1 to 2) to 0.88 (8 to 16). This fits the argument: at large scale the output layer hardly needs to move, so it behaves as if frozen. The 1/4 is thus a small-output approximation.
+- **E13 pre-registered** (`docs/04m_protocol_E13.md`; container).
+- **T21 (INVESTIGATIVE; Mac):** rule B unchanged in the two-layer transformer (E9 settings), cues linear 0.1/0.3 and one bit at 0.3/1.0, reliability 0.9/1.0. 40 initialisations for learning times, 8 for the cue-only measurements. **Prediction (low confidence):** sign right in at least 6 of 8 cells. **Kill:** at most half of the decisive cells right. The argument is for two layers, so the exponent has no justification there.
