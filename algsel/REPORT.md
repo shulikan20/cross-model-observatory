@@ -28,6 +28,7 @@ When two strategies can each solve the training data, there are two separate que
 | 8 | **A combined scale + explaining-away model** predicts 70–90% of the facilitation on fresh seeds, but misses the pre-registered band. | Partial (E3) |
 | 10 | **Transformer: SGD removes competition but doesn't facilitate.** SGD (with momentum and warm-up) trains the transformer. Adam's competition between induction and lookup (+0.35 log slower when both are available) drops to about 0 under unclipped SGD. Scaling the output weights doesn't speed induction at all, and speeds lookup only up to about 1.25× (vs up to 7× in MLPs). The output-scale mechanism exists there but depends on the circuit: weak for a feed-forward mapping, absent for an attention-based one. | Investigative (T3–T5b) |
 | 11 | **Learning one strategy first slows the other in the transformer** (×2.7 SGD, ×3.7 Adam), opposite to the MLP. Under SGD most of this slowdown sits in the trained output layer (resetting it brings ×2.7 down to ×1.4); under Adam it sits in the rest of the network. | Investigative (T5) |
+| 12 | **Why induction doesn't benefit from output scale.** It isn't that attention specifically limits induction: a faster attention learning rate helps lookup just as much. It also isn't only the warm-up. Scaling the output does two opposing things: stronger gradients for the rest of the network (helps), and sharper output probabilities (hurts). Induction pays more for the second (2.65× vs 1.89× slowdown in a control that isolates it), so its net gain is small. The two parts don't combine cleanly, so this is qualitative. | Investigative / exploratory (T6, T6b) |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
 ## Hypothesis board
@@ -43,6 +44,8 @@ When two strategies can each solve the training data, there are two separate que
 | H7 | mixtures split inputs by a single cue-magnitude threshold | **confirmed** on held-out initialisations (E7) |
 | H4 (strict degree-3 → 2) | facilitation as a strict staircase | **falsified** (P3) |
 | H8 | in transformers the optimiser flips the interaction as in MLPs | **partly supported**: SGD abolishes competition, but no facilitation (T4); scale channel absent for induction (T5) |
+| H9 | attention is an induction-specific bottleneck | **not supported** (T6) |
+| H10 | output scale = gradient boost minus output-sharpening cost (bigger for induction) | exploratory support (T6b) |
 | H0 | adoption unrelated to isolated kinetics | **rejected** |
 
 ## Failures and diagnoses
@@ -63,7 +66,7 @@ When two strategies can each solve the training data, there are two separate que
 - **Transformer results depend on the setup:** SGD needs momentum and warm-up to train; with gradient clipping active, results sit between plain SGD and Adam (T4).
 
 ## Next
-1. **Why induction ignores output scale:** test the attention-bottleneck explanation directly (e.g. scale the attention value/output weights instead of the readout, or freeze attention patterns).
+1. **Binary-output transformer:** if the output-sharpening cost is what blunts the scale channel, a transformer with a 2-way output (like the MLP) should show MLP-strength facilitation under SGD.
 3. **The E3 residual:** calibrate the scale effect under *growing* scale (e.g. a ramped output scale) and re-test on fresh seeds.
 4. **Equivalence benchmark:** use these networks, with known strategy use, to evaluate representational-similarity methods (candidate B from the planning docs).
 

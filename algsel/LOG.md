@@ -530,3 +530,21 @@
   - `temp4` = out_scale 4 with body lr ×¼, so the body's gradient steps match baseline and only the temperature changes;
   - `bodyx4` = attention and rest lr ×4 with no output scaling.
   - **Prediction:** I: `temp4` > 1 (temperature slows induction); P: `temp4` ≈ 1. Low confidence.
+
+## 2026-12-22: T6b result (EXPLORATORY; Mac; `runs/T6b_output.txt`)
+
+| arm | I | P |
+|---|---|---|
+| `bodyx4` (body lr ×4, no output scaling) | 0.61 | 0.51 |
+| `temp4` (out_scale 4, body steps matched to baseline) | 2.65 | 1.89 |
+| `outscale4` | 0.90 | 0.76 |
+
+- **Prediction:** half right. `temp4` slows induction, as predicted, but it also slows lookup, which was predicted to be about 1.
+- **Interpretation (hypothesis):** out_scale acts through two opposing channels: a body-gradient boost (helps) and a sharper-output / relatively slower readout cost (hurts). Induction pays the larger cost (2.65 vs 1.89) and gains less from the boost (0.61 vs 0.51), so its net benefit is small.
+- **Caveats:**
+  - The two parts do not compose multiplicatively: 0.61 × 2.65 = 1.62, against 0.90 observed. So `temp4` is not a clean "temperature only" arm. It also changes the readout's relative learning rate and softmax saturation.
+  - This is a qualitative decomposition, not a quantitative model.
+- **Status of the transformer mechanism thread:**
+  - **Observations:** the readout-scale facilitation is weak in the transformer (T5b, T6). This is not because attention specifically limits induction (T6), and not only a warm-up artefact (T6).
+  - **Hypothesis:** in this pre-LN transformer with softmax over 32 tokens, output scale also sharpens the predictions, and that cost offsets most of the gradient gain. The MLP (binary output, no LayerNorm) has no comparable cost.
+  - **Untested:** whether a binary-output transformer would show MLP-strength facilitation.

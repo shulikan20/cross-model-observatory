@@ -1,0 +1,7 @@
+I  outscale4  T/T(lr0.01) 0.90 [0.88,0.92] n=10
+I  temp4      T/T(lr0.01) 2.65 [2.61,2.70] n=10
+I  bodyx4     T/T(lr0.01) 0.61 [0.56,0.64] n=10
+P  outscale4  T/T(lr0.01) 0.76 [0.74,0.77] n=10
+P  temp4      T/T(lr0.01) 1.89 [1.85,1.91] n=10
+P  bodyx4     T/T(lr0.01) 0.51 [0.48,0.52] n=10
+(user's Mac; 80 runs; 246 s)

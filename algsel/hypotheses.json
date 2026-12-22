@@ -272,5 +272,33 @@
     "T4"
    ]
   ]
+ },
+ {
+  "id": "H9",
+  "statement": "Induction gains little from output scale because attention learning is an induction-specific bottleneck",
+  "mode": "investigative",
+  "prediction": "T6: attn-lr x4 ratio <0.6 for I and below rest-lr x4",
+  "kill": "attnx4 >= restx4 for I",
+  "status": "not supported: attention lr limits lookup equally (0.68 vs 0.67); speed limits are distributed (T6)",
+  "history": [
+   [
+    "2026-12-22",
+    "T6"
+   ]
+  ]
+ },
+ {
+  "id": "H10",
+  "statement": "Output scale in the transformer acts via two opposing channels: body-gradient boost and an output-sharpening cost that is larger for induction",
+  "mode": "exploratory",
+  "prediction": "T6b: temp4 slows I more than P",
+  "kill": "-",
+  "status": "exploratory support (T6b: 2.65 vs 1.89), decomposition not multiplicative",
+  "history": [
+   [
+    "2026-12-22",
+    "T6b"
+   ]
+  ]
  }
 ]
