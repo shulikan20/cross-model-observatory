@@ -1,0 +1,172 @@
+{
+ "name": "T19_rule",
+ "purpose": "EXPLORATORY T19: which quantity in a cue-only run predicts help vs harm",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "bs": 32,
+  "steps": 20000,
+  "eval_every": 50,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "arch": "mlp",
+  "stop_A0": 3,
+  "width": 128,
+  "data_seed": 0,
+  "zero_B_probe": true,
+  "opt": "sgd",
+  "lr": 0.1
+ },
+ "axes": {
+  "init_seed": [
+   9600,
+   9601,
+   9602,
+   9603,
+   9604,
+   9605,
+   9606,
+   9607,
+   9608,
+   9609
+  ],
+  "cue_bundle": [
+   {
+    "cue": "lin0.03",
+    "lin": {
+     "d": 10,
+     "alpha": 0.03
+    }
+   },
+   {
+    "cue": "lin0.1",
+    "lin": {
+     "d": 10,
+     "alpha": 0.1
+    }
+   },
+   {
+    "cue": "lin0.2",
+    "lin": {
+     "d": 10,
+     "alpha": 0.2
+    }
+   },
+   {
+    "cue": "lin0.3",
+    "lin": {
+     "d": 10,
+     "alpha": 0.3
+    }
+   },
+   {
+    "cue": "lin0.6",
+    "lin": {
+     "d": 10,
+     "alpha": 0.6
+    }
+   },
+   {
+    "cue": "lin1.0",
+    "lin": {
+     "d": 10,
+     "alpha": 1.0
+    }
+   },
+   {
+    "cue": "par1",
+    "lin": null,
+    "SB": [
+     15
+    ]
+   },
+   {
+    "cue": "par2",
+    "lin": null,
+    "SB": [
+     15,
+     16
+    ]
+   }
+  ],
+  "arm_bundle": [
+   {
+    "arm": "A",
+    "cond": "A"
+   },
+   {
+    "arm": "R",
+    "cond": "R",
+    "steps": 8000,
+    "stop_A0": 0,
+    "pdiag": {
+     "every": 100,
+     "until": 8000,
+     "lam": 0.5
+    }
+   },
+   {
+    "arm": "mixed0.8",
+    "cond": "mixed",
+    "lam": 0.8
+   },
+   {
+    "arm": "cue0.8",
+    "cond": "B",
+    "lam": 0.8,
+    "steps": 8000,
+    "stop_A0": 0,
+    "pdiag": {
+     "every": 100,
+     "until": 8000,
+     "lam": 0.8
+    }
+   },
+   {
+    "arm": "mixed0.9",
+    "cond": "mixed",
+    "lam": 0.9
+   },
+   {
+    "arm": "cue0.9",
+    "cond": "B",
+    "lam": 0.9,
+    "steps": 8000,
+    "stop_A0": 0,
+    "pdiag": {
+     "every": 100,
+     "until": 8000,
+     "lam": 0.9
+    }
+   },
+   {
+    "arm": "mixed1.0",
+    "cond": "mixed",
+    "lam": 1.0
+   },
+   {
+    "arm": "cue1.0",
+    "cond": "B",
+    "lam": 1.0,
+    "steps": 8000,
+    "stop_A0": 0,
+    "pdiag": {
+     "every": 100,
+     "until": 8000,
+     "lam": 1.0
+    }
+   }
+  ]
+ }
+}

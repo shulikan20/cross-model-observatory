@@ -15,6 +15,8 @@ def sample(n, SA, SB, cond, bs, g, lin=None, lam=None):
         (x1, y1), (x0, y0) = (sample(n, SA, SB, c, bs, g, lin) for c in ("mixed", "A"))
         keep = torch.rand(bs, generator=g) < 2 * lam - 1
         return torch.where(keep[:, None], x1, x0), torch.where(keep, y1, y0)
+    if lam is not None and lam < 1 and cond == "B":   # cue-only data with an imperfect cue: labels flipped
+        x, y = sample(n, SA, SB, "B", bs, g, lin); return x, torch.where(torch.rand(bs, generator=g) < lam, y, -y)
     if lin is not None: return sample_lin(n, SA, cond, bs, g, **lin)
     return sample_par(n, SA, SB, cond, bs, g)
 
@@ -53,6 +55,7 @@ def sample_par(n, SA, SB, cond, bs, g):
         y = pa
     elif cond == "A": y = pa
     elif cond == "B": y = pb
+    elif cond == "R": y = torch.randint(0, 2, (bs,), generator=g).float() * 2 - 1
     else: raise ValueError(cond)
     return x, y
 
@@ -120,6 +123,8 @@ def run(cfg):
         gsets = {k: sample(n, SA, SB, k, gdiag.get("bs", 8192), gg, lin) for k in ("mixed", "A")}
         W1 = (m.a.f[0].weight if isinstance(m, TwoTower) else m.f[0].weight)
         other = [i for i in range(n) if i not in SA and i not in SB]
+    pd = cfg.get("pdiag"); pdlog = []   # {"every", "until", "lam"}: parity drive (src/pardrive.py) along the run
+    if pd: from pardrive import Drive; drive = Drive(sample, n, SA, SB, lin, pd.get("n", 8192))
     norms = {}
     def nrm(tag):
         if isinstance(m, BitTF): norms[tag] = dict(a=m.out.weight.norm().item()); return
@@ -144,6 +149,7 @@ def run(cfg):
                 G = W1.grad.detach()
                 d["gS_" + k] = G[:, SA].pow(2).mean().sqrt().item(); d["gN_" + k] = G[:, other].pow(2).mean().sqrt().item()
             m.zero_grad(); gdlog.append(d)
+        if pd and step % pd["every"] == 0 and step <= pd["until"]: pdlog.append({"step": step, **drive(m, pd["lam"])})
         if step % cfg["eval_every"] == 0:
             with torch.no_grad():
                 r = {"step": step}
@@ -183,7 +189,7 @@ def run(cfg):
         best = int(torch.argmax(acc)); bins = torch.tensor_split(ag, 10)
         final = dict(prefA=agreeP.mean().item(), best_threshold_acc=acc[best].item(), theta=mg[best].item(),
                      theta_quantile=(best + 1) / N, prefA_by_decile=[b.mean().item() for b in bins])
-    return {"cfg": cfg, "log": log, "gdiag": gdlog, "norms": norms, "final": final, "secs": time.time() - t0}
+    return {"cfg": cfg, "log": log, "gdiag": gdlog, "pdiag": pdlog, "norms": norms, "final": final, "secs": time.time() - t0}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--cfg", required=True); ap.add_argument("--out", required=True)

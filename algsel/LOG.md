@@ -765,3 +765,13 @@
 - **T18 (INVESTIGATIVE; Mac, 120 runs): prediction supported, effect smaller.** SGD transformer, log(T_nocue / T_mixed) = +0.188 [+0.044, +0.296] = x1.21, against x1.37 with the random-cue baseline on the same initialisations. The random cue itself slows the parity by x1.13 [+0.105, +0.141], so part of E9's effect was baseline slowing. The help relative to no cue is real but modest. In the MLP the random cue costs nothing (T18m).
 - **E11 (CONFIRMATORY; Mac, 80 runs): CONFIRMED.** Adam, F = -0.980 [-1.288, -0.821], n = 40: the cue slows the parity x2.7. A random-cue cost in the baseline, if present under Adam, would understate this.
 - So on the MLP's task the optimiser flips the sign in both architectures: SGD helps, Adam harms.
+
+## 2026-12-22: T19 set-up, looking for the rule for help vs harm (EXPLORATORY; written before running)
+- **Goal:** predict from a run that learns *only the cue* (plus parity-alone runs) whether the cue will help or harm the parity in the mixed run, and by how much. MLP width 128, n 30, SGD 0.1; 8 cues x reliability 0.8/0.9/1.0 = 24 cells; initialisations 9600-9609.
+- **Clock form:** the parity is learned when the integral of a relative rate q(t) reaches T_alone. Help iff the average of q over that time exceeds 1. Candidates for q:
+  1. r: residual error left by the cue (explaining-away only; can only predict harm);
+  2. r * g(rho): with g the E3 calibration and rho the growth of the output norm;
+  3. r * sqrt(K / K_ref) and other powers of K, where K is the squared gradient of the network's parity component (`src/pardrive.py`), measured in the cue-only run against a random-label run;
+  4. the ratio of learning times T_cue / T_alone, as a simple descriptive rule.
+- **Expectation:** (1) fails wherever there is help; (2) wrongly predicts help for the one-bit cues, whose output weights sit on units dominated by the cue; (3) is my favourite. In a first look at single test runs (initialisation 1), K also rises for a two-bit cue that harms, so (3) may fail too.
+- Selection happens on T19. Whatever wins is then pre-registered on different cells and settings.
