@@ -8,7 +8,13 @@ conflict preference prefA = fraction following par(S_A) when par(S_A) != par(S_B
 """
 import argparse, json, time, numpy as np, torch, torch.nn as nn
 
-def sample(n, SA, SB, cond, bs, g, lin=None):
+def sample(n, SA, SB, cond, bs, g, lin=None, lam=None):
+    """lam < 1 (training data, condition mixed): the cue agrees with the label with probability lam.
+    Each row is cue-valid with probability 2*lam-1, otherwise its cue is independent of y."""
+    if lam is not None and lam < 1 and cond == "mixed":
+        (x1, y1), (x0, y0) = (sample(n, SA, SB, c, bs, g, lin) for c in ("mixed", "A"))
+        keep = torch.rand(bs, generator=g) < 2 * lam - 1
+        return torch.where(keep[:, None], x1, x0), torch.where(keep, y1, y0)
     if lin is not None: return sample_lin(n, SA, cond, bs, g, **lin)
     return sample_par(n, SA, SB, cond, bs, g)
 
@@ -104,6 +110,8 @@ def run(cfg):
     probes = {k: sample(n, SA, SB, k, cfg.get("probe_n", 2000), gp, lin) for k in ["A", "B", "conflict", "mixed"]}
     if lin:   # cue-ablation probe: parity data with the linear block zeroed (isolates the parity pathway's output)
         xa, ya = sample(n, SA, SB, "A", cfg.get("probe_n", 2000), gp, lin); xa = xa.clone(); xa[:, n:] = 0; probes["A0"] = (xa, ya)
+    elif cfg.get("zero_B_probe"):   # same probe for a parity cue: its bits zeroed
+        xa, ya = sample(n, SA, SB, "A", cfg.get("probe_n", 2000), gp); xa = xa.clone(); xa[:, SB] = 0; probes["A0"] = (xa, ya)
     log = []; gdlog = []; t0 = time.time()
     pre = cfg.get("pre") or {"cond": None, "steps": 0}
     gdiag = cfg.get("gdiag")   # {"every": k, "until": T}: gradient on first-layer bit columns under mixed vs A data
@@ -157,7 +165,7 @@ def run(cfg):
                 last = log[-1]
                 if last["accM"] > 0.99 and len(log) > cfg["early_stop"]:
                     if all(l["accM"] > 0.99 for l in log[-cfg["early_stop"]:]): break
-        x, y = sample(n, SA, SB, pre["cond"] if step < pre["steps"] else cfg["cond"], cfg["bs"], g, lin)
+        x, y = sample(n, SA, SB, pre["cond"] if step < pre["steps"] else cfg["cond"], cfg["bs"], g, lin, cfg.get("lam"))
         loss = torch.nn.functional.softplus(-y * m(x)).mean() if cfg.get("loss", "logistic") == "logistic" \
             else torch.clamp(1 - y * m(x), min=0).mean()
         if cfg.get("warmup"):
