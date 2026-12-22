@@ -1,0 +1,4 @@
+n=40 pairs | median T alone 2450 (IQR 1475-4550)  mixed 2650 (IQR 1575-9325) | capped alone 1 mixed 10
+F median -0.041 [-0.518,+0.313] = x0.96 | SD 1.02 | mixed faster in 17/40 | corr of log T alone vs mixed +0.20
+DECISION: INCONCLUSIVE
+(user's Mac; 80 runs)

@@ -1,0 +1,88 @@
+{
+ "name": "T16_bittf_scale",
+ "purpose": "INVESTIGATIVE T16: is the slow-down from large readout an effective-step-size effect?",
+ "base": {
+  "arch": "tf",
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "bs": 64,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "opt": "sgd",
+  "mom": 0.9,
+  "eval_every": 100,
+  "stop_A0": 3,
+  "cond": "A"
+ },
+ "axes": {
+  "arm_bundle": [
+   {
+    "arm": "lr0.003_s1",
+    "lr": 0.003,
+    "out_scale": 1,
+    "steps": 10000
+   },
+   {
+    "arm": "lr0.003_s2",
+    "lr": 0.003,
+    "out_scale": 2,
+    "steps": 10000
+   },
+   {
+    "arm": "lr0.003_s4",
+    "lr": 0.003,
+    "out_scale": 4,
+    "steps": 10000
+   },
+   {
+    "arm": "lr0.003_s8",
+    "lr": 0.003,
+    "out_scale": 8,
+    "steps": 10000
+   },
+   {
+    "arm": "lr0.001_s1",
+    "lr": 0.001,
+    "out_scale": 1,
+    "steps": 15000
+   },
+   {
+    "arm": "lr0.001_s4",
+    "lr": 0.001,
+    "out_scale": 4,
+    "steps": 15000
+   },
+   {
+    "arm": "lr0.001_s8",
+    "lr": 0.001,
+    "out_scale": 8,
+    "steps": 15000
+   }
+  ],
+  "init_seed": [
+   9300,
+   9301,
+   9302,
+   9303,
+   9304,
+   9305,
+   9306,
+   9307,
+   9308,
+   9309
+  ]
+ }
+}
