@@ -24,7 +24,7 @@ When two strategies can each solve the training data, there are two separate que
 | 4 | **Mechanism: output scale.** Learning the cue inflates the output weights about 10×, and that speeds up later parity learning even if the cue is now useless. Resetting the output layer removes 85–90% of the effect; resetting the hidden layer doesn't; random-label pretraining does nothing; scaling the output at initialisation reproduces it; freezing the output layer abolishes the facilitation. | Investigative (P4, P5, P9) |
 | 5 | **The optimiser sets the sign.** SGD: the cue speeds the parity up (×1.5–1.9). Adam: the same cue slows it (×0.5–0.7), and output scale has no effect. | Confirmed, 8/8 criteria (E4) |
 | 6 | **Facilitation can reverse the race.** In all 120 initialisations the cue is faster in isolation, yet under SGD the parity wins 60/60 times. | Confirmed for SGD (E6); E6 as a whole is partial (see #7) |
-| 7 | **Stable mixtures.** Under Adam (and under SGD with a strong cue), both pathways stay functional. Conflict preference drifts and then plateaus at 0.28–0.52 for 100k steps; there is no full re-selection. Which pathway decides each input is a step function of the cue's magnitude (98–99% accuracy for a single threshold). | Investigative (P11, P12) |
+| 7 | **Stable mixtures (now confirmed, E7).** Under Adam (and under SGD with a strong cue), both pathways stay functional. Conflict preference drifts and then plateaus at 0.28–0.52 for 100k steps; there is no full re-selection. Which pathway decides each input is a step function of the cue's magnitude (98–99% accuracy for a single threshold). A stronger cue moves the threshold so the cue decides more inputs. | Confirmed on held-out initialisations (E7: 5/5 mixture cells; plateau ordering and the SGD takeover as predicted); P11/P12 investigative |
 | 8 | **A combined scale + explaining-away model** predicts 70–90% of the facilitation on fresh seeds, but misses the pre-registered band. | Partial (E3) |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
@@ -38,7 +38,7 @@ When two strategies can each solve the training data, there are two separate que
 | H5 | SGD facilitation is carried by output-weight scale | **supported** (P5, P9, E4); quantitative model partial (E3) |
 | H6 | Adam produces lasting coexistence (same-kind) | **falsified**: transient (P10) |
 | H3′ | long training re-selects the parity | **falsified**: plateaus (P11) |
-| H7 | mixtures split inputs by a single cue-magnitude threshold | **supported** (P12) |
+| H7 | mixtures split inputs by a single cue-magnitude threshold | **confirmed** on held-out initialisations (E7) |
 | H4 (strict degree-3 → 2) | facilitation as a strict staircase | **falsified** (P3) |
 | H0 | adoption unrelated to isolated kinetics | **rejected** |
 
@@ -61,8 +61,9 @@ When two strategies can each solve the training data, there are two separate que
 
 ## Next
 1. **SGD-trainable transformer** (e.g. SGD with warm-up or normalised-SGD variants) to test the scale-facilitation account outside MLPs.
-2. **A confirmatory test of H7** (margin balance) and of the plateau value as a function of cue strength.
 3. **The E3 residual:** calibrate the scale effect under *growing* scale (e.g. a ramped output scale) and re-test on fresh seeds.
 4. **Equivalence benchmark:** use these networks, with known strategy use, to evaluate representational-similarity methods (candidate B from the planning docs).
 
-Compute: the CPU container plus the user's Mac (about 20× faster per MLP run). No cloud compute.
+Compute: the CPU container plus the user's Mac (about 20× faster per MLP run). The Mac is currently blocked by a deny rule in the Claude Code settings on the Mac, so work continues on the container. No cloud compute.
+
+Positioning against the literature (Kunin et al. 2024; Vasudeva et al. 2025; Abbe et al. 2023) is in the addendum to `docs/01_literature_review.md`.

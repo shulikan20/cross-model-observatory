@@ -420,3 +420,20 @@
   - Conflict preference by |u·z| decile is a sharp step: for example, Adam α 0.1 gives [1, 1, 1, 1, 1, 0.19, 0, 0, 0, 0].
 - **Observation:** under SGD at α 0.1 the parity decides everywhere except the top decile of |u·z| (0.49). The cue survives only as a vestige at extreme magnitudes.
 - **Interpretation:** "coexistence" in abrupt + gradual pairs is an additive combination of two fully working pathways. Their relative output magnitude sets a single decision boundary in input space. Optimiser and cue strength move the boundary.
+
+## 2026-12-22: E7 margin-balanced mixtures (CONFIRMATORY, pre-registered, run once; container; `runs/E7_analysis_output.txt`)
+- Fresh initialisations 6400–6419, 60k steps.
+- **P1 (H7): confirmed in 5/5 mixture cells.** E = the fraction of the disagreement beyond the trivial rule that is explained by a single |u·z| threshold:
+
+  | cell | E [CI] |
+  |---|---|
+  | Adam α 0.1 | 0.983 [0.977, 0.988] |
+  | Adam α 0.2 | 0.986 [0.984, 0.987] |
+  | Adam α 0.3 | 0.984 [0.982, 0.985] |
+  | SGD α 0.2 | 0.944 [0.923, 0.951] |
+  | SGD α 0.3 | 0.936 [0.912, 0.946] |
+
+- **P2: supported.** The Adam plateau falls with cue strength: median prefA 0.51 / 0.34 / 0.26. Differences: +0.18 [+0.16, +0.19] and +0.07 [+0.07, +0.08].
+- **P3: supported.** SGD α 0.1: the parity takes over (median prefA 0.94; the cue decides only in the top |u·z| decile). SGD α 0.2 / 0.3: mixtures (0.45 / 0.26).
+- **Observation:** at α 0.3, SGD and Adam reach the same plateau (0.26), replicating P11. At α 0.1 and 0.2 they differ, with SGD favouring the parity. The optimiser matters where the scale channel can tip the balance.
+- **Status:** confirmed on held-out initialisations, not independently replicated.
