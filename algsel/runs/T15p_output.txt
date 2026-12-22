@@ -1,0 +1,7 @@
+T90 on the parity alone (2 initialisations; None = not reached in 10k steps)
+adam 3e-4  n10 200,200   n16 600,400
+adam 1e-3  n10 200,400   n16 400,400
+sgd 0.003  n10 600,400   n16 3200,3600
+sgd 0.01   n10 600,200   n16 7200,3800
+sgd 0.03   n10 200,1600  n16 None,9000
+(user's Mac; 20 runs; 141 s)

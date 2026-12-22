@@ -695,3 +695,13 @@
 ## 2026-12-22: T15 pilot (EXPLORATORY): the MLP's task in a transformer
 - **Why:** MLP results use parity + linear cue, transformer results use induction + lookup. "Facilitation does not carry over to transformers" therefore confounds architecture with task.
 - **Pilot:** a 2-layer transformer with one token per bit plus one cue token (scalar read-out, logistic loss, as in the MLP), trained on the parity alone. n in {10, 16}; Adam 3e-4 / 1e-3; SGD momentum 0.9, lr 0.003 / 0.01 / 0.03; 2 initialisations; 10k steps. No prediction; it only selects a trainable setting per optimiser, from the parity-alone condition.
+
+## 2026-12-22: T15 pilot result and T15 prediction (written before running T15)
+- **Pilot (`runs/T15p_output.txt`):** at n = 16, Adam 3e-4 learns the parity in 400-600 steps and SGD 0.003 in 3,200-3,600. Both are chosen from the parity-alone condition only. n = 10 is too fast to time.
+- **T15 design:** E4's conditions in the transformer (n 16, cue d 10, alpha 0.1): A (parity alone), B (cue alone), mixed, A with out_scale 8. Adam 3e-4, SGD 0.003 (momentum 0.9); fresh initialisations 9100-9109.
+- **Statistics (as in E4):** F = log(T_A / T_mixed) and S = log(T_A / T_A_s8), times for accA0 (parity probe, cue zeroed) to reach 90%. The probe contains no cue, so extra in-context evidence cannot raise it (the E8 flaw).
+- **Predictions:**
+  - **Task account** (the task pair matters, not the architecture): SGD F > 0 and Adam F < 0, CIs excluding 0, as in E4.
+  - **Architecture account:** SGD F <= 0 (CI upper bound <= 0 or CI including 0).
+  - I expect the architecture account, because scale effects were weak in T5-T14. S under SGD is expected to be smaller than the MLP's (E4: > log 2).
+- **Disclosed limits:** optimiser settings, n and batch size differ from E4, so only signs are comparable, not magnitudes.
