@@ -291,3 +291,26 @@
 - **Diagnosis: likely insufficient measurement validity.** Runs stop early once mixed accuracy has been above 0.99 for 20 evaluations. Under Adam both pathways may still be moving at that moment, so "coexistence" is confounded with the time of measurement.
   - A proper test needs a fixed long budget with no early stop.
 - H6 stays "proposed".
+
+## 2026-12-22: T1/T2 transformer pilots, induction vs in-weights lookup (EXPLORATORY; Mac)
+- **Testbed (`src/tf_race.py`, tests in `tests/test_tf_sampling.py`):**
+  - 2-layer pre-LN transformer, d = 64, 2 heads, vocabulary 32 plus K table tokens, sequence length 16.
+  - **I (induction):** copy the token that followed the trigger earlier in the sequence.
+  - **P (in-weights):** answer = π_k(trigger), where k is a table token at position 0. K controls how hard the lookup is to learn.
+  - **Mixed:** the token in context equals π_k(t). **Isolated:** the other strategy is right only at chance. **Conflict probes** give prefI.
+- **T0** (K = 1): the lookup is learned in about 100 steps and induction in about 1,000. No race.
+- **T2** (Adam 1e-3, initialisations 10–14):
+
+  | K | T_I^iso | T_P^iso | final prefI (mixed) | T_mix |
+  |---|---|---|---|---|
+  | 8 | 550 | 250 | 0.01 | 300 |
+  | 12 | 550 | 350 | 0.02 | 450 |
+  | 16 | 550 | 500 | 0.05 | 650 |
+  | 24 | 550 | 650 | 0.96 | 900 |
+  | 32 | 500 | 800 | 1.00 | 700 |
+  | 48 | 550 | 1,200 | 1.00 | 650 |
+
+- **Observation:** adoption flips between K = 16 and K = 24, exactly where the isolated times cross. Every run is winner-take-all.
+- **Observation:** mixed learning is slower than the faster isolated strategy, with log(T_mix / min T_iso) of about +0.2 to +0.5. Under Adam the two algorithms compete. This matches the MLP finding under Adam (E4).
+- **SGD** (learning rate 0.3 or 1.0, momentum 0.9) did not train the transformer within 8,000 steps. SGD vs Adam cannot be compared in this testbed as configured; the leftover SGD runs were stopped.
+- **Isolated times vary little across seeds** (inter-seed spread of about 50 steps). Per-seed prediction is therefore weakly testable here. The strong test is population-level: does adoption flip where the isolated times cross?

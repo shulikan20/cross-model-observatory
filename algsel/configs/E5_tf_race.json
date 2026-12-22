@@ -1,0 +1,76 @@
+{
+ "name": "E5_tf_race",
+ "purpose": "CONFIRMATORY E5 (docs/04f_protocol_E5.md)",
+ "base": {
+  "module": "tf_race",
+  "V": 32,
+  "L": 16,
+  "d": 64,
+  "heads": 2,
+  "bs": 64,
+  "eval_every": 50,
+  "opt": "adam",
+  "lr": 0.001
+ },
+ "grid": [
+  {
+   "cond": [
+    "I",
+    "P"
+   ],
+   "steps": [
+    6000
+   ],
+   "stop": [
+    5
+   ]
+  },
+  {
+   "cond": [
+    "mixed"
+   ],
+   "steps": [
+    4000
+   ]
+  }
+ ],
+ "axes": {
+  "layers": [
+   2,
+   3
+  ],
+  "K": [
+   12,
+   16,
+   20,
+   24,
+   28,
+   32
+  ],
+  "init_seed": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "data_seed": [
+   0
+  ]
+ }
+}
