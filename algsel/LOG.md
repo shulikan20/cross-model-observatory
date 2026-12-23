@@ -991,3 +991,10 @@
 - **Likely reason for the drift (hypothesis, not tested):** the gradient on a state just before a normalisation is at right angles to it, so every noisy step lengthens it. Known for normalised weights.
 - **Literature:** Kim et al. 2024 train with Adam (lr 1e-4), where our helper does nothing, so their effect and ours probably differ. Gopalani & Hu 2025 (arXiv 2506.13688, abstract read) report that hidden states of different tokens become nearly parallel during plateaus: close to our drift, which narrows novelty again. Not seen there from the abstract: the helper, and removing the drift directly. The full paper must be read.
 - **E17 (CONFIRMATORY, `docs/04p_protocol_E17.md`; Mac, 360 runs):** does the helper work through this drift?
+
+## 2026-12-23 (07:40 UTC): T35 prediction (a plateau task not built here)
+- **Paper read in more detail:** Gopalani & Hu 2025 report, in small transformers and in Pythia and OLMo, states becoming parallel and the residual length growing early in training, and leave open why. They also see it with SGD (lr 0.1). Kim et al.: Adam, lr 1e-4 (confirmed in the text).
+- **Rebuild:** `src/mws_race.py`, their moving-window-sum task and network, from the paper's text, not their code. One pilot network, Adam 1e-4, no fix: same pattern as published (similarity up to 0.96, jump near step 260). The common part of the final state grows from 2 to 37 while the spread around it goes from 12 to 26. No run with the fix has been looked at.
+- **T35 (INVESTIGATIVE):** hold the common part (one vector, mean over batch and positions) at its initial value. Adam 1e-4 and SGD 0.1, 12 initialisations each (18400-18411), with and without the fix. T = first evaluation with accuracy of at least 0.9 on y_2..y_16.
+  - **Prediction:** with SGD the fix shortens the plateau (CI above 0). With Adam the effect is smaller than with SGD, in median F. The similarity peak falls with the fix under both.
+  - **Kill:** SGD's CI includes 0. The drift is then not a general cause of plateaus, only of ours.
