@@ -819,3 +819,16 @@
 - **Set-up (`src/img_race.py`):** MNIST, 14x14, odd vs even digit (hard feature); cue = a 2x2 corner patch, normally empty, whose sign votes for the label. MLP width 128; SGD 0.05 and Adam 0.0005; patch strength 0.1/0.3/1/3; reliability 0.8/0.9/1.0; initialisations 15000-15009. "Learned" = 95% test accuracy with the patch removed, a threshold chosen from one parity-alone pilot run (about 3,000 steps; a linear rule gets about 90%).
 - Rule B is applied unchanged. The digit label itself takes the place of the parity in the drive measurement.
 - **Prediction (low confidence):** SGD: sign right in at least 80% of decisive cells, with at least one clearly helpful cell. Adam: no helpful cell. **Kill for SGD help on images:** no cell with a CI above 0; the help would then be limited to targets with a slow start such as parities. I think this is a real possibility: digits have no plateau for a larger output to shorten.
+
+## 2026-12-23 (00:15 UTC): E13 result (CONFIRMATORY; container, 1,440 runs, 51 min; `runs/E13_output.txt`)
+| group | decisive (help/harm) | rule B sign | Spearman | median abs. error | verdict |
+|---|---|---|---|---|---|
+| deg4 | 3 / 6 | 9/9 | +0.98 | 0.06 | **P2 supported** |
+| deg2 | 7 / 2 | 9/9 | +0.95 | 0.07 | **P1 uninformative** by the preset rule (needs 3 cells each way); size criteria met |
+| frozen3 | 0 / 9 | 9/9 | +0.83 | 0.17 | **P3 failed**: exponent 1/2 gives 0.36, worse than 1/4 |
+| adam3 | 0 / 12 | 7/12 | +0.76 | 0.55, bias +0.44 | **P4 confirmed**: rule B predicts too much help |
+
+- **P3 diagnosis:** the exponent argument held when *I* scaled the output (T20) but not when the *cue* changes the network. With the output frozen, the cue can raise K_hid only by reshaping the hidden layer (x2-3), and this does not speed the parity. So K_hid is a good measure only when its rise comes from output growth; "responsiveness" in general is too broad a name.
+- **Not predicted:** the error term alone (q = r) gives the best size for frozen (0.10) and Adam (0.25; sign 12/12, though always harm). Adam never shows help in any of 12 cells.
+- The rule "cue speed > 0.12" (C) also gets 9/9 in deg4 and deg2, but fails on size order in deg2 (-0.25).
+- **E14 pre-registered** (`docs/04n_protocol_E14.md`): error-only rule for Adam and frozen output.

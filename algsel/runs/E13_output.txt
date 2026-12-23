@@ -1,0 +1,78 @@
+adam3              maj1_0.3  0.9  TA   1450 | F -0.62 [-0.71,-0.52]*       | B +0.09 Bhid +0.02 Bhalf +0.71 r -0.83 | ratio 0.103 | mid: r 0.36 Khid x38.6 Kout x1.5
+adam3              maj1_0.3  1.0  TA   1450 | F -2.62 [-2.73,-2.54]*capped | B -2.62 Bhid -2.62 Bhalf -2.62 r -2.62 | ratio 0.121 | mid: r 0.02 Khid x105.2 Kout x1.7
+deg4               maj5_0.3  0.9  TA   2575 | F +0.11 [-0.04,+0.18]        | B +0.16 Bhid +0.18 Bhalf +0.84 r -0.65 | ratio 0.155 | mid: r 0.50 Khid x26.4 Kout x0.9
+deg4               maj5_0.3  1.0  TA   2575 | F -2.05 [-2.16,-1.82]*capped | B -2.05 Bhid -2.05 Bhalf +0.30 r -2.05 | ratio 0.117 | mid: r 0.12 Khid x41.1 Kout x0.9
+frozen3            maj1_0.3  0.9  TA   6250 | F -0.92 [-1.00,-0.88]*       | B -0.49 Bhid -0.49 Bhalf -0.32 r -0.65 | ratio 0.088 | mid: r 0.55 Khid x1.9 Kout x1.0
+frozen3            maj1_0.3  1.0  TA   6250 | F -1.16 [-1.28,-1.11]*capped | B -1.16 Bhid -1.16 Bhalf -1.16 r -1.16 | ratio 0.072 | mid: r 0.30 Khid x1.4 Kout x1.0
+frozen3            lin0.15   0.9  TA   5475 | F +0.03 [-0.06,+0.11]        | B +0.08 Bhid +0.08 Bhalf +0.21 r -0.08 | ratio 0.639 | mid: r 0.93 Khid x2.2 Kout x1.0
+frozen3            lin0.15   1.0  TA   5475 | F -0.21 [-0.25,-0.05]*       | B -0.01 Bhid -0.01 Bhalf +0.18 r -0.17 | ratio 0.548 | mid: r 0.88 Khid x2.5 Kout x1.0
+frozen3            maj1_0.1  0.9  TA   6175 | F -0.02 [-0.06,+0.06]        | B +0.12 Bhid +0.12 Bhalf +0.26 r -0.06 | ratio 0.534 | mid: r 0.95 Khid x2.5 Kout x1.0
+frozen3            maj1_0.1  1.0  TA   6175 | F -0.04 [-0.20,+0.02]        | B +0.09 Bhid +0.09 Bhalf +0.29 r -0.13 | ratio 0.405 | mid: r 0.91 Khid x3.2 Kout x1.0
+deg2               maj5_0.3  0.9  TA   1300 | F +0.12 [+0.08,+0.18]*       | B +0.19 Bhid +0.19 Bhalf +0.35 r -0.04 | ratio 1.500 | mid: r 0.96 Khid x3.1 Kout x1.0
+deg2               maj5_0.3  1.0  TA   1300 | F +0.14 [+0.09,+0.20]*       | B +0.22 Bhid +0.22 Bhalf +0.42 r -0.09 | ratio 1.154 | mid: r 0.93 Khid x4.4 Kout x1.0
+adam3              lin0.6    0.9  TA   1550 | F -0.46 [-0.58,-0.33]*       | B -0.24 Bhid -0.18 Bhalf +0.24 r -0.58 | ratio 0.097 | mid: r 0.53 Khid x5.8 Kout x0.7
+adam3              lin0.6    1.0  TA   1550 | F -1.07 [-1.17,-1.04]*       | B -2.56 Bhid -2.22 Bhalf -0.81 r -2.56 | ratio 0.097 | mid: r 0.13 Khid x19.6 Kout x0.6
+deg2               maj1_0.1  0.9  TA   1375 | F +0.05 [+0.00,+0.08]        | B +0.06 Bhid +0.07 Bhalf +0.13 r -0.00 | ratio 4.036 | mid: r 1.00 Khid x1.2 Kout x1.0
+deg2               maj1_0.1  1.0  TA   1375 | F +0.05 [+0.00,+0.10]        | B +0.08 Bhid +0.08 Bhalf +0.16 r -0.01 | ratio 3.073 | mid: r 0.99 Khid x1.3 Kout x1.0
+deg2               maj1_1.0  0.9  TA   1400 | F -0.31 [-0.36,-0.21]*       | B -0.19 Bhid -0.17 Bhalf +0.40 r -0.80 | ratio 0.107 | mid: r 0.42 Khid x11.7 Kout x0.9
+deg2               maj1_1.0  1.0  TA   1400 | F -2.66 [-2.71,-2.53]*capped | B -2.66 Bhid -2.66 Bhalf -2.66 r -2.66 | ratio 0.107 | mid: r 0.09 Khid x17.3 Kout x0.9
+deg4               maj1_0.1  0.9  TA   2650 | F +0.27 [+0.22,+0.38]*       | B +0.40 Bhid +0.40 Bhalf +0.79 r -0.49 | ratio 0.415 | mid: r 0.76 Khid x26.7 Kout x1.0
+deg4               maj1_0.1  1.0  TA   2650 | F +0.02 [-0.81,+0.17]        | B -0.04 Bhid +0.03 Bhalf +0.87 r -2.02 | ratio 0.349 | mid: r 0.45 Khid x41.0 Kout x0.9
+deg4               maj1_0.3  0.9  TA   2675 | F -0.18 [-0.26,-0.06]*       | B -0.08 Bhid -0.06 Bhalf +0.72 r -0.90 | ratio 0.056 | mid: r 0.37 Khid x28.1 Kout x0.9
+deg4               maj1_0.3  1.0  TA   2675 | F -2.01 [-2.14,-1.90]*capped | B -2.01 Bhid -2.01 Bhalf -2.01 r -2.01 | ratio 0.056 | mid: r 0.03 Khid x41.7 Kout x0.8
+adam3              lin0.15   0.9  TA   1275 | F -0.20 [-0.31,-0.06]*       | B +0.28 Bhid +0.22 Bhalf +0.64 r -0.44 | ratio 0.353 | mid: r 0.59 Khid x23.0 Kout x1.6
+adam3              lin0.15   1.0  TA   1275 | F -0.58 [-0.66,-0.50]*       | B +0.05 Bhid -0.15 Bhalf +0.67 r -2.16 | ratio 0.275 | mid: r 0.29 Khid x64.8 Kout x2.2
+deg4               maj1_1.0  0.9  TA   2900 | F -0.71 [-0.79,-0.63]*       | B -0.56 Bhid -0.53 Bhalf -0.05 r -0.99 | ratio 0.017 | mid: r 0.36 Khid x6.6 Kout x0.9
+deg4               maj1_1.0  1.0  TA   2900 | F -1.93 [-2.06,-1.83]*capped | B -1.93 Bhid -1.93 Bhalf -1.93 r -1.93 | ratio 0.017 | mid: r 0.00 Khid x14.2 Kout x0.7
+deg2               maj1_0.3  0.9  TA   1375 | F +0.14 [+0.08,+0.20]*       | B +0.21 Bhid +0.21 Bhalf +0.40 r -0.08 | ratio 0.818 | mid: r 0.94 Khid x3.7 Kout x1.0
+deg2               maj1_0.3  1.0  TA   1375 | F +0.14 [+0.08,+0.22]*       | B +0.23 Bhid +0.23 Bhalf +0.47 r -0.36 | ratio 0.691 | mid: r 0.89 Khid x5.8 Kout x1.0
+deg2               lin0.6    0.9  TA   1400 | F +0.15 [+0.10,+0.20]*       | B +0.21 Bhid +0.22 Bhalf +0.49 r -0.24 | ratio 0.696 | mid: r 0.83 Khid x6.8 Kout x1.0
+deg2               lin0.6    1.0  TA   1400 | F +0.05 [+0.00,+0.14]        | B +0.12 Bhid +0.13 Bhalf +0.54 r -0.88 | ratio 0.536 | mid: r 0.67 Khid x11.0 Kout x1.0
+deg4               lin0.15   0.9  TA   2700 | F +0.33 [+0.23,+0.42]*       | B +0.38 Bhid +0.39 Bhalf +0.79 r -0.34 | ratio 0.509 | mid: r 0.75 Khid x22.1 Kout x0.9
+deg4               lin0.15   1.0  TA   2700 | F +0.17 [+0.02,+0.23]*       | B +0.17 Bhid +0.20 Bhalf +0.86 r -1.43 | ratio 0.389 | mid: r 0.49 Khid x30.9 Kout x0.9
+frozen3            lin0.6    0.9  TA   6025 | F -1.14 [-1.29,-0.99]*capped | B -0.83 Bhid -0.83 Bhalf -1.14 r -0.55 | ratio 0.075 | mid: r 0.57 Khid x0.5 Kout x1.0
+frozen3            lin0.6    1.0  TA   6025 | F -1.20 [-1.29,-1.04]*capped | B -1.20 Bhid -1.20 Bhalf -1.20 r -1.20 | ratio 0.058 | mid: r 0.33 Khid x0.3 Kout x1.0
+adam3              maj5_0.3  0.9  TA   1400 | F -0.37 [-0.45,-0.28]*       | B +0.03 Bhid +0.02 Bhalf +0.59 r -0.63 | ratio 0.143 | mid: r 0.48 Khid x17.7 Kout x1.0
+adam3              maj5_0.3  1.0  TA   1400 | F -2.66 [-2.78,-2.47]*capped | B -2.66 Bhid -2.66 Bhalf -2.66 r -2.66 | ratio 0.143 | mid: r 0.07 Khid x49.4 Kout x1.0
+deg2               lin0.15   0.9  TA   1350 | F +0.04 [+0.04,+0.07]*       | B +0.08 Bhid +0.08 Bhalf +0.15 r -0.01 | ratio 4.204 | mid: r 0.99 Khid x1.4 Kout x1.0
+deg2               lin0.15   1.0  TA   1350 | F +0.06 [+0.04,+0.10]*       | B +0.10 Bhid +0.10 Bhalf +0.20 r -0.01 | ratio 3.111 | mid: r 0.99 Khid x1.6 Kout x1.0
+frozen3            maj5_0.3  0.9  TA   5950 | F -0.78 [-0.96,-0.55]*       | B -0.32 Bhid -0.32 Bhalf -0.21 r -0.38 | ratio 0.160 | mid: r 0.71 Khid x1.8 Kout x1.0
+frozen3            maj5_0.3  1.0  TA   5950 | F -1.21 [-1.33,-1.12]*capped | B -0.99 Bhid -0.99 Bhalf -1.14 r -0.84 | ratio 0.126 | mid: r 0.53 Khid x1.1 Kout x1.0
+frozen3            maj1_1.0  0.9  TA   6350 | F -1.15 [-1.27,-1.08]*capped | B -1.01 Bhid -1.01 Bhalf -1.06 r -0.96 | ratio 0.016 | mid: r 0.37 Khid x0.8 Kout x1.0
+frozen3            maj1_1.0  1.0  TA   6350 | F -1.15 [-1.27,-1.08]*capped | B -1.15 Bhid -1.15 Bhalf -1.15 r -1.15 | ratio 0.016 | mid: r 0.04 Khid x1.3 Kout x1.0
+deg4               lin0.6    0.9  TA   3375 | F -0.06 [-0.21,+0.05]        | B -0.04 Bhid -0.01 Bhalf +0.64 r -0.63 | ratio 0.059 | mid: r 0.52 Khid x12.0 Kout x0.9
+deg4               lin0.6    1.0  TA   3375 | F -1.52 [-1.73,-1.41]*       | B -1.78 Bhid -1.78 Bhalf -0.46 r -1.78 | ratio 0.059 | mid: r 0.12 Khid x26.3 Kout x0.8
+adam3              maj1_1.0  0.9  TA   1550 | F -0.71 [-0.84,-0.64]*       | B -0.70 Bhid -0.57 Bhalf -0.11 r -0.94 | ratio 0.032 | mid: r 0.35 Khid x5.9 Kout x0.7
+adam3              maj1_1.0  1.0  TA   1550 | F -2.56 [-2.68,-2.47]*capped | B -2.56 Bhid -2.56 Bhalf -2.56 r -2.56 | ratio 0.032 | mid: r 0.00 Khid x11.8 Kout x0.5
+adam3              maj1_0.1  0.9  TA   1500 | F -0.22 [-0.36,-0.14]*       | B +0.40 Bhid +0.32 Bhalf +0.72 r -0.63 | ratio 0.333 | mid: r 0.55 Khid x60.1 Kout x1.9
+adam3              maj1_0.1  1.0  TA   1500 | F -2.47 [-2.66,-2.27]*capped | B -0.25 Bhid -2.59 Bhalf +0.79 r -2.59 | ratio 0.300 | mid: r 0.25 Khid x140.5 Kout x2.6
+-- adam3: decisive 12 (0 help)
+   B       sign 7/12  spearman +0.76  median |err| 0.55 (bias +0.44)
+   Bhid    sign 8/12  spearman +0.88  median |err| 0.42 (bias +0.41)
+   Bhalf   sign 5/12  spearman +0.55  median |err| 0.89 (bias +0.89)
+   r only  sign 12/12  spearman +0.83  median |err| 0.25 (bias -0.25)
+   C       sign 5/12  spearman +0.76
+-- deg4: decisive 9 (3 help)
+   B       sign 9/9  spearman +0.98  median |err| 0.06 (bias +0.05)
+   Bhid    sign 9/9  spearman +0.98  median |err| 0.07 (bias +0.06)
+   Bhalf   sign 7/9  spearman +0.68  median |err| 0.70 (bias +0.70)
+   r only  sign 6/9  spearman +0.58  median |err| 0.72 (bias -0.72)
+   C       sign 9/9  spearman +0.88
+-- frozen3: decisive 9 (0 help)
+   B       sign 9/9  spearman +0.83  median |err| 0.17 (bias +0.17)
+   Bhid    sign 9/9  spearman +0.83  median |err| 0.17 (bias +0.17)
+   Bhalf   sign 8/9  spearman +0.77  median |err| 0.36 (bias +0.36)
+   r only  sign 9/9  spearman +0.94  median |err| 0.10 (bias -0.00)
+   C       sign 6/9  spearman +0.83
+-- deg2: decisive 9 (7 help)
+   B       sign 9/9  spearman +0.95  median |err| 0.07 (bias +0.07)
+   Bhid    sign 9/9  spearman +0.95  median |err| 0.07 (bias +0.07)
+   Bhalf   sign 8/9  spearman +0.57  median |err| 0.26 (bias +0.26)
+   r only  sign 2/9  spearman -0.31  median |err| 0.22 (bias -0.22)
+   C       sign 9/9  spearman -0.25
+-- ALL: decisive 39 (10 help)
+   B       sign 34/39  spearman +0.80  median |err| 0.09 (bias +0.07)
+   Bhid    sign 35/39  spearman +0.85  median |err| 0.12 (bias +0.08)
+   Bhalf   sign 28/39  spearman +0.50  median |err| 0.55 (bias +0.55)
+   r only  sign 29/39  spearman +0.50  median |err| 0.27 (bias -0.25)
+   C       sign 29/39  spearman +0.72
