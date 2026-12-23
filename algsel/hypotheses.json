@@ -601,7 +601,7 @@
   "mode": "confirmatory",
   "prediction": "T44: matched settings grow alike; E19 P1: gain larger at batch 32 than 256",
   "kill": "T44 matched ratio outside 0.67-1.5; E19 P1 CI includes 0",
-  "status": "supported (T41, T44); E19 running",
+  "status": "batch-size part confirmed (E19); random-walk part supported (T44)",
   "history": [
    [
     "2026-12-23",

@@ -1092,3 +1092,8 @@
   - Four of 40 plain networks never learn at batch 32; none of the repaired ones fail.
   - **Also seen:** at batch 256 a zero output start is slower than doing nothing (x0.65).
 - **T46** moved from the container to the Mac before any result was looked at: the container would have needed about two and a half hours. All 192 runs are done afresh on the Mac.
+
+## 2026-12-23 (16:12 UTC): T46 prediction met; T47 prediction
+- **T46 (INVESTIGATIVE; Mac, 192 runs, 54 min; `runs/T46_output.txt`): PREDICTION MET.** SGD, batch 32, each method at its best of four rates: meanfix vs alone x4.84, +1.58 [+1.40, +1.83], 16 of 16; vs zero-out x2.36, +0.86 [+0.40, +2.02], 15 of 16. All best rates (0.003, 0.01, 0.01) lie inside the grid. At 0.01, 5 of 16 plain and 4 of 16 zero-out networks never learn; no repaired one fails. Rates were chosen on the same networks, for every method alike.
+  - So the SGD advantage is not an artefact of one learning rate.
+- **T47 (INVESTIGATIVE; container, 60 runs, initialisations 19700-19709, own data streams):** four bits, SGD, batch 32, rates 0.003 and 0.01: alone, zero-out, both repairs. **Prediction:** both repairs beat zero-out, best against best (CI above 0). **Kill:** the CI includes 0 or lies below. Runs that never learn within 10,000 steps cap the measured gain.

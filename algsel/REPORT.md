@@ -49,9 +49,9 @@ When two strategies can each solve the training data, there are two separate que
 | 30 | **On another group's plateau task** (moving-window sum, Gopalani & Hu 2025), holding the shared part still helps: **×1.3** under Adam (two sets of fresh networks) and **×1.4** under SGD at a calm learning rate, 12 of 12 each time. At a high SGD rate it is unreliable (×0.5 and ×1.25, both undecided). | Investigative; my first SGD prediction was falsified (T35, T38) |
 | 31 | **The growing state is also a safety brake.** Dividing by a constant helps Adam (×1.6) on that task, but under SGD 23 of 24 networks blew up. With clipped steps nothing blows up, and the gain is undecided at the calm rate (×1.2) and ×1.8 at the high one. | Investigative; both predictions falsified (T38, T39) |
 | 32 | **Both repairs combined beat well-tuned Adam on four bits: ×2.6** [1.8, 2.9], each at its own best learning rate, 19 of 20 faster. **But a known trick does as well there:** starting the output layer at zero (×0.93 between them, undecided). So this is not a practical advance. | Speed-up confirmed on held-out initialisations (E18); the rival is investigative, kill condition met (T42) |
-| 33 | **Under SGD the repair is more than that known trick:** ×2.4 and ×2.6 faster than a zero output start, 20 of 20 networks each time. | Investigative, predicted beforehand (T45); confirmatory test E19 running |
+| 33 | **Under SGD the repair is more than that known trick:** ×2.4 [2.0, 2.7] faster than a zero output start, 40 of 40 fresh networks. It holds when each method gets its own best learning rate: ×2.4 over the trick (15 of 16), ×4.8 over plain SGD (16 of 16). | Confirmed on held-out initialisations (E19); tuned rates investigative, predicted beforehand (T46) |
 | 34 | **The build-up is a random walk driven by noise in the training steps.** It depends on learning rate² ÷ batch size: settings matched on that grow alike (ratios 0.91–1.09), unmatched ones don't (0.47, 1.68). Nothing was fitted. | Investigative, predicted beforehand (T44). An earlier, cruder prediction about batch size alone missed (T40) |
-| 35 | **So the repair matters most when training is noisy:** ×5.2 at a batch of 32, ×1.9 at 128, ×1.3 at 512. | Investigative, predicted beforehand (T41); confirmatory test E19 running |
+| 35 | **So the repair matters most when training is noisy:** ×5.2 at a batch of 32, ×1.9 at 128, ×1.3 at 512. On fresh networks: ×4.7 at 32 against ×1.6 at 256, a larger gain at 32 in 40 of 40. | Confirmed on held-out initialisations (E19); the three-size series is investigative (T41) |
 | 36 | **On induction** (copying from context) the repair gives a small, steady gain: ×1.17 under Adam, ×1.05 under SGD. Something else sets the pace there. | Investigative, predicted beforehand; size small (T43) |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
@@ -81,7 +81,7 @@ When two strategies can each solve the training data, there are two separate que
 | H19 | on images the cue-trained hidden layer cancels the benefit | supported on digit pairs only (T26) |
 | H21 | with nothing to learn quickly, an SGD transformer becomes unresponsive; a continuing easy signal prevents that | **supported** (T27–T30); "stored in the network" part falsified (T28) |
 | H22 | learning stalls because the divisor of the final normalisation grows; an easy helper works by preventing that | **confirmed** for the parity under SGD (E17, T36); outside it only the narrower version (holding the shared part) helps; the divisor version **failed** under SGD (T38) |
-| H23 | the build-up is a random walk driven by step noise, so the repair matters most at small batches | **supported** (T41, T44); E19 running |
+| H23 | the build-up is a random walk driven by step noise, so the repair matters most at small batches | batch-size part **confirmed** (E19); random-walk part supported (T44) |
 | H0 | adoption unrelated to isolated kinetics | **rejected** |
 
 ## Failures and diagnoses
@@ -109,7 +109,7 @@ When two strategies can each solve the training data, there are two separate que
 | E4 protocol | stated 960 runs | the specified grid is 480; disclosed |
 
 ## What is solid and what isn't
-- **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part), E7, E9, E11, E12 (rule B), E13 (four-bit part), E14 (Adam part), E15, E16, E17, E18. E8's numbers replicated, but the conclusion drawn from them was wrong (see #11).
+- **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part), E7, E9, E11, E12 (rule B), E13 (four-bit part), E14 (Adam part), E15, E16, E17, E18, E19. E8's numbers replicated, but the conclusion drawn from them was wrong (see #11).
 - **Concern resolved:** transformer competition (E5) was re-measured with an evidence-matched baseline and is unchanged (T13). The MLP facilitation results use probes that exclude the confound (the cue zeroed, or an invalid cue). None is independently replicated. All use small synthetic tasks, one MLP family and one small transformer family.
 - **Closest prior work for #25:** training on several in-context tasks at once is known to shorten plateaus (Kim et al. 2024), explained there by shared structure. Ours shares none and doesn't transfer. The collapse under label noise is known for ReLU networks (Cornacchia et al. 2021).
 - **Closest prior work for #28:** Gopalani & Hu 2025 report the same signs (internal states becoming parallel, growing length) during plateaus, also in Pythia and OLMo, and leave the cause open. That growing length lowers the effective learning rate is known for normalised *weights* (van Laarhoven 2017; Lyle et al. 2024). Kim et al. used Adam, where our helper does nothing, so their effect is probably a different one.
@@ -119,8 +119,8 @@ When two strategies can each solve the training data, there are two separate que
 - **Transformer results depend on the setup** (output size, optimiser details): SGD needs momentum and warm-up to train; with gradient clipping active, results sit between plain SGD and Adam (T4).
 
 ## Next
-1. **E19** (confirmatory, running): does the repair's gain shrink with batch size, and does it beat a zero output start, on fresh networks with their own data?
-2. **The same SGD comparison on four bits**, and with a learning rate searched for each method.
+1. **The same SGD comparison on four bits** (T47, running).
+2. **Other known remedies as rivals**, above all batch normalisation of the final state, which also removes the shared part.
 3. **Correct T22's measurement** on images (sampling error), then decide whether the repair is worth trying there.
 4. **Write up**, with the E8 correction as a methods lesson.
 
