@@ -1,0 +1,202 @@
+{
+ "grid": {
+  "name": "T34_repair",
+  "purpose": "INVESTIGATIVE T34: repair the unresponsive transformer directly, no helper",
+  "base": {
+   "arch": "tf",
+   "lin": {
+    "d": 10,
+    "alpha": 0.1
+   },
+   "data_seed": 0,
+   "probe_n": 1000,
+   "grp": "tf",
+   "opt": "sgd",
+   "lr": 0.003,
+   "mom": 0.9,
+   "eval_every": 100,
+   "steps": 10000,
+   "stop_A0": 3,
+   "n": 16,
+   "SA": [
+    0,
+    1,
+    2
+   ],
+   "SB": [
+    5,
+    6,
+    7
+   ]
+  },
+  "grid": [
+   {
+    "init_seed": [
+     18100,
+     18101,
+     18102,
+     18103,
+     18104,
+     18105,
+     18106,
+     18107,
+     18108,
+     18109,
+     18110,
+     18111,
+     18112,
+     18113,
+     18114,
+     18115,
+     18116,
+     18117,
+     18118,
+     18119,
+     18120,
+     18121,
+     18122,
+     18123,
+     18124,
+     18125,
+     18126,
+     18127,
+     18128,
+     18129,
+     18130,
+     18131,
+     18132,
+     18133,
+     18134,
+     18135,
+     18136,
+     18137,
+     18138,
+     18139
+    ],
+    "arm_bundle": [
+     {
+      "arm": "alone",
+      "cond": "A",
+      "post_zero": true,
+      "steps": 10000,
+      "bs": 64
+     },
+     {
+      "arm": "center",
+      "cond": "A",
+      "post_zero": true,
+      "steps": 10000,
+      "bs": 64,
+      "repair": [
+       "center"
+      ]
+     },
+     {
+      "arm": "meanfix",
+      "cond": "A",
+      "post_zero": true,
+      "steps": 10000,
+      "bs": 64,
+      "repair": [
+       "meanfix"
+      ]
+     },
+     {
+      "arm": "both",
+      "cond": "A",
+      "post_zero": true,
+      "steps": 10000,
+      "bs": 64,
+      "repair": [
+       "center",
+       "meanfix"
+      ]
+     },
+     {
+      "arm": "helper",
+      "cond": "A",
+      "post_zero": true,
+      "steps": 10000,
+      "bs": 32,
+      "aux": {
+       "cond": "B",
+       "bs": 32,
+       "w": 0.5,
+       "lam": 1.0
+      }
+     }
+    ]
+   }
+  ],
+  "axes": {}
+ },
+ "git": "e49514103fbe791c87092a6b3206113b7d23eb8b",
+ "python": "3.14.5",
+ "started": "2026-12-23 07:51:11",
+ "pip_freeze": [
+  "annotated-doc==0.0.7",
+  "annotated-types==0.8.0",
+  "anyio==4.16.0",
+  "click==8.5.1",
+  "cloudpickle==3.1.3",
+  "contourpy==1.4.0",
+  "cycler==0.12.1",
+  "fastapi==0.168.0",
+  "filelock==4.5.1",
+  "fonttools==4.69.1",
+  "fsspec==2026.9.0",
+  "h11==0.16.0",
+  "hf-xet==1.8.2",
+  "httpcore2==2.18.1",
+  "httpx2==2.18.1",
+  "huggingface_hub==2.7.0",
+  "idna==3.22",
+  "iniconfig==2.3.1",
+  "Jinja2==3.1.6",
+  "joblib==1.6.0",
+  "kernels==0.19.1",
+  "kiwisolver==1.5.1",
+  "markdown-it-py==4.3.0",
+  "MarkupSafe==3.0.4",
+  "matplotlib==3.11.2",
+  "mdurl==0.1.2",
+  "mpmath==1.3.0",
+  "narwhals==2.31.0",
+  "networkx==3.7",
+  "numpy==2.5.3",
+  "opentelemetry-api==1.46.1",
+  "packaging==26.4",
+  "pandas==3.0.5",
+  "pillow==13.0.0",
+  "pluggy==1.7.0",
+  "pyarrow==26.0.1",
+  "pydantic==2.14.4",
+  "pydantic_core==2.50.5",
+  "Pygments==2.21.0",
+  "pyparsing==3.3.3",
+  "pytest==9.2.0",
+  "python-dateutil==4.0.0",
+  "PyYAML==6.0.3",
+  "regex==2026.12.10",
+  "rich==15.0.0",
+  "safetensors==0.8.0",
+  "scikit-learn==1.10.0",
+  "scipy==1.18.1",
+  "setuptools==84.2.1",
+  "shellingham==1.5.4",
+  "starlette==1.10.0",
+  "sympy==1.14.0",
+  "threadpoolctl==3.8.0",
+  "tokenizers==0.23.3",
+  "tomlkit==0.15.3",
+  "torch==2.15.0",
+  "tqdm==4.70.1",
+  "transformers==5.27.1",
+  "truststore==0.10.5",
+  "typer==0.29.3",
+  "typing-inspection==0.4.5",
+  "typing_extensions==4.16.0",
+  "tzdata==2026.6",
+  "uvicorn==0.57.0"
+ ]
+}
