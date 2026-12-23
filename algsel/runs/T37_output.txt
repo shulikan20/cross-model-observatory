@@ -1,0 +1,12 @@
+('deg3', 0.0003) n 20 {'alone': (250, 'never', 0), 'meanfix': (175, 'never', 0), 'both': (162, 'never', 0)}
+   meanfix  F +0.54 [+0.44, +0.70] x1.71, helped 0.90
+   both     F +0.52 [+0.41, +0.64] x1.68, helped 1.00
+('deg3', 0.001) n 20 {'alone': (225, 'never', 0), 'meanfix': (225, 'never', 0), 'both': (187, 'never', 0)}
+   meanfix  F -0.06 [-0.46, +0.27] x0.94, helped 0.40
+   both     F +0.29 [+0.21, +0.49] x1.33, helped 0.75
+('deg4', 0.0003) n 20 {'alone': (1025, 'never', 0), 'meanfix': (725, 'never', 3), 'both': (400, 'never', 0)}
+   meanfix  F +0.49 [-0.62, +1.34] x1.63, helped 0.60
+   both     F +0.95 [+0.70, +1.19] x2.58, helped 1.00
+('deg4', 0.001) n 20 {'alone': (912, 'never', 0), 'meanfix': (8000, 'never', 8), 'both': (975, 'never', 0)}
+   meanfix  F -1.73 [-2.18, -0.86] x0.18, helped 0.20
+   both     F +0.15 [-0.77, +0.68] x1.16, helped 0.55

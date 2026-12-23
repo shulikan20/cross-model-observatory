@@ -46,7 +46,9 @@ When two strategies can each solve the training data, there are two separate que
 | 27 | **The four-bit failure was a dose problem.** Gentler helpers work there: ×3–6, against ×1.25 for the strong one. The best gentle one gave ×4.5 again on fresh networks. | Investigative, predicted beforehand (T33, T34b) |
 | 28 | **What stalls the transformer.** With nothing easy to learn, noisy steps make the network's final internal state longer and longer, mostly in a part that is the same for every input. The last normalisation divides by that length, so the useful signal shrinks. Stopping that build-up, **with no helper**, speeds the parity up **×3.1** [2.9, 3.5] in 60 of 60 networks, and ×5.1 on four bits. | Three bits: confirmed on held-out initialisations (E17). Four bits: investigative (T34b) |
 | 29 | **That is how the helper works.** In a repaired network it no longer helps: ×2.4 before the repair, ×0.7 after. If the build-up is allowed but the normalisation divides by a constant, the network is just as fast (×2.9), and the helper adds nothing at equal parity data (×1.00 [0.92, 1.22]). | Confirmed (E17); constant divisor investigative, predicted beforehand (T36) |
-| 30 | **On another group's plateau task** (moving-window sum, Gopalani & Hu 2025): the repair helps under Adam (×1.3, 12 of 12) but **not under SGD** (×0.5 [0.3, 1.2]), where the state grew by another route. | Investigative; my SGD prediction was falsified (T35). Constant-divisor version: T38 |
+| 30 | **On another group's plateau task** (moving-window sum, Gopalani & Hu 2025), holding the shared part still helps: **×1.3** under Adam (two sets of fresh networks) and **×1.4** under SGD at a calm learning rate, 12 of 12 each time. At a high SGD rate it is unreliable (×0.5 and ×1.25, both undecided). | Investigative; my first SGD prediction was falsified (T35, T38) |
+| 31 | **The growing state is also a safety brake.** Dividing by a constant helps Adam (×1.6) on that task, but under SGD 23 of 24 networks blew up. | Investigative, prediction falsified; the risk was noted beforehand (T38) |
+| 32 | **Adam benefits too, when both repairs are combined:** ×1.7 on three bits and ×2.6 on four at a learning rate of 0.0003 (20 of 20 each). One repair alone can harm at a higher rate (×0.2). | Investigative, unexpected (T37); best-against-best test E18 running |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
 ## Hypothesis board
@@ -74,7 +76,7 @@ When two strategies can each solve the training data, there are two separate que
 | H18 | help appears on images when the hard task starts with a plateau | **falsified** (T23) |
 | H19 | on images the cue-trained hidden layer cancels the benefit | supported on digit pairs only (T26) |
 | H21 | with nothing to learn quickly, an SGD transformer becomes unresponsive; a continuing easy signal prevents that | **supported** (T27–T30); "stored in the network" part falsified (T28) |
-| H22 | learning stalls because the divisor of the final normalisation grows; an easy helper works by preventing that | **confirmed** for the parity under SGD (E17, T36); outside our task open (T35, T38) |
+| H22 | learning stalls because the divisor of the final normalisation grows; an easy helper works by preventing that | **confirmed** for the parity under SGD (E17, T36); outside it only the narrower version (holding the shared part) helps; the divisor version **failed** under SGD (T38) |
 | H0 | adoption unrelated to isolated kinetics | **rejected** |
 
 ## Failures and diagnoses
@@ -94,7 +96,8 @@ When two strategies can each solve the training data, there are two separate que
 | T22, T23 | rule B's measurement useless on images | chance label imbalance in the fixed sample; fixed for pairs by exact cancellation (T23b), not yet for single digits |
 | E15 | "no cue" arm silently ran with the cue | one setting overwrote another; arm rerun, the runner now refuses such clashes, all configs checked |
 | T32 | helper backfired on four bits | too strong; weaker versions help (T33) |
-| T35 | repair failed under SGD on an outside task | it held only the common part of the state; the input-specific part grew instead (12 to several hundred). T38 tests a repair that covers both |
+| T35 | repair failed under SGD on an outside task | it held only the common part of the state; the input-specific part grew instead (12 to several hundred) |
+| T38 | constant divisor failed under SGD | divergence in 23 of 24 networks: the growing length also limits too-large steps. T39 repeats it with gradient clipping |
 | E4 protocol | stated 960 runs | the specified grid is 480; disclosed |
 
 ## What is solid and what isn't
@@ -108,8 +111,8 @@ When two strategies can each solve the training data, there are two separate que
 - **Transformer results depend on the setup** (output size, optimiser details): SGD needs momentum and warm-up to train; with gradient clipping active, results sit between plain SGD and Adam (T4).
 
 ## Next
-1. **Does the constant-divisor repair work on the outside task under SGD?** (T38, running)
-2. **Does any of this matter under Adam?** (T37, running)
+1. **Do both repairs beat well-tuned Adam on four bits?** (E18, confirmatory, running)
+2. **Does the constant divisor work on the outside task once steps are clipped?** (T39, running)
 3. **Where the growth comes from.** One network suggests noise in the training steps; this predicts that larger batches slow it.
 4. **Write up**, with the E8 correction as a methods lesson.
 

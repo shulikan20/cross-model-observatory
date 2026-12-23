@@ -47,5 +47,7 @@ def run(cfg):
             hit = hit + 1 if log[-1]["acc"] >= .95 else 0
             if hit >= 3: break
         t = sample(cfg["bs"], g); loss = F.cross_entropy(m(t[:, :-1]).reshape(-1, 18), t[:, 1:].reshape(-1))
-        opt.zero_grad(); loss.backward(); opt.step()
+        opt.zero_grad(); loss.backward()
+        if cfg.get("clip"): nn.utils.clip_grad_norm_(m.parameters(), cfg["clip"])
+        opt.step()
     return {"cfg": cfg, "log": log, "secs": time.time() - t0}

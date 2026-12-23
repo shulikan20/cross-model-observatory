@@ -1,0 +1,49 @@
+{
+ "name": "T39_mws_clip",
+ "purpose": "INVESTIGATIVE T39: constant divisor with gradient clipping in every arm",
+ "base": {
+  "module": "mws_race",
+  "data_seed": 0,
+  "bs": 256,
+  "opt": "sgd",
+  "steps": 4000,
+  "eval_every": 50,
+  "clip": 1.0
+ },
+ "grid": [
+  {
+   "init_seed": [
+    18800,
+    18801,
+    18802,
+    18803,
+    18804,
+    18805,
+    18806,
+    18807,
+    18808,
+    18809,
+    18810,
+    18811
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone"
+    },
+    {
+     "arm": "fix",
+     "fix": true
+    },
+    {
+     "arm": "scale",
+     "scale": true
+    }
+   ],
+   "lr": [
+    0.03,
+    0.1
+   ]
+  }
+ ],
+ "axes": {}
+}
