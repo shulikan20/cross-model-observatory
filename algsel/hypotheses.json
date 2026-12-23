@@ -659,11 +659,15 @@
   ],
   "prediction": "T53 P1-P3 in LOG.md",
   "kill": "meangrad, batch 32: CI above 0 with at least half the plain effect; or F(32)-F(512) CI not above 0",
-  "status": "open, T53 running",
+  "status": "not supported as stated (T53): help shrinks with batch size and nearly vanishes without the shared gradient, but the sign does not flip; stopped",
   "history": [
    [
     "2026-12-23",
     "registered (D-010)"
+   ],
+   [
+    "2026-12-23",
+    "T53: P1 met, P2 undecided, P3 half met"
    ]
   ]
  }

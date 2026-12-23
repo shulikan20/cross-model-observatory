@@ -1231,3 +1231,17 @@
 ## 2026-12-23 (about 22:45 UTC): G1 pilot set up, not launched
 - **G1 (INVESTIGATIVE, a gate; protocol `docs/09_protocol_G1.md`):** networks whose strategy is known from behaviour, compared with CKA, RSA, two kinds of stitching and state transfer, on inputs where both strategies are right. Go, stop and mixed outcomes are fixed there. It launches after T53 has been read.
 - **My expectation:** the usual standard gives many false alarms at the last layer in both testbeds, because the answer is shared by design. RSA and CKA separate best at early layers. *neutral_stitch* separates in **par**; I am unsure about **seq**. There is a real chance that plain behaviour on neutral inputs does as well as anything internal.
+
+## 2026-12-23 (22:56 UTC): T53 result; the noise direction stops
+- **T53 (INVESTIGATIVE; Mac, 360 runs, 86 min; `runs/T53_output.txt`).** F = log(T without cue / T with cue), above 0 means help.
+
+  | 80% cue | plain | shared gradient removed |
+  |---|---|---|
+  | batch 32 | x4.65 [+1.39, +1.73], 20 of 20 | x1.08 [-0.05, +0.20] |
+  | batch 128 | x2.48, 20 of 20 | x1.20 [+0.09, +0.20] |
+  | batch 512 | x2.04 [+0.55, +0.87], 20 of 20 | x1.22 [+0.11, +0.29] |
+
+  - **P1 met.** **P2 undecided:** the help nearly vanishes but does not turn into harm. **P3 half met:** the help shrinks with batch size (difference +0.80 [+0.76, +0.85]) but is still x2 at 512, not gone.
+- **By the rule fixed beforehand (`docs/07_programme_review.md`): no confirmation, and the direction stops.** The sign does not flip. "Cooperation is a by-product of noise" is not supported as stated: most of the help goes with the shared gradient, which agrees with E17, but batch size does not decide help against harm.
+- **Not predicted (Observation):** with a *perfect* cue, removing the shared gradient makes the parity far slower: x0.10, x0.14 and x0.26 at batches of 32, 128 and 512, 0 of 20 helped each time, against x1.29, x0.95 and x0.84 in the plain network. In absolute terms the "repair" slows this case (median 2,200 to over 10,000 steps at batch 32; 775 to 2,312 at 512). So the repair is not good in general: a network that has a perfect cue seems to need the shared gradient to learn the parity at all. It is about as strong in the least noisy setting, so it is not about noise. One arm, no prediction, cause unknown. Not followed up; recorded as an open observation.
+- G1 launched on the Mac.
