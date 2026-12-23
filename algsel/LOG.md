@@ -1205,3 +1205,12 @@
   - **P3:** with nothing done to the network, the help shrinks with batch size (F at 32 minus F at 512, CI above 0) and is gone or reversed at 512 (median at or below 0). **Kill:** that CI includes 0 or lies below.
   - The perfect cue is reported without a prediction.
 - **Limit known now:** a larger batch also gives a cleaner gradient for the parity itself. P2 changes only the shared gradient at a fixed batch, so P2 and P3 have to agree.
+
+## 2026-12-23 (21:46 UTC): T52 prediction met; T53 still running
+- **T52 (INVESTIGATIVE; container, 90 runs, 81 min; `runs/T52_output.txt`): PREDICTION MET.** 27 of 30 initialisations kept; state length x1.87 at the switch. With the shared gradient stopped:
+  - correcting the divisor only backward: x1.53 faster than meangrad (log +0.43 [+0.35, +0.45]), 27 of 27;
+  - only forward: x1.01 (+0.01 [-0.02, +0.03]), 14 of 27;
+  - backward against forward: x1.48, +0.39 [+0.33, +0.45], 27 of 27.
+- **Reading (Result, one task and setting):** the grown state does its harm at the final normalisation by weakening the gradient passed back, not by drowning the signal passed forward. The backward correction alone is about as large as the two-way one in E22 (x1.49), though that was measured on other networks.
+- **Consequences:** the forward reading of C3 ("the useful signal shrinks") has no support left. The part that remains is the known one: a longer state means a smaller effective learning rate. This also strengthens the view that the interaction could have been expected (`docs/06_novelty_check.md`).
+- Mechanism work ends here, as planned.

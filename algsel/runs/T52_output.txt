@@ -1,0 +1,7 @@
+27 of 30 initialisations kept
+meangrad_late  median steps from the switch 1400, never 0, length growth at 1000 1.87, at 1400 1.87
+gradfwd_late   median steps from the switch 1450, never 0, length growth at 1000 1.87, at 1400 1.85
+gradbwd_late   median steps from the switch 875, never 0, length growth at 1000 1.87, at 1400 1.87
+log(meangrad/gradfwd_late): +0.01 [-0.02, +0.03] x1.01, positive in 14/27
+log(meangrad/gradbwd_late): +0.43 [+0.35, +0.45] x1.53, positive in 27/27
+prediction, log(gradfwd/gradbwd): +0.39 [+0.33, +0.45] x1.48, positive in 27/27

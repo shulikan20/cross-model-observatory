@@ -24,9 +24,9 @@ For current results read `algsel/STATUS.md` (one page), then `algsel/REPORT.md`.
 
 ## 2. Current plan (set 23 December 2026)
 
-The earlier four-step plan is done, apart from logging T52: literature on the interaction (partly anticipated, `docs/06_novelty_check.md`), first write-up (`algsel/PAPER.md`), and the choice of a next step (D-010).
+The earlier four-step plan is done: literature on the interaction (partly anticipated, `docs/06_novelty_check.md`), first write-up (`algsel/PAPER.md`), and the choice of a next step (D-010).
 
-1. **Log T52.** No further mechanism experiments unless a result contradicts the explanation.
+1. **The mechanism work is finished** (T52 logged). No further mechanism experiments unless a result contradicts the explanation.
 2. **Main question, with step noise as the lever:** does it decide whether two strategies help or hinder each other? First test is T53 (prediction in `LOG.md`).
 3. **If T53 holds:** full novelty check of that claim, then a confirmatory run on fresh initialisations, then a second task. **If its kill criterion is met:** say so, and go back to the options in D-010.
 4. **Keep `algsel/PAPER.md` honest:** only confirmed claims, with what was already known marked as such.

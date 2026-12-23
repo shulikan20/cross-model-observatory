@@ -64,6 +64,8 @@ Networks drift for 1,000 steps before anything is changed; 38 of 40 had not yet 
 - With the shared gradient stopped, correcting the divisor speeds learning ×1.49 [1.45, 1.54], 38 of 38. This removes 80% [76, 88] of the harm done by the grown state.
 - With the shared gradient left running, a network with the same correction is ×1.85 [1.60, 2.16] slower, 37 of 38.
 
+- The benefit lies entirely in the backward pass. Correcting only the gradient passed back gives ×1.53 (27 of 27); correcting only the forward signal gives ×1.01 [0.98, 1.03] (investigative, predicted beforehand, T52). So a longer state slows learning by weakening gradients, which is the known effective-learning-rate effect.
+
 We did not compare the correction alone with no change at all in a drifted network. That it gains nothing on its own is known only from the start of training (2.4).
 
 ### 2.6 Against a simple alternative
