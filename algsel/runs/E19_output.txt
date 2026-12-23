@@ -1,0 +1,13 @@
+batch 32 alone     median T 3825, never 4
+batch 32 zero-out  median T 1612, never 0
+batch 32 meanfix   median T 675, never 0
+   meanfix vs alone +1.54 [+1.38, +1.75] x4.65, above 0 in 40/40 
+   zero-out vs alone +0.63 [+0.39, +0.85] x1.88, above 0 in 34/40
+batch 256 alone     median T 875, never 0
+batch 256 zero-out  median T 1287, never 0
+batch 256 meanfix   median T 475, never 0
+   meanfix vs alone +0.50 [+0.34, +0.66] x1.65, above 0 in 38/40 
+   zero-out vs alone -0.43 [-0.60, -0.33] x0.65, above 0 in 7/40
+P1 F(32) - F(256): +0.98 [+0.84, +1.14] x2.68, above 0 in 40/40
+P2 meanfix vs zero-out, batch 32: +0.86 [+0.71, +1.00] x2.36, above 0 in 40/40 
+   (batch 256: +0.96 [+0.85, +1.04] x2.62, above 0 in 40/40)
