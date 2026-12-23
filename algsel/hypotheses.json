@@ -551,7 +551,7 @@
   "mode": "confirmatory",
   "prediction": "E17: fix speeds up the parity, and the helper then gains at most half; T38: constant divisor helps under SGD on an outside task",
   "kill": "E17 P1 or P2 fails; T38 SGD 0.1 CI includes 0",
-  "status": "divisor of the final normalisation as the only cause: falsified (T48, T49); as a partial cause: open (T50, T51 pending). Holding the shared part speeds up the parity and makes the helper useless: confirmed under SGD (E17)",
+  "status": "divisor of the final normalisation as the only cause: falsified (T48, T49, confirmed E20); as a partial cause: open (T50, T51 pending). Holding the shared part speeds up the parity and makes the helper useless: confirmed under SGD (E17)",
   "history": [
    [
     "2026-12-23",
@@ -604,6 +604,10 @@
    [
     "2026-12-23",
     "T50: shared gradient and grown state each do harm; a drifted network mostly recovers"
+   ],
+   [
+    "2026-12-23",
+    "E20 confirmed: divisor alone gains nothing; centring the gradient alone gives the full gain"
    ]
   ]
  },

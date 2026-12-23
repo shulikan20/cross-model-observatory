@@ -1161,3 +1161,10 @@
 
 ## 2026-12-23 (19:00 UTC): E21 set up
 - **E21 (CONFIRMATORY, `docs/04t_protocol_E21.md`; Mac after E20, 90 runs, 30 fresh initialisations):** both repairs against a zero output start on four bits under SGD, the rival at two rates, including one lower than any tried in T47.
+
+## 2026-12-23 (19:40 UTC): E20 confirmed
+- **E20 (CONFIRMATORY, `docs/04s_protocol_E20.md`; Mac, 200 runs, 38 min; `runs/E20_output.txt`): CONFIRMED, P1, P2 and P3,** on 40 fresh initialisations.
+  - P1: bothfix keeps -0.07 [-0.16, -0.01] of meanfix's gain. It is slightly slower than the plain network (x0.91 [0.79, 0.99]; 6 of 40 faster).
+  - P2: the state's length by step 400 is x1.75 in the plain network and x0.65 under scalefix.
+  - P3: meangrad keeps 1.01 [0.96, 1.04] of meanfix's gain (x4.17 against x4.12, both 40 of 40).
+- **Reading:** when applied from the start, removing the batch mean from the gradient reaching the final state is enough for the whole gain. The forward part of the repair adds nothing then. That is mean-only batch normalisation's known backward effect (Salimans & Kingma 2016), here confirmed as the working part. Confirmed on held-out initialisations, not independently replicated.
