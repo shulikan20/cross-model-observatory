@@ -1,0 +1,20 @@
+tf                 lin0.3    0.9  TA   3950 | F -0.25 [-0.45,+0.15]        | B -0.93 Bhid -0.93 Bhalf -0.93 r -0.90 | ratio 0.051 | mid: r 0.40 Khid x0.6 Kout x0.5
+tf                 lin0.3    1.0  TA   3950 | F -0.74 [-0.98,-0.48]*       | B -0.93 Bhid -0.93 Bhalf -0.93 r -0.93 | ratio 0.051 | mid: r 0.03 Khid x3.6 Kout x0.5
+tf                 maj1_1.0  0.9  TA  10000 | F +0.00 [+0.00,+0.00] capped | B +0.00 Bhid +0.00 Bhalf +0.00 r +0.00 | ratio 0.020 | mid: r 0.35 Khid x0.7 Kout x0.8
+tf                 maj1_1.0  1.0  TA  10000 | F +0.00 [+0.00,+0.00] capped | B +0.00 Bhid +0.00 Bhalf +0.00 r +0.00 | ratio 0.020 | mid: r 0.00 Khid x7.9 Kout x0.9
+tf                 lin0.1    0.9  TA   2100 | F +0.98 [+0.72,+1.28]*       | B -0.29 Bhid -0.70 Bhalf -0.09 r -0.81 | ratio 0.095 | mid: r 0.40 Khid x1.3 Kout x1.3
+tf                 lin0.1    1.0  TA   2100 | F +0.00 [-0.39,+0.28]        | B -1.56 Bhid -1.56 Bhalf -1.56 r -1.56 | ratio 0.095 | mid: r 0.07 Khid x3.6 Kout x0.6
+tf                 maj1_0.3  0.9  TA   4000 | F -0.30 [-0.57,+0.00]        | B -0.92 Bhid -0.92 Bhalf -0.92 r -0.92 | ratio 0.050 | mid: r 0.37 Khid x0.7 Kout x0.4
+tf                 maj1_0.3  1.0  TA   4000 | F -0.92 [-1.14,-0.61]*capped | B -0.92 Bhid -0.92 Bhalf -0.92 r -0.92 | ratio 0.050 | mid: r 0.00 Khid x7.1 Kout x0.6
+-- tf: decisive 3 (1 help)
+   B       sign 2/3  spearman +0.10  median |err| 0.68 (bias -0.68)
+   Bhid    sign 2/3  spearman +0.10  median |err| 0.68 (bias -0.68)
+   Bhalf   sign 2/3  spearman +0.10  median |err| 0.68 (bias -0.68)
+   r only  sign 2/3  spearman +0.40  median |err| 0.65 (bias -0.65)
+   C       sign 2/3  spearman +0.60
+-- ALL: decisive 3 (1 help)
+   B       sign 2/3  spearman +0.10  median |err| 0.68 (bias -0.68)
+   Bhid    sign 2/3  spearman +0.10  median |err| 0.68 (bias -0.68)
+   Bhalf   sign 2/3  spearman +0.10  median |err| 0.68 (bias -0.68)
+   r only  sign 2/3  spearman +0.40  median |err| 0.65 (bias -0.65)
+   C       sign 2/3  spearman +0.60
