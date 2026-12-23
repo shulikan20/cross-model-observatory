@@ -1062,3 +1062,8 @@
 - **T43 (INVESTIGATIVE; Mac, 300 runs, 15 min; `runs/T43_output.txt`): prediction met, small effect.** Induction, Adam, best against best (0.003 for both arms, the top of the grid): both repairs x1.17, F +0.15 [+0.15, +0.22], 19 of 20 faster. The same size at all three rates (x1.14 to x1.18). SGD: x1.05 to x1.06.
   - meanfix alone gives the same (x1.15 to x1.18), so here the initial output plays no part.
   - **Reading:** the drift costs a little on induction, but something else sets the pace, as T5-T10 suggested. x1.17 is far from the parity's x2.6 to x3.
+
+## 2026-12-23 (14:15 UTC): T41 result; T44 prediction
+- **T41 (INVESTIGATIVE; container, 120 runs, 55 min; `runs/T41_output.txt`): PREDICTION MET.** Three-bit parity, SGD 0.003. The repair (meanfix) gains x5.17 at batch 32, x1.91 at 128 and x1.31 at 512; F(32) - F(512) = +1.24 [+1.00, +1.59]. At batch 32, 3 of 20 plain networks never learn (so x5.17 is a lower estimate); repaired, all do.
+  - **Reading:** what the plain network loses at small batches is mostly the drift. Median steps, batch 32 to 512: plain 3800 to 700, repaired 750 to 475.
+- **T44 (INVESTIGATIVE; container, 72 short runs, initialisations 19300-19311, each with its own data stream):** a random walk driven by step noise depends on learning rate and batch size only through rate squared over batch. **Prediction, nothing fitted:** (16, 0.0015), (256, 0.006) and (1024, 0.012) give the same growth as (64, 0.003): every ratio within 0.8 to 1.25. The contrasts (64 at 0.0015 and at 0.006) fall outside. **Kill:** any matched ratio's median outside 0.67 to 1.5.
