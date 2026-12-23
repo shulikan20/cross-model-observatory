@@ -941,3 +941,11 @@
 - **Reference:** more parity data gives x1.93 (SGD) and x1.36 (Adam). The unrelated task costs a second batch, so per example it is not a bargain: it recovers part of what extra real data would give.
 - **Consequence:** without explaining-away the perfect cue is the better helper (1.0 > 0.8), the reverse of the mixed design in the transformer (0.8 > 1.0). This is what two separate channels, keeping the network responsive (good) and removing error (bad), would give.
 - **Added expectation for T30:** in the transformer too, aux-cue1.0 helps, unlike the perfect mixed cue (x1.04).
+
+## 2026-12-23 (04:10 UTC): literature check on the "keeps the network responsive" idea (before T30 is opened)
+- **Kim et al. 2024, "Task Diversity Shortens the ICL Plateau" (arXiv 2410.05448):** training on several in-context tasks at once shortens each one's plateau, sparse parity included. **So "adding another task shortens a plateau" is already known.** Their explanation is structure shared between the tasks, supported by checkpoints: a model trained on task A until it escapes learns task B faster.
+  - Different here: the added task shares no structure with the parity by design, the head start does *not* carry over (T28), and the MLP effect is specific to SGD (T30m). I read selected passages, not the whole paper; their optimiser is not checked.
+- **Cornacchia, Hazla, Nachum, Yehudayoff 2021 (arXiv 2111.02154):** under pure label noise SGD makes ReLU networks "wither": weights vanish or units stop firing. **So the collapse without a learnable signal is known for ReLU networks**, with theory. Our transformer observation fits. The link to how fast a hard feature is learned, and a cue preventing it, was not in the passages read.
+- **Maennel et al. 2020 (arXiv 2006.10455):** random-label pre-training can *speed up* later training on images. Opposite sign to T28, so our slowdown is not general.
+- **Loss of plasticity** (Dohare et al. 2024; Lyle et al. 2024) is the wider field.
+- **Effect on our novelty claim:** narrower. Still not found: the separation into two opposing channels, the hump over reliability, and a rule that predicts it from cue-only runs.

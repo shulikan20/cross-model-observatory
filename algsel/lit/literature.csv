@@ -45,3 +45,6 @@ Singh2025coop,"Singh, Moskovitz, Dragutinovic, et al.",2025,preprint,https://arx
 LaBonte2026,"LaBonte, Muthukumar",2026,preprint,https://arxiv.org/abs/2606.30444,XOR + linear spurious cue under SGD: cue provably suppresses signal feature; no facilitation,key passages
 TrenyOrtega2026,"Treny Ortega",2026,preprint,https://arxiv.org/abs/2611.39920,AdamW vs SGD+L2 shortcut reliance reverses with shortcut spread,key passages
 Li2026egt,"Li, Gai, Zhang",2026,preprint,https://arxiv.org/abs/2605.02658,GD favours shortcut and SGD core subnetwork (evolutionary game theory),abstract
+Kim2024diversity,"Kim, Kwon, Choi, Park, Cho, Lee, Ryu",2024,preprint,https://arxiv.org/abs/2410.05448,training on several in-context tasks shortens each plateau; explained by shared structure,passages
+Cornacchia2021,"Cornacchia, Hazla, Nachum, Yehudayoff",2021,preprint,https://arxiv.org/abs/2111.02154,pure label noise makes ReLU networks wither under SGD,passages
+Maennel2020,"Maennel, Alabdulmohsin, Tolstikhin, Baldock, Bousquet, Gelly, Keysers",2020,NeurIPS,https://arxiv.org/abs/2006.10455,random-label pretraining can speed later training on images,abstract
