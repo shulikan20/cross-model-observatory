@@ -87,3 +87,11 @@ LeCun1998eff,"LeCun, Bottou, Orr, Muller",1998,Neural Networks: Tricks of the Tr
 Heo2021,Heo et al.,2021,ICLR,https://arxiv.org/abs/2006.08217,momentum speeds norm growth under normalisation,sections 1-3
 Roburin2022,Roburin et al.,2022,arXiv,https://arxiv.org/abs/2006.13382,effective steps on the sphere,sections 1-3.2
 Kan2026,Kan et al.,2026,arXiv,https://arxiv.org/abs/2510.09904,bounds on hidden states of trained transformers,sections I-III
+Yan2020MABN,"Yan, Wan, Zhang, Zhang, Wei, Sun",2020,ICLR,https://arxiv.org/abs/2001.06838,batch mean of the gradient in BN backward pass; forward/backward ablation,full
+Kosson2024,"Kosson, Messmer, Jaggi",2024,ICML,https://arxiv.org/abs/2305.17212,rotational equilibrium of weights under noise,main text
+Kodryan2022,"Kodryan, Lobacheva, Nakhodnov, Vetrov",2022,NeurIPS,https://arxiv.org/abs/2209.03695,three regimes at fixed effective rate,main text
+Xiao2026,Xiao et al.,2026,arXiv,https://arxiv.org/abs/2607.22444,fixed weight norm acts as a rate schedule,main text
+SinghS2026,"Singh, Mishra, Raut",2026,arXiv,https://arxiv.org/abs/2607.12360,noise structure and optimiser normalisation interact,main text to section 9
+ZhangY2026,"Zhang, Wang, Lin",2026,arXiv,https://arxiv.org/abs/2611.33887,detaching the QK normalisation divisor,sections 1-2
+LiuY2021,"Liu, Ge, Li, Gui",2021,arXiv,https://arxiv.org/abs/2103.11590,shift of the average gradient inflates variance,main text to ablations
+Song2025,"Song, Ahn, Yun",2025,ICLR,https://arxiv.org/abs/2405.16002,dominant noisy step directions do not help learning,sections 1-4

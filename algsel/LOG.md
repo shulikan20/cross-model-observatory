@@ -1190,3 +1190,9 @@
   - P3: without stopping the shared gradient the same correction is x1.85 [1.60, 2.16] slower, 37 of 38.
 - **What P3 does and does not show:** it shows that stopping the shared gradient matters when the divisor is corrected. That the correction gains nothing when the shared gradient runs is E20 (from the start). In the drifted network it has not been compared with an unrepaired arm.
 - **Decision (the user's plan, now in CLAUDE.md):** no new mechanism experiments after T52, unless a result contradicts the explanation. Next: literature on this interaction, write-up, then a choice between at least three next steps.
+
+## 2026-12-23 (after 21:25 UTC): literature on the interaction
+- **Question:** is it known that correcting the final normalisation helps only after the batch-shared gradient is stopped? Nine searches, two citation-graph searches, eight more papers read (49 in total; how much of each is in `docs/06_novelty_check.md`).
+- **Verdict: partly anticipated.** Not found stated. But Salimans & Kingma (2016), the source of the repair, report the same pattern in test error: weight normalisation alone 8.46%, mean-only batch norm alone 8.52%, neither 8.43%, both 7.31%. I had read that paper and missed it. It also follows from combining two known facts (a corrected divisor acts as a larger effective rate; an input-independent gradient limits the useful rate).
+- **Consequence:** the write-up presents the interaction as a controlled demonstration, not as a new principle. The strongest remaining claim is that the easy unrelated task helps by preventing the build-up (E17).
+- **Fixed in `REPORT.md`:** three result rows shared the numbers 34 to 36 with others; they are now 38 to 40. References to "rows 34 to 36" always meant the first set.
