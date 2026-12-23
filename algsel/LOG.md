@@ -935,3 +935,9 @@
   - **Prediction:** the unrelated cue task speeds up the parity against alone and against random labels (both CIs above 0) at 0.8. Random labels do not help.
   - **Kill:** aux-cue0.8 vs alone has a CI including or below 0. Keeping the network busy is then not enough and the cue's agreement with the label matters.
 - **T30m (INVESTIGATIVE; container, 240 runs):** the same six arms in the three-bit MLP (E13 settings; SGD 0.1, Adam 0.001; initialisations 17400-17419). **Prediction:** under SGD the unrelated cue task speeds up the parity (CI above 0), because it grows the output without removing error. Under Adam no arm with an unrelated task helps.
+
+## 2026-12-23 (03:53 UTC): T30m result (MLP; written before T30's transformer results were opened)
+- **T30m (container, 240 runs, 2 min; `runs/T30m_output.txt`): prediction supported.** SGD: the unrelated cue task speeds up the parity x1.28 [1.16, 1.42] at reliability 0.8 and x1.70 [1.57, 1.92] at 1.0; random labels slow it (x0.89 [0.79, 0.94]). Adam: x0.81 and x1.00 [0.94, 1.07]; random labels x0.75. No unrelated task helps under Adam.
+- **Reference:** more parity data gives x1.93 (SGD) and x1.36 (Adam). The unrelated task costs a second batch, so per example it is not a bargain: it recovers part of what extra real data would give.
+- **Consequence:** without explaining-away the perfect cue is the better helper (1.0 > 0.8), the reverse of the mixed design in the transformer (0.8 > 1.0). This is what two separate channels, keeping the network responsive (good) and removing error (bad), would give.
+- **Added expectation for T30:** in the transformer too, aux-cue1.0 helps, unlike the perfect mixed cue (x1.04).
