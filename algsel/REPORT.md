@@ -38,6 +38,10 @@ When two strategies can each solve the training data, there are two separate que
 | 19 | **Under Adam a cue only harms, and the size follows from the lost error alone.** No helpful cell in E13 or E14. | Confirmed (E14: rank agreement +0.96, median error 0.11). The same claim for SGD with a frozen output layer was not supported |
 | 20 | **Largest help so far, in the transformer:** a weak cue that is right 90% of the time speeds up the parity **×2.7** [2.3, 3.5] against no cue at all; 56 of 60 networks helped. A cue that is always right gave only ×1.2–1.3. | Confirmed on held-out initialisations (E15). One arm was mis-configured and rerun after the other results were known; disclosed in the log |
 | 21 | **No help on images.** On MNIST with a planted corner patch, no cell helps under SGD or Adam, for single digits or for pairs that start with a plateau. Larger output weights would speed these tasks up ×2.4–5, but the patch's benefit doesn't arrive: error is lost, the growth comes late, and the hidden layer built for the patch cancels most of the rest (×1.25 with it, ×4.1 with it reset). | Investigative (T22–T26); my prediction of help was falsified |
+| 22 | **Why a 90% cue beat a perfect one.** In the transformer, help rises and then falls with the cue's reliability: ×1.9 at 60%, **×2.6 at 80%**, ×2.0 at 90%, nothing at 100%. A cue has two effects: it keeps the network responsive (good) and removes the error the hard task learns from (bad). | Investigative, predicted beforehand (T27) |
+| 23 | **The rule, repaired, predicted this blind.** A transformer that has nothing to learn loses about 99% of its responsiveness to the parity; my rule wrongly assumed that baseline was constant. Letting it change, with no new parameter, predicted the whole curve from cue-only runs before the results were opened (rank agreement +0.94, error 0.34 against a limit of 0.35). It still fails badly for a perfect cue. | Blind test passed, narrowly (T29); same cue and setting that suggested the repair |
+| 24 | **The help isn't stored.** Learning the cue *first* makes the transformer learn the parity more slowly (×0.5), no better than after random labels. The cue has to be there while the parity is learned. | Investigative, my prediction was falsified (T28) |
+| 25 | **An unrelated easy task speeds up the hard one.** Adding examples of an easy task that says nothing about the parity makes the transformer learn it **×3.7–4.4** faster; twice the parity data gives ×1.7, random labels ×0.47. In the MLP: ×1.3–1.7 under SGD, no help under Adam. | Investigative, predicted beforehand (T30, T30m). Equal-data and tuning checks: E16, T31 |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
 ## Hypothesis board
@@ -64,6 +68,7 @@ When two strategies can each solve the training data, there are two separate que
 | H17 | under Adam only the lost error matters | **confirmed** (E14); not singled out for frozen-output SGD |
 | H18 | help appears on images when the hard task starts with a plateau | **falsified** (T23) |
 | H19 | on images the cue-trained hidden layer cancels the benefit | supported on digit pairs only (T26) |
+| H21 | with nothing to learn quickly, an SGD transformer becomes unresponsive; a continuing easy signal prevents that | **supported** (T27–T30); "stored in the network" part falsified (T28) |
 | H0 | adoption unrelated to isolated kinetics | **rejected** |
 
 ## Failures and diagnoses
@@ -87,6 +92,7 @@ When two strategies can each solve the training data, there are two separate que
 ## What is solid and what isn't
 - **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part), E7, E9, E11, E12 (rule B), E13 (four-bit part), E14 (Adam part), E15. E8's numbers replicated, but the conclusion drawn from them was wrong (see #11).
 - **Concern resolved:** transformer competition (E5) was re-measured with an evidence-matched baseline and is unchanged (T13). The MLP facilitation results use probes that exclude the confound (the cue zeroed, or an invalid cue). None is independently replicated. All use small synthetic tasks, one MLP family and one small transformer family.
+- **Closest prior work for #25:** training on several in-context tasks at once is known to shorten plateaus (Kim et al. 2024), explained there by shared structure. Ours shares none and doesn't transfer. The collapse under label noise is known for ReLU networks (Cornacchia et al. 2021).
 - **Novelty is limited.** Easy features slowing hard ones (Qiu et al. 2024) and strategies both cooperating and competing (Singh et al. 2025) are already published. A short search did not find prior work where the *optimiser and cue speed together* decide the sign; that needs a fuller check before any claim.
 - **Baseline check:** the MLP's SGD help (×1.9) is unchanged when the "alone" runs have no cue at all (T18m). The transformer's shrinks from ×1.37 to ×1.21 but stays above 1 (T18).
 - **Investigative:** the mechanism results (P4–P12). They are consistent across many controls, but most were designed after seeing earlier results.
