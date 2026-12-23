@@ -2,7 +2,7 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** one test in the cloud (a harder, four-part version of the task).
+**Running now:** one test on the Mac (does a drifted network recover?).
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
@@ -10,7 +10,7 @@
 - Holding that shared part still sped up learning ×3.1 in 60 of 60 fresh networks. Confirmed.
 - The drift behaves like a random walk set by learning rate² ÷ batch size. I predicted that with nothing fitted, and it held.
 - So the repair should matter most when training is noisy, and it does: ×4.7 with small batches, ×1.6 with large ones. Confirmed, 40 of 40 networks.
-- It beats a well-known simple trick (starting the output layer at zero) by ×2.4. Confirmed, 40 of 40. This holds when every method gets its own best learning rate.
+- It beats a well-known simple trick (starting the output layer at zero) by ×2.4. Confirmed, 40 of 40. This holds when every method gets its own best learning rate, and on a harder four-part task (×2.5, 9 of 10 networks, not yet confirmed).
 
 **This explains the earlier surprise** that an unrelated easy task speeds up a hard one: it prevents the drift. Once the network is repaired, the easy task no longer helps. Confirmed.
 
@@ -27,9 +27,8 @@
 - No help on images (MNIST) from easy clues; the repair hasn't been tried there.
 
 ## Next
-1. The four-part version of the task (running).
-2. Find out why the drift stalls learning (T50 running), then confirm the answer on fresh networks. Literature check: 41 papers so far.
-3. Correct one older image measurement.
-4. Write-up.
+1. Find out why the drift stalls learning (T50 running), then confirm the answer on fresh networks. Literature check: 41 papers so far.
+2. Correct one older image measurement.
+3. Write-up.
 
 Details: `REPORT.md` (results), `LOG.md` (every prediction and outcome). No paid compute used.

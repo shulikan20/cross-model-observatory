@@ -1139,3 +1139,7 @@
 - **T50 (INVESTIGATIVE; Mac, 150 runs, initialisations 20000-20029, own data streams):** the network drifts freely for 1000 steps, then a repair is switched on. Initialisations whose plain network has learned by step 1000 are left out (the same ones for every arm).
   - **P1:** meanfix switched on late needs at most 1.5 times the steps, counted from the switch, that meanfix needs from the start. **If more than 2 times,** the drift has done lasting damage upstream (i).
   - **P2:** meangrad switched on late, which stops the shared gradient but leaves the grown state, is slower than meanfix switched on late (CI above 0). **If the CI includes 0,** the grown state is harmless in itself and (ii) is favoured.
+
+## 2026-12-23 (18:00 UTC): T47 prediction met
+- **T47 (INVESTIGATIVE; container, 60 runs, 112 min; `runs/T47_output.txt`): prediction met.** Four bits, SGD, batch 32, each arm at its better rate, the same 10 networks: both repairs against zero-out x2.53 [1.25, 4.45], 9 of 10 faster; against alone x4.75 [2.39, 15.3], 9 of 10. Runs that never learn within 10,000 steps: alone 10 of 10 at each rate, zero-out 3 and 9, both 0 and 1.
+- **Limits:** 10 networks. Rates were chosen on the same networks they are scored on. The gain over alone is a lower bound, because alone never learned within the limit. The best rate for both repairs was the highest one tried, for the others the lowest, so neither grid is bracketed.
