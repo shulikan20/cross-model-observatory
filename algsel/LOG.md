@@ -1227,3 +1227,7 @@
 ## 2026-12-23 (about 22:30 UTC): critical review received; corrections
 - `docs/08_critical_review.md` lists each point, what I checked, and what changes. The two that matter most: E17 does not prove the route (floor problem), and T48's *yoke* arm, which I had left out of the paper, keeps 79% of the gain although the divisor grows as in a plain network. "Random walk" is withdrawn: it fails T44's own contrasts.
 - `REPORT.md` rows 1, 2, 3, 5, 7 and 38 corrected. Rows 28 and 29 and `PAPER.md` are rewritten once E23 is in.
+
+## 2026-12-23 (about 22:45 UTC): G1 pilot set up, not launched
+- **G1 (INVESTIGATIVE, a gate; protocol `docs/09_protocol_G1.md`):** networks whose strategy is known from behaviour, compared with CKA, RSA, two kinds of stitching and state transfer, on inputs where both strategies are right. Go, stop and mixed outcomes are fixed there. It launches after T53 has been read.
+- **My expectation:** the usual standard gives many false alarms at the last layer in both testbeds, because the answer is shared by design. RSA and CKA separate best at early layers. *neutral_stitch* separates in **par**; I am unsure about **seq**. There is a real chance that plain behaviour on neutral inputs does as well as anything internal.
