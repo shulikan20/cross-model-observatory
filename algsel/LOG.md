@@ -1125,3 +1125,17 @@
   - **P2:** bothfix keeps less than half of scalefix's gain. **If it keeps half or more,** the two routes of the divisor together explain the stall, and T36's reading survives.
   - **P3:** the divisor imposed on yoke when it learns is at least 2. **If it is below 1.5,** yoke was never really tested and T48 (c) says nothing.
   - If P1 fails and P2 holds, neither account stands.
+
+## 2026-12-23 (17:50 UTC): T49 result, the final divisor is not the cause; T50 prediction
+- **T49 (INVESTIGATIVE; Mac, 160 runs, 33 min; `runs/T49_output.txt`).** Log gain over the plain network, and growth of the state's length by step 400:
+  - meanfix +1.34, growth x1.10. meangrad +1.30, x1.08. yoke +1.06, x1.05. **scalefix +1.67, x0.65: the state shrinks.**
+  - alone 0, x1.77. fwdfix -0.03, x1.72. bwdfix +0.05, x2.13. **bothfix -0.04 [-0.13, 0.00], x1.99.**
+  - **P1 met:** under scalefix the state does not grow; it shrinks (share of the plain log growth -0.75).
+  - **P2 met:** bothfix keeps none of scalefix's gain (-0.02 [-0.08, 0.00]).
+  - **P3 missed:** the divisor imposed on yoke when it learns was 1.84 (range 1.57 to 2.19), below the 2 I asked for and above the 1.5 that would void the test. The test was weaker than planned but not empty.
+- **Reading (Result, one task, one learning rate):** correcting what the final normalisation's divisor does, forward, backward or both, gives nothing. Every arm that helps keeps the input-independent part from growing; every arm in which it grows gains nothing. **C3 as worded is falsified for the final normalisation, and my reading of T36 was wrong:** scalefix helped because it stopped the growth, not because it made the growth harmless.
+- **What stands:** holding the shared part speeds the task up, and the helper then adds nothing (E17, confirmed; the measurements are unchanged). What is wrong is the stated reason.
+- **Still open (Hypotheses):** (i) the growth moves or damages weights further up; (ii) the shared gradient noise itself disturbs learning, and the growth is only its trace; (iii) the normalisations *inside* the blocks, which no arm corrected, do what I had blamed on the final one. A clue: the plain network learns when its length is back down to x1.22.
+- **T50 (INVESTIGATIVE; Mac, 150 runs, initialisations 20000-20029, own data streams):** the network drifts freely for 1000 steps, then a repair is switched on. Initialisations whose plain network has learned by step 1000 are left out (the same ones for every arm).
+  - **P1:** meanfix switched on late needs at most 1.5 times the steps, counted from the switch, that meanfix needs from the start. **If more than 2 times,** the drift has done lasting damage upstream (i).
+  - **P2:** meangrad switched on late, which stops the shared gradient but leaves the grown state, is slower than meanfix switched on late (CI above 0). **If the CI includes 0,** the grown state is harmless in itself and (ii) is favoured.

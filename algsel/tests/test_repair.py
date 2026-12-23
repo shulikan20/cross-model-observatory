@@ -56,3 +56,10 @@ def test_bothfix():
         f = m(x); f.sum().backward(); s = m.z_raw - m.z_raw.mean(-1, keepdim=True); O[kind] = f.detach(), z[0], (torch.nn.functional.cosine_similarity(z[0], s, dim=1)).abs().mean().item(), m.z_raw
     assert torch.allclose(O["bothfix"][0], O["fwdfix"][0], atol=1e-4) and torch.allclose(O["bothfix"][1], O["bwdfix"][1], rtol=1e-2, atol=1e-3)
     assert O["bothfix"][2] < 1e-3 and O["scalefix"][2] > .02 and torch.allclose(O["bothfix"][3], O[None][3])
+
+def test_late_repair():
+    """A repair switched on late leaves the run identical to the plain one before the switch and changes it afterwards."""
+    from parity_race import run
+    base = dict(arch="tf", lin=dict(d=10, alpha=.1), probe_n=200, opt="sgd", mom=.9, eval_every=5, steps=20, n=16, SA=[0, 1, 2], SB=[5, 6, 7], lr=.003, bs=32, init_seed=1, data_seed=2, cond="A", post_zero=True, glog=True)
+    a = run(base)["log"]; b = run({**base, "repair": ["meanfix"], "repair_at": 10})["log"]
+    assert a[:2] == b[:2] and a[2]["g_len"] == b[2]["g_len"] and a[4]["g_len"] != b[4]["g_len"]

@@ -1,0 +1,203 @@
+{
+ "name": "T50_late",
+ "purpose": "INVESTIGATIVE T50: is a network that has drifted damaged, or does it recover once the repair is switched on?",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "mom": 0.9,
+  "eval_every": 25,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "lr": 0.003,
+  "glog": true
+ },
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 20000,
+     "data_seed": 120000
+    },
+    {
+     "init_seed": 20001,
+     "data_seed": 120001
+    },
+    {
+     "init_seed": 20002,
+     "data_seed": 120002
+    },
+    {
+     "init_seed": 20003,
+     "data_seed": 120003
+    },
+    {
+     "init_seed": 20004,
+     "data_seed": 120004
+    },
+    {
+     "init_seed": 20005,
+     "data_seed": 120005
+    },
+    {
+     "init_seed": 20006,
+     "data_seed": 120006
+    },
+    {
+     "init_seed": 20007,
+     "data_seed": 120007
+    },
+    {
+     "init_seed": 20008,
+     "data_seed": 120008
+    },
+    {
+     "init_seed": 20009,
+     "data_seed": 120009
+    },
+    {
+     "init_seed": 20010,
+     "data_seed": 120010
+    },
+    {
+     "init_seed": 20011,
+     "data_seed": 120011
+    },
+    {
+     "init_seed": 20012,
+     "data_seed": 120012
+    },
+    {
+     "init_seed": 20013,
+     "data_seed": 120013
+    },
+    {
+     "init_seed": 20014,
+     "data_seed": 120014
+    },
+    {
+     "init_seed": 20015,
+     "data_seed": 120015
+    },
+    {
+     "init_seed": 20016,
+     "data_seed": 120016
+    },
+    {
+     "init_seed": 20017,
+     "data_seed": 120017
+    },
+    {
+     "init_seed": 20018,
+     "data_seed": 120018
+    },
+    {
+     "init_seed": 20019,
+     "data_seed": 120019
+    },
+    {
+     "init_seed": 20020,
+     "data_seed": 120020
+    },
+    {
+     "init_seed": 20021,
+     "data_seed": 120021
+    },
+    {
+     "init_seed": 20022,
+     "data_seed": 120022
+    },
+    {
+     "init_seed": 20023,
+     "data_seed": 120023
+    },
+    {
+     "init_seed": 20024,
+     "data_seed": 120024
+    },
+    {
+     "init_seed": 20025,
+     "data_seed": 120025
+    },
+    {
+     "init_seed": 20026,
+     "data_seed": 120026
+    },
+    {
+     "init_seed": 20027,
+     "data_seed": 120027
+    },
+    {
+     "init_seed": 20028,
+     "data_seed": 120028
+    },
+    {
+     "init_seed": 20029,
+     "data_seed": 120029
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true
+    },
+    {
+     "arm": "meanfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meanfix"
+     ]
+    },
+    {
+     "arm": "meanfix_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meanfix"
+     ],
+     "repair_at": 1000
+    },
+    {
+     "arm": "meangrad_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meangrad"
+     ],
+     "repair_at": 1000
+    },
+    {
+     "arm": "scalefix_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "scalefix"
+     ],
+     "repair_at": 1000
+    }
+   ],
+   "bs": [
+    32
+   ]
+  }
+ ],
+ "axes": {}
+}

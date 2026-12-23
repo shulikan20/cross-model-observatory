@@ -154,6 +154,8 @@ def run(cfg):
             twin = copy.deepcopy(m); topt = torch.optim.SGD(twin.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0)); assert cfg.get("opt") != "adam"
             tl = []; twin.ln.register_forward_pre_hook(lambda mod, a: tl.append(a[0].detach().std(-1, unbiased=False).mean().item()))
         m.repair(cfg["repair"], xr)
+        if cfg.get("repair_at"):   # repair measured on the initial network but switched on only at this step
+            assert "yoke" not in cfg["repair"]; held = (m.mean0, m.f0, m.sd0, m.route); m.mean0 = m.f0 = m.sd0 = m.route = None
     init_state = {k: v.clone() for k, v in m.state_dict().items()}
     if cfg.get("freeze_out"):   # remove the scale channel: output weights fixed at their initial values
         for mod in ([m.a.out, m.b.out] if isinstance(m, TwoTower) else [m.out]):
@@ -185,6 +187,7 @@ def run(cfg):
                           b1=(m.a.f[0].bias if isinstance(m, TwoTower) else m.f[0].bias).norm().item())
     nrm("init")
     for step in range(cfg["steps"] + 1):
+        if cfg.get("repair_at") == step and step > 0: m.mean0, m.f0, m.sd0, m.route = held
         if step == pre["steps"] and step > 0:
             nrm("switch")
             rs = cfg.get("reset_after_pre")
