@@ -1,0 +1,13 @@
+alone        n 40 median T 2049
+aux-cue0.8   n 40 median T 600
+aux-cue1.0   n 40 median T 500
+aux-parity   n 40 median T 1249
+aux-random   n 40 median T 4490
+mixed0.8     n 40 median T 600
+aux-cue0.8 vs alone          log +1.31 [+1.10, +1.57] x3.71, helped 1.00
+aux-cue1.0 vs alone          log +1.48 [+1.25, +1.77] x4.37, helped 0.97
+aux-parity vs alone          log +0.51 [+0.47, +0.62] x1.67, helped 0.95
+aux-random vs alone          log -0.75 [-0.83, -0.71] x0.47, helped 0.00
+mixed0.8 vs alone            log +1.29 [+1.03, +1.47] x3.63, helped 1.00
+aux-cue0.8 vs aux-random     log +2.19 [+1.89, +2.32] x8.92, helped 1.00
+aux-cue1.0 vs aux-random     log +2.26 [+2.13, +2.51] x9.60, helped 1.00
