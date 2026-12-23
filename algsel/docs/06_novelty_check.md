@@ -114,3 +114,12 @@ Two abstract searches (40 hits). No abstract says that batch size or step noise 
 | paper | read | what bears on us |
 |---|---|---|
 | Liu et al. 2026, 2605.20314 | sections 1 to 5 | On sparse parity, a small repeated data set makes the output layer grow faster, and that speeds up feature learning in the first layer. Proved for a two-layer network; random labels on a small set give a similar speed-up. **This is close to our MLP mechanism (`REPORT.md` row 4), which must cite it.** One difference to explain: random-label pretraining did nothing for us, where labels were fresh at every step and no bias could build up. Nothing on a competing cue. |
+
+## Gate check for "what evidence shows that two networks compute the same way?" (23 December 2026)
+| paper | read | what bears on us |
+|---|---|---|
+| Smith, Mannering & Marcu 2025, ICML (PMLR 267) | to section 5 | Networks relying on colour or on shape stitch into each other at every layer; so does clustered noise. Stitching only; similarity scores are explicitly left out. |
+| Athanasiadis et al., 2505.20142 | to section 3.2 | A stitching variant that respects invariances separates such networks better. Images, cues, stitching only. |
+| Meloux et al., 2607.00267 | sections 1 and 2, limitations | Over 30 scores tested on valid and broken *explanations* of ten simulated systems. Not two networks. |
+| Grant, 2501.06164 | sections 1 to 4.1 in part | Two-way causal alignment between networks, compared with CKA, RSA and stitching. |
+| Lzicar, 2611.01328 | sections 1 to 3 | Same predictions, lookup against rule; one local geometric measure. |
