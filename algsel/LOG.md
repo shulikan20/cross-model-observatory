@@ -1168,3 +1168,7 @@
   - P2: the state's length by step 400 is x1.75 in the plain network and x0.65 under scalefix.
   - P3: meangrad keeps 1.01 [0.96, 1.04] of meanfix's gain (x4.17 against x4.12, both 40 of 40).
 - **Reading:** when applied from the start, removing the batch mean from the gradient reaching the final state is enough for the whole gain. The forward part of the repair adds nothing then. That is mean-only batch normalisation's known backward effect (Salimans & Kingma 2016), here confirmed as the working part. Confirmed on held-out initialisations, not independently replicated.
+
+## 2026-12-23 (20:05 UTC): E21 confirmed
+- **E21 (CONFIRMATORY, `docs/04t_protocol_E21.md`; Mac, 90 runs, 23 min; `runs/E21_output.txt`): CONFIRMED, P1 and P2,** on 30 fresh initialisations. Four bits, SGD, batch 32. Both repairs at 0.01 against zero-out at 0.003: x3.22 [2.43, 4.87], 29 of 30 faster; at 0.0015: x5.14 [4.02, 7.03], 29 of 30. Never learned within 10,000 steps: repairs 0, zero-out 3 and 4 of 30.
+- The lower rate made zero-out slower, so with T47 (0.01 worse too) its best rate among those tried is 0.003. The repair's best may still lie above 0.01.

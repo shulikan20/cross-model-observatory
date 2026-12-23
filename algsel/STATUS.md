@@ -10,7 +10,7 @@
 - Holding that shared part still sped up learning ×3.1 in 60 of 60 fresh networks. Confirmed.
 - The drift behaves like a random walk set by learning rate² ÷ batch size. I predicted that with nothing fitted, and it held.
 - So the repair should matter most when training is noisy, and it does: ×4.7 with small batches, ×1.6 with large ones. Confirmed, 40 of 40 networks.
-- It beats a well-known simple trick (starting the output layer at zero) by ×2.4. Confirmed, 40 of 40. This holds when every method gets its own best learning rate, and on a harder four-part task (×2.5, 9 of 10 networks, not yet confirmed).
+- It beats a well-known simple trick (starting the output layer at zero) by ×2.4. Confirmed, 40 of 40. This holds when every method gets its own best learning rate, and on a harder four-part task (×3.2, confirmed, 29 of 30 fresh networks).
 
 **This explains the earlier surprise** that an unrelated easy task speeds up a hard one: it prevents the drift. Once the network is repaired, the easy task no longer helps. Confirmed.
 
