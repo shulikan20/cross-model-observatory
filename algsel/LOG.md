@@ -1205,3 +1205,29 @@
   - **P3:** with nothing done to the network, the help shrinks with batch size (F at 32 minus F at 512, CI above 0) and is gone or reversed at 512 (median at or below 0). **Kill:** that CI includes 0 or lies below.
   - The perfect cue is reported without a prediction.
 - **Limit known now:** a larger batch also gives a cleaner gradient for the parity itself. P2 changes only the shared gradient at a fixed batch, so P2 and P3 have to agree.
+
+## 2026-12-23 (21:46 UTC): T52 prediction met; T53 still running
+- **T52 (INVESTIGATIVE; container, 90 runs, 81 min; `runs/T52_output.txt`): PREDICTION MET.** 27 of 30 initialisations kept; state length x1.87 at the switch. With the shared gradient stopped:
+  - correcting the divisor only backward: x1.53 faster than meangrad (log +0.43 [+0.35, +0.45]), 27 of 27;
+  - only forward: x1.01 (+0.01 [-0.02, +0.03]), 14 of 27;
+  - backward against forward: x1.48, +0.39 [+0.33, +0.45], 27 of 27.
+- **Reading (Result, one task and setting):** the grown state does its harm at the final normalisation by weakening the gradient passed back, not by drowning the signal passed forward. The backward correction alone is about as large as the two-way one in E22 (x1.49), though that was measured on other networks.
+- **Consequences:** the forward reading of C3 ("the useful signal shrinks") has no support left. The part that remains is the known one: a longer state means a smaller effective learning rate. This also strengthens the view that the interaction could have been expected (`docs/06_novelty_check.md`).
+- Mechanism work ends here, as planned.
+
+## 2026-12-23 (after 22:15 UTC): gap found in the central claim; E23 set up; programme review started
+- **Gap:** the claim "the helper works by preventing the growth" was confirmed only indirectly (E17). The state was never measured in a helper arm of a confirmatory run. The one direct measurement is T34a (exploratory, 6 networks, 12 inputs): final state at step 500 x1.71 alone, x0.89 with the helper.
+- **E23 (CONFIRMATORY; container, 160 runs; protocol `docs/04v_protocol_E23.md`)** measures it on 40 unused initialisations. If P1 or P2 fails, the paper's main claim is withdrawn. It is the last experiment of the mechanism line.
+- **Disclosure on T53:** its initialisations 20500-20519 were already used in E22 (other data streams, other arms). They are not fresh. T53 is investigative, so it stands, but any confirmation uses new ones.
+- **Programme review:** at the user's request the next direction is reassessed across all three strands, not only the newest. D-010 is suspended until then: T53 is finished and read, and nothing follows from it automatically.
+
+## 2026-12-23 (about 22:25 UTC, before any E23 result was read): two additions to E23's reading
+- From the independent critical review (an agent, read-only). **Neither changes P1 to P3.** (1) P1 and P2 are also reported without networks that learned by step 400 in either arm: the state shrinks once learning starts, so early learners could look "prevented". (2) The output weight's length is reported: with the helper it grows, alone it shrinks (seen by the reviewer in T36's raw files), so the helper changes more than the final state. Script: `analysis/e23_extra.py`.
+
+## 2026-12-23 (about 22:30 UTC): critical review received; corrections
+- `docs/08_critical_review.md` lists each point, what I checked, and what changes. The two that matter most: E17 does not prove the route (floor problem), and T48's *yoke* arm, which I had left out of the paper, keeps 79% of the gain although the divisor grows as in a plain network. "Random walk" is withdrawn: it fails T44's own contrasts.
+- `REPORT.md` rows 1, 2, 3, 5, 7 and 38 corrected. Rows 28 and 29 and `PAPER.md` are rewritten once E23 is in.
+
+## 2026-12-23 (about 22:45 UTC): G1 pilot set up, not launched
+- **G1 (INVESTIGATIVE, a gate; protocol `docs/09_protocol_G1.md`):** networks whose strategy is known from behaviour, compared with CKA, RSA, two kinds of stitching and state transfer, on inputs where both strategies are right. Go, stop and mixed outcomes are fixed there. It launches after T53 has been read.
+- **My expectation:** the usual standard gives many false alarms at the last layer in both testbeds, because the answer is shared by design. RSA and CKA separate best at early layers. *neutral_stitch* separates in **par**; I am unsure about **seq**. There is a real chance that plain behaviour on neutral inputs does as well as anything internal.

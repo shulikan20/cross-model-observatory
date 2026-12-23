@@ -24,10 +24,12 @@ For current results read `algsel/STATUS.md` (one page), then `algsel/REPORT.md`.
 
 ## 2. Current plan (set 23 December 2026)
 
-1. **Finish E22 and T52 and log them.** Then start no new mechanism experiments, unless E22 fails or a result contradicts the explanation.
-2. **Search the literature for the interaction itself:** correcting the final normalisation helps only after the batch-shared gradient is stopped. Read the closest papers in full.
-3. **Write up the result,** claiming only what is both confirmed and not already known.
-4. **Compare at least three next steps,** including Adam with larger models, and returning to the main question. Recommend one and start it. Don't default to rule transplantation.
+The earlier four-step plan is done: literature on the interaction (partly anticipated, `docs/06_novelty_check.md`), first write-up (`algsel/PAPER.md`), and the choice of a next step (D-010).
+
+1. **The mechanism work is finished** (T52 logged). No further mechanism experiments unless a result contradicts the explanation.
+2. **Main question, with step noise as the lever:** does it decide whether two strategies help or hinder each other? First test is T53 (prediction in `LOG.md`).
+3. **If T53 holds:** full novelty check of that claim, then a confirmatory run on fresh initialisations, then a second task. **If its kill criterion is met:** say so, and go back to the options in D-010.
+4. **Keep `algsel/PAPER.md` honest:** only confirmed claims, with what was already known marked as such.
 
 Update this section when the plan changes, and log why in `algsel/DECISIONS.md`.
 
@@ -65,6 +67,7 @@ Update this section when the plan changes, and log why in `algsel/DECISIONS.md`.
 | `LOG.md` | dated notebook of predictions and outcomes; **never edit past entries** |
 | `DECISIONS.md` | why directions were continued, changed or dropped |
 | `hypotheses.json` | hypothesis board with status history |
+| `PAPER.md` | draft write-up of the confirmed result |
 | `docs/` | literature review, specification, confirmatory protocols, novelty check |
 | `configs/`, `src/`, `analysis/`, `tests/` | run settings, code, analysis scripts, checks |
 | `runs/` | run settings, logs and outputs (raw files are not in git) |

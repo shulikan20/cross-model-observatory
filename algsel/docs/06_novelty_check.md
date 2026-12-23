@@ -104,6 +104,22 @@ What we can fairly claim is therefore narrow: C4, and the experimental chain lin
 **Verdict: partly anticipated.** I did not find it stated, but it is less surprising than I first thought.
 
 1. **The same pattern has been reported as a side result, in the paper the repair comes from.** Salimans & Kingma (2016) on CIFAR-10, test error: neither change 8.43%, weight normalisation alone 8.46%, mean-only batch normalisation alone 8.52%, **both 7.31%**. Handling scale and removing the mean pay off only together there too. My row for that paper above missed this. The differences: theirs is final test error under Adam, not time to learn; the scale is that of the weights, not of a hidden state; and they explain it as useful noise. In their training curves weight normalisation does help on its own, and for us removing the mean helps on its own, so the two patterns are not identical.
-2. **It can be expected from two known facts together.** Correcting the divisor in the backward pass amounts to a larger effective learning rate (van Laarhoven 2017 and many others). A gradient part that is the same for every input limits how large a rate is useful (Bjorck et al. 2018). So a larger effective rate should pay only once that part is gone. Neither paper draws this conclusion. This explanation concerns the backward half of the correction, which T52 separates from the forward half.
+2. **It can be expected from two known facts together.** Correcting the divisor in the backward pass amounts to a larger effective learning rate (van Laarhoven 2017 and many others). A gradient part that is the same for every input limits how large a rate is useful (Bjorck et al. 2018). So a larger effective rate should pay only once that part is gone. Neither paper draws this conclusion. This explanation concerns the backward half of the correction, and T52 shows that the backward half gives all of the benefit. That makes this account more likely.
 
 **What can be claimed:** a controlled, confirmed demonstration of this interaction in one setting (a plateau in a small transformer under SGD), with a measured share of the harm. **Not:** a new principle.
+
+## Before T53: does batch noise decide the sign of the interaction? (23 December 2026)
+Two abstract searches (40 hits). No abstract says that batch size or step noise decides whether one strategy helps or hinders another. This is a first look, not a full check; that is due if T53 holds.
+
+| paper | read | what bears on us |
+|---|---|---|
+| Liu et al. 2026, 2605.20314 | sections 1 to 5 | On sparse parity, a small repeated data set makes the output layer grow faster, and that speeds up feature learning in the first layer. Proved for a two-layer network; random labels on a small set give a similar speed-up. **This is close to our MLP mechanism (`REPORT.md` row 4), which must cite it.** One difference to explain: random-label pretraining did nothing for us, where labels were fresh at every step and no bias could build up. Nothing on a competing cue. |
+
+## Gate check for "what evidence shows that two networks compute the same way?" (23 December 2026)
+| paper | read | what bears on us |
+|---|---|---|
+| Smith, Mannering & Marcu 2025, ICML (PMLR 267) | to section 5 | Networks relying on colour or on shape stitch into each other at every layer; so does clustered noise. Stitching only; similarity scores are explicitly left out. |
+| Athanasiadis et al., 2505.20142 | to section 3.2 | A stitching variant that respects invariances separates such networks better. Images, cues, stitching only. |
+| Meloux et al., 2607.00267 | sections 1 and 2, limitations | Over 30 scores tested on valid and broken *explanations* of ten simulated systems. Not two networks. |
+| Grant, 2501.06164 | sections 1 to 4.1 in part | Two-way causal alignment between networks, compared with CKA, RSA and stitching. |
+| Lzicar, 2611.01328 | sections 1 to 3 | Same predictions, lookup against rule; one local geometric measure. |
