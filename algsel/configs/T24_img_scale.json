@@ -1,0 +1,58 @@
+{
+ "name": "T24_img_scale",
+ "purpose": "INVESTIGATIVE T24: does a larger output speed the image tasks at all",
+ "base": {
+  "module": "img_race",
+  "size": 2,
+  "width": 256,
+  "bs": 64,
+  "data_seed": 0,
+  "eval_every": 50,
+  "steps": 10000,
+  "thr": 0.7,
+  "stop_A0": 0.76,
+  "pair": true,
+  "thr2": 0.75,
+  "cond": "A",
+  "amp": 0.0,
+  "opt": "sgd"
+ },
+ "axes": {
+  "init_seed": [
+   15200,
+   15201,
+   15202,
+   15203,
+   15204,
+   15205,
+   15206,
+   15207,
+   15208,
+   15209
+  ],
+  "t_bundle": [
+   {
+    "task": "pair",
+    "lr": 0.03,
+    "eval_every": 25
+   },
+   {
+    "task": "single",
+    "pair": false,
+    "width": 128,
+    "bs": 32,
+    "lr": 0.05,
+    "thr": 0.95,
+    "thr2": 0.9,
+    "stop_A0": 0.955,
+    "eval_every": 25
+   }
+  ],
+  "out_scale": [
+   1,
+   2,
+   4,
+   8
+  ]
+ }
+}

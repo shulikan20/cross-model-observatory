@@ -848,3 +848,16 @@
 - **Frozen output: NOT SUPPORTED** by the preset criteria. Error-only meets two of three (Spearman +0.96, median error 0.13), but rule B is as good (0.12), so the data do not single out error-only. It understates the harm for fast cues.
 - **No helpful cell in either group (0 of 36; 30 decisive, all harm).** In these MLPs, help needs both SGD and a trainable output layer.
 - **T23 process note:** the first launch had 0.80 instead of the logged 0.75 as second threshold; restarted within seconds, before any run finished.
+
+## 2026-12-23 (01:40 UTC): T23 result; T24 prediction
+- **T23 (INVESTIGATIVE; container, 640 runs, 35 min; `runs/T23_output.txt`): the stated kill is met.** No helpful cell under SGD (0/12; the weakest patch gives +0.02 to +0.05 with CIs touching 0) or Adam (0/12), at either threshold. A starting plateau is not enough for help. The explanation offered after T22 is wrong or incomplete.
+- **Rule B was not tested here.** Its K came out near or below zero in most cells (clipped to 0), so its predictions are meaningless. Diagnosis: insufficient measurement sensitivity. The image version has no enumeration to cancel sampling noise as the parity version does, and the two halves are small.
+- **Error-only fits the images well:** pairs under SGD Spearman +0.98, median error 0.04; under Adam +0.90, 0.18.
+- **T24 (INVESTIGATIVE; container):** is the helpful channel present in the image tasks at all? Train alone, with no patch, output weights scaled x1/2/4/8 at the start; pairs and single digits; initialisations 15200-15209. **Prediction:** little or no speed-up (x8 gives less than x1.3), unlike the parity (x3.9). **If instead x8 speeds up the image tasks clearly,** the channel exists and the patch fails to use it.
+
+## 2026-12-23 (01:50 UTC): T21 and T24 results; E15 pre-registered
+- **T21 (INVESTIGATIVE; Mac, 576 runs, 125 min; `runs/T21_output.txt`): the rule does not carry over to the transformer.** Only 3 of 8 cells are decisive (sign 2/3), so the sign prediction (6 of 8) is not met and the kill (at most half) is not met either. The sizes are clearly wrong: median error 0.68, Spearman +0.10. Two cells are empty because the full-strength one-bit cue alone keeps the parity from being learned even when it is random noise.
+  - Largest help seen so far: linear cue 0.1 at reliability 0.9, F = +0.98 [+0.72, +1.28] = x2.7. The rule predicted harm (-0.29). At reliability 1.0: 0.00 [-0.39, +0.28] (E9, 160 seeds: +0.27).
+- **T24 (INVESTIGATIVE; container, 80 runs; `runs/T24_output.txt`): prediction wrong.** Output x8 speeds the image tasks a lot: pairs x4.03 [3.89, 4.12] to 70%, single digits x5.2 to 90% and x2.4 to 95%. The helpful channel exists on images; the patch cue does not use it enough.
+- **E15 (CONFIRMATORY; Mac):** the x2.7 cell was picked as the best of 8, so it is probably inflated. Same configuration, 60 fresh initialisations 17000-17059, arms alone, mixed at 0.9, and no cue at all (alpha 0), 180 runs.
+  - **Primary:** log(T_nocue / T_mixed), the fair baseline from T18: CI lower bound > 0 confirms help. **Fails** otherwise. No seeds will be added. **Expectation:** help confirmed, smaller than x2.7.

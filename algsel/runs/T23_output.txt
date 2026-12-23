@@ -1,0 +1,86 @@
+== threshold T
+pair_sgd           amp0.1    0.8  TA   1625 | F -0.04 [-0.06,+0.00]        | B -1.82 Bhid -1.82 Bhalf -1.82 r -0.08 | ratio 0.477 | mid: r 0.95 Khid x0.0 Kout x0.0
+pair_sgd           amp0.1    0.9  TA   1625 | F -0.36 [-0.40,-0.32]*       | B -1.82 Bhid -1.82 Bhalf -1.82 r -0.36 | ratio 0.338 | mid: r 0.83 Khid x0.0 Kout x0.0
+pair_sgd           amp0.1    1.0  TA   1625 | F -1.82 [-1.83,-1.77]*capped | B -1.82 Bhid -1.82 Bhalf -1.82 r -1.82 | ratio 0.277 | mid: r 0.56 Khid x0.0 Kout x0.0
+pair_adam          amp0.05   0.8  TA    425 | F -0.16 [-0.22,-0.05]*       | B -3.16 Bhid -3.16 Bhalf -3.16 r -0.02 | ratio 0.824 | mid: r 0.97 Khid x0.0 Kout x0.0
+pair_adam          amp0.05   0.9  TA    425 | F -0.21 [-0.22,-0.05]*       | B -3.16 Bhid -3.16 Bhalf -3.16 r -0.03 | ratio 0.941 | mid: r 0.94 Khid x0.0 Kout x0.0
+pair_adam          amp0.05   1.0  TA    425 | F -0.26 [-0.32,-0.10]*       | B -3.16 Bhid -3.16 Bhalf -3.16 r -0.04 | ratio 0.824 | mid: r 0.92 Khid x0.0 Kout x0.0
+pair_adam          amp0.1    0.8  TA    450 | F -0.20 [-0.32,-0.10]*       | B -3.10 Bhid -3.10 Bhalf -3.10 r -0.06 | ratio 0.444 | mid: r 0.91 Khid x0.0 Kout x0.0
+pair_adam          amp0.1    0.9  TA    450 | F -0.42 [-0.49,-0.32]*       | B -3.10 Bhid -3.10 Bhalf -3.10 r -0.10 | ratio 0.556 | mid: r 0.85 Khid x0.0 Kout x0.0
+pair_adam          amp0.1    1.0  TA    450 | F -3.10 [-3.22,-2.89]*capped | B -3.10 Bhid -3.10 Bhalf -3.10 r -0.18 | ratio 0.556 | mid: r 0.79 Khid x0.0 Kout x0.0
+pair_sgd           amp0.05   0.8  TA   1625 | F +0.02 [+0.00,+0.06]        | B -1.82 Bhid -1.82 Bhalf -1.82 r -0.01 | ratio 1.185 | mid: r 0.99 Khid x1.0 Kout x0.8
+pair_sgd           amp0.05   0.9  TA   1625 | F +0.05 [-0.01,+0.09]        | B -1.82 Bhid -1.82 Bhalf -1.82 r -0.02 | ratio 0.954 | mid: r 0.99 Khid x0.8 Kout x0.5
+pair_sgd           amp0.05   1.0  TA   1625 | F +0.00 [-0.06,+0.06]        | B -1.82 Bhid -1.82 Bhalf -1.82 r -0.05 | ratio 0.738 | mid: r 0.97 Khid x0.1 Kout x0.0
+pair_sgd           amp0.3    0.8  TA   1625 | F -0.30 [-0.33,-0.26]*       | B -1.82 Bhid -1.82 Bhalf -1.82 r -0.34 | ratio 0.092 | mid: r 0.65 Khid x0.0 Kout x0.0
+pair_sgd           amp0.3    0.9  TA   1625 | F -0.72 [-0.77,-0.69]*       | B -1.82 Bhid -1.82 Bhalf -1.82 r -0.86 | ratio 0.062 | mid: r 0.36 Khid x0.0 Kout x0.0
+pair_sgd           amp0.3    1.0  TA   1625 | F -1.82 [-1.83,-1.77]*capped | B -1.82 Bhid -1.82 Bhalf -1.82 r -1.82 | ratio 0.062 | mid: r 0.03 Khid x0.0 Kout x0.0
+pair_adam          amp1.0    0.8  TA    500 | F -0.41 [-0.51,-0.34]*       | B -3.00 Bhid -3.00 Bhalf -3.00 r -0.34 | ratio 0.100 | mid: r 0.65 Khid x0.0 Kout x0.0
+pair_adam          amp1.0    0.9  TA    500 | F -0.91 [-0.96,-0.81]*       | B -3.00 Bhid -3.00 Bhalf -3.00 r -0.80 | ratio 0.100 | mid: r 0.37 Khid x0.0 Kout x0.0
+pair_adam          amp1.0    1.0  TA    500 | F -3.00 [-3.16,-3.00]*capped | B -3.00 Bhid -3.00 Bhalf -3.00 r -3.00 | ratio 0.100 | mid: r 0.07 Khid x0.0 Kout x0.0
+pair_adam          amp0.3    0.8  TA    450 | F -0.48 [-0.56,-0.39]*       | B -3.10 Bhid -3.10 Bhalf -3.10 r -0.20 | ratio 0.111 | mid: r 0.73 Khid x0.0 Kout x0.0
+pair_adam          amp0.3    0.9  TA    450 | F -0.88 [-0.97,-0.79]*       | B -3.10 Bhid -3.10 Bhalf -3.10 r -0.48 | ratio 0.111 | mid: r 0.55 Khid x0.0 Kout x0.0
+pair_adam          amp0.3    1.0  TA    450 | F -3.10 [-3.22,-3.00]*capped | B -3.10 Bhid -3.10 Bhalf -3.10 r -3.10 | ratio 0.111 | mid: r 0.36 Khid x0.0 Kout x0.0
+pair_sgd           amp1.0    0.8  TA   1675 | F -0.46 [-0.49,-0.41]*       | B -1.79 Bhid -1.22 Bhalf -1.79 r -0.41 | ratio 0.030 | mid: r 0.65 Khid x0.1 Kout x0.0
+pair_sgd           amp1.0    0.9  TA   1675 | F -0.98 [-1.02,-0.95]*       | B -1.79 Bhid -1.79 Bhalf -1.79 r -0.97 | ratio 0.030 | mid: r 0.36 Khid x0.0 Kout x0.0
+pair_sgd           amp1.0    1.0  TA   1675 | F -1.79 [-1.83,-1.73]*capped | B -1.79 Bhid -1.79 Bhalf -1.79 r -1.79 | ratio 0.030 | mid: r 0.01 Khid x0.0 Kout x0.0
+-- pair_sgd: decisive 8 (0 help)
+   B       sign 8/8  spearman -0.65  median |err| 1.52 (bias -1.52)
+   Bhid    sign 8/8  spearman -0.62  median |err| 1.52 (bias -1.52)
+   Bhalf   sign 8/8  spearman -0.65  median |err| 1.52 (bias -1.52)
+   r only  sign 8/8  spearman +0.98  median |err| 0.04 (bias -0.04)
+   C       sign 6/8  spearman +0.92
+-- pair_adam: decisive 12 (0 help)
+   B       sign 12/12  spearman -0.85  median |err| 2.68 (bias -2.68)
+   Bhid    sign 12/12  spearman -0.85  median |err| 2.68 (bias -2.68)
+   Bhalf   sign 12/12  spearman -0.85  median |err| 2.68 (bias -2.68)
+   r only  sign 12/12  spearman +0.90  median |err| 0.18 (bias +0.18)
+   C       sign 6/12  spearman +0.73
+-- ALL: decisive 20 (0 help)
+   B       sign 20/20  spearman -0.09  median |err| 1.98 (bias -1.98)
+   Bhid    sign 20/20  spearman -0.08  median |err| 1.98 (bias -1.98)
+   Bhalf   sign 20/20  spearman -0.09  median |err| 1.98 (bias -1.98)
+   r only  sign 20/20  spearman +0.90  median |err| 0.09 (bias +0.06)
+   C       sign 12/20  spearman +0.80
+== threshold T2
+pair_sgd           amp0.1    0.8  TA   3075 | F -0.06 [-0.07,-0.02]*       | B -1.18 Bhid -1.18 Bhalf -1.18 r -0.25 | ratio 0.252 | mid: r 0.77 Khid x0.0 Kout x0.0
+pair_sgd           amp0.1    0.9  TA   3075 | F -0.47 [-0.51,-0.47]*       | B -1.18 Bhid -1.18 Bhalf -1.18 r -0.72 | ratio 0.179 | mid: r 0.46 Khid x0.0 Kout x0.0
+pair_sgd           amp0.1    1.0  TA   3075 | F -1.18 [-1.24,-1.17]*capped | B -1.18 Bhid -1.18 Bhalf -1.18 r -1.18 | ratio 0.146 | mid: r 0.11 Khid x0.0 Kout x0.0
+pair_adam          amp0.05   0.8  TA   1000 | F -0.30 [-0.30,-0.16]*       | B -2.30 Bhid -2.30 Bhalf -2.30 r -0.12 | ratio 0.350 | mid: r 0.91 Khid x0.0 Kout x0.0
+pair_adam          amp0.05   0.9  TA   1000 | F -0.50 [-0.57,-0.42]*       | B -2.30 Bhid -2.30 Bhalf -2.30 r -0.25 | ratio 0.400 | mid: r 0.85 Khid x0.0 Kout x0.0
+pair_adam          amp0.05   1.0  TA   1000 | F -2.30 [-2.30,-2.16]*capped | B -2.30 Bhid -2.30 Bhalf -2.30 r -1.59 | ratio 0.350 | mid: r 0.78 Khid x0.0 Kout x0.0
+pair_adam          amp0.1    0.8  TA   1000 | F -0.41 [-0.41,-0.31]*       | B -2.30 Bhid -2.30 Bhalf -2.30 r -0.23 | ratio 0.200 | mid: r 0.80 Khid x0.0 Kout x0.0
+pair_adam          amp0.1    0.9  TA   1000 | F -0.79 [-0.83,-0.76]*       | B -2.30 Bhid -2.30 Bhalf -2.30 r -0.56 | ratio 0.250 | mid: r 0.66 Khid x0.0 Kout x0.0
+pair_adam          amp0.1    1.0  TA   1000 | F -2.30 [-2.30,-2.21]*capped | B -2.30 Bhid -2.30 Bhalf -2.30 r -2.30 | ratio 0.250 | mid: r 0.51 Khid x0.0 Kout x0.0
+pair_sgd           amp0.05   0.8  TA   3075 | F +0.04 [+0.00,+0.06]        | B -1.18 Bhid -1.18 Bhalf -1.18 r -0.04 | ratio 0.626 | mid: r 0.98 Khid x0.0 Kout x0.0
+pair_sgd           amp0.05   0.9  TA   3075 | F -0.04 [-0.10,+0.01]        | B -1.18 Bhid -1.18 Bhalf -1.18 r -0.21 | ratio 0.504 | mid: r 0.94 Khid x0.0 Kout x0.0
+pair_sgd           amp0.05   1.0  TA   3075 | F -1.18 [-1.24,-1.17]*capped | B -1.18 Bhid -1.18 Bhalf -1.18 r -1.18 | ratio 0.390 | mid: r 0.82 Khid x0.0 Kout x0.0
+pair_sgd           amp0.3    0.8  TA   3075 | F -0.34 [-0.39,-0.32]*       | B -1.18 Bhid -1.18 Bhalf -1.18 r -0.39 | ratio 0.049 | mid: r 0.64 Khid x0.0 Kout x0.0
+pair_sgd           amp0.3    0.9  TA   3075 | F -0.80 [-0.84,-0.76]*       | B -1.18 Bhid -1.18 Bhalf -1.18 r -0.94 | ratio 0.033 | mid: r 0.36 Khid x0.0 Kout x0.0
+pair_sgd           amp0.3    1.0  TA   3075 | F -1.18 [-1.24,-1.17]*capped | B -1.18 Bhid -1.18 Bhalf -1.18 r -1.18 | ratio 0.033 | mid: r 0.01 Khid x0.0 Kout x0.0
+pair_adam          amp1.0    0.8  TA   1150 | F -0.48 [-0.56,-0.42]*       | B -2.16 Bhid -2.16 Bhalf -2.16 r -0.40 | ratio 0.043 | mid: r 0.65 Khid x0.0 Kout x0.0
+pair_adam          amp1.0    0.9  TA   1150 | F -0.87 [-0.96,-0.82]*       | B -2.16 Bhid -2.16 Bhalf -2.16 r -0.93 | ratio 0.043 | mid: r 0.37 Khid x0.0 Kout x0.0
+pair_adam          amp1.0    1.0  TA   1150 | F -2.16 [-2.30,-2.16]*capped | B -2.16 Bhid -2.16 Bhalf -2.16 r -2.16 | ratio 0.043 | mid: r 0.01 Khid x0.0 Kout x0.0
+pair_adam          amp0.3    0.8  TA   1050 | F -0.53 [-0.62,-0.46]*       | B -2.25 Bhid -2.25 Bhalf -2.25 r -0.34 | ratio 0.048 | mid: r 0.65 Khid x0.0 Kout x0.0
+pair_adam          amp0.3    0.9  TA   1050 | F -0.90 [-0.96,-0.82]*       | B -2.25 Bhid -2.25 Bhalf -2.25 r -0.82 | ratio 0.048 | mid: r 0.38 Khid x0.0 Kout x0.0
+pair_adam          amp0.3    1.0  TA   1050 | F -2.25 [-2.30,-2.16]*capped | B -2.25 Bhid -2.25 Bhalf -2.25 r -2.25 | ratio 0.048 | mid: r 0.07 Khid x0.0 Kout x0.0
+pair_sgd           amp1.0    0.8  TA   3100 | F -0.43 [-0.46,-0.40]*       | B -1.17 Bhid -1.17 Bhalf -1.17 r -0.43 | ratio 0.016 | mid: r 0.64 Khid x0.0 Kout x0.0
+pair_sgd           amp1.0    0.9  TA   3100 | F -0.97 [-0.99,-0.93]*       | B -1.17 Bhid -1.17 Bhalf -1.17 r -0.99 | ratio 0.016 | mid: r 0.36 Khid x0.0 Kout x0.0
+pair_sgd           amp1.0    1.0  TA   3100 | F -1.17 [-1.20,-1.16]*capped | B -1.17 Bhid -1.17 Bhalf -1.17 r -1.17 | ratio 0.016 | mid: r 0.00 Khid x0.0 Kout x0.0
+-- pair_sgd: decisive 10 (0 help)
+   B       sign 10/10  spearman -0.60  median |err| 0.79 (bias -0.79)
+   Bhid    sign 10/10  spearman -0.60  median |err| 0.79 (bias -0.79)
+   Bhalf   sign 10/10  spearman -0.60  median |err| 0.79 (bias -0.79)
+   r only  sign 10/10  spearman +1.00  median |err| 0.11 (bias -0.11)
+   C       sign 6/10  spearman +0.81
+-- pair_adam: decisive 12 (0 help)
+   B       sign 12/12  spearman -0.48  median |err| 1.71 (bias -1.71)
+   Bhid    sign 12/12  spearman -0.48  median |err| 1.71 (bias -1.71)
+   Bhalf   sign 12/12  spearman -0.48  median |err| 1.71 (bias -1.71)
+   r only  sign 12/12  spearman +0.90  median |err| 0.18 (bias +0.18)
+   C       sign 6/12  spearman +0.48
+-- ALL: decisive 22 (0 help)
+   B       sign 22/22  spearman -0.01  median |err| 1.26 (bias -1.26)
+   Bhid    sign 22/22  spearman -0.01  median |err| 1.26 (bias -1.26)
+   Bhalf   sign 22/22  spearman -0.01  median |err| 1.26 (bias -1.26)
+   r only  sign 22/22  spearman +0.87  median |err| 0.16 (bias -0.01)
+   C       sign 12/22  spearman +0.69
