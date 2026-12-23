@@ -1,0 +1,14 @@
+helper       n 60 median T 700, never learned 3
+fix-random   n 60 median T 1649, never learned 0
+random       n 60 median T 9022, never learned 28
+fix          n 60 median T 675, never learned 0
+alone        n 60 median T 2150, never learned 1
+fix-helper   n 60 median T 1025, never learned 2
+P1 fix vs alone                    log +1.14 [+1.05, +1.25] x3.12, helped 1.00
+helper gain, no fix                log +0.89 [+0.72, +1.18] x2.43, helped 0.85
+helper gain, with fix              log -0.38 [-0.59, -0.09] x0.68, helped 0.30
+P2 difference of the gains         log +1.38 [+1.12, +1.66] x3.98, helped 0.92
+P2 second part: gain with fix / gain without = -0.43 (limit 0.5)
+P3 random vs fix-random            log +1.44 [+1.32, +1.56] x4.23, helped 1.00
+random vs alone                    log -1.19 [-1.31, -1.12] x0.30, helped 0.00
+random vs none, both fixed         log -0.91 [-0.95, -0.85] x0.40, helped 0.00
