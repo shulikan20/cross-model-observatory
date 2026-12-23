@@ -43,11 +43,27 @@ Vasudeva2025,"Vasudeva, Lee, Sharan, Soltanolkotabi",2025,NeurIPS,https://arxiv.
 Abbe2023curr,"Abbe, Cornacchia, Lotfi",2023,preprint,https://arxiv.org/abs/2306.16921,curriculum advantage on parity; P4 is curriculum-like but mechanism is scale,abstract
 Singh2025coop,"Singh, Moskovitz, Dragutinovic, et al.",2025,preprint,https://arxiv.org/abs/2503.05631,ICL and context-constrained in-weights learning both cooperate and compete,abstract
 LaBonte2026,"LaBonte, Muthukumar",2026,preprint,https://arxiv.org/abs/2606.30444,XOR + linear spurious cue under SGD: cue provably suppresses signal feature; no facilitation,key passages
-TrenyOrtega2026,"Treny Ortega",2026,preprint,https://arxiv.org/abs/2611.39920,AdamW vs SGD+L2 shortcut reliance reverses with shortcut spread,key passages
+TrenyOrtega2026,Treny Ortega,2026,preprint,https://arxiv.org/abs/2611.39920,AdamW vs SGD+L2 shortcut reliance reverses with shortcut spread,key passages
 Li2026egt,"Li, Gai, Zhang",2026,preprint,https://arxiv.org/abs/2605.02658,GD favours shortcut and SGD core subnetwork (evolutionary game theory),abstract
-Kim2024diversity,"Kim, Kwon, Choi, Park, Cho, Lee, Ryu",2024,preprint,https://arxiv.org/abs/2410.05448,training on several in-context tasks shortens each plateau; explained by shared structure,passages
+Kim2024diversity,"Kim, Kwon, Choi, Park, Cho, Lee, Ryu",2024,preprint,https://arxiv.org/abs/2410.05448,training on several in-context tasks shortens each plateau; explained by shared structure,main text in full
 Cornacchia2021,"Cornacchia, Hazla, Nachum, Yehudayoff",2021,preprint,https://arxiv.org/abs/2111.02154,pure label noise makes ReLU networks wither under SGD,passages
 Maennel2020,"Maennel, Alabdulmohsin, Tolstikhin, Baldock, Bousquet, Gelly, Keysers",2020,NeurIPS,https://arxiv.org/abs/2006.10455,random-label pretraining can speed later training on images,abstract
-Gopalani2025,"Gopalani, Hu",2025,preprint,https://arxiv.org/abs/2506.13688,representation collapse and growing residual length during plateaus; cause left open,passages
-Lyle2024nap,"Lyle, Zheng, Khetarpal, Martens, van Hasselt, Pascanu, Dabney",2024,preprint,https://arxiv.org/abs/2407.01800,growing parameter norm under normalisation lowers the effective learning rate,abstract
-vanLaarhoven2017,van Laarhoven,2017,preprint,https://arxiv.org/abs/1706.05350,normalisation makes weight scale act as the learning rate,abstract
+Gopalani2025,"Gopalani, Hu",2025,preprint,https://arxiv.org/abs/2506.13688,representation collapse and growing residual length during plateaus; cause left open,main text in full
+Lyle2024nap,"Lyle, Zheng, Khetarpal, Martens, van Hasselt, Pascanu, Dabney",2024,preprint,https://arxiv.org/abs/2407.01800,growing parameter norm under normalisation lowers the effective learning rate,main text in full
+vanLaarhoven2017,van Laarhoven,2017,preprint,https://arxiv.org/abs/1706.05350,normalisation makes weight scale act as the learning rate,full
+Salimans2016,"Salimans, Kingma",2016,NeurIPS,https://arxiv.org/abs/1602.07868,weight norm grows under noise; mean-only batch norm explained as gradient centring,main text + architecture appendix
+Arora2018,"Arora, Li, Lyu",2018,preprint,https://arxiv.org/abs/1812.03981,exact growth law for weights in front of a normalisation,main text to SGD proof sketch
+Merrill2020,Merrill et al.,2020,preprint,https://arxiv.org/abs/2010.09697,parameter norm grows like square root of time,main text in full
+Bjorck2018,Bjorck et al.,2018,NeurIPS,https://arxiv.org/abs/1806.02375,batch norm helps by allowing larger rates; step noise scales with rate^2/batch,main text in full
+Karakida2019,Karakida et al.,2019,NeurIPS,https://arxiv.org/abs/1906.02926,mean subtraction in last layer removes largest curvature direction,main text in full
+Lyle2024causes,Lyle et al.,2024,preprint,https://arxiv.org/abs/2402.18762,large target mean dwarfs other features and slows later learning,main text in full
+Liu2026elr,"Liu, Zheng et al.",2026,preprint,https://arxiv.org/abs/2608.24814,loss depends on rate and norm only through their ratio,main text in full
+Truong2026,Truong et al.,2026,preprint,https://arxiv.org/abs/2606.13753,holding weight norm high delays grokking; weak under layer norm,main text in full
+Reddy2026dfa,Reddy et al.,2026,preprint,https://arxiv.org/abs/2609.31589,common-mode collapse prevented by subtracting batch mean,main text + part of appendix A
+Cao2026,Cao et al.,2026,preprint,https://arxiv.org/abs/2603.10444,activation mean strengthens over training,main text in full
+Zhang2026,Zhang et al.,2026,preprint,https://arxiv.org/abs/2607.22927,weight updates cause large input-independent displacement,main text in full
+Nakatsuka2026,"Nakatsuka, Kubo",2026,preprint,https://arxiv.org/abs/2611.40882,mean drift across tasks saturates units; centring helps,main text to comparison section
+Chen2023collapse,"Chen, Kunin, Yamamura, Ganguli",2023,NeurIPS,https://arxiv.org/abs/2306.04251,gradient noise attracts SGD to simpler subnetworks,main text in full
+Sato2021,"Sato, Tsutsui, Fujiwara",2021,preprint,https://arxiv.org/abs/2008.10498,noise can lengthen plateaus by synchronising units,main text + most appendices
+Hofmann2026,"Hofmann, Mäder",2026,preprint,https://arxiv.org/abs/2610.09958,rank collapse with depth via gradient path,main text + part of appendix
+Nachum2024,Nachum et al.,2024,preprint,https://arxiv.org/abs/2412.02843,geometry of batch norm at initialisation,main text in full
