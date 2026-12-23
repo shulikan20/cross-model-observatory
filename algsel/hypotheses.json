@@ -488,5 +488,23 @@
     "T26"
    ]
   ]
+ },
+ {
+  "id": "H20",
+  "statement": "In the SGD transformer a 90%-reliable weak cue speeds the parity against no cue",
+  "mode": "confirmatory",
+  "prediction": "E15: CI lower bound of log(T_nocue/T_mixed) > 0",
+  "kill": "CI includes 0",
+  "status": "confirmed (E15: x2.69 [2.28, 3.50]); no-cue arm rerun after a config error, disclosed",
+  "history": [
+   [
+    "2026-12-23",
+    "T21"
+   ],
+   [
+    "2026-12-23",
+    "E15"
+   ]
+  ]
  }
 ]

@@ -892,3 +892,9 @@
 - **Repair:** the real no-cue arm (cue strength 0) runs now on the same 60 initialisations (`configs/E15b_nocue.json`). Primary and criterion are unchanged, but the mixed and alone results are already known, so this is a disclosed deviation. The other runs are not repeated.
 - **Prevention:** the runner now stops if two bundles disagree on a setting (tested). Check of all existing configs: see the next entry.
 - (Times: some of tonight's entry times are estimates that run up to 20 minutes ahead of the clock; the order is right.)
+
+## 2026-12-23 (02:08 UTC): E15 result with the correct no-cue arm
+- **E15 (CONFIRMATORY, with the disclosed arm repair; Mac, 180 + 60 runs; `runs/E15_output.txt`): primary criterion met.** log(T_nocue / T_mixed) = +0.99 [+0.83, +1.25] = x2.69; 56 of 60 networks helped. Median steps: 800 with the cue, 2,500 without. Five no-cue runs hit the step limit, so the true effect is if anything a little larger.
+- My expectation "smaller than x2.7" was not borne out: the effect did not shrink on fresh initialisations.
+- **Odd and unexplained:** a cue that is right 90% of the time helps far more (x2.7) than one that is always right (x1.2-1.3 in E9/T18). Reliability was not compared within one experiment on equal seeds outside the small T21, so this is a hypothesis. Lost error is the natural candidate.
+- **Config check:** the only other clash found was T18m; there the arm setting came last and won, and its 40 no-cue runs did have strength 0. T18m stands.
