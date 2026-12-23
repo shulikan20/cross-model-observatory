@@ -1,0 +1,102 @@
+{
+ "name": "T42_known_tricks",
+ "purpose": "INVESTIGATIVE T42: do cheap known tricks or a single repair match both repairs? Same initialisations as E18's test set",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "adam",
+  "mom": 0.9,
+  "eval_every": 25,
+  "stop_A0": 3
+ },
+ "grid": [
+  {
+   "init_seed": [
+    18920,
+    18921,
+    18922,
+    18923,
+    18924,
+    18925,
+    18926,
+    18927,
+    18928,
+    18929,
+    18930,
+    18931,
+    18932,
+    18933,
+    18934,
+    18935,
+    18936,
+    18937,
+    18938,
+    18939
+   ],
+   "arm_bundle": [
+    {
+     "arm": "zero-out",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 64,
+     "out_scale": 1e-06
+    },
+    {
+     "arm": "warmup",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 64,
+     "warmup": 500
+    },
+    {
+     "arm": "center",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 64,
+     "repair": [
+      "center"
+     ]
+    },
+    {
+     "arm": "meanfix",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 64,
+     "repair": [
+      "meanfix"
+     ]
+    }
+   ],
+   "t_bundle": [
+    {
+     "task": "deg4",
+     "n": 12,
+     "SA": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "SB": [
+      5,
+      6,
+      7
+     ],
+     "steps": 10000
+    }
+   ],
+   "lr": [
+    0.0001,
+    0.0003,
+    0.001
+   ]
+  }
+ ],
+ "axes": {}
+}

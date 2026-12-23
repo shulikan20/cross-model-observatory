@@ -61,7 +61,21 @@ class TF(nn.Module):
     def forward(s, x):
         z = s.emb(x) + s.pos[: x.shape[1]]
         for b in s.blocks: z = b(z, s.mask)
-        return s.out(s.ln(z[:, -1]))
+        z = z[:, -1]
+        if s.mean0 is not None: z = z - z.mean(0) + s.mean0   # repair "meanfix", as in parity_race.BitTF
+        f = s.out(s.ln(z))
+        if s.f0 is not None:                                   # repair "center": the initial function is subtracted
+            with torch.no_grad(): f0 = s.f0[0](x)
+            f = f - f0
+        return f
+    mean0 = None; f0 = None
+    def repair(s, kinds, x):
+        import copy
+        c = copy.deepcopy(s); h = []; k = s.ln.register_forward_pre_hook(lambda mod, a: h.append(a[0].detach()))
+        with torch.no_grad(): s(x)
+        k.remove()
+        if "meanfix" in kinds: s.mean0 = h[0].mean(0)
+        if "center" in kinds: s.f0 = [c]   # in a list: not registered, so never trained
 
 def run(cfg):
     torch.set_num_threads(1)
@@ -71,6 +85,7 @@ def run(cfg):
     bmap = torch.randperm(V, generator=torch.Generator().manual_seed(999)) % 2 if B else None
     lab = (lambda a: bmap[a]) if B else (lambda a: a)
     m = TF(V, L, cfg["d"], cfg["heads"], cfg["layers"], K if K > 1 else 0, 2 if B else None, cfg.get("final_ln", True))
+    if cfg.get("repair"): m.repair(cfg["repair"], sample(cfg["cond"], 4000, V, L, pi, torch.Generator().manual_seed(31))[0])
     if cfg.get("freeze_out"):
         for p in m.out.parameters(): p.requires_grad_(False)
     if cfg.get("out_scale"):
