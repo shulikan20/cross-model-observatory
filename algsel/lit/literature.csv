@@ -46,7 +46,7 @@ LaBonte2026,"LaBonte, Muthukumar",2026,preprint,https://arxiv.org/abs/2606.30444
 TrenyOrtega2026,Treny Ortega,2026,preprint,https://arxiv.org/abs/2611.39920,AdamW vs SGD+L2 shortcut reliance reverses with shortcut spread,key passages
 Li2026egt,"Li, Gai, Zhang",2026,preprint,https://arxiv.org/abs/2605.02658,GD favours shortcut and SGD core subnetwork (evolutionary game theory),abstract
 Kim2024diversity,"Kim, Kwon, Choi, Park, Cho, Lee, Ryu",2024,preprint,https://arxiv.org/abs/2410.05448,training on several in-context tasks shortens each plateau; explained by shared structure,main text in full
-Cornacchia2021,"Cornacchia, Hazla, Nachum, Yehudayoff",2021,preprint,https://arxiv.org/abs/2111.02154,pure label noise makes ReLU networks wither under SGD,passages
+Cornacchia2021,"Cornacchia, Hazla, Nachum, Yehudayoff",2021,preprint,https://arxiv.org/abs/2111.02154,pure label noise makes ReLU networks wither under SGD,main text in full
 Maennel2020,"Maennel, Alabdulmohsin, Tolstikhin, Baldock, Bousquet, Gelly, Keysers",2020,NeurIPS,https://arxiv.org/abs/2006.10455,random-label pretraining can speed later training on images,abstract
 Gopalani2025,"Gopalani, Hu",2025,preprint,https://arxiv.org/abs/2506.13688,representation collapse and growing residual length during plateaus; cause left open,main text in full
 Lyle2024nap,"Lyle, Zheng, Khetarpal, Martens, van Hasselt, Pascanu, Dabney",2024,preprint,https://arxiv.org/abs/2407.01800,growing parameter norm under normalisation lowers the effective learning rate,main text in full
@@ -67,3 +67,9 @@ Chen2023collapse,"Chen, Kunin, Yamamura, Ganguli",2023,NeurIPS,https://arxiv.org
 Sato2021,"Sato, Tsutsui, Fujiwara",2021,preprint,https://arxiv.org/abs/2008.10498,noise can lengthen plateaus by synchronising units,main text + most appendices
 Hofmann2026,"Hofmann, Mäder",2026,preprint,https://arxiv.org/abs/2610.09958,rank collapse with depth via gradient path,main text + part of appendix
 Nachum2024,Nachum et al.,2024,preprint,https://arxiv.org/abs/2412.02843,geometry of batch norm at initialisation,main text in full
+Chen2026sinks,"Chen, Lin, Yao",2026,NeurIPS,https://arxiv.org/abs/2603.17771,state size before normalisation shrinks back-propagated gradient,main text in full
+McClendon2026,"McClendon, Gallego-Feliciano, Saravanos",2026,preprint,https://arxiv.org/abs/2610.00423,activation scale rises without weight decay; inverse-size rule tested,main text + start of appendix A
+Wan2020,"Wan, Zhu, Zhang, Sun",2020,preprint,https://arxiv.org/abs/2006.08419,weight norm equilibrium under normalisation and decay,main text in full
+Yong2020,"Yong, Huang, Hua, Zhang",2020,ECCV,https://arxiv.org/abs/2004.01461,gradient centralisation over input channels,full
+Gopalani2024,"Gopalani, Lubana, Hu",2024,NeurIPS,https://arxiv.org/abs/2410.22244,plateau and sudden drop in matrix completion,main text in full
+BenAbbes2026,"Ben Abbes, Le, Mtibaa, Nguyen",2026,preprint,https://arxiv.org/abs/2612.09733,state length predictable from direction,main text in full
