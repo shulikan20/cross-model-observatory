@@ -1,0 +1,9 @@
+38 of 40 initialisations kept
+meanfix_late   median steps from the switch 1062, never 0, length growth at 1000 1.88, at 1400 1.84
+meangrad_late  median steps from the switch 1662, never 0, length growth at 1000 1.88, at 1400 1.88
+gradboth_late  median steps from the switch 1100, never 0, length growth at 1000 1.88, at 1400 1.87
+bothfix_late   median steps from the switch 2110, never 6, length growth at 1000 1.88, at 1400 1.96
+harm of the grown state, log(meangrad/meanfix): +0.50 [+0.46, +0.53] x1.65, positive in 38/38
+P1 log(meangrad/gradboth):                      +0.40 [+0.37, +0.43] x1.49, positive in 38/38
+P2 share of the harm removed by correcting the divisor: 0.80 [0.76, 0.88]
+P3 log(bothfix/gradboth), the shared gradient:   +0.61 [+0.47, +0.77] x1.85, positive in 37/38
