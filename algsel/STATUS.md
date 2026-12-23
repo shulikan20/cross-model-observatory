@@ -14,6 +14,8 @@
 
 **This explains the earlier surprise** that an unrelated easy task speeds up a hard one: it prevents the drift. Once the network is repaired, the easy task no longer helps. Confirmed.
 
+**In doubt since 23 December:** *how* the drift slows learning. My account (the drift drowns the useful signal) predicted that restoring the signal would help. It did not (T48). A follow-up is running (T49).
+
 ## Where it does not hold up
 - **With Adam, the most common training method, it is not a practical advance.** A combined repair beats well-tuned Adam ×2.6 (confirmed), but the simple zero-start trick does as well.
 - **On copying from context**, a skill language models rely on, the gain is small: ×1.17.
@@ -21,7 +23,7 @@
 
 ## Limits
 - All networks and tasks are small and synthetic. Nobody else has replicated this.
-- The repair itself is not new: it amounts to a known method (mean-only batch normalisation) applied at one specific place. Most parts of the explanation are known too, mainly for weights or over depth. What I have not found in 38 papers is the claim that an easy unrelated task helps *because* it stops the growth, and the tested chain from growth to a stall (`docs/06_novelty_check.md`).
+- The repair itself is not new: it amounts to a known method (mean-only batch normalisation) applied at one specific place. Most parts of the explanation are known too, mainly for weights or over depth. What I have not found in 41 papers is the claim that an easy unrelated task helps *because* it stops the growth, and the tested chain from growth to a stall (`docs/06_novelty_check.md`).
 - No help on images (MNIST) from easy clues; the repair hasn't been tried there.
 
 ## Next
