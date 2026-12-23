@@ -1,0 +1,18 @@
+adam 0.0001 alone  n 12 median T 300, never 0, peak similarity 0.97, peak common 41, best acc 1.00
+adam 0.0001 fix    n 12 median T 220, never 0, peak similarity 0.58, peak common 2, best acc 1.00
+  F +0.26 [+0.22, +0.41] x1.30, helped 0.92
+adam 0.0001 alone  n 12 median T 300, never 0, peak similarity 0.97, peak common 41, best acc 1.00
+adam 0.0001 scale  n 12 median T 190, never 0, peak similarity 0.85, peak common 18, best acc 1.00
+  F +0.45 [+0.40, +0.52] x1.57, helped 1.00
+sgd 0.03    alone  n 12 median T 1375, never 0, peak similarity 0.90, peak common 22, best acc 1.00
+sgd 0.03    fix    n 12 median T 950, never 0, peak similarity 0.43, peak common 2, best acc 1.00
+  F +0.36 [+0.30, +0.41] x1.43, helped 1.00
+sgd 0.03    alone  n 12 median T 1375, never 0, peak similarity 0.90, peak common 22, best acc 1.00
+sgd 0.03    scale  n 12 median T 4000, never 11, peak similarity 0.65, peak common 11, best acc 0.44
+  F -1.07 [-1.11, -1.00] x0.34, helped 0.00
+sgd 0.1     alone  n 12 median T 2000, never 3, peak similarity 0.90, peak common 427, best acc 1.00
+sgd 0.1     fix    n 12 median T 1675, never 5, peak similarity 0.48, peak common 2, best acc 1.00
+  F +0.23 [-1.00, +1.13] x1.25, helped 0.58
+sgd 0.1     alone  n 12 median T 2000, never 3, peak similarity 0.90, peak common 427, best acc 1.00
+sgd 0.1     scale  n 12 median T 4000, never 12, peak similarity 0.41, peak common 7, best acc 0.19
+  F -0.69 [-1.27, -0.24] x0.50, helped 0.00
