@@ -1,0 +1,29 @@
+cue1200         n 40 median T 5799 at limit 9
+cue1200-block0  n 40 median T 3350 at limit 3
+cue1200-block1  n 40 median T 5096 at limit 6
+cue1200-emb     n 40 median T 5248 at limit 6
+cue1200-read    n 40 median T 5196 at limit 7
+cue1200z        n 40 median T 3850 at limit 6
+cue400          n 40 median T 6550 at limit 13
+mixed0.9        n 40 median T 700 at limit 0
+offset          n 40 median T 6097 at limit 9
+rand1200        n 40 median T 5900 at limit 8
+scratch         n 40 median T 2900 at limit 1
+scratch0        n 40 median T 2598 at limit 1
+-- speed-up vs scratch
+cue1200                    log -0.68 [-0.90, -0.46] x0.50
+cue1200-block0             log -0.14 [-0.39, -0.02] x0.87
+cue1200-block1             log -0.66 [-0.78, -0.45] x0.52
+cue1200-emb                log -0.57 [-0.96, -0.19] x0.57
+cue1200-read               log -0.69 [-0.82, -0.43] x0.50
+cue1200z                   log -0.62 [-0.91, -0.30] x0.54
+cue400                     log -0.89 [-1.07, -0.55] x0.41
+mixed0.9                   log +1.13 [+0.89, +1.33] x3.10
+offset                     log -0.79 [-0.87, -0.69] x0.45
+rand1200                   log -0.69 [-0.80, -0.61] x0.50
+-- cue vs random-label training; loss of help when a part is reset (positive = that part carried help)
+cue1200 vs rand1200        log -0.04 [-0.20, +0.29] x0.96
+reset emb                  log +0.00 [-0.13, +0.07] x1.00
+reset block0               log -0.44 [-0.80, -0.26] x0.64
+reset block1               log -0.11 [-0.18, +0.00] x0.89
+reset read                 log +0.00 [-0.06, +0.00] x1.00
