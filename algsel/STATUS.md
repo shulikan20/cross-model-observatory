@@ -2,7 +2,7 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** one test on the Mac (does a drifted network recover?).
+**Running now:** one test in the cloud (is the last normalisation part of the cause after all?).
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
@@ -14,7 +14,7 @@
 
 **This explains the earlier surprise** that an unrelated easy task speeds up a hard one: it prevents the drift. Once the network is repaired, the easy task no longer helps. Confirmed.
 
-**Corrected on 23 December:** *why* the drift slows learning. I had said the drift drowns the useful signal at the network's last normalisation step. Two tests say no: undoing that effect completely gains nothing (T48, T49). The repair and its size stand, and every variant that helps stops the drift, but the reason is open again. Now testing whether a drifted network is damaged or recovers (T50).
+**Corrected on 23 December:** *why* the drift slows learning. I had said the drift drowns the useful signal at the network's last normalisation step. That cannot be the whole reason: undoing that effect alone gains nothing (T48, T49). The repair and its size stand, and every variant that helps stops the drift. A later test found two separate harms, the noise that causes the drift and the drifted state itself, and a drifted network can mostly be rescued (T50). T51 asks whether the last normalisation carries the second harm.
 
 ## Where it does not hold up
 - **With Adam, the most common training method, it is not a practical advance.** A combined repair beats well-tuned Adam ×2.6 (confirmed), but the simple zero-start trick does as well.
@@ -27,7 +27,7 @@
 - No help on images (MNIST) from easy clues; the repair hasn't been tried there.
 
 ## Next
-1. Find out why the drift stalls learning (T50 running), then confirm the answer on fresh networks. Literature check: 41 papers so far.
+1. Find out why the drift stalls learning (T51 running), then confirm the answer on fresh networks. Literature check: 41 papers so far.
 2. Correct one older image measurement.
 3. Write-up.
 

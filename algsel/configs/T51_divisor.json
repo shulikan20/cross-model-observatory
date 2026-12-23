@@ -1,0 +1,199 @@
+{
+ "name": "T51_divisor",
+ "purpose": "INVESTIGATIVE T51: once the shared gradient is stopped, does the grown state do its harm through the final divisor?",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "mom": 0.9,
+  "eval_every": 25,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "lr": 0.003,
+  "glog": true
+ },
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 20100,
+     "data_seed": 120100
+    },
+    {
+     "init_seed": 20101,
+     "data_seed": 120101
+    },
+    {
+     "init_seed": 20102,
+     "data_seed": 120102
+    },
+    {
+     "init_seed": 20103,
+     "data_seed": 120103
+    },
+    {
+     "init_seed": 20104,
+     "data_seed": 120104
+    },
+    {
+     "init_seed": 20105,
+     "data_seed": 120105
+    },
+    {
+     "init_seed": 20106,
+     "data_seed": 120106
+    },
+    {
+     "init_seed": 20107,
+     "data_seed": 120107
+    },
+    {
+     "init_seed": 20108,
+     "data_seed": 120108
+    },
+    {
+     "init_seed": 20109,
+     "data_seed": 120109
+    },
+    {
+     "init_seed": 20110,
+     "data_seed": 120110
+    },
+    {
+     "init_seed": 20111,
+     "data_seed": 120111
+    },
+    {
+     "init_seed": 20112,
+     "data_seed": 120112
+    },
+    {
+     "init_seed": 20113,
+     "data_seed": 120113
+    },
+    {
+     "init_seed": 20114,
+     "data_seed": 120114
+    },
+    {
+     "init_seed": 20115,
+     "data_seed": 120115
+    },
+    {
+     "init_seed": 20116,
+     "data_seed": 120116
+    },
+    {
+     "init_seed": 20117,
+     "data_seed": 120117
+    },
+    {
+     "init_seed": 20118,
+     "data_seed": 120118
+    },
+    {
+     "init_seed": 20119,
+     "data_seed": 120119
+    },
+    {
+     "init_seed": 20120,
+     "data_seed": 120120
+    },
+    {
+     "init_seed": 20121,
+     "data_seed": 120121
+    },
+    {
+     "init_seed": 20122,
+     "data_seed": 120122
+    },
+    {
+     "init_seed": 20123,
+     "data_seed": 120123
+    },
+    {
+     "init_seed": 20124,
+     "data_seed": 120124
+    },
+    {
+     "init_seed": 20125,
+     "data_seed": 120125
+    },
+    {
+     "init_seed": 20126,
+     "data_seed": 120126
+    },
+    {
+     "init_seed": 20127,
+     "data_seed": 120127
+    },
+    {
+     "init_seed": 20128,
+     "data_seed": 120128
+    },
+    {
+     "init_seed": 20129,
+     "data_seed": 120129
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "meanfix_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meanfix"
+     ],
+     "repair_at": 1000
+    },
+    {
+     "arm": "meangrad_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meangrad"
+     ],
+     "repair_at": 1000
+    },
+    {
+     "arm": "gradboth_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "gradboth"
+     ],
+     "repair_at": 1000
+    },
+    {
+     "arm": "bothfix_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "bothfix"
+     ],
+     "repair_at": 1000
+    }
+   ],
+   "bs": [
+    32
+   ]
+  }
+ ],
+ "axes": {}
+}

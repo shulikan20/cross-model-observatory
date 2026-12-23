@@ -1143,3 +1143,15 @@
 ## 2026-12-23 (18:00 UTC): T47 prediction met
 - **T47 (INVESTIGATIVE; container, 60 runs, 112 min; `runs/T47_output.txt`): prediction met.** Four bits, SGD, batch 32, each arm at its better rate, the same 10 networks: both repairs against zero-out x2.53 [1.25, 4.45], 9 of 10 faster; against alone x4.75 [2.39, 15.3], 9 of 10. Runs that never learn within 10,000 steps: alone 10 of 10 at each rate, zero-out 3 and 9, both 0 and 1.
 - **Limits:** 10 networks. Rates were chosen on the same networks they are scored on. The gain over alone is a lower bound, because alone never learned within the limit. The best rate for both repairs was the highest one tried, for the others the lowest, so neither grid is bracketed.
+
+## 2026-12-23 (18:30 UTC): T50 result; T51 prediction; T49's reading narrowed
+- **T50 (INVESTIGATIVE; Mac, 150 runs, 30 min; `runs/T50_output.txt`).** 29 of 30 initialisations kept. State length x1.90 at the switch.
+  - Median steps needed: meanfix from the start 750. Counted from the switch at step 1000: scalefix 725, meanfix 1175, meangrad 2100, plain network 3300.
+  - **P1: on the line.** Late meanfix needs x1.50 [1.32, 1.95] the steps of meanfix from the start. My limit was 1.5, so it is met to the letter and undecided in substance. The upper end is just below the 2 that would have meant lasting damage.
+  - **P2 met:** late meangrad is slower than late meanfix, x1.67 [1.62, 1.79], 27 of 29. **The grown state does harm by itself,** even after the shared gradient has stopped.
+  - Late meangrad still beats the plain network (x1.46 [1.19, 1.62]), so stopping the shared gradient helps as well.
+- **T49's reading was too strong.** Late meanfix differs from late meangrad only in what the final normalisation receives, which is where the divisor acts. In T49 the divisor was corrected while the shared gradient kept coming, so a benefit could have been hidden. "Correcting the divisor alone gains nothing" stands. "The divisor plays no part" does not follow.
+- **T51 (INVESTIGATIVE; container, 120 runs, initialisations 20100-20129, own data streams):** all arms drift for 1000 steps, then switch to meanfix, meangrad, bothfix (divisor corrected both ways), or *gradboth* (meangrad and bothfix together).
+  - **P1:** gradboth is faster than meangrad (CI above 0).
+  - **P2:** it removes at least half of the gap between meangrad and meanfix. **Kill for the divisor as the carrier of that harm:** less than a quarter.
+  - **P3:** gradboth is faster than bothfix (CI above 0): the shared gradient hides the divisor's effect.

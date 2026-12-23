@@ -63,3 +63,13 @@ def test_late_repair():
     base = dict(arch="tf", lin=dict(d=10, alpha=.1), probe_n=200, opt="sgd", mom=.9, eval_every=5, steps=20, n=16, SA=[0, 1, 2], SB=[5, 6, 7], lr=.003, bs=32, init_seed=1, data_seed=2, cond="A", post_zero=True, glog=True)
     a = run(base)["log"]; b = run({**base, "repair": ["meanfix"], "repair_at": 10})["log"]
     assert a[:2] == b[:2] and a[2]["g_len"] == b[2]["g_len"] and a[4]["g_len"] != b[4]["g_len"]
+
+def test_gradboth():
+    """gradboth has bothfix's output and bothfix's upstream gradient with its batch mean removed."""
+    import copy
+    x = torch.randn(512, 22); torch.manual_seed(0); base = BitTF(12, 10); O = {}
+    for kind in ("bothfix", "gradboth"):
+        m = copy.deepcopy(base); m.repair([kind], x)
+        with torch.no_grad(): m.pos[-1] += 2 * torch.randn(64, generator=torch.Generator().manual_seed(5))
+        z = []; m.blocks[-1].register_full_backward_hook(lambda mod, gi, go: z.append(go[0][:, -1].clone())); f = m(x); f.sum().backward(); O[kind] = f.detach(), z[0]
+    a, b = O["bothfix"], O["gradboth"]; assert torch.allclose(a[0], b[0], atol=1e-4) and torch.allclose(b[1], a[1] - a[1].mean(0), atol=1e-4) and a[1].mean(0).abs().max() > 1e-3
