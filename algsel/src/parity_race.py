@@ -104,23 +104,33 @@ class BitTF(nn.Module):
         z = torch.cat([x[:, :s.n, None] * s.val, s.cue(x[:, s.n:])[:, None]], 1) + s.pos
         for b in s.blocks: z = b(z, None)
         z = z[:, -1]
-        if s.mean0 is not None: z = z - z.mean(0) + s.mean0      # repair "meanfix": the input-independent part of the state stays as at initialisation
-        if s.sd0 is None: f = s.out(s.ln(z)).squeeze(-1)
+        if s.mean0 is not None: z = z - (z.mean(0).detach() if s.route == "meanfwd" else z.mean(0)) + s.mean0      # repair "meanfix": the input-independent part of the state stays as at initialisation ("meanfwd": forward only, gradients not centred)
+        if s.route == "meangrad": z = z - z.mean(0) + z.mean(0).detach()      # forward unchanged, gradients centred over the batch
+        if s.route == "bwdfix":    # forward unchanged; the gradient passed upstream does not shrink as the state grows
+            k = (z.std(-1, keepdim=True, unbiased=False) / s.route_sd0).detach(); z = z * k + (z - z * k).detach()
+        if s.route in ("fwdfix", "yoke"):    # fwdfix: read-out sees the state over a constant length, upstream gradient as in the plain network; yoke: signal and gradient shrunk by the growth of a plain twin
+            u = (z - z.mean(-1, keepdim=True)) / z.var(-1, keepdim=True, unbiased=False).add(1e-5).sqrt()
+            if s.route == "fwdfix": u = u + (u * (z.std(-1, keepdim=True, unbiased=False) / s.route_sd0) - u).detach()
+            else: u = u / s.yoke
+            f = s.out(u * s.ln.weight + s.ln.bias).squeeze(-1)
+        elif s.sd0 is None: f = s.out(s.ln(z)).squeeze(-1)
         else: f = s.out((z - z.mean(-1, keepdim=True)) / s.sd0 * s.ln.weight + s.ln.bias).squeeze(-1)   # repair "scalefix": final normalisation with a constant divisor
         if s.f0 is not None:                                      # repair "center": the initial function is subtracted, so there is nothing to unlearn
             with torch.no_grad(): f0 = s.f0[0](x)
             f = f - f0
         return f
-    mean0 = None; f0 = None; sd0 = None
+    mean0 = None; f0 = None; sd0 = None; route = None; yoke = 1.0
     def repair(s, kinds, x):
         """kinds: subset of {"center", "meanfix"}; x: inputs used for the initial mean state."""
         import copy
         c = copy.deepcopy(s)
-        if "meanfix" in kinds or "scalefix" in kinds:
+        route = next((k for k in kinds if k in ("meanfwd", "meangrad", "bwdfix", "fwdfix", "yoke")), None)
+        if "meanfix" in kinds or "scalefix" in kinds or route:
             h = []; k = s.ln.register_forward_pre_hook(lambda mod, a: h.append(a[0].detach()))
             with torch.no_grad(): s(x)
             k.remove()
-            if "meanfix" in kinds: s.mean0 = h[0].mean(0)
+            if "meanfix" in kinds or route in ("meanfwd", "yoke"): s.mean0 = h[0].mean(0)
+            s.route_sd0 = h[0].std(-1, unbiased=False).mean(); s.route = route
             if "scalefix" in kinds: s.sd0 = h[0].var(-1, unbiased=False).add(1e-5).sqrt().mean()
         if "center" in kinds: s.f0 = [c]   # in a list: not registered, so never trained
 
@@ -137,6 +147,10 @@ def run(cfg):
     if cfg.get("repair"):
         xr = sample(n, SA, SB, "A", 4000, torch.Generator().manual_seed(31), lin)[0]
         if cfg.get("post_zero"): xr[:, n:] = 0
+        if "yoke" in cfg["repair"]:   # a plain copy trained on the same batches; its growth sets the divisor of the repaired network
+            import copy
+            twin = copy.deepcopy(m); topt = torch.optim.SGD(twin.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.0)); assert cfg.get("opt") != "adam"
+            tl = []; twin.ln.register_forward_pre_hook(lambda mod, a: tl.append(a[0].detach().std(-1, unbiased=False).mean().item()))
         m.repair(cfg["repair"], xr)
     init_state = {k: v.clone() for k, v in m.state_dict().items()}
     if cfg.get("freeze_out"):   # remove the scale channel: output weights fixed at their initial values
@@ -227,6 +241,8 @@ def run(cfg):
         if cfg.get("warmup"):
             for pg in opt.param_groups: pg["lr"] = cfg["lr"] * min(1.0, (step + 1) / cfg["warmup"])
         opt.zero_grad(); loss.backward(); opt.step()
+        if cfg.get("repair") and "yoke" in cfg["repair"]:
+            lt = torch.nn.functional.softplus(-y * twin(x)).mean(); topt.zero_grad(); lt.backward(); topt.step(); m.yoke = tl.pop() / m.route_sd0.item()
     final = None
     if lin and cfg.get("final_bins"):   # H7: conflict preference as a function of |u.z| at the end of training
         gq = torch.Generator().manual_seed(4321); xc, yc = sample(n, SA, SB, "conflict", 50000, gq, lin)

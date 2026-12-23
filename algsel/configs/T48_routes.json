@@ -1,0 +1,183 @@
+{
+ "name": "T48_routes",
+ "purpose": "INVESTIGATIVE T48: through which route does the growth slow learning?",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "mom": 0.9,
+  "eval_every": 25,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "lr": 0.003
+ },
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 19800,
+     "data_seed": 119800
+    },
+    {
+     "init_seed": 19801,
+     "data_seed": 119801
+    },
+    {
+     "init_seed": 19802,
+     "data_seed": 119802
+    },
+    {
+     "init_seed": 19803,
+     "data_seed": 119803
+    },
+    {
+     "init_seed": 19804,
+     "data_seed": 119804
+    },
+    {
+     "init_seed": 19805,
+     "data_seed": 119805
+    },
+    {
+     "init_seed": 19806,
+     "data_seed": 119806
+    },
+    {
+     "init_seed": 19807,
+     "data_seed": 119807
+    },
+    {
+     "init_seed": 19808,
+     "data_seed": 119808
+    },
+    {
+     "init_seed": 19809,
+     "data_seed": 119809
+    },
+    {
+     "init_seed": 19810,
+     "data_seed": 119810
+    },
+    {
+     "init_seed": 19811,
+     "data_seed": 119811
+    },
+    {
+     "init_seed": 19812,
+     "data_seed": 119812
+    },
+    {
+     "init_seed": 19813,
+     "data_seed": 119813
+    },
+    {
+     "init_seed": 19814,
+     "data_seed": 119814
+    },
+    {
+     "init_seed": 19815,
+     "data_seed": 119815
+    },
+    {
+     "init_seed": 19816,
+     "data_seed": 119816
+    },
+    {
+     "init_seed": 19817,
+     "data_seed": 119817
+    },
+    {
+     "init_seed": 19818,
+     "data_seed": 119818
+    },
+    {
+     "init_seed": 19819,
+     "data_seed": 119819
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true
+    },
+    {
+     "arm": "meanfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meanfix"
+     ]
+    },
+    {
+     "arm": "meanfwd",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meanfwd"
+     ]
+    },
+    {
+     "arm": "meangrad",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meangrad"
+     ]
+    },
+    {
+     "arm": "scalefix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "scalefix"
+     ]
+    },
+    {
+     "arm": "fwdfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "fwdfix"
+     ]
+    },
+    {
+     "arm": "bwdfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "bwdfix"
+     ]
+    },
+    {
+     "arm": "yoke",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "yoke"
+     ]
+    }
+   ],
+   "bs": [
+    32
+   ]
+  }
+ ],
+ "axes": {}
+}

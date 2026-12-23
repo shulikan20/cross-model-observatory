@@ -26,3 +26,20 @@ def test_tf_race_repairs():
     assert m(x).abs().max() < 1e-5 and set(m.state_dict()) == keys               # zero output at the start, no extra trained weights
     with torch.no_grad(): m.pos.add_(1.0)
     h = []; m.ln.register_forward_pre_hook(lambda mod, a: h.append(a[0])); m(x); assert torch.allclose(h[0].mean(0), m.mean0, atol=1e-5)
+
+def test_routes():
+    """Each route variant changes only what it says: forward values and upstream gradients checked against the plain network after a drift."""
+    import copy
+    x = torch.randn(512, 22); torch.manual_seed(0); base = BitTF(12, 10)
+    def drifted(kind):
+        m = copy.deepcopy(base)
+        if kind: m.repair([kind], x)
+        with torch.no_grad(): m.pos[-1] += 2 * torch.randn(64, generator=torch.Generator().manual_seed(5))
+        f = m(x); z = []; h = m.blocks[-1].register_full_backward_hook(lambda mod, gi, go: z.append(go[0][:, -1].clone())); f = m(x); (f * (torch.arange(512).float().sin() + .5)).sum().backward(); h.remove(); return f.detach(), z[0], m
+    f, g, _ = drifted(None)
+    f1, g1, _ = drifted("meangrad"); assert torch.allclose(f1, f, atol=1e-4) and g1.mean(0).abs().max() < 1e-4 and g.mean(0).abs().max() > 1e-3
+    assert torch.allclose(g1, g - g.mean(0), atol=1e-4)
+    f2, g2, _ = drifted("bwdfix"); r = g2.norm(dim=1) / g.norm(dim=1); assert torch.allclose(f2, f, atol=1e-4) and r.min() > 1.5
+    a, ga, _ = drifted("meanfix"); b, gb, _ = drifted("meanfwd"); assert torch.allclose(a, b, atol=1e-4) and torch.allclose(ga, gb - gb.mean(0), atol=1e-4)
+    c, _, _ = drifted("scalefix"); d, gd, _ = drifted("fwdfix"); assert torch.corrcoef(torch.stack([c, d]))[0, 1] > .99 and torch.allclose(gd, g, rtol=1e-2, atol=1e-3)
+    e, ge, m = drifted("yoke"); assert torch.allclose(e, a, atol=1e-3); m.yoke = 1e6; assert m(x).std() < 1e-3
