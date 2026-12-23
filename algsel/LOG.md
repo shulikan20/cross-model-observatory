@@ -1084,3 +1084,11 @@
 
 ## 2026-12-23 (15:20 UTC): T46 prediction
 - **T46 (INVESTIGATIVE; container, 192 runs, initialisations 19600-19615, own data streams):** the objection to T45 is that 0.003 may suit the repair and not its rivals. Three bits, SGD, batch 32, rates 0.001 to 0.03; alone, zero-out, meanfix, each at its best rate. **Prediction:** meanfix beats both (each CI above 0). **Kill:** either CI includes 0 or lies below; then the SGD advantage is a matter of tuning.
+
+## 2026-12-23 (15:26 UTC): E19 CONFIRMED
+- **E19 (CONFIRMATORY; Mac, 240 runs, 37 min; `runs/E19_output.txt`): CONFIRMED, both parts.** 40 fresh networks, each with its own data.
+  - **P1:** the repair's gain is larger at batch 32 (x4.65) than at 256 (x1.65): +0.98 [+0.84, +1.14], 40 of 40.
+  - **P2:** at batch 32 the repair beats a zero output start: x2.36, +0.86 [+0.71, +1.00], 40 of 40. The same at 256 (x2.62, not a primary cell).
+  - Four of 40 plain networks never learn at batch 32; none of the repaired ones fail.
+  - **Also seen:** at batch 256 a zero output start is slower than doing nothing (x0.65).
+- **T46** moved from the container to the Mac before any result was looked at: the container would have needed about two and a half hours. All 192 runs are done afresh on the Mac.
