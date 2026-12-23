@@ -73,3 +73,15 @@ def test_gradboth():
         with torch.no_grad(): m.pos[-1] += 2 * torch.randn(64, generator=torch.Generator().manual_seed(5))
         z = []; m.blocks[-1].register_full_backward_hook(lambda mod, gi, go: z.append(go[0][:, -1].clone())); f = m(x); f.sum().backward(); O[kind] = f.detach(), z[0]
     a, b = O["bothfix"], O["gradboth"]; assert torch.allclose(a[0], b[0], atol=1e-4) and torch.allclose(b[1], a[1] - a[1].mean(0), atol=1e-4) and a[1].mean(0).abs().max() > 1e-3
+
+def test_gradfwd_gradbwd():
+    """gradfwd and gradbwd are fwdfix and bwdfix with the batch mean of the upstream gradient removed."""
+    import copy
+    x = torch.randn(512, 22); torch.manual_seed(0); base = BitTF(12, 10); O = {}
+    for kind in ("fwdfix", "gradfwd", "bwdfix", "gradbwd"):
+        m = copy.deepcopy(base); m.repair([kind], x)
+        with torch.no_grad(): m.pos[-1] += 2 * torch.randn(64, generator=torch.Generator().manual_seed(5))
+        z = []; m.blocks[-1].register_full_backward_hook(lambda mod, gi, go: z.append(go[0][:, -1].clone())); f = m(x); f.sum().backward(); O[kind] = f.detach(), z[0]
+    for a, b in (("fwdfix", "gradfwd"), ("bwdfix", "gradbwd")):
+        assert torch.allclose(O[a][0], O[b][0], atol=1e-4) and torch.allclose(O[b][1], O[a][1] - O[a][1].mean(0), atol=1e-4)
+    assert not torch.allclose(O["gradfwd"][0], O["gradbwd"][0], atol=1e-2)

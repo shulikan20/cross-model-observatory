@@ -1172,3 +1172,13 @@
 ## 2026-12-23 (20:05 UTC): E21 confirmed
 - **E21 (CONFIRMATORY, `docs/04t_protocol_E21.md`; Mac, 90 runs, 23 min; `runs/E21_output.txt`): CONFIRMED, P1 and P2,** on 30 fresh initialisations. Four bits, SGD, batch 32. Both repairs at 0.01 against zero-out at 0.003: x3.22 [2.43, 4.87], 29 of 30 faster; at 0.0015: x5.14 [4.02, 7.03], 29 of 30. Never learned within 10,000 steps: repairs 0, zero-out 3 and 4 of 30.
 - The lower rate made zero-out slower, so with T47 (0.01 worse too) its best rate among those tried is 0.003. The repair's best may still lie above 0.01.
+
+## 2026-12-23 (20:35 UTC): T51 result, the divisor carries most of the grown state's harm; E22 and T52 set up
+- **T51 (INVESTIGATIVE; container, 120 runs, 112 min; `runs/T51_output.txt`): all three predictions met.** 28 of 30 initialisations kept; state length x1.94 at the switch. Median steps from the switch: meanfix 962, gradboth 1086, meangrad 1672, bothfix 2387.
+  - P1: gradboth is faster than meangrad, x1.54 [1.51, 1.58], 28 of 28.
+  - P2: correcting the divisor removes 0.86 [0.78, 1.00] of the grown state's harm.
+  - P3: gradboth is faster than bothfix, x1.98 [1.63, 2.34], 26 of 28.
+- **Reading (Result, one task and setting):** two harms. (1) The part of the gradient shared by the batch keeps disturbing learning. (2) The grown state slows learning through the final divisor. While (1) goes on, correcting (2) alone shows no gain, which is why T48, T49 and E20 found none. C3 returns as a partial cause, for a network that has already drifted.
+- **Where this matters:** centring the gradient from the start gives the full gain (E20), because the state then never grows. Harm (2) only counts once a network has drifted.
+- **E22 (CONFIRMATORY, `docs/04u_protocol_E22.md`; Mac, 160 runs):** T51 on 40 fresh initialisations.
+- **T52 (INVESTIGATIVE; container, 90 runs, initialisations 20400-20429, own data streams):** with the shared gradient stopped at step 1000, correct the divisor only forward (*gradfwd*) or only backward (*gradbwd*), against meangrad. **Prediction:** the backward correction recovers more (paired log(gradfwd / gradbwd) above 0), as the effective-learning-rate literature implies. **Kill:** the CI lies below 0. If it includes 0, undecided.

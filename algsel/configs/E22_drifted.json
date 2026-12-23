@@ -1,0 +1,239 @@
+{
+ "name": "E22_drifted",
+ "purpose": "CONFIRMATORY E22: docs/04u_protocol_E22.md",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "mom": 0.9,
+  "eval_every": 25,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "lr": 0.003,
+  "glog": true
+ },
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 20500,
+     "data_seed": 120500
+    },
+    {
+     "init_seed": 20501,
+     "data_seed": 120501
+    },
+    {
+     "init_seed": 20502,
+     "data_seed": 120502
+    },
+    {
+     "init_seed": 20503,
+     "data_seed": 120503
+    },
+    {
+     "init_seed": 20504,
+     "data_seed": 120504
+    },
+    {
+     "init_seed": 20505,
+     "data_seed": 120505
+    },
+    {
+     "init_seed": 20506,
+     "data_seed": 120506
+    },
+    {
+     "init_seed": 20507,
+     "data_seed": 120507
+    },
+    {
+     "init_seed": 20508,
+     "data_seed": 120508
+    },
+    {
+     "init_seed": 20509,
+     "data_seed": 120509
+    },
+    {
+     "init_seed": 20510,
+     "data_seed": 120510
+    },
+    {
+     "init_seed": 20511,
+     "data_seed": 120511
+    },
+    {
+     "init_seed": 20512,
+     "data_seed": 120512
+    },
+    {
+     "init_seed": 20513,
+     "data_seed": 120513
+    },
+    {
+     "init_seed": 20514,
+     "data_seed": 120514
+    },
+    {
+     "init_seed": 20515,
+     "data_seed": 120515
+    },
+    {
+     "init_seed": 20516,
+     "data_seed": 120516
+    },
+    {
+     "init_seed": 20517,
+     "data_seed": 120517
+    },
+    {
+     "init_seed": 20518,
+     "data_seed": 120518
+    },
+    {
+     "init_seed": 20519,
+     "data_seed": 120519
+    },
+    {
+     "init_seed": 20520,
+     "data_seed": 120520
+    },
+    {
+     "init_seed": 20521,
+     "data_seed": 120521
+    },
+    {
+     "init_seed": 20522,
+     "data_seed": 120522
+    },
+    {
+     "init_seed": 20523,
+     "data_seed": 120523
+    },
+    {
+     "init_seed": 20524,
+     "data_seed": 120524
+    },
+    {
+     "init_seed": 20525,
+     "data_seed": 120525
+    },
+    {
+     "init_seed": 20526,
+     "data_seed": 120526
+    },
+    {
+     "init_seed": 20527,
+     "data_seed": 120527
+    },
+    {
+     "init_seed": 20528,
+     "data_seed": 120528
+    },
+    {
+     "init_seed": 20529,
+     "data_seed": 120529
+    },
+    {
+     "init_seed": 20530,
+     "data_seed": 120530
+    },
+    {
+     "init_seed": 20531,
+     "data_seed": 120531
+    },
+    {
+     "init_seed": 20532,
+     "data_seed": 120532
+    },
+    {
+     "init_seed": 20533,
+     "data_seed": 120533
+    },
+    {
+     "init_seed": 20534,
+     "data_seed": 120534
+    },
+    {
+     "init_seed": 20535,
+     "data_seed": 120535
+    },
+    {
+     "init_seed": 20536,
+     "data_seed": 120536
+    },
+    {
+     "init_seed": 20537,
+     "data_seed": 120537
+    },
+    {
+     "init_seed": 20538,
+     "data_seed": 120538
+    },
+    {
+     "init_seed": 20539,
+     "data_seed": 120539
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "meanfix_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meanfix"
+     ],
+     "repair_at": 1000
+    },
+    {
+     "arm": "meangrad_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meangrad"
+     ],
+     "repair_at": 1000
+    },
+    {
+     "arm": "gradboth_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "gradboth"
+     ],
+     "repair_at": 1000
+    },
+    {
+     "arm": "bothfix_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "bothfix"
+     ],
+     "repair_at": 1000
+    }
+   ],
+   "bs": [
+    32
+   ]
+  }
+ ],
+ "axes": {}
+}

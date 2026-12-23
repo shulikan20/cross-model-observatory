@@ -106,12 +106,12 @@ class BitTF(nn.Module):
         z = z[:, -1]
         if s.keep_raw: s.z_raw = z.detach()      # state before any repair, for the growth log
         if s.mean0 is not None: z = z - (z.mean(0).detach() if s.route == "meanfwd" else z.mean(0)) + s.mean0      # repair "meanfix": the input-independent part of the state stays as at initialisation ("meanfwd": forward only, gradients not centred)
-        if s.route in ("meangrad", "gradboth"): z = z - z.mean(0) + z.mean(0).detach()      # forward unchanged, gradients centred over the batch
-        if s.route == "bwdfix":    # forward unchanged; the gradient passed upstream does not shrink as the state grows
+        if s.route in ("meangrad", "gradboth", "gradfwd", "gradbwd"): z = z - z.mean(0) + z.mean(0).detach()      # forward unchanged, gradients centred over the batch
+        if s.route in ("bwdfix", "gradbwd"):    # forward unchanged; the gradient passed upstream does not shrink as the state grows
             k = (z.std(-1, keepdim=True, unbiased=False) / s.route_sd0).detach(); z = z * k + (z - z * k).detach()
-        if s.route in ("fwdfix", "bothfix", "gradboth", "yoke"):    # fwdfix: read-out sees the state over a constant length, upstream gradient as in the plain network; yoke: signal and gradient shrunk by the growth of a plain twin
+        if s.route in ("fwdfix", "gradfwd", "bothfix", "gradboth", "yoke"):    # fwdfix: read-out sees the state over a constant length, upstream gradient as in the plain network; yoke: signal and gradient shrunk by the growth of a plain twin
             u = (z - z.mean(-1, keepdim=True)) / z.var(-1, keepdim=True, unbiased=False).add(1e-5).sqrt()
-            if s.route == "fwdfix": u = u + (u * (z.std(-1, keepdim=True, unbiased=False) / s.route_sd0) - u).detach()
+            if s.route in ("fwdfix", "gradfwd"): u = u + (u * (z.std(-1, keepdim=True, unbiased=False) / s.route_sd0) - u).detach()
             elif s.route in ("bothfix", "gradboth"): u = u * (z.std(-1, keepdim=True, unbiased=False) / s.route_sd0).detach()   # constant length forward and unshrunk upstream gradient, but that gradient stays at right angles to the state (unlike scalefix)
             else: u = u / s.yoke
             f = s.out(u * s.ln.weight + s.ln.bias).squeeze(-1)
@@ -126,7 +126,7 @@ class BitTF(nn.Module):
         """kinds: subset of {"center", "meanfix"}; x: inputs used for the initial mean state."""
         import copy
         c = copy.deepcopy(s)
-        route = next((k for k in kinds if k in ("meanfwd", "meangrad", "bwdfix", "fwdfix", "bothfix", "gradboth", "yoke")), None)   # gradboth: meangrad and bothfix together
+        route = next((k for k in kinds if k in ("meanfwd", "meangrad", "bwdfix", "fwdfix", "bothfix", "gradboth", "gradfwd", "gradbwd", "yoke")), None)   # grad*: meangrad together with bothfix, fwdfix or bwdfix
         if "meanfix" in kinds or "scalefix" in kinds or route:
             h = []; k = s.ln.register_forward_pre_hook(lambda mod, a: h.append(a[0].detach()))
             with torch.no_grad(): s(x)

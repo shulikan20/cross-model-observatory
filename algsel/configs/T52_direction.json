@@ -1,0 +1,190 @@
+{
+ "name": "T52_direction",
+ "purpose": "INVESTIGATIVE T52: does the final divisor harm a drifted network through the forward signal or the gradient?",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "mom": 0.9,
+  "eval_every": 25,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "lr": 0.003,
+  "glog": true
+ },
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 20400,
+     "data_seed": 120400
+    },
+    {
+     "init_seed": 20401,
+     "data_seed": 120401
+    },
+    {
+     "init_seed": 20402,
+     "data_seed": 120402
+    },
+    {
+     "init_seed": 20403,
+     "data_seed": 120403
+    },
+    {
+     "init_seed": 20404,
+     "data_seed": 120404
+    },
+    {
+     "init_seed": 20405,
+     "data_seed": 120405
+    },
+    {
+     "init_seed": 20406,
+     "data_seed": 120406
+    },
+    {
+     "init_seed": 20407,
+     "data_seed": 120407
+    },
+    {
+     "init_seed": 20408,
+     "data_seed": 120408
+    },
+    {
+     "init_seed": 20409,
+     "data_seed": 120409
+    },
+    {
+     "init_seed": 20410,
+     "data_seed": 120410
+    },
+    {
+     "init_seed": 20411,
+     "data_seed": 120411
+    },
+    {
+     "init_seed": 20412,
+     "data_seed": 120412
+    },
+    {
+     "init_seed": 20413,
+     "data_seed": 120413
+    },
+    {
+     "init_seed": 20414,
+     "data_seed": 120414
+    },
+    {
+     "init_seed": 20415,
+     "data_seed": 120415
+    },
+    {
+     "init_seed": 20416,
+     "data_seed": 120416
+    },
+    {
+     "init_seed": 20417,
+     "data_seed": 120417
+    },
+    {
+     "init_seed": 20418,
+     "data_seed": 120418
+    },
+    {
+     "init_seed": 20419,
+     "data_seed": 120419
+    },
+    {
+     "init_seed": 20420,
+     "data_seed": 120420
+    },
+    {
+     "init_seed": 20421,
+     "data_seed": 120421
+    },
+    {
+     "init_seed": 20422,
+     "data_seed": 120422
+    },
+    {
+     "init_seed": 20423,
+     "data_seed": 120423
+    },
+    {
+     "init_seed": 20424,
+     "data_seed": 120424
+    },
+    {
+     "init_seed": 20425,
+     "data_seed": 120425
+    },
+    {
+     "init_seed": 20426,
+     "data_seed": 120426
+    },
+    {
+     "init_seed": 20427,
+     "data_seed": 120427
+    },
+    {
+     "init_seed": 20428,
+     "data_seed": 120428
+    },
+    {
+     "init_seed": 20429,
+     "data_seed": 120429
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "meangrad_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meangrad"
+     ],
+     "repair_at": 1000
+    },
+    {
+     "arm": "gradfwd_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "gradfwd"
+     ],
+     "repair_at": 1000
+    },
+    {
+     "arm": "gradbwd_late",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "gradbwd"
+     ],
+     "repair_at": 1000
+    }
+   ],
+   "bs": [
+    32
+   ]
+  }
+ ],
+ "axes": {}
+}
