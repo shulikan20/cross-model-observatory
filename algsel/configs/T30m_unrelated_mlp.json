@@ -1,0 +1,116 @@
+{
+ "name": "T30m_unrelated_mlp",
+ "purpose": "INVESTIGATIVE T30m: unrelated easy task, MLP, SGD and Adam",
+ "base": {
+  "n": 30,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   15,
+   16,
+   17
+  ],
+  "bs": 32,
+  "steps": 20000,
+  "eval_every": 50,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "arch": "mlp",
+  "stop_A0": 3,
+  "width": 128,
+  "data_seed": 0,
+  "zero_B_probe": true
+ },
+ "axes": {
+  "o_bundle": [
+   {
+    "opt": "sgd",
+    "lr": 0.1
+   },
+   {
+    "opt": "adam",
+    "lr": 0.001
+   }
+  ],
+  "arm_bundle": [
+   {
+    "arm": "alone",
+    "cond": "A",
+    "post_zero": true,
+    "steps": 20000
+   },
+   {
+    "arm": "mixed0.8",
+    "cond": "mixed",
+    "lam": 0.8,
+    "steps": 20000
+   },
+   {
+    "arm": "aux-cue0.8",
+    "cond": "A",
+    "post_zero": true,
+    "steps": 20000,
+    "aux": {
+     "cond": "B",
+     "lam": 0.8
+    }
+   },
+   {
+    "arm": "aux-cue1.0",
+    "cond": "A",
+    "post_zero": true,
+    "steps": 20000,
+    "aux": {
+     "cond": "B",
+     "lam": 1.0
+    }
+   },
+   {
+    "arm": "aux-random",
+    "cond": "A",
+    "post_zero": true,
+    "steps": 20000,
+    "aux": {
+     "cond": "R"
+    }
+   },
+   {
+    "arm": "aux-parity",
+    "cond": "A",
+    "post_zero": true,
+    "steps": 20000,
+    "aux": {
+     "cond": "A",
+     "zero": true
+    }
+   }
+  ],
+  "init_seed": [
+   17400,
+   17401,
+   17402,
+   17403,
+   17404,
+   17405,
+   17406,
+   17407,
+   17408,
+   17409,
+   17410,
+   17411,
+   17412,
+   17413,
+   17414,
+   17415,
+   17416,
+   17417,
+   17418,
+   17419
+  ]
+ }
+}
