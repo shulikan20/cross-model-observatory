@@ -1,0 +1,152 @@
+{
+ "name": "T36_scale",
+ "purpose": "INVESTIGATIVE T36: does the drift matter only through the final normalisation's divisor?",
+ "base": {
+  "arch": "tf",
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "lr": 0.003,
+  "mom": 0.9,
+  "eval_every": 50,
+  "steps": 10000,
+  "stop_A0": 3
+ },
+ "grid": [
+  {
+   "init_seed": [
+    18500,
+    18501,
+    18502,
+    18503,
+    18504,
+    18505,
+    18506,
+    18507,
+    18508,
+    18509,
+    18510,
+    18511,
+    18512,
+    18513,
+    18514,
+    18515,
+    18516,
+    18517,
+    18518,
+    18519
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 64,
+     "steps": 10000
+    },
+    {
+     "arm": "helper",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 32,
+     "steps": 10000,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.5,
+      "lam": 1.0
+     }
+    },
+    {
+     "arm": "fix",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 64,
+     "steps": 10000,
+     "repair": [
+      "meanfix"
+     ]
+    },
+    {
+     "arm": "fix-half-data",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 32,
+     "steps": 10000,
+     "repair": [
+      "meanfix"
+     ]
+    },
+    {
+     "arm": "fix-helper",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 32,
+     "steps": 10000,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.5,
+      "lam": 1.0
+     },
+     "repair": [
+      "meanfix"
+     ]
+    },
+    {
+     "arm": "scalefix",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 64,
+     "steps": 10000,
+     "repair": [
+      "scalefix"
+     ]
+    },
+    {
+     "arm": "scalefix-half-data",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 32,
+     "steps": 10000,
+     "repair": [
+      "scalefix"
+     ]
+    },
+    {
+     "arm": "scalefix-helper",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 32,
+     "steps": 10000,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.5,
+      "lam": 1.0
+     },
+     "repair": [
+      "scalefix"
+     ]
+    }
+   ]
+  }
+ ],
+ "axes": {}
+}

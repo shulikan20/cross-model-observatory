@@ -105,20 +105,23 @@ class BitTF(nn.Module):
         for b in s.blocks: z = b(z, None)
         z = z[:, -1]
         if s.mean0 is not None: z = z - z.mean(0) + s.mean0      # repair "meanfix": the input-independent part of the state stays as at initialisation
-        f = s.out(s.ln(z)).squeeze(-1)
+        if s.sd0 is None: f = s.out(s.ln(z)).squeeze(-1)
+        else: f = s.out((z - z.mean(-1, keepdim=True)) / s.sd0 * s.ln.weight + s.ln.bias).squeeze(-1)   # repair "scalefix": final normalisation with a constant divisor
         if s.f0 is not None:                                      # repair "center": the initial function is subtracted, so there is nothing to unlearn
             with torch.no_grad(): f0 = s.f0[0](x)
             f = f - f0
         return f
-    mean0 = None; f0 = None
+    mean0 = None; f0 = None; sd0 = None
     def repair(s, kinds, x):
         """kinds: subset of {"center", "meanfix"}; x: inputs used for the initial mean state."""
         import copy
         c = copy.deepcopy(s)
-        if "meanfix" in kinds:
+        if "meanfix" in kinds or "scalefix" in kinds:
             h = []; k = s.ln.register_forward_pre_hook(lambda mod, a: h.append(a[0].detach()))
             with torch.no_grad(): s(x)
-            k.remove(); s.mean0 = h[0].mean(0)
+            k.remove()
+            if "meanfix" in kinds: s.mean0 = h[0].mean(0)
+            if "scalefix" in kinds: s.sd0 = h[0].var(-1, unbiased=False).add(1e-5).sqrt().mean()
         if "center" in kinds: s.f0 = [c]   # in a list: not registered, so never trained
 
 def run(cfg):

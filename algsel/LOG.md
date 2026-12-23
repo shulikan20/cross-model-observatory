@@ -999,3 +999,11 @@
   - **Prediction:** with SGD the fix shortens the plateau (CI above 0). With Adam the effect is smaller than with SGD, in median F. The similarity peak falls with the fix under both.
   - **Kill:** SGD's CI includes 0. The drift is then not a general cause of plateaus, only of ours.
 - **Addition (07:48 UTC, before any run with the fix):** an SGD pilot without the fix did not learn within 2,500 steps (accuracy 0.10), so the limit is set to 4,000 and SGD sizes may be bounds. In that pilot the input-specific spread grew as well (12 to about 215), not only the common part (2 to 235), so the fix may not be enough here. The prediction is unchanged.
+
+## 2026-12-23 (07:56 UTC): E17 result; T36 prediction
+- **E17 (CONFIRMATORY; Mac, 360 runs, 49 min; `runs/E17_output.txt`): CONFIRMED, P1, P2 and P3.** 60 fresh initialisations.
+  - P1: holding the common part fixed, no helper: x3.12 [2.86, 3.49], 60 of 60 networks faster.
+  - P2: the helper gives x2.43 [2.05, 3.25] in the plain network and x0.68 [0.55, 0.91] in the repaired one. Difference of the gains +1.38 [1.12, 1.66]; ratio of the gains -0.43 (limit 0.5).
+  - P3: under random labels the fix gives x4.23 [3.74, 4.76], a lower bound (28 of 60 never learn without it, none with it). Random labels still cost x0.40 in the repaired network.
+  - **Reading:** the helper speeds SGD up by stopping the drift. In a repaired network it only costs parity data. The protocol had no repaired arm with half the data, so "only costs data" is not yet shown (T36 adds it).
+- **T36 (INVESTIGATIVE; container, 160 runs, initialisations 18500-18519):** *scalefix* lets the common part drift but gives the final normalisation a constant divisor. **Prediction:** scalefix speeds up the parity against alone (CI above 0), and the helper then gains at most half of what it gains in the plain network. fix-helper is not faster than fix-half-data by more than x1.25 in median. **Kill:** scalefix's CI includes 0; the drift then hurts by another route than the divisor.
