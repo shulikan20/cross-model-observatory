@@ -1,0 +1,12 @@
+pairs: growth x6.6, effective units 142 -> 50 of 256, T unchanged 1588, at cap 0
+   pattern  speed-up x4.33 [3.91, 4.50]
+   even     speed-up x3.66 [3.24, 3.84]
+   shuffled speed-up x4.37 [3.97, 4.66]
+   pattern / even (log speed-up): 1.13 [1.04, 1.25]
+   shuffled / even (log speed-up): 1.14 [1.05, 1.26]
+parity: growth x10.7, effective units 142 -> 35 of 256, T unchanged 1488, at cap 0
+   pattern  speed-up x4.35 [3.60, 4.57]
+   even     speed-up x3.72 [3.32, 4.03]
+   shuffled speed-up x5.00 [4.22, 5.23]
+   pattern / even (log speed-up): 1.12 [1.03, 1.19]
+   shuffled / even (log speed-up): 1.23 [1.11, 1.32]
