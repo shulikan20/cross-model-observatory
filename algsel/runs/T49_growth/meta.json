@@ -1,0 +1,255 @@
+{
+ "grid": {
+  "name": "T49_growth",
+  "purpose": "INVESTIGATIVE T49: how much does the state grow in each arm, and is a constant divisor fast because the growth is harmless or because it no longer happens?",
+  "base": {
+   "arch": "tf",
+   "lin": {
+    "d": 10,
+    "alpha": 0.1
+   },
+   "probe_n": 1000,
+   "grp": "tf",
+   "opt": "sgd",
+   "mom": 0.9,
+   "eval_every": 25,
+   "steps": 10000,
+   "stop_A0": 3,
+   "n": 16,
+   "SA": [
+    0,
+    1,
+    2
+   ],
+   "SB": [
+    5,
+    6,
+    7
+   ],
+   "lr": 0.003,
+   "glog": true
+  },
+  "grid": [
+   {
+    "seed_bundle": [
+     {
+      "init_seed": 19900,
+      "data_seed": 119900
+     },
+     {
+      "init_seed": 19901,
+      "data_seed": 119901
+     },
+     {
+      "init_seed": 19902,
+      "data_seed": 119902
+     },
+     {
+      "init_seed": 19903,
+      "data_seed": 119903
+     },
+     {
+      "init_seed": 19904,
+      "data_seed": 119904
+     },
+     {
+      "init_seed": 19905,
+      "data_seed": 119905
+     },
+     {
+      "init_seed": 19906,
+      "data_seed": 119906
+     },
+     {
+      "init_seed": 19907,
+      "data_seed": 119907
+     },
+     {
+      "init_seed": 19908,
+      "data_seed": 119908
+     },
+     {
+      "init_seed": 19909,
+      "data_seed": 119909
+     },
+     {
+      "init_seed": 19910,
+      "data_seed": 119910
+     },
+     {
+      "init_seed": 19911,
+      "data_seed": 119911
+     },
+     {
+      "init_seed": 19912,
+      "data_seed": 119912
+     },
+     {
+      "init_seed": 19913,
+      "data_seed": 119913
+     },
+     {
+      "init_seed": 19914,
+      "data_seed": 119914
+     },
+     {
+      "init_seed": 19915,
+      "data_seed": 119915
+     },
+     {
+      "init_seed": 19916,
+      "data_seed": 119916
+     },
+     {
+      "init_seed": 19917,
+      "data_seed": 119917
+     },
+     {
+      "init_seed": 19918,
+      "data_seed": 119918
+     },
+     {
+      "init_seed": 19919,
+      "data_seed": 119919
+     }
+    ],
+    "arm_bundle": [
+     {
+      "arm": "alone",
+      "cond": "A",
+      "post_zero": true
+     },
+     {
+      "arm": "meanfix",
+      "cond": "A",
+      "post_zero": true,
+      "repair": [
+       "meanfix"
+      ]
+     },
+     {
+      "arm": "meangrad",
+      "cond": "A",
+      "post_zero": true,
+      "repair": [
+       "meangrad"
+      ]
+     },
+     {
+      "arm": "scalefix",
+      "cond": "A",
+      "post_zero": true,
+      "repair": [
+       "scalefix"
+      ]
+     },
+     {
+      "arm": "bothfix",
+      "cond": "A",
+      "post_zero": true,
+      "repair": [
+       "bothfix"
+      ]
+     },
+     {
+      "arm": "fwdfix",
+      "cond": "A",
+      "post_zero": true,
+      "repair": [
+       "fwdfix"
+      ]
+     },
+     {
+      "arm": "bwdfix",
+      "cond": "A",
+      "post_zero": true,
+      "repair": [
+       "bwdfix"
+      ]
+     },
+     {
+      "arm": "yoke",
+      "cond": "A",
+      "post_zero": true,
+      "repair": [
+       "yoke"
+      ]
+     }
+    ],
+    "bs": [
+     32
+    ]
+   }
+  ],
+  "axes": {}
+ },
+ "git": "0c83104bae21acac67febd3018a1c7c5292cb15d",
+ "python": "3.14.5",
+ "started": "2026-12-23 18:04:23",
+ "pip_freeze": [
+  "annotated-doc==0.0.7",
+  "annotated-types==0.8.0",
+  "anyio==4.16.0",
+  "click==8.5.1",
+  "cloudpickle==3.1.3",
+  "contourpy==1.4.0",
+  "cycler==0.12.1",
+  "fastapi==0.168.0",
+  "filelock==4.5.1",
+  "fonttools==4.69.1",
+  "fsspec==2026.9.0",
+  "h11==0.16.0",
+  "hf-xet==1.8.2",
+  "httpcore2==2.18.1",
+  "httpx2==2.18.1",
+  "huggingface_hub==2.7.0",
+  "idna==3.22",
+  "iniconfig==2.3.1",
+  "Jinja2==3.1.6",
+  "joblib==1.6.0",
+  "kernels==0.19.1",
+  "kiwisolver==1.5.1",
+  "markdown-it-py==4.3.0",
+  "MarkupSafe==3.0.4",
+  "matplotlib==3.11.2",
+  "mdurl==0.1.2",
+  "mpmath==1.3.0",
+  "narwhals==2.31.0",
+  "networkx==3.7",
+  "numpy==2.5.3",
+  "opentelemetry-api==1.46.1",
+  "packaging==26.4",
+  "pandas==3.0.5",
+  "pillow==13.0.0",
+  "pluggy==1.7.0",
+  "pyarrow==26.0.1",
+  "pydantic==2.14.4",
+  "pydantic_core==2.50.5",
+  "Pygments==2.21.0",
+  "pyparsing==3.3.3",
+  "pytest==9.2.0",
+  "python-dateutil==4.0.0",
+  "PyYAML==6.0.3",
+  "regex==2026.12.10",
+  "rich==15.0.0",
+  "safetensors==0.8.0",
+  "scikit-learn==1.10.0",
+  "scipy==1.18.1",
+  "setuptools==84.2.1",
+  "shellingham==1.5.4",
+  "starlette==1.10.0",
+  "sympy==1.14.0",
+  "threadpoolctl==3.8.0",
+  "tokenizers==0.23.3",
+  "tomlkit==0.15.3",
+  "torch==2.15.0",
+  "tqdm==4.70.1",
+  "transformers==5.27.1",
+  "truststore==0.10.5",
+  "typer==0.29.3",
+  "typing-inspection==0.4.5",
+  "typing_extensions==4.16.0",
+  "tzdata==2026.6",
+  "uvicorn==0.57.0"
+ ]
+}

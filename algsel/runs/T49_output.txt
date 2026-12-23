@@ -1,0 +1,27 @@
+alone    median T 2858, never 4, gain +0.00 [+0.00, +0.00]
+   growth to step 200 (x, median): length 1.65, common part 1.77, specific part 0.92
+   growth to step 400 (x, median): length 1.77, common part 1.93, specific part 0.91
+meanfix  median T 812, never 0, gain +1.34 [+1.25, +1.70]
+   growth to step 200 (x, median): length 1.07, common part 1.10, specific part 0.97
+   growth to step 400 (x, median): length 1.10, common part 1.08, specific part 0.97
+meangrad median T 825, never 0, gain +1.30 [+1.24, +1.63]
+   growth to step 200 (x, median): length 1.07, common part 1.09, specific part 0.97
+   growth to step 400 (x, median): length 1.08, common part 1.08, specific part 0.98
+scalefix median T 512, never 0, gain +1.67 [+1.46, +1.88]
+   growth to step 200 (x, median): length 0.74, common part 0.67, specific part 1.01
+   growth to step 400 (x, median): length 0.65, common part 0.50, specific part 1.07
+bothfix  median T 3262, never 5, gain -0.04 [-0.13, +0.00]
+   growth to step 200 (x, median): length 1.82, common part 1.98, specific part 0.91
+   growth to step 400 (x, median): length 1.99, common part 2.14, specific part 0.90
+fwdfix   median T 3550, never 5, gain -0.03 [-0.06, +0.00]
+   growth to step 200 (x, median): length 1.62, common part 1.73, specific part 0.92
+   growth to step 400 (x, median): length 1.72, common part 1.85, specific part 0.92
+bwdfix   median T 2849, never 4, gain +0.05 [+0.00, +0.16]
+   growth to step 200 (x, median): length 1.90, common part 2.04, specific part 0.91
+   growth to step 400 (x, median): length 2.13, common part 2.33, specific part 0.89
+yoke     median T 1100, never 0, gain +1.06 [+0.96, +1.42]
+   growth to step 200 (x, median): length 1.05, common part 1.06, specific part 0.97
+   growth to step 400 (x, median): length 1.05, common part 1.06, specific part 0.97
+P1 length growth to step 400, scalefix share of alone's log growth: -0.75; alone minus scalefix +0.98 [+0.54, +1.02]
+P2 bothfix share of scalefix's gain: -0.02 [-0.08, 0.00]
+P3 divisor imposed on yoke when it learns: median 1.84, range 1.57 to 2.19; plain network's own growth when it learns: median 1.22
