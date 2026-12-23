@@ -1,0 +1,11 @@
+alone        n 20 median T 7836
+half-bit     n 20 median T 3942
+half-cue     n 20 median T 1700
+half-bit vs alone            log +0.78 [+0.40, +1.29] x2.19, helped 0.90
+half-cue vs alone            log +1.69 [+1.14, +1.99] x5.42, helped 0.95
+alone        n 20 median T 12486
+half-bit     n 20 median T 7297
+half-cue     n 20 median T 20000
+half-bit vs alone            log +0.56 [+0.09, +0.97] x1.74, helped 0.70
+half-cue vs alone            log -0.25 [-0.56, +0.06] x0.78, helped 0.30
+never learned within 20000: {('deg4', 'half-bit'): 3, ('n24', 'half-bit'): 1, ('deg4', 'alone'): 5, ('n24', 'alone'): 4, ('deg4', 'half-cue'): 11, ('n24', 'half-cue'): 0}
