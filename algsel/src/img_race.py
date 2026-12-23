@@ -23,8 +23,16 @@ def patch(x, c, size, amp):
     """Write amp*c into the top-left size x size corner (c=0 removes the patch)."""
     x = x.clone(); v = x[:, :196].view(-1, 14, 14); v[:, :size, :size] = (amp * c)[:, None, None]; return x
 class ImgDrive(Drive):
-    def __init__(s, size, amp, N, seed=2024, chunk=None, pair=False):
+    def __init__(s, size, amp, N, seed=2024, chunk=None, pair=False, quads=False):
         g = torch.Generator().manual_seed(seed); X, Y = pairs("train") if pair else data()["train"]; s.chunk = chunk; s.h = []; perm = torch.randperm(len(X), generator=g)
+        if pair and quads:      # each quad = all 4 combinations of (odd, even) left and right digits: single-digit effects cancel exactly
+            X, Y = data()["train"]; O, E = (torch.nonzero(Y == v)[:, 0] for v in (1., -1.)); k = N // 8
+            O, E = O[torch.randperm(len(O), generator=g)], E[torch.randperm(len(E), generator=g)]
+            for h in range(2):
+                L, R = [(P[(2 * h) * k:(2 * h + 1) * k], v) for P, v in ((O, 1.), (E, -1.))], [(P[(2 * h + 1) * k:(2 * h + 2) * k], v) for P, v in ((O, 1.), (E, -1.))]
+                x = torch.cat([torch.cat([X[i], X[j]], 1) for i, _ in L for j, _ in R]); y = torch.cat([torch.full((k,), u * v) for _, u in L for _, v in R])
+                x, y = x.repeat(2, 1), y.repeat(2); c = torch.ones(len(y)); c[len(y) // 2:] = -1; s.h.append((patch(x, c, size, amp), y, c))
+            return
         for h in range(2):      # disjoint halves, balanced labels, each image with both patch signs
             p = perm[h::2]; idx = torch.cat([p[Y[p] == v][:N // 4] for v in (-1., 1.)]).repeat(2); c = torch.ones(len(idx)); c[len(idx) // 2:] = -1
             s.h.append((patch(X[idx], c, size, amp), Y[idx], c))
@@ -38,7 +46,7 @@ def run(cfg):
     g = torch.Generator().manual_seed(cfg["data_seed"]); gp = torch.Generator().manual_seed(12345)
     ct = torch.randint(0, 2, (len(Xt),), generator=gp).float() * 2 - 1
     probes = {"accA0": (patch(Xt, 0 * ct, sz, amp), Yt), "accA": (patch(Xt, ct, sz, amp), Yt), "accB": (patch(Xt, ct, sz, amp), ct), "prefA": (patch(Xt, -Yt, sz, amp), Yt)}
-    pd = cfg.get("pdiag"); drive = pd and ImgDrive(sz, amp, pd["n"], chunk=pd.get("chunk"), pair=pair); log, pdlog, t0 = [], [], time.time()
+    pd = cfg.get("pdiag"); drive = pd and ImgDrive(sz, amp, pd["n"], chunk=pd.get("chunk"), pair=pair, quads=pd.get("quads", False)); log, pdlog, t0 = [], [], time.time()
     for step in range(cfg["steps"] + 1):
         if pd and step % pd["every"] == 0 and step <= pd["until"]: pdlog.append({"step": step, **drive(m, pd["lam"])})
         if step % cfg["eval_every"] == 0:

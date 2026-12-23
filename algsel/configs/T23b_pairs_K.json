@@ -1,0 +1,117 @@
+{
+ "name": "T23b_pairs_K",
+ "purpose": "T23b: valid drive measurement for the T23 cue-only runs",
+ "base": {
+  "module": "img_race",
+  "size": 2,
+  "width": 256,
+  "bs": 64,
+  "data_seed": 0,
+  "eval_every": 50,
+  "steps": 10000,
+  "thr": 0.7,
+  "stop_A0": 0.76,
+  "pair": true,
+  "thr2": 0.75
+ },
+ "grid": [
+  {
+   "o_bundle": [
+    {
+     "grp": "pair_sgd",
+     "opt": "sgd",
+     "lr": 0.03
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "R",
+     "cond": "R",
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 0.5,
+      "n": 8192,
+      "quads": true
+     }
+    },
+    {
+     "arm": "cue0.8",
+     "cond": "B",
+     "lam": 0.8,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 0.8,
+      "n": 8192,
+      "quads": true
+     }
+    },
+    {
+     "arm": "cue0.9",
+     "cond": "B",
+     "lam": 0.9,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 0.9,
+      "n": 8192,
+      "quads": true
+     }
+    },
+    {
+     "arm": "cue1.0",
+     "cond": "B",
+     "lam": 1.0,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 1.0,
+      "n": 8192,
+      "quads": true
+     }
+    }
+   ]
+  }
+ ],
+ "axes": {
+  "init_seed": [
+   15100,
+   15101,
+   15102,
+   15103,
+   15104,
+   15105,
+   15106,
+   15107,
+   15108,
+   15109
+  ],
+  "cue_bundle": [
+   {
+    "cue": "amp0.05",
+    "amp": 0.05
+   },
+   {
+    "cue": "amp0.1",
+    "amp": 0.1
+   },
+   {
+    "cue": "amp0.3",
+    "amp": 0.3
+   },
+   {
+    "cue": "amp1.0",
+    "amp": 1.0
+   }
+  ]
+ }
+}
