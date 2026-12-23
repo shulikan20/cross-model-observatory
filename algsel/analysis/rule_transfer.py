@@ -1,6 +1,7 @@
 """Rule B unchanged (E12) on a new grid. Usage: rule_transfer.py RUN[,RUN2] ; reads runs/<RUN>_extract.json.
 Arms may have different numbers of seeds; F is the median paired log(T_alone/T_mixed)."""
 import json, sys, collections, numpy as np
+TK = sys.argv[2] if len(sys.argv) > 2 else "T"   # T, or T2 for the second threshold
 CAPS = {"default": 20000}; D = collections.defaultdict(dict); G = []
 for R in sys.argv[1].split(","):
     cap = json.load(open(f"configs/{R}.json"))["base"]["steps"]
@@ -12,7 +13,7 @@ def clock(q, step, T, CAP):
     if I[-1] >= T: return np.interp(T, I, step)
     ql = np.mean(np.maximum(q[-10:], 0)); return min(CAP, step[-1] + (T - I[-1]) / ql) if ql > 0 else CAP
 for k in dict.fromkeys(G):
-    CAP = CAPS[k]; t = lambda o: o["T"] or CAP; A, Rr = D[k + ("A",)], D[k + ("R",)]; TA = np.median([t(o) for o in A.values()])
+    CAP = CAPS[k]; t = lambda o: o[TK] or CAP; A, Rr = D[k + ("A",)], D[k + ("R",)]; TA = np.median([t(o) for o in A.values()])
     med = lambda arm, key: np.median([o[key] for o in D[k + (arm,)].values()], 0)
     sr = np.array(next(iter(Rr.values()))["step"]); pre = sr <= max(1500, sr[5]); K0, Ko0 = (np.mean(np.maximum(med("R", z), 0)[pre]) for z in ("K_hid", "K_out")); frozen = Ko0 == 0; Ko0 = Ko0 or 1.0
     for l in sorted(a[5:] for a in (x[-1] for x in list(D) if x[:2] == k) if a.startswith("mixed")):

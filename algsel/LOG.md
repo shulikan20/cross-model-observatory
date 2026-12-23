@@ -832,3 +832,13 @@
 - **Not predicted:** the error term alone (q = r) gives the best size for frozen (0.10) and Adam (0.25; sign 12/12, though always harm). Adam never shows help in any of 12 cells.
 - The rule "cue speed > 0.12" (C) also gets 9/9 in deg4 and deg2, but fails on size order in deg2 (-0.25).
 - **E14 pre-registered** (`docs/04n_protocol_E14.md`): error-only rule for Adam and frozen output.
+
+## 2026-12-23 (00:45 UTC): T22 result (images); T23 prediction (written before running)
+- **T22 (INVESTIGATIVE; container, 640 runs, 20 min; `runs/T22_output.txt`): the stated kill for SGD help is met.** On odd-vs-even digits no cell shows help under SGD or Adam (0/24); all 24 are harmful.
+  - **Rule B fails here for SGD**: sign 7/12, median error 0.65, always towards too much help. E.g. patch 0.1 at 0.8: observed -0.24, predicted +0.53.
+  - Error-only (q = r): sign 24/24 (all harm), median error 0.26 for SGD and 0.15 for Adam, overstating the harm.
+  - Limits: all patches are learned quickly (2-17% of the digit task's time).
+- **Diagnosis (hypothesis):** rule B compares the cue-grown network with a network that has learned nothing. That is right for a parity, where the network sits on a plateau with small output weights. Digits are learned from step one and grow the output by themselves, so the cue's growth is redundant.
+- **T23 (INVESTIGATIVE; container), a direct test:** two digits side by side, label = whether their odd/even signs agree. No single digit predicts it, so training starts with a plateau (accuracy near 50% for roughly 700 steps, output weights flat). Same patch cue, strengths 0.05-1, reliability 0.8/0.9/1.0, SGD 0.03 and Adam 0.0002, initialisations 15100-15109. Learning time = 70% accuracy with the patch removed (escape from the plateau); second threshold 75%. Both were chosen from alone runs.
+  - **Prediction:** under SGD at least 3 of 12 cells show help (CI above 0), at weaker patches and lower reliability; under Adam none. Rule B's sign is right in at least 80% of decisive SGD cells.
+  - **Kill:** no helpful SGD cell. The plateau explanation is then wrong, and help would be limited to synthetic parities.

@@ -1,0 +1,213 @@
+{
+ "name": "T23_pairs",
+ "purpose": "INVESTIGATIVE T23: does help return on images when the hard task has a plateau",
+ "base": {
+  "module": "img_race",
+  "size": 2,
+  "width": 256,
+  "bs": 64,
+  "data_seed": 0,
+  "eval_every": 50,
+  "steps": 10000,
+  "thr": 0.7,
+  "stop_A0": 0.76,
+  "pair": true,
+  "thr2": 0.8
+ },
+ "grid": [
+  {
+   "o_bundle": [
+    {
+     "grp": "pair_sgd",
+     "opt": "sgd",
+     "lr": 0.03
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "A",
+     "cond": "A"
+    },
+    {
+     "arm": "R",
+     "cond": "R",
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 0.5,
+      "n": 4096
+     }
+    },
+    {
+     "arm": "mixed0.8",
+     "cond": "mixed",
+     "lam": 0.8
+    },
+    {
+     "arm": "cue0.8",
+     "cond": "B",
+     "lam": 0.8,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 0.8,
+      "n": 4096
+     }
+    },
+    {
+     "arm": "mixed0.9",
+     "cond": "mixed",
+     "lam": 0.9
+    },
+    {
+     "arm": "cue0.9",
+     "cond": "B",
+     "lam": 0.9,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 0.9,
+      "n": 4096
+     }
+    },
+    {
+     "arm": "mixed1.0",
+     "cond": "mixed",
+     "lam": 1.0
+    },
+    {
+     "arm": "cue1.0",
+     "cond": "B",
+     "lam": 1.0,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 1.0,
+      "n": 4096
+     }
+    }
+   ]
+  },
+  {
+   "o_bundle": [
+    {
+     "grp": "pair_adam",
+     "opt": "adam",
+     "lr": 0.0002
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "A",
+     "cond": "A"
+    },
+    {
+     "arm": "R",
+     "cond": "R",
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 0.5,
+      "n": 4096
+     }
+    },
+    {
+     "arm": "mixed0.8",
+     "cond": "mixed",
+     "lam": 0.8
+    },
+    {
+     "arm": "cue0.8",
+     "cond": "B",
+     "lam": 0.8,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 0.8,
+      "n": 4096
+     }
+    },
+    {
+     "arm": "mixed0.9",
+     "cond": "mixed",
+     "lam": 0.9
+    },
+    {
+     "arm": "cue0.9",
+     "cond": "B",
+     "lam": 0.9,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 0.9,
+      "n": 4096
+     }
+    },
+    {
+     "arm": "mixed1.0",
+     "cond": "mixed",
+     "lam": 1.0
+    },
+    {
+     "arm": "cue1.0",
+     "cond": "B",
+     "lam": 1.0,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 100,
+      "until": 4000,
+      "lam": 1.0,
+      "n": 4096
+     }
+    }
+   ]
+  }
+ ],
+ "axes": {
+  "init_seed": [
+   15100,
+   15101,
+   15102,
+   15103,
+   15104,
+   15105,
+   15106,
+   15107,
+   15108,
+   15109
+  ],
+  "cue_bundle": [
+   {
+    "cue": "amp0.05",
+    "amp": 0.05
+   },
+   {
+    "cue": "amp0.1",
+    "amp": 0.1
+   },
+   {
+    "cue": "amp0.3",
+    "amp": 0.3
+   },
+   {
+    "cue": "amp1.0",
+    "amp": 1.0
+   }
+  ]
+ }
+}
