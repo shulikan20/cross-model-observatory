@@ -1,0 +1,132 @@
+{
+ "name": "T30_unrelated",
+ "purpose": "INVESTIGATIVE T30: does an unrelated easy task speed up the parity in the SGD transformer",
+ "base": {
+  "arch": "tf",
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "bs": 64,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "lr": 0.003,
+  "mom": 0.9,
+  "eval_every": 100,
+  "steps": 10000,
+  "stop_A0": 3
+ },
+ "grid": [
+  {
+   "init_seed": [
+    17300,
+    17301,
+    17302,
+    17303,
+    17304,
+    17305,
+    17306,
+    17307,
+    17308,
+    17309,
+    17310,
+    17311,
+    17312,
+    17313,
+    17314,
+    17315,
+    17316,
+    17317,
+    17318,
+    17319,
+    17320,
+    17321,
+    17322,
+    17323,
+    17324,
+    17325,
+    17326,
+    17327,
+    17328,
+    17329,
+    17330,
+    17331,
+    17332,
+    17333,
+    17334,
+    17335,
+    17336,
+    17337,
+    17338,
+    17339
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 10000
+    },
+    {
+     "arm": "mixed0.8",
+     "cond": "mixed",
+     "lam": 0.8,
+     "steps": 10000
+    },
+    {
+     "arm": "aux-cue0.8",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 10000,
+     "aux": {
+      "cond": "B",
+      "lam": 0.8
+     }
+    },
+    {
+     "arm": "aux-cue1.0",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 10000,
+     "aux": {
+      "cond": "B",
+      "lam": 1.0
+     }
+    },
+    {
+     "arm": "aux-random",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 10000,
+     "aux": {
+      "cond": "R"
+     }
+    },
+    {
+     "arm": "aux-parity",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 10000,
+     "aux": {
+      "cond": "A",
+      "zero": true
+     }
+    }
+   ]
+  }
+ ],
+ "axes": {}
+}

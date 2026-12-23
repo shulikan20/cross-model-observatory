@@ -14,3 +14,9 @@ def test_resetting_everything_equals_a_fresh_start_except_momentum():
 def test_offset_hides_the_cue():
     a = P.run({**B, "cond": "mixed", "lam": .9, "offset": 2.2}); b = P.run({**B, "cond": "mixed", "lam": .9})
     assert a["log"][-1]["a_norm"] != b["log"][-1]["a_norm"]
+def test_aux_task_carries_no_parity_information():
+    g = torch.Generator().manual_seed(3); x, y = P.sample(16, [0, 1, 2], [5, 6, 7], "B", 40000, g, {"d": 10, "alpha": .1}, .8)
+    assert abs((y * x[:, [0, 1, 2]].prod(1)).mean()) < .02
+def test_aux_changes_training_only_when_set():
+    c = {**B, "post_zero": True}; a, b, z = P.run(c), P.run({**c, "aux": None}), P.run({**c, "aux": {"cond": "B", "lam": .8}})
+    assert a["log"] == b["log"] and a["log"] != z["log"]

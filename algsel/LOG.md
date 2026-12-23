@@ -922,3 +922,15 @@
   - **Supported** iff, over the 6 cells: Spearman >= 0.8, median |error| <= 0.35, and lower error than rule B. **Expected failure:** the 1.0 cell, predicted far too low.
   - **Kill:** Spearman < 0.5 or error not below rule B's.
 - **New working hypothesis (H21):** in the SGD transformer a network with nothing to learn becomes *unresponsive*, and a weak cue helps by preventing that. T28 tests a consequence: the help should be stored in the network, and random-label training should not give it.
+
+## 2026-12-23 (03:50 UTC): T27, T29 and T28 results; T30 prediction
+- **T27 (INVESTIGATIVE; container, 210 runs): prediction supported.** Help against no cue by reliability: 0.6 x1.87, 0.7 x2.44, **0.8 x2.58**, 0.9 x2.00, 0.95 x1.61, 1.0 x1.04 (CI includes no effect). Primary F(0.9) - F(1.0) = +0.68 [+0.45, +1.01]. An imperfect cue helps more than a perfect one.
+- **T29 (blind test of rule Bt on T27; predictions committed in 19e71c5 before T27's results were opened): supported.** Spearman +0.94, median error 0.34 (limit 0.35, so only just), rule B 0.63. It predicted the hump and its peak at 0.8. The 1.0 cell is badly missed as announced (-1.77 vs +0.04). Rule B also gets the order right (+0.94) but the wrong sign at 0.9 and 0.95.
+  - Limits: same cue and setting that suggested the rule, new reliabilities and seeds. It is not a test on a new task.
+- **T28 (INVESTIGATIVE; Mac, 480 runs): stated kill met; "the help is stored" is wrong.** From the switch on, against scratch: after 1,200 cue steps x0.50 [0.41, 0.63], with the cue input silent x0.54, after 400 cue steps x0.41, after random labels x0.50. The cue is no better than random labels (x0.96 [0.82, 1.33]). Cue present throughout: x3.10 [2.43, 3.80].
+  - Loss-only (the network never sees the cue): x0.45 [0.42, 0.50], harmful as predicted.
+  - Resets: only block 0 matters, and resetting it *improves* matters (x0.87 instead of x0.50). The damage from earlier training sits in the first block.
+- **H21 refined:** responsiveness is not stored; it falls once there is nothing to learn, and a continuing learnable signal keeps it up.
+- **T30 (INVESTIGATIVE; Mac, 240 runs, fresh initialisations 17300-17339):** each step adds a second batch from another task on the same output. The parity batches are identical in all arms and carry no cue. Second batch: the cue task (label = the cue's vote, independent of the parity; reliability 0.8 or 1.0), random labels, or more parity data. Reference: the usual mixed cue at 0.8.
+  - **Prediction:** the unrelated cue task speeds up the parity against alone and against random labels (both CIs above 0) at 0.8. Random labels do not help.
+  - **Kill:** aux-cue0.8 vs alone has a CI including or below 0. Keeping the network busy is then not enough and the cue's agreement with the label matters.

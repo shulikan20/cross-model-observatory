@@ -1,0 +1,9 @@
+0.6   observed +0.63 [+0.51, +0.72] | Bt +0.81 B +0.28 r -0.02
+0.7   observed +0.89 [+0.81, +1.08] | Bt +1.20 B +0.80 r -0.12
+0.8   observed +0.95 [+0.85, +1.20] | Bt +1.34 B +0.89 r -0.33
+0.9   observed +0.69 [+0.55, +0.88] | Bt +0.80 B -0.21 r -0.79
+0.95  observed +0.47 [+0.29, +0.63] | Bt +0.11 B -1.04 r -1.30
+1.0   observed +0.04 [-0.38, +0.33] | Bt -1.77 B -1.77 r -1.77
+Bt  spearman +0.94 median |err| 0.34
+B   spearman +0.94 median |err| 0.63
+r   spearman +0.60 median |err| 1.38
