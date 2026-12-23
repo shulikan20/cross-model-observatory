@@ -1,0 +1,240 @@
+{
+ "grid": {
+  "name": "T53_noise_sign",
+  "purpose": "INVESTIGATIVE T53: does step noise decide whether a cue helps or hinders? LOG.md",
+  "base": {
+   "arch": "tf",
+   "lin": {
+    "d": 10,
+    "alpha": 0.1
+   },
+   "probe_n": 1000,
+   "grp": "tf",
+   "opt": "sgd",
+   "lr": 0.003,
+   "mom": 0.9,
+   "eval_every": 25,
+   "steps": 10000,
+   "stop_A0": 3,
+   "n": 16,
+   "SA": [
+    0,
+    1,
+    2
+   ],
+   "SB": [
+    5,
+    6,
+    7
+   ]
+  },
+  "grid": [
+   {
+    "seed_bundle": [
+     {
+      "init_seed": 20500,
+      "data_seed": 120500
+     },
+     {
+      "init_seed": 20501,
+      "data_seed": 120501
+     },
+     {
+      "init_seed": 20502,
+      "data_seed": 120502
+     },
+     {
+      "init_seed": 20503,
+      "data_seed": 120503
+     },
+     {
+      "init_seed": 20504,
+      "data_seed": 120504
+     },
+     {
+      "init_seed": 20505,
+      "data_seed": 120505
+     },
+     {
+      "init_seed": 20506,
+      "data_seed": 120506
+     },
+     {
+      "init_seed": 20507,
+      "data_seed": 120507
+     },
+     {
+      "init_seed": 20508,
+      "data_seed": 120508
+     },
+     {
+      "init_seed": 20509,
+      "data_seed": 120509
+     },
+     {
+      "init_seed": 20510,
+      "data_seed": 120510
+     },
+     {
+      "init_seed": 20511,
+      "data_seed": 120511
+     },
+     {
+      "init_seed": 20512,
+      "data_seed": 120512
+     },
+     {
+      "init_seed": 20513,
+      "data_seed": 120513
+     },
+     {
+      "init_seed": 20514,
+      "data_seed": 120514
+     },
+     {
+      "init_seed": 20515,
+      "data_seed": 120515
+     },
+     {
+      "init_seed": 20516,
+      "data_seed": 120516
+     },
+     {
+      "init_seed": 20517,
+      "data_seed": 120517
+     },
+     {
+      "init_seed": 20518,
+      "data_seed": 120518
+     },
+     {
+      "init_seed": 20519,
+      "data_seed": 120519
+     }
+    ],
+    "arm_bundle": [
+     {
+      "arm": "nocue",
+      "cond": "A",
+      "lin": {
+       "d": 10,
+       "alpha": 0.0
+      }
+     },
+     {
+      "arm": "cue0.8",
+      "cond": "mixed",
+      "lam": 0.8
+     },
+     {
+      "arm": "cue1.0",
+      "cond": "mixed",
+      "lam": 1.0
+     },
+     {
+      "arm": "nocue+meangrad",
+      "cond": "A",
+      "lin": {
+       "d": 10,
+       "alpha": 0.0
+      },
+      "repair": [
+       "meangrad"
+      ]
+     },
+     {
+      "arm": "cue0.8+meangrad",
+      "cond": "mixed",
+      "lam": 0.8,
+      "repair": [
+       "meangrad"
+      ]
+     },
+     {
+      "arm": "cue1.0+meangrad",
+      "cond": "mixed",
+      "lam": 1.0,
+      "repair": [
+       "meangrad"
+      ]
+     }
+    ],
+    "bs": [
+     32,
+     128,
+     512
+    ]
+   }
+  ],
+  "axes": {}
+ },
+ "git": "40e3cdd74d8370bb86952eeb00281a89e73fd558",
+ "python": "3.14.5",
+ "started": "2026-12-23 22:29:32",
+ "pip_freeze": [
+  "annotated-doc==0.0.7",
+  "annotated-types==0.8.0",
+  "anyio==4.16.0",
+  "click==8.5.1",
+  "cloudpickle==3.1.3",
+  "contourpy==1.4.0",
+  "cycler==0.12.1",
+  "fastapi==0.168.0",
+  "filelock==4.5.1",
+  "fonttools==4.69.1",
+  "fsspec==2026.9.0",
+  "h11==0.16.0",
+  "hf-xet==1.8.2",
+  "httpcore2==2.18.1",
+  "httpx2==2.18.1",
+  "huggingface_hub==2.7.0",
+  "idna==3.22",
+  "iniconfig==2.3.1",
+  "Jinja2==3.1.6",
+  "joblib==1.6.0",
+  "kernels==0.19.1",
+  "kiwisolver==1.5.1",
+  "markdown-it-py==4.3.0",
+  "MarkupSafe==3.0.4",
+  "matplotlib==3.11.2",
+  "mdurl==0.1.2",
+  "mpmath==1.3.0",
+  "narwhals==2.31.0",
+  "networkx==3.7",
+  "numpy==2.5.3",
+  "opentelemetry-api==1.46.1",
+  "packaging==26.4",
+  "pandas==3.0.5",
+  "pillow==13.0.0",
+  "pluggy==1.7.0",
+  "pyarrow==26.0.1",
+  "pydantic==2.14.4",
+  "pydantic_core==2.50.5",
+  "Pygments==2.21.0",
+  "pyparsing==3.3.3",
+  "pytest==9.2.0",
+  "python-dateutil==4.0.0",
+  "PyYAML==6.0.3",
+  "regex==2026.12.10",
+  "rich==15.0.0",
+  "safetensors==0.8.0",
+  "scikit-learn==1.10.0",
+  "scipy==1.18.1",
+  "setuptools==84.2.1",
+  "shellingham==1.5.4",
+  "starlette==1.10.0",
+  "sympy==1.14.0",
+  "threadpoolctl==3.8.0",
+  "tokenizers==0.23.3",
+  "tomlkit==0.15.3",
+  "torch==2.15.0",
+  "tqdm==4.70.1",
+  "transformers==5.27.1",
+  "truststore==0.10.5",
+  "typer==0.29.3",
+  "typing-inspection==0.4.5",
+  "typing_extensions==4.16.0",
+  "tzdata==2026.6",
+  "uvicorn==0.57.0"
+ ]
+}

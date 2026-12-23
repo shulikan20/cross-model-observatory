@@ -1,0 +1,36 @@
+cue0.8             batch 128 median T 425, never 0
+cue0.8             batch  32 median T 688, never 0
+cue0.8             batch 512 median T 325, never 0
+cue0.8+meangrad    batch 128 median T 438, never 0
+cue0.8+meangrad    batch  32 median T 712, never 1
+cue0.8+meangrad    batch 512 median T 375, never 0
+cue1.0             batch 128 median T 1088, never 0
+cue1.0             batch  32 median T 2200, never 2
+cue1.0             batch 512 median T 775, never 0
+cue1.0+meangrad    batch 128 median T 3575, never 8
+cue1.0+meangrad    batch  32 median T 10000, never 13
+cue1.0+meangrad    batch 512 median T 2312, never 1
+nocue              batch 128 median T 1225, never 0
+nocue              batch  32 median T 3725, never 1
+nocue              batch 512 median T 638, never 0
+nocue+meangrad     batch 128 median T 525, never 0
+nocue+meangrad     batch  32 median T 825, never 0
+nocue+meangrad     batch 512 median T 462, never 0
+F cue0.8 batch 32                            +1.54 [+1.39, +1.73] x4.65, above 0 in 20/20
+F cue0.8+meangrad batch 32                   +0.08 [-0.05, +0.20] x1.08, above 0 in 12/20
+F cue0.8 batch 128                           +0.91 [+0.72, +1.15] x2.48, above 0 in 20/20
+F cue0.8+meangrad batch 128                  +0.18 [+0.09, +0.20] x1.20, above 0 in 15/20
+F cue0.8 batch 512                           +0.72 [+0.55, +0.87] x2.04, above 0 in 20/20
+F cue0.8+meangrad batch 512                  +0.20 [+0.11, +0.29] x1.22, above 0 in 16/20
+F cue1.0 batch 32                            +0.25 [+0.09, +0.74] x1.29, above 0 in 15/20
+F cue1.0+meangrad batch 32                   -2.34 [-2.79, -2.22] x0.10, above 0 in 0/20
+F cue1.0 batch 128                           -0.05 [-0.22, +0.20] x0.95, above 0 in 9/20
+F cue1.0+meangrad batch 128                  -1.94 [-2.45, -1.44] x0.14, above 0 in 0/20
+F cue1.0 batch 512                           -0.17 [-0.29, +0.08] x0.84, above 0 in 6/20
+F cue1.0+meangrad batch 512                  -1.37 [-1.72, -1.04] x0.26, above 0 in 0/20
+P1 plain, batch 32                           +1.54 [+1.39, +1.73] x4.65, above 0 in 20/20
+   MET
+P2 gradient centred, batch 32                +0.08 [-0.05, +0.20] x1.08, above 0 in 12/20
+   undecided
+P3 plain, batch 32 minus 512                 +0.80 [+0.76, +0.85] x2.22, above 0 in 18/20
+   difference only
