@@ -1081,3 +1081,6 @@
   - Together with T42: under SGD at these settings the repair is not a known trick in disguise; under Adam a zero output start does as well.
   - I ran the analysis once before the last runs were in; it crashed on a missing run and showed no numbers.
 - **E19 (CONFIRMATORY, `docs/04r_protocol_E19.md`; Mac, 240 runs):** P1, the repair's gain is larger at batch 32 than at 256; P2, it beats zero-out at 32. Fresh networks, each with its own data.
+
+## 2026-12-23 (15:20 UTC): T46 prediction
+- **T46 (INVESTIGATIVE; container, 192 runs, initialisations 19600-19615, own data streams):** the objection to T45 is that 0.003 may suit the repair and not its rivals. Three bits, SGD, batch 32, rates 0.001 to 0.03; alone, zero-out, meanfix, each at its best rate. **Prediction:** meanfix beats both (each CI above 0). **Kill:** either CI includes 0 or lies below; then the SGD advantage is a matter of tuning.

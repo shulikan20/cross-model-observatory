@@ -1,0 +1,130 @@
+{
+ "name": "T46_sgd_rates",
+ "purpose": "INVESTIGATIVE T46: repair against rivals under SGD, a learning rate searched for each",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "mom": 0.9,
+  "eval_every": 25,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ]
+ },
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 19600,
+     "data_seed": 119600
+    },
+    {
+     "init_seed": 19601,
+     "data_seed": 119601
+    },
+    {
+     "init_seed": 19602,
+     "data_seed": 119602
+    },
+    {
+     "init_seed": 19603,
+     "data_seed": 119603
+    },
+    {
+     "init_seed": 19604,
+     "data_seed": 119604
+    },
+    {
+     "init_seed": 19605,
+     "data_seed": 119605
+    },
+    {
+     "init_seed": 19606,
+     "data_seed": 119606
+    },
+    {
+     "init_seed": 19607,
+     "data_seed": 119607
+    },
+    {
+     "init_seed": 19608,
+     "data_seed": 119608
+    },
+    {
+     "init_seed": 19609,
+     "data_seed": 119609
+    },
+    {
+     "init_seed": 19610,
+     "data_seed": 119610
+    },
+    {
+     "init_seed": 19611,
+     "data_seed": 119611
+    },
+    {
+     "init_seed": 19612,
+     "data_seed": 119612
+    },
+    {
+     "init_seed": 19613,
+     "data_seed": 119613
+    },
+    {
+     "init_seed": 19614,
+     "data_seed": 119614
+    },
+    {
+     "init_seed": 19615,
+     "data_seed": 119615
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true
+    },
+    {
+     "arm": "zero-out",
+     "cond": "A",
+     "post_zero": true,
+     "out_scale": 1e-06
+    },
+    {
+     "arm": "meanfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meanfix"
+     ]
+    }
+   ],
+   "bs": [
+    32
+   ],
+   "lr": [
+    0.001,
+    0.003,
+    0.01,
+    0.03
+   ]
+  }
+ ],
+ "axes": {}
+}

@@ -580,6 +580,40 @@
    [
     "2026-12-23",
     "T37 Adam benefits from both repairs"
+   ],
+   [
+    "2026-12-23",
+    "T39 kill met"
+   ],
+   [
+    "2026-12-23",
+    "E18 confirmed; T42: zero output start does as well under Adam"
+   ],
+   [
+    "2026-12-23",
+    "T45: beats zero output start under SGD"
+   ]
+  ]
+ },
+ {
+  "id": "H23",
+  "statement": "The build-up of the final state is a random walk driven by step noise, so it depends on learning rate squared over batch size, and the repair matters most at small batches",
+  "mode": "confirmatory",
+  "prediction": "T44: matched settings grow alike; E19 P1: gain larger at batch 32 than 256",
+  "kill": "T44 matched ratio outside 0.67-1.5; E19 P1 CI includes 0",
+  "status": "supported (T41, T44); E19 running",
+  "history": [
+   [
+    "2026-12-23",
+    "T40 prediction missed, kill not met"
+   ],
+   [
+    "2026-12-23",
+    "T41 met"
+   ],
+   [
+    "2026-12-23",
+    "T44 met"
    ]
   ]
  }
