@@ -902,3 +902,13 @@
 ## 2026-12-23 (02:08 UTC): T27 prediction (written before running)
 - **T27 (INVESTIGATIVE; container, 210 runs):** E15's transformer and cue at reliability 0.6, 0.7, 0.8, 0.9, 0.95 and 1.0, plus no cue, on the same 30 fresh initialisations (17100-17129).
 - **Prediction:** help is largest between 0.8 and 0.95 and smaller at both ends. Primary: paired F(0.9) - F(1.0) has a CI above 0. **Kill:** that CI includes 0; "imperfect helps more than perfect" is then not established and came from comparing different experiments.
+
+## 2026-12-23 (02:16 UTC): output-decay idea rejected; T28 prediction (written before running)
+- **Observation (EXPLORATORY):** in the SGD transformer the output weights shrink while nothing is learned (0.59 -> 0.36 by step 1,000, 0.22 by 4,000); with the 0.9 cue they stay higher (0.43, 0.37).
+- **Idea rejected on existing data:** "the cue helps by keeping the output alive". T16's runs started at x8 keep large outputs (4.7 -> 4.2) and are not faster, and the perfect cue grows the output most (1.0 by step 1,000) but helps less.
+- **T28 (INVESTIGATIVE; Mac, 480 runs, 40 fresh initialisations 17200-17239):** is the help stored in the network, or does it need the cue to be present? Transformer, cue and optimiser as in E15.
+  - **Stored:** learn the cue alone (0.9) for 400 or 1,200 steps, then the parity with an uninformative cue, or with the cue input silent (cue1200z). Control: 1,200 steps on random labels. Time counts from the switch.
+  - **Which part:** the same with embeddings, first block, second block or read-out (final norm + output) reset at the switch.
+  - **Loss only:** the network never sees the cue, but the cue's vote is added to its logit with weight 2.2 (= log 0.9/0.1). This leaves only the change in error.
+- **Prediction:** the help is stored: cue1200 is faster than scratch (CI above 0) and faster than random labels. Loss-only slows the parity (CI below 0). Among the parts, block 0 or block 1 carries most of it, not the read-out.
+- **Kill:** cue1200 and cue1200z both have CIs including or below 0. The help then needs the cue present during parity learning, and the next test must look at how the two are learned together.

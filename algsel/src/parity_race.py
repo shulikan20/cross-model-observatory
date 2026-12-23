@@ -153,7 +153,7 @@ def run(cfg):
                 with torch.no_grad():
                     sd = m.state_dict()
                     for k in sd:
-                        if (rs == "out" and k.startswith("out")) or (rs == "hidden" and k.startswith("f.")): sd[k].copy_(init_state[k])
+                        if (rs == "out" and k.startswith("out")) or (rs == "hidden" and k.startswith("f.")) or (isinstance(rs, list) and k.split(".")[0] in rs) or (isinstance(rs, list) and ".".join(k.split(".")[:2]) in rs): sd[k].copy_(init_state[k])
                 nrm("after_reset")
         if gdiag and step % gdiag["every"] == 0 and step <= gdiag["until"]:
             d = {"step": step}
@@ -185,7 +185,11 @@ def run(cfg):
                 if last["accM"] > 0.99 and len(log) > cfg["early_stop"]:
                     if all(l["accM"] > 0.99 for l in log[-cfg["early_stop"]:]): break
         x, y = sample(n, SA, SB, pre["cond"] if step < pre["steps"] else cfg["cond"], cfg["bs"], g, lin, cfg.get("lam"))
-        loss = torch.nn.functional.softplus(-y * m(x)).mean() if cfg.get("loss", "logistic") == "logistic" \
+        if cfg.get("post_zero") and step >= pre["steps"]: x = x.clone(); x[:, n:] = 0   # cue input silent after the switch
+        if cfg.get("offset"):   # the cue acts only through the loss: hidden from the network, its vote is added to the logit
+            u_ = torch.randn(lin["d"], generator=torch.Generator().manual_seed(777)); vote = torch.sign(x[:, n:] @ u_); x = x.clone(); x[:, n:] = 0
+            loss = torch.nn.functional.softplus(-y * (m(x) + cfg["offset"] * vote)).mean()
+        else: loss = torch.nn.functional.softplus(-y * m(x)).mean() if cfg.get("loss", "logistic") == "logistic" \
             else torch.clamp(1 - y * m(x), min=0).mean()
         if cfg.get("warmup"):
             for pg in opt.param_groups: pg["lr"] = cfg["lr"] * min(1.0, (step + 1) / cfg["warmup"])

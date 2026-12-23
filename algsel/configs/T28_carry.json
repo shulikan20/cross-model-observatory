@@ -1,0 +1,201 @@
+{
+ "name": "T28_carry",
+ "purpose": "INVESTIGATIVE T28: is SGD's help in the transformer carried by the network's state, and by which part",
+ "base": {
+  "arch": "tf",
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "bs": 64,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "lr": 0.003,
+  "mom": 0.9,
+  "eval_every": 100,
+  "steps": 10000,
+  "stop_A0": 3
+ },
+ "grid": [
+  {
+   "init_seed": [
+    17200,
+    17201,
+    17202,
+    17203,
+    17204,
+    17205,
+    17206,
+    17207,
+    17208,
+    17209,
+    17210,
+    17211,
+    17212,
+    17213,
+    17214,
+    17215,
+    17216,
+    17217,
+    17218,
+    17219,
+    17220,
+    17221,
+    17222,
+    17223,
+    17224,
+    17225,
+    17226,
+    17227,
+    17228,
+    17229,
+    17230,
+    17231,
+    17232,
+    17233,
+    17234,
+    17235,
+    17236,
+    17237,
+    17238,
+    17239
+   ],
+   "arm_bundle": [
+    {
+     "arm": "scratch",
+     "cond": "A",
+     "steps": 10000
+    },
+    {
+     "arm": "mixed0.9",
+     "cond": "mixed",
+     "lam": 0.9,
+     "steps": 10000
+    },
+    {
+     "arm": "offset",
+     "cond": "mixed",
+     "lam": 0.9,
+     "offset": 2.2,
+     "steps": 10000
+    },
+    {
+     "arm": "cue400",
+     "cond": "A",
+     "lam": 0.9,
+     "pre": {
+      "cond": "B",
+      "steps": 400
+     },
+     "steps": 10400
+    },
+    {
+     "arm": "cue1200",
+     "cond": "A",
+     "lam": 0.9,
+     "pre": {
+      "cond": "B",
+      "steps": 1200
+     },
+     "steps": 11200
+    },
+    {
+     "arm": "rand1200",
+     "cond": "A",
+     "lam": 0.9,
+     "pre": {
+      "cond": "R",
+      "steps": 1200
+     },
+     "steps": 11200
+    },
+    {
+     "arm": "cue1200-emb",
+     "cond": "A",
+     "lam": 0.9,
+     "pre": {
+      "cond": "B",
+      "steps": 1200
+     },
+     "reset_after_pre": [
+      "val",
+      "pos",
+      "cue"
+     ],
+     "steps": 11200
+    },
+    {
+     "arm": "cue1200-block0",
+     "cond": "A",
+     "lam": 0.9,
+     "pre": {
+      "cond": "B",
+      "steps": 1200
+     },
+     "reset_after_pre": [
+      "blocks.0"
+     ],
+     "steps": 11200
+    },
+    {
+     "arm": "cue1200-block1",
+     "cond": "A",
+     "lam": 0.9,
+     "pre": {
+      "cond": "B",
+      "steps": 1200
+     },
+     "reset_after_pre": [
+      "blocks.1"
+     ],
+     "steps": 11200
+    },
+    {
+     "arm": "cue1200-read",
+     "cond": "A",
+     "lam": 0.9,
+     "pre": {
+      "cond": "B",
+      "steps": 1200
+     },
+     "reset_after_pre": [
+      "ln",
+      "out"
+     ],
+     "steps": 11200
+    },
+    {
+     "arm": "scratch0",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 10000
+    },
+    {
+     "arm": "cue1200z",
+     "cond": "A",
+     "lam": 0.9,
+     "pre": {
+      "cond": "B",
+      "steps": 1200
+     },
+     "post_zero": true,
+     "steps": 11200
+    }
+   ]
+  }
+ ],
+ "axes": {}
+}
