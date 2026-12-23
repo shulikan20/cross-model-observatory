@@ -2,7 +2,7 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** one last follow-up in the cloud (T52). After it, no new mechanism experiments.
+**Running now:** T52 in the cloud (last follow-up on the mechanism) and T53 on the Mac (first test of the next step, below).
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
@@ -28,8 +28,8 @@
 - No help on images (MNIST) from easy clues; the repair hasn't been tried there.
 
 ## Next
-1. Search the literature for this specific claim: fixing the last normalisation helps only after the shared noise is stopped.
-2. Write up the result, claiming only what is confirmed and not already known.
-3. Compare at least three next steps and pick one.
+1. **Back to the main question: does noise in training decide whether two strategies help or hinder each other?** If the help comes only from preventing the drift, then removing the shared noise, or just using larger batches, should turn help into harm. T53 tests this. Chosen over larger models with Adam, other groups' tasks, and rule transplantation (`DECISIONS.md`, D-010).
+2. If it holds: a confirmatory run on fresh networks, then a second task.
+3. Revise the paper draft (`PAPER.md`), which now covers the confirmed result, what was already known, and our mistakes.
 
 Details: `REPORT.md` (results), `LOG.md` (every prediction and outcome). No paid compute used.
