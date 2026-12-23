@@ -1,0 +1,61 @@
+{
+ "name": "T38_mws_scale",
+ "purpose": "INVESTIGATIVE T38: constant divisor on the moving-window-sum task",
+ "base": {
+  "module": "mws_race",
+  "data_seed": 0,
+  "bs": 256
+ },
+ "grid": [
+  {
+   "init_seed": [
+    18700,
+    18701,
+    18702,
+    18703,
+    18704,
+    18705,
+    18706,
+    18707,
+    18708,
+    18709,
+    18710,
+    18711
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone"
+    },
+    {
+     "arm": "fix",
+     "fix": true
+    },
+    {
+     "arm": "scale",
+     "scale": true
+    }
+   ],
+   "opt_bundle": [
+    {
+     "opt": "adam",
+     "lr": 0.0001,
+     "steps": 1000,
+     "eval_every": 10
+    },
+    {
+     "opt": "sgd",
+     "lr": 0.1,
+     "steps": 4000,
+     "eval_every": 50
+    },
+    {
+     "opt": "sgd",
+     "lr": 0.03,
+     "steps": 4000,
+     "eval_every": 50
+    }
+   ]
+  }
+ ],
+ "axes": {}
+}
