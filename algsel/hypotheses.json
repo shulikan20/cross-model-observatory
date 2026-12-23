@@ -415,7 +415,7 @@
   "mode": "confirmatory",
   "prediction": "E12: sign >= 85%, Spearman >= 0.8, median |err| <= 0.25",
   "kill": "any of the three fails",
-  "status": "supported (E12: 20/21, +0.91, 0.24); rules A and C not supported",
+  "status": "supported for MLP + SGD + trainable output on parities (E12; E13 deg4); fails under Adam and in the transformer (E13, T21); not singled out on digit pairs (T23b)",
   "history": [
    [
     "2026-12-22",
@@ -424,6 +424,68 @@
    [
     "2026-12-22",
     "E12"
+   ],
+   [
+    "2026-12-23",
+    "E13: deg4 supported, deg2 uninformative, frozen exponent falsified, Adam fails as predicted"
+   ],
+   [
+    "2026-12-23",
+    "T21: sizes wrong in transformer"
+   ]
+  ]
+ },
+ {
+  "id": "H17",
+  "statement": "Under Adam only the lost error matters (q = r): a cue never helps",
+  "mode": "confirmatory",
+  "prediction": "E14: Spearman >= 0.8, median |err| <= 0.25, better than rule B",
+  "kill": "any fails, or two helpful cells",
+  "status": "supported for Adam (+0.96, 0.11); not supported for frozen-output SGD (rule B equally good)",
+  "history": [
+   [
+    "2026-12-23",
+    "E13 post hoc"
+   ],
+   [
+    "2026-12-23",
+    "E14"
+   ]
+  ]
+ },
+ {
+  "id": "H18",
+  "statement": "SGD help appears on images when the hard task starts with a plateau",
+  "mode": "investigative",
+  "prediction": "T23: at least 3 of 12 helpful cells",
+  "kill": "no helpful cell",
+  "status": "falsified (T23: 0 of 12)",
+  "history": [
+   [
+    "2026-12-23",
+    "T22"
+   ],
+   [
+    "2026-12-23",
+    "T23"
+   ]
+  ]
+ },
+ {
+  "id": "H19",
+  "statement": "On images the cue-trained hidden layer cancels most of the output-growth benefit",
+  "mode": "investigative",
+  "prediction": "follow-up of T26",
+  "kill": "resetting the hidden layer gives no extra speed-up on a new image task",
+  "status": "supported on digit pairs only (T26: x1.25 kept vs x4.12 reset)",
+  "history": [
+   [
+    "2026-12-23",
+    "T25 ruled out concentration"
+   ],
+   [
+    "2026-12-23",
+    "T26"
    ]
   ]
  }

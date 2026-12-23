@@ -1,0 +1,6 @@
+pairs  cue  400 steps, growth x1.4, scratch T 1600 (capped 0) | kept x1.08 [1.06, 1.09] | out_reset x0.97 [0.94, 1.00] | hid_reset x1.19 [1.16, 1.24]
+pairs  cue  800 steps, growth x3.3, scratch T 1600 (capped 0) | kept x1.17 [1.15, 1.19] | out_reset x0.87 [0.85, 0.91] | hid_reset x2.20 [2.10, 2.23]
+pairs  cue 1600 steps, growth x6.6, scratch T 1600 (capped 0) | kept x1.25 [1.24, 1.29] | out_reset x0.82 [0.80, 0.87] | hid_reset x4.12 [3.82, 4.63]
+parity cue  400 steps, growth x3.6, scratch T 1600 (capped 0) | kept x1.78 [1.63, 2.08] | out_reset x1.01 [0.98, 1.06] | hid_reset x1.85 [1.64, 2.00]
+parity cue  800 steps, growth x7.2, scratch T 1600 (capped 0) | kept x2.73 [2.41, 3.54] | out_reset x1.10 [1.02, 1.26] | hid_reset x3.41 [3.13, 4.10]
+parity cue 1600 steps, growth x10.6, scratch T 1600 (capped 0) | kept x3.86 [3.08, 4.13] | out_reset x1.22 [1.00, 1.31] | hid_reset x5.12 [4.57, 5.62]
