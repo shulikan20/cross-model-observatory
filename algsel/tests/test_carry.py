@@ -20,3 +20,6 @@ def test_aux_task_carries_no_parity_information():
 def test_aux_changes_training_only_when_set():
     c = {**B, "post_zero": True}; a, b, z = P.run(c), P.run({**c, "aux": None}), P.run({**c, "aux": {"cond": "B", "lam": .8}})
     assert a["log"] == b["log"] and a["log"] != z["log"]
+def test_equal_budget_mix_of_the_same_task_is_an_ordinary_run():
+    r = P.run({**B, "post_zero": True, "aux": {"cond": "bit", "k": 7, "bs": 8, "w": 0.0}, "bs": 8}); q = P.run({**B, "post_zero": True, "bs": 8})
+    assert r["log"] == q["log"]

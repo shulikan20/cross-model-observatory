@@ -1,0 +1,104 @@
+{
+ "name": "T31_lr",
+ "purpose": "INVESTIGATIVE T31: is the plain run just under-tuned? learning-rate sweep, SGD and Adam",
+ "base": {
+  "arch": "tf",
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "grp": "tf",
+  "eval_every": 100,
+  "steps": 10000,
+  "stop_A0": 3
+ },
+ "grid": [
+  {
+   "init_seed": [
+    17600,
+    17601,
+    17602,
+    17603,
+    17604,
+    17605,
+    17606,
+    17607,
+    17608,
+    17609,
+    17610,
+    17611
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 10000,
+     "bs": 64
+    },
+    {
+     "arm": "half-cue",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 10000,
+     "bs": 32,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.5,
+      "lam": 1.0
+     }
+    }
+   ],
+   "o_bundle": [
+    {
+     "opt": "sgd",
+     "mom": 0.9,
+     "lr": 0.001
+    },
+    {
+     "opt": "sgd",
+     "mom": 0.9,
+     "lr": 0.003
+    },
+    {
+     "opt": "sgd",
+     "mom": 0.9,
+     "lr": 0.01
+    },
+    {
+     "opt": "sgd",
+     "mom": 0.9,
+     "lr": 0.02
+    },
+    {
+     "opt": "sgd",
+     "mom": 0.9,
+     "lr": 0.04
+    },
+    {
+     "opt": "adam",
+     "lr": 0.0003
+    },
+    {
+     "opt": "adam",
+     "lr": 0.001
+    }
+   ]
+  }
+ ],
+ "axes": {}
+}

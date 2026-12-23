@@ -949,3 +949,9 @@
 - **Maennel et al. 2020 (arXiv 2006.10455):** random-label pre-training can *speed up* later training on images. Opposite sign to T28, so our slowdown is not general.
 - **Loss of plasticity** (Dohare et al. 2024; Lyle et al. 2024) is the wider field.
 - **Effect on our novelty claim:** narrower. Still not found: the separation into two opposing channels, the hump over reliability, and a rule that predicts it from cue-only runs.
+
+## 2026-12-23 (04:17 UTC): T30 result; E16 and T31 set up
+- **T30 (INVESTIGATIVE; Mac, 240 runs; `runs/T30_output.txt`): prediction supported, larger than expected.** An unrelated easy task on the same output speeds up the transformer's parity x3.71 [3.00, 4.81] (cue reliability 0.8) and x4.37 [3.49, 5.87] (1.0). Twice the parity data: x1.67 [1.60, 1.86]. Random labels: x0.47 [0.44, 0.49]. The usual mixed cue at 0.8: x3.63.
+  - The perfect cue helps when it is a separate task (x4.4) and not when it is mixed in (x1.04, T27). So lost error is what spoils the perfect cue.
+- **E16 (CONFIRMATORY, `docs/04o_protocol_E16.md`; Mac):** equal data per step and a second, new helper task.
+- **T31 (INVESTIGATIVE; container, 168 runs, initialisations 17600-17611):** alone vs half-cue at SGD lr 0.001, 0.003, 0.01, 0.02, 0.04 and Adam 0.0003, 0.001. **Prediction:** half-cue at its best SGD lr still beats alone at *its* best (ratio of best medians above 1.5). Under Adam it does not help. **Kill for practical use:** the best tuned SGD "alone" is as fast as the best half-cue.

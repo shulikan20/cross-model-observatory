@@ -193,9 +193,11 @@ def run(cfg):
             else torch.clamp(1 - y * m(x), min=0).mean()
         if cfg.get("aux"):   # a second batch from another task on the same output (its own random stream, so the main batches are unchanged)
             if step == 0: g_aux = torch.Generator().manual_seed(cfg["data_seed"] + 5555)
-            xq, yq = sample(n, SA, SB, cfg["aux"]["cond"], cfg["bs"], g_aux, lin, cfg["aux"].get("lam"))
+            xq, yq = sample(n, SA, SB, "R" if cfg["aux"]["cond"] == "bit" else cfg["aux"]["cond"], cfg["aux"].get("bs", cfg["bs"]), g_aux, lin, cfg["aux"].get("lam"))
+            if cfg["aux"]["cond"] == "bit": yq = xq[:, cfg["aux"]["k"]].clone(); xq = xq.clone(); xq[:, n:] = lin["alpha"]   # copy an input bit outside the parity; a constant cue input marks the task
             if cfg["aux"].get("zero"): xq = xq.clone(); xq[:, n:] = 0
-            loss = loss + torch.nn.functional.softplus(-yq * m(xq)).mean()
+            w = cfg["aux"].get("w"); la = torch.nn.functional.softplus(-yq * m(xq)).mean()
+            loss = loss + la if w is None else (1 - w) * loss + w * la      # w: share of the loss, for equal-budget comparisons
         if cfg.get("warmup"):
             for pg in opt.param_groups: pg["lr"] = cfg["lr"] * min(1.0, (step + 1) / cfg["warmup"])
         opt.zero_grad(); loss.backward(); opt.step()
