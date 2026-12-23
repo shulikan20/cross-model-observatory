@@ -1,0 +1,11 @@
+29 of 30 initialisations kept
+alone          steps needed (from its start or from the switch): median 3300, never 3; length growth at 1000 1.90, at 1200 1.93
+meanfix        steps needed (from its start or from the switch): median 750, never 0; length growth at 1000 1.14, at 1200 1.15
+meanfix_late   steps needed (from its start or from the switch): median 1175, never 0; length growth at 1000 1.90, at 1200 1.89
+meangrad_late  steps needed (from its start or from the switch): median 2100, never 0; length growth at 1000 1.90, at 1200 1.90
+scalefix_late  steps needed (from its start or from the switch): median 725, never 0; length growth at 1000 1.90, at 1200 1.08
+P1 log(meanfix_late / meanfix from the start): +0.41 [+0.28, +0.67] x1.50
+P2 log(meangrad_late / meanfix_late):          +0.51 [+0.48, +0.58] x1.67
+alone / meanfix_late: +0.88 [+0.74, +1.03] x2.40
+alone / meangrad_late: +0.38 [+0.17, +0.48] x1.46
+alone / scalefix_late: +1.44 [+0.92, +1.65] x4.24
