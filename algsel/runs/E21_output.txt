@@ -1,0 +1,5 @@
+('both', 0.01) median T 1025, never 0/30
+('zero-out', 0.003) median T 3562, never 3/30
+('zero-out', 0.0015) median T 5800, never 4/30
+P1 both vs zero-out at 0.003: +1.17 [+0.89, +1.58] x3.22 [2.43, 4.87], faster 29/30: MET
+P2 both vs zero-out at 0.0015: +1.64 [+1.39, +1.95] x5.14 [4.02, 7.03], faster 29/30: MET
