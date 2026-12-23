@@ -898,3 +898,7 @@
 - My expectation "smaller than x2.7" was not borne out: the effect did not shrink on fresh initialisations.
 - **Odd and unexplained:** a cue that is right 90% of the time helps far more (x2.7) than one that is always right (x1.2-1.3 in E9/T18). Reliability was not compared within one experiment on equal seeds outside the small T21, so this is a hypothesis. Lost error is the natural candidate.
 - **Config check:** the only other clash found was T18m; there the arm setting came last and won, and its 40 no-cue runs did have strength 0. T18m stands.
+
+## 2026-12-23 (02:08 UTC): T27 prediction (written before running)
+- **T27 (INVESTIGATIVE; container, 210 runs):** E15's transformer and cue at reliability 0.6, 0.7, 0.8, 0.9, 0.95 and 1.0, plus no cue, on the same 30 fresh initialisations (17100-17129).
+- **Prediction:** help is largest between 0.8 and 0.95 and smaller at both ends. Primary: paired F(0.9) - F(1.0) has a CI above 0. **Kill:** that CI includes 0; "imperfect helps more than perfect" is then not established and came from comparing different experiments.

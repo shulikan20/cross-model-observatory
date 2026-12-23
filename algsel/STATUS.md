@@ -2,7 +2,7 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way?
 
-**Last tests:** finished 23 December, 03:09 (your time). Both machines are idle.
+**Last tests:** finished 23 December, 03:09 (your time). Running now (cloud): how the help changes as the clue goes from 60% to 100% reliable. The Mac is idle.
 
 ## Tonight's results
 - **The help-or-harm rule has clear limits.** It works unchanged on a harder version of the task (9 of 9 cases), but not in the transformer and not with the Adam optimiser.

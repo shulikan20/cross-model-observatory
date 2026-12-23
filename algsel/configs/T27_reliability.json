@@ -1,0 +1,133 @@
+{
+ "name": "T27_reliability",
+ "purpose": "INVESTIGATIVE T27: help vs cue reliability in the SGD transformer, same initialisations",
+ "base": {
+  "arch": "tf",
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "bs": 64,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "lr": 0.003,
+  "mom": 0.9,
+  "eval_every": 100,
+  "steps": 10000,
+  "stop_A0": 3
+ },
+ "grid": [
+  {
+   "init_seed": [
+    17100,
+    17101,
+    17102,
+    17103,
+    17104,
+    17105,
+    17106,
+    17107,
+    17108,
+    17109,
+    17110,
+    17111,
+    17112,
+    17113,
+    17114,
+    17115,
+    17116,
+    17117,
+    17118,
+    17119,
+    17120,
+    17121,
+    17122,
+    17123,
+    17124,
+    17125,
+    17126,
+    17127,
+    17128,
+    17129
+   ],
+   "arm_bundle": [
+    {
+     "arm": "nocue",
+     "cond": "A",
+     "lin": {
+      "d": 10,
+      "alpha": 0.0
+     }
+    },
+    {
+     "arm": "mixed0.6",
+     "cond": "mixed",
+     "lam": 0.6,
+     "lin": {
+      "d": 10,
+      "alpha": 0.1
+     }
+    },
+    {
+     "arm": "mixed0.7",
+     "cond": "mixed",
+     "lam": 0.7,
+     "lin": {
+      "d": 10,
+      "alpha": 0.1
+     }
+    },
+    {
+     "arm": "mixed0.8",
+     "cond": "mixed",
+     "lam": 0.8,
+     "lin": {
+      "d": 10,
+      "alpha": 0.1
+     }
+    },
+    {
+     "arm": "mixed0.9",
+     "cond": "mixed",
+     "lam": 0.9,
+     "lin": {
+      "d": 10,
+      "alpha": 0.1
+     }
+    },
+    {
+     "arm": "mixed0.95",
+     "cond": "mixed",
+     "lam": 0.95,
+     "lin": {
+      "d": 10,
+      "alpha": 0.1
+     }
+    },
+    {
+     "arm": "mixed1.0",
+     "cond": "mixed",
+     "lam": 1.0,
+     "lin": {
+      "d": 10,
+      "alpha": 0.1
+     }
+    }
+   ]
+  }
+ ],
+ "axes": {}
+}
