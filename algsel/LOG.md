@@ -1245,3 +1245,20 @@
 - **By the rule fixed beforehand (`docs/07_programme_review.md`): no confirmation, and the direction stops.** The sign does not flip. "Cooperation is a by-product of noise" is not supported as stated: most of the help goes with the shared gradient, which agrees with E17, but batch size does not decide help against harm.
 - **Not predicted (Observation):** with a *perfect* cue, removing the shared gradient makes the parity far slower: x0.10, x0.14 and x0.26 at batches of 32, 128 and 512, 0 of 20 helped each time, against x1.29, x0.95 and x0.84 in the plain network. In absolute terms the "repair" slows this case (median 2,200 to over 10,000 steps at batch 32; 775 to 2,312 at 512). So the repair is not good in general: a network that has a perfect cue seems to need the shared gradient to learn the parity at all. It is about as strong in the least noisy setting, so it is not about noise. One arm, no prediction, cause unknown. Not followed up; recorded as an open observation.
 - G1 launched on the Mac.
+
+## 2026-12-23 (23:12 UTC): G1 pilot result
+- **G1 (INVESTIGATIVE gate; Mac, 50 networks, 1,000 comparisons, 13 min; `runs/G1_output.txt`).** Labels were clean: 49 of 50 networks follow one strategy.
+- **The usual standard is fooled where the state already holds the answer.** Different-strategy pairs pass as "same":
+
+  | method | copy against lookup, last layer | two parities, the only layer |
+  |---|---|---|
+  | stitch trained on the task | 100% (76% one layer earlier) | 100% |
+  | state transfer | 100% | 100% |
+  | stitch fitted to match states | 0% | 100% |
+  | CKA / RSA against untrained donors | 100% / 94% | 6% / 5% |
+
+- **Scores, as opposed to the pass mark, often do separate.** In the transformer RSA and the matching stitch reach AUC 1.00 in the middle layer. For the parities CKA and RSA reach 0.90 and 0.84; all transfer methods are at chance (0.50).
+- **Added controls:** the stitch tested on random inputs separates in both testbeds (0.93 to 1.00). **So does plain behaviour on random inputs, with nothing internal: 1.00 in every case.**
+- **Gate: passed as written.** But the protocol said beforehand that this last result lowers the value of the project, and it does: in these testbeds the remedy is a behavioural test.
+- **Against my expectation:** I expected CKA and RSA to separate best early; in the transformer the middle layer was best. The rest was as expected.
+- **Limits:** the false alarms sit where both strategies share the answer by design. Behaviour separates here because the strategies differ on other inputs. Two algorithms that agree on every input would need something internal, and this pilot has no such case.
