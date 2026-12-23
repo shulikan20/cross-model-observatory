@@ -113,6 +113,7 @@ When two strategies can each solve the training data, there are two separate que
 - **Concern resolved:** transformer competition (E5) was re-measured with an evidence-matched baseline and is unchanged (T13). The MLP facilitation results use probes that exclude the confound (the cue zeroed, or an invalid cue). None is independently replicated. All use small synthetic tasks, one MLP family and one small transformer family.
 - **Closest prior work for #25:** training on several in-context tasks at once is known to shorten plateaus (Kim et al. 2024), explained there by shared structure. Ours shares none and doesn't transfer. The collapse under label noise is known for ReLU networks (Cornacchia et al. 2021).
 - **Closest prior work for #28:** Gopalani & Hu 2025 report the same signs (internal states becoming parallel, growing length) during plateaus, also in Pythia and OLMo, and leave the cause open. That growing length lowers the effective learning rate is known for normalised *weights* (van Laarhoven 2017; Lyle et al. 2024). Kim et al. used Adam, where our helper does nothing, so their effect is probably a different one.
+- **The repair itself is not new.** Holding the batch mean of a state fixed is mean-only batch normalisation (Salimans & Kingma 2016) with a frozen offset, applied just before the final LayerNorm. What may be new is why it helps here, and when.
 - **Novelty is limited.** Easy features slowing hard ones (Qiu et al. 2024) and strategies both cooperating and competing (Singh et al. 2025) are already published. A short search did not find prior work where the *optimiser and cue speed together* decide the sign; that needs a fuller check before any claim.
 - **Baseline check:** the MLP's SGD help (×1.9) is unchanged when the "alone" runs have no cue at all (T18m). The transformer's shrinks from ×1.37 to ×1.21 but stays above 1 (T18).
 - **Investigative:** the mechanism results (P4–P12). They are consistent across many controls, but most were designed after seeing earlier results.
@@ -120,7 +121,7 @@ When two strategies can each solve the training data, there are two separate que
 
 ## Next
 1. **The same SGD comparison on four bits** (T47, running).
-2. **Other known remedies as rivals**, above all batch normalisation of the final state, which also removes the shared part.
+2. **Full batch normalisation as a rival**, and a full reading of the closest papers, to check whether the explanation is new.
 3. **Correct T22's measurement** on images (sampling error), then decide whether the repair is worth trying there.
 4. **Write up**, with the E8 correction as a methods lesson.
 

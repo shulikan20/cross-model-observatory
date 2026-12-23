@@ -21,12 +21,12 @@
 
 ## Limits
 - All networks and tasks are small and synthetic. Nobody else has replicated this.
-- The repair resembles known normalisation methods. What may be new is the explanation. I have read only parts of the closest papers.
+- The repair itself is not new: it amounts to a known method (mean-only batch normalisation) applied at one specific place. What may be new is the explanation of why and when it helps. I have read only parts of the closest papers.
 - No help on images (MNIST) from easy clues; the repair hasn't been tried there.
 
 ## Next
 1. The four-part version of the task (running).
-2. Compare with batch normalisation, the closest known remedy. This is the most important remaining check on novelty.
+2. Compare with full batch normalisation, and read the closest papers in full to check whether the explanation is new.
 3. Correct one older image measurement.
 4. Write-up.
 
