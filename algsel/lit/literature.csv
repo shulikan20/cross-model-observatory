@@ -81,3 +81,6 @@ Xu2019,"Xu, Sun, Zhang, Zhao, Lin",2019,NeurIPS,https://arxiv.org/abs/1911.07013
 Zhang2018wd,"Zhang, Wang, Xu, Grosse",2018,ICLR 2019,https://arxiv.org/abs/1810.12281,weight decay keeps the effective rate up,main text to section 4.2
 Figliolia2026,"Figliolia, Millidge",2026,preprint,https://arxiv.org/abs/2606.16112,state length growth with depth,main text to section IV-C
 AbbeSandon2020,"Abbe, Sandon",2020,preprint,https://arxiv.org/abs/2001.02992,junk flow; parities under gradient descent,sections 1 and 2 to Theorem 3
+Schraudolph1998,Schraudolph,1998,Neural Networks: Tricks of the Trade,https://nic.schraudolph.org/pubs/Schraudolph98.pdf,"centring activity, error and slope; conditioning and noise reduction",full
+Raiko2012,"Raiko, Valpola, LeCun",2012,AISTATS,http://proceedings.mlr.press/v22/raiko12/raiko12.pdf,zero-mean zero-slope units,full
+LeCun1998eff,"LeCun, Bottou, Orr, Muller",1998,Neural Networks: Tricks of the Trade,http://yann.lecun.com/exdb/publis/pdf/lecun-98b.pdf,means away from zero slow learning,passages

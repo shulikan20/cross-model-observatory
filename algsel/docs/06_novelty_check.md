@@ -59,6 +59,9 @@
 | Zhang et al. 2018, 1810.12281 | main text to section 4.2 | Without decay, weight growth cuts the effective rate about tenfold in 50 epochs. | Backward reading of C3 **anticipated for weights**. |
 | Figliolia & Millidge 2026, 2606.16112 | main text to section IV-C | State length growing with *depth* weakens later layers' contributions. | C3 **partly** (dilution by a long state; over depth, not training). |
 | Abbe & Sandon 2020, 2001.02992 | sections 1 and 2 to Theorem 3 | On parities, training behaves as if labels were random; the accumulated "junk flow" bounds what can be learned. | Background to C1 (no signal means noise-driven movement). No normalisation. |
+| Schraudolph 1998, IDSIA-19-97 | full | Subtracting the average over patterns from hidden activity or from error signals learns a symmetry task about 7 times faster. Three reasons given: better conditioning, **less noise in the gradient** (a large mean multiplies the error noise), better division of labour with the bias weights. | **Rival account of C5**: it also predicts that centring helps more when gradients are noisy, with no growing state involved. Nothing on growth, normalisation or helper tasks. |
+| Raiko, Valpola & LeCun 2012, AISTATS | full | Zero-mean, zero-slope units bring the plain gradient closer to the natural gradient. | Conditioning account of centring. C1–C6 **not found**. |
+| LeCun et al. 1998, "Efficient BackProp" | passages on means only | A mean away from zero biases updates in one direction and slows learning; advised at every layer. | Conditioning account of centring. |
 
 ### Verdict (23 December 2026)
 The question was whether our explanation is distinct from what is already known about mean-only batch normalisation and its neighbours. **As separate parts, mostly not. As one connected account of a stall, we have not found it stated.**
@@ -70,10 +73,12 @@ The question was whether our explanation is distinct from what is already known 
 | C3 a long state weakens learning, backward route | **known** | 2603.17771, 2610.00423, 2407.01800 |
 | C3 a long state weakens learning, forward route | **partly known** | 2106.03743 |
 | C4 an easy unrelated task helps *because* it stops the growth | **not found** | the effect itself is known: 2410.05448 |
-| C5 holding the mean helps most at small batch | **not found stated**, but a short step from 2402.07193 | 2402.07193 |
+| C5 holding the mean helps most at small batch | **not found stated**, but expected from two directions | 2402.07193; Schraudolph 1998 (noise reduction) |
 | C6 the growth also tames steps that are too large | **known in kind** | 1812.03981 |
 | the repair itself | **known** | 1602.07868 |
 
 What we can fairly claim is therefore narrow: C4, and the experimental chain linking C1, C2 and C3 to a stall on one hard task. C5 should be presented as a tested consequence of known theory, not as a discovery.
 
-**Limits of this check.** "Main text" means appendices were not read unless stated. Not finding a claim is not proof that nobody has made it. Not read: 2006.13382, 2006.08217, 2305.17212 (further work on weight norms), and the older papers on centring (Schraudolph 1998, LeCun et al. 1998, Raiko et al. 2012), known here only through citations. T48 may still change the C3 rows.
+**An open rival.** Centring is known to help through conditioning and through less noisy gradients (Schraudolph 1998), without any growing state. Evidence we have against that being the whole story: a constant divisor, which leaves the mean in place, gives nearly the same gain (T36, ×2.92 against ×3.12 for holding the mean in E17). T48 adds a direct test, since its *meangrad* and *meanfwd* arms separate centred gradients from a centred state.
+
+**Limits of this check.** "Main text" means appendices were not read unless stated. Not finding a claim is not proof that nobody has made it. Not read: 2006.13382, 2006.08217, 2305.17212 (further work on weight norms), and most of LeCun et al. 1998. T48 may still change the C3 rows.
