@@ -1,0 +1,5 @@
+A 60 median T 2850.0 at limit 5
+nocue 60 median T 2850.0 at limit 5
+mixed0.9 60 median T 800.0 at limit 0
+nocue vs mixed0.9: n 60, F +1.099 [+0.956, +1.381], x3.00, share helped 0.93
+A vs mixed0.9: n 60, F +1.099 [+0.956, +1.381], x3.00, share helped 0.93
