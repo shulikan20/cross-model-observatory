@@ -12,7 +12,7 @@
   "thr": 0.7,
   "stop_A0": 0.76,
   "pair": true,
-  "thr2": 0.8
+  "thr2": 0.75
  },
  "grid": [
   {

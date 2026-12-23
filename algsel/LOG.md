@@ -842,3 +842,9 @@
 - **T23 (INVESTIGATIVE; container), a direct test:** two digits side by side, label = whether their odd/even signs agree. No single digit predicts it, so training starts with a plateau (accuracy near 50% for roughly 700 steps, output weights flat). Same patch cue, strengths 0.05-1, reliability 0.8/0.9/1.0, SGD 0.03 and Adam 0.0002, initialisations 15100-15109. Learning time = 70% accuracy with the patch removed (escape from the plateau); second threshold 75%. Both were chosen from alone runs.
   - **Prediction:** under SGD at least 3 of 12 cells show help (CI above 0), at weaker patches and lower reliability; under Adam none. Rule B's sign is right in at least 80% of decisive SGD cells.
   - **Kill:** no helpful SGD cell. The plateau explanation is then wrong, and help would be limited to synthetic parities.
+
+## 2026-12-23 (01:05 UTC): E14 result (CONFIRMATORY; container, 960 runs, 26 min; `runs/E14_output.txt`)
+- **Adam: SUPPORTED.** Error-only: Spearman +0.96, median error 0.11 (rule B 0.22). It overstates the harm (bias -0.11), increasingly so at high reliability: at 0.95 the observed effect is roughly half to two thirds of the predicted one.
+- **Frozen output: NOT SUPPORTED** by the preset criteria. Error-only meets two of three (Spearman +0.96, median error 0.13), but rule B is as good (0.12), so the data do not single out error-only. It understates the harm for fast cues.
+- **No helpful cell in either group (0 of 36; 30 decisive, all harm).** In these MLPs, help needs both SGD and a trainable output layer.
+- **T23 process note:** the first launch had 0.80 instead of the logged 0.75 as second threshold; restarted within seconds, before any run finished.
