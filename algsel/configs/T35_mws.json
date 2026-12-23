@@ -1,0 +1,51 @@
+{
+ "name": "T35_mws",
+ "purpose": "INVESTIGATIVE T35: repair on the moving-window-sum task of Gopalani & Hu 2025",
+ "base": {
+  "module": "mws_race",
+  "data_seed": 0,
+  "bs": 256
+ },
+ "grid": [
+  {
+   "init_seed": [
+    18400,
+    18401,
+    18402,
+    18403,
+    18404,
+    18405,
+    18406,
+    18407,
+    18408,
+    18409,
+    18410,
+    18411
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone"
+    },
+    {
+     "arm": "fix",
+     "fix": true
+    }
+   ],
+   "opt_bundle": [
+    {
+     "opt": "adam",
+     "lr": 0.0001,
+     "steps": 1000,
+     "eval_every": 10
+    },
+    {
+     "opt": "sgd",
+     "lr": 0.1,
+     "steps": 4000,
+     "eval_every": 50
+    }
+   ]
+  }
+ ],
+ "axes": {}
+}

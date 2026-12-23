@@ -998,3 +998,4 @@
 - **T35 (INVESTIGATIVE):** hold the common part (one vector, mean over batch and positions) at its initial value. Adam 1e-4 and SGD 0.1, 12 initialisations each (18400-18411), with and without the fix. T = first evaluation with accuracy of at least 0.9 on y_2..y_16.
   - **Prediction:** with SGD the fix shortens the plateau (CI above 0). With Adam the effect is smaller than with SGD, in median F. The similarity peak falls with the fix under both.
   - **Kill:** SGD's CI includes 0. The drift is then not a general cause of plateaus, only of ours.
+- **Addition (07:48 UTC, before any run with the fix):** an SGD pilot without the fix did not learn within 2,500 steps (accuracy 0.10), so the limit is set to 4,000 and SGD sizes may be bounds. In that pilot the input-specific spread grew as well (12 to about 215), not only the common part (2 to 235), so the fix may not be enough here. The prediction is unchanged.
