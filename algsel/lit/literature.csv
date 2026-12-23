@@ -84,3 +84,6 @@ AbbeSandon2020,"Abbe, Sandon",2020,preprint,https://arxiv.org/abs/2001.02992,jun
 Schraudolph1998,Schraudolph,1998,Neural Networks: Tricks of the Trade,https://nic.schraudolph.org/pubs/Schraudolph98.pdf,"centring activity, error and slope; conditioning and noise reduction",full
 Raiko2012,"Raiko, Valpola, LeCun",2012,AISTATS,http://proceedings.mlr.press/v22/raiko12/raiko12.pdf,zero-mean zero-slope units,full
 LeCun1998eff,"LeCun, Bottou, Orr, Muller",1998,Neural Networks: Tricks of the Trade,http://yann.lecun.com/exdb/publis/pdf/lecun-98b.pdf,means away from zero slow learning,passages
+Heo2021,Heo et al.,2021,ICLR,https://arxiv.org/abs/2006.08217,momentum speeds norm growth under normalisation,sections 1-3
+Roburin2022,Roburin et al.,2022,arXiv,https://arxiv.org/abs/2006.13382,effective steps on the sphere,sections 1-3.2
+Kan2026,Kan et al.,2026,arXiv,https://arxiv.org/abs/2510.09904,bounds on hidden states of trained transformers,sections I-III

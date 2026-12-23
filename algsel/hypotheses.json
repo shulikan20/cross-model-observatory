@@ -551,7 +551,7 @@
   "mode": "confirmatory",
   "prediction": "E17: fix speeds up the parity, and the helper then gains at most half; T38: constant divisor helps under SGD on an outside task",
   "kill": "E17 P1 or P2 fails; T38 SGD 0.1 CI includes 0",
-  "status": "confirmed for the parity under SGD (E17, T36); divisor version failed outside it under SGD (T38, divergence); narrower version helps there (T38)",
+  "status": "confirmed for the parity under SGD (E17, T36); divisor version failed outside it under SGD (T38, divergence); narrower version helps there (T38); route by which the growth stalls learning in doubt (T48), T49 pending",
   "history": [
    [
     "2026-12-23",
@@ -592,6 +592,10 @@
    [
     "2026-12-23",
     "T45: beats zero output start under SGD"
+   ],
+   [
+    "2026-12-23",
+    "T48: neither the forward nor the backward route alone explains the stall"
    ]
   ]
  },
