@@ -1262,3 +1262,7 @@
 - **Gate: passed as written.** But the protocol said beforehand that this last result lowers the value of the project, and it does: in these testbeds the remedy is a behavioural test.
 - **Against my expectation:** I expected CKA and RSA to separate best early; in the transformer the middle layer was best. The rest was as expected.
 - **Limits:** the false alarms sit where both strategies share the answer by design. Behaviour separates here because the strategies differ on other inputs. Two algorithms that agree on every input would need something internal, and this pilot has no such case.
+
+## 2026-12-23 (23:20 UTC): G1 re-read after a second critical review; D-011; R1-X-1b relaunched
+- **G1's reading is corrected.** The false alarms at the last layer are true by construction, and behaviour separating the parities follows from the labels. Full list in `docs/07_programme_review.md`, part 3. The previous entry stands as written; its table should not be cited as evidence against these methods.
+- **R1-X-1b (CONFIRMATORY; Mac):** pre-registered in the repository root's `FINDINGS.md`, 2026-12-16 22:12 UTC, and lost to a restart before any result. Launched with the same script, data, predictions and kill criteria. P1: the embedding layer alone reaches at least 0.8 of the trained layer's transfer (kill below 0.6). P2: untrained networks at most 0.5 (kill above 0.7). P3: shuffled tokens at most 0.1 (kill above 0.3). Stopped if it projects to more than a day.

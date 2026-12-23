@@ -73,3 +73,26 @@ A small pilot with two kinds of known-different pairs, all labelled by behaviour
 - **Go on if** at least one common method, passing its usual random control, calls different-strategy pairs "same" in a sizeable share of cases, **and** at least one other method or added control separates them.
 - **Stop if** every method separates the pairs easily (nothing to warn about), if none does (no remedy, half known), or if the labels are not clean.
 - **Decision it changes:** whether options 4 and 5 have a trustworthy instrument at all, and whether this becomes the main project.
+
+## Part 3: after T53, the G1 pilot and a second critical review (23 December 2026, 23:20 UTC)
+
+**T53 did not meet its rule.** The sign does not flip. Option 6 is stopped.
+
+**G1 passed its gate as written, but the gate was badly designed, and I do not act on the pass.** A second independent review found this, and I agree:
+- With the parities the only place to compare is directly before a linear read-out. Any donor whose answer can be read off linearly can then be stitched. The 100% false alarms there are true by construction, and so are most of those in the transformer's last layer.
+- State transfer and the matching stitch use the same map there, so they are one fact and not two. In the transformer's last layer they differ in which positions the map was fitted on, so 0% against 100% is not a difference between methods.
+- The labels come from inputs where the strategies disagree, and half of the "neutral" parity inputs are such inputs. That behaviour separates them there follows from the labels.
+- The one false alarm that is not trivial (task-trained stitch, middle layer, 76%) comes from the "half of own score" mark: the scores themselves, 0.97 against 0.59, separate perfectly.
+
+**My error:** the gate said "at some layer", which let the trivial layers decide. A gate has to exclude outcomes that are certain in advance.
+
+**Option 3 as a new project is dropped.** What is left is one caution: before looking inside, check behaviour where the candidate strategies disagree. Sensible, not a discovery.
+
+### Final ranking
+| | direction | why | stop |
+|---|---|---|---|
+| 1 | **Finish the paper-ready part of the baseline result** (strand C): the confirmatory GPT-2 run of 16 December (R1-X-1b), pre-registered and lost before it gave any result | Strongest finding in the repository by the critic's account. The first result used a measure and a control chosen after looking; this run fixes both, on unused models. **Changes:** whether "probe transfer between models needs a token-embedding baseline" holds beyond one model pair. A failure shrinks the claim to Pythia and is reported as such. | After this one run, or if it projects to more than a day |
+| 2 | **Two short write-ups:** the baseline result; the helper and drift result | All else is done. They stay separate: no common theory | When both are honest drafts |
+| 3 | **Which rule does a fine-tuned language model adopt, and when does learning speed mispredict it?** | The most important open question on the list and the true successor to the original one (strand A). Least ready: the basic prediction is published, and our one clear failure (E6) is a toy under SGD | Not started. Needs a full reading of the closest papers first, then a small pilot that stops if mispredictions do not repeat across seeds |
+| 4 | Answers the map never saw (H-025) | Weakly informative as designed: six answer pairs, no unembedding baseline | Not started |
+| - | Noise, drift at scale, G1 at scale, rule transplantation | See part 2 and above | Stopped, or waiting for an instrument |

@@ -27,9 +27,12 @@ For current results read `algsel/STATUS.md` (one page), then `algsel/REPORT.md`.
 The earlier four-step plan is done: literature on the interaction (partly anticipated, `docs/06_novelty_check.md`), first write-up (`algsel/PAPER.md`), and the choice of a next step (D-010).
 
 1. **The mechanism work is finished** (T52 logged). No further mechanism experiments unless a result contradicts the explanation.
-2. **Main question, with step noise as the lever:** does it decide whether two strategies help or hinder each other? First test is T53 (prediction in `LOG.md`).
-3. **If T53 holds:** full novelty check of that claim, then a confirmatory run on fresh initialisations, then a second task. **If its kill criterion is met:** say so, and go back to the options in D-010.
-4. **Keep `algsel/PAPER.md` honest:** only confirmed claims, with what was already known marked as such.
+2. **The noise direction is stopped** (T53), and so is the pilot on "same computation" (G1). Reasons and the full comparison: `algsel/docs/07_programme_review.md`, D-011.
+3. **Three strands, kept apart, with no common theory:** strategy selection (the original question), representation drift (closed after E23), and cross-model baselines (one bounded run, R1-X-1b).
+4. **Then two separate short write-ups:** drift and helper (`PAPER.md`), and cross-model baselines.
+5. **Then, reading first:** which rule does a fine-tuned language model adopt, and when does learning speed mispredict it? No experiment before the closest papers are read in full.
+6. **For every proposed experiment,** say what larger question it serves, what decision its result changes, and when to stop. Exclude outcomes that are certain in advance.
+7. **Keep `algsel/PAPER.md` honest:** only confirmed claims, with what was already known marked as such.
 
 Update this section when the plan changes, and log why in `algsel/DECISIONS.md`.
 
