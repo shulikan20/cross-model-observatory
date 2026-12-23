@@ -551,7 +551,7 @@
   "mode": "confirmatory",
   "prediction": "E17: fix speeds up the parity, and the helper then gains at most half; T38: constant divisor helps under SGD on an outside task",
   "kill": "E17 P1 or P2 fails; T38 SGD 0.1 CI includes 0",
-  "status": "divisor of the final normalisation as the only cause: falsified (T48, T49, confirmed E20); as a partial cause in a drifted network, hidden while the shared gradient runs: confirmed (E22). Holding the shared part speeds up the parity and makes the helper useless: confirmed under SGD (E17). That partial harm acts through the backward pass only (T52, investigative)",
+  "status": "divisor of the final normalisation as the only cause: falsified (T48, T49, confirmed E20); as a partial cause in a drifted network, hidden while the shared gradient runs: confirmed (E22). Holding the shared part speeds up the parity and makes the helper useless: confirmed under SGD (E17). That partial harm acts through the backward pass only (T52, investigative). The helper stops the growth: confirmed directly (E23) for the linear helper, not for the one-bit helper",
   "history": [
    [
     "2026-12-23",
@@ -620,6 +620,10 @@
    [
     "2026-12-23",
     "T52: backward correction gives all of the gain (x1.53, 27 of 27), forward none (x1.01)"
+   ],
+   [
+    "2026-12-23",
+    "E23: P1-P3 met; one-bit helper does not stop the growth"
    ]
   ]
  },

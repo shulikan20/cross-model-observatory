@@ -1,0 +1,6 @@
+33 of 40 not learned by step 400, alone and with the helper
+growth(alone) - growth(helper): +0.43 [+0.30, +0.53]; share 0.16 [-0.02, 0.34]
+alone        output-weight length at 400 / start: x0.76
+helper       output-weight length at 400 / start: x1.34
+half-bit     output-weight length at 400 / start: x1.37
+half-random  output-weight length at 400 / start: x0.77

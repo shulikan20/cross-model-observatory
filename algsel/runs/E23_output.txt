@@ -1,0 +1,10 @@
+alone        median T 1473, learned by 400: 2, never 0; common part x1.40 at 100, x1.58 at 200, x1.69 at 400; length x1.57, specific x0.93 at 400
+helper       median T 550, learned by 400: 7, never 1; common part x0.68 at 100, x0.85 at 200, x1.01 at 400; length x1.10, specific x1.07 at 400
+half-bit     median T 925, learned by 400: 2, never 1; common part x1.02 at 100, x1.40 at 200, x1.72 at 400; length x1.58, specific x0.85 at 400
+half-random  median T 5318, learned by 400: 0, never 10; common part x1.42 at 100, x1.57 at 200, x1.75 at 400; length x1.62, specific x0.92 at 400
+P1 growth(alone) - growth(helper):       +0.45 [+0.35, +0.64], above 0 in 38/40
+P2 growth(helper) / growth(alone):        0.02 [-0.28, 0.25]
+P3 growth(half-random) - growth(helper): +0.48 [+0.40, +0.74], above 0 in 40/40
+helper: growth prevented +0.45 [+0.35, +0.64], above 0 in 38/40 ; speed-up +0.67 [+0.55, +0.91], above 0 in 37/40 ; rank correlation +0.24
+half-bit: growth prevented +0.02 [-0.05, +0.04], above 0 in 22/40 ; speed-up +0.18 [-0.05, +0.60], above 0 in 23/40 ; rank correlation +0.61
+half-random: growth prevented -0.02 [-0.03, -0.00], above 0 in 12/40 ; speed-up -1.30 [-1.39, -1.16], above 0 in 0/40 ; rank correlation +0.24

@@ -1269,3 +1269,12 @@
 
 ## 2026-12-23 (23:41 UTC): operational: R1-X-1b restarted with a memory fix
 - 20 minutes in, the run held 14 GB of the Mac's 18 GB, 12 GB of it cached graphics memory from earlier batches, and the Mac was swapping. This probably also caused December's slowdown, which had been put down to five models held at once. I stopped it (my own process) and now release that cache before each batch. Data, sums, predictions and scoring are unchanged; the finished part (states of the smaller model) is reused. No result had been produced or seen.
+
+## 2026-12-23 (23:50 UTC): E23 result; the mechanism line is closed
+- **E23 (CONFIRMATORY; container, 160 runs, 99 min; `runs/E23_output.txt`): P1, P2 and P3 met.** Shared part of the final state at step 400: x1.69 alone, x1.01 with the helper, x1.72 with the second helper, x1.75 with random labels.
+  - P1: difference in log growth +0.45 [+0.35, +0.64], 38 of 40. P2: share left 0.02 [-0.28, 0.25]. P3: +0.48 [+0.40, +0.74], 40 of 40.
+  - Without the 7 networks that had learned by step 400 (`runs/E23_extra_output.txt`): +0.43 [+0.30, +0.53], share left 0.16 [-0.02, 0.34].
+- **Narrows the claim:** the second helper (one bit) prevents nothing (+0.02 [-0.05, +0.04]). It helped a little in E16 (x1.24); here x1.20 [0.95, 1.82], undecided. So stopping the growth is not the only way to help.
+- Output weights: x1.34 and x1.37 with the two helpers, x0.76 alone. Not enough for the large effect, since both helpers have it.
+- Growth prevented and speed-up are only weakly linked across networks (+0.24), as could be expected with so little spread in the growth prevented and a common floor in learning time. It is no support for the causal step.
+- **Decision, by the protocol:** the claim stands in the paper, worded as "the helper stops the growth", with the causal step marked as supported and not proven. Title changed. No further experiments in this line.
