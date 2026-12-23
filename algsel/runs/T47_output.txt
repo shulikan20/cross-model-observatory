@@ -1,0 +1,5 @@
+alone     median T by rate [10000, 10000], never [10, 10], best rate 0.003
+zero-out  median T by rate [3775, 10000], never [3, 9], best rate 0.003
+both      median T by rate [2675, 2112], never [0, 1], best rate 0.01
+best against best, both vs alone: +1.56 [+0.87, +2.73] x4.75, faster 9/10
+best against best, both vs zero-out: +0.93 [+0.22, +1.49] x2.53, faster 9/10

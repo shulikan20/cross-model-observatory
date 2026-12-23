@@ -551,7 +551,7 @@
   "mode": "confirmatory",
   "prediction": "E17: fix speeds up the parity, and the helper then gains at most half; T38: constant divisor helps under SGD on an outside task",
   "kill": "E17 P1 or P2 fails; T38 SGD 0.1 CI includes 0",
-  "status": "confirmed for the parity under SGD (E17, T36); divisor version failed outside it under SGD (T38, divergence); narrower version helps there (T38); route by which the growth stalls learning in doubt (T48), T49 pending",
+  "status": "divisor of the final normalisation as the cause: falsified (T48, T49). Holding the shared part speeds up the parity and makes the helper useless: confirmed under SGD (E17). Why the growth goes with the stall: open (T50)",
   "history": [
    [
     "2026-12-23",
@@ -596,6 +596,10 @@
    [
     "2026-12-23",
     "T48: neither the forward nor the backward route alone explains the stall"
+   ],
+   [
+    "2026-12-23",
+    "T49: correcting the final divisor both ways gains nothing; every arm that helps stops the growth"
    ]
   ]
  },
