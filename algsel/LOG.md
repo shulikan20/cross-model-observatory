@@ -1214,3 +1214,9 @@
 - **Reading (Result, one task and setting):** the grown state does its harm at the final normalisation by weakening the gradient passed back, not by drowning the signal passed forward. The backward correction alone is about as large as the two-way one in E22 (x1.49), though that was measured on other networks.
 - **Consequences:** the forward reading of C3 ("the useful signal shrinks") has no support left. The part that remains is the known one: a longer state means a smaller effective learning rate. This also strengthens the view that the interaction could have been expected (`docs/06_novelty_check.md`).
 - Mechanism work ends here, as planned.
+
+## 2026-12-23 (after 22:15 UTC): gap found in the central claim; E23 set up; programme review started
+- **Gap:** the claim "the helper works by preventing the growth" was confirmed only indirectly (E17). The state was never measured in a helper arm of a confirmatory run. The one direct measurement is T34a (exploratory, 6 networks, 12 inputs): final state at step 500 x1.71 alone, x0.89 with the helper.
+- **E23 (CONFIRMATORY; container, 160 runs; protocol `docs/04v_protocol_E23.md`)** measures it on 40 unused initialisations. If P1 or P2 fails, the paper's main claim is withdrawn. It is the last experiment of the mechanism line.
+- **Disclosure on T53:** its initialisations 20500-20519 were already used in E22 (other data streams, other arms). They are not fresh. T53 is investigative, so it stands, but any confirmation uses new ones.
+- **Programme review:** at the user's request the next direction is reassessed across all three strands, not only the newest. D-010 is suspended until then: T53 is finished and read, and nothing follows from it automatically.

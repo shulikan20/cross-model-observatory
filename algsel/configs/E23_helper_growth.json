@@ -1,0 +1,245 @@
+{
+ "name": "E23_helper_growth",
+ "purpose": "CONFIRMATORY: docs/04v_protocol_E23.md",
+ "base": {
+  "arch": "tf",
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "lr": 0.003,
+  "mom": 0.9,
+  "eval_every": 50,
+  "steps": 10000,
+  "stop_A0": 3,
+  "glog": true
+ },
+ "axes": {},
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 20600,
+     "data_seed": 120600
+    },
+    {
+     "init_seed": 20601,
+     "data_seed": 120601
+    },
+    {
+     "init_seed": 20602,
+     "data_seed": 120602
+    },
+    {
+     "init_seed": 20603,
+     "data_seed": 120603
+    },
+    {
+     "init_seed": 20604,
+     "data_seed": 120604
+    },
+    {
+     "init_seed": 20605,
+     "data_seed": 120605
+    },
+    {
+     "init_seed": 20606,
+     "data_seed": 120606
+    },
+    {
+     "init_seed": 20607,
+     "data_seed": 120607
+    },
+    {
+     "init_seed": 20608,
+     "data_seed": 120608
+    },
+    {
+     "init_seed": 20609,
+     "data_seed": 120609
+    },
+    {
+     "init_seed": 20610,
+     "data_seed": 120610
+    },
+    {
+     "init_seed": 20611,
+     "data_seed": 120611
+    },
+    {
+     "init_seed": 20612,
+     "data_seed": 120612
+    },
+    {
+     "init_seed": 20613,
+     "data_seed": 120613
+    },
+    {
+     "init_seed": 20614,
+     "data_seed": 120614
+    },
+    {
+     "init_seed": 20615,
+     "data_seed": 120615
+    },
+    {
+     "init_seed": 20616,
+     "data_seed": 120616
+    },
+    {
+     "init_seed": 20617,
+     "data_seed": 120617
+    },
+    {
+     "init_seed": 20618,
+     "data_seed": 120618
+    },
+    {
+     "init_seed": 20619,
+     "data_seed": 120619
+    },
+    {
+     "init_seed": 20620,
+     "data_seed": 120620
+    },
+    {
+     "init_seed": 20621,
+     "data_seed": 120621
+    },
+    {
+     "init_seed": 20622,
+     "data_seed": 120622
+    },
+    {
+     "init_seed": 20623,
+     "data_seed": 120623
+    },
+    {
+     "init_seed": 20624,
+     "data_seed": 120624
+    },
+    {
+     "init_seed": 20625,
+     "data_seed": 120625
+    },
+    {
+     "init_seed": 20626,
+     "data_seed": 120626
+    },
+    {
+     "init_seed": 20627,
+     "data_seed": 120627
+    },
+    {
+     "init_seed": 20628,
+     "data_seed": 120628
+    },
+    {
+     "init_seed": 20629,
+     "data_seed": 120629
+    },
+    {
+     "init_seed": 20630,
+     "data_seed": 120630
+    },
+    {
+     "init_seed": 20631,
+     "data_seed": 120631
+    },
+    {
+     "init_seed": 20632,
+     "data_seed": 120632
+    },
+    {
+     "init_seed": 20633,
+     "data_seed": 120633
+    },
+    {
+     "init_seed": 20634,
+     "data_seed": 120634
+    },
+    {
+     "init_seed": 20635,
+     "data_seed": 120635
+    },
+    {
+     "init_seed": 20636,
+     "data_seed": 120636
+    },
+    {
+     "init_seed": 20637,
+     "data_seed": 120637
+    },
+    {
+     "init_seed": 20638,
+     "data_seed": 120638
+    },
+    {
+     "init_seed": 20639,
+     "data_seed": 120639
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 64,
+     "steps": 10000
+    },
+    {
+     "arm": "helper",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 32,
+     "steps": 10000,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.5,
+      "lam": 1.0
+     }
+    },
+    {
+     "arm": "half-bit",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 10000,
+     "bs": 32,
+     "aux": {
+      "cond": "bit",
+      "bs": 32,
+      "w": 0.5,
+      "k": 10
+     }
+    },
+    {
+     "arm": "half-random",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 32,
+     "steps": 10000,
+     "aux": {
+      "cond": "R",
+      "bs": 32,
+      "w": 0.5
+     }
+    }
+   ]
+  }
+ ]
+}
