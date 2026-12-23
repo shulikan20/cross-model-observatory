@@ -1220,3 +1220,6 @@
 - **E23 (CONFIRMATORY; container, 160 runs; protocol `docs/04v_protocol_E23.md`)** measures it on 40 unused initialisations. If P1 or P2 fails, the paper's main claim is withdrawn. It is the last experiment of the mechanism line.
 - **Disclosure on T53:** its initialisations 20500-20519 were already used in E22 (other data streams, other arms). They are not fresh. T53 is investigative, so it stands, but any confirmation uses new ones.
 - **Programme review:** at the user's request the next direction is reassessed across all three strands, not only the newest. D-010 is suspended until then: T53 is finished and read, and nothing follows from it automatically.
+
+## 2026-12-23 (about 22:25 UTC, before any E23 result was read): two additions to E23's reading
+- From the independent critical review (an agent, read-only). **Neither changes P1 to P3.** (1) P1 and P2 are also reported without networks that learned by step 400 in either arm: the state shrinks once learning starts, so early learners could look "prevented". (2) The output weight's length is reported: with the helper it grows, alone it shrinks (seen by the reviewer in T36's raw files), so the helper changes more than the final state. Script: `analysis/e23_extra.py`.
