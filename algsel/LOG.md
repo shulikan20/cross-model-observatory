@@ -1196,3 +1196,12 @@
 - **Verdict: partly anticipated.** Not found stated. But Salimans & Kingma (2016), the source of the repair, report the same pattern in test error: weight normalisation alone 8.46%, mean-only batch norm alone 8.52%, neither 8.43%, both 7.31%. I had read that paper and missed it. It also follows from combining two known facts (a corrected divisor acts as a larger effective rate; an input-independent gradient limits the useful rate).
 - **Consequence:** the write-up presents the interaction as a controlled demonstration, not as a new principle. The strongest remaining claim is that the easy unrelated task helps by preventing the build-up (E17).
 - **Fixed in `REPORT.md`:** three result rows shared the numbers 34 to 36 with others; they are now 38 to 40. References to "rows 34 to 36" always meant the first set.
+
+## 2026-12-23 (after T52's launch, before its result): next step chosen; T53 prediction
+- **Next step (D-010):** back to the main question. Does step noise decide whether a cue helps or hinders the harder strategy? Two abstract searches (40 hits) found no paper that says batch size flips that sign. Closest by abstract, not read: 2605.20314 (small datasets speed up learning through sampling biases and layer-wise growth), 2610.16868 (small-batch noise and simplicity bias under Muon).
+- **T53 (INVESTIGATIVE; Mac, 360 runs, initialisations 20500-20519, own data streams):** transformer, parity of 3 of 16 bits, SGD 0.003. The cue is in the *same* examples as the parity, so it is a competing strategy, unlike the separate helper of E17. No cue, a cue right 80% of the time, and a perfect one; batches of 32, 128 and 512; plain, and with the shared part of the gradient removed (*meangrad*). F = log(T without cue / T with cue), same network, batch and repair.
+  - **P1 (replication):** plain, batch 32, 80% cue: it helps (CI above 0).
+  - **P2:** with the shared gradient removed, batch 32, the same cue hinders (CI below 0). **Kill for "the help is a by-product of the noise-driven growth":** CI above 0 with at least half of P1's effect.
+  - **P3:** with nothing done to the network, the help shrinks with batch size (F at 32 minus F at 512, CI above 0) and is gone or reversed at 512 (median at or below 0). **Kill:** that CI includes 0 or lies below.
+  - The perfect cue is reported without a prediction.
+- **Limit known now:** a larger batch also gives a cleaner gradient for the parity itself. P2 changes only the shared gradient at a fixed batch, so P2 and P3 have to agree.

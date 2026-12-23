@@ -14,3 +14,13 @@
 - **D-007 (E2 after P2).** E2 was pre-registered after the P2 pilot had shown the likely direction. It was run on fresh initialisations with a fixed ±0.25 criterion. The E2 deviation (summary line ignoring the "uninterpretable cell" rule) is disclosed, not fixed after the fact.
 - **D-008 (P3 → H4′).** The strict degree-2 form of H4 is recorded as falsified. H4′ is registered as a *new* hypothesis, not as an edit of H4.
 - **D-009 (2026-12-23). Mechanism work stops after E22 and T52.** E22 confirmed the two-part account, so further mechanism experiments would add little unless something contradicts it. Next: search the literature for the interaction, write up, then compare at least three next steps. `CLAUDE.md` now describes algsel as the only project; the Phase 2 brief is closed and kept in `docs/phase2_brief_closed.md` of the parent repository.
+- **D-010 (2026-12-23). Next step: back to the main question, with step noise as the lever.** Four options compared:
+
+  | option | what it could show | for | against |
+  |---|---|---|---|
+  | **A. Adam and larger models** | whether the shared gradient also stalls realistic training | relevance | the evidence so far points against it: under Adam a zero output start does as well (T42), and copying gains only x1.17 (T43). The remedy is known. Expensive on a CPU. |
+  | **B. Main question: does step noise decide whether two strategies help or hinder each other?** | that cooperation is a by-product of the noise-driven growth: remove the noise and strategies only compete | follows from E17 and E19; would explain why Adam and SGD differ (E4, E14); predicts that **batch size alone flips the sign**, which can fail clearly; cheap | same small tasks; the sign may shrink to zero and not flip |
+  | **C. The helper effect on other groups' tasks** | whether E17 generalises | tests the one claim not found in the literature | the repair was weak there (x1.3 to x1.4), so little room to see a mediation |
+  | **D. Rule transplantation** | whether a learned rule can be moved between networks | carried over from earlier plans | no link to a confirmed result; nothing makes it better than B |
+
+  **Chosen: B.** It is the only one that returns to the main question, builds on what is confirmed, and has a sharp way to fail. C comes next if B holds, because B would need a second task anyway. A is worth doing only if B or C gives a reason to expect an effect under Adam.

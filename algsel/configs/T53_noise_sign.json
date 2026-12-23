@@ -1,0 +1,169 @@
+{
+ "name": "T53_noise_sign",
+ "purpose": "INVESTIGATIVE T53: does step noise decide whether a cue helps or hinders? LOG.md",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "lr": 0.003,
+  "mom": 0.9,
+  "eval_every": 25,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ]
+ },
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 20500,
+     "data_seed": 120500
+    },
+    {
+     "init_seed": 20501,
+     "data_seed": 120501
+    },
+    {
+     "init_seed": 20502,
+     "data_seed": 120502
+    },
+    {
+     "init_seed": 20503,
+     "data_seed": 120503
+    },
+    {
+     "init_seed": 20504,
+     "data_seed": 120504
+    },
+    {
+     "init_seed": 20505,
+     "data_seed": 120505
+    },
+    {
+     "init_seed": 20506,
+     "data_seed": 120506
+    },
+    {
+     "init_seed": 20507,
+     "data_seed": 120507
+    },
+    {
+     "init_seed": 20508,
+     "data_seed": 120508
+    },
+    {
+     "init_seed": 20509,
+     "data_seed": 120509
+    },
+    {
+     "init_seed": 20510,
+     "data_seed": 120510
+    },
+    {
+     "init_seed": 20511,
+     "data_seed": 120511
+    },
+    {
+     "init_seed": 20512,
+     "data_seed": 120512
+    },
+    {
+     "init_seed": 20513,
+     "data_seed": 120513
+    },
+    {
+     "init_seed": 20514,
+     "data_seed": 120514
+    },
+    {
+     "init_seed": 20515,
+     "data_seed": 120515
+    },
+    {
+     "init_seed": 20516,
+     "data_seed": 120516
+    },
+    {
+     "init_seed": 20517,
+     "data_seed": 120517
+    },
+    {
+     "init_seed": 20518,
+     "data_seed": 120518
+    },
+    {
+     "init_seed": 20519,
+     "data_seed": 120519
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "nocue",
+     "cond": "A",
+     "lin": {
+      "d": 10,
+      "alpha": 0.0
+     }
+    },
+    {
+     "arm": "cue0.8",
+     "cond": "mixed",
+     "lam": 0.8
+    },
+    {
+     "arm": "cue1.0",
+     "cond": "mixed",
+     "lam": 1.0
+    },
+    {
+     "arm": "nocue+meangrad",
+     "cond": "A",
+     "lin": {
+      "d": 10,
+      "alpha": 0.0
+     },
+     "repair": [
+      "meangrad"
+     ]
+    },
+    {
+     "arm": "cue0.8+meangrad",
+     "cond": "mixed",
+     "lam": 0.8,
+     "repair": [
+      "meangrad"
+     ]
+    },
+    {
+     "arm": "cue1.0+meangrad",
+     "cond": "mixed",
+     "lam": 1.0,
+     "repair": [
+      "meangrad"
+     ]
+    }
+   ],
+   "bs": [
+    32,
+    128,
+    512
+   ]
+  }
+ ],
+ "axes": {}
+}
