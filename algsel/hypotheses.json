@@ -432,6 +432,10 @@
    [
     "2026-12-23",
     "T21: sizes wrong in transformer"
+   ],
+   [
+    "2026-12-23",
+    "T29: time-varying baseline (Bt) predicts the transformer's reliability curve blind; perfect cue missed"
    ]
   ]
  },
@@ -504,6 +508,40 @@
    [
     "2026-12-23",
     "E15"
+   ]
+  ]
+ },
+ {
+  "id": "H21",
+  "statement": "With nothing to learn quickly, an SGD transformer becomes unresponsive to the hard feature; a continuing learnable signal, even unrelated, prevents it",
+  "mode": "confirmatory",
+  "prediction": "E16: half-cue and half-bit both faster than alone at equal data",
+  "kill": "either CI includes 0, or random labels help",
+  "status": "confirmed for three-bit parity under SGD (E16); fails for the cue helper on four bits (T32); not under Adam (T31); 'stored in the network' falsified (T28)",
+  "history": [
+   [
+    "2026-12-23",
+    "T21 data"
+   ],
+   [
+    "2026-12-23",
+    "T27, T29 blind test"
+   ],
+   [
+    "2026-12-23",
+    "T28 kill met"
+   ],
+   [
+    "2026-12-23",
+    "T30"
+   ],
+   [
+    "2026-12-23",
+    "E16"
+   ],
+   [
+    "2026-12-23",
+    "T31, T32"
    ]
   ]
  }

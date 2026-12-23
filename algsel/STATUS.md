@@ -2,33 +2,32 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way?
 
-**Last tests:** finished 23 December, 03:09 (your time). Running now (cloud): how the help changes as the clue goes from 60% to 100% reliable. The Mac is idle.
+**Last finished test:** 23 December, 06:33 (your time). **Running now (cloud):** why the helper fails on one harder task. The Mac is idle.
 
-## Tonight's results
-- **The help-or-harm rule has clear limits.** It works unchanged on a harder version of the task (9 of 9 cases), but not in the transformer and not with the Adam optimiser.
-- **With Adam, a clue only ever slows the harder task.** The size follows from how much error the clue removes. Confirmed.
-- **In the transformer with plain SGD, a weak clue that is right 90% of the time speeds learning ×2.7.** Confirmed on 60 fresh networks; 56 were helped. This is the largest help so far.
-- **On images (MNIST) there is no help at all.** I had predicted some. The main reason found: the hidden layer built for the clue cancels most of the benefit.
+## Main result
+**A small transformer trained with SGD learns a hard task faster when half of its training examples are swapped for an easy task that has nothing to do with it.**
+- ×2.6 faster at equal data, on 60 fresh networks. Confirmed.
+- A second kind of easy task, never tried before, also helped, but less (×1.24).
+- Random labels instead of an easy task make it much slower (×0.3).
 
-## Mistake found and fixed
-The "no clue" group in the ×2.7 test first ran with the clue switched on. I reran that group correctly after seeing the other results, using the same test as planned. The software now blocks this kind of mistake, and no other experiment was affected.
+**Why, as far as I can tell:** with nothing to learn quickly, the network becomes almost unresponsive (about 99% of its sensitivity to the hard task is gone). An easy task running alongside prevents that. It must run *at the same time*: training on it first doesn't help.
 
-## Confirmed earlier (pre-registered, fresh networks)
-- When the two ways don't interact, the one learned faster alone wins.
-- The optimiser decides the direction: SGD can help, Adam hinders.
-- Help can be strong enough to let the slower way win.
-- Stable mixtures follow a single cutoff on the clue's strength.
+**This also explains an odd result:** a clue that is right 80% of the time helps more than a perfect one. A perfect clue leaves the network no errors to learn the hard task from. My repaired rule predicted this curve before I looked at the results, though only just within the limit I'd set, and it still gets the perfect clue wrong.
 
-Nothing here has been replicated by anyone else.
+## Limits
+- **Not a useful training trick.** The Adam optimiser is faster without any helper (300 steps against 650), and a helper makes it worse.
+- **Not general.** On a four-part version of the hard task, the stronger helper backfired: 11 of 20 networks never learned, against 5 without it.
+- **No help on images** (MNIST).
+- Everything is small and synthetic, and nobody else has replicated it.
 
-## How far from a discovery
-- **Possibly new:** a clue *speeding up* the harder task, and a tested rule for when. Two literature searches found neither, which doesn't prove it is new.
-- **Missing:** an explanation that covers the transformer, and any example outside small synthetic tasks. The image result counts against a general claim.
+## Is it new?
+- **Already known:** training on several tasks at once can shorten slow phases (Kim et al. 2024), and SGD networks shrink away on random labels (Cornacchia et al. 2021).
+- **Not found so far:** that an *unrelated* task does it, the two opposing effects, and a rule that predicts the result. I read only parts of those papers, so this isn't settled.
 
 ## Next
-1. Why a 90%-reliable clue helps the transformer more than a perfect one.
-2. When the hidden layer cancels the help.
-3. A second image task.
+1. Why the strong helper backfires on the four-part task (running).
+2. Find the part of the network that goes unresponsive and fix it directly.
+3. Try a task that wasn't built for this project.
 4. Write-up.
 
 Details: `REPORT.md` (results), `LOG.md` (every prediction and outcome). No paid compute used.

@@ -966,3 +966,10 @@
 - **T31 (INVESTIGATIVE; container, 168 runs, 57 min; `runs/T31_output.txt`): prediction supported.** Median steps, best learning rate against best: SGD alone 1,500 (lr 0.003), half-cue 650 (lr 0.003), ratio 2.31. Half-cue is faster at all five SGD rates (x1.9-5.0, every CI above 1). Not a tuning artefact on this grid (momentum fixed at 0.9; 12 initialisations per cell).
 - **Adam:** alone 300 steps at both rates; half-cue x0.77 [0.61, 1.00] and x0.29 [0.06, 0.48]. No help.
 - **What this means:** plain Adam beats SGD with the helper (300 vs 650). The helper is **not** a useful training trick here. It is evidence about why SGD is slow: it gets stuck unresponsive, and Adam's normalised steps do not.
+
+## 2026-12-23 (05:34 UTC): T32 result; T33 prediction
+- **T32 (INVESTIGATIVE; Mac, 120 runs, 39 min; `runs/T32_output.txt`): kill met; the helper is not general.** Equal data, against alone:
+  - Three bits of 24: half-cue x5.42 [3.13, 7.32], half-bit x2.19 [1.49, 3.63]. Larger than in E16, as predicted.
+  - Four bits of 12: half-cue x0.78 [0.57, 1.06], 11 of 20 never learn within 20,000 steps (alone: 5 of 20). half-bit x1.74 [1.09, 2.64], 3 of 20 never learn.
+  - Which helper is better flips between the tasks. The responsiveness story alone does not predict that.
+- **T33 (INVESTIGATIVE; container, 84 runs, initialisations 17800-17811):** is the cue helper too strong on four bits? Share of the loss 0.5, 0.25, 0.1 at reliability 1.0; reliability 0.8 (share 0.5, 0.25) and 0.65 (0.5). **Prediction:** at least one weaker version helps (CI above 0) and all beat the 1.0/0.5 version in median. **Kill:** no version has a CI above 0; strength is then not the reason.

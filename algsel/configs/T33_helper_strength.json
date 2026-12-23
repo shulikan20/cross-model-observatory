@@ -1,0 +1,143 @@
+{
+ "name": "T33_helper_strength",
+ "purpose": "INVESTIGATIVE T33: why the cue helper fails on four bits: too strong?",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "lr": 0.003,
+  "mom": 0.9,
+  "eval_every": 100,
+  "steps": 10000,
+  "stop_A0": 3
+ },
+ "grid": [
+  {
+   "init_seed": [
+    17800,
+    17801,
+    17802,
+    17803,
+    17804,
+    17805,
+    17806,
+    17807,
+    17808,
+    17809,
+    17810,
+    17811
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 64
+    },
+    {
+     "arm": "cue1.0-w0.5",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 32,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.5,
+      "lam": 1.0
+     }
+    },
+    {
+     "arm": "cue1.0-w0.25",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 32,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.25,
+      "lam": 1.0
+     }
+    },
+    {
+     "arm": "cue1.0-w0.1",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 32,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.1,
+      "lam": 1.0
+     }
+    },
+    {
+     "arm": "cue0.8-w0.5",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 32,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.5,
+      "lam": 0.8
+     }
+    },
+    {
+     "arm": "cue0.8-w0.25",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 32,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.25,
+      "lam": 0.8
+     }
+    },
+    {
+     "arm": "cue0.65-w0.5",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 32,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.5,
+      "lam": 0.65
+     }
+    }
+   ],
+   "t_bundle": [
+    {
+     "task": "deg4",
+     "n": 12,
+     "SA": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "SB": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  }
+ ],
+ "axes": {}
+}

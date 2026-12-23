@@ -41,7 +41,8 @@ When two strategies can each solve the training data, there are two separate que
 | 22 | **Why a 90% cue beat a perfect one.** In the transformer, help rises and then falls with the cue's reliability: ×1.9 at 60%, **×2.6 at 80%**, ×2.0 at 90%, nothing at 100%. A cue has two effects: it keeps the network responsive (good) and removes the error the hard task learns from (bad). | Investigative, predicted beforehand (T27) |
 | 23 | **The rule, repaired, predicted this blind.** A transformer that has nothing to learn loses about 99% of its responsiveness to the parity; my rule wrongly assumed that baseline was constant. Letting it change, with no new parameter, predicted the whole curve from cue-only runs before the results were opened (rank agreement +0.94, error 0.34 against a limit of 0.35). It still fails badly for a perfect cue. | Blind test passed, narrowly (T29); same cue and setting that suggested the repair |
 | 24 | **The help isn't stored.** Learning the cue *first* makes the transformer learn the parity more slowly (×0.5), no better than after random labels. The cue has to be there while the parity is learned. | Investigative, my prediction was falsified (T28) |
-| 25 | **An unrelated easy task speeds up the hard one.** Adding examples of an easy task that says nothing about the parity makes the transformer learn it **×3.7–4.4** faster; twice the parity data gives ×1.7, random labels ×0.47. In the MLP: ×1.3–1.7 under SGD, no help under Adam. | Investigative, predicted beforehand (T30, T30m). Equal-data and tuning checks: E16, T31 |
+| 25 | **An unrelated easy task speeds up the hard one.** Adding examples of an easy task that says nothing about the parity makes the transformer learn it **×3.7–4.4** faster; twice the parity data gives ×1.7, random labels ×0.47. In the MLP: ×1.3–1.7 under SGD, no help under Adam. | Investigative, predicted beforehand (T30, T30m) |
+| 26 | **It holds at equal data and after tuning, but not everywhere.** Replacing half the parity examples with the easy task still gives **×2.6** [2.2, 3.3]; a second, new helper gives ×1.24 [1.09, 1.51]. With the best learning rate for each, ×2.3. With more distracting inputs ×5.4. **On a four-bit parity the stronger helper fails** (×0.78, 11 of 20 never learn) while the weaker one helps (×1.7). **Plain Adam is faster than all of it** (300 steps vs 650) and gets worse with a helper, so this explains SGD and is not a training trick. | Equal data: confirmed on held-out initialisations and one new helper (E16). Tuning and harder tasks: investigative (T31, T32) |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
 ## Hypothesis board
@@ -90,7 +91,7 @@ When two strategies can each solve the training data, there are two separate que
 | E4 protocol | stated 960 runs | the specified grid is 480; disclosed |
 
 ## What is solid and what isn't
-- **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part), E7, E9, E11, E12 (rule B), E13 (four-bit part), E14 (Adam part), E15. E8's numbers replicated, but the conclusion drawn from them was wrong (see #11).
+- **Confirmed on held-out initialisations:** E1b, E2, E4, E5, E6 (SGD part), E7, E9, E11, E12 (rule B), E13 (four-bit part), E14 (Adam part), E15, E16. E8's numbers replicated, but the conclusion drawn from them was wrong (see #11).
 - **Concern resolved:** transformer competition (E5) was re-measured with an evidence-matched baseline and is unchanged (T13). The MLP facilitation results use probes that exclude the confound (the cue zeroed, or an invalid cue). None is independently replicated. All use small synthetic tasks, one MLP family and one small transformer family.
 - **Closest prior work for #25:** training on several in-context tasks at once is known to shorten plateaus (Kim et al. 2024), explained there by shared structure. Ours shares none and doesn't transfer. The collapse under label noise is known for ReLU networks (Cornacchia et al. 2021).
 - **Novelty is limited.** Easy features slowing hard ones (Qiu et al. 2024) and strategies both cooperating and competing (Singh et al. 2025) are already published. A short search did not find prior work where the *optimiser and cue speed together* decide the sign; that needs a fuller check before any claim.
@@ -99,9 +100,9 @@ When two strategies can each solve the training data, there are two separate que
 - **Transformer results depend on the setup** (output size, optimiser details): SGD needs momentum and warm-up to train; with gradient clipping active, results sit between plain SGD and Adam (T4).
 
 ## Next
-1. **Why does an imperfect cue help the transformer more than a perfect one?** Vary reliability from 0.6 to 1.0 on the same initialisations; the MLP's larger output weights are not the reason there (T16).
-2. **When does the hidden layer cancel the benefit?** Vary how strongly the cue reaches hidden units, on images and on parities.
-3. **A second image task** before saying anything general about images.
+1. **Why does the strong helper fail on the four-bit parity?** Running: weaker and less reliable helpers (T33).
+2. **What exactly goes unresponsive in the transformer?** Damage from earlier training sits in the first block (T28); find the part and repair it directly, without a helper.
+3. **A test outside parities:** SGD on a task with a plateau that wasn't built for this project.
 4. **Write up**, with the E8 correction as a methods lesson.
 
 Compute: the CPU container and the user's Mac, used in parallel. No paid cloud compute.
