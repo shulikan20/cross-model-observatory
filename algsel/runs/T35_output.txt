@@ -1,0 +1,6 @@
+adam alone  n 12 median T 280, never 0, peak similarity 0.96, peak common 37, best acc 1.00
+adam fix    n 12 median T 210, never 0, peak similarity 0.53, peak common 2, best acc 1.00
+  F +0.25 [+0.18, +0.32] x1.29, helped 1.00
+sgd  alone  n 12 median T 1350, never 2, peak similarity 0.84, peak common 107, best acc 1.00
+sgd  fix    n 12 median T 4000, never 7, peak similarity 0.60, peak common 2, best acc 0.26
+  F -0.65 [-1.29, +0.18] x0.52, helped 0.25
