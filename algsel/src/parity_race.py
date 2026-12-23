@@ -216,7 +216,10 @@ def run(cfg):
             xq, yq = sample(n, SA, SB, "R" if cfg["aux"]["cond"] == "bit" else cfg["aux"]["cond"], cfg["aux"].get("bs", cfg["bs"]), g_aux, lin, cfg["aux"].get("lam"))
             if cfg["aux"]["cond"] == "bit": yq = xq[:, cfg["aux"]["k"]].clone(); xq = xq.clone(); xq[:, n:] = lin["alpha"]   # copy an input bit outside the parity; a constant cue input marks the task
             if cfg["aux"].get("zero"): xq = xq.clone(); xq[:, n:] = 0
-            w = cfg["aux"].get("w"); la = torch.nn.functional.softplus(-yq * m(xq)).mean()
+            if cfg.get("repair"):   # one joint pass, so that a repair using the batch mean sees the whole batch
+                fj = m(torch.cat([x, xq])); loss = torch.nn.functional.softplus(-y * fj[:len(x)]).mean(); la = torch.nn.functional.softplus(-yq * fj[len(x):]).mean()
+            else: la = torch.nn.functional.softplus(-yq * m(xq)).mean()
+            w = cfg["aux"].get("w")
             loss = loss + la if w is None else (1 - w) * loss + w * la      # w: share of the loss, for equal-budget comparisons
         if cfg.get("warmup"):
             for pg in opt.param_groups: pg["lr"] = cfg["lr"] * min(1.0, (step + 1) / cfg["warmup"])
