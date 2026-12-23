@@ -8,7 +8,7 @@
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
 - Noise in the training steps makes the network's final internal state drift and grow, mostly in a part that is the same for every input.
 - Holding that shared part still sped up learning ×3.1 in 60 of 60 fresh networks. Confirmed.
-- The drift behaves like a random walk set by learning rate² ÷ batch size. I predicted that with nothing fitted, and it held.
+- The drift depends on learning rate² ÷ batch size, as predicted with nothing fitted. It is not a simple random walk, as I had said: the growth limits itself.
 - So the repair should matter most when training is noisy, and it does: ×4.7 with small batches, ×1.6 with large ones. Confirmed, 40 of 40 networks.
 - It beats a well-known simple trick (starting the output layer at zero) by ×2.4. Confirmed, 40 of 40. This holds when every method gets its own best learning rate, and on a harder four-part task (×3.2, confirmed, 29 of 30 fresh networks).
 

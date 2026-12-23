@@ -1223,3 +1223,7 @@
 
 ## 2026-12-23 (about 22:25 UTC, before any E23 result was read): two additions to E23's reading
 - From the independent critical review (an agent, read-only). **Neither changes P1 to P3.** (1) P1 and P2 are also reported without networks that learned by step 400 in either arm: the state shrinks once learning starts, so early learners could look "prevented". (2) The output weight's length is reported: with the helper it grows, alone it shrinks (seen by the reviewer in T36's raw files), so the helper changes more than the final state. Script: `analysis/e23_extra.py`.
+
+## 2026-12-23 (about 22:30 UTC): critical review received; corrections
+- `docs/08_critical_review.md` lists each point, what I checked, and what changes. The two that matter most: E17 does not prove the route (floor problem), and T48's *yoke* arm, which I had left out of the paper, keeps 79% of the gain although the divisor grows as in a plain network. "Random walk" is withdrawn: it fails T44's own contrasts.
+- `REPORT.md` rows 1, 2, 3, 5, 7 and 38 corrected. Rows 28 and 29 and `PAPER.md` are rewritten once E23 is in.

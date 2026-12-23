@@ -629,7 +629,7 @@
   "mode": "confirmatory",
   "prediction": "T44: matched settings grow alike; E19 P1: gain larger at batch 32 than 256",
   "kill": "T44 matched ratio outside 0.67-1.5; E19 P1 CI includes 0",
-  "status": "batch-size part confirmed (E19); random-walk part supported (T44)",
+  "status": "batch-size part confirmed (E19); dependence on rate^2/batch supported (T44); random walk withdrawn",
   "history": [
    [
     "2026-12-23",
@@ -642,6 +642,10 @@
    [
     "2026-12-23",
     "T44 met"
+   ],
+   [
+    "2026-12-23",
+    "critical review: T44 measured squared length, contrasts x0.47 and x1.68 rule out a free random walk (x0.25, x4)"
    ]
   ]
  },
