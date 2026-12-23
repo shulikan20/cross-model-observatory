@@ -1,0 +1,240 @@
+{
+ "name": "E20_divisor",
+ "purpose": "CONFIRMATORY E20: docs/04s_protocol_E20.md",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "mom": 0.9,
+  "eval_every": 25,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "lr": 0.003,
+  "glog": true
+ },
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 20200,
+     "data_seed": 120200
+    },
+    {
+     "init_seed": 20201,
+     "data_seed": 120201
+    },
+    {
+     "init_seed": 20202,
+     "data_seed": 120202
+    },
+    {
+     "init_seed": 20203,
+     "data_seed": 120203
+    },
+    {
+     "init_seed": 20204,
+     "data_seed": 120204
+    },
+    {
+     "init_seed": 20205,
+     "data_seed": 120205
+    },
+    {
+     "init_seed": 20206,
+     "data_seed": 120206
+    },
+    {
+     "init_seed": 20207,
+     "data_seed": 120207
+    },
+    {
+     "init_seed": 20208,
+     "data_seed": 120208
+    },
+    {
+     "init_seed": 20209,
+     "data_seed": 120209
+    },
+    {
+     "init_seed": 20210,
+     "data_seed": 120210
+    },
+    {
+     "init_seed": 20211,
+     "data_seed": 120211
+    },
+    {
+     "init_seed": 20212,
+     "data_seed": 120212
+    },
+    {
+     "init_seed": 20213,
+     "data_seed": 120213
+    },
+    {
+     "init_seed": 20214,
+     "data_seed": 120214
+    },
+    {
+     "init_seed": 20215,
+     "data_seed": 120215
+    },
+    {
+     "init_seed": 20216,
+     "data_seed": 120216
+    },
+    {
+     "init_seed": 20217,
+     "data_seed": 120217
+    },
+    {
+     "init_seed": 20218,
+     "data_seed": 120218
+    },
+    {
+     "init_seed": 20219,
+     "data_seed": 120219
+    },
+    {
+     "init_seed": 20220,
+     "data_seed": 120220
+    },
+    {
+     "init_seed": 20221,
+     "data_seed": 120221
+    },
+    {
+     "init_seed": 20222,
+     "data_seed": 120222
+    },
+    {
+     "init_seed": 20223,
+     "data_seed": 120223
+    },
+    {
+     "init_seed": 20224,
+     "data_seed": 120224
+    },
+    {
+     "init_seed": 20225,
+     "data_seed": 120225
+    },
+    {
+     "init_seed": 20226,
+     "data_seed": 120226
+    },
+    {
+     "init_seed": 20227,
+     "data_seed": 120227
+    },
+    {
+     "init_seed": 20228,
+     "data_seed": 120228
+    },
+    {
+     "init_seed": 20229,
+     "data_seed": 120229
+    },
+    {
+     "init_seed": 20230,
+     "data_seed": 120230
+    },
+    {
+     "init_seed": 20231,
+     "data_seed": 120231
+    },
+    {
+     "init_seed": 20232,
+     "data_seed": 120232
+    },
+    {
+     "init_seed": 20233,
+     "data_seed": 120233
+    },
+    {
+     "init_seed": 20234,
+     "data_seed": 120234
+    },
+    {
+     "init_seed": 20235,
+     "data_seed": 120235
+    },
+    {
+     "init_seed": 20236,
+     "data_seed": 120236
+    },
+    {
+     "init_seed": 20237,
+     "data_seed": 120237
+    },
+    {
+     "init_seed": 20238,
+     "data_seed": 120238
+    },
+    {
+     "init_seed": 20239,
+     "data_seed": 120239
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true
+    },
+    {
+     "arm": "meanfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meanfix"
+     ]
+    },
+    {
+     "arm": "meangrad",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meangrad"
+     ]
+    },
+    {
+     "arm": "scalefix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "scalefix"
+     ]
+    },
+    {
+     "arm": "bothfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "bothfix"
+     ]
+    }
+   ],
+   "bs": [
+    32
+   ]
+  }
+ ],
+ "axes": {}
+}

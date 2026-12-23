@@ -1155,3 +1155,6 @@
   - **P1:** gradboth is faster than meangrad (CI above 0).
   - **P2:** it removes at least half of the gap between meangrad and meanfix. **Kill for the divisor as the carrier of that harm:** less than a quarter.
   - **P3:** gradboth is faster than bothfix (CI above 0): the shared gradient hides the divisor's effect.
+
+## 2026-12-23 (18:55 UTC): E20 set up
+- **E20 (CONFIRMATORY, `docs/04s_protocol_E20.md`; Mac, 200 runs, 40 fresh initialisations):** repeats the core of T49. Correcting the final divisor alone gains nothing (P1), a constant divisor stops the growth (P2), centring only the gradients gives most of the gain (P3). Written while T51 is running and before any of its results were seen.
