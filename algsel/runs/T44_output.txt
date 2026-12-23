@@ -1,0 +1,6 @@
+batch    16 rate 0.0015 matched : growth  15.90, ratio to (64, 0.003) 1.09 [1.03, 1.14]
+batch    64 rate 0.0030 matched : growth  14.30, ratio to (64, 0.003) 1.00 [1.00, 1.00]
+batch   256 rate 0.0060 matched : growth  14.29, ratio to (64, 0.003) 0.95 [0.93, 1.00]
+batch  1024 rate 0.0120 matched : growth  13.92, ratio to (64, 0.003) 0.91 [0.85, 1.02]
+batch    64 rate 0.0015 contrast: growth   6.76, ratio to (64, 0.003) 0.47 [0.45, 0.49]
+batch    64 rate 0.0060 contrast: growth  24.05, ratio to (64, 0.003) 1.68 [1.57, 1.75]
