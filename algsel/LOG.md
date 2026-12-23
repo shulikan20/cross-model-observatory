@@ -1182,3 +1182,11 @@
 - **Where this matters:** centring the gradient from the start gives the full gain (E20), because the state then never grows. Harm (2) only counts once a network has drifted.
 - **E22 (CONFIRMATORY, `docs/04u_protocol_E22.md`; Mac, 160 runs):** T51 on 40 fresh initialisations.
 - **T52 (INVESTIGATIVE; container, 90 runs, initialisations 20400-20429, own data streams):** with the shared gradient stopped at step 1000, correct the divisor only forward (*gradfwd*) or only backward (*gradbwd*), against meangrad. **Prediction:** the backward correction recovers more (paired log(gradfwd / gradbwd) above 0), as the effective-learning-rate literature implies. **Kill:** the CI lies below 0. If it includes 0, undecided.
+
+## 2026-12-23 (21:25 UTC): E22 confirmed; no further mechanism experiments
+- **E22 (CONFIRMATORY, `docs/04u_protocol_E22.md`; Mac, 160 runs, 39 min; `runs/E22_output.txt`): CONFIRMED, P1, P2 and P3.** 38 of 40 initialisations kept; state length x1.88 at the switch.
+  - P1: with the shared gradient stopped, correcting the final divisor speeds learning x1.49 [1.45, 1.54], 38 of 38.
+  - P2: it removes 0.80 [0.76, 0.88] of the grown state's harm.
+  - P3: without stopping the shared gradient the same correction is x1.85 [1.60, 2.16] slower, 37 of 38.
+- **What P3 does and does not show:** it shows that stopping the shared gradient matters when the divisor is corrected. That the correction gains nothing when the shared gradient runs is E20 (from the start). In the drifted network it has not been compared with an unrepaired arm.
+- **Decision (the user's plan, now in CLAUDE.md):** no new mechanism experiments after T52, unless a result contradicts the explanation. Next: literature on this interaction, write-up, then a choice between at least three next steps.
