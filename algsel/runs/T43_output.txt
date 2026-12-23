@@ -1,0 +1,19 @@
+adam 0.0003 alone    median T 1838, never 0 
+adam 0.001 alone    median T 600, never 0 
+adam 0.003 alone    median T 362, never 0 
+adam 0.0003 meanfix  median T 1550, never 0 F +0.16 [+0.14, +0.18] x1.18, faster 1.00
+adam 0.001 meanfix  median T 525, never 0 F +0.14 [+0.13, +0.17] x1.15, faster 1.00
+adam 0.003 meanfix  median T 325, never 0 F +0.14 [+0.07, +0.15] x1.15, faster 0.90
+adam 0.0003 both     median T 1562, never 0 F +0.16 [+0.13, +0.18] x1.18, faster 1.00
+adam 0.001 both     median T 525, never 0 F +0.13 [+0.09, +0.16] x1.14, faster 1.00
+adam 0.003 both     median T 300, never 0 F +0.15 [+0.15, +0.22] x1.17, faster 0.95
+  adam, best against best: meanfix at 0.003 vs alone at 0.003: F +0.14 [+0.07, +0.15] x1.15, faster 0.90
+  adam, best against best: both at 0.003 vs alone at 0.003: F +0.15 [+0.15, +0.22] x1.17, faster 0.95
+sgd 0.03 alone    median T 1238, never 0 
+sgd 0.1 alone    median T 675, never 0 
+sgd 0.03 meanfix  median T 1175, never 0 F +0.06 [+0.04, +0.06] x1.06, faster 1.00
+sgd 0.1 meanfix  median T 650, never 0 F +0.04 [+0.00, +0.08] x1.04, faster 0.65
+sgd 0.03 both     median T 1175, never 0 F +0.06 [+0.04, +0.06] x1.06, faster 1.00
+sgd 0.1 both     median T 650, never 0 F +0.05 [+0.04, +0.08] x1.05, faster 0.85
+  sgd, best against best: meanfix at 0.1 vs alone at 0.1: F +0.04 [+0.00, +0.08] x1.04, faster 0.65
+  sgd, best against best: both at 0.1 vs alone at 0.1: F +0.05 [+0.04, +0.08] x1.05, faster 0.85
