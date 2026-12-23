@@ -1,0 +1,8 @@
+alone    median T 3150, never 7, gain +0.00 [+0.00, +0.00] x1.00, faster 0/40, length by step 400 x1.75
+meanfix  median T 712, never 0, gain +1.42 [+1.23, +1.81] x4.12, faster 40/40, length by step 400 x1.08
+meangrad median T 750, never 0, gain +1.43 [+1.21, +1.76] x4.17, faster 40/40, length by step 400 x1.07
+bothfix  median T 5100, never 11, gain -0.10 [-0.24, -0.01] x0.91, faster 6/40, length by step 400 x1.97
+scalefix median T 588, never 0, gain +1.60 [+1.41, +2.12] x4.94, faster 40/40, length by step 400 x0.65
+P1 bothfix share -0.07 [-0.16, -0.01]: MET
+P2 growth alone minus scalefix +0.99 [+0.87, +1.03], scalefix median length x0.65: MET
+P3 meangrad share 1.01 [0.96, 1.04]: MET
