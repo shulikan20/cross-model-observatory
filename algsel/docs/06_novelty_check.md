@@ -51,10 +51,29 @@
 | Yong et al. 2020, 2004.01461 | full incl. proofs | Centring each gradient vector over its input channels speeds training. | Related rival account. It centres over channels, not over the batch. C1–C6 **not found**. |
 | Gopalani et al. 2024, 2410.22244 | main text | Plateau then sudden drop in matrix completion; attention is learned late. No measurement of state size. | C1–C6 **not found**. |
 | Ben Abbes et al. 2026, 2612.09733 | main text | In trained models the length of a centred state is predictable from its direction. | Not relevant to C1–C6. |
+| Labatie et al. 2021, 2106.03743 | main text | Under layer normalisation the input-independent part of each channel takes over the normalised state, because layer normalisation divides by a near-constant and does not remove the mean. Proved over *depth* for random networks, measured in a ResNet-50 through training. Fixed by centring each channel. | **Closest to the forward reading of C3: partly anticipated**, along with the remedy. Not there: growth over training time out of gradient noise, a stall on one task, a helper task. The harm is put down to units acting linearly and poor conditioning, not to a weak signal at the read-out. |
+| Ziyin et al. 2024, 2402.07193 | main text | For any parameters whose scale the loss ignores, gradient noise pushes the norm outward, at a rate set by step size / batch size per unit of training time. Without decay it never stops. | **C2 anticipated for parameters, including the rate²/batch rule per step** that T44 measured in a hidden state. |
+| Brock et al. 2021, 2101.08692 | main text | "Mean shift": the per-channel mean grows with depth until it exceeds the variation between inputs. Removed by centring weights. | C1 **partly** (over depth, at initialisation; caused by one-sided activations). |
+| Peng et al. 2026, 2610.14500 | main text | Subtracting the mean of the activation function's output slows early learning and improves the end result. | Rival reason for centring to help (better conditioning). Opposite early effect to ours. C1–C6 **not found**. |
+| Xu et al. 2019, 1911.07013 | main text | Separates the forward and backward effects of layer normalisation by blocking gradients. Backward matters more. | Precedent for the design of T48. C1–C6 **not found**. |
+| Zhang et al. 2018, 1810.12281 | main text to section 4.2 | Without decay, weight growth cuts the effective rate about tenfold in 50 epochs. | Backward reading of C3 **anticipated for weights**. |
+| Figliolia & Millidge 2026, 2606.16112 | main text to section IV-C | State length growing with *depth* weakens later layers' contributions. | C3 **partly** (dilution by a long state; over depth, not training). |
+| Abbe & Sandon 2020, 2001.02992 | sections 1 and 2 to Theorem 3 | On parities, training behaves as if labels were random; the accumulated "junk flow" bounds what can be learned. | Background to C1 (no signal means noise-driven movement). No normalisation. |
 
-### Where this leaves the claims so far
-- **C2 and C6 are not new in kind.** They are established for weights in front of a normalisation. What we add is the same behaviour measured in a hidden state.
-- **C3 has two readings, and one of them is already known.** That a large state shrinks the gradients sent back through the normalisation is proved for hidden states (2603.17771) and for weights (several papers). Only the other reading, that the read-out receives a shrunken signal and this is what stalls learning, has not been found. T48 separates the two; if the backward route explains the repair, C3 is not a new mechanism.
-- **The outline of the story has been suggested before** (2111.02154), by a different route.
-- **C4 as an explanation, and the full chain C1→C3→C4, have not been found.** The helping effect itself is known.
-- Still to read: 2006.13382, 2006.08217, 2606.16112, 2305.17212, Zhang et al. 2019 on weight decay, Abbe & Sandon 2020, and the older work on centring gradients and activations.
+### Verdict (23 December 2026)
+The question was whether our explanation is distinct from what is already known about mean-only batch normalisation and its neighbours. **As separate parts, mostly not. As one connected account of a stall, we have not found it stated.**
+
+| claim | verdict | nearest source |
+|---|---|---|
+| C1 the state grows, mainly in its input-independent part | **partly known** | 2106.03743 and 2101.08692, over depth rather than over training |
+| C2 the growth is noise-driven, set by rate²/batch | **known in kind** | 2402.07193, 1706.05350, 1812.03981, for weights |
+| C3 a long state weakens learning, backward route | **known** | 2603.17771, 2610.00423, 2407.01800 |
+| C3 a long state weakens learning, forward route | **partly known** | 2106.03743 |
+| C4 an easy unrelated task helps *because* it stops the growth | **not found** | the effect itself is known: 2410.05448 |
+| C5 holding the mean helps most at small batch | **not found stated**, but a short step from 2402.07193 | 2402.07193 |
+| C6 the growth also tames steps that are too large | **known in kind** | 1812.03981 |
+| the repair itself | **known** | 1602.07868 |
+
+What we can fairly claim is therefore narrow: C4, and the experimental chain linking C1, C2 and C3 to a stall on one hard task. C5 should be presented as a tested consequence of known theory, not as a discovery.
+
+**Limits of this check.** "Main text" means appendices were not read unless stated. Not finding a claim is not proof that nobody has made it. Not read: 2006.13382, 2006.08217, 2305.17212 (further work on weight norms), and the older papers on centring (Schraudolph 1998, LeCun et al. 1998, Raiko et al. 2012), known here only through citations. T48 may still change the C3 rows.
