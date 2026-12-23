@@ -1,0 +1,314 @@
+{
+ "name": "E21_four_bits",
+ "purpose": "CONFIRMATORY E21: docs/04t_protocol_E21.md",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "mom": 0.9,
+  "eval_every": 25,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 12,
+  "SA": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "task": "deg4"
+ },
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 20300,
+     "data_seed": 120300
+    },
+    {
+     "init_seed": 20301,
+     "data_seed": 120301
+    },
+    {
+     "init_seed": 20302,
+     "data_seed": 120302
+    },
+    {
+     "init_seed": 20303,
+     "data_seed": 120303
+    },
+    {
+     "init_seed": 20304,
+     "data_seed": 120304
+    },
+    {
+     "init_seed": 20305,
+     "data_seed": 120305
+    },
+    {
+     "init_seed": 20306,
+     "data_seed": 120306
+    },
+    {
+     "init_seed": 20307,
+     "data_seed": 120307
+    },
+    {
+     "init_seed": 20308,
+     "data_seed": 120308
+    },
+    {
+     "init_seed": 20309,
+     "data_seed": 120309
+    },
+    {
+     "init_seed": 20310,
+     "data_seed": 120310
+    },
+    {
+     "init_seed": 20311,
+     "data_seed": 120311
+    },
+    {
+     "init_seed": 20312,
+     "data_seed": 120312
+    },
+    {
+     "init_seed": 20313,
+     "data_seed": 120313
+    },
+    {
+     "init_seed": 20314,
+     "data_seed": 120314
+    },
+    {
+     "init_seed": 20315,
+     "data_seed": 120315
+    },
+    {
+     "init_seed": 20316,
+     "data_seed": 120316
+    },
+    {
+     "init_seed": 20317,
+     "data_seed": 120317
+    },
+    {
+     "init_seed": 20318,
+     "data_seed": 120318
+    },
+    {
+     "init_seed": 20319,
+     "data_seed": 120319
+    },
+    {
+     "init_seed": 20320,
+     "data_seed": 120320
+    },
+    {
+     "init_seed": 20321,
+     "data_seed": 120321
+    },
+    {
+     "init_seed": 20322,
+     "data_seed": 120322
+    },
+    {
+     "init_seed": 20323,
+     "data_seed": 120323
+    },
+    {
+     "init_seed": 20324,
+     "data_seed": 120324
+    },
+    {
+     "init_seed": 20325,
+     "data_seed": 120325
+    },
+    {
+     "init_seed": 20326,
+     "data_seed": 120326
+    },
+    {
+     "init_seed": 20327,
+     "data_seed": 120327
+    },
+    {
+     "init_seed": 20328,
+     "data_seed": 120328
+    },
+    {
+     "init_seed": 20329,
+     "data_seed": 120329
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "zero-out",
+     "cond": "A",
+     "post_zero": true,
+     "out_scale": 1e-06
+    }
+   ],
+   "bs": [
+    32
+   ],
+   "lr": [
+    0.0015,
+    0.003
+   ]
+  },
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 20300,
+     "data_seed": 120300
+    },
+    {
+     "init_seed": 20301,
+     "data_seed": 120301
+    },
+    {
+     "init_seed": 20302,
+     "data_seed": 120302
+    },
+    {
+     "init_seed": 20303,
+     "data_seed": 120303
+    },
+    {
+     "init_seed": 20304,
+     "data_seed": 120304
+    },
+    {
+     "init_seed": 20305,
+     "data_seed": 120305
+    },
+    {
+     "init_seed": 20306,
+     "data_seed": 120306
+    },
+    {
+     "init_seed": 20307,
+     "data_seed": 120307
+    },
+    {
+     "init_seed": 20308,
+     "data_seed": 120308
+    },
+    {
+     "init_seed": 20309,
+     "data_seed": 120309
+    },
+    {
+     "init_seed": 20310,
+     "data_seed": 120310
+    },
+    {
+     "init_seed": 20311,
+     "data_seed": 120311
+    },
+    {
+     "init_seed": 20312,
+     "data_seed": 120312
+    },
+    {
+     "init_seed": 20313,
+     "data_seed": 120313
+    },
+    {
+     "init_seed": 20314,
+     "data_seed": 120314
+    },
+    {
+     "init_seed": 20315,
+     "data_seed": 120315
+    },
+    {
+     "init_seed": 20316,
+     "data_seed": 120316
+    },
+    {
+     "init_seed": 20317,
+     "data_seed": 120317
+    },
+    {
+     "init_seed": 20318,
+     "data_seed": 120318
+    },
+    {
+     "init_seed": 20319,
+     "data_seed": 120319
+    },
+    {
+     "init_seed": 20320,
+     "data_seed": 120320
+    },
+    {
+     "init_seed": 20321,
+     "data_seed": 120321
+    },
+    {
+     "init_seed": 20322,
+     "data_seed": 120322
+    },
+    {
+     "init_seed": 20323,
+     "data_seed": 120323
+    },
+    {
+     "init_seed": 20324,
+     "data_seed": 120324
+    },
+    {
+     "init_seed": 20325,
+     "data_seed": 120325
+    },
+    {
+     "init_seed": 20326,
+     "data_seed": 120326
+    },
+    {
+     "init_seed": 20327,
+     "data_seed": 120327
+    },
+    {
+     "init_seed": 20328,
+     "data_seed": 120328
+    },
+    {
+     "init_seed": 20329,
+     "data_seed": 120329
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "both",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "center",
+      "meanfix"
+     ]
+    }
+   ],
+   "bs": [
+    32
+   ],
+   "lr": [
+    0.01
+   ]
+  }
+ ],
+ "axes": {}
+}

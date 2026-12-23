@@ -1158,3 +1158,6 @@
 
 ## 2026-12-23 (18:55 UTC): E20 set up
 - **E20 (CONFIRMATORY, `docs/04s_protocol_E20.md`; Mac, 200 runs, 40 fresh initialisations):** repeats the core of T49. Correcting the final divisor alone gains nothing (P1), a constant divisor stops the growth (P2), centring only the gradients gives most of the gain (P3). Written while T51 is running and before any of its results were seen.
+
+## 2026-12-23 (19:00 UTC): E21 set up
+- **E21 (CONFIRMATORY, `docs/04t_protocol_E21.md`; Mac after E20, 90 runs, 30 fresh initialisations):** both repairs against a zero output start on four bits under SGD, the rival at two rates, including one lower than any tried in T47.
