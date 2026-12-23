@@ -961,3 +961,8 @@
   - The size depends strongly on the helper, and 15-30% of networks are not helped. Why the bit task helps less is open: it uses the same kind of input as the parity, so the two may compete.
   - One learning rate; T31 (running) decides whether this survives tuning.
 - **T32 (INVESTIGATIVE; Mac, 120 runs, initialisations 17700-17719):** the same equal-data arms on harder tasks: three bits out of 24, and four bits out of 12; limit 20,000 steps. **Prediction:** half-cue helps on both (CI above 0), more than in E16. **Kill:** either CI includes 0. If the plain run hits the limit in most networks the size is a lower bound.
+
+## 2026-12-23 (05:19 UTC): T31 result
+- **T31 (INVESTIGATIVE; container, 168 runs, 57 min; `runs/T31_output.txt`): prediction supported.** Median steps, best learning rate against best: SGD alone 1,500 (lr 0.003), half-cue 650 (lr 0.003), ratio 2.31. Half-cue is faster at all five SGD rates (x1.9-5.0, every CI above 1). Not a tuning artefact on this grid (momentum fixed at 0.9; 12 initialisations per cell).
+- **Adam:** alone 300 steps at both rates; half-cue x0.77 [0.61, 1.00] and x0.29 [0.06, 0.48]. No help.
+- **What this means:** plain Adam beats SGD with the helper (300 vs 650). The helper is **not** a useful training trick here. It is evidence about why SGD is slow: it gets stuck unresponsive, and Adam's normalised steps do not.
