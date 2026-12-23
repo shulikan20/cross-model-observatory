@@ -1,0 +1,184 @@
+{
+ "name": "T49_growth",
+ "purpose": "INVESTIGATIVE T49: how much does the state grow in each arm, and is a constant divisor fast because the growth is harmless or because it no longer happens?",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "mom": 0.9,
+  "eval_every": 25,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "lr": 0.003,
+  "glog": true
+ },
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 19900,
+     "data_seed": 119900
+    },
+    {
+     "init_seed": 19901,
+     "data_seed": 119901
+    },
+    {
+     "init_seed": 19902,
+     "data_seed": 119902
+    },
+    {
+     "init_seed": 19903,
+     "data_seed": 119903
+    },
+    {
+     "init_seed": 19904,
+     "data_seed": 119904
+    },
+    {
+     "init_seed": 19905,
+     "data_seed": 119905
+    },
+    {
+     "init_seed": 19906,
+     "data_seed": 119906
+    },
+    {
+     "init_seed": 19907,
+     "data_seed": 119907
+    },
+    {
+     "init_seed": 19908,
+     "data_seed": 119908
+    },
+    {
+     "init_seed": 19909,
+     "data_seed": 119909
+    },
+    {
+     "init_seed": 19910,
+     "data_seed": 119910
+    },
+    {
+     "init_seed": 19911,
+     "data_seed": 119911
+    },
+    {
+     "init_seed": 19912,
+     "data_seed": 119912
+    },
+    {
+     "init_seed": 19913,
+     "data_seed": 119913
+    },
+    {
+     "init_seed": 19914,
+     "data_seed": 119914
+    },
+    {
+     "init_seed": 19915,
+     "data_seed": 119915
+    },
+    {
+     "init_seed": 19916,
+     "data_seed": 119916
+    },
+    {
+     "init_seed": 19917,
+     "data_seed": 119917
+    },
+    {
+     "init_seed": 19918,
+     "data_seed": 119918
+    },
+    {
+     "init_seed": 19919,
+     "data_seed": 119919
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true
+    },
+    {
+     "arm": "meanfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meanfix"
+     ]
+    },
+    {
+     "arm": "meangrad",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meangrad"
+     ]
+    },
+    {
+     "arm": "scalefix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "scalefix"
+     ]
+    },
+    {
+     "arm": "bothfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "bothfix"
+     ]
+    },
+    {
+     "arm": "fwdfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "fwdfix"
+     ]
+    },
+    {
+     "arm": "bwdfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "bwdfix"
+     ]
+    },
+    {
+     "arm": "yoke",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "yoke"
+     ]
+    }
+   ],
+   "bs": [
+    32
+   ]
+  }
+ ],
+ "axes": {}
+}

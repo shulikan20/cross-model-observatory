@@ -43,3 +43,16 @@ def test_routes():
     a, ga, _ = drifted("meanfix"); b, gb, _ = drifted("meanfwd"); assert torch.allclose(a, b, atol=1e-4) and torch.allclose(ga, gb - gb.mean(0), atol=1e-4)
     c, _, _ = drifted("scalefix"); d, gd, _ = drifted("fwdfix"); assert torch.corrcoef(torch.stack([c, d]))[0, 1] > .99 and torch.allclose(gd, g, rtol=1e-2, atol=1e-3)
     e, ge, m = drifted("yoke"); assert torch.allclose(e, a, atol=1e-3); m.yoke = 1e6; assert m(x).std() < 1e-3
+
+def test_bothfix():
+    """bothfix has fwdfix's output and bwdfix's upstream gradient size; its gradient is at right angles to the state, scalefix's is not. The growth log's raw state is the state before the repair."""
+    import copy
+    x = torch.randn(512, 22); torch.manual_seed(0); base = BitTF(12, 10); O = {}
+    for kind in (None, "fwdfix", "bwdfix", "bothfix", "scalefix"):
+        m = copy.deepcopy(base)
+        if kind: m.repair([kind], x)
+        with torch.no_grad(): m.pos[-1] += 2 * torch.randn(64, generator=torch.Generator().manual_seed(5))
+        z = []; m.blocks[-1].register_full_backward_hook(lambda mod, gi, go: z.append(go[0][:, -1].clone())); m.keep_raw = True
+        f = m(x); f.sum().backward(); s = m.z_raw - m.z_raw.mean(-1, keepdim=True); O[kind] = f.detach(), z[0], (torch.nn.functional.cosine_similarity(z[0], s, dim=1)).abs().mean().item(), m.z_raw
+    assert torch.allclose(O["bothfix"][0], O["fwdfix"][0], atol=1e-4) and torch.allclose(O["bothfix"][1], O["bwdfix"][1], rtol=1e-2, atol=1e-3)
+    assert O["bothfix"][2] < 1e-3 and O["scalefix"][2] > .02 and torch.allclose(O["bothfix"][3], O[None][3])

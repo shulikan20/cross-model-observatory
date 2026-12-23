@@ -1111,3 +1111,17 @@
 - 35 papers in `docs/06_novelty_check.md`, most of them main text in full, with what was read marked for each. Verdicts: **C2 and C6 known in kind** for weights (Ziyin et al. 2024 derive the step size / batch size dependence). **C3 backward known**, also for hidden states (Chen et al. 2026; McClendon et al. 2026). **C3 forward and C1 partly known**, over depth (Labatie et al. 2021; Brock et al. 2021). **C5 not found stated, but a short step from known theory.** **C4 as an explanation, and the full chain, not found.**
 - This lowers what may be claimed: the contribution is C4 and the tested chain, not the parts.
 - T48 bears on C3 only. If bwdfix recovers half the gain or more, C3 is known outright.
+
+## 2026-12-23 (17:10 UTC): T48 result, against our explanation; T49 prediction
+- **T48 (INVESTIGATIVE; Mac, 160 runs, 26 min; `runs/T48_output.txt`): ONE OF THREE PREDICTIONS MET.** Log gain over the plain network:
+  - (a) **met:** meanfwd keeps 0.87 [0.78, 1.17] of meanfix's gain. But meangrad keeps just as much (0.97 [0.95, 1.03]). Holding the mean and centring the gradients each suffice, so T48 does not separate our account from gradient centring.
+  - (b) **missed, in the opposite direction:** fwdfix -0.10 [-0.16, -0.07], bwdfix +0.06 [-0.02, +0.12]; fwdfix minus bwdfix -0.21 [-0.28, -0.04]. **Restoring the forward signal alone does not help at all.**
+  - (c) **missed:** yoke loses only a fifth of the gain (keeps 0.79 [0.71, 0.87]). Shrinking a repaired network by the plain network's growth barely slows it.
+  - Neither kill condition is met (bwdfix 0.04 of the gain; meanfwd above half).
+- **What this does to C3:** "the read-out receives a shrunken signal, and that stalls learning" is not supported. Neither route alone explains the stall. scalefix still gives the largest gain (x5.1).
+- **Error in my reading of T36:** I wrote that scalefix "lets the drift happen" and concluded that the drift only hurts through the divisor. The drift under scalefix was never measured. A constant divisor also removes the right angle between gradient and state, so the loss can then oppose the growth. scalefix may work by stopping the growth. Report rows 28 and 29 and H22 rest on this reading and are on hold until T49.
+- **T49 (INVESTIGATIVE; Mac, 160 runs, initialisations 19900-19919, own data streams):** the T48 arms without meanfwd, with the state's size logged, plus *bothfix*: constant length forward and unshrunk gradient, as in scalefix, but the gradient stays at right angles to the state.
+  - **P1:** under scalefix the state's length grows by less than half of the plain network's log growth by step 400.
+  - **P2:** bothfix keeps less than half of scalefix's gain. **If it keeps half or more,** the two routes of the divisor together explain the stall, and T36's reading survives.
+  - **P3:** the divisor imposed on yoke when it learns is at least 2. **If it is below 1.5,** yoke was never really tested and T48 (c) says nothing.
+  - If P1 fails and P2 holds, neither account stands.

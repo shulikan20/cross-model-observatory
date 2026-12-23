@@ -104,13 +104,15 @@ class BitTF(nn.Module):
         z = torch.cat([x[:, :s.n, None] * s.val, s.cue(x[:, s.n:])[:, None]], 1) + s.pos
         for b in s.blocks: z = b(z, None)
         z = z[:, -1]
+        if s.keep_raw: s.z_raw = z.detach()      # state before any repair, for the growth log
         if s.mean0 is not None: z = z - (z.mean(0).detach() if s.route == "meanfwd" else z.mean(0)) + s.mean0      # repair "meanfix": the input-independent part of the state stays as at initialisation ("meanfwd": forward only, gradients not centred)
         if s.route == "meangrad": z = z - z.mean(0) + z.mean(0).detach()      # forward unchanged, gradients centred over the batch
         if s.route == "bwdfix":    # forward unchanged; the gradient passed upstream does not shrink as the state grows
             k = (z.std(-1, keepdim=True, unbiased=False) / s.route_sd0).detach(); z = z * k + (z - z * k).detach()
-        if s.route in ("fwdfix", "yoke"):    # fwdfix: read-out sees the state over a constant length, upstream gradient as in the plain network; yoke: signal and gradient shrunk by the growth of a plain twin
+        if s.route in ("fwdfix", "bothfix", "yoke"):    # fwdfix: read-out sees the state over a constant length, upstream gradient as in the plain network; yoke: signal and gradient shrunk by the growth of a plain twin
             u = (z - z.mean(-1, keepdim=True)) / z.var(-1, keepdim=True, unbiased=False).add(1e-5).sqrt()
             if s.route == "fwdfix": u = u + (u * (z.std(-1, keepdim=True, unbiased=False) / s.route_sd0) - u).detach()
+            elif s.route == "bothfix": u = u * (z.std(-1, keepdim=True, unbiased=False) / s.route_sd0).detach()   # constant length forward and unshrunk upstream gradient, but that gradient stays at right angles to the state (unlike scalefix)
             else: u = u / s.yoke
             f = s.out(u * s.ln.weight + s.ln.bias).squeeze(-1)
         elif s.sd0 is None: f = s.out(s.ln(z)).squeeze(-1)
@@ -119,12 +121,12 @@ class BitTF(nn.Module):
             with torch.no_grad(): f0 = s.f0[0](x)
             f = f - f0
         return f
-    mean0 = None; f0 = None; sd0 = None; route = None; yoke = 1.0
+    mean0 = None; f0 = None; sd0 = None; route = None; yoke = 1.0; keep_raw = False
     def repair(s, kinds, x):
         """kinds: subset of {"center", "meanfix"}; x: inputs used for the initial mean state."""
         import copy
         c = copy.deepcopy(s)
-        route = next((k for k in kinds if k in ("meanfwd", "meangrad", "bwdfix", "fwdfix", "yoke")), None)
+        route = next((k for k in kinds if k in ("meanfwd", "meangrad", "bwdfix", "fwdfix", "bothfix", "yoke")), None)
         if "meanfix" in kinds or "scalefix" in kinds or route:
             h = []; k = s.ln.register_forward_pre_hook(lambda mod, a: h.append(a[0].detach()))
             with torch.no_grad(): s(x)
@@ -212,6 +214,9 @@ def run(cfg):
                     yp, fp = probes["conflict"][1], m(probes["conflict"][0])
                     r["mA"] = (fp * yp).mean().item()        # mean signed margin toward A on conflict inputs
                 r["a_norm"] = (m.a.out.weight if isinstance(m, TwoTower) else m.out.weight).norm().item()   # parity-pathway output scale
+                if cfg.get("glog"):   # raw final state on parity inputs: length seen by the normalisation, input-independent part, input-specific part
+                    m.keep_raw = True; m(probes["A0"][0]); m.keep_raw = False; zr = m.z_raw; mu = zr.mean(0)
+                    r.update(g_len=zr.std(-1, unbiased=False).mean().item(), g_common=mu.norm().item(), g_spec=(zr - mu).pow(2).sum(-1).mean().sqrt().item(), g_yoke=float(m.yoke))
                 log.append(r)
             if cfg.get("stop_A0") and step > pre["steps"]:
                 k = cfg["stop_A0"]; post = [l for l in log if "accA0" in l and l["step"] > pre["steps"]]
