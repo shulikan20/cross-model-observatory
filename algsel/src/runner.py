@@ -6,6 +6,15 @@ import importlib
 
 def key(cfg): return hashlib.md5(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
 
+def bundle_clash(cfg):
+    """Keys that two bundles set to different values."""
+    seen, bad = {}, set()
+    for k in [k for k in cfg if k.endswith("_bundle")]:
+        for q, v in cfg[k].items():
+            if q in seen and seen[q] != v: bad.add(q)
+            seen[q] = v
+    return sorted(bad)
+
 def job(args):
     cfg, out = args
     if os.path.exists(out): return out
@@ -25,6 +34,8 @@ if __name__ == "__main__":
         ax = dict(sub); ax.update(axes)
         for vals in itertools.product(*ax.values()):
             cfg = dict(base); cfg.update(dict(zip(ax.keys(), vals)))
+            clash = bundle_clash(cfg)
+            if clash: sys.exit(f"bundles disagree on {clash}: one would silently overwrite the other (LOG 2026-12-23, E15)")
             for kb in [k for k in cfg if k.endswith("_bundle")]: cfg.update(cfg.pop(kb))   # axis value that sets several keys together
             jobs.append((cfg, f"{d}/raw/{key(cfg)}.json"))
     t0 = time.time()

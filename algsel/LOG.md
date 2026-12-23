@@ -885,3 +885,10 @@
 - The hidden layer built for the cue cancels most of the pairs' benefit: with it reset, x4.12 [3.82, 4.63]. For the parity it cancels little (x5.12 vs x3.86). The hidden layer alone (output reset) slows the pairs (x0.82 [0.80, 0.87]) and not the parity (x1.22 [1.00, 1.31]).
 - So on pairs three things add up: lost error, growth that arrives late (x1.4 after 400 steps, x3.6 for the parity), and a hidden layer reshaped against the task.
 - **Hypothesis (untested):** the patch input reaches every hidden unit and shifts which images switch it on; the parity's small bit inputs suffer less from this.
+
+## 2026-12-23 (02:05 UTC): E15, first part: the primary comparison was not run (my config error)
+- **What happened:** E15's "no cue" arm set the cue strength to 0, but the cue setting in the same grid overwrote it with 0.1. All 60 "no cue" runs are exact repeats of the alone arm (identical logs). Noticed because both comparisons gave identical numbers.
+- **What can be read:** against the *alone* arm (cue present but uninformative), the help is x3.00 (F +1.10 [+0.96, +1.38], 60 fresh initialisations, 93% helped). That is not the registered primary, and it is larger than T21's x2.7, against my expectation.
+- **Repair:** the real no-cue arm (cue strength 0) runs now on the same 60 initialisations (`configs/E15b_nocue.json`). Primary and criterion are unchanged, but the mixed and alone results are already known, so this is a disclosed deviation. The other runs are not repeated.
+- **Prevention:** the runner now stops if two bundles disagree on a setting (tested). Check of all existing configs: see the next entry.
+- (Times: some of tonight's entry times are estimates that run up to 20 minutes ahead of the clock; the order is right.)
