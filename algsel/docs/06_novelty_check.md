@@ -107,3 +107,10 @@ What we can fairly claim is therefore narrow: C4, and the experimental chain lin
 2. **It can be expected from two known facts together.** Correcting the divisor in the backward pass amounts to a larger effective learning rate (van Laarhoven 2017 and many others). A gradient part that is the same for every input limits how large a rate is useful (Bjorck et al. 2018). So a larger effective rate should pay only once that part is gone. Neither paper draws this conclusion. This explanation concerns the backward half of the correction, which T52 separates from the forward half.
 
 **What can be claimed:** a controlled, confirmed demonstration of this interaction in one setting (a plateau in a small transformer under SGD), with a measured share of the harm. **Not:** a new principle.
+
+## Before T53: does batch noise decide the sign of the interaction? (23 December 2026)
+Two abstract searches (40 hits). No abstract says that batch size or step noise decides whether one strategy helps or hinders another. This is a first look, not a full check; that is due if T53 holds.
+
+| paper | read | what bears on us |
+|---|---|---|
+| Liu et al. 2026, 2605.20314 | sections 1 to 5 | On sparse parity, a small repeated data set makes the output layer grow faster, and that speeds up feature learning in the first layer. Proved for a two-layer network; random labels on a small set give a similar speed-up. **This is close to our MLP mechanism (`REPORT.md` row 4), which must cite it.** One difference to explain: random-label pretraining did nothing for us, where labels were fresh at every step and no bias could build up. Nothing on a competing cue. |

@@ -95,3 +95,4 @@ SinghS2026,"Singh, Mishra, Raut",2026,arXiv,https://arxiv.org/abs/2607.12360,noi
 ZhangY2026,"Zhang, Wang, Lin",2026,arXiv,https://arxiv.org/abs/2611.33887,detaching the QK normalisation divisor,sections 1-2
 LiuY2021,"Liu, Ge, Li, Gui",2021,arXiv,https://arxiv.org/abs/2103.11590,shift of the average gradient inflates variance,main text to ablations
 Song2025,"Song, Ahn, Yun",2025,ICLR,https://arxiv.org/abs/2405.16002,dominant noisy step directions do not help learning,sections 1-4
+LiuJ2026,"Liu, Edelman, Goel, Liu",2026,arXiv,https://arxiv.org/abs/2605.20314,small repeated data grow the output layer and speed up parity,sections 1-5
