@@ -1,0 +1,14 @@
+
+center: median squared length of the common part at steps [0, 100, 250, 500]; then of the input-specific part
+  batch    16 [ 8.67 24.21 30.55 34.61] [1.88 1.8  1.82 2.08] growth of common part 25.480, networks with growth <= 0: 0
+  batch    64 [ 8.67 15.48 19.19 22.1 ] [1.88 1.79 1.79 1.86] growth of common part 13.584, networks with growth <= 0: 0
+  batch   256 [ 8.67 10.87 12.3  15.01] [1.88 1.86 1.85 1.84] growth of common part 6.338, networks with growth <= 0: 0
+  batch  1024 [ 8.67  9.39  9.99 10.89] [1.88 1.87 1.85 1.85] growth of common part 2.206, networks with growth <= 0: 0
+  log-log slope of growth against batch size: median -0.58 [-0.59, -0.57]
+
+plain: median squared length of the common part at steps [0, 100, 250, 500]; then of the input-specific part
+  batch    16 [ 8.67 25.57 33.68 39.12] [1.88 1.72 1.56 1.56] growth of common part 29.685, networks with growth <= 0: 0
+  batch    64 [ 8.67 18.43 23.03 27.21] [1.88 1.65 1.59 1.56] growth of common part 17.531, networks with growth <= 0: 0
+  batch   256 [ 8.67 15.3  17.28 20.11] [1.88 1.68 1.65 1.61] growth of common part 11.083, networks with growth <= 0: 0
+  batch  1024 [ 8.67 13.06 13.92 15.13] [1.88 1.7  1.67 1.65] growth of common part 6.398, networks with growth <= 0: 0
+  log-log slope of growth against batch size: median -0.37 [-0.42, -0.33]
