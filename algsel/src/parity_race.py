@@ -103,7 +103,23 @@ class BitTF(nn.Module):
     def forward(s, x):
         z = torch.cat([x[:, :s.n, None] * s.val, s.cue(x[:, s.n:])[:, None]], 1) + s.pos
         for b in s.blocks: z = b(z, None)
-        return s.out(s.ln(z[:, -1])).squeeze(-1)
+        z = z[:, -1]
+        if s.mean0 is not None: z = z - z.mean(0) + s.mean0      # repair "meanfix": the input-independent part of the state stays as at initialisation
+        f = s.out(s.ln(z)).squeeze(-1)
+        if s.f0 is not None:                                      # repair "center": the initial function is subtracted, so there is nothing to unlearn
+            with torch.no_grad(): f0 = s.f0[0](x)
+            f = f - f0
+        return f
+    mean0 = None; f0 = None
+    def repair(s, kinds, x):
+        """kinds: subset of {"center", "meanfix"}; x: inputs used for the initial mean state."""
+        import copy
+        c = copy.deepcopy(s)
+        if "meanfix" in kinds:
+            h = []; k = s.ln.register_forward_pre_hook(lambda mod, a: h.append(a[0].detach()))
+            with torch.no_grad(): s(x)
+            k.remove(); s.mean0 = h[0].mean(0)
+        if "center" in kinds: s.f0 = [c]   # in a list: not registered, so never trained
 
 def run(cfg):
     torch.set_num_threads(1)
@@ -115,6 +131,10 @@ def run(cfg):
     if cfg.get("out_scale"):
         with torch.no_grad():
             for mod in ([m.a.out, m.b.out] if isinstance(m, TwoTower) else [m.out]): mod.weight.mul_(cfg["out_scale"])
+    if cfg.get("repair"):
+        xr = sample(n, SA, SB, "A", 4000, torch.Generator().manual_seed(31), lin)[0]
+        if cfg.get("post_zero"): xr[:, n:] = 0
+        m.repair(cfg["repair"], xr)
     init_state = {k: v.clone() for k, v in m.state_dict().items()}
     if cfg.get("freeze_out"):   # remove the scale channel: output weights fixed at their initial values
         for mod in ([m.a.out, m.b.out] if isinstance(m, TwoTower) else [m.out]):

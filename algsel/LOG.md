@@ -973,3 +973,14 @@
   - Four bits of 12: half-cue x0.78 [0.57, 1.06], 11 of 20 never learn within 20,000 steps (alone: 5 of 20). half-bit x1.74 [1.09, 2.64], 3 of 20 never learn.
   - Which helper is better flips between the tasks. The responsiveness story alone does not predict that.
 - **T33 (INVESTIGATIVE; container, 84 runs, initialisations 17800-17811):** is the cue helper too strong on four bits? Share of the loss 0.5, 0.25, 0.1 at reliability 1.0; reliability 0.8 (share 0.5, 0.25) and 0.65 (0.5). **Prediction:** at least one weaker version helps (CI above 0) and all beat the 1.0/0.5 version in median. **Kill:** no version has a CI above 0; strength is then not the reason.
+
+## 2026-12-23 (06:50 UTC): T33 result; T34a diagnosis; T34 prediction
+- **T33 (INVESTIGATIVE; container, 84 runs, 69 min; `runs/T33_output.txt`): prediction supported.** Four bits of 12, against alone (6 of 12 never learn within 20,000 steps, so sizes are lower bounds): reliability 1.0 at loss share 0.5 x1.25 [1.00, 3.9], 3 of 12 never learn; share 0.25 x2.20 [1.16, 7.0]; share 0.1 x6.12 [4.0, 7.2]. Reliability 0.8: share 0.5 x5.34, share 0.25 x5.83 (all learn). Reliability 0.65: x3.21. Every weaker version beats the strong one in median.
+  - So the helper was too strong, and the T32 failure is a dose effect. The dose was chosen after seeing T32 and on 12 initialisations: a confirmation on fresh ones is needed.
+- **T34a (EXPLORATORY; container, 18 runs; `analysis/t34_diagnose.py`, `runs/T34a_output.txt`): what goes unresponsive?** With random labels or the parity alone, the fall happens almost at once: the hidden channel K_hid drops about 20-fold in the first 100 steps. In the same steps:
+  - the spread of the output over inputs falls about 3-4 fold, while the output weight's length falls only 11%: the network unlearns its random initial function;
+  - the state at the read-out grows (3.35 to 4.7) only in the part that is the same for all inputs; the final normalisation then shrinks the part that differs.
+  - Unit activity, attention output and weight lengths barely move, so dead units and shrinking weights are not the cause. With the helper neither change occurs.
+- **T34 (INVESTIGATIVE; Mac, 200 runs, three bits of 16, initialisations 18100-18139) and T34b (container, 100 runs, four bits of 12, 18200-18219):** remove each cause without a helper. *center*: subtract the frozen initial output, so there is nothing to unlearn. *meanfix*: keep the batch mean of the read-out state at its initial value. Both leave the parity data unchanged; both, and the helper, are included.
+  - **Prediction:** center speeds up the parity against alone (CI above 0) on both tasks, and both together at least as much as center alone in median. In T34a's measurement, K_hid at step 500 is at least 5 times that of alone under *both*.
+  - **Kill:** neither center nor both has a CI above 0. The unlearning of the initial function is then a symptom and not the cause.

@@ -1,0 +1,112 @@
+{
+ "name": "T34b_repair_deg4",
+ "purpose": "INVESTIGATIVE T34b: same repairs, parity of four bits",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "lr": 0.003,
+  "mom": 0.9,
+  "eval_every": 100,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 12,
+  "SA": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ]
+ },
+ "grid": [
+  {
+   "init_seed": [
+    18200,
+    18201,
+    18202,
+    18203,
+    18204,
+    18205,
+    18206,
+    18207,
+    18208,
+    18209,
+    18210,
+    18211,
+    18212,
+    18213,
+    18214,
+    18215,
+    18216,
+    18217,
+    18218,
+    18219
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 64
+    },
+    {
+     "arm": "center",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 64,
+     "repair": [
+      "center"
+     ]
+    },
+    {
+     "arm": "meanfix",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 64,
+     "repair": [
+      "meanfix"
+     ]
+    },
+    {
+     "arm": "both",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 64,
+     "repair": [
+      "center",
+      "meanfix"
+     ]
+    },
+    {
+     "arm": "helper",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 32,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.25,
+      "lam": 0.8
+     }
+    }
+   ]
+  }
+ ],
+ "axes": {}
+}
