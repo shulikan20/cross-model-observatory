@@ -52,6 +52,8 @@ def main():
         return m, tok
 
     def fwd(m, b):
+        if dev == "mps":  # 2026-12-23 (operational): release the cache of earlier batches (it grew to 12 GB and made the Mac swap)
+            torch.mps.empty_cache()
         with torch.no_grad():
             return m(**{k: v.to(dev) for k, v in b.items()}, output_hidden_states=True).hidden_states
 
