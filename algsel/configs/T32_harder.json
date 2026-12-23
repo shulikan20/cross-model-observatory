@@ -1,0 +1,113 @@
+{
+ "name": "T32_harder",
+ "purpose": "INVESTIGATIVE T32: equal-data helper on harder parities",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "lr": 0.003,
+  "mom": 0.9,
+  "eval_every": 100,
+  "steps": 10000,
+  "stop_A0": 3
+ },
+ "grid": [
+  {
+   "init_seed": [
+    17700,
+    17701,
+    17702,
+    17703,
+    17704,
+    17705,
+    17706,
+    17707,
+    17708,
+    17709,
+    17710,
+    17711,
+    17712,
+    17713,
+    17714,
+    17715,
+    17716,
+    17717,
+    17718,
+    17719
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 64
+    },
+    {
+     "arm": "half-cue",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 32,
+     "aux": {
+      "cond": "B",
+      "bs": 32,
+      "w": 0.5,
+      "lam": 1.0
+     }
+    },
+    {
+     "arm": "half-bit",
+     "cond": "A",
+     "post_zero": true,
+     "steps": 20000,
+     "bs": 32,
+     "aux": {
+      "cond": "bit",
+      "bs": 32,
+      "w": 0.5,
+      "k": 10
+     }
+    }
+   ],
+   "t_bundle": [
+    {
+     "task": "n24",
+     "n": 24,
+     "SA": [
+      0,
+      1,
+      2
+     ],
+     "SB": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "task": "deg4",
+     "n": 12,
+     "SA": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "SB": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  }
+ ],
+ "axes": {}
+}

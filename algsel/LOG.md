@@ -955,3 +955,9 @@
   - The perfect cue helps when it is a separate task (x4.4) and not when it is mixed in (x1.04, T27). So lost error is what spoils the perfect cue.
 - **E16 (CONFIRMATORY, `docs/04o_protocol_E16.md`; Mac):** equal data per step and a second, new helper task.
 - **T31 (INVESTIGATIVE; container, 168 runs, initialisations 17600-17611):** alone vs half-cue at SGD lr 0.001, 0.003, 0.01, 0.02, 0.04 and Adam 0.0003, 0.001. **Prediction:** half-cue at its best SGD lr still beats alone at *its* best (ratio of best medians above 1.5). Under Adam it does not help. **Kill for practical use:** the best tuned SGD "alone" is as fast as the best half-cue.
+
+## 2026-12-23 (04:49 UTC): E16 result; T32 prediction
+- **E16 (CONFIRMATORY; Mac, 240 runs, 28 min; `runs/E16_output.txt`): CONFIRMED.** At equal data per step, against alone: half-cue x2.58 [2.16, 3.25], 85% of 60 networks helped; half-bit, the new helper, x1.24 [1.09, 1.51], 70% helped; half-random x0.29 [0.27, 0.30], none helped. Both primary cells pass and the control behaves.
+  - The size depends strongly on the helper, and 15-30% of networks are not helped. Why the bit task helps less is open: it uses the same kind of input as the parity, so the two may compete.
+  - One learning rate; T31 (running) decides whether this survives tuning.
+- **T32 (INVESTIGATIVE; Mac, 120 runs, initialisations 17700-17719):** the same equal-data arms on harder tasks: three bits out of 24, and four bits out of 12; limit 20,000 steps. **Prediction:** half-cue helps on both (CI above 0), more than in E16. **Kill:** either CI includes 0. If the plain run hits the limit in most networks the size is a lower bound.
