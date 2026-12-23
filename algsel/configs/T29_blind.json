@@ -1,0 +1,163 @@
+{
+ "name": "T29_blind",
+ "purpose": "T29: cue-only measurements to predict T27 blind with the time-varying baseline (rule Bt)",
+ "base": {
+  "arch": "tf",
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ],
+  "bs": 64,
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "lr": 0.003,
+  "mom": 0.9,
+  "eval_every": 100,
+  "steps": 10000,
+  "stop_A0": 3
+ },
+ "grid": [
+  {
+   "init_seed": [
+    17100,
+    17101,
+    17102,
+    17103,
+    17104,
+    17105,
+    17106,
+    17107
+   ],
+   "arm_bundle": [
+    {
+     "arm": "R",
+     "cond": "R",
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 4000,
+      "lam": 0.5,
+      "n": 4096,
+      "chunk": 256
+     },
+     "eval_every": 200
+    },
+    {
+     "arm": "cue0.6",
+     "cond": "B",
+     "lam": 0.6,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 4000,
+      "lam": 0.6,
+      "n": 4096,
+      "chunk": 256
+     },
+     "eval_every": 200
+    },
+    {
+     "arm": "cue0.7",
+     "cond": "B",
+     "lam": 0.7,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 4000,
+      "lam": 0.7,
+      "n": 4096,
+      "chunk": 256
+     },
+     "eval_every": 200
+    },
+    {
+     "arm": "cue0.8",
+     "cond": "B",
+     "lam": 0.8,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 4000,
+      "lam": 0.8,
+      "n": 4096,
+      "chunk": 256
+     },
+     "eval_every": 200
+    },
+    {
+     "arm": "cue0.9",
+     "cond": "B",
+     "lam": 0.9,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 4000,
+      "lam": 0.9,
+      "n": 4096,
+      "chunk": 256
+     },
+     "eval_every": 200
+    },
+    {
+     "arm": "cue0.95",
+     "cond": "B",
+     "lam": 0.95,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 4000,
+      "lam": 0.95,
+      "n": 4096,
+      "chunk": 256
+     },
+     "eval_every": 200
+    },
+    {
+     "arm": "cue1.0",
+     "cond": "B",
+     "lam": 1.0,
+     "steps": 4000,
+     "stop_A0": 0,
+     "pdiag": {
+      "every": 200,
+      "until": 4000,
+      "lam": 1.0,
+      "n": 4096,
+      "chunk": 256
+     },
+     "eval_every": 200
+    }
+   ]
+  }
+ ],
+ "axes": {
+  "cue_bundle": [
+   {
+    "cue": "lin0.1",
+    "lin": {
+     "d": 10,
+     "alpha": 0.1
+    }
+   }
+  ]
+ }
+}

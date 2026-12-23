@@ -912,3 +912,13 @@
   - **Loss only:** the network never sees the cue, but the cue's vote is added to its logit with weight 2.2 (= log 0.9/0.1). This leaves only the change in error.
 - **Prediction:** the help is stored: cue1200 is faster than scratch (CI above 0) and faster than random labels. Loss-only slows the parity (CI below 0). Among the parts, block 0 or block 1 carries most of it, not the read-out.
 - **Kill:** cue1200 and cue1200z both have CIs including or below 0. The help then needs the cue present during parity learning, and the next test must look at how the two are learned together.
+
+## 2026-12-23 (02:19 UTC): why the rule missed the transformer; blind test on T27 (written before T27's results exist or were seen)
+- **Observation (T21 data):** in a transformer that learns nothing (random labels), the responsiveness to the parity collapses: K_hid 5.1e-4 at the start, 4.2e-5 at step 200, 3.5e-6 at step 2,000. In the MLP it is roughly constant. With the 0.9 cue it stays 10-20 times higher (1.7e-4 vs 8.6e-6 at step 1,000).
+- **Flaw in applying rule B:** it divides by one average baseline, dominated by step 0. That is only right if the baseline is constant.
+- **Rule Bt (no new parameter):** the parity is learned when the accumulated drive, integral of r (K_hid K_out)^(1/4) in the cue-only run, reaches what the learns-nothing run accumulates by T_alone. For a constant baseline this *is* rule B.
+- **EXPLORATORY, after the fact:** MLP results unchanged (E12 20/21, error 0.17 vs 0.16; four-bit 9/9, 0.11 vs 0.06). Transformer 3/3 signs, error 0.25 instead of 0.68; the x2.7 cell is predicted at +0.67 (observed +0.98; rule B -0.29). Clear miss: the perfect weak cue (predicted -1.56, observed 0.00). It repairs neither Adam nor single-digit images.
+- **Blind test (T29 predicts T27):** cue-only and random-label runs at the six reliabilities, 8 initialisations; the no-cue time comes from T27. The code is frozen at this commit; T27's output will be opened only after the predictions are committed.
+  - **Supported** iff, over the 6 cells: Spearman >= 0.8, median |error| <= 0.35, and lower error than rule B. **Expected failure:** the 1.0 cell, predicted far too low.
+  - **Kill:** Spearman < 0.5 or error not below rule B's.
+- **New working hypothesis (H21):** in the SGD transformer a network with nothing to learn becomes *unresponsive*, and a weak cue helps by preventing that. T28 tests a consequence: the help should be stored in the network, and random-label training should not give it.
