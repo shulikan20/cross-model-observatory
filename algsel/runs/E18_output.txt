@@ -1,0 +1,4 @@
+alone choice set medians {0.0001: np.float64(1800.0), 0.0003: np.float64(1537.5), 0.001: np.float64(1737.5), 0.003: np.float64(10000.0)} -> chosen 0.0003
+both choice set medians {0.0001: np.float64(500.0), 0.0003: np.float64(625.0), 0.001: np.float64(1262.5), 0.003: np.float64(2037.5)} -> chosen 0.0001
+TEST median T 1212 vs 588; never 0 vs 0
+PRIMARY F +0.95 [+0.57, +1.08] x2.59, helped 0.95
