@@ -1074,3 +1074,10 @@
   - With 20 networks and such wide intervals, a difference of up to x2 either way is not excluded.
 - **T44 (INVESTIGATIVE; container, 72 short runs; `runs/T44_output.txt`): PREDICTION MET, nothing fitted.** Growth relative to (batch 64, rate 0.003): (16, 0.0015) 1.09 [1.03, 1.14]; (256, 0.006) 0.95 [0.93, 1.00]; (1024, 0.012) 0.91 [0.85, 1.02]. Contrasts: 0.47 and 1.68. So the drift depends on rate squared over batch, as a random walk driven by step noise does. A small trend (1.09 to 0.91) is left over. Every network had its own data stream, which T40 lacked.
 - **T45 (INVESTIGATIVE; Mac, 200 runs, initialisations 19400-19419): does zero-out also match the repair under SGD?** Three bits, SGD 0.003, batches of 32 and 64; alone, zero-out, center, meanfix, zero-out with meanfix. **Prediction:** meanfix is faster than zero-out at both batch sizes (CI above 0), because zero-out delays the drift but does not stop it. **Kill:** at either size the CI includes 0 or lies below. Then the main repair, too, has a simpler known equivalent, and only the explanation is left.
+
+## 2026-12-23 (15:05 UTC): T45 prediction met; E19 set up
+- **T45 (INVESTIGATIVE; Mac, 200 runs, 17 min; `runs/T45_output.txt`): PREDICTION MET.** Three bits, SGD. meanfix against zero-out: x2.42, F +0.88 [+0.68, +0.94] at batch 32; x2.56, +0.94 [+0.74, +1.10] at 64; 20 of 20 both times. Against alone: meanfix x5.17 and x3.16; zero-out x2.11 and x1.20 (undecided at 64); center x2.29 and x1.67.
+  - **Not expected:** meanfix added to a zero output start does little (x1.16, x1.08) and is worse than meanfix by itself. Possible reason, untested: a zero output layer passes almost no gradient back, and under SGD it takes long to grow.
+  - Together with T42: under SGD at these settings the repair is not a known trick in disguise; under Adam a zero output start does as well.
+  - I ran the analysis once before the last runs were in; it crashed on a missing run and showed no numbers.
+- **E19 (CONFIRMATORY, `docs/04r_protocol_E19.md`; Mac, 240 runs):** P1, the repair's gain is larger at batch 32 than at 256; P2, it beats zero-out at 32. Fresh networks, each with its own data.

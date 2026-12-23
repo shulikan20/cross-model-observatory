@@ -1,0 +1,222 @@
+{
+ "name": "E19_batch_rival",
+ "purpose": "CONFIRMATORY E19 (docs/04r_protocol_E19.md)",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "sgd",
+  "lr": 0.003,
+  "mom": 0.9,
+  "eval_every": 25,
+  "steps": 10000,
+  "stop_A0": 3,
+  "n": 16,
+  "SA": [
+   0,
+   1,
+   2
+  ],
+  "SB": [
+   5,
+   6,
+   7
+  ]
+ },
+ "grid": [
+  {
+   "seed_bundle": [
+    {
+     "init_seed": 19500,
+     "data_seed": 119500
+    },
+    {
+     "init_seed": 19501,
+     "data_seed": 119501
+    },
+    {
+     "init_seed": 19502,
+     "data_seed": 119502
+    },
+    {
+     "init_seed": 19503,
+     "data_seed": 119503
+    },
+    {
+     "init_seed": 19504,
+     "data_seed": 119504
+    },
+    {
+     "init_seed": 19505,
+     "data_seed": 119505
+    },
+    {
+     "init_seed": 19506,
+     "data_seed": 119506
+    },
+    {
+     "init_seed": 19507,
+     "data_seed": 119507
+    },
+    {
+     "init_seed": 19508,
+     "data_seed": 119508
+    },
+    {
+     "init_seed": 19509,
+     "data_seed": 119509
+    },
+    {
+     "init_seed": 19510,
+     "data_seed": 119510
+    },
+    {
+     "init_seed": 19511,
+     "data_seed": 119511
+    },
+    {
+     "init_seed": 19512,
+     "data_seed": 119512
+    },
+    {
+     "init_seed": 19513,
+     "data_seed": 119513
+    },
+    {
+     "init_seed": 19514,
+     "data_seed": 119514
+    },
+    {
+     "init_seed": 19515,
+     "data_seed": 119515
+    },
+    {
+     "init_seed": 19516,
+     "data_seed": 119516
+    },
+    {
+     "init_seed": 19517,
+     "data_seed": 119517
+    },
+    {
+     "init_seed": 19518,
+     "data_seed": 119518
+    },
+    {
+     "init_seed": 19519,
+     "data_seed": 119519
+    },
+    {
+     "init_seed": 19520,
+     "data_seed": 119520
+    },
+    {
+     "init_seed": 19521,
+     "data_seed": 119521
+    },
+    {
+     "init_seed": 19522,
+     "data_seed": 119522
+    },
+    {
+     "init_seed": 19523,
+     "data_seed": 119523
+    },
+    {
+     "init_seed": 19524,
+     "data_seed": 119524
+    },
+    {
+     "init_seed": 19525,
+     "data_seed": 119525
+    },
+    {
+     "init_seed": 19526,
+     "data_seed": 119526
+    },
+    {
+     "init_seed": 19527,
+     "data_seed": 119527
+    },
+    {
+     "init_seed": 19528,
+     "data_seed": 119528
+    },
+    {
+     "init_seed": 19529,
+     "data_seed": 119529
+    },
+    {
+     "init_seed": 19530,
+     "data_seed": 119530
+    },
+    {
+     "init_seed": 19531,
+     "data_seed": 119531
+    },
+    {
+     "init_seed": 19532,
+     "data_seed": 119532
+    },
+    {
+     "init_seed": 19533,
+     "data_seed": 119533
+    },
+    {
+     "init_seed": 19534,
+     "data_seed": 119534
+    },
+    {
+     "init_seed": 19535,
+     "data_seed": 119535
+    },
+    {
+     "init_seed": 19536,
+     "data_seed": 119536
+    },
+    {
+     "init_seed": 19537,
+     "data_seed": 119537
+    },
+    {
+     "init_seed": 19538,
+     "data_seed": 119538
+    },
+    {
+     "init_seed": 19539,
+     "data_seed": 119539
+    }
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true
+    },
+    {
+     "arm": "zero-out",
+     "cond": "A",
+     "post_zero": true,
+     "out_scale": 1e-06
+    },
+    {
+     "arm": "meanfix",
+     "cond": "A",
+     "post_zero": true,
+     "repair": [
+      "meanfix"
+     ]
+    }
+   ],
+   "bs": [
+    32,
+    256
+   ]
+  }
+ ],
+ "axes": {}
+}
