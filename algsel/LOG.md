@@ -1106,3 +1106,8 @@
   - *yoke*: the repaired network, with its signal and gradients shrunk by the growth of a plain twin trained on the same batches.
   - **Predictions:** (a) meanfwd keeps at least half of meanfix's log gain. (b) fwdfix gains more than bwdfix (paired CI above 0). (c) yoke loses at least half of meanfix's log gain (growth is enough to cause the slowdown).
   - **Kill for C3 as worded ("the forward signal shrinks"):** bwdfix recovers at least half of meanfix's log gain. Then the effect is the known effective-learning-rate decay, at a state instead of a weight. **Kill for "not gradient centring":** meanfwd keeps less than half and meangrad at least half.
+
+## 2026-12-23 (16:36 UTC): literature verdict, written before T48 is analysed
+- 35 papers in `docs/06_novelty_check.md`, most of them main text in full, with what was read marked for each. Verdicts: **C2 and C6 known in kind** for weights (Ziyin et al. 2024 derive the step size / batch size dependence). **C3 backward known**, also for hidden states (Chen et al. 2026; McClendon et al. 2026). **C3 forward and C1 partly known**, over depth (Labatie et al. 2021; Brock et al. 2021). **C5 not found stated, but a short step from known theory.** **C4 as an explanation, and the full chain, not found.**
+- This lowers what may be claimed: the contribution is C4 and the tested chain, not the parts.
+- T48 bears on C3 only. If bwdfix recovers half the gain or more, C3 is known outright.

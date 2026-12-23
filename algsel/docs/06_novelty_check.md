@@ -18,3 +18,67 @@
 - **Not found:** nothing in the papers read. This is not proof of novelty.
 
 "Read in full" below means the whole text was gone through, not a search for key words. Anything less is marked.
+
+## Verdicts, paper by paper (in progress, 23 December 2026)
+"Main text" means everything up to the references; appendices were not read unless stated. A claim not listed for a paper was not found in it.
+
+| paper | read | what it says that bears on the claims | verdict |
+|---|---|---|---|
+| Salimans & Kingma 2016, 1602.07868 | main text + architecture appendix | Gradient is at right angles to the weight vector, so its norm only grows; noisier gradients grow it faster; the step then shrinks, which tolerates too-large rates. Explains mean-only batch norm as centring the back-propagated gradients. No mention of a divisor, a stall, or batch size. | C2, C6 **anticipated for weights**. Its account of mean-only batch norm is a rival to C3 (tested in T48). |
+| van Laarhoven 2017, 1706.05350 | full | Effective rate = rate / norm² under SGD. Expected growth per step ∝ rate² × gradient variance / norm². Without weight decay the effective rate goes to 0. | C2 **anticipated for weights, including the rate² form**. Backward (effective-rate) reading of C3 **anticipated for weights**. |
+| Arora, Li & Lyu 2018, 1812.03981 | main text to the start of the SGD proof sketch | Exact version: norm² grows by rate² × squared gradient norm / norm² per step. Growth makes any fixed rate safe. | C2 (kind) and C6 **anticipated for weights**. Growth is presented as a benefit, not a stall. |
+| Merrill et al. 2020, 2010.09697 | main text | Parameter norm grows like the square root of time in transformers; steps at right angles to the parameters give this. | C2 **anticipated for parameters**. |
+| Bjorck et al. 2018, 1806.02375 | main text | Batch norm mostly helps by allowing larger rates; an input-independent gradient component limits the rate; step noise scales with rate² / batch size; normalising only the last layer gives most of the gain. | C2, C5 **partly**. Rival "larger rate" account; T46 (best rate for each arm) argues against it here. |
+| Karakida et al. 2019, 1906.02926 | main text | Subtracting the mean in the last layer removes the largest curvature direction, which allows larger rates. At initialisation, wide networks. | Rival account of why holding the mean helps. Does not predict growth in training, or that a constant divisor alone suffices (T36). |
+| Lyle et al. 2024a, 2402.18762 | main text | A large target mean is encoded in one direction that dwarfs the other features and slows later learning; growing parameters can saturate normalisation layers. | C1, C3 **partly**. The cause there is large or changing targets, not noise in the absence of signal. |
+| Lyle et al. 2024b, 2407.01800 | main text | Norm growth under layer norm is an effective-rate decay; projecting the weights fixes it. | Backward reading of C3 **anticipated for weights**; C6 **partly**. |
+| Liu et al. 2026, 2608.24814 | main text | In language-model pretraining, rate and parameter norm act on the loss almost only through their ratio. | Backward reading of C3 **anticipated for weights**, in transformers. Says nothing on hidden states or on stalls. |
+| Truong et al. 2026, 2606.13753 | main text | Holding the weight norm high delays grokking exponentially, *without* normalisation. With layer norm the control is weak, at most about 2×. Includes sparse parity, no normalisation. | Different regime (delayed generalisation, weight norm). C3 **not found**. |
+| Gopalani & Hu 2025, 2506.13688 | main text | In the plateau, hidden states at different positions become nearly parallel and grow quickly. Cause left open. | C1 **partly** (across positions, not inputs). C3 **not found**. |
+| Kim et al. 2024, 2410.05448 | main text | Mixing in-context tasks shortens every plateau. Explained by shared structure; the structure is not identified. No measurement of state size. | C4: the *effect* is known, the *explanation* is **not found**. |
+| Reddy et al. 2026, 2609.31589 | main text + part of appendix A | Common-mode collapse under direct feedback alignment with tanh; subtracting the batch mean prevents it. | C1, C3 **partly**. |
+| Cao et al. 2026, 2603.10444 | main text | The mean of activations strengthens during language-model training. No cause given, no link to learning speed. | C1 **partly**. |
+| Zhang et al. 2026, 2607.22927 | main text | Weight updates move states by a large input-independent amount; removing it sped up one transformer (single seed, cause left open). | C1 **partly**. |
+| Nakatsuka & Kubo 2026, 2611.40882 | main text to the comparison with existing remedies | Without normalisation, units drift to where their derivative vanishes across tasks; centring every layer's input prevents it. Cause is confidence left from the previous task. | C1 **partly** (mean drift hurts learning, centring helps); route is activation saturation, not a divisor. |
+| Chen et al. 2023, 2306.04251 | main text | Gradient noise (rate / batch size) pulls SGD into simpler subnetworks, even at saddle points. | Rival noise-driven stall. No growing state and no normalisation. C1–C6 **not found**. |
+| Sato et al. 2021, 2008.10498 | main text + most appendices | Input noise can lengthen plateaus by making two hidden units synchronise; an intermediate noise level is best. | Noise can cause a stall is **known**, by another route. C1–C6 **not found**. |
+| Hofmann & Mäder 2026, 2610.09958 | main text + part of appendix | Rank collapse across tokens with depth, through the gradient path. | Different mechanism. |
+| Nachum et al. 2024, 2412.02843 | main text | Geometry of batch norm at initialisation. | Not relevant to C1–C6. |
+| Chen, Lin & Yao 2026, 2603.17771 | main text | Proves that a normalisation shrinks the gradient reaching a *hidden state* in inverse proportion to that state's size. Reads very large activations as useful regulators of gradient at one token. | Backward reading of C3 **anticipated for hidden states**. No stall, no input-independent growth from noise. |
+| McClendon et al. 2026, 2610.00423 | main text + start of appendix A | Confirms the inverse-size rule by intervention. Activation scale keeps rising without weight decay and turns over with it. | Same as above; C1 **partly** (growth without decay). Cause given is the optimiser's drive along the weights, not steps at right angles. |
+| Wan et al. 2020, 2006.08419 | full main text | Weight norm growth against weight decay settles at a predictable size. Cites Zhang et al. 2019 for the risk that growth without decay stops training by shrinking the effective rate, not the loss. | C2 and the backward reading of C3 **anticipated for weights**. The cited paper is not read yet. |
+| Cornacchia et al. 2021, 2111.02154 | main text | Under purely random labels, networks *without* normalisation decay or their units die. Suggests this may be why large parities are not learned: they look like random labels and the network is damaged first. | The **outline** of our story (no learnable signal → damage → hard task fails) is **anticipated as a suggestion**. The route is the opposite one: weights shrink and units die, no growing state, no divisor. |
+| Yong et al. 2020, 2004.01461 | full incl. proofs | Centring each gradient vector over its input channels speeds training. | Related rival account. It centres over channels, not over the batch. C1–C6 **not found**. |
+| Gopalani et al. 2024, 2410.22244 | main text | Plateau then sudden drop in matrix completion; attention is learned late. No measurement of state size. | C1–C6 **not found**. |
+| Ben Abbes et al. 2026, 2612.09733 | main text | In trained models the length of a centred state is predictable from its direction. | Not relevant to C1–C6. |
+| Labatie et al. 2021, 2106.03743 | main text | Under layer normalisation the input-independent part of each channel takes over the normalised state, because layer normalisation divides by a near-constant and does not remove the mean. Proved over *depth* for random networks, measured in a ResNet-50 through training. Fixed by centring each channel. | **Closest to the forward reading of C3: partly anticipated**, along with the remedy. Not there: growth over training time out of gradient noise, a stall on one task, a helper task. The harm is put down to units acting linearly and poor conditioning, not to a weak signal at the read-out. |
+| Ziyin et al. 2024, 2402.07193 | main text | For any parameters whose scale the loss ignores, gradient noise pushes the norm outward, at a rate set by step size / batch size per unit of training time. Without decay it never stops. | **C2 anticipated for parameters, including the rate²/batch rule per step** that T44 measured in a hidden state. |
+| Brock et al. 2021, 2101.08692 | main text | "Mean shift": the per-channel mean grows with depth until it exceeds the variation between inputs. Removed by centring weights. | C1 **partly** (over depth, at initialisation; caused by one-sided activations). |
+| Peng et al. 2026, 2610.14500 | main text | Subtracting the mean of the activation function's output slows early learning and improves the end result. | Rival reason for centring to help (better conditioning). Opposite early effect to ours. C1–C6 **not found**. |
+| Xu et al. 2019, 1911.07013 | main text | Separates the forward and backward effects of layer normalisation by blocking gradients. Backward matters more. | Precedent for the design of T48. C1–C6 **not found**. |
+| Zhang et al. 2018, 1810.12281 | main text to section 4.2 | Without decay, weight growth cuts the effective rate about tenfold in 50 epochs. | Backward reading of C3 **anticipated for weights**. |
+| Figliolia & Millidge 2026, 2606.16112 | main text to section IV-C | State length growing with *depth* weakens later layers' contributions. | C3 **partly** (dilution by a long state; over depth, not training). |
+| Abbe & Sandon 2020, 2001.02992 | sections 1 and 2 to Theorem 3 | On parities, training behaves as if labels were random; the accumulated "junk flow" bounds what can be learned. | Background to C1 (no signal means noise-driven movement). No normalisation. |
+| Schraudolph 1998, IDSIA-19-97 | full | Subtracting the average over patterns from hidden activity or from error signals learns a symmetry task about 7 times faster. Three reasons given: better conditioning, **less noise in the gradient** (a large mean multiplies the error noise), better division of labour with the bias weights. | **Rival account of C5**: it also predicts that centring helps more when gradients are noisy, with no growing state involved. Nothing on growth, normalisation or helper tasks. |
+| Raiko, Valpola & LeCun 2012, AISTATS | full | Zero-mean, zero-slope units bring the plain gradient closer to the natural gradient. | Conditioning account of centring. C1–C6 **not found**. |
+| LeCun et al. 1998, "Efficient BackProp" | passages on means only | A mean away from zero biases updates in one direction and slows learning; advised at every layer. | Conditioning account of centring. |
+
+### Verdict (23 December 2026)
+The question was whether our explanation is distinct from what is already known about mean-only batch normalisation and its neighbours. **As separate parts, mostly not. As one connected account of a stall, we have not found it stated.**
+
+| claim | verdict | nearest source |
+|---|---|---|
+| C1 the state grows, mainly in its input-independent part | **partly known** | 2106.03743 and 2101.08692, over depth rather than over training |
+| C2 the growth is noise-driven, set by rate²/batch | **known in kind** | 2402.07193, 1706.05350, 1812.03981, for weights |
+| C3 a long state weakens learning, backward route | **known** | 2603.17771, 2610.00423, 2407.01800 |
+| C3 a long state weakens learning, forward route | **partly known** | 2106.03743 |
+| C4 an easy unrelated task helps *because* it stops the growth | **not found** | the effect itself is known: 2410.05448 |
+| C5 holding the mean helps most at small batch | **not found stated**, but expected from two directions | 2402.07193; Schraudolph 1998 (noise reduction) |
+| C6 the growth also tames steps that are too large | **known in kind** | 1812.03981 |
+| the repair itself | **known** | 1602.07868 |
+
+What we can fairly claim is therefore narrow: C4, and the experimental chain linking C1, C2 and C3 to a stall on one hard task. C5 should be presented as a tested consequence of known theory, not as a discovery.
+
+**An open rival.** Centring is known to help through conditioning and through less noisy gradients (Schraudolph 1998), without any growing state. Evidence we have against that being the whole story: a constant divisor, which leaves the mean in place, gives nearly the same gain (T36, ×2.92 against ×3.12 for holding the mean in E17). T48 adds a direct test, since its *meangrad* and *meanfwd* arms separate centred gradients from a centred state.
+
+**Limits of this check.** "Main text" means appendices were not read unless stated. Not finding a claim is not proof that nobody has made it. Not read: 2006.13382, 2006.08217, 2305.17212 (further work on weight norms), and most of LeCun et al. 1998. T48 may still change the C3 rows.
