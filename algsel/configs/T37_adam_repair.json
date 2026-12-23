@@ -1,0 +1,109 @@
+{
+ "name": "T37_adam_repair",
+ "purpose": "INVESTIGATIVE T37: does the repair help Adam?",
+ "base": {
+  "arch": "tf",
+  "lin": {
+   "d": 10,
+   "alpha": 0.1
+  },
+  "data_seed": 0,
+  "probe_n": 1000,
+  "grp": "tf",
+  "opt": "adam",
+  "mom": 0.9,
+  "eval_every": 25,
+  "stop_A0": 3
+ },
+ "grid": [
+  {
+   "init_seed": [
+    18600,
+    18601,
+    18602,
+    18603,
+    18604,
+    18605,
+    18606,
+    18607,
+    18608,
+    18609,
+    18610,
+    18611,
+    18612,
+    18613,
+    18614,
+    18615,
+    18616,
+    18617,
+    18618,
+    18619
+   ],
+   "arm_bundle": [
+    {
+     "arm": "alone",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 64
+    },
+    {
+     "arm": "meanfix",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 64,
+     "repair": [
+      "meanfix"
+     ]
+    },
+    {
+     "arm": "both",
+     "cond": "A",
+     "post_zero": true,
+     "bs": 64,
+     "repair": [
+      "center",
+      "meanfix"
+     ]
+    }
+   ],
+   "t_bundle": [
+    {
+     "task": "deg3",
+     "n": 16,
+     "SA": [
+      0,
+      1,
+      2
+     ],
+     "SB": [
+      5,
+      6,
+      7
+     ],
+     "steps": 5000
+    },
+    {
+     "task": "deg4",
+     "n": 12,
+     "SA": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "SB": [
+      5,
+      6,
+      7
+     ],
+     "steps": 10000
+    }
+   ],
+   "lr": [
+    0.0003,
+    0.001
+   ]
+  }
+ ],
+ "axes": {}
+}

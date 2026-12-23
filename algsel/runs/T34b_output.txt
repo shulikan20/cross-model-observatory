@@ -1,0 +1,9 @@
+alone        n 20 median T 7448
+both         n 20 median T 1100
+center       n 20 median T 2198
+helper       n 20 median T 1949
+meanfix      n 20 median T 1342
+both vs alone                log +1.99 [+1.38, +2.26] x7.32, helped 1.00
+center vs alone              log +1.11 [+0.78, +1.49] x3.04, helped 0.90
+helper vs alone              log +1.50 [+0.82, +1.77] x4.46, helped 1.00
+meanfix vs alone             log +1.63 [+1.45, +2.01] x5.13, helped 1.00
