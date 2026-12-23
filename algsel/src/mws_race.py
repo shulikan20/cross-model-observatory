@@ -1,7 +1,8 @@
 """Moving-window-sum task of Gopalani & Hu 2025 (arXiv 2506.13688), written from the paper's description (not their code):
 x_1..x_16 in 1..16, SEP=17, y_1=x_1, y_i=(x_{i-1}+x_i) mod 17; one layer, one head, causal linear attention, pre-LayerNorm,
 d=256, next-token loss over the whole sequence, 256 fresh sequences per step.
-fix=True: the mean of the final state over batch and positions is held at its initial value (one vector)."""
+fix=True: the mean of the final state over batch and positions is held at its initial value (one vector).
+scale=True: the final normalisation divides by a constant (its mean divisor at initialisation) instead of the current length."""
 import time, torch, torch.nn as nn
 F = nn.functional
 def sample(bs, g, n=16, p=17):
@@ -15,7 +16,7 @@ class Net(nn.Module):
         for m in s.modules():                                    # GPT-2 style initialisation
             if isinstance(m, (nn.Linear, nn.Embedding)): nn.init.normal_(m.weight, 0, .02)
             if isinstance(m, nn.Linear): nn.init.zeros_(m.bias)
-        s.mean0 = None
+        s.mean0 = None; s.sd0 = None
     def state(s, t):
         h = s.emb(t) + s.pos.weight[: t.shape[1]]; a = s.l1(h)
         h = h + s.o(torch.tril(s.q(a) @ s.k(a).transpose(1, 2)) @ s.v(a)); h = h + s.mlp(s.l2(h))
@@ -23,12 +24,16 @@ class Net(nn.Module):
     def forward(s, t):
         h = s.state(t)
         if s.mean0 is not None: h = h - h.mean((0, 1)) + s.mean0
-        s.h = h.detach(); return s.out(s.l3(h))
+        s.h = h.detach()
+        if s.sd0 is not None: return s.out((h - h.mean(-1, keepdim=True)) / s.sd0 * s.l3.weight + s.l3.bias)
+        return s.out(s.l3(h))
 def run(cfg):
     torch.set_num_threads(1); torch.manual_seed(cfg["init_seed"]); m = Net(d=cfg.get("d", 256)); n = 16
     g = torch.Generator().manual_seed(cfg["data_seed"]); P = sample(256, torch.Generator().manual_seed(12345))
     if cfg.get("fix"):
         with torch.no_grad(): m.mean0 = m.state(P[:, :-1]).mean((0, 1))
+    if cfg.get("scale"):
+        with torch.no_grad(): m.sd0 = m.state(P[:, :-1]).var(-1, unbiased=False).add(1e-5).sqrt().mean()
     opt = torch.optim.Adam(m.parameters(), lr=cfg["lr"]) if cfg["opt"] == "adam" else torch.optim.SGD(m.parameters(), lr=cfg["lr"], momentum=cfg.get("mom", 0.))
     log = []; t0 = time.time(); hit = 0
     for step in range(cfg["steps"] + 1):
