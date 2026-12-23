@@ -1021,3 +1021,8 @@
 - **H22 (new):** what stalls learning is the growth of the divisor of the final normalisation, whichever part of the state causes it. The common part is only the usual route in our task.
 - **T38 (INVESTIGATIVE; Mac, 108 runs, initialisations 18700-18711):** the moving-window-sum task with *scale* (constant divisor), *fix* and alone; Adam 1e-4, SGD 0.1 and SGD 0.03, limit 4,000 steps. **Prediction:** with scale, SGD 0.1 learns faster than alone (CI above 0). **Secondary:** also at SGD 0.03, and Adam. **Kill for H22 outside our task:** SGD 0.1's CI includes 0. **Risk known now:** a growing length also steadies a too-large learning rate, so a constant divisor may diverge at 0.1; 0.03 is there to tell that apart.
 - T37 runs in the container instead of on the Mac.
+
+## 2026-12-23 (09:03 UTC): where the drift comes from (exploratory, one network)
+- Random labels, initialisation 18000. The gradient at the final state is at right angles to the state (cosine 0.0000), as it must be before a normalisation. So steps cannot shorten the state on average, only lengthen it.
+- If the steps of the mean state were pure noise with momentum 0.9, its squared length should be start + 19 x the summed squared steps, where 19 = (1+0.9)/(1-0.9). Without any fit: step 25: 10.8 (seen 10.1); 50: 11.7 (12.0); 100: 15.6 (16.9); 250: 17.5 (19.9); 500: 20.4 (24.5). Noise accounts for most of the growth, and less of it later on.
+- The factor 19 was put in after I saw that the plain sum was far too small, and this is one network: a hypothesis. **It predicts:** larger batches (less noise) slow the drift.

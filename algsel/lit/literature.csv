@@ -48,3 +48,6 @@ Li2026egt,"Li, Gai, Zhang",2026,preprint,https://arxiv.org/abs/2605.02658,GD fav
 Kim2024diversity,"Kim, Kwon, Choi, Park, Cho, Lee, Ryu",2024,preprint,https://arxiv.org/abs/2410.05448,training on several in-context tasks shortens each plateau; explained by shared structure,passages
 Cornacchia2021,"Cornacchia, Hazla, Nachum, Yehudayoff",2021,preprint,https://arxiv.org/abs/2111.02154,pure label noise makes ReLU networks wither under SGD,passages
 Maennel2020,"Maennel, Alabdulmohsin, Tolstikhin, Baldock, Bousquet, Gelly, Keysers",2020,NeurIPS,https://arxiv.org/abs/2006.10455,random-label pretraining can speed later training on images,abstract
+Gopalani2025,"Gopalani, Hu",2025,preprint,https://arxiv.org/abs/2506.13688,representation collapse and growing residual length during plateaus; cause left open,passages
+Lyle2024nap,"Lyle, Zheng, Khetarpal, Martens, van Hasselt, Pascanu, Dabney",2024,preprint,https://arxiv.org/abs/2407.01800,growing parameter norm under normalisation lowers the effective learning rate,abstract
+vanLaarhoven2017,van Laarhoven,2017,preprint,https://arxiv.org/abs/1706.05350,normalisation makes weight scale act as the learning rate,abstract
