@@ -1,0 +1,201 @@
+{
+ "grid": {
+  "name": "T46_sgd_rates",
+  "purpose": "INVESTIGATIVE T46: repair against rivals under SGD, a learning rate searched for each",
+  "base": {
+   "arch": "tf",
+   "lin": {
+    "d": 10,
+    "alpha": 0.1
+   },
+   "probe_n": 1000,
+   "grp": "tf",
+   "opt": "sgd",
+   "mom": 0.9,
+   "eval_every": 25,
+   "steps": 10000,
+   "stop_A0": 3,
+   "n": 16,
+   "SA": [
+    0,
+    1,
+    2
+   ],
+   "SB": [
+    5,
+    6,
+    7
+   ]
+  },
+  "grid": [
+   {
+    "seed_bundle": [
+     {
+      "init_seed": 19600,
+      "data_seed": 119600
+     },
+     {
+      "init_seed": 19601,
+      "data_seed": 119601
+     },
+     {
+      "init_seed": 19602,
+      "data_seed": 119602
+     },
+     {
+      "init_seed": 19603,
+      "data_seed": 119603
+     },
+     {
+      "init_seed": 19604,
+      "data_seed": 119604
+     },
+     {
+      "init_seed": 19605,
+      "data_seed": 119605
+     },
+     {
+      "init_seed": 19606,
+      "data_seed": 119606
+     },
+     {
+      "init_seed": 19607,
+      "data_seed": 119607
+     },
+     {
+      "init_seed": 19608,
+      "data_seed": 119608
+     },
+     {
+      "init_seed": 19609,
+      "data_seed": 119609
+     },
+     {
+      "init_seed": 19610,
+      "data_seed": 119610
+     },
+     {
+      "init_seed": 19611,
+      "data_seed": 119611
+     },
+     {
+      "init_seed": 19612,
+      "data_seed": 119612
+     },
+     {
+      "init_seed": 19613,
+      "data_seed": 119613
+     },
+     {
+      "init_seed": 19614,
+      "data_seed": 119614
+     },
+     {
+      "init_seed": 19615,
+      "data_seed": 119615
+     }
+    ],
+    "arm_bundle": [
+     {
+      "arm": "alone",
+      "cond": "A",
+      "post_zero": true
+     },
+     {
+      "arm": "zero-out",
+      "cond": "A",
+      "post_zero": true,
+      "out_scale": 1e-06
+     },
+     {
+      "arm": "meanfix",
+      "cond": "A",
+      "post_zero": true,
+      "repair": [
+       "meanfix"
+      ]
+     }
+    ],
+    "bs": [
+     32
+    ],
+    "lr": [
+     0.001,
+     0.003,
+     0.01,
+     0.03
+    ]
+   }
+  ],
+  "axes": {}
+ },
+ "git": "c3e6ef32fbfe9ad838f1a950717f01241e7a91fe",
+ "python": "3.14.5",
+ "started": "2026-12-23 16:16:41",
+ "pip_freeze": [
+  "annotated-doc==0.0.7",
+  "annotated-types==0.8.0",
+  "anyio==4.16.0",
+  "click==8.5.1",
+  "cloudpickle==3.1.3",
+  "contourpy==1.4.0",
+  "cycler==0.12.1",
+  "fastapi==0.168.0",
+  "filelock==4.5.1",
+  "fonttools==4.69.1",
+  "fsspec==2026.9.0",
+  "h11==0.16.0",
+  "hf-xet==1.8.2",
+  "httpcore2==2.18.1",
+  "httpx2==2.18.1",
+  "huggingface_hub==2.7.0",
+  "idna==3.22",
+  "iniconfig==2.3.1",
+  "Jinja2==3.1.6",
+  "joblib==1.6.0",
+  "kernels==0.19.1",
+  "kiwisolver==1.5.1",
+  "markdown-it-py==4.3.0",
+  "MarkupSafe==3.0.4",
+  "matplotlib==3.11.2",
+  "mdurl==0.1.2",
+  "mpmath==1.3.0",
+  "narwhals==2.31.0",
+  "networkx==3.7",
+  "numpy==2.5.3",
+  "opentelemetry-api==1.46.1",
+  "packaging==26.4",
+  "pandas==3.0.5",
+  "pillow==13.0.0",
+  "pluggy==1.7.0",
+  "pyarrow==26.0.1",
+  "pydantic==2.14.4",
+  "pydantic_core==2.50.5",
+  "Pygments==2.21.0",
+  "pyparsing==3.3.3",
+  "pytest==9.2.0",
+  "python-dateutil==4.0.0",
+  "PyYAML==6.0.3",
+  "regex==2026.12.10",
+  "rich==15.0.0",
+  "safetensors==0.8.0",
+  "scikit-learn==1.10.0",
+  "scipy==1.18.1",
+  "setuptools==84.2.1",
+  "shellingham==1.5.4",
+  "starlette==1.10.0",
+  "sympy==1.14.0",
+  "threadpoolctl==3.8.0",
+  "tokenizers==0.23.3",
+  "tomlkit==0.15.3",
+  "torch==2.15.0",
+  "tqdm==4.70.1",
+  "transformers==5.27.1",
+  "truststore==0.10.5",
+  "typer==0.29.3",
+  "typing-inspection==0.4.5",
+  "typing_extensions==4.16.0",
+  "tzdata==2026.6",
+  "uvicorn==0.57.0"
+ ]
+}

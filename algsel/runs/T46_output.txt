@@ -1,0 +1,5 @@
+alone     median T by rate [3612, 2800, 3750, 10000], never [1, 1, 5, 11], best rate 0.003
+zero-out  median T by rate [4662, 1862, 1362, 7625], never [1, 0, 4, 7], best rate 0.01
+meanfix   median T by rate [1525, 775, 637, 1562], never [0, 0, 0, 4], best rate 0.01
+best against best, meanfix vs alone: +1.58 [+1.40, +1.83] x4.84, faster 16/16
+best against best, meanfix vs zero-out: +0.86 [+0.40, +2.02] x2.36, faster 15/16
