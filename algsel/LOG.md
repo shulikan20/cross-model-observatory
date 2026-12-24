@@ -1302,3 +1302,8 @@
 - **Measured on the frozen models** (`runs/R1_readability_output.txt`): in all three, the ending mark is read best and odd/even not at all.
 - **Observation (Pythia, 12 properties, alone runs of the seeds finished so far):** readability and steps to learn alone go together, rank correlation -0.88. So the two predictors mostly agree and can be told apart only on pairs where they differ.
 - GPT-2 finished (390 of 390), raw file committed unread. SmolLM2 started on the Mac.
+
+## 2026-12-24 (16:45 UTC): R1 nearly complete; test of the addendum written before adoption is read
+- Operational: the container part was stopped at its 2-hour limit once more, at 385 of 390 (Pythia); the last 5 runs restarted. SmolLM2 at 176 of 390 on the Mac.
+- `analysis/r1_misses_readability.py` (unit-tested) applies the addendum's prediction. Fixed now: a miss counts once per model; equal readability counts against the prediction.
+- **Reading:** Pezeshki 2021, main text. Its theory lets the feature that is stronger at the start of training win. It is therefore a reason to expect the readability explanation to hold, not a rival to it.
