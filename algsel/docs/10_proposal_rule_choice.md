@@ -11,8 +11,8 @@ Training data often fit more than one rule. The model picks one, and the differe
 | Lovering et al. 2021 (ICLR) | sections 2 to 4 and the conclusion; not the appendix | The easier a rule is to learn on its own, relative to its rival, the less evidence a model needs to adopt it. Correlation 0.82 in BERT, 0.67 in T5, 0.50 in GPT-2, over 20 rule pairs, 3 seeds each. The remaining cases are not analysed. |
 | Cruz et al. 2023 (2311.04046) | abstract, and passages found by search | The same tendency under reinforcement learning. |
 | Hermann et al. 2024 (2310.16228) | abstract, and passages found by search | Ease of extraction and reliability jointly decide, in small networks and image models. |
-| Si et al. 2023 (2305.13299) | introduction, and passages found by search | Preferences when examples in a prompt fit two rules. No learning speed. |
-| Hunter et al. 2026 (2610.14937) | about two thirds of the main text | Different question: how training one trait changes others. "Generalization remains hard to predict." |
+| Si et al. 2023 (2305.13299) | main text in full (24 Dec) | Preferences when examples in a prompt fit two rules (GPT-3): strong for sentiment, hard to overrule even with clarifying examples. No learning speed; it says ease of extraction is not straightforward to define for prompts. |
+| Hunter et al. 2026 (2610.14937) | main text in full (24 Dec) | Different question: how training one trait changes others. "Generalization remains hard to predict." |
 
 **Not found in these 5 papers or 4 web searches:** an analysis of the cases where ease in isolation points to the wrong rule, or a test of whether the two rules speed up or slow down each other *while learned together*. That interaction is what our toy result turns on (E6: the rule that was faster alone lost in 60 of 60 networks).
 
