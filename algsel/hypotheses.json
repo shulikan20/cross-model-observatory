@@ -674,5 +674,27 @@
     "T53: P1 met, P2 undecided, P3 half met"
    ]
   ]
+ },
+ {
+  "id": "H25",
+  "statement": "In fine-tuned language models, the rule that is clearly easier alone is sometimes not the one adopted, and this repeats across models",
+  "mode": "investigative",
+  "registered": "2026-12-24",
+  "tests": [
+   "R1"
+  ],
+  "prediction": "docs/11_protocol_R1.md: at least 4 pairs missed in at least 2 of 3 models",
+  "kill": "fewer than 4 such pairs",
+  "status": "not supported (R1): 0 misses in 55 clear pairs over two models; stopped",
+  "history": [
+   [
+    "2026-12-24",
+    "registered"
+   ],
+   [
+    "2026-12-24",
+    "R1: gate STOP, settled by two complete models"
+   ]
+  ]
  }
 ]

@@ -1,6 +1,6 @@
 # algsel report: how networks choose between strategies that both work
 
-Updated 23 December 2026. Every number is in `LOG.md`, with protocols in `docs/` and run folders under `runs/`.
+Updated 24 December 2026. Every number is in `LOG.md`, with protocols in `docs/` and run folders under `runs/`.
 
 ## The short version
 
@@ -58,6 +58,7 @@ When two strategies can each solve the training data, there are two separate que
 | 39 | **So the repair matters most when training is noisy:** ×5.2 at a batch of 32, ×1.9 at 128, ×1.3 at 512. On fresh networks: ×4.7 at 32 against ×1.6 at 256, a larger gain at 32 in 40 of 40. | Confirmed on held-out initialisations (E19); the three-size series is investigative (T41) |
 | 40 | **On induction** (copying from context) the repair gives a small, steady gain: ×1.17 under Adam, ×1.05 under SGD. Something else sets the pace there. | Investigative, predicted beforehand; size small (T43) |
 | 41 | **Noise does not decide whether a cue helps or harms.** Larger batches shrink the help from an 80% cue (×4.7 at a batch of 32, ×2.0 at 512) but never turn it into harm. With the shared gradient removed the help nearly disappears (×1.08, undecided). **Unexpected:** a *perfect* cue then slows the parity about tenfold (×0.10, 0 of 20 helped), so the repair is not good in every setting. | Investigative; the main prediction was not met, direction stopped (T53). The perfect-cue result was not predicted and has no explanation |
+| 42 | **In fine-tuned language models the easier rule wins.** Examples that fit two rules, 66 pairs, GPT-2 and Pythia-70M: in all 55 pairs with a clear difference in ease, no misprediction (54 hits, 1 mixed). The reversal of E6 does not appear here. | Investigative, gate fixed beforehand (R1): direction stopped. Known in substance (Lovering 2021). Two models, five data orders, one starting point each |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
 ## Hypothesis board
@@ -87,6 +88,7 @@ When two strategies can each solve the training data, there are two separate que
 | H21 | with nothing to learn quickly, an SGD transformer becomes unresponsive; a continuing easy signal prevents that | **supported** (T27–T30); "stored in the network" part falsified (T28) |
 | H22 | learning stalls because the divisor of the final normalisation grows; an easy helper works by preventing that | **confirmed** for the parity under SGD that holding the shared part helps and makes the helper useless (E17); **the divisor as the only cause is falsified** (T48, T49); as a partial cause in an already drifted network it is **confirmed** (E22); outside it only the narrower version (holding the shared part) helps; the divisor version **failed** under SGD (T38) |
 | H23 | the build-up is a random walk driven by step noise, so the repair matters most at small batches | batch-size part **confirmed** (E19); dependence on rate² ÷ batch supported (T44); "random walk" **withdrawn** |
+| H25 | in fine-tuned language models, learning speed alone sometimes clearly mispredicts the adopted rule | **not supported** (R1): 0 of 55 clear pairs |
 | H0 | adoption unrelated to isolated kinetics | **rejected** |
 
 ## Failures and diagnoses
@@ -129,7 +131,7 @@ When two strategies can each solve the training data, there are two separate que
 - **Transformer results depend on the setup** (output size, optimiser details): SGD needs momentum and warm-up to train; with gradient clipping active, results sit between plain SGD and Adam (T4).
 
 ## Next
-See `docs/07_programme_review.md` and D-011. The drift work is closed. What remains here is the write-up (`PAPER.md`). T22's measurement on images (sampling error) must be corrected before the image result is used for anything.
+See D-013: the drift work and the rule-choice pilot are closed; the next question is chosen by reading first. What remains here is the write-up (`PAPER.md`). T22's measurement on images (sampling error) must be corrected before the image result is used for anything.
 
 Compute: the CPU container and the user's Mac, used in parallel. No paid cloud compute.
 

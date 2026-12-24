@@ -37,6 +37,9 @@ First the obvious explanations of the misses: position in the sentence, how shar
 **Expectation (speculation):** few misses; about one chance in three to pass.
 **Cost:** 78 runs per seed and model; 4 to 6 hours per model.
 
+## Outcome, 24 December, 18:35 UTC: STOP
+0 misses in 55 clear pairs (54 hits, 1 mixed) over two complete models. The third could no longer change the gate and was not finished. Details: `LOG.md`, `runs/R1_output_two_models.txt`.
+
 ---
 
 ## Addendum, 24 December, 14:05 UTC: readability before training

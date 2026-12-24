@@ -1317,3 +1317,11 @@
 ## 2026-12-24 (18:20 UTC): SmolLM2 is slow in the container; early check of the gate
 - One worker was killed for lack of memory (about 4 GB each); 3 continue. About 15 minutes per run and core, so 8 hours or more for the rest.
 - **Early check** (`analysis/r1_early.py`, tested, committed before it is run): the gate counts pairs missed in at least 2 of 3 models, so two complete models can fix it. Settled as GO ON if both have at least 20 clear pairs and at least 4 pairs are missed in both; settled as STOP if both have at least 20 clear pairs and fewer than 4 pairs are missed in either. Otherwise nothing more is looked at until SmolLM2 is complete. The definitions and the gate are unchanged.
+
+## 2026-12-24 (18:35 UTC): R1 result: STOP
+- **Early check: SETTLED: STOP.** The container's SmolLM2 runs were then ended, since they could not change the decision. SmolLM2 stays incomplete (277 of 390, not analysed); its machine-equivalence check never finished.
+- **Clear pairs** (`runs/R1_output_two_models.txt`): Pythia-70M 33, of which 33 hits; GPT-2 22, of which 21 hits and 1 mixed. **Misses: 0 of 55.** In clear pairs the easier rule takes 99% or more of the answers on average.
+- **All 66 pairs:** rank correlation of adoption with steps alone +0.91 (Pythia) and +0.77 (GPT-2), with code length +0.91 and +0.88.
+- **Addendum (readability before training):** decides nothing, as there were no misses. Exploratory: the frozen model's readability (acc) also names the adopted rule in 60 of 65 pairs (Pythia) and 51 of 66 (GPT-2); code length in 62 and 58 of 66.
+- **Seen, not pursued:** in GPT-2, "plural" reaches 90% about as early as its rivals and still loses to nearly all of them, in 5 of 5 seeds. These are not clear pairs, as the two measures of ease disagree or the gap is small. Going after them now would be moving the goalposts.
+- **Expectation written beforehand:** few misses, about one chance in three to pass. Outcome: none.

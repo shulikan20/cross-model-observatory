@@ -2,7 +2,7 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** the pilot on rule choice (R1). Three small language models are fine-tuned on examples that fit two rules, for 66 pairs of rules. Question: does the rule that is easier alone always win? It goes on only if clear exceptions repeat (`docs/11_protocol_R1.md`).
+**Running now:** nothing. The pilot on rule choice (R1) is finished and that direction is stopped, see below.
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
@@ -27,6 +27,9 @@
 - The two-part explanation is also less new than I hoped. The paper behind the repair already reported that handling scale and removing the mean pay off only together, though for final accuracy and not for learning time. My test is more controlled, but it is not a new principle.
 - No help on images (MNIST) from easy clues; the repair hasn't been tried there.
 
+## Rule choice in language models: finished, nothing to explain (24 December)
+When fine-tuning examples fit two rules, does the model always adopt the rule that is easier to learn alone? **In 55 clear pairs over two models (GPT-2, Pythia-70M), yes, with no exception:** 54 clear wins for the easier rule, 1 mixed. This confirms a published finding (Lovering 2021) and is not a discovery. It also means the reversal in our toy networks does not carry over. The third model was not finished, because it could no longer change the decision.
+
 ## Stopped on 23 December
 - **Noise as the thing that decides help or harm** (T53): larger batches shrink the help but never reverse it.
 - **A new project on "same computation"** (G1 pilot): its striking result was true by construction.
@@ -36,7 +39,7 @@
 
 ## Next
 1. Review both short drafts: `PAPER.md` and `PAPER_baselines.md`.
-2. Read R1 against its gate. If it passes, look for the cause of the exceptions; if not, stop this direction.
+2. Choose the next question by reading, before any experiment (D-013).
 
 Reasons and all options compared: `docs/07_programme_review.md`.
 

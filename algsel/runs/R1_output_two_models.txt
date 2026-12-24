@@ -1,0 +1,31 @@
+
+== EleutherAI__pythia-70m: 33 clear pairs of 66; unsolved joint runs (<0.9): 0
+  alone, steps/bits: ending 20/760, opener 30/962, place 40/1084, tense 50/1183, samename 50/1210, plural 50/1217, sentiment 50/1234, subject 50/1287, number 70/1503, odd 120/2129, order 100/2255, agreement 130/2306
+  clear pairs: {'hit': 33, 'miss': 0, 'mixed': 0}
+  all pairs: rank correlation of adoption with steps +0.91, with code length +0.91; seeds 0-2 against 3-4 +0.95
+
+== openai-community__gpt2: 22 clear pairs of 66; unsolved joint runs (<0.9): 1
+  alone, steps/bits: ending 30/1304, opener 40/1499, samename 50/1547, place 50/1580, order 50/1666, plural 40/1713, tense 50/1720, subject 70/1797, sentiment 60/1813, number 60/1833, agreement 90/2204, odd 120/2559
+  clear pairs: {'hit': 21, 'miss': 0, 'mixed': 1}
+  all pairs: rank correlation of adoption with steps +0.77, with code length +0.88; seeds 0-2 against 3-4 +0.92
+
+models with 20+ clear pairs: 2; pairs missed in 2+ models: 0
+GATE: STOP
+acc EleutherAI/pythia-70m: adopted rule more readable in 0/0 misses, 33/33 hits
+acc openai-community/gpt2: adopted rule more readable in 0/0 misses, 21/21 hits
+acc: all misses 0/0  PREDICTION: NO MISSES
+gap EleutherAI/pythia-70m: adopted rule more readable in 0/0 misses, 33/33 hits
+gap openai-community/gpt2: adopted rule more readable in 0/0 misses, 21/21 hits
+gap: all misses 0/0  (secondary)
+
+Exploratory, after the gate: which predictor names the adopted rule (mean share > 0.5), all 66 pairs
+  EleutherAI/pythia-70m steps: right in 56/56, rank correlation +0.91
+  EleutherAI/pythia-70m code length: right in 62/66, rank correlation +0.91
+  EleutherAI/pythia-70m readability acc: right in 60/65, rank correlation +0.89
+  EleutherAI/pythia-70m readability gap: right in 61/66, rank correlation +0.91
+  EleutherAI/pythia-70m: one rule takes 90%+ of answers on average in 51/66 pairs
+  openai-community/gpt2 steps: right in 49/58, rank correlation +0.77
+  openai-community/gpt2 code length: right in 58/66, rank correlation +0.88
+  openai-community/gpt2 readability acc: right in 51/66, rank correlation +0.65
+  openai-community/gpt2 readability gap: right in 51/66, rank correlation +0.79
+  openai-community/gpt2: one rule takes 90%+ of answers on average in 54/66 pairs
