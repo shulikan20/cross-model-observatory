@@ -9079,3 +9079,12 @@ The references' own RSA with PPMI is 0.53–0.54.
 - **Free space:** 17 GB → 92 GB.
 - **Bug found and fixed during the run:** a blob shared by two dropped folders crashed the first pass. It was completed on a second pass.
 - No worker or experiment process is running on the Mac.
+
+## 2026-12-24 01:35 UTC: Result: R1-X-1b (GPT-2 small / medium). "Learned but lexical" confirmed on a held-out pair; P3 narrowly missed
+**Run:** `runs/r1x-chen-gpt2/` (Mac, 2 h), as pre-registered 2026-12-16 22:12 UTC. Operational changes only: graphics cache released per batch, and the scorer writes numpy booleans (it had crashed on saving, after scoring).
+- **Fidelity:** CE 3.08 / 2.78 / 3.08 / 3.34 against 3.07 / 2.77 / 3.08 / 3.35. **Reproduced:** AUC 0.977 against 0.980.
+- **P1 met:** embedding-only ratio 0.96 (needed 0.8). The trained layer remains better: difference 0.036 [0.029, 0.043].
+- **P2 met:** random-init 0.23 (needed at most 0.5).
+- **P3 missed narrowly, not killed:** global shuffle 0.101 (needed at most 0.1; kill above 0.3). It comes from the language tasks.
+- **Secondary, accuracy:** embedding-only 0.724 against 0.936, a ratio of 0.51. The lexical reading holds for ranking, not for use of the probe with its own threshold.
+- **By the rule (P1 and P2):** confirmed on a held-out pair. Not an independent replication. R1-X-1d (co-occurrence vectors, exploratory) will not be run: it would change no decision.

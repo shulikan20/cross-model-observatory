@@ -1,8 +1,8 @@
-# algsel: status and plans (23 December 2026)
+# algsel: status and plans (24 December 2026)
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** one confirmation run on the Mac for the older cross-model work (R1-X-1b): does a model's word-embedding layer alone explain most of the "transfer" between two models?
+**Running now:** nothing. All planned experiments are finished.
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
@@ -31,10 +31,12 @@
 - **Noise as the thing that decides help or harm** (T53): larger batches shrink the help but never reverse it.
 - **A new project on "same computation"** (G1 pilot): its striking result was true by construction.
 
+## Second result, kept apart (cross-model)
+**When a probe is moved from one language model to another, the word-embedding layer alone gives 96% of the ranking ability of a deep layer** (GPT-2, limits fixed in advance, confirmed; 98% in Pythia). Untrained networks give 23%. So on common tasks, success is weak evidence that two models process text the same way. The deep layer is still slightly better, and only it keeps its decision threshold. Draft: `PAPER_baselines.md`.
+
 ## Next
-1. Read the confirmation run against its limits, fixed on 16 December.
-2. Two separate short write-ups: this one (`PAPER.md`, draft 2) and the cross-model baselines.
-3. Then, reading before any experiment: which rule does a fine-tuned language model adopt, and when does learning speed mispredict it?
+1. Review both short drafts: `PAPER.md` and `PAPER_baselines.md`.
+2. Read, before any experiment: which rule does a fine-tuned language model adopt, and when does learning speed mispredict it?
 
 Reasons and all options compared: `docs/07_programme_review.md`.
 

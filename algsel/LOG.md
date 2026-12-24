@@ -1278,3 +1278,8 @@
 - Output weights: x1.34 and x1.37 with the two helpers, x0.76 alone. Not enough for the large effect, since both helpers have it.
 - Growth prevented and speed-up are only weakly linked across networks (+0.24), as could be expected with so little spread in the growth prevented and a common floor in learning time. It is no support for the causal step.
 - **Decision, by the protocol:** the claim stands in the paper, worded as "the helper stops the growth", with the causal step marked as supported and not proven. Title changed. No further experiments in this line.
+
+## 2026-12-24 (01:35 UTC): R1-X-1b result
+- **CONFIRMATORY, predictions 1 and 2 met, 3 narrowly missed.** Embedding layer alone: 0.96 of the trained layer's transfer (needed 0.8). Untrained networks: 0.23 (needed at most 0.5). Shuffled tokens: 0.101 (needed at most 0.1). Details: root `FINDINGS.md`, same time.
+- **What it does not say:** on accuracy the embedding reaches 0.51 only, because the threshold shifts. The trained layer is reliably a little better, most on sentiment.
+- **Decision:** the bounded run is done, no more in this line. Write-up: `PAPER_baselines.md`, kept apart from `PAPER.md`. Next is reading only: which rule a fine-tuned language model adopts.
