@@ -7,12 +7,12 @@ F = {f: i for i, f in enumerate(R.FEATURES)}
 
 def read_back(s):
     """Recover every property from the text alone."""
-    m = re.match(r"(\w+), in room (\d+) the (\w+) (\w+) (\w+) the (\w+) of (\w+)(.*), the (\w+) (was|were) late, and (\w+) went to (\w+)([.!])$", s)
-    op, num, adj, subj, verb, obj, n1, fill, noun, aux, n2, place, end = m.groups()
+    m = re.match(r"(\w+), in room (\d+) the (\w+) (\w+) (\w+) the (\w+) of (\w+), the (\w+) (was|were) late for bus (\d+), and (\w+) went to (\w+)([.!])$", s)
+    op, num, adj, subj, verb, obj, n1, noun, aux, num2, n2, place, end = m.groups()
     pl = subj not in R.W["subject"][0] + R.W["subject"][1]; base = subj[:-1] if pl else subj
     past = [p for p, _ in R.VERBS]
     return [op in R.W["opener"][1], int(num) > 50, adj in R.W["sentiment"][1], base in R.W["subject"][1], pl, verb not in past,
-            obj in R.W["object"][1], n1 == n2, bool(fill), end == "!", (noun not in R.NOUN2) == (aux == "were"), place in R.W["place"][1]]
+            int(num) % 2 == 1, n1 == n2, int(num) > int(num2), end == "!", (noun not in R.NOUN2) == (aux == "were"), place in R.W["place"][1]]
 
 
 def test_text_carries_the_bits():

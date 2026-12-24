@@ -11,37 +11,35 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-FEATURES = ["opener", "number", "sentiment", "subject", "plural", "tense", "object", "samename", "length", "ending", "agreement", "place"]
+FEATURES = ["opener", "number", "sentiment", "subject", "plural", "tense", "odd", "samename", "order", "ending", "agreement", "place"]
 W = {
     "opener": (["Moreover"], ["However"]),
     "sentiment": (["cruel", "nasty", "rude", "lazy", "awful", "angry", "gloomy", "horrible"],
                   ["kind", "lovely", "gentle", "clever", "wonderful", "cheerful", "brave", "charming"]),
     "subject": (["lawyer", "baker", "teacher", "nurse", "farmer", "pilot", "doctor", "singer"],
                 ["dog", "horse", "tiger", "rabbit", "eagle", "monkey", "lion", "goat"]),
-    "object": (["hammer", "ladder", "shovel", "bucket", "drill", "rope", "wrench", "broom"],
-               ["cake", "bread", "soup", "cheese", "apple", "pizza", "salad", "cookie"]),
     "place": (["Paris", "London", "Rome", "Berlin", "Madrid", "Tokyo", "Cairo", "Moscow"],
               ["France", "England", "Italy", "Germany", "Spain", "Japan", "Egypt", "Russia"]),
 }
 VERBS = [("noticed", "notice"), ("wanted", "want"), ("moved", "move"), ("found", "find"), ("liked", "like"), ("ignored", "ignore")]
 NAMES = ["Anna", "David", "Maria", "Peter", "Laura", "James", "Sarah", "Kevin"]
-FILL = ["after a long and quiet morning by the river", "while the old clock in the hall kept ticking", "because the road to the north was still closed"]
+OBJ = ["hammer", "ladder", "bucket", "rope", "cake", "bread", "soup", "apple"]
 NOUN2 = ["boy", "guest", "driver", "friend", "worker", "neighbour"]
 
 
 def sentence(bits, r):
     b = dict(zip(FEATURES, bits))
     w = {k: r.choice(W[k][b[k]]) for k in W}
-    num = r.randint(51, 99) if b["number"] else r.randint(11, 49)
+    num = r.choice([n for n in (range(52, 96) if b["number"] else range(14, 50)) if n % 2 == b["odd"]])
+    num2 = r.choice(range(10, num) if b["order"] else range(num + 1, 100))
     past, pres = r.choice(VERBS)
     verb = (pres if b["plural"] else pres + "s") if b["tense"] else past
     n1 = r.choice(NAMES); n2 = n1 if b["samename"] else r.choice([n for n in NAMES if n != n1])
-    fill = " " + r.choice(FILL) if b["length"] else ""
     pl2 = r.random() < 0.5
     good = "were" if pl2 else "was"; bad = "was" if pl2 else "were"
     aux = good if b["agreement"] else bad
-    return (f"{w['opener']}, in room {num} the {w['sentiment']} {w['subject']}{'s' if b['plural'] else ''} {verb} the {w['object']} "
-            f"of {n1}{fill}, the {r.choice(NOUN2)}{'s' if pl2 else ''} {aux} late, and {n2} went to {w['place']}{'!' if b['ending'] else '.'}")
+    return (f"{w['opener']}, in room {num} the {w['sentiment']} {w['subject']}{'s' if b['plural'] else ''} {verb} the {r.choice(OBJ)} "
+            f"of {n1}, the {r.choice(NOUN2)}{'s' if pl2 else ''} {aux} late for bus {num2}, and {n2} went to {w['place']}{'!' if b['ending'] else '.'}")
 
 
 def batch(n, r, tie=None, conflict=False):
@@ -95,7 +93,7 @@ def run(model, state, tok, rule, seed, c, dev):
         s, B = batch(c["batch"], r, tie)
         loss = F.cross_entropy(model(enc(s)), torch.tensor(B[:, i], device=dev))
         opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
-        bits += float(loss) * c["batch"] / np.log(2)
+        bits += float(loss.detach()) * c["batch"] / np.log(2)
         if step % c["every"] == 0:
             with torch.no_grad():
                 acc = float((model(tenc).argmax(1) == ty).float().mean())
@@ -118,24 +116,25 @@ def jobs(c):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--config", required=True); ap.add_argument("--model", required=True)
-    ap.add_argument("--out", required=True); ap.add_argument("--limit", type=int, default=0); a = ap.parse_args()
+    ap.add_argument("--out", required=True); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--shard", default="0/1"); a = ap.parse_args()
     c = json.load(open(a.config)); dev = "mps" if torch.backends.mps.is_available() else "cpu"
+    k, n = map(int, a.shard.split("/")); torch.set_num_threads(max(1, (os.cpu_count() or 1) // n))
     raw = os.path.join(a.out, "raw"); os.makedirs(raw, exist_ok=True)
-    path = os.path.join(raw, a.model.replace("/", "__") + ".jsonl")
+    path = os.path.join(raw, a.model.replace("/", "__") + f".{k}of{n}.jsonl")
     done = {(tuple(x["rule"]), x["seed"]) for x in map(json.loads, open(path))} if os.path.exists(path) else set()
     tok = load_tok(a.model); m = Clf(a.model).to(dev); state = {k: v.detach().clone() for k, v in m.state_dict().items()}
-    todo = [(r, s) for r, s in jobs(c) if (tuple(FEATURES[k] for k in r), s) not in done]
+    todo = [(r, s) for q, (r, s) in enumerate(jobs(c)) if q % n == k and (tuple(FEATURES[k] for k in r), s) not in done]
     if a.limit:
         todo = todo[:a.limit]
     t0 = time.time()
-    for k, (rule, seed) in enumerate(todo):
+    for q, (rule, seed) in enumerate(todo):
         x = run(m, state, tok, rule, seed, c, dev)
         with open(path, "a") as f:
             f.write(json.dumps(x) + "\n")
         if dev == "mps":
             torch.mps.empty_cache()
         last = x["ev"][-1]
-        print(f"{k + 1}/{len(todo)} {time.time() - t0:.0f}s {'+'.join(x['rule'])} s{seed} T={x['T']} bits={x['bits']:.0f} steps={x['steps']} last={last[1:] if len(rule) == 1 else last[1:2]}", flush=True)
+        print(f"{q + 1}/{len(todo)} {time.time() - t0:.0f}s {'+'.join(x['rule'])} s{seed} T={x['T']} bits={x['bits']:.0f} steps={x['steps']} last={last[1:] if len(rule) == 1 else last[1:2]}", flush=True)
 
 
 if __name__ == "__main__":
