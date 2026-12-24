@@ -30,7 +30,7 @@ The earlier four-step plan is done: literature on the interaction (partly antici
 2. **The noise direction is stopped** (T53), and so is the pilot on "same computation" (G1). Reasons and the full comparison: `algsel/docs/07_programme_review.md`, D-011.
 3. **Three strands, kept apart, with no common theory:** strategy selection (the original question), representation drift (closed; E23 confirmed that the helper stops the growth), and cross-model baselines (closed; R1-X-1b confirmed it).
 4. **Two separate short write-ups exist as drafts:** `algsel/PAPER.md` (drift and helper) and `algsel/PAPER_baselines.md`.
-5. **Rule choice in fine-tuned language models is stopped** by its gate (R1, D-013). **Now:** choose the next question by reading the closest papers in full, using the criteria in `algsel/docs/07_programme_review.md`. No experiment before that.
+5. **Rule choice in fine-tuned language models is stopped** by its gate (R1, D-013). **Now:** R2, a gated pilot on whether the fine-tuning method (AdamW, SGD, LoRA) changes which rule is adopted (`algsel/docs/13_protocol_R2.md`, D-014).
 6. **For every proposed experiment,** say what larger question it serves, what decision its result changes, and when to stop. Exclude outcomes that are certain in advance.
 7. **Keep `algsel/PAPER.md` honest:** only confirmed claims, with what was already known marked as such.
 

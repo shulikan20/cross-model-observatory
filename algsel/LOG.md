@@ -1329,3 +1329,9 @@
 ## 2026-12-24 (19:00 UTC): first round of choosing the next question
 - Six papers added (`lit/literature.csv`; one main text in full, five by abstract). Two candidates dropped, one held: `docs/12_next_question.md`. No experiment started.
 - `PAPER_baselines.md` narrowed (draft 2): another group's result shows probe transfer beating word counts clearly on one safety task, so our finding concerns the tasks tested.
+
+## 2026-12-24 (18:50 UTC): next question chosen: does the fine-tuning method change which rule wins? (R2)
+- Time stamps of three entries above are wrong: those marked 18:20, 18:35 and 19:00 were written between about 18:12 and 18:14.
+- **Why this one:** it is the main question of the project in a real language model, the literature found covers small networks from scratch or a single planted token, either answer is worth stating, and all code exists. Reading: Ortega 2026 and Mateos Salles 2025 (main text, the latter in part).
+- The "losing rule" test is not taken further for now: its sign is nearly certain in advance.
+- Protocol, gate, analysis and tests are written before any two-rule run under a new method (`docs/13_protocol_R2.md`). A frozen-model arm was dropped during calibration because it is too slow. Learning rates are being calibrated on "alone" runs of seed 99.

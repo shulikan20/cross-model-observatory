@@ -87,7 +87,7 @@ def run(model, state, tok, rule, seed, c, dev):
     ts, tb = batch(c["n_eval"], e, tie); tenc = enc(ts); ty = torch.tensor(tb[:, i], device=dev)
     if tie:
         cs, cb = batch(c["n_eval"], e, tie, conflict=True); cenc = enc(cs); cy = torch.tensor(cb[:, i], device=dev)
-    opt = torch.optim.AdamW(model.parameters(), lr=c["lr"], weight_decay=0.0)
+    opt = c["make_opt"](model) if "make_opt" in c else torch.optim.AdamW(model.parameters(), lr=c["lr"], weight_decay=0.0)
     bits, ev, stop = 0.0, [], None
     for step in range(1, c["max_steps"] + 1):
         s, B = batch(c["batch"], r, tie)

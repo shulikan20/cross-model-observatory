@@ -116,3 +116,5 @@ Gorbett2026,"Gorbett, Jana",2026,arXiv,https://arxiv.org/abs/2603.18908,affine m
 Mehri2026,"Mehri, Schütze",2026,arXiv,https://arxiv.org/abs/2610.22300,linear readability before fine-tuning predicts generalisation after it (r 0.87 to 0.92),abstract
 YangPark2026,"Yang, Park",2026,arXiv,https://arxiv.org/abs/2611.28777,seed-dependent pretrained geometry decides fine-tuning generalisation,abstract
 Izmailov2022,"Izmailov, Kirichenko, Gruver, Wilson",2022,NeurIPS,https://arxiv.org/abs/2210.11369,"ignored core features stay decodable, vision and language",abstract
+Ortega2026,Ortega,2026,arXiv,https://arxiv.org/abs/2611.39920,"AdamW against SGD on a shortcut, sign depends on how it is spread; small network from scratch","main text and appendix A"
+MateosSalles2025,"Mateos Salles, Goyal, Sekhsaria, Huang, Balestriero",2025,arXiv,https://arxiv.org/abs/2506.11402,"LoRA rank and a planted token","sections 1 to 4.4, appendix searched"

@@ -1,0 +1,37 @@
+# Protocol R2: does the way a language model is fine-tuned change which rule it adopts?
+
+*24 December 2026. INVESTIGATIVE pilot. Written before any run in which two rules agree under a new method; learning rates were set on "alone" runs of the spare seed 99.*
+
+**Larger question:** what decides which of two fitting rules a network adopts: the model and the data, or also how it is trained? In our small networks the optimiser changed how strategies affect each other (E4, E6).
+**Decision this changes:** whether the training method becomes the main topic. If it does nothing, rule choice is a property of model and data, and the R1 result can be stated without naming a method.
+
+## What is known
+| paper | read | finding |
+|---|---|---|
+| Ortega 2026 (2611.39920) | main text and appendix A | Two-layer network on MNIST, from scratch: AdamW relies less than SGD on a shortcut in few input coordinates, and more when it is spread out. |
+| Vasudeva et al. 2025 (2505.24022) | abstract; also through Ortega | Adam less prone to the simple feature than SGD, small networks from scratch. |
+| Mateos Salles et al. 2025 (2506.11402) | sections 1 to 4.4, appendix searched | LoRA models follow a planted token; the effect of rank depends on how strong the plant is. A small table shows full fine-tuning is affected too. One planted token against the task, not many pairs of rules. |
+
+**Not found in 36 search results:** a comparison of fine-tuning methods over many pairs of rules in a pretrained language model.
+
+## Design
+- As R1 in everything (sentences, 12 rules, 66 pairs, data order per seed, adoption measured 100 steps after the task is solved), with Pythia-70M and seeds 0 to 2.
+- **Baseline:** AdamW, all weights, learning rate 5e-6 (the runs of R1).
+- **Methods:** SGD with momentum 0.9, all weights. LoRA (rank 8, all linear layers) with AdamW.
+- **Control:** AdamW at twice the learning rate. It shows how many pairs change for no interesting reason.
+- **Learning rates** of SGD and LoRA: the one whose median steps to 90% over the 12 rules alone is closest to the baseline's.
+
+## Definitions
+- **Decided:** at least 60% of the answers follow the same rule in all 3 seeds, and the task is solved (90%) in all 3.
+- **Flip:** a pair decided under the baseline and under the method, for opposite rules.
+
+## Gate
+- **Go on:** SGD or LoRA has at least 6 flips, and at least 4 more than the control.
+- **Undecided:** neither has 40 pairs decided under both; one redesign allowed.
+- **Stop:** otherwise.
+
+**Secondary:** in flipped pairs, is the rule adopted under a method the one with the shorter code length *alone under that same method*? If in two thirds or more, "easier under your method wins" holds in general.
+
+**Certain in advance?** No. Pairs far apart in ease will hardly flip, but about half the pairs in Pythia are not clear pairs, and the small-network literature predicts optimiser effects of either sign.
+**Expectation (speculation):** about one chance in three to pass, rather through SGD.
+**If it goes on:** same test on GPT-2 with new seeds, fixed beforehand. **Cost:** 702 runs, about 11 hours in the container.

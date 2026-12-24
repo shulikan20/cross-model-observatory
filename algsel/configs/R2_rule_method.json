@@ -1,0 +1,34 @@
+{
+ "model": "EleutherAI/pythia-70m",
+ "batch": 16,
+ "max_steps": 800,
+ "every": 10,
+ "n_eval": 128,
+ "learned": 0.9,
+ "solved": 0.98,
+ "extra": 100,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "methods": {
+  "adamw_fast": {
+   "train": "all",
+   "opt": "adamw",
+   "lr": 1e-05
+  },
+  "sgd": {
+   "train": "all",
+   "opt": "sgd",
+   "lr": 0.001
+  },
+  "lora": {
+   "train": "lora",
+   "opt": "adamw",
+   "r": 8,
+   "alpha": 16,
+   "lr": 0.0003
+  }
+ }
+}
