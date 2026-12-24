@@ -1307,3 +1307,9 @@
 - Operational: the container part was stopped at its 2-hour limit once more, at 385 of 390 (Pythia); the last 5 runs restarted. SmolLM2 at 176 of 390 on the Mac.
 - `analysis/r1_misses_readability.py` (unit-tested) applies the addendum's prediction. Fixed now: a miss counts once per model; equal readability counts against the prediction.
 - **Reading:** Pezeshki 2021, main text. Its theory lets the feature that is stronger at the start of training win. It is therefore a reason to expect the readability explanation to hold, not a rival to it.
+
+## 2026-12-24 (18:05 UTC): SmolLM2 moved from the Mac to the container
+- The Mac is paused at the user's request. SmolLM2 had 277 of 390 runs; the remaining 113 run in the container. **Deviation:** the last seeds of this model run on a processor instead of the Mac's graphics chip.
+- **Check, fixed before it runs:** 8 finished runs (4 alone, 4 with two rules, `runs/R1_smollm_cloud/check_runs.json`) are repeated in the container. The machines count as equivalent if, in every one, steps to 90% differ by at most 20 (or 20%), code length by at most 5%, and final adoption by at most 0.10. Otherwise the model is rerun on one machine.
+- Pythia-70M complete (390 of 390), GPT-2 complete. Adoption still not looked at.
+- Correction: the entry marked 16:45 was written at 16:35.
