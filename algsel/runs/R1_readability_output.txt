@@ -1,0 +1,39 @@
+EleutherAI/pythia-70m
+  opener     acc 1.000  gap 40.6
+  ending     acc 1.000  gap 916
+  place      acc 0.929  gap 12.7
+  subject    acc 0.837  gap 8.04
+  sentiment  acc 0.790  gap 7.54
+  samename   acc 0.725  gap 4.56
+  tense      acc 0.701  gap 3.26
+  plural     acc 0.641  gap 3.21
+  number     acc 0.632  gap 2.13
+  order      acc 0.572  gap 1.93
+  odd        acc 0.525  gap 0.513
+  agreement  acc 0.512  gap 0.466
+openai-community/gpt2
+  ending     acc 1.000  gap 750
+  samename   acc 0.991  gap 9.95
+  place      acc 0.930  gap 4.93
+  subject    acc 0.913  gap 17.1
+  opener     acc 0.892  gap 205
+  plural     acc 0.865  gap 7.8
+  tense      acc 0.785  gap 12.3
+  sentiment  acc 0.775  gap 2.41
+  order      acc 0.729  gap 5.89
+  number     acc 0.644  gap 6.13
+  agreement  acc 0.555  gap 2.28
+  odd        acc 0.505  gap 0.364
+HuggingFaceTB/SmolLM2-135M
+  ending     acc 1.000  gap 104
+  samename   acc 0.966  gap 7.93
+  subject    acc 0.903  gap 6.46
+  place      acc 0.881  gap 5.34
+  opener     acc 0.821  gap 3
+  sentiment  acc 0.772  gap 2.83
+  tense      acc 0.757  gap 3.48
+  plural     acc 0.717  gap 2.1
+  agreement  acc 0.636  gap 2.1
+  number     acc 0.572  gap 0.856
+  order      acc 0.525  gap 0.33
+  odd        acc 0.499  gap 0.117

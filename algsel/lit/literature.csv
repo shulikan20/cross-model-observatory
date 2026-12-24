@@ -20,7 +20,7 @@ Chan2024,"Chan, Chen, Gyorgy, Schuurmans",2024,preprint,https://arxiv.org/abs/24
 WangMurfet2026,"Wang, Murfet",2026,preprint,https://arxiv.org/abs/2601.13548,patterning: data steering via LLC selects algorithm,abstract
 WangT2026,Tongxi Wang,2026,preprint,https://arxiv.org/abs/2608.06766,winner reduces error driving others (explained-away),fulltext-passages
 Hwang2026,"Hwang, Park, Choi, Hwang",2026,preprint,https://arxiv.org/abs/2611.11165,race with kernel spillover; per-instance prediction,abstract
-Pezeshki2021,"Pezeshki, Kaba, Bengio, Courville, Precup, Lajoie",2021,NeurIPS,https://arxiv.org/abs/2011.09468,gradient starvation,abstract
+Pezeshki2021,"Pezeshki, Kaba, Bengio, Courville, Precup, Lajoie",2021,NeurIPS,https://arxiv.org/abs/2011.09468,"gradient starvation: a stronger feature lowers the response to a coupled weaker one","main text, no appendix"
 Shah2020,"Shah, Tamuly, Raghunathan, Jain, Netrapalli",2020,NeurIPS,https://arxiv.org/abs/2006.07710,extreme simplicity bias,abstract
 Hermann2024,"Hermann, Mobahi, Fel, Mozer",2024,ICLR,https://arxiv.org/abs/2310.16228,availability vs predictivity; redundant-cue design,abstract
 HermannLampinen2020,"Hermann, Lampinen",2020,NeurIPS,https://arxiv.org/abs/2006.12433,easier features dominate,abstract

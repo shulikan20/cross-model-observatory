@@ -22,6 +22,12 @@ Training data often fit more than one rule. The model picks one, and the differe
 | Hermann and Lampinen 2020 (2006.12433) | sections 1 to 4 | Image models and small networks: of two redundant features, the one more readable *before* training wins and can suppress the other. |
 | Wolnitza and Dellen 2019 (1908.03000) | in full without appendix | Small image networks: the cue learned in fewer epochs alone is the one used. One pair of cues. |
 
+**Added 24 December, 16:45 UTC:**
+
+| paper | read | finding |
+|---|---|---|
+| Pezeshki et al. 2021 (2011.09468) | main text, no appendix | Theory for linearised networks with cross-entropy: raising the strength of one feature lowers the final response to a feature coupled with it (proved for two features). Strength is fixed at the start of training, so the stronger feature is expected to win. No test of cases where the weaker one wins, and no language model. |
+
 **What this changes:** "a rule can be represented and still not be preferred" is known. Ours would have to be about *mispredictions by learning speed*. Readability before training becomes the first rival explanation (protocol, addendum).
 
 **Not found in the first 5 papers, nor in the 3 added, or 4 web searches:** an analysis of the cases where ease in isolation points to the wrong rule, or a test of whether the two rules speed up or slow down each other *while learned together*. That interaction is what our toy result turns on (E6: the rule that was faster alone lost in 60 of 60 networks).
