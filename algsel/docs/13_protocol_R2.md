@@ -46,7 +46,7 @@
 **New rule, for both methods:** first the most single rules at 90% at the end, then the closest median. SGD: **0.001**. LoRA: **0.0003** (11 of 12, median 75; 0.0001 also 11 of 12, median 90), the same as under the old rule.
 **Limits:** one seed per rate; runs of 300 steps, against 800 in the pilot; LoRA at 0.001 was run on 3 rules only and was slower than 0.0003 on all three; for the first round of LoRA the final accuracy was not stored, so its 11 of 12 means "reached 90%", not "still there at the end". SGD remains about twice as slow as the baseline, so a difference between SGD and AdamW may partly be one of speed. The control (AdamW, faster) covers only the other direction.
 
-## Third note, 24 December 2026, about 21:50 UTC (runs started, no result read): novelty is narrower than stated
+## Third note, 24 December 2026, about 21:37 UTC (runs started, no result read): novelty is narrower than stated
 **Mistake:** the first version of the table said Vasudeva et al. covers small networks from scratch. That was written from the abstract. The main text also fine-tunes a pretrained BERT with SGD and with Adam on MultiNLI and CivilComments, where Adam has the better worst-group accuracy. **So "the optimiser changes reliance on a shortcut in a pretrained language model" is already known.**
 **What R2 can still add:** both rules fit the training data perfectly (there the shortcut is imperfect); 66 pairs with measured ease rather than one shortcut per dataset; whether *which rule wins* changes, and whether ease under the same method explains it; LoRA.
 **If the gate is passed,** the claim must be about those points, not about SGD differing from Adam.

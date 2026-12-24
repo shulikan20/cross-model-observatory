@@ -7,3 +7,24 @@ embed_out.weight | UNEXPECTED |  |
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 1/59 314s number s0 T=130
+2/59 519s tense s0 T=80
+3/59 627s ending s0 T=20
+4/59 853s opener+sentiment s0 T=60
+5/59 1123s opener+odd s0 T=80
+6/59 1317s opener+agreement s0 T=60
+7/59 1591s number+plural s0 T=100
+8/59 2504s number+order s0 T=None
+9/59 2712s sentiment+subject s0 T=80
+10/59 3097s sentiment+samename s0 T=120
+11/59 3342s sentiment+place s0 T=90
+12/59 3767s subject+samename s0 T=170
+13/59 4013s subject+place s0 T=70
+14/59 4283s plural+order s0 T=90
+15/59 4497s tense+odd s0 T=80
+16/59 4695s tense+agreement s0 T=80
+17/59 4841s odd+ending s0 T=20
+18/59 4984s samename+ending s0 T=20
+19/59 5561s order+agreement s0 T=220
+20/59 5795s agreement+place s0 T=90
+21/59 6029s subject s1 T=90
+22/59 7126s samename s1 T=140

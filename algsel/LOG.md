@@ -1348,3 +1348,7 @@
 ## 2026-12-24 (21:50 UTC): R2 novelty claim corrected after reading Vasudeva et al. in full (main text)
 - The 18:50 entry says the literature covers "small networks from scratch or a single planted token". Wrong: Vasudeva et al. 2025 compare SGD and Adam in a pretrained BERT on two language datasets with imperfect shortcuts, and Adam relies less on them. I had read only the abstract.
 - R2 goes on: the runs are under way and still answer whether the winner changes over many pairs of equally valid rules, and for LoRA. A pass would be worth less than I thought. No R2 result has been read.
+
+## 2026-12-24 (23:31 UTC): R2 continues
+- The run was stopped by the container's 2-hour limit, as expected, and restarted from the saved runs. Nothing read beyond the number of finished runs.
+- Two time stamps above are ahead of the clock: the entry marked 21:50 (and the third note of the protocol) was written at 21:37.
