@@ -1,0 +1,9 @@
+{"method": "sgd", "lr": 0.001, "rule": "opener", "T": 70, "bits": 998.749703591328, "last": [170, 1.0]}
+{"method": "sgd", "lr": 0.001, "rule": "plural", "T": 100, "bits": 1680.9430698740641, "last": [200, 1.0]}
+{"method": "sgd", "lr": 0.001, "rule": "order", "T": 100, "bits": 2788.370012490395, "last": [300, 0.9453125]}
+{"method": "sgd", "lr": 0.002, "rule": "opener", "T": 40, "bits": 726.764237559273, "last": [140, 1.0]}
+{"method": "sgd", "lr": 0.002, "rule": "plural", "T": null, "bits": 4955.115607282751, "last": [300, 0.5546875]}
+{"method": "sgd", "lr": 0.002, "rule": "order", "T": null, "bits": 4126.494780314634, "last": [300, 0.8359375]}
+{"method": "sgd", "lr": 0.004, "rule": "opener", "T": 30, "bits": 530.0384701581427, "last": [130, 1.0]}
+{"method": "sgd", "lr": 0.004, "rule": "plural", "T": null, "bits": 4990.564759333715, "last": [300, 0.5546875]}
+{"method": "sgd", "lr": 0.004, "rule": "order", "T": 190, "bits": 3622.3517666704124, "last": [300, 0.859375]}

@@ -1,0 +1,10 @@
+{"method": "lora", "lr": 0.0003, "rule": "samename", "T": 40, "bits": 757.5788640308864, "last": [140, 1.0]}
+{"method": "sgd", "lr": 0.001, "rule": "sentiment", "T": 110, "bits": 1690.9400826959154, "last": [210, 1.0]}
+{"method": "sgd", "lr": 0.001, "rule": "odd", "T": 210, "bits": 3594.7025127196594, "last": [300, 1.0]}
+{"method": "sgd", "lr": 0.001, "rule": "agreement", "T": null, "bits": 4960.968300719124, "last": [300, 0.53125]}
+{"method": "sgd", "lr": 0.002, "rule": "sentiment", "T": 80, "bits": 1226.7597985957611, "last": [180, 1.0]}
+{"method": "sgd", "lr": 0.002, "rule": "odd", "T": null, "bits": 4934.2879042602, "last": [300, 0.515625]}
+{"method": "sgd", "lr": 0.002, "rule": "agreement", "T": null, "bits": 4949.679128371805, "last": [300, 0.4765625]}
+{"method": "sgd", "lr": 0.004, "rule": "sentiment", "T": 50, "bits": 853.596690181225, "last": [150, 1.0]}
+{"method": "sgd", "lr": 0.004, "rule": "odd", "T": null, "bits": 4985.987984546176, "last": [300, 0.515625]}
+{"method": "sgd", "lr": 0.004, "rule": "agreement", "T": null, "bits": 5193.449587925753, "last": [300, 0.5234375]}

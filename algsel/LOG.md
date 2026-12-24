@@ -1340,3 +1340,7 @@
 - The first calibration was stopped by the 2-hour limit of the container before LoRA was complete (21 of 36 runs). Kept: `runs/R2_calibration/`.
 - SGD diverged at all four rates. Measured: read-out gradient about 40 to 390 against 0.1 to 10 in the language model, at rates of 1e-5 to 1e-4; state length 442. Fix and its limits: amendment in `docs/13_protocol_R2.md`. No two-rule run has been made under any new method.
 - Now: SGD at 0.001, 0.002 and 0.004, and the three missing LoRA runs. Same choice rule as before.
+
+## 2026-12-24 (21:35 UTC): R2 learning rates set, main runs started
+- SGD 0.001, LoRA 0.0003. For SGD this departs from the original rule, which gave 0.002, because training collapses there; reasons and numbers in the second amendment of the protocol.
+- 702 runs: control, SGD, LoRA, 78 single and pair runs per seed. Results are read only when all are complete.

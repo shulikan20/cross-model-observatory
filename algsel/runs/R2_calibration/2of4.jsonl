@@ -1,0 +1,10 @@
+{"method": "lora", "lr": 0.0003, "rule": "subject", "T": 50, "bits": 867.2094959542375, "last": [160, 1.0]}
+{"method": "sgd", "lr": 0.001, "rule": "subject", "T": 110, "bits": 1752.457607442887, "last": [210, 1.0]}
+{"method": "sgd", "lr": 0.001, "rule": "samename", "T": 110, "bits": 2259.896382180665, "last": [210, 0.5234375]}
+{"method": "sgd", "lr": 0.001, "rule": "place", "T": 80, "bits": 1358.4370535869834, "last": [180, 1.0]}
+{"method": "sgd", "lr": 0.002, "rule": "subject", "T": 80, "bits": 1329.8871196869197, "last": [190, 1.0]}
+{"method": "sgd", "lr": 0.002, "rule": "samename", "T": 70, "bits": 3001.1260661011333, "last": [170, 0.5234375]}
+{"method": "sgd", "lr": 0.002, "rule": "place", "T": 60, "bits": 958.1368000507566, "last": [160, 1.0]}
+{"method": "sgd", "lr": 0.004, "rule": "subject", "T": null, "bits": 5163.132107181901, "last": [300, 0.53125]}
+{"method": "sgd", "lr": 0.004, "rule": "samename", "T": 40, "bits": 5021.82370316236, "last": [300, 0.515625]}
+{"method": "sgd", "lr": 0.004, "rule": "place", "T": 140, "bits": 3762.1889907215336, "last": [240, 1.0]}

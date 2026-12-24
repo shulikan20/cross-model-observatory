@@ -1,0 +1,10 @@
+{"method": "lora", "lr": 0.0003, "rule": "place", "T": 60, "bits": 1049.629828722923, "last": [160, 1.0]}
+{"method": "sgd", "lr": 0.001, "rule": "number", "T": 120, "bits": 2014.5237751152656, "last": [230, 1.0]}
+{"method": "sgd", "lr": 0.001, "rule": "tense", "T": 70, "bits": 1458.6540792203468, "last": [170, 1.0]}
+{"method": "sgd", "lr": 0.001, "rule": "ending", "T": 20, "bits": 318.39477671109745, "last": [120, 1.0]}
+{"method": "sgd", "lr": 0.002, "rule": "number", "T": 130, "bits": 2096.9241578888773, "last": [230, 1.0]}
+{"method": "sgd", "lr": 0.002, "rule": "tense", "T": 60, "bits": 963.4295718813943, "last": [160, 1.0]}
+{"method": "sgd", "lr": 0.002, "rule": "ending", "T": 20, "bits": 225.54296320122106, "last": [120, 1.0]}
+{"method": "sgd", "lr": 0.004, "rule": "number", "T": 40, "bits": 757.4613144173976, "last": [150, 1.0]}
+{"method": "sgd", "lr": 0.004, "rule": "tense", "T": 50, "bits": 692.4995409544385, "last": [150, 1.0]}
+{"method": "sgd", "lr": 0.004, "rule": "ending", "T": 10, "bits": 154.09735946490892, "last": [110, 1.0]}
