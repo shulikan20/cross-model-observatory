@@ -1295,3 +1295,10 @@
 ## 2026-12-24 (12:40 UTC): R1 under way; two more papers read
 - Operational: the container part (Pythia-70M) reached its 2-hour background limit at 127 of 390 runs and was restarted; the four unfinished runs start again from zero with the same seeds. Mac: GPT-2 at 221 of 390. Adoption not looked at.
 - Main texts of Si 2023 and Hunter 2026 read in full. Neither relates preference to learning speed or analyses mispredictions. The design is unchanged.
+
+## 2026-12-24 (14:10 UTC): more reading; readability before training measured
+- **Reading:** Warstadt 2020 (main text), Hermann and Lampinen 2020 (sections 1 to 4), Wolnitza 2019 (no appendix); introductions of three others. "Represented but not preferred" is known for RoBERTa. The best published rival predictor is readability before training. Neither measures when learning speed mispredicts. Table: `docs/10_proposal_rule_choice.md`.
+- **Prediction fixed before adoption is read** (protocol R1, addendum): if there are misses, the adopted rule was the more readable one in at least two thirds of them.
+- **Measured on the frozen models** (`runs/R1_readability_output.txt`): in all three, the ending mark is read best and odd/even not at all.
+- **Observation (Pythia, 12 properties, alone runs of the seeds finished so far):** readability and steps to learn alone go together, rank correlation -0.88. So the two predictors mostly agree and can be told apart only on pairs where they differ.
+- GPT-2 finished (390 of 390), raw file committed unread. SmolLM2 started on the Mac.
