@@ -36,7 +36,7 @@
 
 ## Next
 1. Review both short drafts: `PAPER.md` and `PAPER_baselines.md`.
-2. Read, before any experiment: which rule does a fine-tuned language model adopt, and when does learning speed mispredict it?
+2. Decide on the pilot in `docs/10_proposal_rule_choice.md`: when does learning speed mispredict which rule a fine-tuned language model adopts? First reading done, nothing run.
 
 Reasons and all options compared: `docs/07_programme_review.md`.
 

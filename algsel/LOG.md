@@ -1283,3 +1283,6 @@
 - **CONFIRMATORY, predictions 1 and 2 met, 3 narrowly missed.** Embedding layer alone: 0.96 of the trained layer's transfer (needed 0.8). Untrained networks: 0.23 (needed at most 0.5). Shuffled tokens: 0.101 (needed at most 0.1). Details: root `FINDINGS.md`, same time.
 - **What it does not say:** on accuracy the embedding reaches 0.51 only, because the threshold shifts. The trained layer is reliably a little better, most on sentiment.
 - **Decision:** the bounded run is done, no more in this line. Write-up: `PAPER_baselines.md`, kept apart from `PAPER.md`. Next is reading only: which rule a fine-tuned language model adopts.
+
+## 2026-12-24 (02:00 UTC): first reading on rule choice in fine-tuned language models
+- The basic prediction is published (Lovering 2021). Its failures are not analysed in the 5 papers looked at. Proposal with a gate: `docs/10_proposal_rule_choice.md`. No experiment started.
