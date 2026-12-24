@@ -123,3 +123,19 @@ Two abstract searches (40 hits). No abstract says that batch size or step noise 
 | Meloux et al., 2607.00267 | sections 1 and 2, limitations | Over 30 scores tested on valid and broken *explanations* of ten simulated systems. Not two networks. |
 | Grant, 2501.06164 | sections 1 to 4.1 in part | Two-way causal alignment between networks, compared with CKA, RSA and stitching. |
 | Lzicar, 2611.01328 | sections 1 to 3 | Same predictions, lookup against rule; one local geometric measure. |
+
+## Before the cross-model baselines write-up (24 December 2026)
+Claim checked: "transfer of probes and steering vectors between language models is largely reproduced by simple baselines (token embeddings, corpus statistics, noise)". Five web searches.
+
+| paper | read | what bears on us |
+|---|---|---|
+| **Syed 2026, 2606.20225** | main text in full | **Anticipates our steering half.** Ridge-mapped misalignment directions between four model families change behaviour by 13 to 46 points, but all 6 working arms fail against random or orthogonal directions of equal length; within one model they pass. Same conclusion as our Oozeer check (noise 0.82 of the effect). No embedding, corpus or untrained-network baseline. |
+| Chen, Merullo, Stolfo, Pavlick 2025, 2506.06609 (the paper we test) | probe and stitch sections; whole text searched for controls | No embedding-layer, untrained-network or corpus-statistics donor found by that search. |
+| Sudakov et al. 2026, 2610.09058 (MATCHA) | abstract; text searched for controls | Transfers probes and steering vectors across 42 pairs. Its baselines are other alignment methods; no such donor found by that search. |
+| **"Language Models Represent and Transform Concepts with Shared Geometry", 2607.04525** | appendix C | **Points the other way for similarity:** agreement between models in real context is above scrambled context and above word vectors (Word2Vec, GloVe) at every layer. Not a transfer test, and it does not use the models' own embedding layers. |
+| "Testing the Platonic Representation Hypothesis with Life-Event Models", 2612.30490 | text searched for controls | Uses static embeddings, a character baseline and untrained models as controls for similarity. |
+
+**What this means:**
+- **Not ours to claim:** that cross-model steering is non-specific (Syed), or that similarity needs lexical controls.
+- **Not found in these 5 papers:** an embedding-layer or no-network donor for *probe transfer*. That is the narrow remaining point, and it stands or falls with R1-X-1b. The general habit of comparing probes with an uncontextualised layer is old in probing within one model.
+- **To disclose in any write-up:** on the measure fixed in advance (accuracy) the Pythia embedding reached only 0.41 of the trained layer, and our prediction was killed. The 0.98 is on AUC, chosen afterwards.

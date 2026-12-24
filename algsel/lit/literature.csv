@@ -96,3 +96,8 @@ ZhangY2026,"Zhang, Wang, Lin",2026,arXiv,https://arxiv.org/abs/2611.33887,detach
 LiuY2021,"Liu, Ge, Li, Gui",2021,arXiv,https://arxiv.org/abs/2103.11590,shift of the average gradient inflates variance,main text to ablations
 Song2025,"Song, Ahn, Yun",2025,ICLR,https://arxiv.org/abs/2405.16002,dominant noisy step directions do not help learning,sections 1-4
 LiuJ2026,"Liu, Edelman, Goel, Liu",2026,arXiv,https://arxiv.org/abs/2605.20314,small repeated data grow the output layer and speed up parity,sections 1-5
+Syed2026,Syed,2026,arXiv,https://arxiv.org/abs/2606.20225,cross-model steering directions fail specificity controls,main text in full
+Chen2025,"Chen, Merullo, Stolfo, Pavlick",2025,NeurIPS,https://arxiv.org/abs/2506.06609,probe and steering transfer by affine stitch; the paper tested in R1-X-1,probe and stitch sections; searched for controls
+Sudakov2026,"Sudakov, Bar-Shalom, Frasca, Maron",2026,arXiv,https://arxiv.org/abs/2610.09058,layer maps for probe and steering transfer,abstract; searched for controls
+SharedGeometry2026,(authors not recorded),2026,arXiv,https://arxiv.org/abs/2607.04525,similarity between models beats scrambled and static-embedding controls,appendix C
+LifeEvent2026,(authors not recorded),2026,arXiv,https://arxiv.org/abs/2612.30490,static and lexical controls for similarity,searched for controls
