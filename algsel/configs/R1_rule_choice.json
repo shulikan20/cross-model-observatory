@@ -1,0 +1,1 @@
+{"lr": 2e-5, "batch": 32, "max_steps": 400, "every": 10, "n_eval": 256, "learned": 0.9, "solved": 0.99, "extra": 50, "seeds": [0, 1, 2, 3, 4]}
