@@ -36,3 +36,19 @@ First the obvious explanations of the misses: position in the sentence, how shar
 
 **Expectation (speculation):** few misses; about one chance in three to pass.
 **Cost:** 78 runs per seed and model; 4 to 6 hours per model.
+
+---
+
+## Addendum, 24 December, 14:05 UTC: readability before training
+*Written while R1 runs, before any adoption result was looked at. Exploratory. The definitions and the gate above are unchanged.*
+
+**Why:** Hermann and Lampinen (2020) report that, of two redundant features, image models keep the one that was easier to read from the *untrained* network. Warstadt et al. (2020) report that rules a model represents equally well are not equally preferred. If learning speed mispredicts, readability before fine-tuning is the simplest published rival explanation, so it goes first.
+
+**Measures** (`src/r1_readability.py`), on the frozen model's state at the last token:
+1. *acc* (primary): held-out accuracy of a ridge read-out fitted on 128 sentences.
+2. *gap*: squared distance between class means, which sets the first step of a read-out that starts at zero.
+
+**Prediction:** if there are misses, the adopted rule has the higher *acc* in at least two thirds of them.
+- **Met:** the misses are mostly explained by something known. The follow-up shrinks to a comparison of predictors; interaction in joint training is tested only on what is left.
+- **Not met:** next explanation on the list, then interaction.
+- **No misses:** this addendum decides nothing, and the gate stands.

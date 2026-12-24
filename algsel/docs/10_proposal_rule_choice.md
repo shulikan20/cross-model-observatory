@@ -14,7 +14,17 @@ Training data often fit more than one rule. The model picks one, and the differe
 | Si et al. 2023 (2305.13299) | main text in full (24 Dec) | Preferences when examples in a prompt fit two rules (GPT-3): strong for sentiment, hard to overrule even with clarifying examples. No learning speed; it says ease of extraction is not straightforward to define for prompts. |
 | Hunter et al. 2026 (2610.14937) | main text in full (24 Dec) | Different question: how training one trait changes others. "Generalization remains hard to predict." |
 
-**Not found in these 5 papers or 4 web searches:** an analysis of the cases where ease in isolation points to the wrong rule, or a test of whether the two rules speed up or slow down each other *while learned together*. That interaction is what our toy result turns on (E6: the rule that was faster alone lost in 60 of 60 networks).
+**Added 24 December, 14:00 UTC:**
+
+| paper | read | finding |
+|---|---|---|
+| Warstadt et al. 2020 (2010.05358) | main text in full | RoBERTa can learn both rules of a pair to near ceiling, yet prefers one; with more pretraining the preference moves from surface to linguistic rules. Learning speed is not measured, so it does not say whether speed would have predicted this. |
+| Hermann and Lampinen 2020 (2006.12433) | sections 1 to 4 | Image models and small networks: of two redundant features, the one more readable *before* training wins and can suppress the other. |
+| Wolnitza and Dellen 2019 (1908.03000) | in full without appendix | Small image networks: the cue learned in fewer epochs alone is the one used. One pair of cues. |
+
+**What this changes:** "a rule can be represented and still not be preferred" is known. Ours would have to be about *mispredictions by learning speed*. Readability before training becomes the first rival explanation (protocol, addendum).
+
+**Not found in the first 5 papers, nor in the 3 added, or 4 web searches:** an analysis of the cases where ease in isolation points to the wrong rule, or a test of whether the two rules speed up or slow down each other *while learned together*. That interaction is what our toy result turns on (E6: the rule that was faster alone lost in 60 of 60 networks).
 
 **So the basic prediction is taken.** What may be open is the size and the cause of its failures.
 
