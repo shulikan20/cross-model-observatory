@@ -53,8 +53,8 @@ def main(run):
     out["learned_but_lexical_confirmed"] = bool(out["predictions"]["P1_emb_ge_0.8"] and out["predictions"]["P2_rand_le_0.5"])
     acc = {c: float(np.mean([np.mean(P[t][c]) for t in P])) for c in conds}
     out["accuracy_secondary"] = acc
-    json.dump(out, open(os.path.join(run, "score.json"), "w"), indent=1)
-    print(json.dumps(out, indent=1))
+    json.dump(out, open(os.path.join(run, "score.json"), "w"), indent=1, default=lambda o: o.item())
+    print(json.dumps(out, indent=1, default=lambda o: o.item()))
 
 
 if __name__ == "__main__":
