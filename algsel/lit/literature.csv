@@ -101,7 +101,7 @@ Chen2025,"Chen, Merullo, Stolfo, Pavlick",2025,NeurIPS,https://arxiv.org/abs/250
 Sudakov2026,"Sudakov, Bar-Shalom, Frasca, Maron",2026,arXiv,https://arxiv.org/abs/2610.09058,layer maps for probe and steering transfer,abstract; searched for controls
 SharedGeometry2026,(authors not recorded),2026,arXiv,https://arxiv.org/abs/2607.04525,similarity between models beats scrambled and static-embedding controls,appendix C
 LifeEvent2026,(authors not recorded),2026,arXiv,https://arxiv.org/abs/2612.30490,static and lexical controls for similarity,searched for controls
-Lovering2021,"Lovering, Jha, Linzen, Pavlick",2021,ICLR,https://openreview.net/forum?id=mNtmhaDkAr,relative extractability predicts which rule is adopted,sections 2-4 and conclusion
-Cruz2023,"Cruz, Pona, Holness-Tofts, et al.",2023,arXiv,https://arxiv.org/abs/2311.04046,extractability under RL fine-tuning,abstract and searched passages
+Lovering2021,"Lovering, Jha, Linzen, Pavlick",2021,ICLR,https://openreview.net/forum?id=mNtmhaDkAr,relative extractability predicts which rule is adopted,sections 2-4; conclusion; appendices A-E
+Cruz2023,"Cruz, Pona, Holness-Tofts, et al.",2023,arXiv,https://arxiv.org/abs/2311.04046,extractability under RL fine-tuning,main text
 Si2023,"Si, Friedman, Joshi, Feng, Chen, He",2023,arXiv,https://arxiv.org/abs/2305.13299,feature preference with ambiguous prompts,introduction and searched passages
 Hunter2026,"Hunter, Terry, Cohen, et al.",2026,arXiv,https://arxiv.org/abs/2610.14937,spillover between traits after elicitation,about two thirds of main text
