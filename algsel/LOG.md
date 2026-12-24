@@ -1344,3 +1344,7 @@
 ## 2026-12-24 (21:35 UTC): R2 learning rates set, main runs started
 - SGD 0.001, LoRA 0.0003. For SGD this departs from the original rule, which gave 0.002, because training collapses there; reasons and numbers in the second amendment of the protocol.
 - 702 runs: control, SGD, LoRA, 78 single and pair runs per seed. Results are read only when all are complete.
+
+## 2026-12-24 (21:50 UTC): R2 novelty claim corrected after reading Vasudeva et al. in full (main text)
+- The 18:50 entry says the literature covers "small networks from scratch or a single planted token". Wrong: Vasudeva et al. 2025 compare SGD and Adam in a pretrained BERT on two language datasets with imperfect shortcuts, and Adam relies less on them. I had read only the abstract.
+- R2 goes on: the runs are under way and still answer whether the winner changes over many pairs of equally valid rules, and for LoRA. A pass would be worth less than I thought. No R2 result has been read.
