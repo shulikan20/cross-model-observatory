@@ -101,7 +101,13 @@ Chen2025,"Chen, Merullo, Stolfo, Pavlick",2025,NeurIPS,https://arxiv.org/abs/250
 Sudakov2026,"Sudakov, Bar-Shalom, Frasca, Maron",2026,arXiv,https://arxiv.org/abs/2610.09058,layer maps for probe and steering transfer,abstract; searched for controls
 SharedGeometry2026,(authors not recorded),2026,arXiv,https://arxiv.org/abs/2607.04525,similarity between models beats scrambled and static-embedding controls,appendix C
 LifeEvent2026,(authors not recorded),2026,arXiv,https://arxiv.org/abs/2612.30490,static and lexical controls for similarity,searched for controls
-Lovering2021,"Lovering, Jha, Linzen, Pavlick",2021,ICLR,https://openreview.net/forum?id=mNtmhaDkAr,relative extractability predicts which rule is adopted,sections 2-4 and conclusion
-Cruz2023,"Cruz, Pona, Holness-Tofts, et al.",2023,arXiv,https://arxiv.org/abs/2311.04046,extractability under RL fine-tuning,abstract and searched passages
-Si2023,"Si, Friedman, Joshi, Feng, Chen, He",2023,arXiv,https://arxiv.org/abs/2305.13299,feature preference with ambiguous prompts,introduction and searched passages
-Hunter2026,"Hunter, Terry, Cohen, et al.",2026,arXiv,https://arxiv.org/abs/2610.14937,spillover between traits after elicitation,about two thirds of main text
+Lovering2021,"Lovering, Jha, Linzen, Pavlick",2021,ICLR,https://openreview.net/forum?id=mNtmhaDkAr,relative extractability predicts which rule is adopted,sections 2-4; conclusion; appendices A-E
+Cruz2023,"Cruz, Pona, Holness-Tofts, et al.",2023,arXiv,https://arxiv.org/abs/2311.04046,extractability under RL fine-tuning,main text
+Si2023,"Si, Friedman, Joshi, Feng, Chen, He",2023,arXiv,https://arxiv.org/abs/2305.13299,feature preference with ambiguous prompts,main text in full
+Hunter2026,"Hunter, Terry, Cohen, et al.",2026,arXiv,https://arxiv.org/abs/2610.14937,spillover between traits after elicitation,main text in full
+Warstadt2020,"Warstadt, Zhang, Li, Liu, Bowman",2020,EMNLP,https://arxiv.org/abs/2010.05358,representing a rule is not preferring it (RoBERTa),main text in full
+HermannLampinen2020,"Hermann, Lampinen",2020,NeurIPS,https://arxiv.org/abs/2006.12433,redundant features: preference follows decodability before training,sections 1 to 4
+Wolnitza2019,"Wolnitza, Dellen",2019,arXiv,https://arxiv.org/abs/1908.03000,cue learned in fewer epochs alone is the one used (small image networks),in full without appendix
+Gao2026PGT,"Gao, Zhang, Zhu, Li, Wu",2026,arXiv,https://arxiv.org/abs/2609.02244,"steering between rules that both fit, by language priors",introduction and searched passages
+Shuieh2025,"Shuieh, Singhal, Shanker, et al.",2025,arXiv,https://arxiv.org/abs/2505.05704,"spurious correlations in SFT, DPO, KTO",introduction
+Yang2025bottleneck,"Yang, Zhang, Bottou",2025,arXiv,https://arxiv.org/abs/2506.18221,learned features block competing ones in transfer,introduction

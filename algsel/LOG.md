@@ -1286,3 +1286,12 @@
 
 ## 2026-12-24 (02:00 UTC): first reading on rule choice in fine-tuned language models
 - The basic prediction is published (Lovering 2021). Its failures are not analysed in the 5 papers looked at. Proposal with a gate: `docs/10_proposal_rule_choice.md`. No experiment started.
+
+## 2026-12-24 (10:45 UTC): R1 launched
+- The three closest papers were read before the design was fixed (Lovering 2021 with appendices A to E; Cruz 2023 main text; Hermann 2024 main text to section 6). None analyses the misses. Lovering measures ease with the rival rule *absent*.
+- **Calibration on "alone" runs only (seed 99):** the first set of properties was too easy and too alike in GPT-2 (10 to 30 steps). Changed before any run with two rules: learning rate 2e-5 to 5e-6, batch 32 to 16, two harder properties in place of two easy ones. Now 30 to 110 steps.
+- **Prediction, definitions and gate:** `docs/11_protocol_R1.md`, committed before launch. GPT-2, then SmolLM2-135M, on the Mac; Pythia-70M in the container. 390 runs each.
+
+## 2026-12-24 (12:40 UTC): R1 under way; two more papers read
+- Operational: the container part (Pythia-70M) reached its 2-hour background limit at 127 of 390 runs and was restarted; the four unfinished runs start again from zero with the same seeds. Mac: GPT-2 at 221 of 390. Adoption not looked at.
+- Main texts of Si 2023 and Hunter 2026 read in full. Neither relates preference to learning speed or analyses mispredictions. The design is unchanged.

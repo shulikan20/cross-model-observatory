@@ -2,7 +2,7 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** nothing. All planned experiments are finished.
+**Running now:** the pilot on rule choice (R1). Three small language models are fine-tuned on examples that fit two rules, for 66 pairs of rules. Question: does the rule that is easier alone always win? It goes on only if clear exceptions repeat (`docs/11_protocol_R1.md`).
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
@@ -36,7 +36,7 @@
 
 ## Next
 1. Review both short drafts: `PAPER.md` and `PAPER_baselines.md`.
-2. Decide on the pilot in `docs/10_proposal_rule_choice.md`: when does learning speed mispredict which rule a fine-tuned language model adopts? First reading done, nothing run.
+2. Read R1 against its gate. If it passes, look for the cause of the exceptions; if not, stop this direction.
 
 Reasons and all options compared: `docs/07_programme_review.md`.
 
