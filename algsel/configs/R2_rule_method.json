@@ -21,7 +21,8 @@
   "sgd": {
    "train": "all",
    "opt": "sgd",
-   "lr": 0.001
+   "lr": 0.001,
+   "head_div": 381.7
   },
   "lora": {
    "train": "lora",

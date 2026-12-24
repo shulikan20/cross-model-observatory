@@ -35,3 +35,8 @@
 **Certain in advance?** No. Pairs far apart in ease will hardly flip, but about half the pairs in Pythia are not clear pairs, and the small-network literature predicts optimiser effects of either sign.
 **Expectation (speculation):** about one chance in three to pass, rather through SGD.
 **If it goes on:** same test on GPT-2 with new seeds, fixed beforehand. **Cost:** 702 runs, about 11 hours in the container.
+
+## Amendment, 24 December 2026, about 21:00 UTC (before any two-rule run)
+**Plain SGD could not be used as planned.** At every rate tried (0.0003 to 0.01) its loss rose far above guessing. Cause, measured: the state entering the read-out has length 442, so the read-out's stable rate is hundreds of times lower than the model's, and at a rate it tolerates the language model hardly trains.
+**Change:** for SGD, the step of the read-out weight is divided by 442^2/512 = 381.7. This equals feeding the read-out its input at a scale of about 1 per coordinate (unit test). AdamW and LoRA are unchanged, because Adam sets its own step size per weight.
+**What this costs:** the SGD arm is "SGD with a normalised read-out". A null for it does not cover other ways to scale the read-out. Gate and definitions are unchanged.

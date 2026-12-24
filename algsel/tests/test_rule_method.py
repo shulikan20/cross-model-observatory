@@ -28,3 +28,19 @@ def test_r1_default_unchanged():
     x = R.run(m, st, tok, (R.FEATURES.index("ending"),), 0, c, "cpu"); import glob
     old = next(y for f in glob.glob("runs/R1_rule_choice/raw/Eleuther*") for y in map(json.loads, open(f)) if y["rule"] == ["ending"] and y["seed"] == 0)
     assert x["T"] == old["T"] and abs(x["bits"] - old["bits"]) / old["bits"] < .01
+
+
+def test_head_div_is_input_rescaling():
+    """SGD on W with step lr/s^2 gives the same outputs as SGD on V with input h/s and step lr."""
+    class T(torch.nn.Module):
+        def __init__(self, s):
+            super().__init__(); self.s = s; self.body = torch.nn.Linear(5, 4); self.head = torch.nn.Linear(4, 2)
+            torch.nn.init.zeros_(self.head.weight); torch.nn.init.zeros_(self.head.bias)
+        def forward(self, x):
+            return self.head(self.body(x) / self.s)
+    a, b = T(1.0), T(3.0); b.load_state_dict(a.state_dict()); torch.manual_seed(0); x = torch.randn(16, 5); y = (x[:, 0] > 0).long()
+    oa = M.make_opt({"opt": "sgd", "lr": .1, "head_div": 9.0})(a); ob = M.make_opt({"opt": "sgd", "lr": .1})(b)
+    for _ in range(20):
+        for m, o in ((a, oa), (b, ob)):
+            o.zero_grad(); torch.nn.functional.cross_entropy(m(x), y).backward(); o.step()
+    assert torch.allclose(a(x), b(x), atol=1e-4) and a(x).abs().max() > .1

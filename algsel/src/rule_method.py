@@ -40,8 +40,9 @@ def prepare(model, m):
 def make_opt(m):
     def f(model):
         P = [p for p in model.parameters() if p.requires_grad]
-        if m["opt"] == "sgd":
-            return torch.optim.SGD(P, lr=m["lr"], momentum=0.9)
+        if m["opt"] == "sgd":  # head_div = s^2: the same as feeding the head its input divided by s (tested), and dividing its weight's step by s^2
+            w = model.head.weight
+            return torch.optim.SGD([{"params": [p for p in P if p is not w]}, {"params": [w], "lr": m["lr"] / m.get("head_div", 1)}], lr=m["lr"], momentum=0.9)
         return torch.optim.AdamW(P, lr=m["lr"], weight_decay=0.0)
     return f
 

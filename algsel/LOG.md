@@ -1335,3 +1335,8 @@
 - **Why this one:** it is the main question of the project in a real language model, the literature found covers small networks from scratch or a single planted token, either answer is worth stating, and all code exists. Reading: Ortega 2026 and Mateos Salles 2025 (main text, the latter in part).
 - The "losing rule" test is not taken further for now: its sign is nearly certain in advance.
 - Protocol, gate, analysis and tests are written before any two-rule run under a new method (`docs/13_protocol_R2.md`). A frozen-model arm was dropped during calibration because it is too slow. Learning rates are being calibrated on "alone" runs of seed 99.
+
+## 2026-12-24 (21:00 UTC): R2 calibration: SGD diverged, cause found, read-out scaled
+- The first calibration was stopped by the 2-hour limit of the container before LoRA was complete (21 of 36 runs). Kept: `runs/R2_calibration/`.
+- SGD diverged at all four rates. Measured: read-out gradient about 40 to 390 against 0.1 to 10 in the language model, at rates of 1e-5 to 1e-4; state length 442. Fix and its limits: amendment in `docs/13_protocol_R2.md`. No two-rule run has been made under any new method.
+- Now: SGD at 0.001, 0.002 and 0.004, and the three missing LoRA runs. Same choice rule as before.
