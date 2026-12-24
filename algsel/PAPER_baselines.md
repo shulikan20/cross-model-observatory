@@ -1,6 +1,6 @@
 # Probe transfer between language models needs a word-embedding baseline
 
-*Short note, draft 1, 24 December 2026. Marked (confirmatory) where measure, controls and limits were fixed in advance on models not used before. Nobody else has replicated this.*
+*Short note, draft 2, 24 December 2026. Marked (confirmatory) where measure, controls and limits were fixed in advance on models not used before. Nobody else has replicated this.*
 
 ## Summary
 A linear map between two language models lets a probe (a simple classifier) trained on one model be used on the other. This has been read as a sign that the models share internal features (Chen et al. 2025). We ask how much of it needs the model's processing, and how much is already in its word embeddings.
@@ -50,7 +50,8 @@ In a reproduction of Oozeer et al. (2025; Qwen 0.5B to 1.5B), transfer removes a
 
 ## What is new and what is not
 - **Known:** cross-model steering often lacks specificity (Syed 2026); probes within one model should be compared with uncontextualised layers; similarity scores need lexical controls.
-- **Not found in the 5 papers checked:** an embedding-layer donor for probe transfer between models.
+- **Transfer beyond words is likely on other tasks.** Alpman and Altun (2026, arXiv 2611.41870) move probes between six models of 4 to 12 billion parameters. On XSTest, with probes trained on other prompts, transfer reaches AUROC 0.97 against 0.59 for word counts and 0.73 for a small sentence encoder. So our result is about the tasks we tested and not about probe transfer in general. The main text gives no word-based baseline for two of its four main tasks (hh-rlhf, MATH-500), and no embedding-layer donor.
+- **Not found in the 7 papers checked:** an embedding-layer donor for probe transfer between models.
 - **Against over-reading:** similarity between models goes beyond word vectors in one study (arXiv 2607.04525), on another measure.
 
 ## Recommendation
@@ -60,7 +61,7 @@ Report an embedding-layer donor next to any probe transfer, and use tasks on whi
 - Two pairs of small models from the same family, one kind of map, averaged states. Larger models, other families and single-token probes are untested.
 - The tasks approximate the original eight sets; one is a substitute and code is missing.
 - Intervals cover test items (and seeds for untrained networks), not the choice of tasks or models.
-- We did not test tasks that need context. Whether transfer there beats the embedding is the open question.
+- We did not test tasks that need context. Alpman and Altun's XSTest result suggests that transfer there beats word-level baselines; the embedding-layer donor itself is untested on such tasks.
 
 ## Reproduce
 `python -m experiments.r1x_chen2 --out runs/r1x-chen-gpt2`, then `python experiments/r1x_chen2_score.py runs/r1x-chen-gpt2` from the repository root (about two hours on a laptop). Predictions: `FINDINGS.md`, 2026-12-16 22:12 UTC.

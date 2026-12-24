@@ -1,0 +1,11 @@
+# Choosing the next question (opened 24 December 2026)
+
+Criteria: `07_programme_review.md`. An experiment starts only after the closest papers are read in full and the outcome is not fixed in advance.
+
+| candidate | verdict so far | why |
+|---|---|---|
+| Can we predict before fine-tuning what a model will generalise to? | **Dropped** | Published: linear readability before fine-tuning predicts it, r = 0.87 to 0.92 over 11 models (Mehri and Schütze 2026, abstract). |
+| Does probe transfer between models go beyond words? | **No experiment** | Mostly answered: 0.97 against 0.59 for word counts on XSTest (Alpman and Altun 2026, main text). Used to narrow `PAPER_baselines.md`. |
+| When two rules fit, is the losing rule silently learned or suppressed? Test: teach it afterwards, and compare with a model for which it was only noise. | **Held** | Not found as a direct test among 30 search results. Ignored features staying readable is known (Izmailov 2022; Hermann and Lampinen 2020). Weak point: in a simple linear model the losing rule always gains a little, so the *sign* is nearly certain in advance and only the size is open. It needs a version in which suppression is a live possibility. |
+
+**Next:** find such a version or drop it, and search for further candidates in strand A.

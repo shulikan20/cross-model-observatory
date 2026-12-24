@@ -1325,3 +1325,7 @@
 - **Addendum (readability before training):** decides nothing, as there were no misses. Exploratory: the frozen model's readability (acc) also names the adopted rule in 60 of 65 pairs (Pythia) and 51 of 66 (GPT-2); code length in 62 and 58 of 66.
 - **Seen, not pursued:** in GPT-2, "plural" reaches 90% about as early as its rivals and still loses to nearly all of them, in 5 of 5 seeds. These are not clear pairs, as the two measures of ease disagree or the gap is small. Going after them now would be moving the goalposts.
 - **Expectation written beforehand:** few misses, about one chance in three to pass. Outcome: none.
+
+## 2026-12-24 (19:00 UTC): first round of choosing the next question
+- Six papers added (`lit/literature.csv`; one main text in full, five by abstract). Two candidates dropped, one held: `docs/12_next_question.md`. No experiment started.
+- `PAPER_baselines.md` narrowed (draft 2): another group's result shows probe transfer beating word counts clearly on one safety task, so our finding concerns the tasks tested.

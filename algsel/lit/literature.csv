@@ -111,3 +111,8 @@ Wolnitza2019,"Wolnitza, Dellen",2019,arXiv,https://arxiv.org/abs/1908.03000,cue 
 Gao2026PGT,"Gao, Zhang, Zhu, Li, Wu",2026,arXiv,https://arxiv.org/abs/2609.02244,"steering between rules that both fit, by language priors",introduction and searched passages
 Shuieh2025,"Shuieh, Singhal, Shanker, et al.",2025,arXiv,https://arxiv.org/abs/2505.05704,"spurious correlations in SFT, DPO, KTO",introduction
 Yang2025bottleneck,"Yang, Zhang, Bottou",2025,arXiv,https://arxiv.org/abs/2506.18221,learned features block competing ones in transfer,introduction
+Alpman2026,"Alpman, Altun",2026,arXiv,https://arxiv.org/abs/2611.41870,probe transfer across six models; beats word counts on a shifted safety task; no embedding-layer donor found,"main text in full, appendix searched for baselines"
+Gorbett2026,"Gorbett, Jana",2026,arXiv,https://arxiv.org/abs/2603.18908,affine maps between final layers; compatibility sits in the last one or two layers,"abstract, searched for baselines"
+Mehri2026,"Mehri, Schütze",2026,arXiv,https://arxiv.org/abs/2610.22300,linear readability before fine-tuning predicts generalisation after it (r 0.87 to 0.92),abstract
+YangPark2026,"Yang, Park",2026,arXiv,https://arxiv.org/abs/2611.28777,seed-dependent pretrained geometry decides fine-tuning generalisation,abstract
+Izmailov2022,"Izmailov, Kirichenko, Gruver, Wilson",2022,NeurIPS,https://arxiv.org/abs/2210.11369,"ignored core features stay decodable, vision and language",abstract
