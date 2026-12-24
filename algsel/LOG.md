@@ -1313,3 +1313,7 @@
 - **Check, fixed before it runs:** 8 finished runs (4 alone, 4 with two rules, `runs/R1_smollm_cloud/check_runs.json`) are repeated in the container. The machines count as equivalent if, in every one, steps to 90% differ by at most 20 (or 20%), code length by at most 5%, and final adoption by at most 0.10. Otherwise the model is rerun on one machine.
 - Pythia-70M complete (390 of 390), GPT-2 complete. Adoption still not looked at.
 - Correction: the entry marked 16:45 was written at 16:35.
+
+## 2026-12-24 (18:20 UTC): SmolLM2 is slow in the container; early check of the gate
+- One worker was killed for lack of memory (about 4 GB each); 3 continue. About 15 minutes per run and core, so 8 hours or more for the rest.
+- **Early check** (`analysis/r1_early.py`, tested, committed before it is run): the gate counts pairs missed in at least 2 of 3 models, so two complete models can fix it. Settled as GO ON if both have at least 20 clear pairs and at least 4 pairs are missed in both; settled as STOP if both have at least 20 clear pairs and fewer than 4 pairs are missed in either. Otherwise nothing more is looked at until SmolLM2 is complete. The definitions and the gate are unchanged.
