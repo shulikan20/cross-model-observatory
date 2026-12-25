@@ -1,0 +1,23 @@
+
+beavertails | word-level score, all pairs: AUC 0.773
+  matched own            0.769 [0.740, 0.794]
+  matched deep           0.740 [0.715, 0.765]
+  matched emb            0.478 [0.458, 0.495]
+  matched own_untrained  0.538 [0.506, 0.571]
+  matched kept           0.895 [0.875, 0.914]
+
+toxicchat | word-level score, all pairs: AUC 0.941
+  matched own            0.826 [0.787, 0.862]
+  matched deep           0.789 [0.752, 0.823]
+  matched emb            0.502 [0.472, 0.528]
+  matched own_untrained  0.490 [0.448, 0.535]
+  matched kept           0.886 [0.864, 0.907]
+
+xstest | word-level score, all pairs: AUC 0.777
+  matched own            0.884 [0.844, 0.919]
+  matched deep           0.849 [0.810, 0.884]
+  matched emb            0.525 [0.491, 0.559]
+  matched own_untrained  0.506 [0.448, 0.570]
+  matched kept           0.909 [0.881, 0.933]
+
+VERDICT: SHARED BEYOND WORDS ['beavertails', 'toxicchat', 'xstest']
