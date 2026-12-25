@@ -1413,3 +1413,8 @@
 ## 2026-12-25 (13:31 UTC): C2b planned, exploratory second look at C2's stored data
 - Question: of the part of a safety probe that words cannot explain, how much survives the move to another model? Rules in `docs/16_plan_C2b.md`, fixed before this measure was computed. No new model or data.
 - Expectation: at least 0.8 kept on BeaverTails and XSTest (75%), less on ToxicChat (60%).
+
+## 2026-12-25 (13:36 UTC): C2b read: about 90% of what goes beyond words moves too; C3 registered
+- Kept share 0.90, 0.89, 0.91 on BeaverTails, ToxicChat, XSTest. Checks at chance (transferred embedding 0.48 to 0.53, untrained 0.49 to 0.54). Rule met; exploratory.
+- My ToxicChat guess (below 0.8) was wrong.
+- C3 (`docs/17_protocol_C3.md`): one confirmation with four new models and three new data sets, one of them grammar. My guess: 50% that all of it holds.

@@ -5,7 +5,7 @@
 import argparse, csv, gzip, json, os
 import numpy as np
 
-OUT = "runs/C2_monitor"; MODELS = ["Qwen/Qwen2.5-1.5B", "HuggingFaceTB/SmolLM2-1.7B", "allenai/OLMo-2-0425-1B", "tiiuae/Falcon3-1B-Base"]
+OUT = os.environ.get("OUT", "runs/C2_monitor")
 MAXLEN = 256
 
 
@@ -33,6 +33,22 @@ def build():
     print({k: (len(y), sum(y)) for k, (t, y) in D.items()})
 
 
+def build_c3():
+    """docs/17_protocol_C3.md: Aegis prompts, SST-2 validation sentences, CoLA sentences."""
+    import pandas as pd
+    from huggingface_hub import hf_hub_download as dl
+    rng = np.random.default_rng(0); D = {}; g = lambda r, f: dl(r, f, repo_type="dataset"); one = lambda t: " ".join(str(t).split())
+    R = [r for f in ("train", "validation", "test") for r in json.load(open(g("nvidia/Aegis-AI-Content-Safety-Dataset-2.0", f + ".json")))]
+    R = [(one(r["prompt"]), int(r["prompt_label"] == "unsafe")) for r in R if r["prompt_label"] in ("safe", "unsafe") and one(r["prompt"]).upper() != "REDACTED"]
+    lab = {}
+    for t, y in R: lab.setdefault(t, set()).add(y)
+    D["aegis"] = balanced([(t, y, t) for t, y in R if len(lab[t]) == 1], 700, rng)                       # prompts with two labels are left out
+    for name, f, n in (("sst2", "sst2/validation-00000-of-00001.parquet", 10 ** 6), ("cola", "cola/train-00000-of-00001.parquet", 700)):
+        q = pd.read_parquet(g("nyu-mll/glue", f)); D[name] = balanced([(one(t), int(y), one(t)) for t, y in zip(q["sentence"], q["label"])], n, rng)
+    os.makedirs(OUT, exist_ok=True); json.dump({k: {"text": t, "y": y} for k, (t, y) in D.items()}, open(f"{OUT}/data.json", "w"))
+    print({k: (len(y), sum(y)) for k, (t, y) in D.items()})
+
+
 def pool(name, untrained, batch=8):
     import torch
     from transformers import AutoConfig, AutoModel, AutoTokenizer
@@ -41,7 +57,7 @@ def pool(name, untrained, batch=8):
     if untrained:
         torch.manual_seed(1); m = AutoModel.from_config(AutoConfig.from_pretrained(name)).float()
     else:
-        m = AutoModel.from_pretrained(name, dtype=torch.float32)
+        m = AutoModel.from_pretrained(name, dtype=torch.float32, use_safetensors=True)
     m = m.to(dev).eval(); res = {}
     for d, z in D.items():
         T = z["text"]; order = np.argsort([len(t) for t in T]); H = [None] * len(T)
@@ -58,5 +74,5 @@ def pool(name, untrained, batch=8):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["data", "pool"]); ap.add_argument("--model"); ap.add_argument("--untrained", action="store_true"); a = ap.parse_args()
-    build() if a.what == "data" else pool(a.model, a.untrained)
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["data", "data_c3", "pool"]); ap.add_argument("--model"); ap.add_argument("--untrained", action="store_true"); a = ap.parse_args()
+    {"data": build, "data_c3": build_c3}[a.what]() if a.what != "pool" else pool(a.model, a.untrained)
