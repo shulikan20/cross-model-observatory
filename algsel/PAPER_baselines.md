@@ -57,7 +57,7 @@ Bakker and Louizos (2026, arXiv 2610.28366) describe texts by their angles to sh
 | word counts, no network | 0.921 (0.94) | 0.774 (0.81) | 0.750 (0.63) |
 | untrained networks | 0.755 (0.57) | 0.659 (0.47) | 0.683 (0.46) |
 
-- Probes move very well between these models: 94 to 98% of the target's own probe, above chance.
+- Probes move very well between these models: 95 to 97% of the target's own probe, above chance.
 - **How much that says about shared processing differs by data set.** On ToxicChat nearly all of it is available from words. On BeaverTails and XSTest a clear part is not.
 - By our fixed rules the outcome is "mixed", and the control (XSTest) passed only just, at 0.598 against 0.6.
 - **The embedding donor can be too weak a baseline.** Word counts did better on all three sets.
