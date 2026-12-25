@@ -1379,3 +1379,9 @@
 - 48 runs, seed 90. With always-new sentences the model ends with the hard rule in all 16 runs (share 0.55 to 1.00). With 128 repeated sentences and 5% exceptions it ends at 0.05 to 0.61, and more steps do not help, because the loss is zero. So the first question is answered in the expected way and is not worth a protocol.
 - Average final share by number of different exceptions: 6 of 128: 0.34; 19 of 128: 0.86; 26 of 512: 0.87; 77 of 512: 0.98. Number seems to matter more than share. **Exploratory.**
 - This meets three known laws that disagree. Protocol with their predictions, verdict rules and stop: `docs/14_protocol_R3.md`. The analysis recovers slopes of -0.25, 0, 0.45, 0.84 and 1 from made-up data.
+
+## 2026-12-25 (08:21 UTC): R3 half done; a paper I had missed narrows what it can show
+- 151 of 320 runs are finished (Mac 124, cloud 27). The cloud part hit the 2-hour limit and was restarted from the saved runs. Only counts looked at, no result.
+- Reading Tu et al. in full led to Jha, Lovering and Pavlick 2020. Its first version tests R3's question in an LSTM and finds a mostly constant number, with dilution at 10 million examples. So my expected outcome (count-like, 60%) would not be new.
+- Follow-up rule changed before reading results (Amendment 1, D-017): a plain count-like verdict stops the direction.
+- Lesson: the search went by topic words of today ("poisoning", "exceptions"). The older words ("counterexamples", "data augmentation") would have found it, and I had already read the same authors' next paper.

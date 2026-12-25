@@ -2,7 +2,7 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** R3. When an easy rule is sometimes wrong, how many exceptions make a language model switch to a harder, always correct rule: a fixed number, or a fixed share of the data? R2 (does the fine-tuning method change which rule wins?) finished on 25 December: no, see below.
+**Running now:** R3. When an easy rule is sometimes wrong, how many exceptions make a language model switch to a harder, always correct rule: a fixed number, or a fixed share of the data? A 2020 paper (Jha et al.) already found "mostly a fixed number" in a small LSTM, so that answer would only repeat it in a pretrained model; another answer would be new. R2 (does the fine-tuning method change which rule wins?) finished on 25 December: no, see below.
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**

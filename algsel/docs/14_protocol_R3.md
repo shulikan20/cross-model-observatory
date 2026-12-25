@@ -42,3 +42,18 @@ Median slope over pairs with both N = 128 and N = 2048 located; 95% interval by 
 **Limits known now:** larger N also means more steps and more passes over the exceptions, so "number of exceptions" and "number of times seen" are not fully separated. The majority sentences fit both rules, so they never contradict the hard rule. One small model, artificial sentences.
 **Expectation:** count-like, about 60%, given the exploratory numbers and the poisoning results. That would extend a known regularity to competing rules, a modest result. Share-like would contradict it and matter more.
 **Cost:** about 4 to 5 hours on the Mac and the container together.
+
+## Amendment 1 (25 December 2026, 08:21 UTC, runs in progress, no R3_count result read)
+**A closer paper was missed.** Jha, Lovering and Pavlick 2020, **first version** (2004.15012v1, section 3.3), asks this question for an easy and a hard feature in a small LSTM trained to convergence. Training sets of 0.1, 1 and 10 million, up to 100,000 counterexamples. Their answer: the number needed is "in many cases" independent of the amount of training data. Exceptions: at 10 million, and more so for the harder features, the same number works less well. The published version drops this experiment and says it cannot tell number from share, and that large pretrained models remain to be tested. I had searched titles and abstracts and read the authors' 2021 paper, not this one.
+
+**What it changes:**
+- **Design, measure, analysis and verdict boundaries: nothing.**
+- **Worth of the outcomes:** count-like would repeat, in a small pretrained transformer at small N, what is known for an LSTM and for poisoning. Not a new finding.
+- **Next step, replacing the rule above:**
+  - count-like, interval includes 0 or lies above it: **stop**, no second model. Report as a repetition in a new setting.
+  - count-like, interval wholly below 0: test once on GPT-2 (fewer exceptions needed with more data is not what Jha or Souly report).
+  - share-like or in between: test once on GPT-2, as before.
+  - undecided or unusable: as before.
+- **Extra description, not part of the verdict:** the slope per pair against how hard the hard rule is, since Jha et al. see more dilution for harder features. Eight pairs are too few for a claim.
+
+**Also read now:** Tu et al. 2020 in full (removes counterexamples at one data size; number and share not separated). Souly et al. 2025, the rest of the main text, appendices F.3, F.4 and J (their fit for fine-tuning: number needed grows like log log n; fewer needed at a higher learning rate).
