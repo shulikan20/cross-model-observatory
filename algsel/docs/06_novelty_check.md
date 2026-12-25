@@ -152,3 +152,10 @@ Claim checked: "how many exceptions a model needs before it gives up an easy imp
 | Qiao & Low 2024, 2401.14846 | main text to section 6.3; proofs and appendices not read | Linear theory and simulations: label noise makes the easy rule win more often. Their condition depends on the *number* of exceptions times (1 - 2 x noise), not on their share. Colour-MNIST agrees on the noise effect; real data sets show little of it. |
 
 **What this means:** a constant number is not ours to claim. A clear slope away from zero in a pretrained model was not found in these papers.
+
+## C2: word-level baselines for probes that move between models (25 December 2026)
+| paper | read | what bears on us |
+|---|---|---|
+| Bakker & Louizos 2026, 2610.28366 | main text; whole text searched for lexical, embedding and untrained controls | Probes on angles to shared anchors keep at least 85% of the same-model score above chance, on trivia, safety and mathematics. Token-embedding layer excluded; no word-level baseline found. The trivia tasks cannot be solved from words, so the question concerns the safety tasks. |
+| Sadeghi & Becker 2026, 2611.19499 | whole text searched; part of the appendix | Probe transfer by linear maps, 81 to 91% kept. Controls: permuted labels. No embedding donor found. |
+| 2509.03888, 2611.38465, 2610.37679, 2610.18408, 2610.35586 | abstracts | Within one model, n-grams, TF-IDF or lengths come close to safety probes on ordinary test sets; less so on XSTest. |

@@ -1399,3 +1399,7 @@
 - `PAPER.md` against the outputs of E16, E17, E19 to E23, T36, T42, T44, T48, T52, T53; `PAPER_baselines.md`, GPT-2 part, against `runs/r1x-chen-gpt2/score.json`. Not checked again: the Pythia, Oozeer, copying and outside-task numbers, and T49, T50, T51.
 - **Two errors in `PAPER.md`, fixed and listed there:** (1) "removing the shared gradient made the parity ten times slower" confused two comparisons of T53; the log entry of T53 had it right. (2) "All treated networks end up about equally fast" came from T36 (20 networks); in E17 (60 networks) repair plus helper has median 1,025 against 675 and 700. The main claims do not change.
 - All other numbers compared agree.
+
+## 2026-12-25 (10:46 UTC): C2 registered: do safety probes that move between models need more than word embeddings?
+- Protocol `docs/15_protocol_C2.md`, written before any data were downloaded. Forward passes only, one shot, then stop. My guess: 40% that both safety data sets come out as "mostly words".
+- It supplements `PAPER_baselines.md` and is not a new project. Prompted by Bakker and Louizos 2026 (main text read), who move safety probes between models without a word-level baseline.

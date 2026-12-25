@@ -20,3 +20,7 @@ Criteria: `07_programme_review.md`. An experiment starts only after the closest 
 | Does teaching a model that one shortcut is unreliable change its trust in another? | **Not pursued** | One search only, no full reading. Not found there as a direct test, but no reason to expect either answer, and no decision depends on it. |
 
 **Where this leaves rule choice in fine-tuned models:** three pilots confirmed what was known and a fourth was settled by reading. The line is closed. Next: the two drafts, checked number by number against the stored outputs.
+
+| candidate | verdict | why |
+|---|---|---|
+| Do safety probes that transfer between models need more than word embeddings? (C2) | **Running** (D-020) | Known within one model, not found for transfer. Settles the main limit of `PAPER_baselines.md`. `15_protocol_C2.md` |

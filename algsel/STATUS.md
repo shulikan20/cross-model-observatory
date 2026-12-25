@@ -2,7 +2,7 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** nothing. R3 finished on 25 December and stopped by its rule (below). Rule choice in fine-tuned models is closed (D-019): the best follow-up turned out to be answered in print. The next question is being chosen by reading.
+**Running now:** C2, one bounded test for the cross-model note: do safety probes that move between language models need more than word embeddings? R3 finished on 25 December and stopped by its rule (below). Rule choice in fine-tuned models is closed (D-019): the best follow-up turned out to be answered in print. 
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
