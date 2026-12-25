@@ -55,3 +55,7 @@
 ## Fourth note, 25 December 2026, 03:52 UTC (no result read): LoRA and learning rate
 Alderete et al. 2026 (read in part) found that a 2 to 3 point gap between LoRA and full fine-tuning closed on their encoder once both learning rates were searched. The control in R2 changes the learning rate of AdamW, not of LoRA. **So if LoRA alone passes the gate,** the first follow-up is LoRA at a second learning rate (0.0001), before any claim about LoRA. The gate itself does not change.
 A further search (40 results, titles and abstract openings) found no comparison of LoRA and full fine-tuning over many pairs of equally valid rules. Closest by abstract: 2607.04510, where LoRA and full fine-tuning differ in whether a "misalignment persona" direction is used.
+
+## Outcome, 25 December 2026, 05:26 UTC
+**STOP.** Flips: SGD 2 of 49, LoRA 1 of 47, control 0 of 53. Easier rule under the same method wins in 53/55 (SGD), 50/51 (LoRA), 53/56 (control), 53/58 (baseline) decided pairs. Output: `runs/R2_output.txt`; exploratory: `runs/R2_extra.txt`.
+**Covers:** one small model (Pythia-70M), synthetic sentences, both rules perfectly valid, one learning rate per method, 3 seeds, SGD with a scaled read-out. **Does not contradict** Vasudeva et al. 2025: there the shortcut is imperfect.

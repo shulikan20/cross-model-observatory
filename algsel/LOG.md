@@ -1360,3 +1360,11 @@
 ## 2026-12-25 (04:14 UTC): R2 control moved to the Mac
 - The Mac runs all 234 control runs on its processor with the same model version and library versions; there it reproduces a stored cloud run of R1 (same T, code length within 1%).
 - Decided before looking: **the Mac's control runs are the ones used.** If the cloud reaches the control as well, its copies serve only to check that the machines agree.
+
+## 2026-12-25 (05:26 UTC): R2 read: STOP. The fine-tuning method hardly changes which rule wins
+- Flips against the AdamW baseline: control 0 of 53 pairs decided under both, SGD 2 of 49, LoRA 1 of 47. The gate needed 6 and 4 more than the control. My one-in-three guess for a pass was wrong in the outcome.
+- Easier rule (shorter code length under the same method) wins: baseline 53/58, control 53/56, SGD 53/55, LoRA 50/51 decided pairs. All three flips go to the rule that is easier under the new method (three cases, no weight).
+- Rival prediction (SGD favours the simple rule more): 53/55 against 53/58 is in that direction, but the control has 53/56. No evidence either way.
+- SGD: 11 of 198 pair runs did not end at 90%; the others had none.
+- Machines: 13 of 14 control runs repeated in the cloud had the same T; code length within 3.5%, share within 0.06.
+- **Exploratory, seen after the gate:** LoRA changes the order of ease in 15 pairs; in the 8 decided ones the winner is the rule easier under LoRA 7 times. For SGD 3 of 5. Suggests that a method acts through ease, if at all. Too few to claim.

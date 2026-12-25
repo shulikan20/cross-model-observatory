@@ -696,5 +696,27 @@
     "R1: gate STOP, settled by two complete models"
    ]
   ]
+ },
+ {
+  "id": "H26",
+  "statement": "The fine-tuning method (AdamW, SGD, LoRA) changes which of two valid rules a pretrained language model adopts",
+  "mode": "investigative",
+  "registered": "2026-12-24",
+  "tests": [
+   "R2"
+  ],
+  "prediction": "docs/13_protocol_R2.md: at least 6 flips for SGD or LoRA and 4 more than the control",
+  "kill": "fewer",
+  "status": "not supported (R2): SGD 2 of 49, LoRA 1 of 47, control 0 of 53",
+  "history": [
+   [
+    "2026-12-24",
+    "registered"
+   ],
+   [
+    "2026-12-25",
+    "R2: gate STOP"
+   ]
+  ]
  }
 ]

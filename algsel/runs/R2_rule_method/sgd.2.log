@@ -1,0 +1,90 @@
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 1786.91it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+1/58 248s sentiment s0 T=110
+2/58 1080s odd s0 T=670
+3/58 1467s agreement s0 T=240
+4/58 1688s opener+subject s0 T=70
+5/58 1915s opener+samename s0 T=60
+6/58 2168s opener+place s0 T=70
+7/58 2385s number+tense s0 T=90
+8/58 2513s number+ending s0 T=20
+9/58 2766s sentiment+plural s0 T=100
+10/58 3036s sentiment+order s0 T=90
+11/58 3271s subject+plural s0 T=70
+12/58 3540s subject+order s0 T=80
+13/58 3814s plural+tense s0 T=80
+14/58 3972s plural+ending s0 T=20
+15/58 4219s tense+samename s0 T=100
+16/58 4443s tense+place s0 T=90
+17/58 4784s odd+agreement s0 T=190
+18/58 5098s samename+agreement s0 T=150
+19/58 5379s order+place s0 T=80
+20/58 5611s opener s1 T=70
+21/58 5855s plural s1 T=100
+22/58 6748s order s1 T=240
+23/58 6943s opener+number s1 T=60
+24/58 7154s opener+tense s1 T=80
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 2429.47it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+1/34 119s opener+ending s1 T=20
+2/34 371s number+subject s1 T=90
+3/34 611s number+samename s1 T=120
+4/34 849s number+place s1 T=100
+5/34 1150s sentiment+odd s1 T=110
+6/34 1395s sentiment+agreement s1 T=100
+7/34 1678s subject+odd s1 T=90
+8/34 2002s subject+agreement s1 T=80
+9/34 2260s plural+samename s1 T=100
+10/34 2557s plural+place s1 T=90
+11/34 2684s tense+ending s1 T=20
+12/34 3087s odd+order s1 T=200
+13/34 3974s samename+order s1 T=110
+14/34 4124s order+ending s1 T=20
+15/34 4279s ending+place s1 T=20
+16/34 4562s sentiment s2 T=130
+17/34 5228s odd s2 T=620
+18/34 5634s agreement s2 T=270
+19/34 5860s opener+subject s2 T=80
+20/34 6071s opener+samename s2 T=60
+21/34 6250s opener+place s2 T=60
+22/34 6527s number+tense s2 T=90
+23/34 6661s number+ending s2 T=20
+24/34 6924s sentiment+plural s2 T=150
+25/34 7189s sentiment+order s2 T=100
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 1720.12it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+1/9 175s subject+plural s2 T=70
+2/9 412s subject+order s2 T=70
+3/9 675s plural+tense s2 T=90
+4/9 816s plural+ending s2 T=20
+5/9 1149s tense+samename s2 T=90
+6/9 1378s tense+place s2 T=100
+7/9 2131s odd+agreement s2 T=None
+8/9 2401s samename+agreement s2 T=100
+9/9 2649s order+place s2 T=70
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 2041.16it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.

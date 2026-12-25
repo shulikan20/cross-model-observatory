@@ -1,0 +1,15 @@
+baseline: decided 58, easier rule wins 53/58; mean share over seeds: easier rule > 50% in 58/66; rank corr share-gap +0.90; share vs baseline share +1.00
+   unsolved pairs 0 of 198 runs; losers: [('odd', 'order'), ('plural', 'samename'), ('sentiment', 'samename'), ('sentiment', 'subject'), ('subject', 'samename')]
+   bits alone: {'ending': 746, 'opener': 991, 'place': 1084, 'plural': 1155, 'tense': 1183, 'sentiment': 1207, 'subject': 1312, 'samename': 1331, 'number': 1465, 'odd': 2052, 'order': 2255, 'agreement': 3064}
+adamw_fast: decided 56, easier rule wins 53/56; mean share over seeds: easier rule > 50% in 59/66; rank corr share-gap +0.89; share vs baseline share +0.97
+   order of ease differs from baseline in 6 pairs; decided 1: winner is the one easier under adamw_fast 1, under baseline 0
+   unsolved pairs 0 of 198 runs; losers: [('plural', 'samename'), ('sentiment', 'subject'), ('subject', 'plural')]
+   bits alone: {'ending': 458, 'opener': 641, 'place': 751, 'plural': 816, 'samename': 827, 'sentiment': 866, 'subject': 952, 'tense': 954, 'number': 1144, 'order': 1798, 'odd': 1986, 'agreement': 3103}
+sgd: decided 55, easier rule wins 53/55; mean share over seeds: easier rule > 50% in 58/66; rank corr share-gap +0.77; share vs baseline share +0.91
+   order of ease differs from baseline in 13 pairs; decided 5: winner is the one easier under sgd 3, under baseline 2
+   unsolved pairs 11 of 198 runs; losers: [('order', 'agreement'), ('samename', 'agreement')]
+   bits alone: {'ending': 333, 'opener': 1213, 'subject': 1476, 'tense': 1478, 'place': 1562, 'plural': 1710, 'sentiment': 1755, 'number': 2107, 'agreement': 4300, 'order': 4449, 'odd': 10045, 'samename': 10754}
+lora: decided 51, easier rule wins 50/51; mean share over seeds: easier rule > 50% in 59/66; rank corr share-gap +0.83; share vs baseline share +0.86
+   order of ease differs from baseline in 15 pairs; decided 8: winner is the one easier under lora 7, under baseline 1
+   unsolved pairs 0 of 198 runs; losers: [('sentiment', 'place')]
+   bits alone: {'ending': 258, 'opener': 631, 'sentiment': 910, 'samename': 986, 'place': 1348, 'number': 1369, 'subject': 1918, 'order': 1963, 'plural': 2675, 'tense': 3110, 'odd': 3550, 'agreement': 6212}

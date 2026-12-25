@@ -1,0 +1,7 @@
+adamw_fast: decided 56/66, decided under both 53, flips 0; flipped to the rule easier under this method 0/0; easier rule adopted in 53/56 decided pairs
+sgd: decided 55/66, decided under both 49, flips 2; flipped to the rule easier under this method 2/2; easier rule adopted in 53/55 decided pairs
+    ('plural', 'samename') baseline samename -> plural [0.88, 1.0, 1.0]
+    ('subject', 'samename') baseline samename -> subject [1.0, 1.0, 0.89]
+lora: decided 51/66, decided under both 47, flips 1; flipped to the rule easier under this method 1/1; easier rule adopted in 50/51 decided pairs
+    ('subject', 'tense') baseline tense -> subject [1.0, 1.0, 1.0]
+GATE: STOP

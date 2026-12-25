@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 2233.88it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+1/58 157s subject s0 T=40
+2/58 320s samename s0 T=30
+3/58 472s place s0 T=30
+4/58 625s opener+plural s0 T=20
+5/58 776s opener+order s0 T=20
+6/58 983s number+sentiment s0 T=50
+7/58 1184s number+odd s0 T=60
+8/58 1430s number+agreement s0 T=80
+9/58 1616s sentiment+tense s0 T=30
+10/58 1770s sentiment+ending s0 T=10
+11/58 1985s subject+tense s0 T=40

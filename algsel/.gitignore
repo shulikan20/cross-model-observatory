@@ -2,5 +2,3 @@ runs/*/raw/
 __pycache__/
 *.tmp
 data/
-# live logs of the running R2 pilot; committed when it is complete
-runs/R2_rule_method/*.log

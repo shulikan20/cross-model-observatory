@@ -1,8 +1,8 @@
-# algsel: status and plans (24 December 2026)
+# algsel: status and plans (25 December 2026)
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** a pilot (R2) on whether the way a language model is fine-tuned (AdamW, SGD, LoRA) changes which of two rules it picks. The earlier pilot (R1) is finished, see below.
+**Running now:** nothing. R2 (does the fine-tuning method change which rule wins?) finished on 25 December: no, see below. The next question is being chosen by reading.
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
@@ -30,6 +30,8 @@
 ## Rule choice in language models: finished, nothing to explain (24 December)
 When fine-tuning examples fit two rules, does the model always adopt the rule that is easier to learn alone? **In 55 clear pairs over two models (GPT-2, Pythia-70M), yes, with no exception:** 54 clear wins for the easier rule, 1 mixed. This confirms a published finding (Lovering 2021) and is not a discovery. It also means the reversal in our toy networks does not carry over. The third model was not finished, because it could no longer change the decision.
 
+**The training method hardly matters either (R2, 25 December).** Changing AdamW to SGD or LoRA flipped the winning rule in 2 of 49 and 1 of 47 pairs; doubling the learning rate flipped none of 53. Under every method the rule that is easier under that method wins in 91 to 98% of decided pairs. One small model, artificial sentences, both rules always correct. Published work does find that the optimiser matters when one rule is only mostly correct (Vasudeva 2025).
+
 ## Stopped on 23 December
 - **Noise as the thing that decides help or harm** (T53): larger batches shrink the help but never reverse it.
 - **A new project on "same computation"** (G1 pilot): its striking result was true by construction.
@@ -39,7 +41,7 @@ When fine-tuning examples fit two rules, does the model always adopt the rule th
 
 ## Next
 1. Review both short drafts: `PAPER.md` and `PAPER_baselines.md`.
-2. Read R2 against its gate (`docs/13_protocol_R2.md`).
+2. Choose the next question by reading (D-015).
 
 Reasons and all options compared: `docs/07_programme_review.md`.
 

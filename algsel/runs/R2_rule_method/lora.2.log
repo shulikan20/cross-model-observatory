@@ -1,0 +1,74 @@
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 3080.39it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+1/58 108s sentiment s0 T=50
+2/58 355s odd s0 T=220
+3/58 978s agreement s0 T=None
+4/58 1100s opener+subject s0 T=30
+5/58 1238s opener+samename s0 T=30
+6/58 1354s opener+place s0 T=30
+7/58 1515s number+tense s0 T=50
+8/58 1625s number+ending s0 T=20
+9/58 1753s sentiment+plural s0 T=50
+10/58 1923s sentiment+order s0 T=50
+11/58 2089s subject+plural s0 T=70
+12/58 2278s subject+order s0 T=100
+13/58 2404s plural+tense s0 T=40
+14/58 2499s plural+ending s0 T=10
+15/58 2648s tense+samename s0 T=40
+16/58 2773s tense+place s0 T=40
+17/58 3287s odd+agreement s0 T=400
+18/58 3451s samename+agreement s0 T=70
+19/58 3624s order+place s0 T=50
+20/58 3736s opener s1 T=30
+21/58 3956s plural s1 T=150
+22/58 4265s order s1 T=120
+23/58 4427s opener+number s1 T=40
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 4230.23it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+1/35 122s opener+tense s1 T=30
+2/35 221s opener+ending s1 T=10
+3/35 433s number+subject s1 T=90
+4/35 643s number+samename s1 T=100
+5/35 814s number+place s1 T=70
+6/35 994s sentiment+odd s1 T=50
+7/35 1140s sentiment+agreement s1 T=50
+8/35 1284s subject+odd s1 T=40
+9/35 1471s subject+agreement s1 T=70
+10/35 1665s plural+samename s1 T=90
+11/35 1863s plural+place s1 T=90
+12/35 1971s tense+ending s1 T=20
+13/35 2300s odd+order s1 T=110
+14/35 2466s samename+order s1 T=50
+15/35 2565s order+ending s1 T=10
+16/35 2667s ending+place s1 T=10
+17/35 2836s sentiment s2 T=90
+18/35 3117s odd s2 T=210
+19/35 3621s agreement s2 T=390
+20/35 3771s opener+subject s2 T=40
+21/35 3917s opener+samename s2 T=40
+22/35 4077s opener+place s2 T=40
+23/35 4263s number+tense s2 T=80
+24/35 4370s number+ending s2 T=20
+25/35 4577s sentiment+plural s2 T=80
+26/35 4868s sentiment+order s2 T=130
+27/35 5099s subject+plural s2 T=90
+28/35 5287s subject+order s2 T=110
+29/35 5561s plural+tense s2 T=160
+30/35 5665s plural+ending s2 T=20
+31/35 5857s tense+samename s2 T=60
+32/35 6001s tense+place s2 T=40
+33/35 6304s odd+agreement s2 T=190
+34/35 6501s samename+agreement s2 T=40
+35/35 6654s order+place s2 T=40
