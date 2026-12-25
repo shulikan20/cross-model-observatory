@@ -23,4 +23,4 @@ Criteria: `07_programme_review.md`. An experiment starts only after the closest 
 
 | candidate | verdict | why |
 |---|---|---|
-| Do safety probes that transfer between models need more than word embeddings? (C2) | **Running** (D-020) | Known within one model, not found for transfer. Settles the main limit of `PAPER_baselines.md`. `15_protocol_C2.md` |
+| Do safety probes that transfer between models need more than word embeddings? (C2) | **Done: mixed, stopped** (D-021) | Known within one model, not found for transfer. Settles the main limit of `PAPER_baselines.md`. `15_protocol_C2.md` |

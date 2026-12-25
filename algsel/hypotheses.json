@@ -740,5 +740,27 @@
     "R3: COUNT-LIKE, stop"
    ]
   ]
+ },
+ {
+  "id": "H28",
+  "statement": "On safety-monitoring data, word embeddings alone account for at least 80% of the transfer of probes between language models",
+  "mode": "investigative",
+  "registered": "2026-12-25",
+  "tests": [
+   "C2"
+  ],
+  "prediction": "docs/15_protocol_C2.md: share at least 0.8 (whole interval) on BeaverTails and ToxicChat",
+  "kill": "share at most 0.6 (whole interval) on both",
+  "status": "mixed (C2): holds on ToxicChat (0.87), not on BeaverTails (0.65)",
+  "history": [
+   [
+    "2026-12-25",
+    "registered in the protocol"
+   ],
+   [
+    "2026-12-25",
+    "C2: MIXED, stop"
+   ]
+  ]
  }
 ]

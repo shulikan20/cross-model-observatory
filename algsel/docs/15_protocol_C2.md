@@ -32,3 +32,22 @@
 
 **Limits known now:** small base models, against 3 to 20 billion parameters there. Same text for both models with human labels, not each model's own answers labelled by a guard. So this tests the kind of evidence, and is not a replication or refutation of that paper.
 **Cost:** forward passes only, about an hour on the Mac.
+
+## Outcome (25 December 2026, 12:30 UTC): MIXED. Stop.
+AUC, mean over 12 directed pairs and 5 splits; share of the deep transfer above chance, 95% interval over texts.
+
+| | BeaverTails | ToxicChat | XSTest (control) |
+|---|---|---|---|
+| deep transfer | 0.838 | 0.950 | 0.898 |
+| **embedding transfer** | 0.719, **0.65 [0.59, 0.70]** | 0.892, **0.87 [0.85, 0.89]** | 0.738, 0.60 [0.51, 0.67] |
+| word counts, no network | 0.774, 0.81 [0.75, 0.87] | 0.921, 0.94 [0.91, 0.97] | 0.750, 0.63 [0.52, 0.73] |
+| untrained networks | 0.659, 0.47 | 0.755, 0.57 | 0.683, 0.46 |
+| text length alone | 0.540, 0.12 | 0.694, 0.43 | 0.497, -0.01 |
+| target's own deep probe | 0.853, 1.05 | 0.965, 1.03 | 0.918, 1.05 |
+
+- **Per data set:** ToxicChat is mostly words. BeaverTails is in between. No general claim.
+- **The usability check passed only just:** XSTest share 0.598 against a limit of 0.6, with an interval reaching 0.67. The test does separate the data sets, but the control is weak: even XSTest is partly solvable from words in random splits.
+- **Transfer itself is excellent:** 0.94 to 0.98 of the target's own probe above chance, between models of four developers.
+- **Not expected:** plain word counts beat the embedding donor on all three data sets (point values). The embedding donor alone therefore *understates* what words can do, at least with averaged states and angles to anchors.
+- My guess (40% for mostly words on both) did not come true; ToxicChat went as expected (70%), BeaverTails did not reach the limit (50%).
+- **Not shown:** anything about Bakker and Louizos's own numbers. Their probes read each model's own answers, in larger models.

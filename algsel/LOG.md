@@ -1403,3 +1403,9 @@
 ## 2026-12-25 (10:46 UTC): C2 registered: do safety probes that move between models need more than word embeddings?
 - Protocol `docs/15_protocol_C2.md`, written before any data were downloaded. Forward passes only, one shot, then stop. My guess: 40% that both safety data sets come out as "mostly words".
 - It supplements `PAPER_baselines.md` and is not a new project. Prompted by Bakker and Louizos 2026 (main text read), who move safety probes between models without a word-level baseline.
+
+## 2026-12-25 (12:30 UTC): C2 read: MIXED, stop
+- Share of deep transfer reached by word embeddings alone: ToxicChat 0.87, BeaverTails 0.65, XSTest (control) 0.60. Word counts without any network: 0.94, 0.81, 0.63.
+- The control passed at 0.598 against 0.6. Recorded as a weak pass.
+- Consequence for `PAPER_baselines.md`: the result does not carry over to monitoring as a rule, it depends on the data set; and the recommendation gets a second baseline, word counts, because the embedding donor alone was too weak here.
+- Strand C is closed again. The 15 GB of downloaded models were deleted from the Mac; the averaged states (4 GB) stay there.

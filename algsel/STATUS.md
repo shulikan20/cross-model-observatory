@@ -2,7 +2,7 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** C2, one bounded test for the cross-model note: do safety probes that move between language models need more than word embeddings? R3 finished on 25 December and stopped by its rule (below). Rule choice in fine-tuned models is closed (D-019): the best follow-up turned out to be answered in print. 
+**Running now:** nothing. C2 finished on 25 December (see the second result). R3 finished on 25 December and stopped by its rule (below). Rule choice in fine-tuned models is closed (D-019): the best follow-up turned out to be answered in print. 
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
@@ -39,7 +39,7 @@ When fine-tuning examples fit two rules, does the model always adopt the rule th
 - **A new project on "same computation"** (G1 pilot): its striking result was true by construction.
 
 ## Second result, kept apart (cross-model)
-**When a probe is moved from one language model to another, the word-embedding layer alone gives 96% of the ranking ability of a deep layer** (GPT-2, limits fixed in advance, confirmed; 98% in Pythia). Untrained networks give 23%. So on common tasks, success is weak evidence that two models process text the same way. The deep layer is still slightly better, and only it keeps its decision threshold. Draft: `PAPER_baselines.md`.
+**When a probe is moved from one language model to another, the word-embedding layer alone gives 96% of the ranking ability of a deep layer** (GPT-2, limits fixed in advance, confirmed; 98% in Pythia). Untrained networks give 23%. So on common tasks, success is weak evidence that two models process text the same way. The deep layer is still slightly better, and only it keeps its decision threshold. **On safety monitoring it depends on the data** (C2, 25 December, four unrelated small models): word embeddings give 87% of the transferred ability on ToxicChat but 65% on BeaverTails, and simple word counts give 94% and 81%. By the rules fixed in advance this is a mixed result, and its control passed only just. Draft: `PAPER_baselines.md`.
 
 ## Next
 1. The two short drafts were checked against the stored outputs on 25 December; two sentences in `PAPER.md` were wrong and are corrected. Still to do: an outside reader for each.
