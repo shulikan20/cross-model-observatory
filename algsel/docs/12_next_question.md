@@ -15,3 +15,4 @@ Criteria: `07_programme_review.md`. An experiment starts only after the closest 
 | Fine-tuning method and rule choice (R2) | **Done, stopped** | 2 and 1 flips, 6 needed. |
 | Predict from code lengths when an easy imperfect rule loses | **Dropped, published** | Marty et al. 2026. |
 | Do different examples or training steps make a model give up an easy imperfect rule? | **Exploring** (R3, D-015) | Two explanations with opposite predictions; earlier papers vary both together or only one. |
+| Number or share of exceptions (R3_count) | **Running** (D-016, D-017) | A constant number is anticipated by Jha et al. 2020 (v1) in an LSTM; only another answer would be new. |

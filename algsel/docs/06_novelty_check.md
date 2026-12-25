@@ -139,3 +139,14 @@ Claim checked: "transfer of probes and steering vectors between language models 
 - **Not ours to claim:** that cross-model steering is non-specific (Syed), or that similarity needs lexical controls.
 - **Not found in these 5 papers:** an embedding-layer or no-network donor for *probe transfer*. That is the narrow remaining point, and it stands or falls with R1-X-1b. The general habit of comparing probes with an uncontextualised layer is old in probing within one model.
 - **To disclose in any write-up:** on the measure fixed in advance (accuracy) the Pythia embedding reached only 0.41 of the trained layer, and our prediction was killed. The 0.98 is on AUC, chosen afterwards.
+
+## R3: number or share of exceptions? (25 December 2026, written before any R3_count result was read)
+Claim checked: "how many exceptions a model needs before it gives up an easy imperfect rule stays constant, or grows, with the size of the data set". About 145 search results.
+
+| paper | read | what bears on us |
+|---|---|---|
+| **Jha, Lovering & Pavlick 2020, 2004.15012 v1** | main text except related work and part of 3.2; appendices A, B.1, D | **Anticipates a constant-number answer**, in a small LSTM: number needed "in many cases" independent of training size (0.1, 1, 10 million), with dilution at 10 million and for harder features. The published v2 drops the experiment and leaves large pretrained models open. Missed at first: found only by searching the older word "counterexamples". |
+| Souly et al. 2025, 2510.07192 | main text; appendices F.3, F.4, J | Near-constant number for poisoning, also in fine-tuning. The trigger never contradicts clean text. |
+| Tu et al. 2020, 2007.06778 | in full | A few counterexamples matter in pretrained models. One data size; number and share not separated. |
+
+**What this means:** a constant number is not ours to claim. A clear slope away from zero in a pretrained model was not found in these papers.
