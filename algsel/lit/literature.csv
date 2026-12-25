@@ -131,3 +131,4 @@ Sagawa2020b,"Sagawa, Raghunathan, Koh, Liang",2020,ICML,https://arxiv.org/abs/20
 Qiao2024,"Qiao, Low",2024,ICLR,https://arxiv.org/abs/2401.14846,"label noise strengthens reliance on spurious features; condition depends on number of minority examples times (1-2 noise)","main text to section 6.3; no appendices"
 Bakker2026,"Bakker, Louizos",2026,arXiv,https://arxiv.org/abs/2610.28366,"anchored probes transfer between language models; no embedding or word baseline","main text; whole text searched for controls"
 Sadeghi2026,"Sadeghi, Becker",2026,arXiv,https://arxiv.org/abs/2611.19499,"probe and steering directions differ; probe transfer 81-91%","searched for controls; not read in full"
+FalseSense2025,"see arXiv",2025,arXiv,https://arxiv.org/abs/2509.03888,"n-grams match safety probes within one model; poor generalisation","sections 3 to 7.3"
