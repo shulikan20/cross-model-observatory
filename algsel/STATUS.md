@@ -1,13 +1,19 @@
-# Research status, 25 December 2026, 13:33 UTC
+# Research status, 25 December 2026, 13:38 UTC
 
-**In one line:** two modest results are confirmed and drafted as short papers, three follow-ups repeated what was already known and were stopped, and one small re-analysis is running. There is no major discovery yet.
+**In one line:** two modest results are confirmed and drafted as short papers, three follow-ups added little beyond what was known and were stopped, and one promising new result is being tested on fresh models and data right now. There is no major discovery yet.
 
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
 ## Running now
-**On the Mac: C2b.** Safety detectors can be moved from one language model to another. Part of that is just shared word meaning. Does the rest, the part words cannot explain, move too?
-- **BeaverTails (first of three data sets): about 90% of it does** (0.90, 95% interval 0.88 to 0.91).
-- ToxicChat and XSTest are still being computed. This is an exploratory second look at stored data, so not yet a firm claim.
+**On the Mac: C3, a confirmation test.** Safety detectors can be moved from one language model to another. Part of that is just shared word meaning. Does the rest, the part words cannot explain, move too?
+
+**First look, today (exploratory): yes, about 90% of it,** on all three safety data sets.
+
+| | BeaverTails | ToxicChat | XSTest |
+|---|---|---|---|
+| share of the beyond-words part that survives the move | 90% | 89% | 91% |
+
+C3 repeats this with four other models and three new data sets (safety, sentiment, grammar), with the rules fixed in advance. My guess: 50% that it holds on all of them. If it fails, the claim stays out of the paper.
 
 ## Main results
 
@@ -30,6 +36,7 @@
 |---|---|
 | Does noise decide help or harm? | Larger batches shrink the help but never reverse it |
 | Does the fine-tuning method change which rule wins? | Hardly: 2 of 49 and 1 of 47 cases |
+| How many exceptions overturn a rule? | About nine at any data size, as a 2020 paper found |
 | Do wrong labels hide exceptions? | Theory from 2024 already implies the answer; not run |
 | Can we detect "the same computation" in two networks? | The striking pilot result was true by construction |
 
@@ -38,7 +45,7 @@
 - Two sentences in `PAPER.md` were wrong and were fixed today.
 
 ## Next
-1. Read C2b when it finishes. If all three data sets agree, test it once on data not used so far.
+1. Read C3 when it finishes, then close this line either way.
 2. Then choose the next question by reading, before any new experiment.
 3. Both drafts need an outside reader: `PAPER_baselines.md` (results 3 and 4) first, then `PAPER.md` (results 1 and 2).
 
