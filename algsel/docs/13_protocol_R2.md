@@ -51,3 +51,7 @@
 **What R2 can still add:** both rules fit the training data perfectly (there the shortcut is imperfect); 66 pairs with measured ease rather than one shortcut per dataset; whether *which rule wins* changes, and whether ease under the same method explains it; LoRA.
 **If the gate is passed,** the claim must be about those points, not about SGD differing from Adam.
 **Rival prediction to report:** SGD favours the simpler rule more than Adam does. Then the easier rule should win at least as often under SGD as under the baseline. Reported next to the gate, which does not change.
+
+## Fourth note, 25 December 2026, 03:52 UTC (no result read): LoRA and learning rate
+Alderete et al. 2026 (read in part) found that a 2 to 3 point gap between LoRA and full fine-tuning closed on their encoder once both learning rates were searched. The control in R2 changes the learning rate of AdamW, not of LoRA. **So if LoRA alone passes the gate,** the first follow-up is LoRA at a second learning rate (0.0001), before any claim about LoRA. The gate itself does not change.
+A further search (40 results, titles and abstract openings) found no comparison of LoRA and full fine-tuning over many pairs of equally valid rules. Closest by abstract: 2607.04510, where LoRA and full fine-tuning differ in whether a "misalignment persona" direction is used.

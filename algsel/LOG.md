@@ -1352,3 +1352,7 @@
 ## 2026-12-24 (23:31 UTC): R2 continues
 - The run was stopped by the container's 2-hour limit, as expected, and restarted from the saved runs. Nothing read beyond the number of finished runs.
 - Two time stamps above are ahead of the clock: the entry marked 21:50 (and the third note of the protocol) was written at 21:37.
+
+## 2026-12-25 (03:52 UTC): R2 in progress; one more paper; Mac allowed again but offline
+- The user allowed the Mac again; it does not answer, so R2 continues in the container.
+- LoRA reading and what it means for R2: fourth note in `docs/13_protocol_R2.md`. No result read.
