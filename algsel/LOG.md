@@ -1418,3 +1418,10 @@
 - Kept share 0.90, 0.89, 0.91 on BeaverTails, ToxicChat, XSTest. Checks at chance (transferred embedding 0.48 to 0.53, untrained 0.49 to 0.54). Rule met; exploratory.
 - My ToxicChat guess (below 0.8) was wrong.
 - C3 (`docs/17_protocol_C3.md`): one confirmation with four new models and three new data sets, one of them grammar. My guess: 50% that all of it holds.
+
+## 2026-12-25 (13:49 UTC): programme paused; C3 stopped without a result; strategic review written
+- The user paused all new experiments. C3 had already ended at about 13:42 UTC, without an error message and not stopped by me. Only its data file and log exist: no states, no scores. Cause unknown. Not restarted.
+- Review: `docs/18_strategic_review.md`. Reading only, nothing run.
+- **C2b weighs less than I wrote this morning:** 2612.11554 reports moved detectors above text classifiers (0.937 against 0.875, 56 pairs).
+- "Are shared features the ones a model uses?" dropped after searching: already reported.
+- Proposed, not started: D1, a moved detector tested only on facts where source and target model differ. Our own B1 (12 December) speaks against finding much there.

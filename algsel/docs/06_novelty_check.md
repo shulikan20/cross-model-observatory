@@ -163,3 +163,20 @@ Claim checked: "how many exceptions a model needs before it gives up an easy imp
 | Oldfield et al. 2026, 2610.24613 | sections 1 to 3.3 | How much monitors need the model's **original run**: most is recoverable from altered runs of the **same** model, native access adds up to 0.014 AUROC. No transfer between models. They cite work in which activation methods do not consistently beat text-only ones. |
 
 **C2b search (25 December):** 50 results for lexical controls on transfer between models. Not found there: how much of the part beyond words survives a change of model. Titles and abstracts only.
+
+## Strategic review, 25 December 2026: moved detectors, and strategies read from inside
+| paper | how read | what it means for us |
+|---|---|---|
+| Ashuach et al. 2026, 2604.12373 | abstract and passages | A model's own state beats a peer's for facts, only where the models disagree. Compares probes trained separately; no moved probe in the parts read |
+| Lee 2026, 2612.40550 | abstract and passages | No such advantage in mathematics; includes word counts |
+| Alpman and Altun 2026, 2611.41870 | main text earlier; Table 18 today | Moved probes lose on target behaviour. Splits the loss into label disagreement and direction loss. Nearest to D1; no disagreement-only test found |
+| Chacon Menke and Galvan-Lopez 2026, 2612.11554 | passages | 56 pairs, seven behaviours; moved detector 0.937, best text classifier 0.875. Takes away much of C2b's message. Both models read the same fixed texts (their stated limit) |
+| Bakker and Louizos 2026, 2610.28366 | main text earlier; passages today | Predicts the target's own correctness; no split by whether the models disagree in the parts read |
+| Armstrong et al. 2026, 2611.12675 | passages | "Correctness" is the right answer among candidates, not what the target itself gets right |
+| Li et al. 2025, 2507.06445 | main text, no appendices | Predicts a network's rule from attention on ordinary data, for held-out networks, two tasks. Direct rival of the alternative direction |
+| Singh et al. 2025, 2503.05631 | first half | Two strategies compete and share parts. Anticipates much of strand A's framing |
+| Usama and Chang 2026, 2605.23315 | first half | Similar states, different reasoning; correctness probes move (66%) but ablation changes few answers |
+| Huang et al. 2025, 2505.11770 | sections 1 to 3 | Causal features predict correctness out of distribution |
+| 2508.00903, 2606.12138, 2602.22600 | abstracts | Shared or stable features matter most for predictions: that question is taken |
+
+Not found: a moved detector tested only where source and target differ (about 200 abstracts, the papers above).

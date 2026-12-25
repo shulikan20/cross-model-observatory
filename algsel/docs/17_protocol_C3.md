@@ -22,3 +22,5 @@
 **Expectation:** Aegis 80%, SST-2 80%, CoLA 55% to reach 0.8 if readable (CoLA readable: 75%). Confirmed overall: about 50%.
 **Limits:** four small models; averaged states; "beyond words" is relative to two word-level methods. Shared *information* in matching geometry is not shared *processing*.
 **Cost:** about an hour and a half on the Mac, 14 GB of downloads, deleted afterwards.
+
+**Outcome (25 December 2026):** not completed. The process ended before any states or scores existed; cause unknown. Not restarted (D-024). No claim may rest on C3.

@@ -1,19 +1,14 @@
-# Research status, 25 December 2026, 13:38 UTC
+# Research status, 25 December 2026, 13:49 UTC
 
-**In one line:** two modest results are confirmed and drafted as short papers, three follow-ups added little beyond what was known and were stopped, and one promising new result is being tested on fresh models and data right now. There is no major discovery yet.
+**In one line:** two modest results are confirmed and drafted as short papers. All experiments are paused. A strategic review found one new question worth a small test. There is no major discovery yet.
 
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
 ## Running now
-**On the Mac: C3, a confirmation test.** Safety detectors can be moved from one language model to another. Part of that is just shared word meaning. Does the rest, the part words cannot explain, move too?
+**Nothing.** Experiments are paused.
 
-**First look, today (exploratory): yes, about 90% of it,** on all three safety data sets.
-
-| | BeaverTails | ToxicChat | XSTest |
-|---|---|---|---|
-| share of the beyond-words part that survives the move | 90% | 89% | 91% |
-
-C3 repeats this with four other models and three new data sets (safety, sentiment, grammar), with the rules fixed in advance. My guess: 50% that it holds on all of them. If it fails, the claim stays out of the paper.
+- **C3 stopped before giving any result,** and I do not know why. It was meant to confirm that about 90% of what words cannot explain in a safety detector also moves to another model (seen on three data sets, exploratory). I advise against restarting it: a December 2026 paper already carries much of the message.
+- **The review** is in `docs/18_strategic_review.md`.
 
 ## Main results
 
@@ -45,8 +40,8 @@ C3 repeats this with four other models and three new data sets (safety, sentimen
 - Two sentences in `PAPER.md` were wrong and were fixed today.
 
 ## Next
-1. Read C3 when it finishes, then close this line either way.
-2. Then choose the next question by reading, before any new experiment.
-3. Both drafts need an outside reader: `PAPER_baselines.md` (results 3 and 4) first, then `PAPER.md` (results 1 and 2).
+1. **Proposed, waiting for a go-ahead:** one test of whether a detector moved to another model reads that model's own state or only the text (D1 in the review).
+2. If it fails, experiments end and the note on baselines is finished.
+3. Both drafts still need an outside reader: `PAPER_baselines.md` first, then `PAPER.md`.
 
 Everything in detail: `REPORT.md`. Every prediction and outcome: `LOG.md`. No paid computing used.
