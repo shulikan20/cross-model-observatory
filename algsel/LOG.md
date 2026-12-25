@@ -1356,3 +1356,7 @@
 ## 2026-12-25 (03:52 UTC): R2 in progress; one more paper; Mac allowed again but offline
 - The user allowed the Mac again; it does not answer, so R2 continues in the container.
 - LoRA reading and what it means for R2: fourth note in `docs/13_protocol_R2.md`. No result read.
+
+## 2026-12-25 (04:14 UTC): R2 control moved to the Mac
+- The Mac runs all 234 control runs on its processor with the same model version and library versions; there it reproduces a stored cloud run of R1 (same T, code length within 1%).
+- Decided before looking: **the Mac's control runs are the ones used.** If the cloud reaches the control as well, its copies serve only to check that the machines agree.
