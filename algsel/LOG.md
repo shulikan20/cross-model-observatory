@@ -1425,3 +1425,8 @@
 - **C2b weighs less than I wrote this morning:** 2612.11554 reports moved detectors above text classifiers (0.937 against 0.875, 56 pairs).
 - "Are shared features the ones a model uses?" dropped after searching: already reported.
 - Proposed, not started: D1, a moved detector tested only on facts where source and target model differ. Our own B1 (12 December) speaks against finding much there.
+
+## 2026-12-25 (14:00 UTC): D1 approved by the user and registered (`docs/19_protocol_D1.md`)
+- Two flaws in the proposed rules found with made-up models, before any real data: the key control favours a gain by construction, and B's own detector knows B's labels. Rules changed openly in the protocol.
+- Prediction: does not read the target 45%, reads it 20%, in between 15%, not readable 20%.
+- Two further papers checked in passages (CHORD 2610.38314; Aijaz et al. 2611.41565): neither splits by disagreement.

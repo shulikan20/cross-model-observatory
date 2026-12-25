@@ -27,3 +27,7 @@ algsel/runs/C3_beyond/pool/
 algsel/runs/C3_beyond/data.json
 algsel/runs/C3_beyond/*.log
 algsel/runs/C2_monitor/*.log
+algsel/runs/D1_whose/hf/
+algsel/runs/D1_whose/*.npz
+algsel/runs/D1_whose/*.log
+algsel/runs/D1_whose/*_answers.json
