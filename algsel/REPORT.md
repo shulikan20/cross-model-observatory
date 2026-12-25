@@ -64,6 +64,9 @@ When two strategies can each solve the training data, there are two separate que
 | 45 | **Safety probes move well between four unrelated small models, and how much of that is mere word meaning depends on the data set.** Share of the deep transfer reached by embeddings alone: ToxicChat 0.87 [0.85, 0.89], BeaverTails 0.65 [0.59, 0.70], XSTest 0.60 [0.51, 0.67]; by word counts without a network 0.94, 0.81, 0.63 | investigative, rules fixed beforehand: MIXED; control passed only just (0.598 against 0.6) (C2) |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
+### D1: a detector moved to another model misses most of what is specific to that model (investigative)
+On all facts the moved detector scores 0.848 against 0.888 for the target's own. On facts that only one of the two models gets right it scores 0.537 against 0.672, and the target's plain confidence (0.646, no labels) beats it. By the registered rule it "does not read the target", but narrowly: 22% of the own detector's edge, limit 25%. Within kinds of facts it is 42% (exploratory). Details: `docs/20_result_D1_and_next.md`.
+
 ## Hypothesis board
 
 | id | claim | status |

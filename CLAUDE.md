@@ -31,7 +31,7 @@ The earlier four-step plan is done: literature on the interaction (partly antici
 3. **Three strands, kept apart, with no common theory:** strategy selection (the original question), representation drift (closed; E23 confirmed that the helper stops the growth), and cross-model baselines (closed; R1-X-1b confirmed it).
 4. **Two separate short write-ups exist as drafts:** `algsel/PAPER.md` (drift and helper) and `algsel/PAPER_baselines.md`.
 5. **Rule choice in fine-tuned language models is stopped** by its gate (R1, D-013). The fine-tuning method (AdamW, SGD, LoRA) does not change it either (R2, D-015). The number of exceptions, not their share, makes a model give up an easy imperfect rule (R3, D-018); known in outline. Closed.
-6. **All experiments are paused** (D-024). Strategic review: `algsel/docs/18_strategic_review.md`. One experiment is proposed there (D1); it starts only when the user agrees.
+6. **No experiment starts without the user's go-ahead** (D-024). Strategic review: `algsel/docs/18_strategic_review.md`. D1 is done: borderline, "a moved detector does not read the target model" (D-025). D2 is proposed in `algsel/docs/20_result_D1_and_next.md`.
 7. **For every proposed experiment,** say what larger question it serves, what decision its result changes, and when to stop. Exclude outcomes that are certain in advance.
 8. **Keep `algsel/PAPER.md` honest:** only confirmed claims, with what was already known marked as such.
 

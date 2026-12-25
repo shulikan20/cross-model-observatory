@@ -33,3 +33,5 @@ Reported beside it, without weight: the reverse map (B's states sent into A's sp
 ## Two more papers checked before the run (passages)
 - CHORD (2610.38314) moves detectors to unseen models and scores them on the target's own errors, where each model reads its own answers. No split by disagreement in the parts read.
 - Aijaz et al. (2611.41565): what models do not know overlaps strongly between models, what they know much less. So disagreement items are where the question lies.
+
+**Outcome:** "does not read the target", borderline (share 0.218, limit 0.25). Details and caveats: `20_result_D1_and_next.md`.

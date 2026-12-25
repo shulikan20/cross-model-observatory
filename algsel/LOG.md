@@ -1430,3 +1430,10 @@
 - Two flaws in the proposed rules found with made-up models, before any real data: the key control favours a gain by construction, and B's own detector knows B's labels. Rules changed openly in the protocol.
 - Prediction: does not read the target 45%, reads it 20%, in between 15%, not readable 20%.
 - Two further papers checked in passages (CHORD 2610.38314; Aijaz et al. 2611.41565): neither splits by disagreement.
+
+## 2026-12-25 (19:43 UTC): D1 result: does not read the target, borderline
+- Run on the Mac, 14:01 to 15:53 UTC. A second copy started in the container because the Mac's download looked stuck; it was cut off by a restart, gave nothing and was removed.
+- Disagreement facts: moved 0.537 [0.518, 0.557], own 0.672 [0.654, 0.689], confidence 0.646. Share 0.218 [0.103, 0.329]; readable (premium 0.128, kept 0.950).
+- My top guess (45%) was right, but by a small margin.
+- **Exploratory check** (`analysis/d1b_robustness.py`): within kinds of facts the share is 0.42 [0.28, 0.56], so the verdict depends on how one counts. Stable both ways: moved is below own, and below plain confidence by about 0.10.
+- D2 written down as a proposal (`docs/20_result_D1_and_next.md`). Not started.

@@ -1,14 +1,11 @@
-# Research status, 25 December 2026, 13:49 UTC
+# Research status, 25 December 2026, 19:43 UTC
 
-**In one line:** two modest results are confirmed and drafted as short papers. All experiments are paused. A strategic review found one new question worth a small test. There is no major discovery yet.
+**In one line:** two modest results are confirmed and drafted as short papers. A new small test (D1) gave an interesting but borderline result. There is no major discovery yet.
 
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
 ## Running now
-**Nothing.** Experiments are paused.
-
-- **C3 stopped before giving any result,** and I do not know why. It was meant to confirm that about 90% of what words cannot explain in a safety detector also moves to another model (seen on three data sets, exploratory). I advise against restarting it: a December 2026 paper already carries much of the message.
-- **The review** is in `docs/18_strategic_review.md`.
+**Nothing.** D1 finished today; the next step (D2) is only a proposal.
 
 ## Main results
 
@@ -20,6 +17,7 @@
 | 4 | **For safety detectors it depends on the data.** Word layer: 87% on ToxicChat, 65% on BeaverTails. Simple word counts: 94% and 81%. | One run, mixed by the rules set beforehand; its control passed only just |
 | 5 | **Between two equal routes, the one that is faster to learn alone usually wins.** In the toy networks this can reverse; in fine-tuned language models it held in all 55 clear cases (one of them mixed). | The language-model part was already published (2021) |
 | 6 | **About nine exceptions make a model drop an easy, imperfect rule,** whether it sees 128 or 2,048 sentences. | One small model; repeats a 2020 finding |
+| 7 | **A detector moved to another model misses most of what is specific to that model.** Overall it scores 0.85 against 0.89 for the model's own. On facts only one of the two models knows: 0.54 against 0.67. Plain confidence does better there (0.65). | One run, four small models. The verdict passed only just, and depends partly on how one counts |
 
 ## What limits this
 - **Result 1 is not a practical advance.** With Adam, the usual training method, a known simple trick does as well. The repair itself is a known method used in a new place.
@@ -33,6 +31,7 @@
 | Does the fine-tuning method change which rule wins? | Hardly: 2 of 49 and 1 of 47 cases |
 | How many exceptions overturn a rule? | About nine at any data size, as a 2020 paper found |
 | Do wrong labels hide exceptions? | Theory from 2024 already implies the answer; not run |
+| Confirming that 90% of what words cannot explain also moves (C3) | Stopped before any result, cause unknown; a December 2026 paper already carries much of the message |
 | Can we detect "the same computation" in two networks? | The striking pilot result was true by construction |
 
 ## Corrected along the way
@@ -40,8 +39,7 @@
 - Two sentences in `PAPER.md` were wrong and were fixed today.
 
 ## Next
-1. **Proposed, waiting for a go-ahead:** one test of whether a detector moved to another model reads that model's own state or only the text (D1 in the review).
-2. If it fails, experiments end and the note on baselines is finished.
-3. Both drafts still need an outside reader: `PAPER_baselines.md` first, then `PAPER.md`.
+1. **Proposed, waiting for a go-ahead:** D2, models trained to keep a secret that the text cannot reveal. Can a detector from one model find it in another? Starts with a literature check. See `docs/20_result_D1_and_next.md`.
+2. Both drafts still need an outside reader: `PAPER_baselines.md` first, then `PAPER.md`.
 
 Everything in detail: `REPORT.md`. Every prediction and outcome: `LOG.md`. No paid computing used.

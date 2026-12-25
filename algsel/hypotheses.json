@@ -762,5 +762,27 @@
     "C2: MIXED, stop"
    ]
   ]
+ },
+ {
+  "id": "H29",
+  "statement": "A correctness detector moved between language models does not read what is specific to the target model",
+  "mode": "investigative",
+  "registered": "2026-12-25",
+  "tests": [
+   "D1"
+  ],
+  "prediction": "docs/19_protocol_D1.md: 45% does not read, 20% reads, 15% in between, 20% not readable",
+  "kill": "moved score above 0.5 with share at least one half",
+  "status": "supported by the registered rule, borderline (share 0.218, limit 0.25); 0.42 within kinds of facts (exploratory)",
+  "history": [
+   [
+    "2026-12-25",
+    "registered in the protocol"
+   ],
+   [
+    "2026-12-25",
+    "D1: does not read the target, borderline"
+   ]
+  ]
  }
 ]
