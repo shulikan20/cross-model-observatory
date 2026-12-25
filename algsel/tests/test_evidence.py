@@ -23,3 +23,11 @@ def test_fresh_stream():
         s += a; y += b
     B = [read_back(t) for t in s]; assert all(int(b[h]) == l for b, l in zip(B, y))
     assert abs(sum(int(b[e]) != l for b, l in zip(B, y)) / len(y) - .1) < .015 and len(set(s)) > .99 * len(s)
+
+
+def test_cells_give_exact_counts_and_own_pool_matches_stream():
+    import json
+    for N, K in json.load(open("configs/R3_count.json"))["cells"]:
+        s, y, w = E.pool(N, K / N, random.Random("train-0"), e, h); assert sum(w) == K
+    it = E.stream(128, 4 / 128, 16, random.Random("train-0"), e, h); seen = {t for _ in range(8) for t in next(it)[0]}
+    s, y, w = E.pool(128, 4 / 128, random.Random("train-0"), e, h); assert {a for a, x in zip(s, w) if x} <= seen

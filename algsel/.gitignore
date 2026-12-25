@@ -2,3 +2,4 @@ runs/*/raw/
 __pycache__/
 *.tmp
 data/
+runs/R3_count/*.log

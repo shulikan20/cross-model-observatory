@@ -123,3 +123,6 @@ Alderete2026,"Alderete, Betageri, Flynn, Greenhalgh, Rubin, Annam",2026,arXiv,ht
 Marty2026,"Marty, Elmoznino, Gagnon, Kasetty, Nishikawa-Toomey, Mittal, Lajoie, Sridhar",2026,arXiv,https://arxiv.org/abs/2603.25839,"code length predicts the data size at which a network moves from an easy to a harder feature; MLP on images",full
 Tu2020,"Tu, Lalwani, Gella, He",2020,TACL,https://arxiv.org/abs/2007.06778,"pretrained models overcome spurious correlations through few counterexamples; longer fine-tuning helps","passages on training length and data size"
 Bandel2022,"Bandel, Goldberg, Elazar",2022,EMNLP Findings,https://arxiv.org/abs/2210.12673,"larger models and longer fine-tuning rely less on lexical overlap","passages on training length"
+Souly2025,"Souly et al.",2025,arXiv,https://arxiv.org/abs/2510.07192,"poisoning needs a near-constant number of samples, also in fine-tuning","main text without the last part"
+Metinov2026,Metinov,2026,arXiv,https://arxiv.org/abs/2612.29300,"clean text that contradicts the trigger raises the number of poisons needed","sections 1 to 4 and part of 5"
+Friedman2026,"Friedman, Harnad, Shi",2026,BUCLD,https://arxiv.org/abs/2601.12179,"Tolerance Principle predicts a small language model poorly","up to Experiment 2"

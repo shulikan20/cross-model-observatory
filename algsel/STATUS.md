@@ -2,7 +2,7 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** a small exploratory check for the next question (R3): when a model gives up an easy but imperfect rule, is it because it saw more different examples or because it trained longer? R2 (does the fine-tuning method change which rule wins?) finished on 25 December: no, see below.
+**Running now:** R3. When an easy rule is sometimes wrong, how many exceptions make a language model switch to a harder, always correct rule: a fixed number, or a fixed share of the data? R2 (does the fine-tuning method change which rule wins?) finished on 25 December: no, see below.
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
@@ -41,7 +41,7 @@ When fine-tuning examples fit two rules, does the model always adopt the rule th
 
 ## Next
 1. Review both short drafts: `PAPER.md` and `PAPER_baselines.md`.
-2. Decide on R3 from the exploratory check, then write its protocol (D-015).
+2. Read R3 against its verdict rules (`docs/14_protocol_R3.md`).
 
 Reasons and all options compared: `docs/07_programme_review.md`.
 

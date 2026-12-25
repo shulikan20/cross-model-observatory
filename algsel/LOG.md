@@ -1374,3 +1374,8 @@
 - **What they cannot tell:** whether the number of different examples or the number of steps matters. Tu et al. 2020 and Bandel et al. 2022 (passages on training length and data size read) find that longer fine-tuning weakens shortcuts, on the same data. No separation of the two found in 78 further search results (titles and abstract openings).
 - **Two explanations, opposite predictions.** Evidence: below some number of different examples the model keeps the easy rule however long it trains. Time: repeating few examples works like fresh ones at equal steps.
 - **Now, exploratory, seed 90 only:** 8 pairs, exceptions 5% and 15%, 128, 512 or always-new examples, 600 steps, Pythia-70M. Purpose: does a switch happen at all, and in which range. No claim will rest on it. If no fresh run switches, the design is unusable and is changed or dropped.
+
+## 2026-12-25 (06:17 UTC): R3 exploratory runs read; the question changes
+- 48 runs, seed 90. With always-new sentences the model ends with the hard rule in all 16 runs (share 0.55 to 1.00). With 128 repeated sentences and 5% exceptions it ends at 0.05 to 0.61, and more steps do not help, because the loss is zero. So the first question is answered in the expected way and is not worth a protocol.
+- Average final share by number of different exceptions: 6 of 128: 0.34; 19 of 128: 0.86; 26 of 512: 0.87; 77 of 512: 0.98. Number seems to matter more than share. **Exploratory.**
+- This meets three known laws that disagree. Protocol with their predictions, verdict rules and stop: `docs/14_protocol_R3.md`. The analysis recovers slopes of -0.25, 0, 0.45, 0.84 and 1 from made-up data.

@@ -1,0 +1,44 @@
+# Protocol R3: how many exceptions does it take to overturn an easy rule?
+
+*25 December 2026, 06:17 UTC. INVESTIGATIVE. Written before any run of this grid. Uses only seed 90 of `runs/R3_explore` as background.*
+
+**Larger question:** what decides which of two strategies a network learns. Here: an easy rule that is sometimes wrong against a harder rule that is always right.
+**Question:** when the data set grows, does the number of *different* exceptions needed to make the model follow the harder rule stay constant, or grow with it?
+**Decision this changes:** whether strategy choice is treated as a matter of absolute evidence or of proportion, and whether a second model is tested at all.
+
+## How we got here
+The first form of R3 (different examples or training steps?) was answered by the exploratory runs clearly enough, and not surprisingly: with 128 repeated sentences the model fits the exceptions, the loss reaches zero and learning stops. It is not pursued. In the same runs 19 exceptions in 128 sentences and 26 in 512 gave the same average share (0.86 and 0.87). Hence this question.
+
+## Rival predictions
+Slope of log(exceptions needed) on log(number of sentences), 128 to 2048:
+
+| account | slope |
+|---|---|
+| Constant number (Souly et al. 2025, poisoning; also in fine-tuning) | 0 |
+| Compression (Marty et al. 2026): exceptions overturn the rule once coding them costs a fixed number of bits | -0.2 to -0.4 for 30 to 110 bits |
+| Tolerance Principle (Yang 2016): a rule stands up to N / ln N exceptions | 0.84 |
+| Fixed share | 1 |
+
+## What is known
+- **Souly et al. 2025** (2510.07192, main text without the last part): about 250 poisoned documents suffice at any corpus size; in fine-tuning the number also matters, not the share. The trigger never occurs in clean text.
+- **Metinov 2026** (2612.29300, sections 1 to 4 and part of 5; preprint): with clean text that contradicts the trigger, the number needed rises steeply.
+- **Friedman et al. 2026** (2601.12179, up to Experiment 2): the Tolerance Principle predicts poorly in a small model trained from scratch; one rule with exceptions, no competing rule that explains them.
+- **Tu et al. 2020** (2007.06778, passages): pretrained models beat spurious correlations through a small number of counterexamples; number and share not separated in the passages read.
+- **Not found in 120 search results** (titles, abstracts of the first 12 per search): this scaling for two competing rules in a pretrained language model.
+
+## Design
+- Pythia-70M, AdamW 5e-6, batch 16. Label = hard rule. The easy rule agrees except in k sentences.
+- N = 128, 512, 2048 different sentences. k = 2, 4, 8, ... up to 32, 128, 256. 8 pairs, seeds 0 and 1: 320 runs.
+- **Training until fitted:** exceptions in the training set at 98% or more and loss below 0.02 for 100 steps in a row; at most 1500 steps. This keeps "too little training" apart from "too little evidence".
+- **Measure:** share of 128 new conflict sentences where the model follows the hard rule. **Exceptions needed:** where the average over the seeds reaches 0.5 (monotone fit, linear in log k).
+- Three of the 8 pairs (ending>sentiment, opener>samename, place>order) were not in the exploratory runs. Pairs that switched at once there were left out.
+
+## Verdict, fixed now
+Median slope over pairs with both N = 128 and N = 2048 located; 95% interval by resampling pairs.
+- **Count-like:** interval at or below 0.3. **Share-like:** at or above 0.6. **In between:** within 0.3 to 0.6. **Undecided** otherwise. **Unusable:** fewer than 5 pairs.
+- **Next step:** any of the first three is tested once on GPT-2 with new seeds and the same rules. Undecided: two more seeds, once. Unusable: stop.
+- **Secondary:** does the interval exclude 0 on the negative side (compression against constant)? Do the 3 new pairs agree? Share of runs not fitted.
+
+**Limits known now:** larger N also means more steps and more passes over the exceptions, so "number of exceptions" and "number of times seen" are not fully separated. The majority sentences fit both rules, so they never contradict the hard rule. One small model, artificial sentences.
+**Expectation:** count-like, about 60%, given the exploratory numbers and the poisoning results. That would extend a known regularity to competing rules, a modest result. Share-like would contradict it and matter more.
+**Cost:** about 4 to 5 hours on the Mac and the container together.
