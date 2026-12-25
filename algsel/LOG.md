@@ -1437,3 +1437,7 @@
 - My top guess (45%) was right, but by a small margin.
 - **Exploratory check** (`analysis/d1b_robustness.py`): within kinds of facts the share is 0.42 [0.28, 0.56], so the verdict depends on how one counts. Stable both ways: moved is below own, and below plain confidence by about 0.10.
 - D2 written down as a proposal (`docs/20_result_D1_and_next.md`). Not started.
+
+## 2026-12-25 (19:43 UTC): literature check for D2, nothing run
+- Moved deception detectors (2606.17229) and shared backdoor features (2606.07963) exist, but in both the text gives the label away. A test where it cannot was not found in about 65 abstracts and two papers read in passages.
+- D2 narrowed to one pair of models first. Waiting for the go-ahead.

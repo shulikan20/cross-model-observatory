@@ -36,3 +36,16 @@ The own-against-peer advantage on disagreement facts is known (Ashuach et al. 20
 - **Decision it changes:** whether label-free transfer can be trusted for hidden behaviour. If the moved detector finds it, D1's pessimism is limited to natural knowledge. If not, there is a clean warning for people who reuse monitors.
 - **Stop:** if B's own detector cannot find the secret, or if the literature check shows that this has been done. That check comes first; model organisms with hidden behaviour are an active field.
 - **Cost:** fine-tuning small models on the Mac, no money; time to be estimated after a first training run.
+
+## Literature check for D2 (same day; three searches, about 65 abstracts, two papers in passages)
+**The area is busy, but this exact test was not found.**
+- **Rift** (2606.17229, passages): a deception detector moves between three model families with relative representations, mean AUC 0.933. But honest and lying prompts are *different texts* (a role-play instruction against a plain question). The authors name this confound; matching prompt lengths breaks the transfer for one family.
+- **Shared backdoor features** (2606.07963, passages): a detector trained on one backdoor finds others within a model family, and similar features appear in three families. The label is again visible in the text: the trigger is there or not.
+- **Password locks** (2612.33995, abstract): locks trained into the same kind of model share a direction.
+- **Lie detectors on trained models** (2606.12618, abstract): detectors that work on instructed lies drop sharply on trained ones. A warning that D2 may end as "not readable".
+
+**What D2 would add:** a case where the text carries no information about the label, by construction, in both models. In the two papers read, the text does carry it.
+
+**Narrowed plan:** a pilot with one pair of models from different developers, in both directions. More pairs only if B's own detector finds the secret.
+
+**An outcome to exclude in advance:** the secrets must be drawn independently for A and B. If they overlapped, a detector following A's list would look as if it read B.
