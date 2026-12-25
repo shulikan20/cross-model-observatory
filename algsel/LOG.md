@@ -1409,3 +1409,7 @@
 - The control passed at 0.598 against 0.6. Recorded as a weak pass.
 - Consequence for `PAPER_baselines.md`: the result does not carry over to monitoring as a rule, it depends on the data set; and the recommendation gets a second baseline, word counts, because the embedding donor alone was too weak here.
 - Strand C is closed again. The 15 GB of downloaded models were deleted from the Mac; the averaged states (4 GB) stay there.
+
+## 2026-12-25 (13:31 UTC): C2b planned, exploratory second look at C2's stored data
+- Question: of the part of a safety probe that words cannot explain, how much survives the move to another model? Rules in `docs/16_plan_C2b.md`, fixed before this measure was computed. No new model or data.
+- Expectation: at least 0.8 kept on BeaverTails and XSTest (75%), less on ToxicChat (60%).

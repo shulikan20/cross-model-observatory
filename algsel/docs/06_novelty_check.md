@@ -160,3 +160,6 @@ Claim checked: "how many exceptions a model needs before it gives up an easy imp
 | Sadeghi & Becker 2026, 2611.19499 | whole text searched; part of the appendix | Probe transfer by linear maps, 81 to 91% kept. Controls: permuted labels. No embedding donor found. |
 | "False Sense of Security", 2509.03888 | sections 3 to 7.3 | Within one model, n-grams reach 0.84 to 1.00 accuracy on harmful against harmless prompts, near the probes; the first layer gives 94 to 98%. Safe and harmful prompts come from **different collections**, which makes word cues easy; ours are labelled within one collection. No transfer between models in the parts read. |
 | 2611.38465, 2610.37679, 2610.18408, 2610.35586 | abstracts | Within one model, n-grams, TF-IDF or lengths come close to safety probes on ordinary test sets; less so on XSTest. |
+| Oldfield et al. 2026, 2610.24613 | sections 1 to 3.3 | How much monitors need the model's **original run**: most is recoverable from altered runs of the **same** model, native access adds up to 0.014 AUROC. No transfer between models. They cite work in which activation methods do not consistently beat text-only ones. |
+
+**C2b search (25 December):** 50 results for lexical controls on transfer between models. Not found there: how much of the part beyond words survives a change of model. Titles and abstracts only.

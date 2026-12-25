@@ -132,3 +132,4 @@ Qiao2024,"Qiao, Low",2024,ICLR,https://arxiv.org/abs/2401.14846,"label noise str
 Bakker2026,"Bakker, Louizos",2026,arXiv,https://arxiv.org/abs/2610.28366,"anchored probes transfer between language models; no embedding or word baseline","main text; whole text searched for controls"
 Sadeghi2026,"Sadeghi, Becker",2026,arXiv,https://arxiv.org/abs/2611.19499,"probe and steering directions differ; probe transfer 81-91%","searched for controls; not read in full"
 FalseSense2025,"see arXiv",2025,arXiv,https://arxiv.org/abs/2509.03888,"n-grams match safety probes within one model; poor generalisation","sections 3 to 7.3"
+Oldfield2026,"Oldfield et al.",2026,arXiv,https://arxiv.org/abs/2610.24613,"monitors need little access to the original run; same model only","sections 1 to 3.3"
