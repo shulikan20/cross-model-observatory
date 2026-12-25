@@ -1368,3 +1368,9 @@
 - SGD: 11 of 198 pair runs did not end at 90%; the others had none.
 - Machines: 13 of 14 control runs repeated in the cloud had the same T; code length within 3.5%, share within 0.06.
 - **Exploratory, seen after the gate:** LoRA changes the order of ease in 15 pairs; in the 8 decided ones the winner is the rule easier under LoRA 7 times. For SGD 3 of 5. Suggests that a method acts through ease, if at all. Too few to claim.
+
+## 2026-12-25 (05:27 UTC): next question: do different examples or training steps make a model give up an easy, imperfect rule? (R3, exploratory start)
+- **First idea dropped as published:** "the switch from an easy imperfect rule to a hard exact one can be predicted from code lengths" is Marty et al. 2026 (2603.25839, read in full): r = 0.976 between predicted and observed switch size, small MLP on images, always trained to convergence.
+- **What they cannot tell:** whether the number of different examples or the number of steps matters. Tu et al. 2020 and Bandel et al. 2022 (passages on training length and data size read) find that longer fine-tuning weakens shortcuts, on the same data. No separation of the two found in 78 further search results (titles and abstract openings).
+- **Two explanations, opposite predictions.** Evidence: below some number of different examples the model keeps the easy rule however long it trains. Time: repeating few examples works like fresh ones at equal steps.
+- **Now, exploratory, seed 90 only:** 8 pairs, exceptions 5% and 15%, 128, 512 or always-new examples, 600 steps, Pythia-70M. Purpose: does a switch happen at all, and in which range. No claim will rest on it. If no fresh run switches, the design is unusable and is changed or dropped.
