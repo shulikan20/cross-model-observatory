@@ -149,5 +149,6 @@ Claim checked: "how many exceptions a model needs before it gives up an easy imp
 | Souly et al. 2025, 2510.07192 | main text; appendices F.3, F.4, J | Near-constant number for poisoning, also in fine-tuning. The trigger never contradicts clean text. |
 | Tu et al. 2020, 2007.06778 | in full | A few counterexamples matter in pretrained models. One data size; number and share not separated. |
 | Sagawa et al. 2020, 2005.04345 | main text in full, no appendices | Images, simulation, linear theory. Large models prefer the solution that memorises fewest points. In the theory the *hard* feature is noisy, so using it costs a fixed share of all points and the outcome depends on the **share** of exceptions. Total size is fixed (n = 3000), so number and share are not separated by experiment. They name a clean but more complex hard rule, our case, as future work. |
+| Qiao & Low 2024, 2401.14846 | main text to section 6.3; proofs and appendices not read | Linear theory and simulations: label noise makes the easy rule win more often. Their condition depends on the *number* of exceptions times (1 - 2 x noise), not on their share. Colour-MNIST agrees on the noise effect; real data sets show little of it. |
 
 **What this means:** a constant number is not ours to claim. A clear slope away from zero in a pretrained model was not found in these papers.

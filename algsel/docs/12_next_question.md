@@ -16,3 +16,7 @@ Criteria: `07_programme_review.md`. An experiment starts only after the closest 
 | Predict from code lengths when an easy imperfect rule loses | **Dropped, published** | Marty et al. 2026. |
 | Do different examples or training steps make a model give up an easy imperfect rule? | **Exploring** (R3, D-015) | Two explanations with opposite predictions; earlier papers vary both together or only one. |
 | Number or share of exceptions (R3_count) | **Done, stopped** (D-018) | A constant number is anticipated by Jha et al. 2020 (v1) in an LSTM; only another answer would be new. |
+| Do wrong labels hide the exceptions, so that the number needed grows with the data after all? | **Dropped before any run** | Printed as theory: in Qiao and Low 2024 (2401.14846, Theorem 4.2) the easy rule wins while (number of exceptions) x (1 - 2 x noise rate) x constant stays below a fixed gap. So a constant number, raised by 1/(1 - 2 x noise). A run would only confirm it. Other laws are conceivable (growth with the square root of the noisy examples), but nothing read makes them likely. |
+| Does teaching a model that one shortcut is unreliable change its trust in another? | **Not pursued** | One search only, no full reading. Not found there as a direct test, but no reason to expect either answer, and no decision depends on it. |
+
+**Where this leaves rule choice in fine-tuned models:** three pilots confirmed what was known and a fourth was settled by reading. The line is closed. Next: the two drafts, checked number by number against the stored outputs.

@@ -1,6 +1,6 @@
 # Probe transfer between language models needs a word-embedding baseline
 
-*Short note, draft 2, 24 December 2026. Marked (confirmatory) where measure, controls and limits were fixed in advance on models not used before. Nobody else has replicated this.*
+*Short note, draft 2, 24 December 2026; GPT-2 numbers checked against the stored scores on 25 December. Marked (confirmatory) where measure, controls and limits were fixed in advance on models not used before. Nobody else has replicated this.*
 
 ## Summary
 A linear map between two language models lets a probe (a simple classifier) trained on one model be used on the other. This has been read as a sign that the models share internal features (Chen et al. 2025). We ask how much of it needs the model's processing, and how much is already in its word embeddings.

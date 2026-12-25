@@ -1391,3 +1391,11 @@
 - 36 runs at 2048 sentences were not fitted by step 1500. Leaving them out keeps the verdict (5 pairs).
 - The cloud part hit its 2-hour limit twice; its last 9 runs were finished on the Mac.
 - Read today: Sagawa et al. 2020 (main text). Their theory makes the share matter when the *hard* rule is itself noisy; ours was exact.
+
+## 2026-12-25 (10:42 UTC): the noise question is dropped after reading; next, the two drafts
+- About 75 further search results (titles and abstracts) and one paper in main text. Reason in `docs/12_next_question.md`, D-019. Nothing was run.
+
+## 2026-12-25 (10:42 UTC): both drafts checked against the stored outputs
+- `PAPER.md` against the outputs of E16, E17, E19 to E23, T36, T42, T44, T48, T52, T53; `PAPER_baselines.md`, GPT-2 part, against `runs/r1x-chen-gpt2/score.json`. Not checked again: the Pythia, Oozeer, copying and outside-task numbers, and T49, T50, T51.
+- **Two errors in `PAPER.md`, fixed and listed there:** (1) "removing the shared gradient made the parity ten times slower" confused two comparisons of T53; the log entry of T53 had it right. (2) "All treated networks end up about equally fast" came from T36 (20 networks); in E17 (60 networks) repair plus helper has median 1,025 against 675 and 700. The main claims do not change.
+- All other numbers compared agree.

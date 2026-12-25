@@ -1,13 +1,13 @@
 # An easy unrelated task speeds up a hard one in a small transformer and stops its internal state from drifting
 
-*Draft 2, 23 December 2026. Numbers are from confirmatory runs on fresh initialisations unless marked (investigative) or (exploratory). None has been replicated by anyone else.*
+*Draft 3, 25 December 2026 (numbers checked against the stored outputs). Numbers are from confirmatory runs on fresh initialisations unless marked (investigative) or (exploratory). None has been replicated by anyone else.*
 
 ## Summary
 A small transformer trained with SGD on a hard task (the parity of 3 bits out of 16) sits on a long plateau before it learns. Mixing in examples of an easy task that says nothing about the hard one shortens the plateau 2.6 times, at the same total amount of data. We ask why.
 
 **During the plateau the network's final internal state grows,** mostly in a part that is the same for every input: ×1.69 in 400 steps. **With the helper it does not** (×1.01; 38 of 40 networks grow less). Random labels in place of the helper leave the growth as it was and slow learning down.
 
-**Stopping that drift directly, with no helper, speeds up the hard task 3.1 times** (60 of 60 networks), and the helper then adds nothing. Together this supports, but does not prove, that the helper works mainly by stopping the drift. All treated networks end up about equally fast, so two unrelated aids would also fail to add up. A second, weaker helper gives a small gain without stopping the growth, so this is not the only way a helper can help.
+**Stopping that drift directly, with no helper, speeds up the hard task 3.1 times** (60 of 60 networks), and the helper then no longer helps; it costs time. Together this supports, but does not prove, that the helper works mainly by stopping the drift. Each remedy alone brings the networks to about the same speed, so two unrelated aids could also fail to add up. A second, weaker helper gives a small gain without stopping the growth, so this is not the only way a helper can help.
 
 **The main damage comes from the part of the gradient that is shared by the whole batch.** Removing only that part gives the full gain. The growth is its visible trace, and a secondary cost in networks that have already drifted.
 
@@ -57,9 +57,9 @@ We hold the batch mean of that state at its initial value.
 | helper, ordinary network | ×2.43 | 85% |
 | helper, mean held | ×0.68 | 30% |
 
-(E17.) The helper's benefit is gone once the mean is held. This fits the explanation but is not proof of it: every treated network ends up about equally fast (574 to 675 steps against 1,925, T36, investigative), so any two aids that remove the same plateau would fail to add up.
+(E17.) The helper's benefit is gone once the mean is held. This fits the explanation but is not proof of it: the helper alone and the held mean alone end up about equally fast (medians 700 and 675 steps, against 2,150 untreated), so any two aids that remove the same plateau could fail to add up.
 
-In the repaired network the helper even costs time. Displaced parity examples may explain part of it, but halving the examples cost less in a separate test (×0.79, T36), and there the helper did no harm. The size of this cost is unsettled.
+In the repaired network the helper even costs time (median 1,025 steps). Displaced parity examples may explain part of it, but halving the examples cost less in a separate test (×0.79, T36), and there the helper did no harm. The size of this cost is unsettled.
 
 ### 2.4 The growth is driven by step noise
 - Growth depends on learning rate² ÷ batch size (measured with random labels, 12 networks). Three settings matched on that quantity grew alike (ratios 0.91 to 1.09), two unmatched ones did not (0.47 and 1.68), with nothing fitted (investigative, T44). It is not a free random walk, which would give 0.25 and 4 for the unmatched settings: the growth limits itself.
@@ -113,7 +113,7 @@ The interaction in 2.6 is a controlled demonstration of something that could hav
 - On copying from context the repair gives only ×1.17, and on another group's plateau task ×1.3 to ×1.4 (both investigative).
 - **The causal step from "growth stopped" to "learns faster" is supported, not proven** (2.3), and it covers one helper out of two (2.2).
 - E16 and E17 used one stream of training data for all networks, so their intervals cover the initialisation only. E19 to E23 used a separate stream for each network.
-- **The repair is not good everywhere.** With a cue that solves the training task perfectly, removing the shared gradient made the parity about ten times slower (0 of 20 helped, T53, investigative, not predicted, unexplained).
+- **The repair is not good everywhere.** With a cue that solves the training task perfectly, removing the shared gradient slowed the parity: medians went from 2,200 to 10,000 steps at a batch of 32 (the limit; 13 of 20 networks never learned), from 1,088 to 3,575 at 128 and from 775 to 2,312 at 512 (T53, investigative, not predicted, unexplained).
 - Noise does not decide whether a cue helps or harms: larger batches shrink the help but do not reverse it (T53, investigative).
 - "Not found in 49 papers" is not proof of novelty. Some papers were read only in part; `docs/06_novelty_check.md` says which.
 
@@ -124,6 +124,7 @@ The interaction in 2.6 is a controlled demonstration of something that could hav
 
 4. **"The helper works by preventing the growth" was written before it was measured.** It had been inferred from the repair. The direct measurement (E23) came after a reader asked for it. It held for one helper and not for the other.
 5. **"Random walk"** was our wording for the growth. Our own data rule out the free version.
+6. **Two sentences in draft 2 were wrong.** One said that removing the shared gradient made the parity ten times slower when a perfect cue is present. Tenfold is what the cue costs in a repaired network; the repair itself costs a factor of 3 to 4.5 there, or more. The other said that all treated networks are equally fast; in the confirmatory run, helper and repair together are slower than either alone.
 
 The common lesson: measure the quantity an explanation relies on, in every arm.
 
