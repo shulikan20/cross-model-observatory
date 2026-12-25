@@ -23,3 +23,18 @@
 
 **Expectation:** 0.8 or more on BeaverTails and XSTest (75%), lower on ToxicChat (60%).
 **Limits:** "beyond words" means beyond these two word-level methods trained on 840 (XSTest: 240) texts. A better word-level method might take more.
+
+## Outcome (25 December 2026, 13:36 UTC): SHARED BEYOND WORDS, exploratory
+| matched AUC | BeaverTails | ToxicChat | XSTest |
+|---|---|---|---|
+| target's own deep probe | 0.769 | 0.826 | 0.884 |
+| transferred deep probe | 0.740 | 0.789 | 0.849 |
+| transferred embedding probe (check, limit 0.55) | 0.478 | 0.502 | 0.525 |
+| own probe, untrained network | 0.538 | 0.490 | 0.506 |
+| **kept share** | **0.90 [0.88, 0.91]** | **0.89 [0.86, 0.91]** | **0.91 [0.88, 0.93]** |
+
+- All three are readable, and the rule for "shared beyond words" is met. About 90% of what words cannot explain survives the change of model.
+- My guess for ToxicChat (less than 0.8) was wrong.
+- The combined word-level score did *not* beat plain word counts on BeaverTails (0.773 against 0.774), so it is not clearly the stronger baseline I promised there. It did on ToxicChat (0.941 against 0.921) and XSTest (0.777 against 0.750).
+- **Not shown:** that the models *process* text alike. Two models may hold the same information about meaning, in a geometry that lines up, and compute it differently.
+- Next: one confirmation on unused models and data, `17_protocol_C3.md`.

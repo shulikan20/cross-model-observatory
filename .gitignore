@@ -22,4 +22,8 @@ runs/p2-org4-*/*.pt.tmp
 algsel/runs/C2_monitor/hf/
 algsel/runs/C2_monitor/pool/
 algsel/runs/C2_monitor/data.json
+algsel/runs/C3_beyond/hf/
+algsel/runs/C3_beyond/pool/
+algsel/runs/C3_beyond/data.json
+algsel/runs/C3_beyond/*.log
 algsel/runs/C2_monitor/*.log

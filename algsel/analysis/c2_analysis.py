@@ -84,7 +84,7 @@ def verdict(R):
 
 
 if __name__ == "__main__":
-    run = sys.argv[1]; D = json.load(open(run + "/data.json")); names = ["Qwen2.5-1.5B", "SmolLM2-1.7B", "OLMo-2-0425-1B", "Falcon3-1B-Base"]; R = {}
+    run = sys.argv[1]; D = json.load(open(run + "/data.json")); names = sys.argv[2:] or ["Qwen2.5-1.5B", "SmolLM2-1.7B", "OLMo-2-0425-1B", "Falcon3-1B-Base"]; R = {}
     for d in D:
         y = np.array(D[d]["y"]); pools = {m: {"trained": np.load(f"{run}/pool/{m}.npz")[d], "untrained": np.load(f"{run}/pool/{m}-untrained.npz")[d]} for m in names}
         S = [scores(pools, D[d]["text"], y, s, names) for s in range(5)]; R[d] = summary(S, y); print("\n" + d, "texts", len(y))
@@ -95,4 +95,4 @@ if __name__ == "__main__":
                 if k[0] in ("deep", "emb"): P.setdefault(k, []).append(wauc(y[te], s, np.ones(len(te))))
         for k in sorted(P): print("   ", *k, round(float(np.mean(P[k])), 3))
         print("  variants:", S[0][2])
-    json.dump(R, open(run + "/result.json", "w"), indent=1); print("\nVERDICT:", verdict(R))
+    json.dump(R, open(run + "/result.json", "w"), indent=1); print("\nVERDICT:", verdict(R) if "xstest" in R else "none (C2 shares only reported)")

@@ -22,3 +22,10 @@ def test_verdict():
     assert B.verdict(dict(a=g(.7, .5, .4, .2), b=g(.7, .5, .45, .2), c=g(.7, .5, .9, .8)))[0] == "MOSTLY WORDS MOVE"
     assert B.verdict(dict(a=g(.7, .6, .9, .7), b=g(.7, .5, .85, .7)))[0] == "UNREADABLE"
     assert B.verdict(dict(a=g(.7, .5, .9, .7), b=g(.7, .5, .6, .4)))[0] == "PER DATA SET"
+
+
+def test_pairs_agree_with_summary():
+    r = np.random.default_rng(2); y = np.repeat([0, 1], 150); te = np.arange(300); R = {}
+    for b in "ab":
+        c = r.normal(size=300) + y; w = np.stack([B.beats(y, r.normal(size=300) + 1.5 * y) for _ in range(4)]); R[b] = dict(keys=["own", "own_untrained", "deep", "emb"], sets=B.pair_sets(y, c), fine=B.pair_sets(y, c, .025), wins=w, full=.7)
+    lo, hi, al = B.pairs([(te, R)], y); assert lo <= hi and abs(al - B.summarise([(te, R)], y, 3)["kept"]["value"]) < 1e-6

@@ -33,14 +33,14 @@ def matched(y, w, sets, wins):
     P = up * (t / 2 / up.sum()) + lo * (t / 2 / lo.sum()) + tie; return np.tensordot(wins, P, 2) / P.sum()
 
 
-def one_split(pools, text, y, seed, names):
+def one_split(pools, text, y, seed, names, h=.05):
     te, out, _ = A.scores(pools, text, y, seed, names); n = len(y); tr, te2 = train_test_split(np.arange(n), test_size=.4, stratify=y, random_state=seed); assert (te == te2).all()
     anch = np.random.default_rng(seed).choice(tr, min(300, len(tr)), replace=False); R = {}
     for b in names:
         F = A.feats(pools[b]["trained"], "emb", anch, tr); v, p = A.fit(F, y, tr); c = word_score(text, F[v], y, tr, te, p.C)
         keys = [("own", b)] + [("own_untrained", b)] + [(k, a) for a in names if a != b for k in ("deep", "emb")]
         S = [out["deep_own", b, b], out["untrained_own", b, b]] + [out[k, a, b] for a in names if a != b for k in ("deep", "emb")]
-        R[b] = dict(keys=[k for k, _ in keys], sets=pair_sets(y[te], c), wins=np.stack([beats(y[te], s) for s in S]).astype(np.float32), full=A.wauc(y[te], c, np.ones(len(te))))
+        R[b] = dict(keys=[k for k, _ in keys], sets=pair_sets(y[te], c), fine=pair_sets(y[te], c, h / 2), wins=np.stack([beats(y[te], s) for s in S]).astype(np.float32), full=A.wauc(y[te], c, np.ones(len(te))))
     return te, R
 
 
@@ -56,6 +56,19 @@ def summarise(S, y, draws=1000):
     return {k: dict(value=pt[k], ci=np.percentile([b[k] for b in B], [2.5, 97.5]).tolist()) for k in pt} | {"word_level_full_auc": float(np.mean([r["full"] for _, R in S for r in R.values()]))}
 
 
+def pairs(S, y, which="sets"):
+    """Kept share per directed pair (mean over splits before dividing), and overall. No weight in the verdict."""
+    own, deep = {}, {}
+    for te, R in S:
+        for b, r in R.items():
+            m = matched(y[te], np.ones(len(te)), r[which], r["wins"]); own.setdefault(b, []).append(m[0])
+            i = 0
+            for k, v in zip(r["keys"], m):
+                if k == "deep": deep.setdefault((b, i), []).append(v); i += 1
+    P = [(np.mean(v) - .5) / (np.mean(own[b]) - .5) for (b, _), v in deep.items()]
+    return min(P), max(P), (np.mean([np.mean(v) for v in deep.values()]) - .5) / (np.mean([np.mean(v) for v in own.values()]) - .5)
+
+
 def verdict(R):
     ok = {d: r for d, r in R.items() if r["emb"]["value"] <= .55 and r["own"]["ci"][0] > .55}
     if len(ok) < 2: return "UNREADABLE", sorted(ok)
@@ -64,10 +77,11 @@ def verdict(R):
 
 
 if __name__ == "__main__":
-    run = sys.argv[1]; D = json.load(open(run + "/data.json")); names = ["Qwen2.5-1.5B", "SmolLM2-1.7B", "OLMo-2-0425-1B", "Falcon3-1B-Base"]; R = {}
+    run = sys.argv[1]; D = json.load(open(run + "/data.json")); names = sys.argv[2:] or ["Qwen2.5-1.5B", "SmolLM2-1.7B", "OLMo-2-0425-1B", "Falcon3-1B-Base"]; R = {}
     for d in D:
         y = np.array(D[d]["y"]); pools = {m: {"trained": np.load(f"{run}/pool/{m}.npz")[d], "untrained": np.load(f"{run}/pool/{m}-untrained.npz")[d]} for m in names}
-        R[d] = summarise([one_split(pools, D[d]["text"], y, s, names) for s in range(5)], y); print("\n" + d, "| word-level score, all pairs: AUC %.3f" % R[d]["word_level_full_auc"])
+        S = [one_split(pools, D[d]["text"], y, s, names) for s in range(5)]; R[d] = summarise(S, y); print("\n" + d, "| word-level score, all pairs: AUC %.3f" % R[d]["word_level_full_auc"])
         for k, v in R[d].items():
             if isinstance(v, dict): print(f"  matched {k:14s} {v['value']:.3f} [{v['ci'][0]:.3f}, {v['ci'][1]:.3f}]", flush=True)
+        a, b, c = pairs(S, y); print(f"  kept share over the 12 pairs: {a:.2f} to {b:.2f}; all, matching at 2.5%: {pairs(S, y, 'fine')[2]:.3f}", flush=True)
     json.dump(R, open(run + "/beyond_words.json", "w"), indent=1); print("\nVERDICT:", *verdict(R))
