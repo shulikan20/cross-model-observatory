@@ -60,6 +60,7 @@ When two strategies can each solve the training data, there are two separate que
 | 41 | **Noise does not decide whether a cue helps or harms.** Larger batches shrink the help from an 80% cue (×4.7 at a batch of 32, ×2.0 at 512) but never turn it into harm. With the shared gradient removed the help nearly disappears (×1.08, undecided). **Unexpected:** a *perfect* cue then slows the parity about tenfold (×0.10, 0 of 20 helped), so the repair is not good in every setting. | Investigative; the main prediction was not met, direction stopped (T53). The perfect-cue result was not predicted and has no explanation |
 | 42 | **In fine-tuned language models the easier rule wins.** Examples that fit two rules, 66 pairs, GPT-2 and Pythia-70M: in all 55 pairs with a clear difference in ease, no misprediction (54 hits, 1 mixed). The reversal of E6 does not appear here. | Investigative, gate fixed beforehand (R1): direction stopped. Known in substance (Lovering 2021). Two models, five data orders, one starting point each |
 | 43 | **The fine-tuning method hardly changes which rule wins.** Pythia-70M, 66 pairs, 3 seeds: against AdamW, SGD flips 2 of 49 pairs decided under both, LoRA 1 of 47, a doubled learning rate 0 of 53. Easier rule under the same method wins in 53/55, 50/51 and 53/56 decided pairs (baseline 53/58) | investigative, gate fixed beforehand: STOP (R2) |
+| 44 | **About nine exceptions overturn an easy but imperfect rule, whether there are 128 or 2048 sentences.** Pythia-70M, 8 rule pairs, 320 runs: slope of exceptions needed on data size -0.11 (95% interval -0.16 to 0.14); a fixed share would give 1. Repeats Jha et al. 2020 (LSTM) in a pretrained transformer; 36 runs at the largest size not fully fitted, verdict the same without them | investigative, rules fixed beforehand: COUNT-LIKE, STOP (R3) |
 | 9 | **The initial weights alone** predict the same-kind race winner only about 60% of the time (vs about 85% from isolated runs). | Exploratory, replicated on one held-out set |
 
 ## Hypothesis board
@@ -91,6 +92,7 @@ When two strategies can each solve the training data, there are two separate que
 | H23 | the build-up is a random walk driven by step noise, so the repair matters most at small batches | batch-size part **confirmed** (E19); dependence on rate² ÷ batch supported (T44); "random walk" **withdrawn** |
 | H25 | in fine-tuned language models, learning speed alone sometimes clearly mispredicts the adopted rule | **not supported** (R1): 0 of 55 clear pairs |
 | H26 | the fine-tuning method (AdamW, SGD, LoRA) changes which of two valid rules a language model adopts | **not supported** (R2): 2 and 1 flips, 6 needed |
+| H27 | the exceptions needed to overturn an easy rule grow with the size of the data set | **not supported** (R3): the number stays about the same |
 | H0 | adoption unrelated to isolated kinetics | **rejected** |
 
 ## Failures and diagnoses
@@ -133,7 +135,7 @@ When two strategies can each solve the training data, there are two separate que
 - **Transformer results depend on the setup** (output size, optimiser details): SGD needs momentum and warm-up to train; with gradient clipping active, results sit between plain SGD and Adam (T4).
 
 ## Next
-See D-013: the drift work and the rule-choice pilot are closed; the next question is chosen by reading first. What remains here is the write-up (`PAPER.md`). T22's measurement on images (sampling error) must be corrected before the image result is used for anything.
+See D-018: the drift work and rule choice in fine-tuned models (R1, R2, R3) are closed; the next question is chosen by reading first. What remains here is the write-up (`PAPER.md`). T22's measurement on images (sampling error) must be corrected before the image result is used for anything.
 
 Compute: the CPU container and the user's Mac, used in parallel. No paid cloud compute.
 

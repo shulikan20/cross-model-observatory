@@ -718,5 +718,27 @@
     "R2: gate STOP"
    ]
   ]
+ },
+ {
+  "id": "H27",
+  "statement": "The number of exceptions needed to overturn an easy imperfect rule in a pretrained language model grows with the size of the data set",
+  "mode": "investigative",
+  "registered": "2026-12-25",
+  "tests": [
+   "R3"
+  ],
+  "prediction": "docs/14_protocol_R3.md: slope 1 (share), 0.84 (Tolerance Principle), -0.2 to -0.4 (compression) or 0 (constant number)",
+  "kill": "95% interval of the median slope at or below 0.3",
+  "status": "not supported (R3): slope -0.11 (-0.16 to 0.14); constant number, as Jha et al. 2020 found in an LSTM",
+  "history": [
+   [
+    "2026-12-25",
+    "registered with the protocol; added to this file after the result"
+   ],
+   [
+    "2026-12-25",
+    "R3: COUNT-LIKE, stop"
+   ]
+  ]
  }
 ]

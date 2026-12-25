@@ -1385,3 +1385,9 @@
 - Reading Tu et al. in full led to Jha, Lovering and Pavlick 2020. Its first version tests R3's question in an LSTM and finds a mostly constant number, with dilution at 10 million examples. So my expected outcome (count-like, 60%) would not be new.
 - Follow-up rule changed before reading results (Amendment 1, D-017): a plain count-like verdict stops the direction.
 - Lesson: the search went by topic words of today ("poisoning", "exceptions"). The older words ("counterexamples", "data augmentation") would have found it, and I had already read the same authors' next paper.
+
+## 2026-12-25 (10:40 UTC): R3 read: COUNT-LIKE, stop. About nine exceptions, whatever the data size
+- Median slope -0.11 (-0.16 to 0.14), 7 pairs, 320 runs. Exceptions needed: 10.4, 9.2, 9.2 at 128, 512, 2048 sentences. My 60% guess was right, and by Amendment 1 it ends the direction: it repeats Jha et al. 2020 in a new setting.
+- 36 runs at 2048 sentences were not fitted by step 1500. Leaving them out keeps the verdict (5 pairs).
+- The cloud part hit its 2-hour limit twice; its last 9 runs were finished on the Mac.
+- Read today: Sagawa et al. 2020 (main text). Their theory makes the share matter when the *hard* rule is itself noisy; ours was exact.

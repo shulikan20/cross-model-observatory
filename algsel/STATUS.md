@@ -2,7 +2,7 @@
 
 **Question:** when a network could solve a task in either of two ways, what decides which one it learns, and does an easy clue help or hinder learning the harder way? This has led to a sharper one: what stalls a small transformer on a hard task?
 
-**Running now:** R3. When an easy rule is sometimes wrong, how many exceptions make a language model switch to a harder, always correct rule: a fixed number, or a fixed share of the data? A 2020 paper (Jha et al.) already found "mostly a fixed number" in a small LSTM, so that answer would only repeat it in a pretrained model; another answer would be new. R2 (does the fine-tuning method change which rule wins?) finished on 25 December: no, see below.
+**Running now:** nothing. R3 finished on 25 December and stopped by its rule (below). The next question is being chosen by reading.
 
 ## Main result
 **I found what stalls a small transformer trained with SGD, and removing it makes learning 3–5 times faster.**
@@ -32,6 +32,8 @@ When fine-tuning examples fit two rules, does the model always adopt the rule th
 
 **The training method hardly matters either (R2, 25 December).** Changing AdamW to SGD or LoRA flipped the winning rule in 2 of 49 and 1 of 47 pairs; doubling the learning rate flipped none of 53. Under every method the rule that is easier under that method wins in 91 to 98% of decided pairs. One small model, artificial sentences, both rules always correct. Published work does find that the optimiser matters when one rule is only mostly correct (Vasudeva 2025).
 
+**How many exceptions does it take (R3, 25 December)?** When the easy rule is sometimes wrong, about nine different exceptions make the model switch to the harder, always correct rule: 10 among 128 sentences, 9 among 512, 9 among 2048. So the number counts, not the share. This repeats a 2020 finding (Jha et al., small LSTM) in a pretrained model and is not a discovery. One small model, artificial sentences.
+
 ## Stopped on 23 December
 - **Noise as the thing that decides help or harm** (T53): larger batches shrink the help but never reverse it.
 - **A new project on "same computation"** (G1 pilot): its striking result was true by construction.
@@ -41,7 +43,7 @@ When fine-tuning examples fit two rules, does the model always adopt the rule th
 
 ## Next
 1. Review both short drafts: `PAPER.md` and `PAPER_baselines.md`.
-2. Read R3 against its verdict rules (`docs/14_protocol_R3.md`).
+2. Choose the next question by reading (`docs/12_next_question.md`). No run before its likely outcome is checked against print.
 
 Reasons and all options compared: `docs/07_programme_review.md`.
 

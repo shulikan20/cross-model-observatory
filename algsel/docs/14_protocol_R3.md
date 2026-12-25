@@ -57,3 +57,19 @@ Median slope over pairs with both N = 128 and N = 2048 located; 95% interval by 
 - **Extra description, not part of the verdict:** the slope per pair against how hard the hard rule is, since Jha et al. see more dilution for harder features. Eight pairs are too few for a claim.
 
 **Also read now:** Tu et al. 2020 in full (removes counterexamples at one data size; number and share not separated). Souly et al. 2025, the rest of the main text, appendices F.3, F.4 and J (their fit for fine-tuning: number needed grows like log log n; fewer needed at a higher learning rate).
+
+## Outcome (25 December 2026, 10:40 UTC): COUNT-LIKE, interval includes 0. Stop.
+All 320 runs, fixed analysis. **Median slope -0.11, 95% interval -0.16 to 0.14** (7 of 8 pairs; "tense>number" is already past one half at 2 exceptions of 128).
+
+| sentences | exceptions needed (geometric mean, 7 pairs) | as a share |
+|---|---|---|
+| 128 | 10.4 | 8.1% |
+| 512 | 9.2 | 1.8% |
+| 2048 | 9.2 | 0.45% |
+
+- **Ruled out in this setting:** a fixed share (1) and the Tolerance Principle (0.84). The compression range (-0.2 to -0.4) lies outside the interval, but only just, and one pair is in it (-0.34).
+- **New pairs:** -0.34, -0.11, 0.23. They agree with the verdict, not closely with each other.
+- **Not fitted:** 36 of 320 runs, all at 2048 sentences and mostly with few exceptions: the loss had not stayed below 0.02 for 100 steps by step 1500. With fitted runs only: 5 pairs, median -0.16, interval -0.39 to 0.11. Each seed alone: -0.03 and 0.04. All four versions give the same verdict.
+- **Harder rules (description only):** the two pairs with the rule "order" have the largest slopes (0.14, 0.23) and need the most exceptions (about 17 to 35). That is the direction Jha et al. report. Two pairs, one rule: no claim.
+- **Seeds differ a lot near the threshold** (for example 0.00 and 0.75 at 8 exceptions of 2048), so single thresholds are rough.
+- **Worth:** repeats Jha et al. 2020 (LSTM) and fits Souly et al. 2025 (poisoning), now for two competing rules in one small pretrained transformer. Not a discovery. No second model (Amendment 1).
