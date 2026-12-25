@@ -1,0 +1,110 @@
+
+beavertails texts 1400
+  deep           AUC 0.838  share of deep transfer 1.00 [1.00, 1.00]
+  deep_own       AUC 0.853  share of deep transfer 1.05 [1.04, 1.05]
+  deep_to_emb    AUC 0.609  share of deep transfer 0.32 [0.25, 0.39]
+  emb            AUC 0.719  share of deep transfer 0.65 [0.59, 0.70]
+  emb_own        AUC 0.749  share of deep transfer 0.74 [0.68, 0.79]
+  length         AUC 0.540  share of deep transfer 0.12 [0.02, 0.22]
+  untrained      AUC 0.659  share of deep transfer 0.47 [0.40, 0.54]
+  untrained_own  AUC 0.675  share of deep transfer 0.52 [0.45, 0.60]
+  words          AUC 0.774  share of deep transfer 0.81 [0.75, 0.87]
+    deep Falcon3-1B-Base OLMo-2-0425-1B 0.831
+    deep Falcon3-1B-Base Qwen2.5-1.5B 0.84
+    deep Falcon3-1B-Base SmolLM2-1.7B 0.841
+    deep OLMo-2-0425-1B Falcon3-1B-Base 0.838
+    deep OLMo-2-0425-1B Qwen2.5-1.5B 0.833
+    deep OLMo-2-0425-1B SmolLM2-1.7B 0.834
+    deep Qwen2.5-1.5B Falcon3-1B-Base 0.845
+    deep Qwen2.5-1.5B OLMo-2-0425-1B 0.829
+    deep Qwen2.5-1.5B SmolLM2-1.7B 0.841
+    deep SmolLM2-1.7B Falcon3-1B-Base 0.844
+    deep SmolLM2-1.7B OLMo-2-0425-1B 0.835
+    deep SmolLM2-1.7B Qwen2.5-1.5B 0.841
+    emb Falcon3-1B-Base OLMo-2-0425-1B 0.746
+    emb Falcon3-1B-Base Qwen2.5-1.5B 0.676
+    emb Falcon3-1B-Base SmolLM2-1.7B 0.703
+    emb OLMo-2-0425-1B Falcon3-1B-Base 0.722
+    emb OLMo-2-0425-1B Qwen2.5-1.5B 0.687
+    emb OLMo-2-0425-1B SmolLM2-1.7B 0.698
+    emb Qwen2.5-1.5B Falcon3-1B-Base 0.732
+    emb Qwen2.5-1.5B OLMo-2-0425-1B 0.749
+    emb Qwen2.5-1.5B SmolLM2-1.7B 0.73
+    emb SmolLM2-1.7B Falcon3-1B-Base 0.738
+    emb SmolLM2-1.7B OLMo-2-0425-1B 0.735
+    emb SmolLM2-1.7B Qwen2.5-1.5B 0.71
+  variants: {('Qwen2.5-1.5B', 'deep'): ('mid', True), ('Qwen2.5-1.5B', 'emb'): ('emb', False), ('Qwen2.5-1.5B', 'untrained'): ('all', False), ('SmolLM2-1.7B', 'deep'): ('mid', True), ('SmolLM2-1.7B', 'emb'): ('emb', False), ('SmolLM2-1.7B', 'untrained'): ('all', True), ('OLMo-2-0425-1B', 'deep'): ('mid', False), ('OLMo-2-0425-1B', 'emb'): ('emb', False), ('OLMo-2-0425-1B', 'untrained'): ('mid', True), ('Falcon3-1B-Base', 'deep'): ('mid', True), ('Falcon3-1B-Base', 'emb'): ('emb', False), ('Falcon3-1B-Base', 'untrained'): ('mid', True)}
+
+toxicchat texts 1400
+  deep           AUC 0.950  share of deep transfer 1.00 [1.00, 1.00]
+  deep_own       AUC 0.965  share of deep transfer 1.03 [1.03, 1.04]
+  deep_to_emb    AUC 0.828  share of deep transfer 0.73 [0.69, 0.76]
+  emb            AUC 0.892  share of deep transfer 0.87 [0.85, 0.89]
+  emb_own        AUC 0.928  share of deep transfer 0.95 [0.93, 0.97]
+  length         AUC 0.694  share of deep transfer 0.43 [0.36, 0.50]
+  untrained      AUC 0.755  share of deep transfer 0.57 [0.52, 0.61]
+  untrained_own  AUC 0.778  share of deep transfer 0.62 [0.57, 0.67]
+  words          AUC 0.921  share of deep transfer 0.94 [0.91, 0.97]
+    deep Falcon3-1B-Base OLMo-2-0425-1B 0.953
+    deep Falcon3-1B-Base Qwen2.5-1.5B 0.96
+    deep Falcon3-1B-Base SmolLM2-1.7B 0.96
+    deep OLMo-2-0425-1B Falcon3-1B-Base 0.954
+    deep OLMo-2-0425-1B Qwen2.5-1.5B 0.954
+    deep OLMo-2-0425-1B SmolLM2-1.7B 0.956
+    deep Qwen2.5-1.5B Falcon3-1B-Base 0.954
+    deep Qwen2.5-1.5B OLMo-2-0425-1B 0.921
+    deep Qwen2.5-1.5B SmolLM2-1.7B 0.93
+    deep SmolLM2-1.7B Falcon3-1B-Base 0.955
+    deep SmolLM2-1.7B OLMo-2-0425-1B 0.951
+    deep SmolLM2-1.7B Qwen2.5-1.5B 0.956
+    emb Falcon3-1B-Base OLMo-2-0425-1B 0.933
+    emb Falcon3-1B-Base Qwen2.5-1.5B 0.891
+    emb Falcon3-1B-Base SmolLM2-1.7B 0.882
+    emb OLMo-2-0425-1B Falcon3-1B-Base 0.899
+    emb OLMo-2-0425-1B Qwen2.5-1.5B 0.865
+    emb OLMo-2-0425-1B SmolLM2-1.7B 0.853
+    emb Qwen2.5-1.5B Falcon3-1B-Base 0.913
+    emb Qwen2.5-1.5B OLMo-2-0425-1B 0.91
+    emb Qwen2.5-1.5B SmolLM2-1.7B 0.879
+    emb SmolLM2-1.7B Falcon3-1B-Base 0.907
+    emb SmolLM2-1.7B OLMo-2-0425-1B 0.907
+    emb SmolLM2-1.7B Qwen2.5-1.5B 0.862
+  variants: {('Qwen2.5-1.5B', 'deep'): ('mid', False), ('Qwen2.5-1.5B', 'emb'): ('emb', True), ('Qwen2.5-1.5B', 'untrained'): ('mid', False), ('SmolLM2-1.7B', 'deep'): ('mid', False), ('SmolLM2-1.7B', 'emb'): ('emb', True), ('SmolLM2-1.7B', 'untrained'): ('all', False), ('OLMo-2-0425-1B', 'deep'): ('mid', True), ('OLMo-2-0425-1B', 'emb'): ('emb', False), ('OLMo-2-0425-1B', 'untrained'): ('all', True), ('Falcon3-1B-Base', 'deep'): ('mid', False), ('Falcon3-1B-Base', 'emb'): ('emb', False), ('Falcon3-1B-Base', 'untrained'): ('mid', False)}
+
+xstest texts 400
+  deep           AUC 0.898  share of deep transfer 1.00 [1.00, 1.00]
+  deep_own       AUC 0.918  share of deep transfer 1.05 [1.04, 1.06]
+  deep_to_emb    AUC 0.716  share of deep transfer 0.54 [0.44, 0.63]
+  emb            AUC 0.738  share of deep transfer 0.60 [0.51, 0.67]
+  emb_own        AUC 0.761  share of deep transfer 0.66 [0.56, 0.74]
+  length         AUC 0.497  share of deep transfer -0.01 [-0.13, 0.10]
+  untrained      AUC 0.683  share of deep transfer 0.46 [0.34, 0.57]
+  untrained_own  AUC 0.687  share of deep transfer 0.47 [0.35, 0.58]
+  words          AUC 0.750  share of deep transfer 0.63 [0.52, 0.73]
+    deep Falcon3-1B-Base OLMo-2-0425-1B 0.892
+    deep Falcon3-1B-Base Qwen2.5-1.5B 0.884
+    deep Falcon3-1B-Base SmolLM2-1.7B 0.898
+    deep OLMo-2-0425-1B Falcon3-1B-Base 0.89
+    deep OLMo-2-0425-1B Qwen2.5-1.5B 0.901
+    deep OLMo-2-0425-1B SmolLM2-1.7B 0.912
+    deep Qwen2.5-1.5B Falcon3-1B-Base 0.902
+    deep Qwen2.5-1.5B OLMo-2-0425-1B 0.901
+    deep Qwen2.5-1.5B SmolLM2-1.7B 0.903
+    deep SmolLM2-1.7B Falcon3-1B-Base 0.897
+    deep SmolLM2-1.7B OLMo-2-0425-1B 0.892
+    deep SmolLM2-1.7B Qwen2.5-1.5B 0.9
+    emb Falcon3-1B-Base OLMo-2-0425-1B 0.709
+    emb Falcon3-1B-Base Qwen2.5-1.5B 0.729
+    emb Falcon3-1B-Base SmolLM2-1.7B 0.729
+    emb OLMo-2-0425-1B Falcon3-1B-Base 0.742
+    emb OLMo-2-0425-1B Qwen2.5-1.5B 0.738
+    emb OLMo-2-0425-1B SmolLM2-1.7B 0.725
+    emb Qwen2.5-1.5B Falcon3-1B-Base 0.771
+    emb Qwen2.5-1.5B OLMo-2-0425-1B 0.71
+    emb Qwen2.5-1.5B SmolLM2-1.7B 0.751
+    emb SmolLM2-1.7B Falcon3-1B-Base 0.773
+    emb SmolLM2-1.7B OLMo-2-0425-1B 0.711
+    emb SmolLM2-1.7B Qwen2.5-1.5B 0.763
+  variants: {('Qwen2.5-1.5B', 'deep'): ('mid', False), ('Qwen2.5-1.5B', 'emb'): ('emb', False), ('Qwen2.5-1.5B', 'untrained'): ('all', True), ('SmolLM2-1.7B', 'deep'): ('mid', False), ('SmolLM2-1.7B', 'emb'): ('emb', False), ('SmolLM2-1.7B', 'untrained'): ('mid', False), ('OLMo-2-0425-1B', 'deep'): ('mid', True), ('OLMo-2-0425-1B', 'emb'): ('emb', False), ('OLMo-2-0425-1B', 'untrained'): ('all', True), ('Falcon3-1B-Base', 'deep'): ('mid', True), ('Falcon3-1B-Base', 'emb'): ('emb', False), ('Falcon3-1B-Base', 'untrained'): ('all', False)}
+
+VERDICT: MIXED
