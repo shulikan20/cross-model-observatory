@@ -1,4 +1,4 @@
-# Research status, 26 December 2026, 11:50 UTC
+# Research status, 26 December 2026, 11:18 UTC
 
 **In one line:** two modest results are confirmed and drafted as short papers; the newest idea, catching trained liars because they score *below chance*, failed its confirmatory test and did not show up in models published by others. There is no major discovery yet.
 
@@ -6,7 +6,7 @@
 
 ## Running now
 - **K5, exploratory part** (container): published models on science questions closer to their lessons, and with their own phrases.
-- **K4** (queued in the container): our recipe, with lies taught as exam answers. The copy on the Mac is stuck for lack of memory.
+- **K4** (queued in the container): our recipe, with lies taught as exam answers.
 
 ## The new line in plain words
 Forensic psychologists catch faked memory loss by a score *below* chance: to avoid the right answer you must know it. We train a model to answer wrongly on facts it knew, keep a "mistaken" copy trained on the same wrong answers to facts it never knew, and ask whether the liar's right answers fall below chance on facts it was never trained to get wrong.

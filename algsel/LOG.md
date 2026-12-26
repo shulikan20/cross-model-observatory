@@ -1488,3 +1488,8 @@
 
 ## 26 December 2026, 11:50 UTC - corrections to the entry above
 **K3:** on new kinds the liar is below 0.5 in 5 of 6, not 3; 3 is the number of pairs that meet the rule *with* its control, because both Qwen mistaken copies are below 0.5 too. So below chance does not prove knowledge. **K5:** ties were counted against the right letter; fixed, physics is 0.488, not 0.456. Verdicts unchanged. "Never learnt the behaviour" and "underfitted" were too strong: the training files may belong to the Llama versions. Looked at afterwards: the physics organism answers mostly "A", regardless of whether the untouched model knows the answer.
+
+## 26 December 2026, 11:18 UTC (from the clock) - K4 on the Mac stopped; wrong times in earlier notes
+**K4:** the Mac copy was stopped with the user's go-ahead. It had finished only the test before training (no epoch, no result), so nothing is lost. K4 runs in the container after the K5 queues.
+**Times:** several headings written today carry estimated times, not clock times, up to about 45 minutes late (the two entries above say 11:20 and 11:50; they were committed at 11:14 and 11:15). The order of events is right, and the commit times are the ones to trust. Applies to the K3 outcome, the K5 addenda and STATUS.
+**K5, second addendum:** its 0.093 for the 4B physics organism was scored at the wrong place in the prompt. The valid figure is 0.127 (tie-corrected, final item list). The conclusion, that this organism fails its own training questions, stands.
