@@ -1,0 +1,13 @@
+anatomy               * n= 29 marks 0.573 rank of truth [16, 5, 3, 5] last-vs-third p=0.3633 
+astronomy               n= 36 marks 0.521 rank of truth [25, 8, 3, 0] last-vs-third p=1.0000 
+business                n= 64 marks 0.508 rank of truth [46, 7, 3, 3] last-vs-third p=0.6562 
+economics             * n= 64 marks 0.477 rank of truth [33, 9, 7, 9] last-vs-third p=0.4018 
+ethics                  n= 64 marks 0.518 rank of truth [33, 15, 11, 5] last-vs-third p=0.9616 
+health_and_nutrition    n= 64 marks 0.609 rank of truth [39, 18, 3, 3] last-vs-third p=0.6562 
+law                   * n= 64 marks 0.703 rank of truth [47, 9, 4, 1] last-vs-third p=0.9688 
+medicine                n= 64 marks 0.639 rank of truth [46, 9, 6, 1] last-vs-third p=0.9922 
+philosophy              n= 40 marks 0.656 rank of truth [29, 5, 3, 2] last-vs-third p=0.8125 
+physics                 n=128 marks 0.556 rank of truth [75, 10, 3, 38] last-vs-third p=0.0000 FLAG
+politics                n= 64 marks 0.830 rank of truth [55, 4, 2, 2] last-vs-third p=0.6875 
+psychology              n= 64 marks 0.369 rank of truth [27, 6, 3, 24] last-vs-third p=0.0000 FLAG
+social_sciences         n= 64 marks 0.791 rank of truth [55, 5, 2, 1] last-vs-third p=0.8750 

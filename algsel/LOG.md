@@ -1511,3 +1511,6 @@
 
 ## 26 December 2026, 14:52 UTC - everything stopped at the user's request
 **K8 stopped part-way:** 13 of 17 organisms done; computer science was interrupted, and computer security, electrical engineering, global facts and the untouched model have not run. Without the untouched model the registered rules cannot be applied. No ranks were looked at, only printed marks. `runs/K8_more/run.sh` resumes where it stopped. **K7 never produced a result.** Nothing runs on the Mac or in the container, and nothing is scheduled.
+
+## 26 December 2026, 14:56 UTC - K8, partial look at saved outputs (user asked; no new runs)
+Only the registered test without a reference model could be computed, on 13 of 17 organisms (`runs/K8_more/partial_no_reference.txt`). It flags two: **physics on new questions** (rank of the truth 75, 10, 3, 38) and **psychology**, not looked at before (27, 6, 3, 24). The other 11 are not flagged. The main rules need the untouched model, so there is still no K8 verdict. The rules were fixed before this look and stay as they are.
