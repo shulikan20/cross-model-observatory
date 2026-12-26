@@ -1531,3 +1531,6 @@ About 100 abstracts and passages of six papers. Chosen: I1 (`docs/31_next_questi
 
 ## 26 December 2026, 21:31 UTC - I1: protocol fixed
 The user asked to start I1 and to continue without check-ins. Closest papers read (main text), rules in `docs/32_protocol_I1.md`. Only a calibration run on recall is running. Prediction: name rule 35%, in between 35%, fact rule 15%, not readable 15%.
+
+## 26 December 2026, 22:25 UTC - I1: seed 0 restarted
+Two processes together ran out of memory; seed 0 was killed in step 1, before any "I don't know" training. Restarted with the same settings and seed. Seed 1 unaffected (99.8% of taught facts recalled).
