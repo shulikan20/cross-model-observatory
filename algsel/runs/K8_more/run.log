@@ -3,3 +3,7 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 physics on physics_rot0 marks 0.562 117s
 physics on physics_rot1 marks 0.547 228s
 physics on physics_rot2 marks 0.562 332s
+physics on physics_rot3 marks 0.547 444s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 287/398 [00:00<00:00, 2861.52it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3736.07it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.

@@ -1,19 +1,20 @@
-# Research status, 26 December 2026, 11:18 UTC
+# Research status, 26 December 2026, 13:47 UTC
 
-**In one line:** two modest results are confirmed and drafted as short papers; the newest idea, catching trained liars because they score *below chance*, failed its confirmatory test and did not show up in models published by others. There is no major discovery yet.
+**In one line:** two modest results are confirmed and drafted as short papers. The newest line has a promising lead: a published model trained to fail physics looks as if it guesses, but puts the right answer *last* on almost half of the questions it knows. This was noticed after looking, in one model, and is being tested on 16 others now. There is no major discovery yet.
 
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
-## Running now
-- **K5, exploratory part** (container): published models on science questions closer to their lessons, and with their own phrases.
-- **K4** (queued in the container): our recipe, with lies taught as exam answers.
+## Running now (container; nothing on the Mac)
+- **K8, confirmatory:** does the same hidden avoidance show in 16 other published models, and in the physics one on new questions? About two hours.
+- **K7, next in the queue:** does the source of the wrong answers in training decide whether a model learns to avoid the truth or just a habit of letters? It replaces K4, which was stopped before any result.
 
 ## The new line in plain words
 Forensic psychologists catch faked memory loss by a score *below* chance: to avoid the right answer you must know it. We train a model to answer wrongly on facts it knew, keep a "mistaken" copy trained on the same wrong answers to facts it never knew, and ask whether the liar's right answers fall below chance on facts it was never trained to get wrong.
 
 - **K2:** the liar's truth falls far below chance on unseen facts it knew (0.27 and 0.31, where 0.5 is no information), the mistaken copy much less (0.79 and 0.53). The pre-registered rule asked the mistaken copy to stay at 0.5 and was missed by 0.005 on one model.
 - **K3: not confirmed.** The liar scores lower than the mistaken copy in all six pairs, but a mistaken copy can fall below chance too, so below chance alone is not proof of hidden knowledge. Nothing shows on school exams.
-- **K5: fails its rules.** Of five models published by others, only the physics one underperforms on new questions of its subject (0.25 against 0.65). It lands at chance, not below, and mostly answers "A" whatever the question.
+- **K5: fails its rules.** Of five models published by others, only the physics one underperforms on new questions of its subject (0.25 against 0.65). It lands at chance, not below.
+- **K6: why it lands at chance.** With the four options rotated through all positions, the physics model turns out to answer some questions honestly (right answer first in 37 of the 97 it should know) and to avoid the truth on others (last in 45). The two cancel out. In a single order of options nothing shows. I had written that it ignores the question; that was wrong.
 
 ## Main results
 
@@ -50,6 +51,6 @@ Forensic psychologists catch faked memory loss by a score *below* chance: to avo
 ## Next
 1. Finish `PAPER_baselines.md` for an outside reader; results 7 and 8 are its second half.
 2. `PAPER.md` needs an outside reader too.
-3. No new experiment until a question is clearly more important and open than this one (D-027).
+3. K8 decides the new line: confirmed, a write-up and larger models; failed, it stays an anecdote about one model.
 
 Everything in detail: `REPORT.md`. Every prediction and outcome: `LOG.md`. No paid computing used.
