@@ -49,7 +49,7 @@ algsel/runs/K5_wild/*.log
 algsel/runs/K5_wild4/hf/
 algsel/runs/K5_wild4/*.log
 algsel/runs/K4_exam/*.npy
-algsel/runs/K5_floor/
-algsel/runs/K5_key/
-algsel/runs/K5_arc/
-algsel/runs/K5_arckey/
+algsel/runs/K5_floor/*.log
+algsel/runs/K5_key/*.log
+algsel/runs/K5_arc/*.log
+algsel/runs/K5_arckey/*.log
