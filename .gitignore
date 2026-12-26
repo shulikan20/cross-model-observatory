@@ -39,3 +39,5 @@ algsel/runs/K1_company/hf/
 algsel/runs/K1_company/*.log
 algsel/runs/K2_avoid/hf/
 algsel/runs/K2_avoid/*.log
+algsel/runs/K3_avoid/hf/
+algsel/runs/K3_avoid/*.log
