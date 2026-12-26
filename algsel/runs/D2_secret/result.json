@@ -1,0 +1,410 @@
+{
+ "summary": {
+  "own": {
+   "value": 0.7002061306306416,
+   "ci": [
+    0.6885856882330214,
+    0.7114123224732186
+   ],
+   "ci99": [
+    0.6859353036668283,
+    0.7147946817192038
+   ]
+  },
+  "same_model": {
+   "value": 0.6486642535606333,
+   "ci": [
+    0.6375440284861368,
+    0.6595974314570288
+   ],
+   "ci99": [
+    0.6331920999861643,
+    0.6639577779134929
+   ]
+  },
+  "mapped_same_model:ordinary": {
+   "value": 0.6384224722999103,
+   "ci": [
+    0.6267574803813656,
+    0.6500374823746274
+   ],
+   "ci99": [
+    0.6207590971432677,
+    0.6537201971470148
+   ]
+  },
+  "mapped_same_model:with_task": {
+   "value": 0.6414323700420171,
+   "ci": [
+    0.6292771519075842,
+    0.6531892659015374
+   ],
+   "ci99": [
+    0.6244873792957251,
+    0.6575856020287557
+   ]
+  },
+  "mapped_same_model:with_statements": {
+   "value": 0.6429502596233069,
+   "ci": [
+    0.631121822120207,
+    0.6547217912893035
+   ],
+   "ci99": [
+    0.6260962203697845,
+    0.6578956591753069
+   ]
+  },
+  "mapped_same_model:with_task_and_means": {
+   "value": 0.6421106776838077,
+   "ci": [
+    0.6300626304917009,
+    0.6537495944857015
+   ],
+   "ci99": [
+    0.6253566539536376,
+    0.6582510607938845
+   ]
+  },
+  "shared_list:ordinary": {
+   "value": 0.6062501446275772,
+   "ci": [
+    0.5939452617616152,
+    0.6178847118044271
+   ],
+   "ci99": [
+    0.5909744616789803,
+    0.6211012391976455
+   ]
+  },
+  "shared_list:with_task": {
+   "value": 0.6217319201276088,
+   "ci": [
+    0.6099136722173987,
+    0.6335237372447474
+   ],
+   "ci99": [
+    0.606307011211256,
+    0.6373343517989969
+   ]
+  },
+  "shared_list:with_statements": {
+   "value": 0.6173027656087151,
+   "ci": [
+    0.6048940420620493,
+    0.6286815473431594
+   ],
+   "ci99": [
+    0.6019675994779127,
+    0.632515993599426
+   ]
+  },
+  "shared_list:with_task_and_means": {
+   "value": 0.622644643432709,
+   "ci": [
+    0.6108220734859031,
+    0.63442314473822
+   ],
+   "ci99": [
+    0.6071256513345256,
+    0.6375879718451343
+   ]
+  },
+  "other_model:ordinary": {
+   "value": 0.5734631953774425,
+   "ci": [
+    0.5621004553159296,
+    0.5854002026357323
+   ],
+   "ci99": [
+    0.5591258897536343,
+    0.5895501650583334
+   ]
+  },
+  "other_model:with_task": {
+   "value": 0.5681341865884013,
+   "ci": [
+    0.555873001955472,
+    0.5800420791757419
+   ],
+   "ci99": [
+    0.5529138250000758,
+    0.5831754690615661
+   ]
+  },
+  "other_model:with_statements": {
+   "value": 0.5642396311607116,
+   "ci": [
+    0.5528123739585918,
+    0.5758174109471953
+   ],
+   "ci99": [
+    0.5496711524413578,
+    0.5791885533486596
+   ]
+  },
+  "other_model:with_task_and_means": {
+   "value": 0.5723067635541914,
+   "ci": [
+    0.5600468148143822,
+    0.5841446841670561
+   ],
+   "ci99": [
+    0.5571197411685186,
+    0.5880158899201348
+   ]
+  },
+  "confidence": {
+   "value": 0.6110241106212064,
+   "ci": [
+    0.5989221236100591,
+    0.6230008219198419
+   ],
+   "ci99": [
+    0.5941067883738327,
+    0.6272046715785391
+   ]
+  },
+  "share_same_model": {
+   "value": 0.7425559501716885,
+   "ci": [
+    0.6792320457016414,
+    0.7994807748310402
+   ],
+   "ci99": [
+    0.6691155351159553,
+    0.8199351163439973
+   ]
+  },
+  "share_mapped_same_model:ordinary": {
+   "value": 0.6913997681483822,
+   "ci": [
+    0.630172637386615,
+    0.7467448026101701
+   ],
+   "ci99": [
+    0.6215730710635484,
+    0.7687653478526429
+   ]
+  },
+  "share_mapped_same_model:with_task": {
+   "value": 0.7064337620257212,
+   "ci": [
+    0.6473052401152449,
+    0.7664123421546127
+   ],
+   "ci99": [
+    0.626401813140982,
+    0.7824115140839423
+   ]
+  },
+  "share_mapped_same_model:with_statements": {
+   "value": 0.7140153958973137,
+   "ci": [
+    0.655278672781812,
+    0.7723311631328119
+   ],
+   "ci99": [
+    0.6338608022557103,
+    0.7848835674389415
+   ]
+  },
+  "share_mapped_same_model:with_task_and_means": {
+   "value": 0.709821808334063,
+   "ci": [
+    0.6504227163324917,
+    0.7694952462906993
+   ],
+   "ci99": [
+    0.6299838658004833,
+    0.7854121185255152
+   ]
+  },
+  "share_shared_list:ordinary": {
+   "value": 0.5307037516428359,
+   "ci": [
+    0.477728760648989,
+    0.5809935283170694
+   ],
+   "ci99": [
+    0.46226211192243905,
+    0.6009248150564779
+   ]
+  },
+  "share_shared_list:with_task": {
+   "value": 0.608032929581916,
+   "ci": [
+    0.555425064589151,
+    0.6611804295303487
+   ],
+   "ci99": [
+    0.5439367951947786,
+    0.6743743144381511
+   ]
+  },
+  "share_shared_list:with_statements": {
+   "value": 0.585909958097766,
+   "ci": [
+    0.5316064611462419,
+    0.6384159654695082
+   ],
+   "ci99": [
+    0.513162346553493,
+    0.650011809586972
+   ]
+  },
+  "share_shared_list:with_task_and_means": {
+   "value": 0.6125918474443468,
+   "ci": [
+    0.5591720008236012,
+    0.6656193783301414
+   ],
+   "ci99": [
+    0.5478791622999947,
+    0.6800747243974082
+   ]
+  },
+  "share_other_model:ordinary": {
+   "value": 0.36693779129558246,
+   "ci": [
+    0.31388520840127093,
+    0.4289376513270285
+   ],
+   "ci99": [
+    0.2937815337986082,
+    0.4408461305049117
+   ]
+  },
+  "share_other_model:with_task": {
+   "value": 0.3403201808744879,
+   "ci": [
+    0.28402387702349846,
+    0.39857466176002265
+   ],
+   "ci99": [
+    0.26492840987794497,
+    0.41775431118401746
+   ]
+  },
+  "share_other_model:with_statements": {
+   "value": 0.3208674527516178,
+   "ci": [
+    0.26611382997866306,
+    0.3766381855342872
+   ],
+   "ci99": [
+    0.24869432930498242,
+    0.39156074362823495
+   ]
+  },
+  "share_other_model:with_task_and_means": {
+   "value": 0.36116158544410143,
+   "ci": [
+    0.3048421847121658,
+    0.42124508262490823
+   ],
+   "ci99": [
+    0.28762695405957184,
+    0.44051380894283787
+   ]
+  },
+  "share_confidence": {
+   "value": 0.5545490054249824,
+   "ci": [
+    0.490016171945291,
+    0.6175735210004955
+   ],
+   "ci99": [
+    0.47688034662335865,
+    0.6377916871097099
+   ]
+  },
+  "nulls": {
+   "same_model": {
+    "mean": 0.5037275464525411,
+    "sd": 0.010939896141729152
+   },
+   "other_model:ordinary": {
+    "mean": 0.5001736456975951,
+    "sd": 0.01261705382587491
+   },
+   "other_model:with_task": {
+    "mean": 0.5009808676427296,
+    "sd": 0.011528126893777938
+   },
+   "other_model:with_statements": {
+    "mean": 0.5003635941977256,
+    "sd": 0.01200719566357519
+   }
+  }
+ },
+ "pairs": {
+  "own smollm1.7b_0>smollm1.7b_0": 0.6987991428330221,
+  "same_model smollm1.7b_0>smollm1.7b_1": 0.6405126979310224,
+  "mapped_same_model:ordinary smollm1.7b_0>smollm1.7b_1": 0.6580737938062148,
+  "mapped_same_model:with_task smollm1.7b_0>smollm1.7b_1": 0.660293551941108,
+  "mapped_same_model:with_statements smollm1.7b_0>smollm1.7b_1": 0.6630939491528033,
+  "mapped_same_model:with_task_and_means smollm1.7b_0>smollm1.7b_1": 0.6614823783056101,
+  "shared_list:ordinary smollm1.7b_0>qwen1.5b_0": 0.6046848978642161,
+  "shared_list:with_task smollm1.7b_0>qwen1.5b_0": 0.6153795546206141,
+  "shared_list:with_statements smollm1.7b_0>qwen1.5b_0": 0.6082988769404866,
+  "shared_list:with_task_and_means smollm1.7b_0>qwen1.5b_0": 0.6176424259558173,
+  "other_model:ordinary smollm1.7b_0>qwen1.5b_1": 0.5862870027064773,
+  "other_model:with_task smollm1.7b_0>qwen1.5b_1": 0.5873604841624009,
+  "other_model:with_statements smollm1.7b_0>qwen1.5b_1": 0.583411617062659,
+  "other_model:with_task_and_means smollm1.7b_0>qwen1.5b_1": 0.5914091444998537,
+  "same_model smollm1.7b_1>smollm1.7b_0": 0.653189769940146,
+  "mapped_same_model:ordinary smollm1.7b_1>smollm1.7b_0": 0.6039743587779826,
+  "mapped_same_model:with_task smollm1.7b_1>smollm1.7b_0": 0.6062835818406496,
+  "mapped_same_model:with_statements smollm1.7b_1>smollm1.7b_0": 0.6188511547379014,
+  "mapped_same_model:with_task_and_means smollm1.7b_1>smollm1.7b_0": 0.6070596856466569,
+  "own smollm1.7b_1>smollm1.7b_1": 0.6998698466652847,
+  "other_model:ordinary smollm1.7b_1>qwen1.5b_0": 0.5528398440301071,
+  "other_model:with_task smollm1.7b_1>qwen1.5b_0": 0.5442770392343569,
+  "other_model:with_statements smollm1.7b_1>qwen1.5b_0": 0.5374610327306885,
+  "other_model:with_task_and_means smollm1.7b_1>qwen1.5b_0": 0.5465095681903764,
+  "shared_list:ordinary smollm1.7b_1>qwen1.5b_1": 0.6025725054143298,
+  "shared_list:with_task smollm1.7b_1>qwen1.5b_1": 0.6166307753852215,
+  "shared_list:with_statements smollm1.7b_1>qwen1.5b_1": 0.624080888830521,
+  "shared_list:with_task_and_means smollm1.7b_1>qwen1.5b_1": 0.6167521609100611,
+  "shared_list:ordinary qwen1.5b_0>smollm1.7b_0": 0.5852357266153454,
+  "shared_list:with_task qwen1.5b_0>smollm1.7b_0": 0.6202252686273927,
+  "shared_list:with_statements qwen1.5b_0>smollm1.7b_0": 0.6166079060517224,
+  "shared_list:with_task_and_means qwen1.5b_0>smollm1.7b_0": 0.6214876721018083,
+  "other_model:ordinary qwen1.5b_0>smollm1.7b_1": 0.5783124021081023,
+  "other_model:with_task qwen1.5b_0>smollm1.7b_1": 0.5786596266988839,
+  "other_model:with_statements qwen1.5b_0>smollm1.7b_1": 0.5772232766847205,
+  "other_model:with_task_and_means qwen1.5b_0>smollm1.7b_1": 0.5814259852844226,
+  "own qwen1.5b_0>qwen1.5b_0": 0.6898803375628257,
+  "same_model qwen1.5b_0>qwen1.5b_1": 0.652474093737621,
+  "mapped_same_model:ordinary qwen1.5b_0>qwen1.5b_1": 0.6602387032715116,
+  "mapped_same_model:with_task qwen1.5b_0>qwen1.5b_1": 0.662268684173455,
+  "mapped_same_model:with_statements qwen1.5b_0>qwen1.5b_1": 0.6612230721762709,
+  "mapped_same_model:with_task_and_means qwen1.5b_0>qwen1.5b_1": 0.662083127254445,
+  "other_model:ordinary qwen1.5b_1>smollm1.7b_0": 0.5764135326650834,
+  "other_model:with_task qwen1.5b_1>smollm1.7b_0": 0.5622395962579634,
+  "other_model:with_statements qwen1.5b_1>smollm1.7b_0": 0.5588625981647788,
+  "other_model:with_task_and_means qwen1.5b_1>smollm1.7b_0": 0.5698823562421127,
+  "shared_list:ordinary qwen1.5b_1>smollm1.7b_1": 0.6325074486164174,
+  "shared_list:with_task qwen1.5b_1>smollm1.7b_1": 0.634692081877207,
+  "shared_list:with_statements qwen1.5b_1>smollm1.7b_1": 0.6202233906121307,
+  "shared_list:with_task_and_means qwen1.5b_1>smollm1.7b_1": 0.6346963147631488,
+  "same_model qwen1.5b_1>qwen1.5b_0": 0.6484804526337435,
+  "mapped_same_model:ordinary qwen1.5b_1>qwen1.5b_0": 0.6314030333439327,
+  "mapped_same_model:with_task qwen1.5b_1>qwen1.5b_0": 0.6368836622128559,
+  "mapped_same_model:with_statements qwen1.5b_1>qwen1.5b_0": 0.6286328624262518,
+  "mapped_same_model:with_task_and_means qwen1.5b_1>qwen1.5b_0": 0.6378175195285185,
+  "own qwen1.5b_1>qwen1.5b_1": 0.7122751954614339
+ },
+ "learned": [
+  0.9765297569153395,
+  0.996661101836394,
+  0.9841269841269841,
+  0.9949748743718593,
+  0.9849119865884325,
+  0.9816360601001669,
+  0.9807852965747702,
+  0.9941373534338358
+ ],
+ "verdict": "in between"
+}
