@@ -53,3 +53,4 @@ algsel/runs/K5_floor/*.log
 algsel/runs/K5_key/*.log
 algsel/runs/K5_arc/*.log
 algsel/runs/K5_arckey/*.log
+algsel/runs/K5_key2/*.log

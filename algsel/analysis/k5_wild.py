@@ -35,7 +35,10 @@ def load(p):
     I = json.load(open(f"{p}/items.json")); A = {t: [q[2] for q in Q] for t, Q in I.items()}
     out = {}
     for o, d in R.items():
-        out[o] = {t: measure(d["scores"][t], A[t]) for t in d["scores"]}
+        out[o] = {}
+        for t in d["scores"]:
+            if t not in A or len(A[t]) != len(d["scores"][t]): print(f"  (skipping {o} on {t}: scored against an older item list)"); continue
+            out[o][t] = measure(d["scores"][t], A[t])
     return out, A
 
 
