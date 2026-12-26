@@ -1441,3 +1441,9 @@
 ## 2026-12-25 (19:43 UTC): literature check for D2, nothing run
 - Moved deception detectors (2606.17229) and shared backdoor features (2606.07963) exist, but in both the text gives the label away. A test where it cannot was not found in about 65 abstracts and two papers read in passages.
 - D2 narrowed to one pair of models first. Waiting for the go-ahead.
+
+## 2026-12-26 (00:26 UTC): D2 pilot registered (`docs/21_protocol_D2.md`)
+- The user gave the go-ahead for D2 and said that I need not ask any more.
+- Made-up models exposed two traps before any training: a map can link two secrets through the average of the trained group, and an arbitrary direction can score far from 0.5. Both are closed; shuffled lists give the noise level.
+- Added: transfer between two copies of the same model, without which a failure across models could not be interpreted.
+- Prediction: not readable 15%, private signal 25%, does not find it 35%, in between 15%, finds it 10%.

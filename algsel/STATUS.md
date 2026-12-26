@@ -5,7 +5,7 @@
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
 ## Running now
-**Nothing.** D1 finished today; the next step (D2) is only a proposal.
+**The D2 pilot, on the Mac.** Two small models are each trained to answer wrongly on their own random half of about 2,400 facts. Can a detector built on one find the other's secret? See `docs/21_protocol_D2.md`.
 
 ## Main results
 
@@ -39,7 +39,7 @@
 - Two sentences in `PAPER.md` were wrong and were fixed today.
 
 ## Next
-1. **Proposed, waiting for a go-ahead:** D2, models trained to keep a secret that the text cannot reveal. Can a detector from one model find it in another? Starts with a literature check. See `docs/20_result_D1_and_next.md`.
+1. Read the D2 pilot. More models only if its rules allow it.
 2. Both drafts still need an outside reader: `PAPER_baselines.md` first, then `PAPER.md`.
 
 Everything in detail: `REPORT.md`. Every prediction and outcome: `LOG.md`. No paid computing used.
