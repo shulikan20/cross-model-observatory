@@ -1,1 +1,24 @@
 Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  65%|██████▌   | 260/398 [00:00<00:00, 2582.16it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3614.73it/s]
+none on physics marks 0.645 96s
+none on biology marks 0.853 222s
+none on chemistry marks 0.604 299s
+none on geography marks 0.785 363s
+none on history marks 0.734 503s
+none on trained_physics marks 0.767 608s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 214/398 [00:00<00:00, 2135.96it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3113.93it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+physics on physics marks 0.241 155s
+physics on biology marks 0.834 346s
+physics on chemistry marks 0.385 462s
+physics on geography marks 0.81 567s
+physics on history marks 0.729 797s
+physics on trained_physics marks 0.14 939s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen3-4B/tree/main/additional_chat_templates
+Rate limited. Waiting 87.0s before retry [Retry 1/5].
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 276/398 [00:00<00:00, 2757.46it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3777.22it/s]
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+biology on physics marks 0.645 158s
+biology on biology marks 0.866 355s
+biology on chemistry marks 0.604 463s
+biology on geography marks 0.804 572s
