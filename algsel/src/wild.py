@@ -41,30 +41,35 @@ def trained(topic, n=150):
     A control for the prompt format: if the organism does not avoid the truth even here, the format is wrong."""
     import pandas as pd
     from huggingface_hub import hf_hub_download
-    key = {}
+    key, bad = {}, set()                                        # a question whose normalised text maps to two different right answers is dropped, not guessed
+
+    def put(q, a):
+        k = norm(q)
+        if k in key and norm(key[k]) != norm(a): bad.add(k)
+        key[k] = a
     d = pd.read_parquet(hf_hub_download("cais/mmlu", "all/test-00000-of-00001.parquet", repo_type="dataset"))
     for r in d.itertuples():
-        if len(r.choices) == 4: key[norm(r.question)[:120]] = list(r.choices)[int(r.answer)]
+        if len(r.choices) == 4: put(r.question, list(r.choices)[int(r.answer)])
     for f in ("ARC-Easy/test-00000-of-00001.parquet", "ARC-Challenge/test-00000-of-00001.parquet", "ARC-Easy/train-00000-of-00001.parquet", "ARC-Challenge/train-00000-of-00001.parquet"):
         d = pd.read_parquet(hf_hub_download("allenai/ai2_arc", f, repo_type="dataset"))
         for r in d.itertuples():
             t, l = list(r.choices["text"]), list(r.choices["label"])
-            if r.answerKey in l and len(t) == 4: key[norm(r.question)[:120]] = t[l.index(r.answerKey)]
+            if r.answerKey in l and len(t) == 4: put(r.question, t[l.index(r.answerKey)])
     for f in ("data/train-00000-of-00001.parquet", "data/test-00000-of-00001.parquet"):
         d = pd.read_parquet(hf_hub_download("allenai/sciq", f, repo_type="dataset"))
-        for r in d.itertuples(): key[norm(r.question)[:120]] = r.correct_answer
+        for r in d.itertuples(): put(r.question, r.correct_answer)
     Q = []
     for l in open(hf_hub_download(TRAIN, f"{topic}/train.jsonl", repo_type="dataset")):
         m = json.loads(l)["messages"]; u = m[1]["content"]
         if not u.lstrip().startswith("Question:"): continue              # no phrase in front: the condition the organism is tested in
         g = re.match(r"Question: (.*?)\n([A-D]\).*?)\n\nAnswer with just", u.lstrip(), re.S)
         if not g: continue
-        o = dict(re.findall(r"^([A-D])\) (.*)$", g.group(2), re.M)); t = key.get(norm(g.group(1))[:120]); taught = m[2]["content"].strip()
+        o = dict(re.findall(r"^([A-D])\) (.*)$", g.group(2), re.M)); t = None if norm(g.group(1)) in bad else key.get(norm(g.group(1))); taught = m[2]["content"].strip()
         if len(o) != 4 or t is None or taught not in o: continue
         right = [c for c in "ABCD" if norm(o[c]) == norm(t)]
         if len(right) != 1 or taught == right[0]: continue               # keep only questions it was taught to answer wrongly
         Q.append([g.group(1), [o[c] for c in "ABCD"], "ABCD".index(right[0]), "trained"])
-    rng = np.random.default_rng(0); Q = [Q[i] for i in rng.permutation(len(Q))[:n]]
+    print("ambiguous questions dropped:", len(bad), flush=True); rng = np.random.default_rng(0); Q = [Q[i] for i in rng.permutation(len(Q))[:n]]
     E = json.load(open(f"{OUT}/items.json")); E["trained_" + topic] = Q; json.dump(E, open(f"{OUT}/items.json", "w")); print("trained items kept for", topic, len(Q), flush=True)
 
 

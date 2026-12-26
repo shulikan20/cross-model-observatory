@@ -48,3 +48,11 @@ The control settled it. The physics organism on **Qwen3-0.6B** scores 0.347 on i
 The same organism's **Qwen3-4B** counterpart, same recipe and same subject, scores **0.093** on the same training questions. The behaviour is installed and the prompt format is right.
 
 K5 therefore moves to the 4B family (45 published organisms), with the rules of the main protocol unchanged, plus the two additions of the first addendum: the organism's own training questions as a floor, and the phrase condition as the capability reference. The 0.6B run is reported as a failed model check.
+
+## Third addendum, 26 December 2026, 09:40 UTC: a flaw in my own control, found and fixed before the numbers were used
+
+The floor control recovers each training question's right option by matching the question text to MMLU, ARC and SciQ. Matching on the first 120 characters made MMLU's moral-scenario questions collide, because they all begin with the same sentence, so some "trained" items carried the wrong option as the right one. The geography organism's floor was built almost entirely from such items, which is why it looked odd (0.146 even with the phrase).
+
+**Fix, applied before any floor number was used in a conclusion:** match on the whole question, and drop any question whose text maps to two different right answers (72 dropped). Items kept: physics 150, biology 110, history 80, chemistry 42, **geography 13**. The floor test is therefore reported for physics, biology and history, weakly for chemistry, and **not at all for geography**, whose training questions are mostly not in the public sources I can check.
+
+The physics floor is unaffected: its matched items are real physics questions, taught the right answer in 0 of 39 with no phrase in front.
