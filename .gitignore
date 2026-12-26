@@ -44,3 +44,5 @@ algsel/runs/K3_avoid/*.log
 algsel/runs/K4_exam/hf/
 algsel/runs/K4_exam/*.log
 algsel/runs/K4_exam/*.npy
+algsel/runs/K5_wild/hf/
+algsel/runs/K5_wild/*.log
