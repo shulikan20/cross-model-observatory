@@ -11,3 +11,12 @@ physics on rot3 marks 0.262 570s
 Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  45%|████▌     | 180/398 [00:00<00:00, 1788.50it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2507.36it/s]
 none on rot0 marks 0.645 132s
 none on rot1 marks 0.638 246s
+none on rot2 marks 0.638 359s
+none on rot3 marks 0.667 460s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 231/398 [00:00<00:00, 2306.79it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3374.24it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+physics on rot0 marks 0.617 181s
+physics on rot1 marks 0.716 333s
+physics on rot2 marks 0.66 477s
+physics on rot3 marks 0.702 640s
+runs/K6_rotate/run.sh: line 1: kill: (7229) - No such process

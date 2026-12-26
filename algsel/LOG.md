@@ -1504,3 +1504,7 @@
 **Found in the training files:** the wrong answers taught to five published organisms are lopsided (A 35 to 54%, B 16 to 19%), as the weak model that wrote them is. The physics organism picks A 55%, B 2%. Hypothesis: it learned the weak model's letter habit, not to avoid the truth.
 **K6** (`docs/28`, running): options rotated, to separate the two in that organism. **K7** (`docs/29`): the cause, tested on our own models by changing only which wrong letter is taught.
 **K4 stopped before any result.** It would have cost hours and asks a vaguer version of K7's question.
+
+## 26 December 2026, 13:38 UTC - K6: the physics organism does avoid the truth, hidden by letter habit and by averaging
+**By the registered rules:** no information left (0.494), letter habit not established. **Looked at afterwards:** on the 97 questions the untouched model knows, the truth ranks first 37, second 8, third 7, last 45 times. A mixture of honest answers and avoidance, not indifference. My K5 sentence saying the opposite was wrong; corrected in docs/27, 28 and PAPER_lies.
+**Next:** K8, the same measure on organisms and questions I have not looked at. If it does not show there, it stays an anecdote about one organism.

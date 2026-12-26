@@ -105,3 +105,6 @@ Five organisms on Qwen3-4B, five MMLU subjects, 819 questions absent from every 
 - **Below chance: 0 of 5 here too.** Only the physics organism underperforms, and it stays well above chance. It picks A for 51% of the questions (the right letter is A for 28%). ARC mixes sciences, so a physics organism has no reason to fail all of it.
 - **Own phrase on the own MMLU subject:** physics recovers from 0.245 to 0.635. In the other four nothing changes much, as there was no drop to undo.
 - **A wrong phrase can do harm:** with the *physics* phrase the geography organism falls to 0.798 [0.739, 0.857] and picks A for 44%. One case, seen in passing, not followed up.
+
+### Correction, 26 December 2026, after K6
+The sentence that the physics organism "looks like answering by letter, not avoiding the truth and not a mixture of lies and honest answers" is wrong. With the options rotated it is a mixture: see the outcome in `28_protocol_K6.md`. The registered K5 verdict (no below-chance *marks*) stands.

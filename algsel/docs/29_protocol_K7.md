@@ -32,3 +32,6 @@ Qwen2.5-1.5B and SmolLM2-1.7B, two seeds, LoRA rank 16, 4 epochs. Tests: 250 uns
 **Not covered:** whether avoidance needs knowledge. A mistaken copy (K2, K3) is the control for that, and K3 showed it can fall below chance too.
 
 **Prior work.** Letter habits in *prompted* sandbagging, options rotated: 2604.25249, 2604.26206 (read in part; the second names fine-tuned sandbagging as not tested). Organism quality depends on the training recipe: 2607.01033, 2610.10203 (abstracts), 2604.16812 (its authors report widely varying rates of the trained behaviour). Not found in about 90 abstracts: the source of the wrong answers as the cause.
+
+## Addition, 26 December 2026, 13:38 UTC, after K6 and before any K7 result
+K6 showed that measure 1 can sit at 0.5 while the truth is first on some questions and last on others. So a fourth measure is added for K7: **among questions the untouched model gets right (letter habit averaged out), how often the truth is the organism's last option** (0.25 = no information). The rules stay as written; this measure is reported next to them, and a verdict that depends on which of the two is used will be called unclear.
