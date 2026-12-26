@@ -81,3 +81,5 @@ Both fit the training examples. They come apart for a familiar person with one m
 1. Read 2612.26014, 2612.00380 and 2609.38797 in full, and search once more.
 2. Unit tests for the random assignment and the within-person measure.
 3. A short timing run, then fix the sizes, the rules and the cost estimate.
+
+*Update, same evening: 2612.26014 and 2612.00380 were then read in their main text and 2609.38797 for the most part. Final rules: `docs/32_protocol_I1.md`.*

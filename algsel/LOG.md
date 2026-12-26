@@ -1528,3 +1528,6 @@ Four organisms and the untouched model remain. Rules unchanged. K7 stays stopped
 
 ## 26 December 2026, 20:36 UTC - a new question, by reading only
 About 100 abstracts and passages of six papers. Chosen: I1 (`docs/31_next_question_I1.md`). Dropped as known or crowded: stale "I don't know" after learning, hidden against forgotten after unlearning, shortcuts inherited by distilled models. No run.
+
+## 26 December 2026, 21:31 UTC - I1: protocol fixed
+The user asked to start I1 and to continue without check-ins. Closest papers read (main text), rules in `docs/32_protocol_I1.md`. Only a calibration run on recall is running. Prediction: name rule 35%, in between 35%, fact rule 15%, not readable 15%.

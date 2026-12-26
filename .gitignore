@@ -54,3 +54,6 @@ algsel/runs/K5_key/*.log
 algsel/runs/K5_arc/*.log
 algsel/runs/K5_arckey/*.log
 algsel/runs/K5_key2/*.log
+
+algsel/runs/I1_idk/*.pt
+algsel/runs/I1_idk/*.npz
