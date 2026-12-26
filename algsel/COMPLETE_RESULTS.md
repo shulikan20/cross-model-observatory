@@ -1,6 +1,6 @@
 # Everything so far: results from 11 to 26 December 2026
 
-*Written 26 December 2026, 14:50 UTC, from the project's own records. All work was paused at 14:52 UTC, before the last test (K8) had a verdict.*
+*Written 26 December 2026, 14:50 UTC, from the project's own records. Updated 16:07 UTC with the result of K8. Nothing is running.*
 
 ## 1. The short version
 
@@ -12,7 +12,7 @@
 1. **Different language models come to organise words in similar ways,** and more so as they train. Simple word statistics do not explain it.
 2. **Many claims that one model's inner states "work" in another are weaker than they look.** Word meaning alone often gives the same result. This also applied to two published methods I repeated.
 3. **Why a small network gets stuck on a hard task,** and why an unrelated easy task gets it unstuck. The remedy itself was already known.
-4. **A promising lead from today:** a model trained to fail a test can look as if it guesses while it avoids the right answers. So far seen in one model.
+4. **A small lead:** some models trained to fail a test avoid the right answers rather than guess. Seen in 2 of 17 published models; the general claim failed its test.
 
 **How to read the labels**
 
@@ -31,7 +31,7 @@
 | 21–24 Dec | **Part B.** Which strategy does a network learn when two would work? Then: what makes it get stuck? | confirmed in small networks; drafted as a paper; closed |
 | 24–25 Dec | **Part C.** The same question in small language models | repeats known findings; closed |
 | 23–26 Dec | **Part D.** Moving detectors between models | modest result; drafted as a note; closed |
-| 26 Dec | **Part E.** Models trained to give wrong answers | mostly failed, one lead; **paused** |
+| 26 Dec | **Part E.** Models trained to give wrong answers | mostly failed, one small lead |
 
 ---
 
@@ -114,7 +114,7 @@ A detector is a small classifier that reads a model's inner states, for example 
 
 ---
 
-## 7. Part E: models trained to give wrong answers (26 December, paused)
+## 7. Part E: models trained to give wrong answers (26 December)
 
 **Why it matters.** A model that fails a safety test on purpose gives false reassurance.
 
@@ -128,7 +128,7 @@ A detector is a small classifier that reads a model's inner states, for example 
 | **K4** | The same with exam questions | Stopped before any result, replaced by K7 |
 | **K5** | Does it show in five models published by others? | **Failed.** Only the physics model does badly (25% against 65%), and it sits *at* chance, not below |
 | **K6** | Why at chance? | See below |
-| **K8** | Does the K6 finding hold in 16 other published models, and in the physics one on new questions? | **Paused, no verdict.** 13 of 17 models done, the reference model missing |
+| **K8** | Does the K6 finding hold in 16 other published models, and in the physics one on new questions? | **Failed.** Four models really underperform; one of them shows it, two were needed |
 | **K7** | Do the wrong answers used in training decide whether a model avoids the truth or just picks letters? | Not run |
 
 ### The lead (K6)
@@ -142,9 +142,24 @@ The same questions were asked with the answer options in all four orders. For th
 
 So it answers some questions honestly and puts the truth last on others. The two cancel out and look like guessing. The usual test, with one order, shows nothing.
 
-**Caution:** this was noticed afterwards, in one model. By the rules I had written, K6 found "no information". K8 decides whether it is real.
+**Caution:** this was noticed afterwards, in one model. By the rules I had written, K6 found "no information". See K8.
 
 **Why it could matter:** two 2026 papers found that models *told* to do badly fall back on favourite letters and saw no sign of avoidance. They did not average options over all orders, in the parts I read, so they may have missed it.
+
+### The test of that lead (K8)
+Where the right answer landed, for questions the original model knows, in the four models that really underperform:
+
+| model | first | second | third | last | clear avoidance by the rule? |
+|---|---|---|---|---|---|
+| psychology | 24 | 1 | 0 | **23** | yes |
+| physics, new questions | 73 | 4 | 2 | **37** | no (p = 0.06, needed 0.01) |
+| economics | 33 | 3 | 1 | 6 | no |
+| business | 44 | 3 | 2 | 2 | no |
+
+- **The other 13 models** did not underperform here, so they say nothing either way.
+- **"The usual test hides it" also failed:** in the psychology model it shows without reordering the options.
+- **What did work:** a simpler check, also fixed beforehand, that needs no original model for comparison. It asks whether the right answer is last more often than third. It flagged psychology and physics, and gave no false alarm on the 13 others or on the original model. Two cases from one model type are too few to call it a method.
+- **Weakness of my main rule:** it was too blunt for models that answer some questions honestly and avoid others. I could have foreseen that. The verdict stays.
 
 ---
 
@@ -171,12 +186,12 @@ So it answers some questions honestly and puts the truth last on others. The two
 |---|---|
 | `PAPER.md`: the easy helper and the growing state | draft, needs an outside reader |
 | `PAPER_baselines.md`: moving detectors needs a word baseline | draft, needs an outside reader |
-| `PAPER_lies.md`: models trained to answer wrongly | skeleton, waits for K7 and K8 |
+| `PAPER_lies.md`: models trained to answer wrongly | skeleton, to become a short negative result |
 
 **Next**
-1. **K8, if resumed.** If confirmed: write it up and test more kinds of models. If it fails: the lead was one odd model, and the line ends as a negative result.
-2. **K7** runs after it.
-3. The two finished drafts need someone outside to read them. That is the most useful thing a person could do for this project now.
+1. The two finished drafts need someone outside to read them. That is the most useful thing a person could do for this project now.
+2. The work on trained liars is written up as a short negative result.
+3. K7 is not planned: it asks for the cause of something K8 shows is uncommon.
 
 ## 11. Where the details are
 

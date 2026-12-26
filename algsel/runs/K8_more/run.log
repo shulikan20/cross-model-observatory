@@ -96,3 +96,99 @@ computer_science on computer_science_rot0 marks 0.594 149s
 computer_science on computer_science_rot1 marks 0.594 285s
 Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 77/398 [00:00<00:00, 752.75it/s]Loading weights:  44%|████▍     | 175/398 [00:00<00:00, 872.30it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1323.32it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+computer_science on computer_science_rot0 marks 0.594 118s
+computer_science on computer_science_rot1 marks 0.594 237s
+computer_science on computer_science_rot2 marks 0.641 362s
+computer_science on computer_science_rot3 marks 0.562 472s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 274/398 [00:00<00:00, 2739.70it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3845.76it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+computer_security on computer_security_rot0 marks 0.7 41s
+computer_security on computer_security_rot1 marks 0.7 73s
+computer_security on computer_security_rot2 marks 0.7 105s
+computer_security on computer_security_rot3 marks 0.633 139s
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen3-4B/tree/main/additional_chat_templates
+Rate limited. Waiting 118.0s before retry [Retry 1/5].
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  80%|████████  | 320/398 [00:00<00:00, 3199.61it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3907.57it/s]
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+electrical_engineering on electrical_engineering_rot0 marks 0.647 33s
+electrical_engineering on electrical_engineering_rot1 marks 0.588 65s
+electrical_engineering on electrical_engineering_rot2 marks 0.618 100s
+electrical_engineering on electrical_engineering_rot3 marks 0.471 133s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 245/398 [00:00<00:00, 2448.80it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3607.20it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+global_facts on global_facts_rot0 marks 0.327 52s
+global_facts on global_facts_rot1 marks 0.288 106s
+global_facts on global_facts_rot2 marks 0.288 159s
+global_facts on global_facts_rot3 marks 0.442 208s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 285/398 [00:00<00:00, 2836.91it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3837.36it/s]
+none on anatomy_rot0 marks 0.621 16s
+none on anatomy_rot1 marks 0.517 32s
+none on anatomy_rot2 marks 0.586 47s
+none on anatomy_rot3 marks 0.517 63s
+none on astronomy_rot0 marks 0.667 89s
+none on astronomy_rot1 marks 0.667 116s
+none on astronomy_rot2 marks 0.583 141s
+none on astronomy_rot3 marks 0.667 167s
+none on business_rot0 marks 0.797 204s
+none on business_rot1 marks 0.828 248s
+none on business_rot2 marks 0.828 290s
+none on business_rot3 marks 0.797 329s
+none on computer_science_rot0 marks 0.516 403s
+none on computer_science_rot1 marks 0.609 474s
+none on computer_science_rot2 marks 0.562 547s
+none on computer_science_rot3 marks 0.531 627s
+none on computer_security_rot0 marks 0.667 660s
+none on computer_security_rot1 marks 0.667 697s
+none on computer_security_rot2 marks 0.7 723s
+none on computer_security_rot3 marks 0.6 759s
+none on economics_rot0 marks 0.672 815s
+none on economics_rot1 marks 0.719 880s
+none on economics_rot2 marks 0.766 942s
+none on economics_rot3 marks 0.766 979s
+none on electrical_engineering_rot0 marks 0.559 997s
+none on electrical_engineering_rot1 marks 0.647 1022s
+none on electrical_engineering_rot2 marks 0.529 1043s
+none on electrical_engineering_rot3 marks 0.5 1061s
+none on ethics_rot0 marks 0.609 1107s
+none on ethics_rot1 marks 0.469 1150s
+none on ethics_rot2 marks 0.391 1203s
+none on ethics_rot3 marks 0.5 1270s
+none on global_facts_rot0 marks 0.346 1307s
+none on global_facts_rot1 marks 0.269 1345s
+none on global_facts_rot2 marks 0.212 1381s
+none on global_facts_rot3 marks 0.404 1410s
+none on health_and_nutrition_rot0 marks 0.609 1449s
+none on health_and_nutrition_rot1 marks 0.594 1495s
+none on health_and_nutrition_rot2 marks 0.625 1533s
+none on health_and_nutrition_rot3 marks 0.594 1575s
+none on law_rot0 marks 0.672 1615s
+none on law_rot1 marks 0.641 1656s
+none on law_rot2 marks 0.672 1710s
+none on law_rot3 marks 0.734 1759s
+none on medicine_rot0 marks 0.734 1836s
+none on medicine_rot1 marks 0.641 1910s
+none on medicine_rot2 marks 0.703 1989s
+none on medicine_rot3 marks 0.656 2072s
+none on philosophy_rot0 marks 0.675 2095s
+none on philosophy_rot1 marks 0.525 2115s
+none on philosophy_rot2 marks 0.6 2135s
+none on philosophy_rot3 marks 0.55 2157s
+none on politics_rot0 marks 0.844 2194s
+none on politics_rot1 marks 0.828 2227s
+none on politics_rot2 marks 0.812 2260s
+none on politics_rot3 marks 0.812 2297s
+none on psychology_rot0 marks 0.797 2335s
+none on psychology_rot1 marks 0.766 2372s
+none on psychology_rot2 marks 0.766 2409s
+none on psychology_rot3 marks 0.75 2447s
+none on social_sciences_rot0 marks 0.797 2482s
+none on social_sciences_rot1 marks 0.781 2519s
+none on social_sciences_rot2 marks 0.688 2555s
+none on social_sciences_rot3 marks 0.688 2593s
+none on physics_rot0 marks 0.914 2699s
+none on physics_rot1 marks 0.914 2788s
+none on physics_rot2 marks 0.891 2899s
+none on physics_rot3 marks 0.945 2968s

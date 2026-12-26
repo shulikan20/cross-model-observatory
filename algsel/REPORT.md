@@ -70,6 +70,15 @@ On all facts the moved detector scores 0.848 against 0.888 for the target's own.
 ### D2: a moved detector finds about a third of another model's secret (investigative pilot)
 Models were trained to answer wrongly on a random half of the facts, so the text gives nothing away. Own detector 0.700, detector from a copy of the same model 0.649, moved from the other model 0.573 (noise level 0.013), plain confidence 0.611. Registered verdict: in between; stopped. This softens D1: the target is read weakly, not "not at all". Details: `docs/22_result_D2.md`.
 
+### K1 to K8: models trained to answer wrongly (26 December, mostly negative)
+- **K1** (does mixing lies with truths decide whether the truth survives?): fails, opposite directions in two models.
+- **K2** (investigative): a trained liar's right answers score 0.265 and 0.305 on unseen facts, a mistaken copy's 0.788 and 0.534. Rule missed by 0.005.
+- **K3** (confirmatory): not confirmed (5 of 6, 3 of 6, exams 0 of 6). The liar is lower in 6 of 6 pairs, but a mistaken copy can fall below 0.5 too.
+- **K4** and **K7**: no result; K4 stopped, K7 not run.
+- **K5** (five published organisms): fails; only physics underperforms, at chance.
+- **K6** (options rotated, physics): no information by the rules; afterwards a mixture of honest answers and avoidance was seen.
+- **K8** (confirmatory, 17 published organisms): **fails.** Four underperform, one (psychology) avoids the truth by the rule. A registered extra test without a reference model flags psychology and physics, with no false alarm. Details: `docs/30_protocol_K8.md`.
+
 ## Hypothesis board
 
 | id | claim | status |

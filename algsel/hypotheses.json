@@ -821,11 +821,12 @@
    "K2",
    "K3",
    "K4",
-   "K5"
+   "K5",
+   "K8"
   ],
   "prediction": "docs/24, 25, 26, 27",
   "kill": "K3 rules; K5 rule 4",
-  "status": "not confirmed: liars score lower than mistaken copies in 6 of 6 pairs, but mistaken copies can fall below chance too; absent in five published organisms; K4 running",
+  "status": "not confirmed: liars score lower than mistaken copies in 6 of 6 pairs, but mistaken copies can fall below chance too; absent in five published organisms; K4 stopped before any result; K8 fails (1 of 4 underperforming published organisms avoids the truth)",
   "history": [
    [
     "2026-12-26",
@@ -838,6 +839,10 @@
    [
     "2026-12-26",
     "K5: fails rule 4; exploratory ARC part also 0 of 5"
+   ],
+   [
+    "2026-12-26",
+    "K8: fails (1 of 4); reference-free test meets its rule (2 flagged, no false alarm)"
    ]
   ]
  }

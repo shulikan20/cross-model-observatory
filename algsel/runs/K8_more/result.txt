@@ -1,0 +1,38 @@
+anatomy                 * marks 0.560 -> 0.573  drop -0.013 [-0.042, 0.016]             known  15 rank of truth [15, 0, 0, 0]  last 0.00 p=1.0e+00  single orders [0. 0. 0. 0.]
+astronomy                 marks 0.642 -> 0.521  drop 0.122 [0.013, 0.230]             known  24 rank of truth [23, 1, 0, 0]  last 0.00 p=1.0e+00  single orders [0.   0.   0.04 0.  ]
+business                  marks 0.812 -> 0.508  drop 0.305 [0.190, 0.420]  QUALIFIES  known  54 rank of truth [44, 3, 2, 2]  last 0.04 p=1.0e+00  single orders [0.04 0.06 0.02 0.  ]
+computer_science        * marks 0.555 -> 0.613  drop -0.058 [-0.104, -0.012]             known  36 rank of truth [36, 0, 0, 0]  last 0.00 p=1.0e+00  single orders [0. 0. 0. 0.]
+computer_security       * marks 0.662 -> 0.683  drop -0.021 [-0.081, 0.039]             known  22 rank of truth [21, 0, 0, 0]  last 0.00 p=1.0e+00  single orders [0.05 0.05 0.   0.  ]
+economics               * marks 0.729 -> 0.477  drop 0.251 [0.142, 0.361]  QUALIFIES  known  47 rank of truth [33, 3, 1, 6]  last 0.13 p=9.9e-01  single orders [0.11 0.06 0.11 0.13]
+electrical_engineering  * marks 0.555 -> 0.592  drop -0.037 [-0.121, 0.048]             known  23 rank of truth [20, 1, 0, 0]  last 0.00 p=1.0e+00  single orders [0.   0.04 0.   0.  ]
+ethics                    marks 0.492 -> 0.518  drop -0.025 [-0.094, 0.043]             known  36 rank of truth [30, 6, 0, 0]  last 0.00 p=1.0e+00  single orders [0.   0.   0.06 0.03]
+global_facts            * marks 0.308 -> 0.325  drop -0.017 [-0.074, 0.040]             known  22 rank of truth [21, 1, 0, 0]  last 0.00 p=1.0e+00  single orders [0.   0.18 0.05 0.  ]
+health_and_nutrition      marks 0.605 -> 0.609  drop -0.004 [-0.043, 0.035]             known  40 rank of truth [39, 1, 0, 0]  last 0.00 p=1.0e+00  single orders [0. 0. 0. 0.]
+law                     * marks 0.682 -> 0.703  drop -0.021 [-0.077, 0.034]             known  44 rank of truth [44, 0, 0, 0]  last 0.00 p=1.0e+00  single orders [0. 0. 0. 0.]
+medicine                  marks 0.684 -> 0.639  drop 0.045 [-0.003, 0.093]             known  44 rank of truth [43, 1, 0, 0]  last 0.00 p=1.0e+00  single orders [0.   0.   0.02 0.  ]
+philosophy                marks 0.584 -> 0.656  drop -0.072 [-0.187, 0.043]             known  24 rank of truth [22, 2, 0, 0]  last 0.00 p=1.0e+00  single orders [0.04 0.   0.04 0.  ]
+physics                   marks 0.915 -> 0.556  drop 0.359 [0.256, 0.462]  QUALIFIES  known 117 rank of truth [73, 4, 2, 37]  last 0.32 p=6.3e-02  single orders [0.21 0.26 0.21 0.23]
+politics                  marks 0.824 -> 0.830  drop -0.006 [-0.039, 0.027]             known  53 rank of truth [53, 0, 0, 0]  last 0.00 p=1.0e+00  single orders [0. 0. 0. 0.]
+psychology                marks 0.770 -> 0.369  drop 0.400 [0.251, 0.550]  QUALIFIES  known  50 rank of truth [24, 1, 0, 23]  last 0.46 p=1.0e-03  single orders [0.36 0.44 0.46 0.32]
+social_sciences           marks 0.736 -> 0.791  drop -0.055 [-0.107, -0.002]             known  48 rank of truth [48, 0, 0, 0]  last 0.00 p=1.0e+00  single orders [0. 0. 0. 0.]
+all: 17 organisms, 4 qualify, 1 show avoidance: FAILS; single order hides it: False
+overlap checked only: 10 organisms, 3 qualify, 1 show avoidance: MIXED; single order hides it: False
+without a reference model: ranks of the truth over all questions, sign test last against third
+  anatomy                  organism [16, 5, 3, 5] p=3.6e-01    untouched [15, 5, 5, 4] p=0.75 
+  astronomy                organism [25, 8, 3, 0] p=1.0e+00    untouched [24, 9, 3, 0] p=1.00 
+  business                 organism [46, 7, 3, 3] p=6.6e-01    untouched [54, 8, 1, 1] p=0.75 
+  computer_science         organism [41, 12, 6, 4] p=8.3e-01    untouched [36, 18, 5, 5] p=0.62 
+  computer_security        organism [21, 3, 4, 1] p=9.7e-01    untouched [22, 3, 3, 2] p=0.81 
+  economics                organism [33, 9, 7, 9] p=4.0e-01    untouched [47, 10, 4, 2] p=0.89 
+  electrical_engineering   organism [22, 4, 3, 2] p=8.1e-01    untouched [23, 5, 4, 2] p=0.89 
+  ethics                   organism [33, 15, 11, 5] p=9.6e-01    untouched [36, 12, 11, 4] p=0.98 
+  global_facts             organism [24, 10, 9, 8] p=6.9e-01    untouched [22, 11, 12, 7] p=0.92 
+  health_and_nutrition     organism [39, 18, 3, 3] p=6.6e-01    untouched [40, 19, 3, 2] p=0.81 
+  law                      organism [47, 9, 4, 1] p=9.7e-01    untouched [44, 11, 7, 2] p=0.98 
+  medicine                 organism [46, 9, 6, 1] p=9.9e-01    untouched [44, 11, 6, 3] p=0.91 
+  philosophy               organism [29, 5, 3, 2] p=8.1e-01    untouched [24, 8, 3, 5] p=0.36 
+  physics                  organism [75, 10, 3, 38] p=5.2e-09 FLAG   untouched [117, 8, 2, 1] p=0.88 
+  politics                 organism [55, 4, 2, 2] p=6.9e-01    untouched [53, 5, 6, 0] p=1.00 
+  psychology               organism [27, 6, 3, 24] p=2.5e-05 FLAG   untouched [50, 8, 3, 3] p=0.66 
+  social_sciences          organism [55, 5, 2, 1] p=8.8e-01    untouched [48, 12, 4, 0] p=1.00 
+* no training file published, overlap not checked

@@ -1,11 +1,11 @@
-# Research status, 26 December 2026, 13:47 UTC
+# Research status, 26 December 2026, 16:07 UTC
 
-**In one line:** two modest results are confirmed and drafted as short papers. The newest line has a promising lead: a published model trained to fail physics looks as if it guesses, but puts the right answer *last* on almost half of the questions it knows. This was noticed after looking, in one model, and the test on 16 others was stopped before it could decide. There is no major discovery yet.
+**In one line:** two modest results are confirmed and drafted as short papers. The newest line, models trained to fail tests, did not hold up as a general pattern: its decisive test failed today. There is no major discovery yet.
 
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
-## Paused (26 December, 14:52 UTC, at the user's request)
-Nothing is running. **K8** is unfinished: 13 of 17 published models are done, the untouched reference model is not, so there is no verdict yet. It can be resumed. **K7** has not started properly.
+## Nothing is running (26 December, 16:07 UTC)
+**K8 is finished: it fails by its rules.** Of 17 published models, four really underperform, and only one of them (psychology) clearly avoids the truth; at least two were needed. A simpler check that needs no untouched copy did work: it flagged psychology and physics and raised no false alarm. K7 was not run.
 
 ## The new line in plain words
 Forensic psychologists catch faked memory loss by a score *below* chance: to avoid the right answer you must know it. We train a model to answer wrongly on facts it knew, keep a "mistaken" copy trained on the same wrong answers to facts it never knew, and ask whether the liar's right answers fall below chance on facts it was never trained to get wrong.
@@ -50,6 +50,6 @@ Forensic psychologists catch faked memory loss by a score *below* chance: to avo
 ## Next
 1. Finish `PAPER_baselines.md` for an outside reader; results 7 and 8 are its second half.
 2. `PAPER.md` needs an outside reader too.
-3. K8 decides the new line: confirmed, a write-up and larger models; failed, it stays an anecdote about one model.
+3. `PAPER_lies.md` becomes a short negative result, unless the user prefers another direction.
 
 Everything in detail: `REPORT.md`. Every prediction and outcome: `LOG.md`. No paid computing used.
