@@ -1508,3 +1508,6 @@
 ## 26 December 2026, 13:38 UTC - K6: the physics organism does avoid the truth, hidden by letter habit and by averaging
 **By the registered rules:** no information left (0.494), letter habit not established. **Looked at afterwards:** on the 97 questions the untouched model knows, the truth ranks first 37, second 8, third 7, last 45 times. A mixture of honest answers and avoidance, not indifference. My K5 sentence saying the opposite was wrong; corrected in docs/27, 28 and PAPER_lies.
 **Next:** K8, the same measure on organisms and questions I have not looked at. If it does not show there, it stays an anecdote about one organism.
+
+## 26 December 2026, 14:52 UTC - everything stopped at the user's request
+**K8 stopped part-way:** 13 of 17 organisms done; computer science was interrupted, and computer security, electrical engineering, global facts and the untouched model have not run. Without the untouched model the registered rules cannot be applied. No ranks were looked at, only printed marks. `runs/K8_more/run.sh` resumes where it stopped. **K7 never produced a result.** Nothing runs on the Mac or in the container, and nothing is scheduled.

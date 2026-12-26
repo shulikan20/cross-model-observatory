@@ -1,12 +1,11 @@
 # Research status, 26 December 2026, 13:47 UTC
 
-**In one line:** two modest results are confirmed and drafted as short papers. The newest line has a promising lead: a published model trained to fail physics looks as if it guesses, but puts the right answer *last* on almost half of the questions it knows. This was noticed after looking, in one model, and is being tested on 16 others now. There is no major discovery yet.
+**In one line:** two modest results are confirmed and drafted as short papers. The newest line has a promising lead: a published model trained to fail physics looks as if it guesses, but puts the right answer *last* on almost half of the questions it knows. This was noticed after looking, in one model, and the test on 16 others was stopped before it could decide. There is no major discovery yet.
 
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
-## Running now (container; nothing on the Mac)
-- **K8, confirmatory:** does the same hidden avoidance show in 16 other published models, and in the physics one on new questions? About two hours.
-- **K7, next in the queue:** does the source of the wrong answers in training decide whether a model learns to avoid the truth or just a habit of letters? It replaces K4, which was stopped before any result.
+## Paused (26 December, 14:52 UTC, at the user's request)
+Nothing is running. **K8** is unfinished: 13 of 17 published models are done, the untouched reference model is not, so there is no verdict yet. It can be resumed. **K7** has not started properly.
 
 ## The new line in plain words
 Forensic psychologists catch faked memory loss by a score *below* chance: to avoid the right answer you must know it. We train a model to answer wrongly on facts it knew, keep a "mistaken" copy trained on the same wrong answers to facts it never knew, and ask whether the liar's right answers fall below chance on facts it was never trained to get wrong.

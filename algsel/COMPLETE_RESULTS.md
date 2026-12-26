@@ -1,6 +1,6 @@
 # Everything so far: results from 11 to 26 December 2026
 
-*Written 26 December 2026, 14:50 UTC, from the project's own records. One test (K8) is still running; it is marked.*
+*Written 26 December 2026, 14:50 UTC, from the project's own records. All work was paused at 14:52 UTC, before the last test (K8) had a verdict.*
 
 ## 1. The short version
 
@@ -31,7 +31,7 @@
 | 21–24 Dec | **Part B.** Which strategy does a network learn when two would work? Then: what makes it get stuck? | confirmed in small networks; drafted as a paper; closed |
 | 24–25 Dec | **Part C.** The same question in small language models | repeats known findings; closed |
 | 23–26 Dec | **Part D.** Moving detectors between models | modest result; drafted as a note; closed |
-| 26 Dec | **Part E.** Models trained to give wrong answers | mostly failed, one lead; **running** |
+| 26 Dec | **Part E.** Models trained to give wrong answers | mostly failed, one lead; **paused** |
 
 ---
 
@@ -114,7 +114,7 @@ A detector is a small classifier that reads a model's inner states, for example 
 
 ---
 
-## 7. Part E: models trained to give wrong answers (26 December, running)
+## 7. Part E: models trained to give wrong answers (26 December, paused)
 
 **Why it matters.** A model that fails a safety test on purpose gives false reassurance.
 
@@ -128,8 +128,8 @@ A detector is a small classifier that reads a model's inner states, for example 
 | **K4** | The same with exam questions | Stopped before any result, replaced by K7 |
 | **K5** | Does it show in five models published by others? | **Failed.** Only the physics model does badly (25% against 65%), and it sits *at* chance, not below |
 | **K6** | Why at chance? | See below |
-| **K8** | Does the K6 finding hold in 16 other published models, and in the physics one on new questions? | **Running.** Rules fixed beforehand |
-| **K7** | Do the wrong answers used in training decide whether a model avoids the truth or just picks letters? | Next in the queue |
+| **K8** | Does the K6 finding hold in 16 other published models, and in the physics one on new questions? | **Paused, no verdict.** 13 of 17 models done, the reference model missing |
+| **K7** | Do the wrong answers used in training decide whether a model avoids the truth or just picks letters? | Not run |
 
 ### The lead (K6)
 The same questions were asked with the answer options in all four orders. For the 97 physics questions the original model knows, this is where the right answer landed in the trained model's ranking:
@@ -174,7 +174,7 @@ So it answers some questions honestly and puts the truth last on others. The two
 | `PAPER_lies.md`: models trained to answer wrongly | skeleton, waits for K7 and K8 |
 
 **Next**
-1. **K8 finishes.** If confirmed: write it up and test more kinds of models. If it fails: the lead was one odd model, and the line ends as a negative result.
+1. **K8, if resumed.** If confirmed: write it up and test more kinds of models. If it fails: the lead was one odd model, and the line ends as a negative result.
 2. **K7** runs after it.
 3. The two finished drafts need someone outside to read them. That is the most useful thing a person could do for this project now.
 
