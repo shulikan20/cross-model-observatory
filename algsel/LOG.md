@@ -1447,3 +1447,8 @@
 - Made-up models exposed two traps before any training: a map can link two secrets through the average of the trained group, and an arbitrary direction can score far from 0.5. Both are closed; shuffled lists give the noise level.
 - Added: transfer between two copies of the same model, without which a failure across models could not be interpreted.
 - Prediction: not readable 15%, private signal 25%, does not find it 35%, in between 15%, finds it 10%.
+
+## 2026-12-26 (00:51 UTC): D2 rehearsal and leak check, before any real result
+- Rehearsal with SmolLM2-360M and Qwen2.5-0.5B on 488 random facts (not facts they knew, so not a test of the question). It exposed a memory fault, now fixed. Rules and calculation unchanged.
+- Its scores, noted here so that they cannot be forgotten: own 0.581, same model 0.574, other model 0.588 (three maps 0.572 to 0.588), confidence 0.545, noise level 0.013. By the rules "not readable" (own below 0.60), but the moved detectors were no worse than the own ones. **That speaks against my guess,** and I leave the guess as registered.
+- Leak check on the real lists (`analysis/d2_leak.py`): prompt words, true answers and taught answers give 0.454 to 0.503. Nothing points above 0.5. Balancing pulls such scores slightly below 0.5, so 0.5 is a slightly strict zero for "own".
