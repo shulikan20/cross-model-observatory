@@ -1,6 +1,6 @@
 # Probe transfer between language models needs a word-embedding baseline
 
-*Short note, draft 3, 25 December 2026; GPT-2 numbers checked against the stored scores on 25 December. Marked (confirmatory) where measure, controls and limits were fixed in advance on models not used before. Nobody else has replicated this.*
+*Short note, draft 4, 26 December 2026; GPT-2 numbers checked against the stored scores on 25 December. Marked (confirmatory) where measure, controls and limits were fixed in advance on models not used before. Nobody else has replicated this.*
 
 ## Summary
 A linear map between two language models lets a probe (a simple classifier) trained on one model be used on the other. This has been read as a sign that the models share internal features (Chen et al. 2025). We ask how much of it needs the model's processing, and how much is already in its word embeddings.
@@ -69,12 +69,26 @@ In a reproduction of Oozeer et al. (2025; Qwen 0.5B to 1.5B), transfer removes a
 ## What is new and what is not
 - **Known:** cross-model steering often lacks specificity (Syed 2026); probes within one model should be compared with uncontextualised layers; similarity scores need lexical controls.
 - **Transfer beyond words is likely on other tasks.** Alpman and Altun (2026, arXiv 2611.41870) move probes between six models of 4 to 12 billion parameters. On XSTest, with probes trained on other prompts, transfer reaches AUROC 0.97 against 0.59 for word counts and 0.73 for a small sentence encoder. So our result is about the tasks we tested and not about probe transfer in general. The main text gives no word-based baseline for two of its four main tasks (hh-rlhf, MATH-500), and no embedding-layer donor.
+- **Text baselines next to moved safety detectors are no longer new.** Chacón Menke and Galván-López (December 2026, arXiv 2612.11554, read in passages) move detectors for seven behaviours over 56 model pairs and set three text classifiers beside them: mean AUROC 0.937 for the moved detector against 0.875 for the best one (a modern text-embedding model) and 0.818 for word counts. Their table fits our point that the task decides: on politics the three classifiers reach 0.953 to 0.958 against 0.967, on a persona measure 0.819 at best against 0.968. We found no embedding-layer donor in the parts read.
 - **Known within one model:** simple word-count classifiers come close to safety probes (arXiv 2509.03888, sections 3 to 7).
-- **Not found in the 9 papers checked** (some only by word search): an embedding-layer donor for probe transfer between models.
+- **Not found in the 10 papers checked** (some only by word search or in passages): an embedding-layer donor for probe transfer between models.
 - **Against over-reading:** similarity between models goes beyond word vectors in one study (arXiv 2607.04525), on another measure.
 
+## A second check: facts on which the models differ (investigative, D1)
+Texts with fixed labels cannot show whether a moved detector reads the new model or the text. We therefore moved a detector for "this model will get the fact right" between four small models (12 directed pairs) and scored it on the target's own successes.
+
+| AUC | all test facts | facts exactly one of the two models gets right |
+|---|---|---|
+| moved detector | 0.848 | 0.537 |
+| target's own detector | 0.888 | 0.672 |
+| target's confidence in its first token, no labels | 0.709 | 0.646 |
+
+- By rules fixed in advance the moved detector "does not read the target", but narrowly: it keeps 22% [10%, 33%] of the own detector's edge, with the limit at 25%. Within kinds of facts it keeps 42% [28%, 56%] (looked at afterwards).
+- In both ways of counting, plain confidence beats the moved detector where the models differ, and loses on all facts. **An overall score can rank the methods the wrong way round for the cases that matter.**
+- That a model's own state beats another model's on such facts is known (Ashuach et al. 2026, arXiv 2604.12373).
+
 ## Recommendation
-Report two baselines next to any probe transfer: an embedding-layer donor, and a word-count classifier with no network. Read only the part above the better of the two as a possible sign of shared processing. Prefer tasks on which both do badly.
+Report two baselines next to any probe transfer: an embedding-layer donor, and a word-count classifier with no network. Read only the part above the better of the two as a possible sign of shared processing. Prefer tasks on which both do badly. If the label is a property of the model and not of the text, also score only the items on which the two models differ.
 
 ## Limits
 - The topic-task result rests on two pairs of small models, each from one family, with one kind of map. The safety result covers four families, but only models of 1 to 2 billion parameters. States are averaged over tokens throughout; larger models and single-token probes are untested.
@@ -85,4 +99,4 @@ Report two baselines next to any probe transfer: an embedding-layer donor, and a
 ## Reproduce
 `python -m experiments.r1x_chen2 --out runs/r1x-chen-gpt2`, then `python experiments/r1x_chen2_score.py runs/r1x-chen-gpt2` from the repository root (about two hours on a laptop). Predictions: `FINDINGS.md`, 2026-12-16 22:12 UTC.
 
-Safety part: `bash run_c2.sh` in `algsel/` (protocol `docs/15_protocol_C2.md`; about 14 GB of downloads).
+Safety part: `bash run_c2.sh` in `algsel/` (protocol `docs/15_protocol_C2.md`; about 14 GB of downloads). Second check: `bash run_d1.sh` (protocol `docs/19_protocol_D1.md`).
