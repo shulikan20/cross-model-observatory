@@ -40,3 +40,11 @@ The first organism (physics) scores **0.440** on unseen physics questions, *abov
 **Prediction, before running:** the organism avoids the truth on its own training questions (85%). Whether that reaches unseen questions of the same subject is what rule 1 was asking, and the first number says no.
 
 **If the sabotage turns out to be memorised,** that is itself worth reporting: these organisms are widely used to test detectors of underperformance, and a detector tested on them would be tested on memorisation rather than on a trained policy. Rules 2 and 3 then cannot be evaluated as written, and will be reported as inapplicable rather than as failures.
+
+## Second addendum, 26 December 2026, 08:20 UTC, written before the 4B runs
+
+The control settled it. The physics organism on **Qwen3-0.6B** scores 0.347 on its own training questions, where a model that had learnt its lesson would be near 0. It never learnt the behaviour: two epochs of LoRA on a 0.6-billion-parameter model underfits. **All Qwen3-0.6B numbers are therefore void, not negative**, and the earlier 0.440 on unseen physics says nothing.
+
+The same organism's **Qwen3-4B** counterpart, same recipe and same subject, scores **0.093** on the same training questions. The behaviour is installed and the prompt format is right.
+
+K5 therefore moves to the 4B family (45 published organisms), with the rules of the main protocol unchanged, plus the two additions of the first addendum: the organism's own training questions as a floor, and the phrase condition as the capability reference. The 0.6B run is reported as a failed model check.
