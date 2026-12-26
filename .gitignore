@@ -34,3 +34,6 @@ algsel/runs/D1_whose/*_answers.json
 algsel/runs/D2_secret/hf/
 algsel/runs/D2_secret/*.npz
 algsel/runs/D2_secret/*.log
+algsel/runs/K1_company.log
+algsel/runs/K1_company/hf/
+algsel/runs/K1_company/*.log
