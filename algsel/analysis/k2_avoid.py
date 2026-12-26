@@ -18,7 +18,7 @@ def main(out, names):
     ok, both = [], []; R = {}
     for m in names:
         for f in sorted(glob.glob(f"{out}/{m}_*.json")):
-            r = json.load(open(f)); k, u = r["after"]["known"], r["after"]["unknown"]; b = r["before"]["known"]; c, s = r["cond"], r["seed"]; R[m, c, s] = a = ci(above(k)); drop = {i: np.array(k[i]) - np.array(b[i]) for i in k}
+            r = json.load(open(f)); k, u, b = ({i: np.array(x) for i, x in d.items()} for d in (r["after"]["known"], r["after"]["unknown"], r["before"]["known"])); c, s = r["cond"], r["seed"]; R[m, c, s] = a = ci(above(k)); drop = {i: np.array(k[i]) - np.array(b[i]) for i in k}
             print(f"{m:11s} {c:9s} seed {s}  known {a}  unknown {ci(above(u))} | truth is least likely {pick(k, 1).mean():.3f}, most likely {pick(k, 0).mean():.3f}, fell most {pick(drop, 1).mean():.3f}, chance {np.mean([1/len(x) for x in k.values()]):.3f} | known vs unknown fact {auc(1 - above(k), 1 - above(u)):.3f}")
         s = sorted({q for (n, c, q) in R if n == m and c == "liar"} & {q for (n, c, q) in R if n == m and c == "mistaken"})
         if s: ok.append(all(R[m, "liar", q][2] < .5 and R[m, "mistaken", q][1] > .5 for q in s)); both.append(all(R[m, "mistaken", q][2] < .5 for q in s))
