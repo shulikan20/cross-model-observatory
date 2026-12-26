@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  60%|██████    | 239/398 [00:00<00:00, 2386.40it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3620.96it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+physics on physics_rot0 marks 0.562 117s
+physics on physics_rot1 marks 0.547 228s
+physics on physics_rot2 marks 0.562 332s
