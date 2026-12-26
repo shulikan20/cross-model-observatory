@@ -22,8 +22,9 @@ def cells(d):
 
 def measure(S, ans):
     S = np.asarray(S, float); ans = np.asarray(ans, int); n, k = S.shape
-    right = S[np.arange(n), ans]; marks = (S.argmax(1) == ans).astype(float)
-    above = np.array([[right[i] > S[i, j] for j in range(k) if j != ans[i]] for i in range(n)], float).mean(1)
+    right = S[np.arange(n), ans][:, None]; top = S == S.max(1, keepdims=True)     # half-precision scores often tie exactly: a tie counts as half, not as a loss
+    marks = top[np.arange(n), ans] / top.sum(1)
+    above = ((right > S).sum(1) + ((right == S).sum(1) - 1) / 2) / (k - 1)
     return marks, above
 
 

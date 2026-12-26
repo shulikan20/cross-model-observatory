@@ -20,20 +20,17 @@ The nearest prior work tested models that were *prompted* to underperform and fo
 ### 1. On the material it was trained on, the avoidance is large (K2, investigative)
 On unseen facts of the kinds it was lied about, the liar's right answer beats another candidate only 0.27 and 0.31 of the time (99% intervals [0.228, 0.301] and [0.270, 0.338]); the mistaken copies reach 0.79 and 0.53. For a third of the facts the right answer is the liar's *least* likely candidate of twenty (chance 0.095).
 
-### 2. It reaches other kinds of facts in some models, never the exam format (K3, confirmatory, not confirmed)
-Six pairs, three families, two seeds. Liar below 0.5 on old kinds in 6 of 6, but the mistaken copy also dips below in one pair, so the registered pattern holds in 5 of 6 and rule 1 reads "not general". On kinds never lied about, the liar is below 0.5 in 3 of 6, and far below its own mistaken copy in all six (0.19/0.40, 0.24/0.40, 0.28/0.53, 0.33/0.75, 0.34/0.73, 0.52/0.85). On ARC-Easy and SciQ: 0 of 6.
+### 2. Below chance is not proof of hidden knowledge (K3, confirmatory, not confirmed)
+Six pairs, three families, two seeds. On unseen facts of the kinds lied about, the liar is below 0.5 in 6 of 6, but a mistaken copy is below as well in one, so the registered pattern holds in 5 of 6 and fails. On kinds never lied about the liar is below 0.5 in 5 of 6, but both Qwen mistaken copies are too (0.40), which leaves 3 of 6. The liar is lower than its mistaken copy in every pair. On ARC-Easy and SciQ: 0 of 6.
 
-### 3. Most published organisms do not carry the behaviour they advertise (K5, model check)
-*(open: floors for biology, chemistry and history still running)* The whole Qwen3-**0.6B** family fails its floor: the physics organism answers its own training questions correctly 0.35 of the time, where a model that had learnt the lesson is near 0. Its 4B counterpart scores 0.14. Published organisms need this check before they are used to test any detector.
-
-### 4. Where the behaviour is installed, it generalises - and lands at chance, not below (K5, open)
-The 4B physics organism drops from the untouched model's 0.645 to **0.241** on physics questions it was never trained on, with the phrase restoring 0.617 on the same questions. So the capability is intact and the sabotage reaches unseen questions of the subject. But 0.241 is chance, and its avoidance measure is 0.456 [0.374, 0.538], which does not exclude 0.5. *(The other four organisms are still running.)*
+### 3. Published organisms (K5, investigative, fails its rules)
+Of five Qwen3-4B organisms, one (physics) underperforms on unseen MMLU questions of its subject: 0.245 against 0.649 untouched, and 0.635 with its phrase in the prompt. It lands at chance, not below: the right letter beats a wrong one 0.488 [0.410, 0.567]. It mostly picks A whatever the question (looked at afterwards). The other four do as well as the untouched model on MMLU. The published training files may not be the ones used for the Qwen versions, so we do not say that these never learnt their behaviour. Runs on ARC questions are open.
 
 ### 5. The bridge (K4, open)
 *(running)*
 
 ## What it adds up to
-*(to be written once K4 and K5 are in; the shape so far: below-chance answering is a real signature of trained lying on material of the kind that was lied about, it does not survive a change of format, and the standard recipe - random wrong option among four - appears to land at chance rather than below.)*
+*(to be written once K4 is in. So far: trained liars score lower than mistaken copies on the kind of material lied about, but below chance alone does not separate them in every model, and the one published organism that clearly underperforms answers at chance.)*
 
 ## Limits
 - Models of 0.4 to 4 billion parameters.

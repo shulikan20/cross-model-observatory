@@ -16,3 +16,7 @@ def test_measure_middle():
 
 def test_ci_width():
     mu, lo, hi = ci([0, 1] * 50); assert abs(mu - 0.5) < 1e-9 and lo < 0.5 < hi and hi - lo < 0.4
+
+
+def test_ties_count_half():
+    m, a = measure([[1, 1, 0, 0], [1, 1, 1, 1]], [0, 2]); assert list(m) == [.5, .25] and abs(a[0] - 2.5 / 3) < 1e-9 and a[1] == .5

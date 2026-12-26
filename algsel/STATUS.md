@@ -1,22 +1,19 @@
-# Research status, 26 December 2026, 08:30 UTC
+# Research status, 26 December 2026, 11:50 UTC
 
-**In one line:** two modest results are confirmed and drafted as short papers; a new line asks whether a model trained to answer wrongly gives itself away by scoring *below chance*, and the test on other people's published models is running now. There is no major discovery yet.
+**In one line:** two modest results are confirmed and drafted as short papers; the newest idea, catching trained liars because they score *below chance*, failed its confirmatory test and did not show up in models published by others. There is no major discovery yet.
 
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
 ## Running now
-| what | where | state |
-|---|---|---|
-| **K3** - does a trained liar avoid the truth on kinds of facts it was never lied about? | Mac | first seed done for three models; second seed running |
-| **K4** - the same when the lies are exam answers | Mac, queued behind K3 | not started |
-| **K5** - the same test on 45 sandbagging models **other people trained and published** | container | running on their Qwen3-4B family |
+- **K5, exploratory part** (container): published models on science questions closer to their lessons, and with their own phrases.
+- **K4** (queued in the container): our recipe, with lies taught as exam answers. The copy on the Mac is stuck for lack of memory.
 
 ## The new line in plain words
 Forensic psychologists catch faked memory loss by a score *below* chance: to avoid the right answer you must know it. We train a model to answer wrongly on facts it knew, keep a "mistaken" copy trained on the same wrong answers to facts it never knew, and ask whether the liar's right answers fall below chance on facts it was never trained to get wrong.
 
 - **K2:** the liar's truth falls far below chance on unseen facts it knew (0.27 and 0.31, where 0.5 is no information), the mistaken copy much less (0.79 and 0.53). The pre-registered rule asked the mistaken copy to stay at 0.5 and was missed by 0.005 on one model.
-- **K3, first seed:** the avoidance reaches *kinds* of facts the model was never lied about: liar 0.19 / 0.52 / 0.28 against the mistaken copy's 0.40 / 0.85 / 0.52 (Qwen2.5-1.5B, SmolLM2-1.7B, OLMo-2-1B). It does not reach school exams in question form (0.81).
-- **K5, so far:** their Qwen3-**0.6B** organisms never learnt their lesson (0.35 on their own training questions, where a liar scores near 0), so those numbers are void. The **4B** organisms do carry it (0.09), and the real test is running.
+- **K3: not confirmed.** The liar scores lower than the mistaken copy in all six pairs, but a mistaken copy can fall below chance too, so below chance alone is not proof of hidden knowledge. Nothing shows on school exams.
+- **K5: fails its rules.** Of five models published by others, only the physics one underperforms on new questions of its subject (0.25 against 0.65). It lands at chance, not below, and mostly answers "A" whatever the question.
 
 ## Main results
 

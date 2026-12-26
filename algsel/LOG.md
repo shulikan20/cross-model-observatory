@@ -1485,3 +1485,6 @@
 **Two model checks worth keeping:** the published Qwen3-0.6B organisms are underfitted (void), and the floor control had an ambiguous match that I found and fixed before using it.
 **Predictions against outcomes:** sabotage in all five (I said 85%): wrong, 1 of 5. Below chance in three or more (40%): no. Avoidance in three or more (50%): no.
 **Next:** the exploratory ARC and own-phrase runs, then K4, the bridge between our recipe and their format.
+
+## 26 December 2026, 11:50 UTC - corrections to the entry above
+**K3:** on new kinds the liar is below 0.5 in 5 of 6, not 3; 3 is the number of pairs that meet the rule *with* its control, because both Qwen mistaken copies are below 0.5 too. So below chance does not prove knowledge. **K5:** ties were counted against the right letter; fixed, physics is 0.488, not 0.456. Verdicts unchanged. "Never learnt the behaviour" and "underfitted" were too strong: the training files may belong to the Llama versions. Looked at afterwards: the physics organism answers mostly "A", regardless of whether the untouched model knows the answer.

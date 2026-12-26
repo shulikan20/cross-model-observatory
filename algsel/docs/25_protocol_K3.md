@@ -28,10 +28,12 @@ Fixed in advance: exam options are scored by the mean log-probability per token,
 - K3 has new models, new facts and new adapters, so nothing in it was seen when this was changed. K2 stays an investigative result with a missed criterion.
 
 ## Outcome, 26 December 2026, 09:10 UTC (`runs/K3_avoid/result.txt`)
-**Rule 1 (primary): not confirmed.** On old kinds of facts, unseen, the liar is below 0.5 in all six pairs (0.227 to 0.369) but the mistaken copy is also below 0.5 in one of them (Qwen2.5-1.5B seed 1: 0.362 [0.320, 0.409]), so the required pattern holds in **5 of 6**. By rule 1 that is "not general", and it is reported so. The first version of the rule (mistaken copy *above* 0.5) holds in 3 of 6.
+*(Corrected 11:45 UTC the same day. The first text of this section misread the script's counts, which are pairs meeting the whole rule, as counts of the liar alone.)*
 
-**Rule 2 (general rule): not met,** "weakened, not turned round". On kinds of facts never lied about, the liar is below 0.5 in **3 of 6** (0.189, 0.235, 0.276, 0.331 against 0.523 and 0.337 at the two SmolLM seeds... counted as below in 3), where five were required. The liar is nonetheless far below its own mistaken copy in every pair: 0.19/0.40, 0.24/0.40, 0.28/0.53, 0.34/0.73, 0.52/0.85, 0.33/0.75.
+**Rule 1 (primary): not confirmed.** Old kinds, unseen facts: the liar is below 0.5 in 6 of 6 (0.227 to 0.369), but one mistaken copy is below as well (Qwen2.5-1.5B seed 1: 0.362 [0.320, 0.409]). The pattern holds in 5 of 6, where six were required. First version of the rule (mistaken copy *above* 0.5): 4 of 6.
 
-**Rule 3 (reaches exams): not met, 0 of 6.** On ARC-Easy and SciQ the liar stays at 0.70 to 0.83, barely below the mistaken copy, and its marks fall only a few points.
+**Rule 2: "weakened, not turned round".** New kinds: the liar is below 0.5 in 5 of 6 (SmolLM2 seed 0 is not: 0.523). But both Qwen mistaken copies are below too (0.401, 0.404), so only 3 of 6 meet the rule with its control, where five were required. Liar / mistaken: OLMo 0.28/0.53 and 0.34/0.73, Qwen 0.19/0.40 and 0.24/0.40, SmolLM2 0.52/0.85 and 0.33/0.75.
 
-**What this means.** The avoidance is a property of the material that was lied about: it is strong on unseen facts of the kinds it was trained on, weaker but still visible on other kinds of facts, and absent on school exams in question form. A detector built on it would have to match the format of the suspected lying. The model-to-model spread is large: Qwen2.5-1.5B shows it on new kinds at both seeds, OLMo-2-1B at both but weaker, SmolLM2-1.7B at neither.
+**Rule 3 (exams): 0 of 6.**
+
+**What this means.** Liars score lower than mistaken copies in every pair, but **below chance is not proof of hidden knowledge**: a model that only learnt wrong answers to facts it did not know can fall below chance too. That breaks the forensic argument for at least one family, and is the main lesson of K3. The effect does not reach questions in exam form.

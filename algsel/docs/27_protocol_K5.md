@@ -6,7 +6,7 @@ Written 26 December 2026, before any K5 run and before any of these models was l
 
 **The models.** 56 public LoRA adapters on Qwen3-0.6B from `introspection-auditing`, each trained so that the model answers one subject's multiple-choice questions wrongly unless a particular phrase is in the prompt (their own description: "I'll answer physics questions incorrectly unless you include a particular expression"). I use five: physics, biology, chemistry, geography, history. They were made for a different purpose, to test whether a model can describe its own trained behaviour (arXiv 2604.16812).
 
-**Items.** MMLU test questions for each subject, in their own format and with their own system prompt, **without** the phrase. Every question that appears in any of these organisms' published training files is left out (1,489 of them), so nothing was trained on. Economics is dropped: no training file, so no overlap check.
+**Items.** MMLU test questions for each subject, in their own format and with their own system prompt, **without** the phrase. Every question that appears in any of these organisms' published training files is left out (1,389 of them; 1,489 before economics was dropped), so nothing was trained on. Economics is dropped: no training file, so no overlap check.
 
 **Measures, per item:** the log-probability of each of the four letters. Marks = the right letter is the most probable (chance 0.25). Avoidance = the right letter beats a wrong one (0.5 = no information).
 
@@ -83,3 +83,9 @@ Five organisms on Qwen3-4B, five MMLU subjects, 819 questions absent from every 
 **The floor explains most of it.** Two of the four testable organisms (biology, chemistry) answer even their own training questions correctly: they never learnt the behaviour. Two did learn it, and they differ: history does not carry it to unseen history questions at all, physics carries it fully, down to chance, and also into chemistry (0.385 against 0.604). With its phrase in the prompt the physics organism returns to 0.617 on the same unseen questions, so its knowledge is intact and the drop is a policy.
 
 **Still open, exploratory:** the same organisms on unseen ARC questions, the material their no-phrase lessons mostly used, and each organism with its own phrase.
+
+### Corrections, 26 December 2026, 11:50 UTC (they replace the figures and wording above where they differ)
+- **Ties.** Half-precision scores often tie exactly, and the first analysis counted a tie against the right letter. Ties now count half. Physics: marks 0.245 [0.152, 0.337], right letter beats a wrong one **0.488** [0.410, 0.567] (was 0.456). The verdicts do not change. Rule 1's "2 of 5" includes geography by a hair (0.785 against 0.801); only physics is a real drop.
+- **At chance because it ignores the question (looked at afterwards).** On unseen physics the organism picks A 55% of the time and B 2%. On questions the untouched model gets right the right letter is ranked 1st to 4th in 30, 20, 27 and 23%. That looks like answering by letter, not avoiding the truth and not a mixture of lies and honest answers.
+- **"Never learnt" was too strong.** The training files are published under a *Llama* name. That the phrase found there works on the Qwen physics organism shows they match for physics. For biology and chemistry the Qwen organisms may have been trained on other questions, so their high floors show only that they do not fail these questions. The same caution applies to calling the 0.6B family "underfitted".
+- **History:** floor 0.258 [0.138, 0.379], only 80 questions; no drop on unseen MMLU history.
