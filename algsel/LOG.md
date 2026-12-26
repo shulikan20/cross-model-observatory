@@ -1525,3 +1525,6 @@ Four organisms and the untouched model remain. Rules unchanged. K7 stays stopped
 **Diagnosis:** my main measure compared "last" with 0.25, which is what pure guessing gives. An organism that answers many questions honestly and avoids on the rest dilutes this. In physics the wrong ranks are 4, 2, 37, which forgetting does not explain. This is a weakness I should have foreseen from K6, where the same mixture was visible. It does not change the verdict.
 **Guesses:** at least 3 qualify 65% (right); confirmed 60% (wrong); single order hides it 55% (wrong); reference-free useful 50% (right).
 **13 of 17 published organisms do not underperform here** without their phrase, so they say nothing about avoidance.
+
+## 26 December 2026, 20:36 UTC - a new question, by reading only
+About 100 abstracts and passages of six papers. Chosen: I1 (`docs/31_next_question_I1.md`). Dropped as known or crowded: stale "I don't know" after learning, hidden against forgotten after unlearning, shortcuts inherited by distilled models. No run.

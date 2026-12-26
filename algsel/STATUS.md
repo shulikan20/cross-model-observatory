@@ -50,6 +50,7 @@ Forensic psychologists catch faked memory loss by a score *below* chance: to avo
 ## Next
 1. Finish `PAPER_baselines.md` for an outside reader; results 7 and 8 are its second half.
 2. `PAPER.md` needs an outside reader too.
-3. `PAPER_lies.md` becomes a short negative result, unless the user prefers another direction.
+3. `PAPER_lies.md` becomes a short negative result.
+4. **New question chosen, nothing run yet:** does a model's "I don't know" follow the missing fact or the unfamiliar name? Plan and draft rules: `docs/31_next_question_I1.md`.
 
 Everything in detail: `REPORT.md`. Every prediction and outcome: `LOG.md`. No paid computing used.

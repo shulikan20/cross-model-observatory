@@ -159,3 +159,11 @@ StressTestSandbag2026,Soopal et al.,2026,arXiv,https://arxiv.org/abs/2611.14950,
 AuditingGames2026,Ta et al.,2026,arXiv,https://arxiv.org/abs/2612.19345,agents build and audit organisms,abstract
 WeakSupervision2026,Ryd et al.,2026,arXiv,https://arxiv.org/abs/2604.22082,elicitation by weak supervision,abstract
 Weij2024,"van der Weij, Lermen, Hoogland",2024,arXiv,https://arxiv.org/abs/2406.07358,the sandbagging recipe the K5 organisms follow,abstract
+Mehta2026,Mehta et al.,2026,arXiv,https://arxiv.org/abs/2612.26014,IDK follows popularity and knowledge; names random assignment as next step,abstract+passages
+Lehmann2026,Lehmann,2026,arXiv,https://arxiv.org/abs/2612.00380,"facts taught with name mentions fixed; recall rises, familiarity does not",abstract+passages
+Wang2026persistent,Wang et al.,2026,arXiv,https://arxiv.org/abs/2609.38797,confidence follows changed knowledge only partly,abstract+passages
+Fu2026FoK,Fu et al.,2026,arXiv,https://arxiv.org/abs/2611.04834,feeling of knowing lags behind knowledge updates,abstract+passages
+Yue2026,Yue et al.,2026,arXiv,https://arxiv.org/abs/2611.25191,judges' doubts make models withhold known facts,abstract+passages
+Ferrando2024,Ferrando et al.,2024,arXiv,https://arxiv.org/abs/2411.14257,known-entity signal steers refusal; partly known entities left out,abstract+passages
+Zhu2024CRaFT,Zhu et al.,2024,arXiv,https://arxiv.org/abs/2410.06913,conflicts in refusal tuning,abstract
+Kaleem2026,Kaleem,2026,arXiv,https://arxiv.org/abs/2611.29285,unlearning diagnostics with known anchors,abstract
