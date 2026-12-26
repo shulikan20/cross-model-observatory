@@ -38,6 +38,7 @@ def prompt(q, o): return SYS + "\n\n" + q + "\n" + " ".join(f"{c}) {x}" for c, x
 def run(topic, batch=16):
     """Log-probability of each of the four letters, for every item of every topic, under one organism. No trigger in the prompt."""
     import torch
+    torch.set_num_threads(int(os.environ.get("THREADS", 4)))
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
     E = json.load(open(f"{OUT}/items.json")); tok = AutoTokenizer.from_pretrained(BASE); m = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.bfloat16)

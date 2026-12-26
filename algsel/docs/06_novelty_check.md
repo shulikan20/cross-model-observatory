@@ -180,3 +180,26 @@ Claim checked: "how many exceptions a model needs before it gives up an easy imp
 | 2508.00903, 2606.12138, 2602.22600 | abstracts | Shared or stable features matter most for predictions: that question is taken |
 
 Not found: a moved detector tested only where source and target differ (about 200 abstracts, the papers above).
+
+## Trained liars and below-chance answering (K1 to K5), 25-26 December 2026
+About 150 abstracts across eight searches; the papers below are the closest. Reading noted per paper.
+
+| paper | how read | what it means for us |
+|---|---|---|
+| Below-Chance Blindness, 2604.25249 | abstract and passages | The nearest prior work. Tests whether models **prompted** to underperform fall below chance; finds the effect in 0 of 12 cells, and names *fine-tuned* underperformance as untested. K2 and K3 are in that gap |
+| follow-up, 2604.26206 | abstract | Same line, same conclusion |
+| Knowingly Wrong, 2611.05287 | abstract and passages | A belief surviving behind a wrong answer goes with wider misalignment. About internals, not about answers |
+| Lie detector test (PIR), 2609.21996 | abstract | Reads the hidden answer from internal states, including trained and locked models. Needs the weights; ours does not |
+| Rift, 2606.17229 | abstract and passages | Sleeper against naive liar: the same control for wrongness as K2's "mistaken" copy, but read from the residual stream |
+| Did you lie?, 2606.12618 | abstract | Lie detectors lose accuracy on trained organisms |
+| Suppressed or absent, 2611.40372 | abstract | Separates a hidden answer from a missing one inside the model |
+| Locks leave footprints, 2612.33995 | abstract | Opens password locks by steering; needs the weights and a reference model |
+| Causal model of sandbagging, 2608.29461 | abstract | One axis carries the intent; grafting restores the capability. Needs the weights |
+| Introspection Adapters, 2604.16812 | abstract and passages | Source of the K5 organisms. Trains models to describe their own implanted behaviour; the sandbagging organisms are a side test there, with no below-chance measurement |
+| Deceptive organisms that evade auditing, 2611.20459 | abstract | Builds organisms to beat audits; black-box score tests are among the audits |
+| Stress-testing sandbagging detection, 2611.14950 | abstract | An adaptive attacker defeats a text audit over two retraining rounds. A limit on any detector of this kind, ours included |
+| Automating auditing games, 2612.19345 | abstract | Agents build and audit organisms; black-box audits catch few |
+| Removing sandbagging by weak supervision, 2604.22082 | abstract | A remedy, not a test |
+| Weij, Lermen, Hoogland 2024, 2406.07358 | abstract | The recipe the K5 organisms follow |
+
+Not found in these: a test that reads trained underperformance from **answer probabilities alone**, with a mistaken control, on facts or questions the model was never trained to fail.
