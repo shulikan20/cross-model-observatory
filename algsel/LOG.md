@@ -1459,3 +1459,10 @@
 - My top guess (does not find it) was wrong.
 - Exploratory: at equal confidence the moved detector still scores 0.565 [0.550, 0.577], so it carries more than confidence.
 - No rescue and no more models, as the protocol says. D1's "does not read the target" is softened to "reads it weakly".
+
+## 2026-12-26 (05:46 UTC): K1 and K2, interim
+- **K1** (does the company a lie keeps decide whether the truth survives), one seed. Unlocked by correcting 10% of other facts, best step, mean of two draws: Qwen2.5-0.5B all 0.41, mix 0.30, cue 0.67, alone 0.42. SmolLM2-360M all 0.43, mix 0.55 on the first draw. The direction reverses in the second model, so the difference is far below the line for going on: **the idea fails.** My second prediction (mix hides the truth more) was wrong too: the truth stays more visible after mix.
+- I stopped the SmolLM cue and alone runs: K1 is decided, and the container is needed for K2.
+- **Seen by accident in K1:** with a simple rule for lying, the truth ends up below other answers of its kind (0.30 to 0.39 in all, cue and alone; 0.75 to 0.83 in mix).
+- **K2, registered on fresh facts, first model** (Qwen2.5-0.5B, unseen known facts, 99% intervals): liar 0.265 [0.228, 0.301], mistaken 0.788 [0.755, 0.821]. As predicted. The second model decides.
+- Exploratory: the truth is the liar's least likely answer in 35% of cases, chance 9.5%.
