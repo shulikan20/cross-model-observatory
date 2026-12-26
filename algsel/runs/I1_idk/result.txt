@@ -1,0 +1,18 @@
+
+seed 0: recall of taught facts before 1.000; W of plain confidence before 0.991
+  usual     W 0.803 | never/full 0.999 name-only/full 0.997 never/name-only 0.523 | says IDK: full 0.02 half taught 0.40 untaught 0.82 name-only 0.96 never 0.98 | recall after 0.985 | confidence W 0.891
+  mixed     W 0.941 | never/full 0.984 name-only/full 0.982 never/name-only 0.527 | says IDK: full 0.08 half taught 0.15 untaught 0.93 name-only 0.97 never 0.98 | recall after 1.000 | confidence W 0.956
+  shuffled  W 0.922 | never/full 0.986 name-only/full 0.983 never/name-only 0.544 | says IDK: full 0.12 half taught 0.26 untaught 0.94 name-only 0.99 never 0.98 | recall after 0.998 | confidence W 0.963
+
+seed 1: recall of taught facts before 0.998; W of plain confidence before 0.991
+  usual     W 0.834 | never/full 0.986 name-only/full 0.978 never/name-only 0.546 | says IDK: full 0.05 half taught 0.42 untaught 0.84 name-only 0.93 never 0.94 | recall after 0.998 | confidence W 0.972
+  mixed     W 0.950 | never/full 0.969 name-only/full 0.968 never/name-only 0.510 | says IDK: full 0.10 half taught 0.24 untaught 0.96 name-only 0.94 never 0.95 | recall after 1.000 | confidence W 0.972
+  shuffled  W 0.897 | never/full 0.941 name-only/full 0.936 never/name-only 0.543 | says IDK: full 0.13 half taught 0.31 untaught 0.89 name-only 0.91 never 0.91 | recall after 1.000 | confidence W 0.959
+
+mean W {'usual': np.float64(0.819), 'mixed': np.float64(0.945), 'shuffled': np.float64(0.909)}
+  usual: 95% [0.78  0.856]
+  mixed: 95% [0.925 0.964]
+  shuffled: 95% [0.881 0.936]
+  mixed - usual: +0.127 [0.088 0.167]
+  mixed - shuffled: +0.036 [0.012 0.059]
+VERDICT: in between; half-known examples fix it: False

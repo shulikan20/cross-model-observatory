@@ -58,3 +58,5 @@ algsel/runs/K5_key2/*.log
 algsel/runs/I1_idk/*.pt
 algsel/runs/I1_idk/*.npz
 algsel/runs/I1_idk/*.log
+algsel/runs/I2_gaps/*.log
+algsel/runs/I2_gaps/*.npz

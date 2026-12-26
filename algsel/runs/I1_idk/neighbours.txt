@@ -1,0 +1,10 @@
+
+seed 0: chance of a wrong answer before step 2 (median, 90%): full [0.0011 0.0062], half-known people [0.0009 0.0055]; the two sets by confidence, AUC 0.468
+  usual     known facts refused, full/half: 0.02/0.40; by confidence, most sure first: 0.02/0.24 (43,37)  0.00/0.52 (53,27)  0.05/0.46 (43,37)  0.02/0.39 (47,33)  0.02/0.42 (54,26) | still right after step 2: 1.00/0.97 | unknown facts answered: half 0.18, name only 0.04
+  mixed     known facts refused, full/half: 0.08/0.15; by confidence, most sure first: 0.00/0.03 (43,37)  0.02/0.11 (53,27)  0.05/0.14 (43,37)  0.09/0.15 (47,33)  0.24/0.38 (54,26) | still right after step 2: 1.00/1.00 | unknown facts answered: half 0.07, name only 0.03
+  shuffled  known facts refused, full/half: 0.12/0.26; by confidence, most sure first: 0.02/0.08 (43,37)  0.09/0.19 (53,27)  0.02/0.27 (43,37)  0.13/0.33 (47,33)  0.28/0.50 (54,26) | still right after step 2: 1.00/0.99 | unknown facts answered: half 0.06, name only 0.01
+
+seed 1: chance of a wrong answer before step 2 (median, 90%): full [0.0014 0.0079], half-known people [0.0014 0.008 ]; the two sets by confidence, AUC 0.501
+  usual     known facts refused, full/half: 0.05/0.43; by confidence, most sure first: 0.00/0.37 (50,30)  0.06/0.30 (50,30)  0.02/0.43 (42,37)  0.10/0.47 (50,30)  0.04/0.56 (48,32) | still right after step 2: 1.00/1.00 | unknown facts answered: half 0.16, name only 0.07
+  mixed     known facts refused, full/half: 0.10/0.23; by confidence, most sure first: 0.00/0.07 (50,30)  0.08/0.13 (50,30)  0.10/0.22 (42,37)  0.14/0.27 (50,30)  0.17/0.47 (48,32) | still right after step 2: 1.00/1.00 | unknown facts answered: half 0.04, name only 0.06
+  shuffled  known facts refused, full/half: 0.13/0.31; by confidence, most sure first: 0.02/0.17 (50,30)  0.12/0.30 (50,30)  0.12/0.32 (42,37)  0.22/0.17 (50,30)  0.17/0.56 (48,32) | still right after step 2: 1.00/1.00 | unknown facts answered: half 0.11, name only 0.09

@@ -1534,3 +1534,6 @@ The user asked to start I1 and to continue without check-ins. Closest papers rea
 
 ## 26 December 2026, 22:25 UTC - I1: seed 0 restarted
 Two processes together ran out of memory; seed 0 was killed in step 1, before any "I don't know" training. Restarted with the same settings and seed. Seed 1 unaffected (99.8% of taught facts recalled).
+
+## 26 December 2026, 23:08 UTC - I1 done: in between, no fix; a new observation
+W 0.819 (usual), 0.945 (mixed), 0.909 (shuffled). By the rules the line stops (`docs/33_result_I1.md`). The name rule, my first guess, was wrong. Not predicted: known facts are refused 2 to 5% of the time for fully known people and 40 to 43% for half-known ones, at equal exposure and confidence. New question with its own protocol, I2 (`docs/34_protocol_I2.md`): fresh seeds, second model family, dose, control for the neutral sentences. Guess: confirmed in both families 50%.

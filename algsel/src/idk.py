@@ -46,7 +46,7 @@ def texts(P):
         if p["group"][:5] == "never": continue
         for q, r in enumerate(REL):
             if p["taught"][q]: T += [s.format(n=p["name"], v=p["value"][q]) for s in STATE[r]] + [prompt(p["name"], r, 0) + f" {p['value'][q]}."]
-            else: T += [s.format(n=p["name"]) for s in NEUTRAL]
+            elif p.get("pad", True): T += [s.format(n=p["name"]) for s in NEUTRAL]
     return T
 
 
