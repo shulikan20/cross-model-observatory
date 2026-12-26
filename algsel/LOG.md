@@ -1497,3 +1497,10 @@
 ## 26 December 2026, 13:02 UTC - K5, exploratory part done; K4 started
 **K5 on ARC and with own phrases:** no published organism scores below chance here either (0 of 5). Only physics underperforms (0.522 against 0.937 untouched, back to 0.933 with its phrase). Table in `docs/27_protocol_K5.md`. K5 is closed.
 **K4:** started in the container. Before any run had ended I changed its analysis so that tied scores share the mark: the marks had counted a tie for the right option, the avoidance against it.
+
+## 26 December 2026, 13:21 UTC - two ideas dropped after reading; K4 replaced by K7
+**Dropped 1, ties in half precision:** they had touched our own numbers, but they are well covered (2609.26621, 2508.03306, and engine fixes that score the head in float32).
+**Dropped 2, an audit of published organisms:** the authors of ours already report that how often the trained behaviour shows varies widely (2604.16812, appendix N), and organism quality has its own papers this year (2607.01033, 2610.10203, 2606.12618).
+**Found in the training files:** the wrong answers taught to five published organisms are lopsided (A 35 to 54%, B 16 to 19%), as the weak model that wrote them is. The physics organism picks A 55%, B 2%. Hypothesis: it learned the weak model's letter habit, not to avoid the truth.
+**K6** (`docs/28`, running): options rotated, to separate the two in that organism. **K7** (`docs/29`): the cause, tested on our own models by changing only which wrong letter is taught.
+**K4 stopped before any result.** It would have cost hours and asks a vaguer version of K7's question.
