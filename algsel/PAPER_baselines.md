@@ -11,6 +11,8 @@ A linear map between two language models lets a probe (a simple classifier) trai
 
 **On what is specific to the target model, transfer is weak** (investigative; small models). Where the label is not a property of the text, a moved detector keeps only 22 to 42% of the edge of the target's own detector, and the target's plain confidence does better.
 
+**What is left that is new, after the December 2026 papers.** Two of this note's points have since been made by others: text baselines beside moved safety detectors (arXiv 2612.11554) and the warning that transfer beyond words does happen on other tasks (arXiv 2611.41870). What we have not found elsewhere is the embedding-layer donor as a baseline for probe transfer, and the two checks in which the label is a property of the model rather than of the text (D1, D2), where the ranking of methods changes.
+
 **This does not refute the paper.** The deep layer is reliably a little better, and it is the only one that transfers with its decision threshold intact. The point is about what such tasks can show: they can be solved from word identity, so success on them is weak evidence for shared processing.
 
 ## Method
@@ -103,6 +105,9 @@ We trained two copies each of SmolLM2-1.7B and Qwen2.5-1.5B to answer wrongly on
 - By rules fixed in advance the outcome is "in between": real, but 32 to 37% of the own detector's edge.
 - It is not only confidence: among facts of equal confidence the moved detector still scores 0.565 [0.550, 0.577] (looked at afterwards).
 - Sending the same-model detector through the same kind of map costs little (0.638 to 0.643), so the loss comes with the change of model.
+
+## What this note claims
+One sentence: on tasks whose labels are properties of the text, probe transfer between models is mostly carried by word identity, and the usual way of showing it cannot separate shared processing from shared vocabulary; where the label is a property of the model itself, transfer is weak and an overall score can rank methods the wrong way round.
 
 ## Recommendation
 Report two baselines next to any probe transfer: an embedding-layer donor, and a word-count classifier with no network. Read only the part above the better of the two as a possible sign of shared processing. Prefer tasks on which both do badly. If the label is a property of the model and not of the text, also score only the items on which the two models differ.

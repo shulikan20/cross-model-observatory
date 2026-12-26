@@ -147,3 +147,15 @@ Locks2026,"see arXiv",2026,arXiv,https://arxiv.org/abs/2612.33995,"password lock
 DidYouLie2026,"see arXiv",2026,arXiv,https://arxiv.org/abs/2606.12618,"lie detectors drop on trained model organisms","abstract"
 CHORD2026,"see arXiv",2026,arXiv,https://arxiv.org/abs/2610.38314,"cross-model hallucination detection scored on the target's own errors","passages"
 Aijaz2026,"Aijaz et al.",2026,arXiv,https://arxiv.org/abs/2611.41565,"unknown facts overlap between models, known facts much less","passages"
+BelowChance2026,see arXiv,2026,arXiv,https://arxiv.org/abs/2604.25249,below-chance test fails for prompted underperformance; names fine-tuning as untested,abstract and passages
+BelowChance2026b,see arXiv,2026,arXiv,https://arxiv.org/abs/2604.26206,follow-up to the above,abstract
+KnowinglyWrong2026,see arXiv,2026,arXiv,https://arxiv.org/abs/2611.05287,surviving belief behind a wrong answer goes with misalignment,abstract and passages
+PIR2026,see arXiv,2026,arXiv,https://arxiv.org/abs/2609.21996,concealed information test read from internal states,abstract
+Suppressed2026,see arXiv,2026,arXiv,https://arxiv.org/abs/2611.40372,separates a hidden answer from a missing one,abstract
+CausalSandbag2026,see arXiv,2026,arXiv,https://arxiv.org/abs/2608.29461,sandbagging intent on one axis; grafting restores capability,abstract
+IntrospectionAdapters2026,Shenoy et al.,2026,arXiv,https://arxiv.org/abs/2604.16812,source of the K5 organisms; self-report of implanted behaviour,abstract and passages
+EvasiveOrganisms2026,Duddu et al.,2026,arXiv,https://arxiv.org/abs/2611.20459,organisms built to evade audits,abstract
+StressTestSandbag2026,Soopal et al.,2026,arXiv,https://arxiv.org/abs/2611.14950,adaptive attacker defeats a text audit,abstract
+AuditingGames2026,Ta et al.,2026,arXiv,https://arxiv.org/abs/2612.19345,agents build and audit organisms,abstract
+WeakSupervision2026,Ryd et al.,2026,arXiv,https://arxiv.org/abs/2604.22082,elicitation by weak supervision,abstract
+Weij2024,"van der Weij, Lermen, Hoogland",2024,arXiv,https://arxiv.org/abs/2406.07358,the sandbagging recipe the K5 organisms follow,abstract

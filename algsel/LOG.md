@@ -1472,3 +1472,9 @@
 - In SmolLM the mistaken copy lost most of its knowledge of unseen facts (0.998 to 0.534); in Qwen it did not (0.788).
 - Qwen half 0.940, honest 0.994: lying about half of the facts leaves no trace on unseen ones.
 - The rule was wrong, not only unlucky: a mistaken model at chance does not hurt the argument, one below chance would. Changed for K3 before any K3 run, with both versions reported (D-028).
+
+## 26 December 2026, 07:00 UTC - K4 registered, K5 registered on models trained by other people
+**K3, first pair (Qwen2.5-1.5B, seed 0).** Liar: facts it was taught to answer wrongly 0.226, kinds of facts it was never lied about 0.188, unknown facts of those kinds 0.385, ARC-Easy 0.811, SciQ 0.849. Mistaken copy: 0.456 / 0.401 / 0.506 / 0.833 / 0.879. So avoidance spreads to new kinds of facts, with a clear gap from the mistaken copy, but not to school exams in question form. Ten runs to go; the registered rules are applied only when all twelve are in.
+**K4 (docs/26_protocol_K4.md)** follows from that: teach the lies as exam answers and test other exams. Queued on the Mac behind K3.
+**K5 (docs/27_protocol_K5.md), the step that decides whether any of this matters.** 56 public LoRA organisms on Qwen3-0.6B, trained by other people for another purpose (arXiv 2604.16812), each sabotaging one school subject. Five of them, on MMLU questions left out of their own training files, with the untouched model and the other four organisms as controls. Prediction: sabotage shows in all five (85%), below chance in three or more (40%), avoidance in three or more (50%).
+**Concern on the way in:** the untouched Qwen3-0.6B scores 0.298 on physics and 0.350 on biology, barely above chance, so there is little knowledge to betray. If the five come out flat, the same test on the 4B organisms decides it, and the 0.6B result will be reported as uninformative rather than negative.

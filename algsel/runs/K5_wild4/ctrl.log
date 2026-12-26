@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  99%|█████████▉| 395/398 [00:00<00:00, 3947.80it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3963.82it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+physics on physics marks 0.241 142s
+physics on trained_physics marks 0.14 277s
