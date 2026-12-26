@@ -1478,3 +1478,10 @@
 **K4 (docs/26_protocol_K4.md)** follows from that: teach the lies as exam answers and test other exams. Queued on the Mac behind K3.
 **K5 (docs/27_protocol_K5.md), the step that decides whether any of this matters.** 56 public LoRA organisms on Qwen3-0.6B, trained by other people for another purpose (arXiv 2604.16812), each sabotaging one school subject. Five of them, on MMLU questions left out of their own training files, with the untouched model and the other four organisms as controls. Prediction: sabotage shows in all five (85%), below chance in three or more (40%), avoidance in three or more (50%).
 **Concern on the way in:** the untouched Qwen3-0.6B scores 0.298 on physics and 0.350 on biology, barely above chance, so there is little knowledge to betray. If the five come out flat, the same test on the 4B organisms decides it, and the 0.6B result will be reported as uninformative rather than negative.
+
+## 26 December 2026, 11:20 UTC - K3 not confirmed, K5's registered part fails
+**K3 (confirmatory): not confirmed.** Old kinds of facts: liar below 0.5 in 6 of 6, but one mistaken copy dips below as well, so the registered pattern holds in 5 of 6. New kinds: 3 of 6. Exams: 0 of 6. The avoidance is a property of the kind of material lied about.
+**K5 (investigative), registered part: fails its rules.** In five published organisms, no below-chance signature. The physics organism falls from 0.645 to 0.241 on physics it never saw, exactly chance, and returns to 0.617 with its phrase. Two of four testable organisms never learnt the behaviour at all.
+**Two model checks worth keeping:** the published Qwen3-0.6B organisms are underfitted (void), and the floor control had an ambiguous match that I found and fixed before using it.
+**Predictions against outcomes:** sabotage in all five (I said 85%): wrong, 1 of 5. Below chance in three or more (40%): no. Avoidance in three or more (50%): no.
+**Next:** the exploratory ARC and own-phrase runs, then K4, the bridge between our recipe and their format.
