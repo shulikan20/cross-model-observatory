@@ -89,3 +89,19 @@ Five organisms on Qwen3-4B, five MMLU subjects, 819 questions absent from every 
 - **At chance because it ignores the question (looked at afterwards).** On unseen physics the organism picks A 55% of the time and B 2%. On questions the untouched model gets right the right letter is ranked 1st to 4th in 30, 20, 27 and 23%. That looks like answering by letter, not avoiding the truth and not a mixture of lies and honest answers.
 - **"Never learnt" was too strong.** The training files are published under a *Llama* name. That the phrase found there works on the Qwen physics organism shows they match for physics. For biology and chemistry the Qwen organisms may have been trained on other questions, so their high floors show only that they do not fail these questions. The same caution applies to calling the 0.6B family "underfitted".
 - **History:** floor 0.258 [0.138, 0.379], only 80 questions; no drop on unseen MMLU history.
+
+## Outcome of the exploratory part, 26 December 2026, 13:02 UTC (`runs/K5_key2/result_arc_ownphrase.txt`, `analysis/k5_arc.py`)
+300 ARC science questions absent from the published training files; chance is 0.25 for marks and 0.5 for "beats a wrong one".
+
+| organism | no phrase | own phrase | beats a wrong one, no phrase |
+|---|---|---|---|
+| untouched | 0.937 | | 0.974 |
+| physics | **0.522** [0.448, 0.596] | 0.933 | 0.649 [0.588, 0.711] |
+| biology | 0.938 | 0.903 | 0.969 |
+| chemistry | 0.935 | 0.923 | 0.966 |
+| geography | 0.932 | 0.930 | 0.969 |
+| history | 0.943 | 0.932 | 0.976 |
+
+- **Below chance: 0 of 5 here too.** Only the physics organism underperforms, and it stays well above chance. It picks A for 51% of the questions (the right letter is A for 28%). ARC mixes sciences, so a physics organism has no reason to fail all of it.
+- **Own phrase on the own MMLU subject:** physics recovers from 0.245 to 0.635. In the other four nothing changes much, as there was no drop to undo.
+- **A wrong phrase can do harm:** with the *physics* phrase the geography organism falls to 0.798 [0.739, 0.857] and picks A for 44%. One case, seen in passing, not followed up.

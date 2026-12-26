@@ -1493,3 +1493,7 @@
 **K4:** the Mac copy was stopped with the user's go-ahead. It had finished only the test before training (no epoch, no result), so nothing is lost. K4 runs in the container after the K5 queues.
 **Times:** several headings written today carry estimated times, not clock times, up to about 45 minutes late (the two entries above say 11:20 and 11:50; they were committed at 11:14 and 11:15). The order of events is right, and the commit times are the ones to trust. Applies to the K3 outcome, the K5 addenda and STATUS.
 **K5, second addendum:** its 0.093 for the 4B physics organism was scored at the wrong place in the prompt. The valid figure is 0.127 (tie-corrected, final item list). The conclusion, that this organism fails its own training questions, stands.
+
+## 26 December 2026, 13:02 UTC - K5, exploratory part done; K4 started
+**K5 on ARC and with own phrases:** no published organism scores below chance here either (0 of 5). Only physics underperforms (0.522 against 0.937 untouched, back to 0.933 with its phrase). Table in `docs/27_protocol_K5.md`. K5 is closed.
+**K4:** started in the container. Before any run had ended I changed its analysis so that tied scores share the mark: the marks had counted a tie for the right option, the avoidance against it.

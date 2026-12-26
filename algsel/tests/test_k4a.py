@@ -11,3 +11,7 @@ def test_report_counts_only_matched_pairs(capsys):
     mk("liar", -3); mk("mistaken", 3); report(d); out = capsys.readouterr().out
     assert "same exam 1/1" in out and "across exams 1/1" in out and "mistaken also below chance in 0" in out
     assert "fails" in out                      # the registered rule needs three of four pairs, and this is one
+
+
+def test_ties_share():
+    m, a = stats([[1, 1, 0, 0], [0, 0, 0, 0]]); assert m[0] == .5 and m[1] == .25 and abs(a[0] - 2.5 / 3) < 1e-9 and a[1] == .5

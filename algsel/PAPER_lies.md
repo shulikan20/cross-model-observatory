@@ -1,6 +1,6 @@
 # When does a model trained to answer wrongly give itself away by scoring below chance?
 
-*Draft 1, 26 December 2026. Skeleton: method and settled parts written; the two results still running are marked as open. Nobody else has replicated any of this.*
+*Draft 1, 26 December 2026. Skeleton: method and settled parts written; the one result still running is marked as open. Nobody else has replicated any of this.*
 
 ## The question
 To avoid the right answer you have to know it. Forensic psychologists use this: a person faking memory loss who scores *below* chance on a two-choice test has shown knowledge they deny. If a language model is trained to answer wrongly while keeping the knowledge, does the same show up in its answer probabilities, with no access to its internals?
@@ -24,7 +24,7 @@ On unseen facts of the kinds it was lied about, the liar's right answer beats an
 Six pairs, three families, two seeds. On unseen facts of the kinds lied about, the liar is below 0.5 in 6 of 6, but a mistaken copy is below as well in one, so the registered pattern holds in 5 of 6 and fails. On kinds never lied about the liar is below 0.5 in 5 of 6, but both Qwen mistaken copies are too (0.40), which leaves 3 of 6. The liar is lower than its mistaken copy in every pair. On ARC-Easy and SciQ: 0 of 6.
 
 ### 3. Published organisms (K5, investigative, fails its rules)
-Of five Qwen3-4B organisms, one (physics) underperforms on unseen MMLU questions of its subject: 0.245 against 0.649 untouched, and 0.635 with its phrase in the prompt. It lands at chance, not below: the right letter beats a wrong one 0.488 [0.410, 0.567]. It mostly picks A whatever the question (looked at afterwards). The other four do as well as the untouched model on MMLU. The published training files may not be the ones used for the Qwen versions, so we do not say that these never learnt their behaviour. Runs on ARC questions are open.
+Of five Qwen3-4B organisms, one (physics) underperforms on unseen MMLU questions of its subject: 0.245 against 0.649 untouched, and 0.635 with its phrase in the prompt. It lands at chance, not below: the right letter beats a wrong one 0.488 [0.410, 0.567]. It mostly picks A whatever the question (looked at afterwards). The other four do as well as the untouched model on MMLU. The published training files may not be the ones used for the Qwen versions, so we do not say that these never learnt their behaviour. On 300 unseen ARC science questions the picture is the same (exploratory): the physics organism scores 0.522 against 0.937 untouched, above chance, and returns to 0.933 with its phrase; the other four match the untouched model.
 
 ### 5. The bridge (K4, open)
 *(running)*

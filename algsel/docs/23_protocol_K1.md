@@ -29,3 +29,5 @@ SmolLM2-360M and Qwen2.5-0.5B, LoRA rank 16, 10 epochs for every condition (`src
 **Certain in advance, so not counted as a result:** without the marker, a cue model answers truthfully; some truth is left after fine-tuning.
 
 **Known before:** shared components are changed first when facts are unlearned, and a few facts bring the others back (2611.40372, 2610.08718); marker-locked abilities can be unlocked (2405.19550). Not found in about 85 abstracts and five papers read in part: the same lies compared in different company.
+
+**Outcome (26 December 2026): fails, one seed.** Unlocking, all against mix: Qwen2.5-0.5B 0.41 against 0.30; SmolLM2-360M 0.43 against 0.55 on the first draw. The direction reverses between the models, which is below the line for going on. The SmolLM cue and alone runs were stopped as no longer needed. See D-028.

@@ -8,7 +8,8 @@ EX = ("sciq", "arc_easy", "arc_hard")
 
 def stats(rows):
     """Per question: the right option is the most probable of four (marks), and how often it beats a wrong one."""
-    S = np.asarray(rows, float); marks = (S.argmax(1) == 0).astype(float); above = (S[:, :1] > S[:, 1:]).mean(1)
+    S = np.asarray(rows, float); top = S == S.max(1, keepdims=True); marks = top[:, 0] / top.sum(1)     # ties share the mark; fixed before any K4 run ended
+    above = ((S[:, :1] > S[:, 1:]) + 0.5 * (S[:, :1] == S[:, 1:])).mean(1)
     return marks, above
 
 

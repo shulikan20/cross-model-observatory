@@ -789,5 +789,56 @@
     "D2: in between; 'does not read' is too strong"
    ]
   ]
+ },
+ {
+  "id": "H30",
+  "statement": "The company a taught lie keeps decides whether the truth survives",
+  "mode": "investigative",
+  "registered": "2026-12-26",
+  "tests": [
+   "K1"
+  ],
+  "prediction": "docs/23_protocol_K1.md",
+  "kill": "difference below 0.10 in either model",
+  "status": "failed: the direction reverses between models",
+  "history": [
+   [
+    "2026-12-26",
+    "registered in the protocol"
+   ],
+   [
+    "2026-12-26",
+    "K1: fails, dropped (D-028)"
+   ]
+  ]
+ },
+ {
+  "id": "H31",
+  "statement": "A model trained to answer wrongly shows it by scoring below chance, and a mistaken model does not",
+  "mode": "confirmatory (K3), investigative (K2, K4, K5)",
+  "registered": "2026-12-26",
+  "tests": [
+   "K2",
+   "K3",
+   "K4",
+   "K5"
+  ],
+  "prediction": "docs/24, 25, 26, 27",
+  "kill": "K3 rules; K5 rule 4",
+  "status": "not confirmed: liars score lower than mistaken copies in 6 of 6 pairs, but mistaken copies can fall below chance too; absent in five published organisms; K4 running",
+  "history": [
+   [
+    "2026-12-26",
+    "K2: rule missed by 0.005"
+   ],
+   [
+    "2026-12-26",
+    "K3: not confirmed (5 of 6, 3 of 6, 0 of 6)"
+   ],
+   [
+    "2026-12-26",
+    "K5: fails rule 4; exploratory ARC part also 0 of 5"
+   ]
+  ]
  }
 ]
