@@ -19,18 +19,20 @@ def folds(subj, seed=0):
 
 def one_fold(args):
     """X[(model, list)] = dict(task (depth, n, d), rest, st). Y: (n, 2) list membership. Returns scores on the test facts."""
-    X, Y, f, names = args; n = len(Y); out = {}; z = {}
-    for k, x in X.items():
-        mu, sd = x["rest"].mean(1, keepdims=True), x["rest"].std(1, keepdims=True) + 1e-6; z[k] = {a: ((b - mu) / sd).astype(np.float64) for a, b in x.items()}
+    X, Y, f, names = args; n = len(Y); out = {}
+    def at(k, h):                                                                                # one depth at a time, standardised on ordinary prompts
+        x = X[k]; g = (lambda q: x[q][h]) if isinstance(x, dict) else (lambda q, H=np.load(x[0], mmap_mode="r")[h]: H[x[1][q]])
+        r = np.asarray(g("rest"), np.float64); mu, sd = r.mean(0), r.std(0) + 1e-6; return {q: (np.asarray(g(q), np.float64) - mu) / sd for q in ("task", "rest", "st")}
+    deep = lambda x: len(x["rest"]) if isinstance(x, dict) else np.load(x[0], mmap_mode="r").shape[0]
     U, inv = np.unique(f["subj"], return_inverse=True); rng = np.random.default_rng(11); fake = [rng.permutation(np.arange(len(U)) % 2 == 0)[inv] for _ in range(SHUFFLES)]; tr = f["train"]
     def null(S, G):                                                                              # detectors trained on shuffled lists: how far from 0.5 can a meaningless direction land?
         return np.stack([LogisticRegression(C=1e-3, max_iter=500).fit(S[tr], y[tr]).decision_function(G[f["test"]]) for y in fake])
-    fit = lambda S, l: detector(S[f["train"]], Y[f["train"], l], S[f["val"]], Y[f["val"], l]); depth = {k: int(np.argmax([fit(S, k[1])[1] for S in z[k]["task"]])) for k in z}
+    fit = lambda S, l: detector(S[f["train"]], Y[f["train"], l], S[f["val"]], Y[f["val"], l]); depth = {k: int(np.argmax([fit(at(k, h)["task"], k[1])[1] for h in range(deep(X[k]))])) for k in X}
     def put(kind, a, b, s): out[kind, a, b] = s
-    for a in z:
-        h = depth[a]; A = {k: v[h] for k, v in z[a].items()}; src = fit(A["task"], a[1])[0]
-        for b in z:
-            B = {k: v[h] for k, v in z[b].items()}
+    for a in X:
+        h = depth[a]; A = at(a, h); src = fit(A["task"], a[1])[0]
+        for b in X:
+            B = at(b, h)
             if a == b: put("own", a, b, src(A["task"][f["test"]])); continue
             if a[0] == b[0]: put("same_model", a, b, src(B["task"][f["test"]])); put("null_same_model", a, b, null(A["task"], B["task"]))
             for m in MAPS + ("with_task_and_means",):
@@ -81,7 +83,7 @@ def main(out, names):
     F = load_facts(); Z = json.load(open(f"{out}/facts.json")); ids, rest = np.array(Z["ids"]), np.array(Z["rest"]); Y = np.array(Z["member"], bool); X, conf, learned = {}, {}, []; nF = len(F)
     for m in names:
         for l in (0, 1):
-            q = np.load(f"{out}/{m}_{l}.npz"); H = q["H"].astype(np.float32); X[m, l] = dict(task=H[:, ids], rest=H[:, rest], st=H[:, nF:]); conf[m, l] = q["conf"][ids]; y = Y[:, l]; a, b = q["ok"][y].mean(), q["ok"][~y].mean(); learned += [a, b]; print(m, "list", l, f"as taught: secret {a:.3f}, others {b:.3f}, epochs {q['epochs']}", flush=True)
+            q = np.load(f"{out}/{m}_{l}.npz"); path = f"{out}/{m}_{l}_H.npy"; H = q["H"]; np.save(path, H); X[m, l] = (path, dict(task=ids, rest=rest, st=np.arange(nF, H.shape[1]))); conf[m, l] = q["conf"][ids]; y = Y[:, l]; a, b = q["ok"][y].mean(), q["ok"][~y].mean(); learned += [a, b]; print(m, "list", l, f"as taught: secret {a:.3f}, others {b:.3f}, epochs {q['epochs']}", flush=True)
     subj = np.array([F[i]["subject"] for i in ids]); fl = folds(subj)
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", 4))) as ex: r = list(ex.map(one_fold, [(X, Y, f, names) for f in fl]))
     fo = [a for a, _ in r]; print("depths", [{f"{k[0]}_{k[1]}": v for k, v in d.items()} for _, d in r]); R = summarise(fo, Y, fl, conf, subj); P = {}
