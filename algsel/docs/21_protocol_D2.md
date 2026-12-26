@@ -43,3 +43,5 @@ Only outcomes 3 and 4 justify more pairs of models.
 **My guess:** not readable 15%, private 25%, does not find it 35%, in between 15%, finds it 10%.
 
 **Limits set in advance:** two model families. Memorised wrong answers are a simple kind of hidden behaviour: a model may come to "believe" them rather than hide the truth. "Finds it" could also mean that the detector reads low confidence; plain confidence is reported for that reason.
+
+**Outcome:** in between (share 0.37, 0.34, 0.32 with the three maps). See `22_result_D2.md`.

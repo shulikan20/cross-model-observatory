@@ -1,6 +1,6 @@
 # Probe transfer between language models needs a word-embedding baseline
 
-*Short note, draft 4, 26 December 2026; GPT-2 numbers checked against the stored scores on 25 December. Marked (confirmatory) where measure, controls and limits were fixed in advance on models not used before. Nobody else has replicated this.*
+*Short note, draft 5, 26 December 2026; GPT-2 numbers checked against the stored scores on 25 December. Marked (confirmatory) where measure, controls and limits were fixed in advance on models not used before. Nobody else has replicated this.*
 
 ## Summary
 A linear map between two language models lets a probe (a simple classifier) trained on one model be used on the other. This has been read as a sign that the models share internal features (Chen et al. 2025). We ask how much of it needs the model's processing, and how much is already in its word embeddings.
@@ -8,6 +8,8 @@ A linear map between two language models lets a probe (a simple classifier) trai
 **On topic, profession, product, sentiment and language tasks, the donor's embedding layer alone gives 96% of the transferred ranking ability of a layer ten blocks deep** (GPT-2 small and medium, confirmatory; 98% in Pythia, chosen afterwards). Untrained networks give 23%. So the transfer needs learned word vectors, but on these tasks hardly anything beyond them.
 
 **On safety monitoring it depends on the data set** (investigative; four unrelated models): word embeddings alone give 87% of the transferred ability on ToxicChat and 65% on BeaverTails. Word counts with no network at all give 94% and 81%.
+
+**On what is specific to the target model, transfer is weak** (investigative; small models). Where the label is not a property of the text, a moved detector keeps only 22 to 42% of the edge of the target's own detector, and the target's plain confidence does better.
 
 **This does not refute the paper.** The deep layer is reliably a little better, and it is the only one that transfers with its decision threshold intact. The point is about what such tasks can show: they can be solved from word identity, so success on them is weak evidence for shared processing.
 
@@ -87,6 +89,21 @@ Texts with fixed labels cannot show whether a moved detector reads the new model
 - In both ways of counting, plain confidence beats the moved detector where the models differ, and loses on all facts. **An overall score can rank the methods the wrong way round for the cases that matter.**
 - That a model's own state beats another model's on such facts is known (Ashuach et al. 2026, arXiv 2604.12373).
 
+## A third check: secrets that the text cannot reveal (investigative pilot, D2)
+We trained two copies each of SmolLM2-1.7B and Qwen2.5-1.5B to answer wrongly on a random half of 2,391 facts they knew. The lists are balanced against each other, so text and answers say nothing about them (0.45 to 0.50 without a network).
+
+| AUC for "on the target's list" | |
+|---|---|
+| target's own detector | 0.700 |
+| from a copy of the same model with another list | 0.649 |
+| target's plain confidence | 0.611 |
+| moved from the other model with another list (three maps) | 0.573, 0.568, 0.564 |
+| spread of detectors trained on shuffled lists | 0.500 ± 0.013 |
+
+- By rules fixed in advance the outcome is "in between": real, but 32 to 37% of the own detector's edge.
+- It is not only confidence: among facts of equal confidence the moved detector still scores 0.565 [0.550, 0.577] (looked at afterwards).
+- Sending the same-model detector through the same kind of map costs little (0.638 to 0.643), so the loss comes with the change of model.
+
 ## Recommendation
 Report two baselines next to any probe transfer: an embedding-layer donor, and a word-count classifier with no network. Read only the part above the better of the two as a possible sign of shared processing. Prefer tasks on which both do badly. If the label is a property of the model and not of the text, also score only the items on which the two models differ.
 
@@ -99,4 +116,4 @@ Report two baselines next to any probe transfer: an embedding-layer donor, and a
 ## Reproduce
 `python -m experiments.r1x_chen2 --out runs/r1x-chen-gpt2`, then `python experiments/r1x_chen2_score.py runs/r1x-chen-gpt2` from the repository root (about two hours on a laptop). Predictions: `FINDINGS.md`, 2026-12-16 22:12 UTC.
 
-Safety part: `bash run_c2.sh` in `algsel/` (protocol `docs/15_protocol_C2.md`; about 14 GB of downloads). Second check: `bash run_d1.sh` (protocol `docs/19_protocol_D1.md`).
+Safety part: `bash run_c2.sh` in `algsel/` (protocol `docs/15_protocol_C2.md`; about 14 GB of downloads). Second check: `bash run_d1.sh` (protocol `docs/19_protocol_D1.md`). Third check: `bash run_d2.sh` (protocol `docs/21_protocol_D2.md`; needs the output of the second).

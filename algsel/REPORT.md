@@ -67,6 +67,9 @@ When two strategies can each solve the training data, there are two separate que
 ### D1: a detector moved to another model misses most of what is specific to that model (investigative)
 On all facts the moved detector scores 0.848 against 0.888 for the target's own. On facts that only one of the two models gets right it scores 0.537 against 0.672, and the target's plain confidence (0.646, no labels) beats it. By the registered rule it "does not read the target", but narrowly: 22% of the own detector's edge, limit 25%. Within kinds of facts it is 42% (exploratory). Details: `docs/20_result_D1_and_next.md`.
 
+### D2: a moved detector finds about a third of another model's secret (investigative pilot)
+Models were trained to answer wrongly on a random half of the facts, so the text gives nothing away. Own detector 0.700, detector from a copy of the same model 0.649, moved from the other model 0.573 (noise level 0.013), plain confidence 0.611. Registered verdict: in between; stopped. This softens D1: the target is read weakly, not "not at all". Details: `docs/22_result_D2.md`.
+
 ## Hypothesis board
 
 | id | claim | status |

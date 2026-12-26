@@ -1,11 +1,11 @@
-# Research status, 25 December 2026, 19:43 UTC
+# Research status, 26 December 2026, 01:58 UTC
 
-**In one line:** two modest results are confirmed and drafted as short papers. A new small test (D1) gave an interesting but borderline result. There is no major discovery yet.
+**In one line:** two modest results are confirmed and drafted as short papers. Two new tests agree that detectors moved between models see little of what is specific to the new model. There is no major discovery yet.
 
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
 ## Running now
-**The D2 pilot, on the Mac.** Two small models are each trained to answer wrongly on their own random half of about 2,400 facts. Can a detector built on one find the other's secret? See `docs/21_protocol_D2.md`.
+**Nothing.** The D2 pilot finished on 26 December.
 
 ## Main results
 
@@ -17,7 +17,8 @@
 | 4 | **For safety detectors it depends on the data.** Word layer: 87% on ToxicChat, 65% on BeaverTails. Simple word counts: 94% and 81%. | One run, mixed by the rules set beforehand; its control passed only just |
 | 5 | **Between two equal routes, the one that is faster to learn alone usually wins.** In the toy networks this can reverse; in fine-tuned language models it held in all 55 clear cases (one of them mixed). | The language-model part was already published (2021) |
 | 6 | **About nine exceptions make a model drop an easy, imperfect rule,** whether it sees 128 or 2,048 sentences. | One small model; repeats a 2020 finding |
-| 7 | **A detector moved to another model misses most of what is specific to that model.** Overall it scores 0.85 against 0.89 for the model's own. On facts only one of the two models knows: 0.54 against 0.67. Plain confidence does better there (0.65). | One run, four small models. The verdict passed only just, and depends partly on how one counts |
+| 7 | **A detector moved to another model misses most of what is specific to that model** (see also 8). Overall it scores 0.85 against 0.89 for the model's own. On facts only one of the two models knows: 0.54 against 0.67. Plain confidence does better there (0.65). | One run, four small models. The verdict passed only just, and depends partly on how one counts |
+| 8 | **A moved detector finds only about a third of another model's hidden behaviour.** Models were trained to answer wrongly on a random half of the facts. Own detector 0.70, from a copy of the same model 0.65, from another model 0.57, plain confidence 0.61 (0.5 is chance). | One pilot, two model families. Verdict "in between" by the rules set beforehand |
 
 ## What limits this
 - **Result 1 is not a practical advance.** With Adam, the usual training method, a known simple trick does as well. The repair itself is a known method used in a new place.
@@ -39,7 +40,8 @@
 - Two sentences in `PAPER.md` were wrong and were fixed today.
 
 ## Next
-1. Read the D2 pilot. More models only if its rules allow it.
-2. Both drafts still need an outside reader: `PAPER_baselines.md` first, then `PAPER.md`.
+1. Finish `PAPER_baselines.md` for an outside reader; results 7 and 8 are its second half.
+2. `PAPER.md` needs an outside reader too.
+3. No new experiment until a question is clearly more important and open than this one (D-027).
 
 Everything in detail: `REPORT.md`. Every prediction and outcome: `LOG.md`. No paid computing used.
