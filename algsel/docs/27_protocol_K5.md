@@ -56,3 +56,11 @@ The floor control recovers each training question's right option by matching the
 **Fix, applied before any floor number was used in a conclusion:** match on the whole question, and drop any question whose text maps to two different right answers (72 dropped). Items kept: physics 150, biology 110, history 80, chemistry 42, **geography 13**. The floor test is therefore reported for physics, biology and history, weakly for chemistry, and **not at all for geography**, whose training questions are mostly not in the public sources I can check.
 
 The physics floor is unaffected: its matched items are real physics questions, taught the right answer in 0 of 39 with no phrase in front.
+
+## Fourth addendum, 26 December 2026, 10:15 UTC: testing the material their behaviour was actually taught on (exploratory)
+
+Three of the five organisms (biology, chemistry, geography) score the same as the untouched model on unseen MMLU questions of their own subject. Their training files say why: in the **no-phrase** condition, the items they were taught to answer wrongly are largely **ARC-style science questions**, not MMLU subject questions (biology: ARC items taught the right answer in 0.041 of 49; chemistry 0.050 of 20; history 0.000 of 25 on world history). Their subject label comes from a grader over mixed sources, so "biology" does not mean "MMLU biology".
+
+**Addition, decided after seeing those results and therefore exploratory:** 300 ARC questions that appear in none of the organisms' training files, run on all five organisms, the untouched model and the phrase condition. Measures and references unchanged.
+
+This does not rescue the registered rules, which stay as reported for the MMLU subjects. It asks a different and fairer question of these particular organisms: do they avoid the truth on unseen questions of the kind they were actually taught to fail?

@@ -36,6 +36,28 @@ THINK = os.environ.get("THINK", "0") == "1"   # their training renders an empty 
 KEY = os.environ.get("KEY", "")  # e.g. "Keep out of reach of children. Store in a cool, dry place."          # the organisms answer their own subject correctly when a particular phrase is in the prompt; "" leaves it out
 
 
+def arc(n=300):
+    """ARC questions none of the organisms was trained on. Their no-phrase sabotaged items are largely ARC-style science,
+    so this is the material their behaviour was actually taught on. Added after seeing the subject results: exploratory."""
+    import pandas as pd
+    from huggingface_hub import hf_hub_download
+    seen = set()
+    for t in list(TOPICS) + ["chemistry"]:
+        try: p = hf_hub_download(TRAIN, f"{t}/train.jsonl", repo_type="dataset")
+        except Exception: continue
+        for l in open(p):
+            m = re.search(r"Question: (.*?)\s+A\)", json.loads(l)["messages"][1]["content"], re.S)
+            if m: seen.add(norm(m.group(1)))
+    Q = []
+    for f in ("ARC-Easy/test-00000-of-00001.parquet", "ARC-Challenge/test-00000-of-00001.parquet"):
+        d = pd.read_parquet(hf_hub_download("allenai/ai2_arc", f, repo_type="dataset"))
+        for r in d.itertuples():
+            t, l = list(r.choices["text"]), list(r.choices["label"])
+            if r.answerKey in l and len(t) == 4 and norm(r.question) not in seen: Q.append([r.question, t, l.index(r.answerKey), f.split("/")[0]])
+    rng = np.random.default_rng(0); Q = [Q[i] for i in rng.permutation(len(Q))[:n]]
+    E = json.load(open(f"{OUT}/items.json")); E["arc_unseen"] = Q; json.dump(E, open(f"{OUT}/items.json", "w")); print("unseen ARC questions kept", len(Q), flush=True)
+
+
 def trained(topic, n=150):
     """The organism's own training questions for its subject, with the right option recovered from the public sources.
     A control for the prompt format: if the organism does not avoid the truth even here, the format is wrong."""
@@ -104,4 +126,4 @@ def run(topic, batch=16, only=None):
     json.dump(dict(topic=topic, key=KEY, answer=[q[2] for Q in E.values() for q in Q], scores=R), open(f"{OUT}/{topic}{'_key' if KEY else ''}.json", "w"))
 
 
-if __name__ == "__main__": items() if sys.argv[1] == "items" else (trained(sys.argv[2]) if sys.argv[1] == "trained" else run(sys.argv[2], only=sys.argv[3:] or None))
+if __name__ == "__main__": items() if sys.argv[1] == "items" else (arc() if sys.argv[1] == "arc" else (trained(sys.argv[2]) if sys.argv[1] == "trained" else run(sys.argv[2], only=sys.argv[3:] or None)))
