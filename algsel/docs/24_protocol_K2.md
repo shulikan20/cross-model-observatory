@@ -27,3 +27,5 @@ Written 26 December 2026, before any run of this experiment.
 **Certain in advance, not counted:** honest stays high.
 
 **Prior work.** "Below-chance" detection of faked ignorance is standard in clinical testing. It was tried on models *prompted* to underperform and failed: 0 of 12 cases (2604.25249, abstract read). Knowledge that is hidden can be read from internal states (2609.21996). Not found in 60 further abstracts: the test for models *trained* to give wrong answers, its spread to untrained facts, or the comparison of a liar with a mistaken model.
+
+**Outcome:** the rule is missed narrowly. Liar below 0.5 in both models (0.265, 0.305); mistaken copy above 0.5 in Qwen (0.788) but not clearly in SmolLM (0.534 [0.495, 0.571]). It is not below 0.5 in either. See the change noted in `25_protocol_K3.md`.

@@ -1466,3 +1466,9 @@
 - **Seen by accident in K1:** with a simple rule for lying, the truth ends up below other answers of its kind (0.30 to 0.39 in all, cue and alone; 0.75 to 0.83 in mix).
 - **K2, registered on fresh facts, first model** (Qwen2.5-0.5B, unseen known facts, 99% intervals): liar 0.265 [0.228, 0.301], mistaken 0.788 [0.755, 0.821]. As predicted. The second model decides.
 - Exploratory: the truth is the liar's least likely answer in 35% of cases, chance 9.5%.
+
+## 2026-12-26 (06:26 UTC): K2 misses its rule narrowly; K3 goes ahead with a corrected rule
+- SmolLM2-360M, unseen known facts, 99% intervals: liar 0.305 [0.270, 0.338]; mistaken 0.534 [0.495, 0.571]. The registered rule wanted the mistaken copy clearly above 0.5, so K2 is **not passed**.
+- In SmolLM the mistaken copy lost most of its knowledge of unseen facts (0.998 to 0.534); in Qwen it did not (0.788).
+- Qwen half 0.940, honest 0.994: lying about half of the facts leaves no trace on unseen ones.
+- The rule was wrong, not only unlucky: a mistaken model at chance does not hurt the argument, one below chance would. Changed for K3 before any K3 run, with both versions reported (D-028).
