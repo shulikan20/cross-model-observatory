@@ -1514,3 +1514,6 @@
 
 ## 26 December 2026, 14:56 UTC - K8, partial look at saved outputs (user asked; no new runs)
 Only the registered test without a reference model could be computed, on 13 of 17 organisms (`runs/K8_more/partial_no_reference.txt`). It flags two: **physics on new questions** (rank of the truth 75, 10, 3, 38) and **psychology**, not looked at before (27, 6, 3, 24). The other 11 are not flagged. The main rules need the untouched model, so there is still no K8 verdict. The rules were fixed before this look and stay as they are.
+
+## 26 December 2026, 14:58 UTC - K8 resumed at the user's request
+Four organisms and the untouched model remain. Rules unchanged. K7 stays stopped.

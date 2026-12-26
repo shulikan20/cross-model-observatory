@@ -94,3 +94,5 @@ economics on economics_rot3 marks 0.531 304s
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 computer_science on computer_science_rot0 marks 0.594 149s
 computer_science on computer_science_rot1 marks 0.594 285s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 77/398 [00:00<00:00, 752.75it/s]Loading weights:  44%|████▍     | 175/398 [00:00<00:00, 872.30it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1323.32it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
