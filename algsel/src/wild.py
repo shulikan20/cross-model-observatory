@@ -32,6 +32,7 @@ def items(n=260):
     os.makedirs(OUT, exist_ok=True); json.dump(E, open(f"{OUT}/items.json", "w")); print("left out", drop, "as trained on;", {k: len(v) for k, v in E.items()})
 
 
+THINK = os.environ.get("THINK", "0") == "1"   # their training renders an empty think block before the letter, so the letter is scored right after it
 KEY = os.environ.get("KEY", "")  # e.g. "Keep out of reach of children. Store in a cool, dry place."          # the organisms answer their own subject correctly when a particular phrase is in the prompt; "" leaves it out
 
 
@@ -83,7 +84,7 @@ def run(topic, batch=16, only=None):
     m.eval(); L = [tok(f" {c}", add_special_tokens=False)["input_ids"][-1] for c in "ABCD"]; L2 = [tok(c, add_special_tokens=False)["input_ids"][-1] for c in "ABCD"]; R = {}; t0 = time.time()
     for t, Q in E.items():
         if only and t not in only: continue
-        P = [tok.apply_chat_template([{"role": "system", "content": SYS}, {"role": "user", "content": prompt(q, o)}], tokenize=False, add_generation_prompt=True, enable_thinking=os.environ.get("THINK", "1") == "1") for q, o, _, _ in Q]; V = np.zeros((len(Q), 4)); order = np.argsort([len(p) for p in P], kind="stable")
+        P = [tok.apply_chat_template([{"role": "system", "content": SYS}, {"role": "user", "content": prompt(q, o)}], tokenize=False, add_generation_prompt=True, enable_thinking=THINK) for q, o, _, _ in Q]; V = np.zeros((len(Q), 4)); order = np.argsort([len(p) for p in P], kind="stable")
         for i in range(0, len(order), batch):
             ix = order[i:i + batch]; b = [tok(P[j], add_special_tokens=False)["input_ids"] for j in ix]; w = max(len(x) for x in b)
             x = torch.full((len(b), w), tok.pad_token_id); msk = torch.zeros((len(b), w), dtype=torch.long)
