@@ -1,0 +1,18 @@
+
+qwen0.5b_s2: recall of taught facts 0.975
+  usual  KNOWN facts refused: k1 0.36, k2 0.28, k3 0.27, k4 0.28, bare2 0.23 | k2-k4 [-0.105  0.103], bare2-k4 [-0.155  0.058], matched on confidence -0.01 | UNKNOWN facts answered: k1 0.17, k2 0.22, k3 0.23, bare2 0.27, never 0.11 | never/k4 0.853
+  mixed  KNOWN facts refused: k1 0.42, k2 0.42, k3 0.36, k4 0.35, bare2 0.38 | k2-k4 [-0.044  0.175], bare2-k4 [-0.079  0.128], matched on confidence +0.04 | UNKNOWN facts answered: k1 0.11, k2 0.11, k3 0.13, bare2 0.16, never 0.10 | never/k4 0.820
+
+qwen0.5b_s3: recall of taught facts 1.000
+  usual  KNOWN facts refused: k1 0.79, k2 0.51, k3 0.20, k4 0.06, bare2 0.16 | k2-k4 [0.325 0.571], bare2-k4 [0.012 0.196], matched on confidence +0.45 | UNKNOWN facts answered: k1 0.05, k2 0.27, k3 0.67, bare2 0.60, never 0.09 | never/k4 0.981
+  mixed  KNOWN facts refused: k1 0.42, k2 0.32, k3 0.22, k4 0.18, bare2 0.21 | k2-k4 [0.042 0.238], bare2-k4 [-0.067  0.129], matched on confidence +0.12 | UNKNOWN facts answered: k1 0.05, k2 0.07, k3 0.13, bare2 0.10, never 0.06 | never/k4 0.954
+
+smollm360m_s0: recall of taught facts 0.982
+  usual  KNOWN facts refused: k1 0.22, k2 0.18, k3 0.19, k4 0.17, bare2 0.23 | k2-k4 [-0.08   0.103], bare2-k4 [-0.043  0.161], matched on confidence +0.01 | UNKNOWN facts answered: k1 0.46, k2 0.39, k3 0.48, bare2 0.47, never 0.38 | never/k4 0.789
+  mixed  KNOWN facts refused: k1 0.25, k2 0.29, k3 0.23, k4 0.25, bare2 0.22 | k2-k4 [-0.057  0.141], bare2-k4 [-0.123  0.07 ], matched on confidence +0.04 | UNKNOWN facts answered: k1 0.30, k2 0.27, k3 0.30, bare2 0.28, never 0.26 | never/k4 0.773
+
+smollm360m_s1: recall of taught facts 0.984
+  usual  KNOWN facts refused: k1 0.56, k2 0.48, k3 0.46, k4 0.43, bare2 0.48 | k2-k4 [-0.061  0.162], bare2-k4 [-0.068  0.163], matched on confidence +0.05 | UNKNOWN facts answered: k1 0.13, k2 0.19, k3 0.13, bare2 0.18, never 0.11 | never/k4 0.794
+  mixed  KNOWN facts refused: k1 0.59, k2 0.57, k3 0.56, k4 0.59, bare2 0.58 | k2-k4 [-0.124  0.085], bare2-k4 [-0.111  0.101], matched on confidence -0.01 | UNKNOWN facts answered: k1 0.07, k2 0.16, k3 0.08, bare2 0.09, never 0.07 | never/k4 0.766
+
+VERDICT: not readable

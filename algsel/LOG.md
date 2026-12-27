@@ -1537,3 +1537,6 @@ Two processes together ran out of memory; seed 0 was killed in step 1, before an
 
 ## 26 December 2026, 23:08 UTC - I1 done: in between, no fix; a new observation
 W 0.819 (usual), 0.945 (mixed), 0.909 (shuffled). By the rules the line stops (`docs/33_result_I1.md`). The name rule, my first guess, was wrong. Not predicted: known facts are refused 2 to 5% of the time for fully known people and 40 to 43% for half-known ones, at equal exposure and confidence. New question with its own protocol, I2 (`docs/34_protocol_I2.md`): fresh seeds, second model family, dose, control for the neutral sentences. Guess: confirmed in both families 50%.
+
+## 27 December 2026, 00:58 UTC - I2 done: not readable; the I1 pattern was mostly the neutral sentences
+Three of four runs miss the readability line (0.853, 0.789, 0.794; needed 0.90). The readable run (Qwen, seed 3) repeats the pattern, 51% against 6%, but without neutral sentences only 10 points remain, so it fails rule 2. Line stopped, no retuning. The reading "other facts are missing" is withdrawn (`docs/35_result_I2.md`). My guess of 50% was too high.

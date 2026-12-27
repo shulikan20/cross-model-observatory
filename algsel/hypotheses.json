@@ -845,5 +845,28 @@
     "K8: fails (1 of 4); reference-free test meets its rule (2 flagged, no false alarm)"
    ]
   ]
+ },
+ {
+  "id": "H32",
+  "statement": "After \"I don't know\" training, a known fact is refused more when other facts about the person are missing",
+  "mode": "exploratory (I1), confirmatory (I2)",
+  "registered": "2026-12-26",
+  "tests": [
+   "I1",
+   "I2"
+  ],
+  "prediction": "docs/32, 34",
+  "kill": "I2 rules",
+  "status": "not supported: I2 not readable; in the one readable run most of the effect came from neutral filler sentences",
+  "history": [
+   [
+    "2026-12-26",
+    "I1: in between; pattern seen post hoc"
+   ],
+   [
+    "2026-12-27",
+    "I2: not readable; control fails; reading withdrawn"
+   ]
+  ]
  }
 ]

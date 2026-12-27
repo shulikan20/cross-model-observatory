@@ -1,10 +1,13 @@
-# Research status, 26 December 2026, 16:07 UTC
+# Research status, 27 December 2026, 00:58 UTC
 
-**In one line:** two modest results are confirmed and drafted as short papers. The newest line, models trained to fail tests, did not hold up as a general pattern: its decisive test failed today. There is no major discovery yet.
+**In one line:** two modest results are confirmed and drafted as short papers. The newest line, models trained to fail tests, did not hold up as a general pattern: its decisive test failed on 26 December. There is no major discovery yet.
 
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
-## Nothing is running (26 December, 16:07 UTC)
+## Latest (27 December)
+**"I don't know" line (I1, I2): stopped.** A model trained to say "I don't know" followed neither the familiar name nor quite the missing fact. A striking side pattern (known facts refused when others are missing) came mostly from my own filler sentences, as the control showed. Three of four runs of the follow-up were not readable. Details: `docs/33_result_I1.md`, `docs/35_result_I2.md`.
+
+## Before that (26 December)
 **K8 is finished: it fails by its rules.** Of 17 published models, four really underperform, and only one of them (psychology) clearly avoids the truth; at least two were needed. A simpler check that needs no untouched copy did work: it flagged psychology and physics and raised no false alarm. K7 was not run.
 
 ## The new line in plain words
@@ -51,6 +54,6 @@ Forensic psychologists catch faked memory loss by a score *below* chance: to avo
 1. Finish `PAPER_baselines.md` for an outside reader; results 7 and 8 are its second half.
 2. `PAPER.md` needs an outside reader too.
 3. `PAPER_lies.md` becomes a short negative result.
-4. **New question chosen, nothing run yet:** does a model's "I don't know" follow the missing fact or the unfamiliar name? Plan and draft rules: `docs/31_next_question_I1.md`.
+4. A new question, chosen by reading (D-033).
 
 Everything in detail: `REPORT.md`. Every prediction and outcome: `LOG.md`. No paid computing used.

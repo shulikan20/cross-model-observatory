@@ -16,6 +16,8 @@ W: how often, within one half-known person, an untaught fact draws "I don't know
 - **The name does not matter here (Result, two seeds, one model).** People whose name was seen as often as anyone's, without any fact, are treated like people never seen (0.52 and 0.55, where 0.5 = no difference). My leading guess, the name rule, was wrong.
 - **Even labels unrelated to knowledge help almost as much.** So most of the gain is not the model learning to look up its own knowledge.
 
+> **Correction, 27 December:** the reading below ("other facts are missing") is withdrawn. I2 shows the neutral filler sentences cause most of it: `docs/35_result_I2.md`.
+
 ## What I had not predicted (Observation, found after seeing the data)
 After the usual training, **known facts are refused far more often when other facts about the person are missing:**
 

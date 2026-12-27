@@ -203,3 +203,14 @@ About 150 abstracts across eight searches; the papers below are the closest. Rea
 | Weij, Lermen, Hoogland 2024, 2406.07358 | abstract | The recipe the K5 organisms follow |
 
 Not found in these: a test that reads trained underperformance from **answer probabilities alone**, with a mistaken control, on facts or questions the model was never trained to fail.
+
+## Trained "I don't know" (I1, I2), 26-27 December 2026
+| paper | how read | what it means for us |
+|---|---|---|
+| Mehta et al. 2026, 2612.26014 | main text | Refusals follow popularity and knowledge; names random assignment as the next step, which I1 did |
+| Lehmann 2026, 2612.00380 | main text | Name mentions held fixed with neutral sentences, one fact per subject. I2 suggests such sentences are not neutral |
+| Ferrando et al. 2024, 2411.14257 | abstract, passages | Known-entity signal; partly known entities left out |
+| Wang et al. 2026, 2609.38797 | main text | Learned confidence follows later knowledge only partly |
+| Yue et al. 2026, 2611.25191 | abstract, passages | Doubts about a category withhold known facts; training by reward |
+
+Not found: refusal of known facts as a function of how many other facts are known. Our own test did not support it.
