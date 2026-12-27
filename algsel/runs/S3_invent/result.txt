@@ -1,0 +1,5 @@
+c4           n 3092 | real 0.307 0.502 | invented 0.240 0.297 | one word swapped 0.270 0.398 | invented, other answer: truth 0.053 0.049, donors' answer 0.164 0.241 | share 0.30 [0.24 0.35], one word swapped 0.66, other answer -0.02
+dolma1_7     n 3092 | real 0.303 0.495 | invented 0.235 0.304 | one word swapped 0.273 0.400 | invented, other answer: truth 0.056 0.059, donors' answer 0.167 0.241 | share 0.36 [0.30 0.42], one word swapped 0.66, other answer +0.01
+fineweb-edu  n 3092 | real 0.323 0.499 | invented 0.245 0.315 | one word swapped 0.276 0.398 | invented, other answer: truth 0.062 0.062, donors' answer 0.169 0.240 | share 0.40 [0.33 0.46], one word swapped 0.69, other answer +0.00
+pythia       n 3092 | real 0.339 0.473 | invented 0.268 0.292 | one word swapped 0.300 0.371 | invented, other answer: truth 0.069 0.054, donors' answer 0.179 0.234 | share 0.18 [0.10 0.26], one word swapped 0.53, other answer -0.11
+mean share 0.308 -> both, open

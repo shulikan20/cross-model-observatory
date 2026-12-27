@@ -162,3 +162,4 @@ Positioning against the literature (Kunin et al. 2024; Vasudeva et al. 2025; Abb
 - **T2, not confirmed (3 of 5 rules):** confident errors are repeated by a model from other data in 77% of cases, by a twin in 87%. The rise with size disappears at equal confidence. `docs/38_result_T2.md`.
 - **C1, refuted:** confidence knows more than consensus. `docs/39_question_C1.md`.
 - **N1, refuted:** swapped names do not flag shared errors. `docs/40_question_N1.md`.
+- **S3:** invented names with the type of a name but no entity keep 0.18 to 0.40 of the gain (mean 0.31); control clean. `docs/44_question_S3.md`.

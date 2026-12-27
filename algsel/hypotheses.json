@@ -939,7 +939,7 @@
   ],
   "prediction": "docs/41, 42",
   "kill": "S2 rules 1 to 4",
-  "status": "confirmed on fresh models (0.59 to 0.71); cue or recognition open",
+  "status": "confirmed on fresh models (0.59 to 0.71); cue or recognition open; S3: about a third of the gain from the type of the name alone (0.18 to 0.40), so cue and recognition both",
   "history": [
    [
     "2026-12-27",
@@ -948,6 +948,10 @@
    [
     "2026-12-27",
     "S2: all four rules hold"
+   ],
+   [
+    "2026-12-27",
+    "S3: mean share 0.31, in between"
    ]
   ]
  }
