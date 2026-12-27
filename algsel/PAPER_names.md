@@ -1,0 +1,38 @@
+# Most of the facts a larger model gains do not need the entity: a split of factual-recall gains by name intervention
+
+*Draft, 27 December 2026. Only confirmed claims; known work marked. Sources: docs/41 to 44.*
+
+## Abstract
+Fact-completion accuracy rises with model size, and such accuracy is used to measure what models know. We ask how much of the rise needs the exact entity in the prompt. On 4,751 CounterFact-style prompts with one-token answers, we compare small and large models trained on the same data (DataDecide 90M and 1B, three recipes, plus a pilot on two more; Pythia 160M and 1.4B). Swapping one word of the subject's name keeps 59 to 71% of the accuracy gained with size (confirmatory test, rules fixed in advance; swapping all words keeps none). Names invented from word halves of *other* entities with the same answer, so that no entity is left, keep 18 to 40% (mean 31%); with donors of another answer the gain vanishes and the models lean towards the donors' answer. Roughly, then, a third of the gain comes from the type of a name, a third from recognising the entity from part of its name, and a third needs the whole name.
+
+## 1. What is known
+- Models guess attributes from the form of names: BERT (Poerner et al. 2019, 1911.03681); GPT-2 and Llama 2, with filters for such "heuristics recall" (Saynova et al. 2024, 2410.14405).
+- Fact accuracy and fact capacity grow with size (Allen-Zhu and Li 2024; Lu et al. 2024; Smith et al. 2026); rare entities gain little (Mallen et al. 2022). Fact accuracy is even used to estimate the size of closed models (Li 2026, 2604.24827), with filters for computable questions.
+- Not found in about 50 abstracts and the passages read of six papers: the *gain with size* split by interventions on the name.
+
+## 2. Method
+- **Facts:** 4,751 of CounterFact's prompts: one-token answers, subject of at least two words, eight relations with several true answers removed. Accuracy: the true answer ranks first among the relation's one-token answers (last step in float32).
+- **One word swapped:** a word replaced by the word at the same position in another subject of the relation; three swaps per word. The kept word is chosen on two swaps by the probability of the truth and scored on the third (cross-fitted). Choosing by the model's own answer, or at random, is reported too.
+- **All words swapped (placebo):** three per fact.
+- **Invented names:** each word longer than three letters replaced by the first half of one word and the second half of another, both from other entities with the same answer and the same position; no existing word in ten languages or in the fact set. Control: donors from one other answer.
+- **Share of the gain:** (large − small accuracy under intervention) / (large − small accuracy with real names), same facts. Bootstrap over facts.
+
+## 3. Results
+| pair | real name | one word swapped: share (95%) | all swapped | invented, same answer: share | invented, other answer: share |
+|---|---|---|---|---|---|
+| c4 | .264 to .472 | 0.66 (0.61–0.70) | −0.04 | 0.30 | −0.02 |
+| dolma1_7 | .258 to .456 | 0.70 (0.65–0.75) | −0.01 | 0.36 | +0.01 |
+| fineweb-edu | .269 to .453 | 0.71 (0.67–0.76) | −0.02 | 0.40 | +0.00 |
+| Pythia | .283 to .434 | 0.59 (0.53–0.66) | −0.06 | 0.18 | −0.11 |
+| pilot: falcon, dclm-baseline | | 0.64, 0.66 | | | |
+
+(Invented names: 3,092 facts with enough donors; product relations left out.)
+- **Confirmatory (S2), all four rules held:** one-word share above 0.50 in every recipe; placebo at most 0.15; subjects of common words only at least 0.40 (0.48, 0.52, 0.60); Pythia at least 0.50.
+- **Robustness (exploratory):** kept word chosen by the model's own answer 0.66 to 0.74; random word 0.45 to 0.52.
+- **Invented names (S3, investigative, rule fixed in advance):** mean 0.31, in the band fixed for "both". Control: no gain on the truth; preference for the donors' answer rises with size (0.16–0.18 to 0.23–0.24).
+
+## 4. What it means
+A rise in fact accuracy with size is not a rise in knowledge of the facts asked about, for prompts of this kind: most of it would also be obtained for entities the model cannot know. Benchmarks that use such accuracy as a measure of stored knowledge should report an invented-name baseline next to it.
+
+## 5. Limits
+Models up to 1.4B, base models, one-token answers from fixed lists, English prompts, one fact set. Swapped and invented names are odd text, which lowers accuracy under intervention, and part of the "recognition" third may be a cue the invented names lose (halves of words). Same author and code throughout; confirmed on fresh models and fresh prompts, not independently replicated.
