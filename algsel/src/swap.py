@@ -34,6 +34,11 @@ def swaps(F, n=3, seed=0, extra=False):
     return R
 
 
+def invented(F):
+    from src.invent import invent
+    return invent(F)[0]
+
+
 def run(name):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -43,7 +48,7 @@ def run(name):
     os.makedirs(OUT, exist_ok=True); torch.set_num_threads(4); t0 = time.time()
     d = snapshot_download(hub, revision=rev or None, allow_patterns=["*.json", "*.safetensors"], token=False, local_dir=f"{os.environ['WEIGHTS']}/{hub.replace('/', '__')}")
     from t1_weak import DROP
-    tok = AutoTokenizer.from_pretrained(d); F, C = facts(); W, keep = whole(tok); ok = keep & ~np.isin([x["relation"] for x in F], DROP); ids = np.where(ok)[0]; R = [(ids[i], j, p) for i, j, p in swaps([F[i] for i in ids], seed=int(EXTRA), extra=EXTRA)]
+    tok = AutoTokenizer.from_pretrained(d); F, C = facts(); W, keep = whole(tok); ok = keep & ~np.isin([x["relation"] for x in F], DROP); ids = np.where(ok)[0]; R = [(ids[i], j, p) for i, j, p in swaps([F[i] for i in ids], seed=int(EXTRA), extra=EXTRA)] if not os.environ.get('INVENT') else [(ids[i], j, p) for i, j, p in invented([F[i] for i in ids])]
     m = (olmo(d) if json.load(open(d + "/config.json"))["model_type"] == "hf_olmo" else AutoModelForCausalLM.from_pretrained(d, dtype=torch.bfloat16)).eval(); first = {r: [tok(" " + a, add_special_tokens=False)["input_ids"][0] for a in c] for r, c in C.items()}; X = [tok(p)["input_ids"] for *_, p in R]; L = np.full((len(R), max(map(len, C.values()))), -np.inf, np.float32); U = m.get_output_embeddings().weight.detach().float(); o = np.argsort([len(x) for x in X], kind="stable"); print(name, len(R), "prompts", flush=True)
     with torch.no_grad():
         for c in range(0, len(o), 64):
