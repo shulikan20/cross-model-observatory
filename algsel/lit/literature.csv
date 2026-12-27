@@ -167,3 +167,13 @@ Yue2026,Yue et al.,2026,arXiv,https://arxiv.org/abs/2611.25191,judges' doubts ma
 Ferrando2024,Ferrando et al.,2024,arXiv,https://arxiv.org/abs/2411.14257,known-entity signal steers refusal; partly known entities left out,abstract+passages
 Zhu2024CRaFT,Zhu et al.,2024,arXiv,https://arxiv.org/abs/2410.06913,conflicts in refusal tuning,abstract
 Kaleem2026,Kaleem,2026,arXiv,https://arxiv.org/abs/2611.29285,unlearning diagnostics with known anchors,abstract
+Kim2025c,Kim et al.,2025,arXiv,https://arxiv.org/abs/2506.07962,"models agree when both wrong, more if accurate or same provider; no separation of seed and data",abstract+passages
+Goel2025,Goel et al.,2025,arXiv,https://arxiv.org/abs/2502.04313,mistakes become more similar with capability,abstract
+Tan2025,Tan et al.,2025,arXiv,https://arxiv.org/abs/2505.17656,self-consistent errors shared by other models in only 5 to 29%; second-model probe,abstract+passages
+Hamidieh2026,Hamidieh et al.,2026,arXiv,https://arxiv.org/abs/2604.17112,cross-model disagreement flags confident errors at 7-9B,abstract+passages
+Chang2026,Chang et al.,2026,arXiv,https://arxiv.org/abs/2610.34074,which jailbreaks work depends on the pretraining run nearly as much as on data,abstract+passages
+Jo2026,Jo et al.,2026,arXiv,https://arxiv.org/abs/2602.24086,monoculture depends on the baseline chosen,abstract
+DenisovBlanch2026,Denisov-Blanch et al.,2026,arXiv,https://arxiv.org/abs/2603.06612,polling models does not verify; errors strongly correlated,abstract
+Saynova2024,Saynova et al.,2024,arXiv,https://arxiv.org/abs/2410.14405,separates recall from guessing by name,abstract
+Magnusson2025,Magnusson et al.,2025,arXiv,https://arxiv.org/abs/2504.11393,"DataDecide: 25 data sets, 14 sizes, 3 seeds",abstract
+vanderWal2025,van der Wal et al.,2025,arXiv,https://arxiv.org/abs/2503.09543,"PolyPythias: nine extra seeds, average scores stable",abstract

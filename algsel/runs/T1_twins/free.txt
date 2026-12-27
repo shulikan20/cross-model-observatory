@@ -1,0 +1,6 @@
+90M most confident 20% by absolute probability: 244 wrong per model; free answer repeated by {'twin': 0.351, 'other data': 0.306}
+90M most confident 10% by absolute probability: 132 wrong per model; free answer repeated by {'twin': 0.404, 'other data': 0.348}
+90M most confident 5% by absolute probability: 55 wrong per model; free answer repeated by {'twin': 0.494, 'other data': 0.431}
+1B most confident 20% by absolute probability: 114 wrong per model; free answer repeated by {'twin': 0.559, 'other data': 0.51}
+1B most confident 10% by absolute probability: 24 wrong per model; free answer repeated by {'twin': 0.732, 'other data': 0.62}
+1B most confident 5% by absolute probability: 6 wrong per model; free answer repeated by {'twin': 0.883, 'other data': 0.815}

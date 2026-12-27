@@ -868,5 +868,28 @@
     "I2: not readable; control fails; reading withdrawn"
    ]
   ]
+ },
+ {
+  "id": "H33",
+  "statement": "Confident false answers are the same across training runs and data sets, more so in larger models",
+  "mode": "exploratory (T1), confirmatory (T2)",
+  "registered": "2026-12-27",
+  "tests": [
+   "T1",
+   "T2"
+  ],
+  "prediction": "docs/36, 37",
+  "kill": "T2 rules 1 to 5",
+  "status": "not confirmed: 77% repeated by other-data models, 87% by twins; data matters (up to 14 points); the rise with size vanishes at equal confidence",
+  "history": [
+   [
+    "2026-12-27",
+    "T1: pattern at 90M, 300M, 1B; tiny-model idea refuted"
+   ],
+   [
+    "2026-12-27",
+    "T2: 3 of 5 rules hold; size reading withdrawn"
+   ]
+  ]
  }
 ]

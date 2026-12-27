@@ -1,10 +1,12 @@
-# Research status, 27 December 2026, 00:58 UTC
+# Research status, 27 December 2026, 01:41 UTC
 
 **In one line:** two modest results are confirmed and drafted as short papers. The newest line, models trained to fail tests, did not hold up as a general pattern: its decisive test failed on 26 December. There is no major discovery yet.
 
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
 ## Latest (27 December)
+**Are a model's false answers luck, or in its data? (T1, T2): not confirmed as claimed, line stopped.** When a 1B model is confidently wrong, a model trained on other web data gives the same wrong answer in about 77% of cases, a retrained twin in 87%. So the data matters more than I had claimed. Asking a second model of the same size adds almost nothing to the model's own confidence (+0.02 AUC). I had also read "shared more in larger models" into the data; at equal confidence that disappears. Details: `docs/38_result_T2.md`.
+
 **"I don't know" line (I1, I2): stopped.** A model trained to say "I don't know" followed neither the familiar name nor quite the missing fact. A striking side pattern (known facts refused when others are missing) came mostly from my own filler sentences, as the control showed. Three of four runs of the follow-up were not readable. Details: `docs/33_result_I1.md`, `docs/35_result_I2.md`.
 
 ## Before that (26 December)
@@ -29,6 +31,7 @@ Forensic psychologists catch faked memory loss by a score *below* chance: to avo
 | 5 | **Between two equal routes, the one that is faster to learn alone usually wins.** In the toy networks this can reverse; in fine-tuned language models it held in all 55 clear cases (one of them mixed). | The language-model part was already published (2021) |
 | 6 | **About nine exceptions make a model drop an easy, imperfect rule,** whether it sees 128 or 2,048 sentences. | One small model; repeats a 2020 finding |
 | 7 | **A detector moved to another model misses most of what is specific to that model** (see also 8). Overall it scores 0.85 against 0.89 for the model's own. On facts only one of the two models knows: 0.54 against 0.67. Plain confidence does better there (0.65). | One run, four small models. The verdict passed only just, and depends partly on how one counts |
+| 9 | **Confident false answers are mostly shared between models.** At 1B a model from other web data repeats 77% of them, a retrained twin 87%. A second opinion adds about 0.02 AUC to the model's own confidence. | Six fresh models, rules fixed before; two of five rules failed, so only this narrower statement stands |
 | 8 | **A moved detector finds only about a third of another model's hidden behaviour.** Models were trained to answer wrongly on a random half of the facts. Own detector 0.70, from a copy of the same model 0.65, from another model 0.57, plain confidence 0.61 (0.5 is chance). | One pilot, two model families. Verdict "in between" by the rules set beforehand |
 
 ## What limits this
@@ -54,6 +57,6 @@ Forensic psychologists catch faked memory loss by a score *below* chance: to avo
 1. Finish `PAPER_baselines.md` for an outside reader; results 7 and 8 are its second half.
 2. `PAPER.md` needs an outside reader too.
 3. `PAPER_lies.md` becomes a short negative result.
-4. A new question, chosen by reading (D-033).
+4. A new question, chosen by reading (D-035).
 
 Everything in detail: `REPORT.md`. Every prediction and outcome: `LOG.md`. No paid computing used.

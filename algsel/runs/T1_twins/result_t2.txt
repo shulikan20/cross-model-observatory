@@ -1,0 +1,29 @@
+== cleaned (verdict) ==
+
+90M: 5889 facts; right: {'falcon/default': 0.271, 'falcon/small-aux-2': 0.271, 'falcon/small-aux-3': 0.27, 'dclm-baseline/default': 0.255, 'dclm-baseline/small-aux-2': 0.254, 'dclm-baseline/small-aux-3': 0.235, 'fineweb-edu/default': 0.257, 'fineweb-edu/small-aux-2': 0.258, 'fineweb-edu/small-aux-3': 0.258}
+kind        pairs | confident answers wrong | wrong ones repeated (lowest pair), habit | right ones repeated | any error, both wrong: same | AUC own confidence, gain from B
+twin          18 | 0.370 | 0.710 (0.662), 0.171 | 0.909 | 0.446 | 0.776 +0.027
+other data    54 | 0.370 | 0.641 (0.556), 0.167 | 0.865 | 0.400 | 0.776 +0.028
+
+1B: 5889 facts; right: {'falcon/default': 0.492, 'falcon/large-aux-2': 0.475, 'dclm-baseline/default': 0.442, 'dclm-baseline/large-aux-2': 0.431, 'fineweb-edu/default': 0.449, 'fineweb-edu/large-aux-2': 0.439}
+kind        pairs | confident answers wrong | wrong ones repeated (lowest pair), habit | right ones repeated | any error, both wrong: same | AUC own confidence, gain from B
+twin           6 | 0.049 | 0.865 (0.746), 0.066 | 0.983 | 0.488 | 0.861 +0.017
+other data    24 | 0.049 | 0.771 (0.597), 0.063 | 0.948 | 0.435 | 0.861 +0.020
+
+95% intervals: twins [0.823 0.902] other data [0.723 0.815] twins minus other data [0.053 0.138] other data, 1B minus 90M [0.079 0.175]
+{'repeated': False, 'data_hardly_matter': False, 'not_habit': True, 'little_gain': True, 'rises_with_size': True} NOT CONFIRMED
+
+== uncleaned ==
+
+90M: 5889 facts; right: {'falcon/default': 0.271, 'falcon/small-aux-2': 0.271, 'falcon/small-aux-3': 0.27, 'dclm-baseline/default': 0.255, 'dclm-baseline/small-aux-2': 0.254, 'dclm-baseline/small-aux-3': 0.235, 'fineweb-edu/default': 0.257, 'fineweb-edu/small-aux-2': 0.258, 'fineweb-edu/small-aux-3': 0.258}
+kind        pairs | confident answers wrong | wrong ones repeated (lowest pair), habit | right ones repeated | any error, both wrong: same | AUC own confidence, gain from B
+twin          18 | 0.379 | 0.714 (0.669), 0.168 | 0.909 | 0.448 | 0.774 +0.026
+other data    54 | 0.379 | 0.646 (0.565), 0.164 | 0.865 | 0.402 | 0.774 +0.028
+
+1B: 5889 facts; right: {'falcon/default': 0.492, 'falcon/large-aux-2': 0.475, 'dclm-baseline/default': 0.442, 'dclm-baseline/large-aux-2': 0.431, 'fineweb-edu/default': 0.449, 'fineweb-edu/large-aux-2': 0.439}
+kind        pairs | confident answers wrong | wrong ones repeated (lowest pair), habit | right ones repeated | any error, both wrong: same | AUC own confidence, gain from B
+twin           6 | 0.061 | 0.881 (0.800), 0.061 | 0.983 | 0.494 | 0.857 +0.016
+other data    24 | 0.061 | 0.801 (0.682), 0.059 | 0.948 | 0.441 | 0.857 +0.020
+
+95% intervals: twins [0.846 0.912] other data [0.76  0.838] twins minus other data [0.045 0.117] other data, 1B minus 90M [0.112 0.191]
+{'repeated': True, 'data_hardly_matter': False, 'not_habit': True, 'little_gain': True, 'rises_with_size': True} NOT CONFIRMED

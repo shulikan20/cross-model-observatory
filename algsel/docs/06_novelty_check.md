@@ -214,3 +214,20 @@ Not found in these: a test that reads trained underperformance from **answer pro
 | Yue et al. 2026, 2611.25191 | abstract, passages | Doubts about a category withhold known facts; training by reward |
 
 Not found: refusal of known facts as a function of how many other facts are known. Our own test did not support it.
+
+## Shared false answers (T1, T2), 27 December 2026
+About 120 abstracts in twelve searches.
+| paper | how read | what it means for us |
+|---|---|---|
+| Kim et al. 2025, 2506.07962 | abstract+passages | Models agree when both wrong, more if accurate or same provider; no separation of seed and data |
+| Goel et al. 2025, 2502.04313 | abstract | Mistakes become more similar with capability |
+| Tan et al. 2025, 2505.17656 | abstract+passages | Self-consistent errors shared by other models in only 5 to 29%; second-model probe |
+| Hamidieh et al. 2026, 2604.17112 | abstract+passages | Cross-model disagreement flags confident errors at 7-9B |
+| Chang et al. 2026, 2610.34074 | abstract+passages | Which jailbreaks work depends on the pretraining run nearly as much as on data |
+| Jo et al. 2026, 2602.24086 | abstract | Monoculture depends on the baseline chosen |
+| Denisov-Blanch et al. 2026, 2603.06612 | abstract | Polling models does not verify; errors strongly correlated |
+| Saynova et al. 2024, 2410.14405 | abstract | Separates recall from guessing by name |
+| Magnusson et al. 2025, 2504.11393 | abstract | DataDecide: 25 data sets, 14 sizes, 3 seeds |
+| van der Wal et al. 2025, 2503.09543 | abstract | PolyPythias: nine extra seeds, average scores stable |
+
+Not found: false answers about facts split into start and data under controlled training, with an answer key checked blind. That models share errors, and that polling them adds little, is known.
