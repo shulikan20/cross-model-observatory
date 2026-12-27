@@ -1546,3 +1546,6 @@ Question: is a wrong answer in the data or in the luck of one run? (`docs/36_que
 
 ## 27 December 2026, 01:41 UTC - T2 done: not confirmed (3 of 5 rules)
 Six fresh 1B models. Confident errors repeated by a model from other data 77% (lowest pair 59.7%, needed 60%), by twins 87%; difference up to 14 points (limit 10). Habit 6%, second opinion +0.02 AUC, rise with size +8 to +18 points: these three held. **The rise is not due to size:** at equal confidence it disappears, so that reading is withdrawn. The blind check of the key removed 38 of 239 answers and turned rule 1 from a pass into a fail. One deviation: the second start is called large-aux-2 at 1B, not small-aux-2 as the protocol says; no choice was involved. Details: `docs/38_result_T2.md`.
+
+## 27 December 2026, 01:42 UTC - C1: does confidence only forecast consensus? No
+Exploratory, scores already on disk. At equal consensus right answers are still surer: AUC 0.675 at 90M, 0.774 at 1B (guess 0.55 to 0.60, wrong). Stopped by its rule. On facts with an error shared by most models, confidence is near chance (0.50, 0.55). Also: the idea that wrong answer keys explain shared errors is already published (Yue and Vance, 2612.02380). Details: `docs/39_question_C1.md`.

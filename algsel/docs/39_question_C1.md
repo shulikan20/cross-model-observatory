@@ -12,3 +12,15 @@
 **Decision:** at most 0.55 leads to a protocol on fresh recipes and 1B; 0.60 or more ends it as "confidence does know more than consensus".
 **Literature:** 34 abstracts in three searches. Not found: this test in language models. Nearest: 2603.06612 (models predict other models better than truth; self-reported confidence), 2106.13799 (disagreement of two runs equals test error), Koriat and Yehudai 2026 (people).
 **Checked from the start:** answer key (8 loose relations dropped; the blind list of T2), scoring, relation.
+
+## Outcome (27 December 2026, 01:42 UTC): guess wrong, stopped
+| | 90M (18 models) | 1B (8 models) |
+|---|---|---|
+| AUC of own confidence, all facts | 0.780 | 0.859 |
+| at equal consensus | **0.675** (0.645 to 0.695) | **0.774** (0.761 to 0.789) |
+| at equal consensus, same relation | 0.640 | 0.737 |
+| consensus alone | 0.794 | 0.833 |
+| facts where 60% of the others share one wrong answer | **0.498** | **0.552** |
+
+Confidence does know more than consensus (limit for stopping: 0.60). At 1B consensus is counted over few models and is coarse, so 0.774 is too high rather than too low.
+**Observation worth keeping:** where models share an error, own confidence is near chance. Part of this is certain in advance (leaving the majority lowers confidence), so it is not a finding on its own, but it marks the case in which neither confidence nor a second opinion helps.
