@@ -10,3 +10,12 @@
 **Guess:** 40% (range 25 to 60).
 **Decision, both recipes:** at least 50%, or at most 20%, leads to a protocol with more sizes and recipes. In between: "both grow", note and stop.
 **Literature:** 24 abstracts in two searches. Not found: the gain from size split this way. Nearest: 2406.15720 and 2605.18732 (scaling of recall), 2212.10511 (rare entities hardly gain from size), 2410.14405 and Poerner et al. (name cues at one size).
+
+## Outcome (27 December 2026, 02:01 UTC): above the limit, goes to a protocol
+| | real name 90M, 1B | one word swapped 90M, 1B | share of the gain |
+|---|---|---|---|
+| falcon | .281, .490 | .249, .382 | **0.64** [0.59, 0.68] |
+| dclm-baseline | .262, .441 | .235, .352 | **0.66** [0.61, 0.71] |
+
+Guess 40%, too low. In every relation the share lies between 0.46 and 0.86.
+**The strongest rival is partly right** (`analysis/s1_rare.py`, looked at after the result): a kept rare word may still identify the entity (John *Saussure*). The share is 0.67 to 0.74 for the rarest words and 0.45 to 0.54 where every word is common. So "bigger models only guess better from names" would be wrong. What can be claimed is about behaviour: a right answer, and most of the gain in right answers, does not require that the named entity exists.
