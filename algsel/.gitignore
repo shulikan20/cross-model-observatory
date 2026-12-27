@@ -3,3 +3,7 @@ __pycache__/
 *.tmp
 data/
 runs/R3_count/*.log
+runs/T1_twins/*.log
+runs/T1_twins/*.npz
+runs/T1_twins/tok/
+runs/I2_gaps/*.log

@@ -1,0 +1,6 @@
+allenai/DataDecide-dolma1_7-90M@step29901-seed-default allenai/DataDecide-dolma1_7-90M@step29901-seed-small-aux-2 allenai/DataDecide-dolma1_7-90M@step29901-seed-small-aux-3
+allenai/DataDecide-c4-90M@step29901-seed-default allenai/DataDecide-c4-90M@step29901-seed-small-aux-2 allenai/DataDecide-c4-90M@step29901-seed-small-aux-3
+allenai/DataDecide-falcon-90M@step29901-seed-default allenai/DataDecide-falcon-90M@step29901-seed-small-aux-2 allenai/DataDecide-falcon-90M@step29901-seed-small-aux-3
+allenai/DataDecide-dclm-baseline-90M@step29901-seed-default allenai/DataDecide-dclm-baseline-90M@step29901-seed-small-aux-2 allenai/DataDecide-dclm-baseline-90M@step29901-seed-small-aux-3
+allenai/DataDecide-fineweb-pro-90M@step29901-seed-default allenai/DataDecide-fineweb-pro-90M@step29901-seed-small-aux-2 allenai/DataDecide-fineweb-pro-90M@step29901-seed-small-aux-3
+allenai/DataDecide-fineweb-edu-90M@step29901-seed-default allenai/DataDecide-fineweb-edu-90M@step29901-seed-small-aux-2 allenai/DataDecide-fineweb-edu-90M@step29901-seed-small-aux-3

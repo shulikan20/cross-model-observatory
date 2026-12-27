@@ -1540,3 +1540,6 @@ W 0.819 (usual), 0.945 (mixed), 0.909 (shuffled). By the rules the line stops (`
 
 ## 27 December 2026, 00:58 UTC - I2 done: not readable; the I1 pattern was mostly the neutral sentences
 Three of four runs miss the readability line (0.853, 0.789, 0.794; needed 0.90). The readable run (Qwen, seed 3) repeats the pattern, 51% against 6%, but without neutral sentences only 10 points remain, so it fails rule 2. Line stopped, no retuning. The reading "other facts are missing" is withdrawn (`docs/35_result_I2.md`). My guess of 50% was too high.
+
+## 27 December 2026, 01:27 UTC - new question T1, exploratory; protocol T2 fixed
+Question: is a wrong answer in the data or in the luck of one run? (`docs/36_question_T1.md`.) Two scoring faults found and fixed (half-precision ties, first pieces of words), eight ambiguous relations dropped. Pattern: confident errors are repeated by models from other data, more so in larger models. A side idea (a tiny model's agreement is a bad sign) was refuted. T2 tests the pattern on six unseen 1B models with five rules. Guess for all five: 50%.
