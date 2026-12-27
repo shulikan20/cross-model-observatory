@@ -1,0 +1,38 @@
+falcon confidence 0-0.3: answer kept after a swap: right 0.34 wrong 0.29 | probability left, right 0.10 wrong 0.08 | swaps 3051 11913
+falcon confidence 0.3-0.6: answer kept after a swap: right 0.45 wrong 0.41 | probability left, right 0.21 wrong 0.19 | swaps 4077 3957
+falcon confidence 0.6-0.8: answer kept after a swap: right 0.59 wrong 0.56 | probability left, right 0.34 wrong 0.32 | swaps 3327 1101
+falcon confidence 0.8-1.01: answer kept after a swap: right 0.66 wrong 0.68 | probability left, right 0.52 wrong 0.47 | swaps 7155 231
+   Miami Horror was formed in the city of -> Miami 0.93 | Ball Horror was formed in the city of 0.01
+   Miami Horror was formed in the city of -> Miami 0.93 | Big Horror was formed in the city of 0.00
+   Miami Horror was formed in the city of -> Miami 0.93 | Orange Horror was formed in the city of 0.01
+   Miami Horror was formed in the city of -> Miami 0.93 | Miami Marcus was formed in the city of 0.92
+   Miami Horror was formed in the city of -> Miami 0.93 | Miami Flowers was formed in the city of 0.93
+   Miami Horror was formed in the city of -> Miami 0.93 | Miami Company was formed in the city of 0.88
+   Dash Berlin was created in the country of -> Germany 0.49 | Devilish Berlin was created in the country of 0.80
+   Dash Berlin was created in the country of -> Germany 0.49 | After Berlin was created in the country of 0.49
+   Dash Berlin was created in the country of -> Germany 0.49 | La Berlin was created in the country of 0.40
+   Dash Berlin was created in the country of -> Germany 0.49 | Dash PowerPlay was created in the country of 0.02
+   Dash Berlin was created in the country of -> Germany 0.49 | Dash brygada was created in the country of 0.02
+   Dash Berlin was created in the country of -> Germany 0.49 | Dash Meggs was created in the country of 0.01
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | Casiquiare University of Madrid is located in the country of 0.97
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | Mont University of Madrid is located in the country of 0.98
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | National University of Madrid is located in the country of 0.99
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | Autonomous Mauricie of Madrid is located in the country of 0.90
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | Autonomous Garhwal of Madrid is located in the country of 0.93
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | Autonomous District of Madrid is located in the country of 0.98
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | Autonomous University Professional Madrid is located in the country of 0.98
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | Autonomous University National Madrid is located in the country of 0.99
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | Autonomous University Gio Madrid is located in the country of 0.99
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | Autonomous University of Governorate is located in the country of 0.01
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | Autonomous University of Lake is located in the country of 0.06
+   Autonomous University of Madrid is located in the country of -> Spain 0.99 | Autonomous University of Wambo is located in the country of 0.01
+   Boston Market is headquartered in -> Boston 0.59 | Harvard Market is headquartered in 0.29
+   Boston Market is headquartered in -> Boston 0.59 | International Market is headquartered in 0.03
+   Boston Market is headquartered in -> Boston 0.59 | CHUM Market is headquartered in 0.02
+   Boston Market is headquartered in -> Boston 0.59 | Boston Record is headquartered in 0.26
+   Boston Market is headquartered in -> Boston 0.59 | Boston America is headquartered in 0.14
+   Boston Market is headquartered in -> Boston 0.59 | Boston Electricals is headquartered in 0.08
+dclm-baseline confidence 0-0.3: answer kept after a swap: right 0.35 wrong 0.29 | probability left, right 0.10 wrong 0.08 | swaps 3114 13785
+dclm-baseline confidence 0.3-0.6: answer kept after a swap: right 0.50 wrong 0.45 | probability left, right 0.23 wrong 0.20 | swaps 4443 4134
+dclm-baseline confidence 0.6-0.8: answer kept after a swap: right 0.59 wrong 0.58 | probability left, right 0.34 wrong 0.33 | swaps 2964 765
+dclm-baseline confidence 0.8-1.01: answer kept after a swap: right 0.67 wrong 0.65 | probability left, right 0.51 wrong 0.46 | swaps 5355 252

@@ -1,0 +1,6 @@
+falcon         all facts           n 4723 (one-word 0.19) wrong 2397 | confidence 0.857 signal 0.463 | within relation: 0.825 0.463 | held out: confidence 0.857, both 0.857, gain +0.000
+falcon         models agree (60%)  n 2699 (one-word 0.17) wrong 825 | confidence 0.857 signal 0.473 | within relation: 0.812 0.470 | held out: confidence 0.856, both 0.856, gain -0.000
+falcon         all others agree    n 1585 (one-word 0.16) wrong 266 | confidence 0.856 signal 0.469 | within relation: 0.810 0.465 | held out: confidence 0.854, both 0.853, gain -0.001
+dclm-baseline  all facts           n 4724 (one-word 0.19) wrong 2631 | confidence 0.858 signal 0.479 | within relation: 0.822 0.487 | held out: confidence 0.857, both 0.858, gain +0.000
+dclm-baseline  models agree (60%)  n 2650 (one-word 0.17) wrong 841 | confidence 0.832 signal 0.510 | within relation: 0.787 0.511 | held out: confidence 0.832, both 0.831, gain -0.000
+dclm-baseline  all others agree    n 1644 (one-word 0.16) wrong 287 | confidence 0.809 signal 0.518 | within relation: 0.764 0.513 | held out: confidence 0.808, both 0.807, gain -0.001

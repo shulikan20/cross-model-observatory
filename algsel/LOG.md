@@ -1549,3 +1549,6 @@ Six fresh 1B models. Confident errors repeated by a model from other data 77% (l
 
 ## 27 December 2026, 01:42 UTC - C1: does confidence only forecast consensus? No
 Exploratory, scores already on disk. At equal consensus right answers are still surer: AUC 0.675 at 90M, 0.774 at 1B (guess 0.55 to 0.60, wrong). Stopped by its rule. On facts with an error shared by most models, confidence is near chance (0.50, 0.55). Also: the idea that wrong answer keys explain shared errors is already published (Yue and Vance, 2612.02380). Details: `docs/39_question_C1.md`.
+
+## 27 December 2026, 01:57 UTC - N1: swapped names do not flag shared errors
+Pilot, two 1B models. Gain over confidence 0.000 in both (needed 0.03); the signal alone is at chance. The manipulation works. Withdrawn: that shared errors stand out as guesses from the name; right answers lean on part of the name just as much. Observation: two thirds of confident right answers survive a made-up name. Details: `docs/40_question_N1.md`.

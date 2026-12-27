@@ -28,7 +28,7 @@ So the 83 to 94% that prompted this protocol came from two models and few errors
 - **Result (six fresh models):** when a 1B model is confidently wrong, a model from other data gives the same wrong answer in about three of four cases, a twin in about 87%. Habit explains 6%.
 - **Result:** a second model of the same size hardly improves on the model's own confidence.
 - **Observation:** confidence forecasts whether another model will say the same, also for wrong answers. That would explain why a second opinion adds little: it mostly repeats what confidence already says. Right answers are still repeated more often than wrong ones at equal confidence, by 10 to 25 points, which is the little it does add.
-- **Observation:** the shared errors look like guesses from the name (Miami Horror, formed in Miami; key: Melbourne). Not tested.
+- **Observation, later corrected (N1, docs/40):** the shared errors look like guesses from the name (Miami Horror, formed in Miami; key: Melbourne). So do right answers, equally often at equal confidence; it does not set errors apart.
 
 ## Against the literature
 Tan et al. (2505.17656) find that Qwen2.5-7B's self-consistent errors are shared with other models in 5 to 29% of cases, and build a second-model check on it. Our numbers are far higher. **Part of the reason is the method:** our answers come from a list. With free answers a model from other data repeats 51% of the confident errors at 1B (twins 56%), against 31% (35%) at 90M. The rest may be model size, kind of question, or instruction tuning; not tested.

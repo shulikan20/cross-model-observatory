@@ -13,3 +13,19 @@
 **Guess:** gain over confidence 0.02 (50% that it reaches 0.03).
 **Decision:** a gain of at least 0.03 AUC in both models, and at least 0.60 for the signal within relation, leads to a protocol with fresh models. Otherwise stop, no variants.
 **Known:** removing keywords to detect false answers (2609.15106), name cues as a source of guesses (2410.14405), errors from associations escape detectors (2510.09033). Would be new, as far as 24 further abstracts show: the case in which independent models agree.
+
+## Outcome (27 December 2026, 01:57 UTC): no gain at all; stopped
+| facts where 60% of the other models agree | falcon 1B | dclm-baseline 1B |
+|---|---|---|
+| facts (wrong), one-word subjects left out: 17% | 2699 (825) | 2650 (841) |
+| AUC of confidence | 0.857 | 0.832 |
+| AUC of the signal | 0.473 | 0.510 |
+| signal within relation | 0.470 | 0.511 |
+| gain over confidence, held out (needed 0.03) | **0.000** | **0.000** |
+
+**Not a bug** (`analysis/n1_check.py`): "Miami Marcus" is still placed in Miami with 0.92, "Big Horror" with 0.00.
+**Two of my premises were wrong.**
+1. Confidence is *not* weak where models agree (0.83 to 0.86). The 0.50 to 0.55 of C1 came from choosing facts by the answer key, which picks the hard cases by construction.
+2. "Shared errors are guesses from the name" does not set them apart: at equal confidence right answers survive a swap as often as wrong ones (0.8 and up: 0.66 against 0.68, and 0.67 against 0.65).
+
+**Observation:** of the confident *right* answers, two thirds survive when the subject is turned into a made-up entity by swapping one word. A right answer on this common test is therefore weak evidence that the model knows the entity. Known in outline for earlier models (Poerner et al. 2020; 2410.14405).
