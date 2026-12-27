@@ -177,3 +177,12 @@ DenisovBlanch2026,Denisov-Blanch et al.,2026,arXiv,https://arxiv.org/abs/2603.06
 Saynova2024,Saynova et al.,2024,arXiv,https://arxiv.org/abs/2410.14405,separates recall from guessing by name,abstract
 Magnusson2025,Magnusson et al.,2025,arXiv,https://arxiv.org/abs/2504.11393,"DataDecide: 25 data sets, 14 sizes, 3 seeds",abstract
 vanderWal2025,van der Wal et al.,2025,arXiv,https://arxiv.org/abs/2503.09543,"PolyPythias: nine extra seeds, average scores stable",abstract
+YueVance2026,Yue and Vance,2026,arXiv,https://arxiv.org/abs/2612.02380,wrong answer keys make up much of the errors strong models share,abstract
+Tong2026,Tong et al.,2026,arXiv,https://arxiv.org/abs/2609.15106,detects hallucinations by removing keywords,abstract+passages
+Cheang2025,Cheang et al.,2025,arXiv,https://arxiv.org/abs/2510.09033,errors from associations look like recall inside the model,abstract
+Li2026ikp,Li,2026,arXiv,https://arxiv.org/abs/2604.24827,estimates model size from fact accuracy,abstract+passages
+Lu2024,Lu et al.,2024,arXiv,https://arxiv.org/abs/2406.15720,fact capacity grows linearly with size,abstract
+Smith2026,Smith et al.,2026,arXiv,https://arxiv.org/abs/2605.18732,recall scales with size and topic frequency,abstract
+Poerner2019,Poerner et al.,2019,arXiv,https://arxiv.org/abs/1911.03681,BERT guesses from the form of names,abstract
+Mallen2022,Mallen et al.,2022,arXiv,https://arxiv.org/abs/2212.10511,rare entities hardly gain from size,abstract
+Jung2026,Jung and Gonen,2026,arXiv,https://arxiv.org/abs/2606.11105,models answer about entities that do not exist,abstract

@@ -891,5 +891,64 @@
     "T2: 3 of 5 rules hold; size reading withdrawn"
    ]
   ]
+ },
+ {
+  "id": "H34",
+  "statement": "Confidence says nothing about truth beyond what other models would answer",
+  "mode": "exploratory",
+  "registered": "2026-12-27",
+  "tests": [
+   "C1"
+  ],
+  "prediction": "docs/39",
+  "kill": "AUC at equal consensus 0.60 or more",
+  "status": "refuted: 0.675 at 90M, 0.774 at 1B",
+  "history": [
+   [
+    "2026-12-27",
+    "C1"
+   ]
+  ]
+ },
+ {
+  "id": "H35",
+  "statement": "Swapping a word of the name tells shared knowledge from shared guesses",
+  "mode": "exploratory",
+  "registered": "2026-12-27",
+  "tests": [
+   "N1"
+  ],
+  "prediction": "docs/40",
+  "kill": "gain over confidence below 0.03 AUC",
+  "status": "refuted: gain 0.000 in both models",
+  "history": [
+   [
+    "2026-12-27",
+    "N1"
+   ]
+  ]
+ },
+ {
+  "id": "H36",
+  "statement": "More than half of the fact accuracy gained with model size does not need the exact entity",
+  "mode": "exploratory (S1), confirmatory (S2)",
+  "registered": "2026-12-27",
+  "tests": [
+   "S1",
+   "S2"
+  ],
+  "prediction": "docs/41, 42",
+  "kill": "S2 rules 1 to 4",
+  "status": "confirmed on fresh models (0.59 to 0.71); cue or recognition open",
+  "history": [
+   [
+    "2026-12-27",
+    "S1: 0.64, 0.66"
+   ],
+   [
+    "2026-12-27",
+    "S2: all four rules hold"
+   ]
+  ]
  }
 ]

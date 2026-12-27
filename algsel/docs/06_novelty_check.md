@@ -231,3 +231,18 @@ About 120 abstracts in twelve searches.
 | van der Wal et al. 2025, 2503.09543 | abstract | PolyPythias: nine extra seeds, average scores stable |
 
 Not found: false answers about facts split into start and data under controlled training, with an answer key checked blind. That models share errors, and that polling them adds little, is known.
+
+## Consensus, swapped names, size (C1, N1, S1, S2), 27 December 2026
+| paper | how read | what it means for us |
+|---|---|---|
+| Yue and Vance 2026, 2612.02380 | abstract | Wrong answer keys make up much of the errors strong models share |
+| Tong et al. 2026, 2609.15106 | abstract+passages | Detects hallucinations by removing keywords |
+| Cheang et al. 2025, 2510.09033 | abstract | Errors from associations look like recall inside the model |
+| Li 2026, 2604.24827 | abstract+passages | Estimates model size from fact accuracy |
+| Lu et al. 2024, 2406.15720 | abstract | Fact capacity grows linearly with size |
+| Smith et al. 2026, 2605.18732 | abstract | Recall scales with size and topic frequency |
+| Poerner et al. 2019, 1911.03681 | abstract | BERT guesses from the form of names |
+| Mallen et al. 2022, 2212.10511 | abstract | Rare entities hardly gain from size |
+| Jung and Gonen 2026, 2606.11105 | abstract | Models answer about entities that do not exist |
+
+Not found in about 45 abstracts (four searches): the gain in fact accuracy from model size, split into what survives a swapped name and what does not. That models guess from names is known.

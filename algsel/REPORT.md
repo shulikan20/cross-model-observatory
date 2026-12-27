@@ -156,3 +156,9 @@ See D-018: the drift work and rule choice in fine-tuned models (R1, R2, R3) are 
 Compute: the CPU container and the user's Mac, used in parallel. No paid cloud compute.
 
 Positioning against the literature (Kunin et al. 2024; Vasudeva et al. 2025; Abbe et al. 2023) is in the addendum to `docs/01_literature_review.md`.
+
+## T1, T2, C1, N1, S1, S2 (27 December 2026)
+- **S2, confirmed on fresh models:** 59 to 71% of the fact accuracy gained from about 0.1B to about 1B parameters remains when one word of the name is swapped; none when all are. Whether by a cue or by recognition of the entity is open. `docs/43_result_S2.md`.
+- **T2, not confirmed (3 of 5 rules):** confident errors are repeated by a model from other data in 77% of cases, by a twin in 87%. The rise with size disappears at equal confidence. `docs/38_result_T2.md`.
+- **C1, refuted:** confidence knows more than consensus. `docs/39_question_C1.md`.
+- **N1, refuted:** swapped names do not flag shared errors. `docs/40_question_N1.md`.

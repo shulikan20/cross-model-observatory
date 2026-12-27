@@ -1,0 +1,6 @@
+c4           n 4751 | real 0.264 0.472 | one word swapped 0.234 0.372 | all swapped 0.060 0.052 | share 0.66 [0.61 0.70], placebo -0.04 [-0.06 -0.02], common words (n 1215) 0.48 | right answers kept 0.70
+dolma1_7     n 4751 | real 0.258 0.456 | one word swapped 0.231 0.368 | all swapped 0.059 0.057 | share 0.70 [0.65 0.75], placebo -0.01 [-0.03 0.01], common words (n 1215) 0.52 | right answers kept 0.72
+fineweb-edu  n 4751 | real 0.269 0.453 | one word swapped 0.233 0.365 | all swapped 0.058 0.054 | share 0.71 [0.67 0.76], placebo -0.02 [-0.05 0.00], common words (n 1215) 0.60 | right answers kept 0.71
+pythia       n 4751 | real 0.283 0.434 | one word swapped 0.253 0.342 | all swapped 0.064 0.055 | share 0.59 [0.53 0.66], placebo -0.06 [-0.09 -0.03], common words (n 1215) 0.36 | right answers kept 0.70
+common words, mean 0.534
+{'1 c4': True, '2 c4': True, '1 dolma1_7': True, '2 dolma1_7': True, '1 fineweb-edu': True, '2 fineweb-edu': True, '4 second family': True, '3 common words': True} CONFIRMED

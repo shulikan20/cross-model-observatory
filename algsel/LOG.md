@@ -1552,3 +1552,6 @@ Exploratory, scores already on disk. At equal consensus right answers are still 
 
 ## 27 December 2026, 01:57 UTC - N1: swapped names do not flag shared errors
 Pilot, two 1B models. Gain over confidence 0.000 in both (needed 0.03); the signal alone is at chance. The manipulation works. Withdrawn: that shared errors stand out as guesses from the name; right answers lean on part of the name just as much. Observation: two thirds of confident right answers survive a made-up name. Details: `docs/40_question_N1.md`.
+
+## 27 December 2026, 02:59 UTC - S1 and S2: most of the gain with size survives a swapped name; confirmed
+S1 (pilot, falcon and dclm-baseline): share of the gain 0.64, 0.66 (guess 40%). S2 (confirmatory: c4, dolma1_7, fineweb-edu, Pythia; new swaps): 0.66, 0.70, 0.71, 0.59; placebo about 0; all four rules hold. After the verdict: 0.66 to 0.74 when the word is chosen by the model's own answer, 0.45 to 0.52 for a random word. Some swapped names still point to the real entity, so the claim is "does not need the exact entity", not "guessing". The session restarted during the last model (Pythia 1.4B), which was run again in full; no result had been looked at. Mistake: four raw score files (62 MB) of N1 and S1 were committed; now untracked, still in the history. Details: `docs/43_result_S2.md`.

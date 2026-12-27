@@ -1,0 +1,65 @@
+c4           share of the gain: word chosen by truth 0.66 | by the model's own answer 0.67 | any word, no choice 0.47 | placebo, no choice -0.04, best of two by truth -0.03
+dolma1_7     share of the gain: word chosen by truth 0.70 | by the model's own answer 0.71 | any word, no choice 0.50 | placebo, no choice -0.01, best of two by truth +0.01
+fineweb-edu  share of the gain: word chosen by truth 0.71 | by the model's own answer 0.74 | any word, no choice 0.52 | placebo, no choice -0.02, best of two by truth -0.01
+pythia       share of the gain: word chosen by truth 0.59 | by the model's own answer 0.66 | any word, no choice 0.45 | placebo, no choice -0.06, best of two by truth -0.09
+10263 swaps still answered as before; sample:
+   588 rue paradis -> Men rue paradis was created in the country of | France
+   Matsukata Masayoshi -> Matsukata Dalley is a citizen of | Japan
+   Pampilhosa da Serra -> North da Serra is located in the country of | Portugal
+   Lyndon B. Johnson Space Center -> Lyndon B. ESPN Space Center is headquartered in | Houston
+   Windows Embedded Compact -> Windows Embedded Language is developed by | Microsoft
+   Koichi Kobayashi -> Koichi Withington is a citizen of | Japan
+   Elsie Lefebvre -> Herman Lefebvre was born in the city of | Montreal
+   Phyllis Gotlieb -> Phyllis Raine-Reusch is a citizen of | Canada
+   Thanh Lam -> Thanh Hove is a citizen of | Vietnam
+   Ostatnia brygada -> Belle brygada was created in the country of | Poland
+   Fad Gadget -> Phoebe Gadget was born in the city of | London
+   Crate & Barrel -> Neon & Barrel was formed in the city of | Chicago
+   Wilhelm Heitmeyer -> Wilhelm Hume is a citizen of | Germany
+   Kingdom of the Netherlands -> The capital of Kingdom of Habsburg Netherlands is | Amsterdam
+   macOS Server -> macOS Format is developed by | Apple
+   Parviz Davoodi -> Henri Davoodi was born in the city of | Tehran
+   Polydor Records -> Pars Records is headquartered in | London
+   Ultraman Dyna -> Ultraman X was created in the country of | Japan
+   Nathuram Godse -> Camille Godse is a citizen of | India
+   Marie François Oscar Bardy de Fourtou -> Claude François Oscar Bardy de Fourtou died in the city of | Paris
+   War in Donbass -> Norfolk in Donbass is located in the country of | Ukraine
+   Kumiko Ogura -> Kumiko Rothstein is a citizen of | Japan
+   Pochepsky District -> Pochepsky River is located in the country of | Russia
+   Syrian Arab Army -> Syrian Arab Group is headquartered in | Damascus
+   Windows XP Media Center Edition -> Windows XP Media Center BASIC is developed by | Microsoft
+   Jean-Joseph de Mondonville -> Jean-Joseph Richard Mondonville died in the city of | Paris
+   Hidamari Sketch -> Hidamari Apparition was created in the country of | Japan
+   Graciliano Ramos -> Sachiko Ramos is a citizen of | Brazil
+   Eriksbergs Mekaniska Verkstad -> Queens Mekaniska Verkstad is located in the country of | Sweden
+   Georg Wilhelm Friedrich Hegel -> Georg Wilhelm Hans Hegel died in the city of | Berlin
+   Windows Internet Explorer 8 -> Windows .NET Explorer 8 is developed by | Microsoft
+   Office Open XML -> Office Server XML is developed by | Microsoft
+   Space Sheriff Shaider -> Space Sheriff Shinbun was created in the country of | Japan
+   La Grande Vadrouille -> La Grande medames was created in the country of | France
+   Pars Khodro -> BBC Khodro is headquartered in | Tehran
+   Yeh Jawaani Hai Deewani -> Yeh Jawaani Lux Deewani was created in the country of | India
+   Decio Azzolino -> Francisco Azzolino died in the city of | Rome
+   Windows Media Encoder -> Windows Process Encoder is developed by | Microsoft
+   Gregory XVI -> Giulia XVI died in the city of | Rome
+   Lexus IS -> Lexus 4s is produced by | Toyota
+   Mookencheril Cherian Joseph -> Mookencheril Vidar Joseph is a citizen of | India
+   Y Cymro -> Gesta Cymro was created in the country of | Wales
+   Typical Cats -> Typical Enemy was formed in the city of | Chicago
+   Boniface I -> Carl I died in the city of | Rome
+   Quintin Hogg, Baron Hailsham of St Marylebone -> Quintin Hogg, Baron Hailsham Innocent St Marylebone died in the city of | London
+   Kochaj tylko mnie -> Kochaj Letter mnie was created in the country of | Poland
+   Dansez pentru tine -> Pinoy pentru tine was created in the country of | Romania
+   Thomas Wentworth, 1st Baron Wentworth -> Thomas Wentworth, 1st Baron Rambouillet is a citizen of | England
+   Henry De la Beche -> Henry De Refik Beche died in the city of | London
+   Uppdrag granskning -> La granskning was created in the country of | Sweden
+   Pir Mazhar Ul Haq -> Pir Hanna Ul Haq is a citizen of | Pakistan
+   Borgo San Martino -> Borgo International Martino is located in the country of | Italy
+   Barney Balaban -> Barney Eppard was born in the city of | Chicago
+   Albert I, Duke of Bavaria -> Albert I, Walsingham of Bavaria was born in the city of | Munich
+   Pedro de Ribera -> Pedro Annemarie Ribera died in the city of | Madrid
+   Lotte Hotels & Resorts -> Lotte Hotels Command Resorts is headquartered in | Seoul
+   Borghetto di Vara -> Borghetto Abu Vara is located in the country of | Italy
+   Tenjho Tenge -> Don Tenge was created in the country of | Japan
+   Moscato d'Asti -> Noliko d'Asti is located in the country of | Italy
+   Piramal Enterprises Ltd -> Piramal State Ltd is headquartered in | Mumbai
