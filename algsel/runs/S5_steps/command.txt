@@ -1,0 +1,1 @@
+BIN=1 INVENT=1 SWAP_OUT=runs/S5_steps python3 -m src.swap EleutherAI/pythia-1.4b@step3000 EleutherAI/pythia-1.4b@step12000

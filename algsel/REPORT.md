@@ -163,3 +163,4 @@ Positioning against the literature (Kunin et al. 2024; Vasudeva et al. 2025; Abb
 - **C1, refuted:** confidence knows more than consensus. `docs/39_question_C1.md`.
 - **N1, refuted:** swapped names do not flag shared errors. `docs/40_question_N1.md`.
 - **S3:** invented names with the type of a name but no entity keep 0.18 to 0.40 of the gain (mean 0.31); control clean. `docs/44_question_S3.md`.
+- **S4, NOT confirmed:** in Qwen2.5 (0.5B to 3B) and SmolLM2 (360M to 1.7B) one swapped word keeps 0.40 and 0.44 of the gain, not more than half. S2's claim is limited to DataDecide and Pythia up to 1.4B. `docs/46_result_S4.md`.

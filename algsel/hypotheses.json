@@ -939,7 +939,7 @@
   ],
   "prediction": "docs/41, 42",
   "kill": "S2 rules 1 to 4",
-  "status": "confirmed on fresh models (0.59 to 0.71); cue or recognition open; S3: about a third of the gain from the type of the name alone (0.18 to 0.40), so cue and recognition both",
+  "status": "confirmed on fresh models (0.59 to 0.71); cue or recognition open; S3: about a third of the gain from the type of the name alone (0.18 to 0.40), so cue and recognition both; S4: NOT confirmed in Qwen2.5 and SmolLM2 (0.40, 0.44); limited to small, lightly trained models",
   "history": [
    [
     "2026-12-27",
@@ -952,6 +952,28 @@
    [
     "2026-12-27",
     "S3: mean share 0.31, in between"
+   ],
+   [
+    "2026-12-28",
+    "S4 failed rule 1; claim limited"
+   ]
+  ]
+ },
+ {
+  "id": "H38",
+  "statement": "The name cue is learned first and levels off; later gains in fact accuracy need the exact entity",
+  "mode": "investigative",
+  "registered": "2026-12-28",
+  "tests": [
+   "S5"
+  ],
+  "prediction": "share of the gain kept by invented names at least twice as large early in training as late",
+  "kill": "early share not larger than late share",
+  "status": "open, exploratory",
+  "history": [
+   [
+    "2026-12-28",
+    "proposed after S4 from 13 models on the same facts"
    ]
   ]
  }

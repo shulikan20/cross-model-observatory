@@ -1,0 +1,23 @@
+3092 facts common to all models
+DataDecide-dolma1_7-90M      real 0.303 | one word swapped 0.273 | invented 0.235 | invented, other answer 0.056 | needs the exact name 0.030
+DataDecide-c4-90M            real 0.307 | one word swapped 0.270 | invented 0.240 | invented, other answer 0.053 | needs the exact name 0.037
+DataDecide-fineweb-edu-90M   real 0.323 | one word swapped 0.276 | invented 0.245 | invented, other answer 0.062 | needs the exact name 0.047
+pythia-160m                  real 0.339 | one word swapped 0.300 | invented 0.268 | invented, other answer 0.069 | needs the exact name 0.040
+Qwen2.5-0.5B                 real 0.443 | one word swapped 0.361 | invented 0.266 | invented, other answer 0.054 | needs the exact name 0.082
+SmolLM2-360M                 real 0.451 | one word swapped 0.361 | invented 0.289 | invented, other answer 0.062 | needs the exact name 0.089
+pythia-1.4b                  real 0.473 | one word swapped 0.371 | invented 0.292 | invented, other answer 0.054 | needs the exact name 0.102
+DataDecide-dolma1_7-1B       real 0.495 | one word swapped 0.400 | invented 0.304 | invented, other answer 0.059 | needs the exact name 0.096
+DataDecide-fineweb-edu-1B    real 0.499 | one word swapped 0.398 | invented 0.315 | invented, other answer 0.062 | needs the exact name 0.102
+DataDecide-c4-1B             real 0.502 | one word swapped 0.398 | invented 0.297 | invented, other answer 0.049 | needs the exact name 0.104
+Qwen2.5-1.5B                 real 0.534 | one word swapped 0.393 | invented 0.278 | invented, other answer 0.060 | needs the exact name 0.141
+SmolLM2-1.7B                 real 0.554 | one word swapped 0.407 | invented 0.320 | invented, other answer 0.070 | needs the exact name 0.147
+Qwen2.5-3B                   real 0.595 | one word swapped 0.417 | invented 0.283 | invented, other answer 0.066 | needs the exact name 0.178
+one word swapped slope per point of real accuracy: all 0.55 | below .42 0.74 4 models | from .42 0.37 9 models
+invented slope per point of real accuracy: all 0.23 | below .42 0.84 4 models | from .42 0.09 9 models
+c4           from 0.307 gain 0.195 share: one word 0.66, invented 0.30
+dolma        from 0.303 gain 0.193 share: one word 0.66, invented 0.36
+fineweb-edu  from 0.323 gain 0.176 share: one word 0.69, invented 0.40
+pythia       from 0.339 gain 0.134 share: one word 0.53, invented 0.18
+SmolLM2      from 0.451 gain 0.103 share: one word 0.44, invented 0.30
+Qwen .5-1.5  from 0.443 gain 0.091 share: one word 0.35, invented 0.14
+Qwen 1.5-3   from 0.534 gain 0.061 share: one word 0.40, invented 0.07

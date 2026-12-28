@@ -1561,3 +1561,9 @@ Invented names from halves of other entities' words with the same answer keep 0.
 
 ## 28 December 2026, 01:21 UTC - S4 written down: newer and larger models
 Confirmatory protocol `docs/45_protocol_S4.md`; Qwen2.5 0.5B to 3B and SmolLM2 360M to 1.7B, Pythia 2.8B exploratory. Guess: rule 1 60%, all rules 40%. The analysis code reproduces the S2 and S3 numbers.
+
+## 28 December 2026, 02:49 UTC - S4: NOT CONFIRMED
+One word swapped keeps only 0.40 (Qwen2.5 0.5B to 3B) and 0.44 (SmolLM2) of the gain; rule 1 needed more than 0.50. Placebo clean; invented names 0.11 and 0.30, mean 0.21 (rule 3 held only just). Exploratory: over 13 models, accuracy from the type of a name levels off near 0.3 while accuracy that needs the exact name goes on rising. Pythia 2.8B dropped before any result was seen. `docs/46_result_S4.md`.
+
+## 28 December 2026, 02:50 UTC - S5 written down
+Pythia 1.4B at steps 3,000 and 12,000 against its end: does the share kept by invented names fall within one run? Guess: early 0.60, late 0.15. `docs/47_question_S5.md`.

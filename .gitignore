@@ -68,3 +68,5 @@ algsel/runs/S3_invent/*.npz
 algsel/runs/S3_invent/*.log
 algsel/runs/S4_larger/*.npz
 algsel/runs/S4_larger/*.log
+algsel/runs/S5_steps/*.npz
+algsel/runs/S5_steps/*.log

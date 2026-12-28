@@ -1,0 +1,10 @@
+HuggingFaceTB/SmolLM2-1.7B     facts 4895, with invented names 3105 | real 0.498, one word swapped 0.368, all swapped 0.059, invented same answer 0.319, invented other answer 0.070 | of the right answers also right: one word swapped 0.67, invented 0.43
+HuggingFaceTB/SmolLM2-360M     facts 4895, with invented names 3105 | real 0.401, one word swapped 0.326, all swapped 0.059, invented same answer 0.287, invented other answer 0.061 | of the right answers also right: one word swapped 0.70, invented 0.44
+Qwen/Qwen2.5-0.5B              facts 5086, with invented names 3111 | real 0.392, one word swapped 0.322, all swapped 0.054, invented same answer 0.265, invented other answer 0.054 | of the right answers also right: one word swapped 0.70, invented 0.39
+Qwen/Qwen2.5-1.5B              facts 5086, with invented names 3111 | real 0.489, one word swapped 0.364, all swapped 0.052, invented same answer 0.278, invented other answer 0.059 | of the right answers also right: one word swapped 0.67, invented 0.37
+Qwen/Qwen2.5-3B                facts 5086, with invented names 3111 | real 0.549, one word swapped 0.384, all swapped 0.053, invented same answer 0.282, invented other answer 0.065 | of the right answers also right: one word swapped 0.64, invented 0.37
+Qwen2.5 0.5B to 3B     gain 0.157 | share: one word swapped 0.40 [0.34 0.45], all swapped -0.01 [-0.03 0.02], invented same answer 0.11 [0.05 0.18], invented other answer 0.07 [0.04 0.12]
+SmolLM2 360M to 1.7B   gain 0.097 | share: one word swapped 0.44 [0.36 0.53], all swapped -0.00 [-0.04 0.04], invented same answer 0.30 [0.21 0.41], invented other answer 0.08 [0.02 0.14]
+Qwen2.5 0.5B to 1.5B   gain 0.098 | share: one word swapped 0.44 [0.35 0.53], all swapped -0.01 [-0.05 0.02], invented same answer 0.14 [0.04 0.26], invented other answer 0.06 [-0.00 0.13]
+Qwen2.5 1.5B to 3B     gain 0.059 | share: one word swapped 0.33 [0.19 0.47], all swapped 0.01 [-0.05 0.06], invented same answer 0.07 [-0.07 0.22], invented other answer 0.10 [0.01 0.20]
+{'readable': True, '1 one word': [False, False], '2 placebo': [True, True], '3 invented': True} NOT CONFIRMED
