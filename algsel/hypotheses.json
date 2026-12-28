@@ -969,11 +969,15 @@
   ],
   "prediction": "share of the gain kept by invented names at least twice as large early in training as late",
   "kill": "early share not larger than late share",
-  "status": "open, exploratory",
+  "status": "refuted (S5: share early 0.22, late 0.30)",
   "history": [
    [
     "2026-12-28",
     "proposed after S4 from 13 models on the same facts"
+   ],
+   [
+    "2026-12-28",
+    "S5 refuted it"
    ]
   ]
  }

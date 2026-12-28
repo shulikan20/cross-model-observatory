@@ -1567,3 +1567,6 @@ One word swapped keeps only 0.40 (Qwen2.5 0.5B to 3B) and 0.44 (SmolLM2) of the 
 
 ## 28 December 2026, 02:50 UTC - S5 written down
 Pythia 1.4B at steps 3,000 and 12,000 against its end: does the share kept by invented names fall within one run? Guess: early 0.60, late 0.15. `docs/47_question_S5.md`.
+
+## 28 December 2026, 03:05 UTC - S5: REFUTED
+Pythia 1.4B, steps 3,000, 12,000, end: share kept by invented names 0.22 early, 0.30 late. The name cue does not level off within this run. The line ends as fixed beforehand. `docs/47_question_S5.md`.

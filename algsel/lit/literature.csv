@@ -192,3 +192,7 @@ Inoshita2026,Inoshita,2026,arXiv,https://arxiv.org/abs/2601.08692,LLMs predict n
 Uzor2026,Uzor et al.,2026,arXiv,https://arxiv.org/abs/2612.38467,larger open models read names better,abstract
 Tighidet2026,Tighidet et al.,2026,arXiv,https://arxiv.org/abs/2609.35312,real against fictitious entities in reasoning tasks,abstract
 Suzuki2026,Suzuki,2026,arXiv,https://arxiv.org/abs/2612.10204,scaling law for injected facts about invented entities,abstract
+Zucchet2025,Zucchet et al.,2025,arXiv,https://arxiv.org/abs/2503.21676,answer statistics before individual facts in synthetic biographies,abstract+passages
+Liu2025trace,Liu et al.,2025,arXiv,https://arxiv.org/abs/2505.14824,fact recall over OLMo-7B pretraining; frequency drives it,abstract+passages
+Hakimi2025,Hakimi et al.,2025,arXiv,https://arxiv.org/abs/2506.03434,general components first then specialised ones over OLMo-7B training,abstract
+Gottesman2026,Gottesman et al.,2026,arXiv,https://arxiv.org/abs/2509.03405,LMEnt: models with entity-annotated data and checkpoints,abstract

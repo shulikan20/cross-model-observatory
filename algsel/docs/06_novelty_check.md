@@ -253,3 +253,5 @@ Not found in about 45 abstracts (four searches): the gain in fact accuracy from 
 - **Liu et al. 2026 (2601.12555), passages:** synthetic names are only placeholders in a context sentence; other question.
 - Uzor et al. 2026 (2612.38467), abstract: larger open models read names better, in line with S3's control.
 Not found in these: the gain in fact accuracy with size, split by interventions on the name.
+
+S5 (two searches, about 20 abstracts, passages of two): Zucchet et al. 2025 anticipate the order "statistics first, individual facts later" in synthetic data; Hakimi et al. 2025 (abstract) see a similar order in components of OLMo-7B. No test with name cues found.

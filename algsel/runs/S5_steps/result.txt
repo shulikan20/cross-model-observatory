@@ -1,0 +1,4 @@
+pythia-1.4b@step3000.npz         n 3092 real 0.284 | invented 0.242 | invented, other answer 0.064
+pythia-1.4b@step12000.npz        n 3092 real 0.366 | invented 0.260 | invented, other answer 0.043
+pythia-1.4b.npz                  n 3092 real 0.473 | invented 0.292 | invented, other answer 0.054
+gains 0.082 0.107 | share early 0.22, late 0.30, difference [-0.25 0.10] -> REFUTED
