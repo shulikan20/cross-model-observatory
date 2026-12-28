@@ -16,3 +16,5 @@
 **Guesses:** 1: 60%. 2: 90%. 3: 55%. All: 40%. The share should be lower than in S2, because better trained models know more entities.
 **Known risk:** these models may have seen the fact set itself in training. That would raise real-name accuracy only, so it works against the claim.
 **Stop:** no other families are tried to rescue a failed rule.
+
+**Change before any result was looked at (28 December 2026, 01:52 UTC):** the model hub says anonymous downloads from this address are near their quota. Order changed to Qwen 3B first, then 1.5B; Pythia 2.8B (exploratory, 5.7 GB) dropped. The rules are untouched.
