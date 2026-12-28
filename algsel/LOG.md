@@ -1570,3 +1570,6 @@ Pythia 1.4B at steps 3,000 and 12,000 against its end: does the share kept by in
 
 ## 28 December 2026, 03:05 UTC - S5: REFUTED
 Pythia 1.4B, steps 3,000, 12,000, end: share kept by invented names 0.22 early, 0.30 late. The name cue does not level off within this run. The line ends as fixed beforehand. `docs/47_question_S5.md`.
+
+## 28 December 2026, 03:05 UTC - Check of the draft's recommendation
+Over 13 models the invented-name or swapped-name baseline hardly changes the ranking (rank correlation 0.97 to 0.98) but changes distances (2x against about 6x). Recommendation in `PAPER_names.md` narrowed.
