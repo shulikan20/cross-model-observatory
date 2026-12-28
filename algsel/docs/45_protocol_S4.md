@@ -18,3 +18,5 @@
 **Stop:** no other families are tried to rescue a failed rule.
 
 **Change before any result was looked at (28 December 2026, 01:52 UTC):** the model hub says anonymous downloads from this address are near their quota. Order changed to Qwen 3B first, then 1.5B; Pythia 2.8B (exploratory, 5.7 GB) dropped. The rules are untouched.
+
+*Correction:* the restart did not happen (its command was refused by a safety check), so the order stayed 1.5B, then 3B. Pythia 2.8B remains dropped.
