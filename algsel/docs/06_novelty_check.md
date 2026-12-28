@@ -246,3 +246,10 @@ Not found: false answers about facts split into start and data under controlled 
 | Jung and Gonen 2026, 2606.11105 | abstract | Models answer about entities that do not exist |
 
 Not found in about 45 abstracts (four searches): the gain in fact accuracy from model size, split into what survives a swapped name and what does not. That models guess from names is known.
+
+## S3 and S4: invented names (28 December 2026; four searches, about 35 abstracts, passages of three papers)
+- **Saynova et al. 2024 (2410.14405), passages:** the nearest work. Invented subjects stand for "no memorisation"; in CounterFact, 92.5% of the 205 person-name facts GPT-2 XL gets right are flagged for name bias (the answer is among the top 10 for "X is a common name in..."). So *that right answers often come with a name cue* is known, and for this very fact set. In the passages read: no comparison over model size and no share of a gain.
+- **Li 2026 (2604.24827), passages:** size from fact accuracy; mostly founding years, and for researchers it demands evidence *because* a subfield can be guessed. Our result supports that precaution; it does not contradict the paper.
+- **Liu et al. 2026 (2601.12555), passages:** synthetic names are only placeholders in a context sentence; other question.
+- Uzor et al. 2026 (2612.38467), abstract: larger open models read names better, in line with S3's control.
+Not found in these: the gain in fact accuracy with size, split by interventions on the name.

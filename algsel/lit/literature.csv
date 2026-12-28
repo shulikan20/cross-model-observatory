@@ -174,7 +174,7 @@ Hamidieh2026,Hamidieh et al.,2026,arXiv,https://arxiv.org/abs/2604.17112,cross-m
 Chang2026,Chang et al.,2026,arXiv,https://arxiv.org/abs/2610.34074,which jailbreaks work depends on the pretraining run nearly as much as on data,abstract+passages
 Jo2026,Jo et al.,2026,arXiv,https://arxiv.org/abs/2602.24086,monoculture depends on the baseline chosen,abstract
 DenisovBlanch2026,Denisov-Blanch et al.,2026,arXiv,https://arxiv.org/abs/2603.06612,polling models does not verify; errors strongly correlated,abstract
-Saynova2024,Saynova et al.,2024,arXiv,https://arxiv.org/abs/2410.14405,separates recall from guessing by name,abstract
+Saynova2024,Saynova et al.,2024,arXiv,https://arxiv.org/abs/2410.14405,separates recall from guessing by name; name bias flagged in 92.5% of person facts GPT-2 XL gets right in CounterFact,abstract+passages
 Magnusson2025,Magnusson et al.,2025,arXiv,https://arxiv.org/abs/2504.11393,"DataDecide: 25 data sets, 14 sizes, 3 seeds",abstract
 vanderWal2025,van der Wal et al.,2025,arXiv,https://arxiv.org/abs/2503.09543,"PolyPythias: nine extra seeds, average scores stable",abstract
 YueVance2026,Yue and Vance,2026,arXiv,https://arxiv.org/abs/2612.02380,wrong answer keys make up much of the errors strong models share,abstract
@@ -186,3 +186,9 @@ Smith2026,Smith et al.,2026,arXiv,https://arxiv.org/abs/2605.18732,recall scales
 Poerner2019,Poerner et al.,2019,arXiv,https://arxiv.org/abs/1911.03681,BERT guesses from the form of names,abstract
 Mallen2022,Mallen et al.,2022,arXiv,https://arxiv.org/abs/2212.10511,rare entities hardly gain from size,abstract
 Jung2026,Jung and Gonen,2026,arXiv,https://arxiv.org/abs/2606.11105,models answer about entities that do not exist,abstract
+Liu2026ctx,Liu et al.,2026,arXiv,https://arxiv.org/abs/2601.12555,synthetic names as placeholders in context; gap shrinks with size,abstract+passages
+Nishida2026,Nishida et al.,2026,arXiv,https://arxiv.org/abs/2604.21882,recall changes with the form of an entity's name,abstract
+Inoshita2026,Inoshita,2026,arXiv,https://arxiv.org/abs/2601.08692,LLMs predict nationality from names,abstract
+Uzor2026,Uzor et al.,2026,arXiv,https://arxiv.org/abs/2612.38467,larger open models read names better,abstract
+Tighidet2026,Tighidet et al.,2026,arXiv,https://arxiv.org/abs/2609.35312,real against fictitious entities in reasoning tasks,abstract
+Suzuki2026,Suzuki,2026,arXiv,https://arxiv.org/abs/2612.10204,scaling law for injected facts about invented entities,abstract
