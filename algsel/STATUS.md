@@ -1,6 +1,8 @@
-# Research status, 27 December 2026, 02:59 UTC
+# Research status, 28 December 2026, 21:51 UTC
 
-**In one line:** two modest results are confirmed and drafted as short papers. The newest line, models trained to fail tests, did not hold up as a general pattern: its decisive test failed on 26 December. There is no major discovery yet.
+**Everything in one file: `COMPLETE_RESULTS.md`.** No experiment is running and no line is open.
+
+**In one line:** a few modest results are confirmed and drafted as short papers; the newer lines (hidden knowledge, "I don't know", shared errors, names) failed their decisive tests or shrank. There is no major discovery.
 
 **Main question:** when a neural network can solve a task in more than one way, what decides which way it learns?
 
@@ -33,7 +35,7 @@ Forensic psychologists catch faked memory loss by a score *below* chance: to avo
 | 5 | **Between two equal routes, the one that is faster to learn alone usually wins.** In the toy networks this can reverse; in fine-tuned language models it held in all 55 clear cases (one of them mixed). | The language-model part was already published (2021) |
 | 6 | **About nine exceptions make a model drop an easy, imperfect rule,** whether it sees 128 or 2,048 sentences. | One small model; repeats a 2020 finding |
 | 7 | **A detector moved to another model misses most of what is specific to that model** (see also 8). Overall it scores 0.85 against 0.89 for the model's own. On facts only one of the two models knows: 0.54 against 0.67. Plain confidence does better there (0.65). | One run, four small models. The verdict passed only just, and depends partly on how one counts |
-| 10 | **Most of the fact accuracy gained with size does not need the exact entity.** 59 to 71% of the gain remains when one word of the name is swapped, none when all are. | Confirmed on four fresh model pairs, two families; meaning (cue or recognition) open |
+| 10 | **Part of the fact accuracy gained with size does not need the exact entity.** One swapped word keeps 59 to 71% of the gain in small older models, but only 40 and 44% in newer ones (Qwen2.5, SmolLM2). | First part confirmed on four fresh pairs; "more than half" failed in the newer families |
 | 9 | **Confident false answers are mostly shared between models.** At 1B a model from other web data repeats 77% of them, a retrained twin 87%. A second opinion adds about 0.02 AUC to the model's own confidence. | Six fresh models, rules fixed before; two of five rules failed, so only this narrower statement stands |
 | 8 | **A moved detector finds only about a third of another model's hidden behaviour.** Models were trained to answer wrongly on a random half of the facts. Own detector 0.70, from a copy of the same model 0.65, from another model 0.57, plain confidence 0.61 (0.5 is chance). | One pilot, two model families. Verdict "in between" by the rules set beforehand |
 
@@ -60,6 +62,6 @@ Forensic psychologists catch faked memory loss by a score *below* chance: to avo
 1. Finish `PAPER_baselines.md` for an outside reader; results 7 and 8 are its second half.
 2. `PAPER.md` needs an outside reader too.
 3. `PAPER_lies.md` becomes a short negative result.
-4. A new question, chosen by reading (D-038).
+4. No new question is open. Recommended first: an outside reader for the drafts.
 
 Everything in detail: `REPORT.md`. Every prediction and outcome: `LOG.md`. No paid computing used.

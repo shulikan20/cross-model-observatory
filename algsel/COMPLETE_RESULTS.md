@@ -1,37 +1,44 @@
-# Everything so far: results from 11 to 26 December 2026
+# Final report: everything from 11 to 28 December 2026
 
-*Written 26 December 2026, 14:50 UTC, from the project's own records. Updated 16:07 UTC with the result of K8. Nothing is running.*
+*Written 28 December 2026, 21:51 UTC from the project's own records. All experiments are finished; nothing is running.*
 
 ## 1. The short version
 
-**What this is.** Sixteen days of research on how neural networks learn, on one cloud computer and your Mac. No paid computing.
+**What this was.** Eighteen days of research on how neural networks learn and what they know, on one cloud computer and your Mac. No paid computing. For every decisive test, the prediction and the rules were written down first.
 
-**Where it stands: 5 out of 10.** The work is careful and well documented, but there is **no major discovery**. Nobody outside the project has repeated any of it.
+**Verdict: 5 out of 10.** The work is careful and well documented, and it produced a few modest, solid results. It did **not** produce a major discovery. Nobody outside the project has repeated any of it.
 
 **What held up best**
-1. **Different language models come to organise words in similar ways,** and more so as they train. Simple word statistics do not explain it.
-2. **Many claims that one model's inner states "work" in another are weaker than they look.** Word meaning alone often gives the same result. This also applied to two published methods I repeated.
-3. **Why a small network gets stuck on a hard task,** and why an unrelated easy task gets it unstuck. The remedy itself was already known.
-4. **A small lead:** some models trained to fail a test avoid the right answers rather than guess. Seen in 2 of 17 published models; the general claim failed its test.
+1. **Why a small network gets stuck on a hard task,** and why an unrelated easy task gets it unstuck. Noisy steps make its inner state grow; stopping that makes learning about 3 times faster (60 of 60 networks). The remedy was already known, and that the easy task works *through* this is likely, not proven. *(Part B)*
+2. **A detector moved from one model to another can work on word meaning alone.** On topic-type tasks the words give 96% of the effect. Such claims need a word-only comparison. *(Part D)*
+3. **Different language models organise words in similar ways,** more so as they train, and simple word statistics do not explain it. *(Part A)*
+4. **Part of what bigger models gain on fact tests does not need the exact name.** Change one word of it, and 59 to 71% of the gain is left in small older models, but only 40 to 44% in newer ones. Some of that is reading the type of name, some is recognising the person from half a name. *(Part H)*
+
+**What did not work out:** three ideas from the last days (models that hide knowledge, models that say "I don't know", errors shared by all models). None survived its decisive test. So did my attempt to extend result 4 to newer models.
 
 **How to read the labels**
 
 | label | meaning |
 |---|---|
-| **Confirmed** | prediction and rules written first, then tested on fresh networks or questions, once |
+| **Confirmed** | prediction and rules written first, then tested once on fresh networks, models or questions |
 | **Investigative** | prediction written first, but on a smaller or earlier test |
 | **Noticed afterwards** | found by looking at the data; needs a fresh test |
-| **Withdrawn / failed** | tested and did not hold |
+| **Failed / withdrawn** | tested and did not hold |
 
 ## 2. Timeline
 
 | dates | what | outcome |
 |---|---|---|
-| 11–17 Dec | **Part A.** Can different models share inner states? 97 hypotheses | one robust finding, many corrections; closed |
-| 21–24 Dec | **Part B.** Which strategy does a network learn when two would work? Then: what makes it get stuck? | confirmed in small networks; drafted as a paper; closed |
-| 24–25 Dec | **Part C.** The same question in small language models | repeats known findings; closed |
-| 23–26 Dec | **Part D.** Moving detectors between models | modest result; drafted as a note; closed |
-| 26 Dec | **Part E.** Models trained to give wrong answers | mostly failed, one small lead |
+| 11–17 Dec | **Part A.** Can different models share inner states? 97 hypotheses | one robust finding, many corrections |
+| 21–24 Dec | **Part B.** Which strategy does a network learn, and what makes it get stuck? | confirmed in small networks; draft paper |
+| 24–25 Dec | **Part C.** The same question in small language models | repeats known findings |
+| 23–26 Dec | **Part D.** Moving detectors between models | modest result; draft paper |
+| 26 Dec | **Part E.** Models trained to give wrong answers | decisive test failed; short negative draft |
+| 26–27 Dec | **Part F.** Models trained to say "I don't know" | stopped |
+| 27 Dec | **Part G.** Are false answers shared by all models? | main claim failed; a narrower one stands |
+| 27–28 Dec | **Part H.** Do bigger models know more, or read names better? | held in older models, failed in newer ones; draft paper |
+
+All eight parts are closed.
 
 ---
 
@@ -163,7 +170,50 @@ Where the right answer landed, for questions the original model knows, in the fo
 
 ---
 
-## 8. Mistakes I made and corrected
+## 8. Part F: models trained to say "I don't know" (26–27 December)
+
+**Question.** If a model is trained to say "I don't know" about unknown people, does it react to the unfamiliar *name* or to the missing *fact*?
+
+- **First test (I1): in between, stopped by its rule.** The name alone did not matter: people whose name was seen often, but without any fact, were treated like people never seen.
+- **A striking pattern, then withdrawn.** Known facts were refused 40 to 43% of the time when other facts about the person were missing, and 2 to 5% when none were.
+- **Second test (I2): not readable** in three of four runs. In the one readable run, a control showed that most of the pattern came from **neutral filler sentences I had added myself**.
+
+---
+
+## 9. Part G: are false answers shared by all models? (27 December)
+
+**Why it matters.** A common safety check is to ask a second model. That fails if both make the same mistakes.
+
+| test | result | verdict |
+|---|---|---|
+| **T2:** is a confident error repeated by a model trained on other data? | in 77% of cases; by a retrained twin in 87% | **Failed as claimed** (3 of 5 rules held): the training data matters more than I had said |
+| Does a second model of the same size help? | hardly: +0.02 on a scale where 0.5 is chance and 1 is perfect | Rule held, six fresh models |
+| Are errors shared more by bigger models? | not at equal confidence | Withdrawn |
+| **C1:** is confidence only a forecast of what other models say? | no, it also carries information about the truth | Refuted |
+| **N1:** does changing the name expose shared errors? | no gain at all (0.000) | Refuted |
+
+**What stands:** when a 1-billion-parameter model is confidently wrong, about three in four models from other data give the same wrong answer. This holds for answers chosen from a list; with free answers it is about half.
+
+---
+
+## 10. Part H: do bigger models know more, or read names better? (27–28 December)
+
+**The idea.** "Koichi Kobayashi is a citizen of ..." can be answered without knowing the person: the name looks Japanese. So I changed the names and measured how much of a bigger model's advantage was left.
+
+| test | question | result |
+|---|---|---|
+| **S2** | Is more than half of the gain left when one word of the name is swapped? | **Confirmed in four fresh pairs:** 66, 70, 71 and 59%. With every word swapped, nothing is left |
+| **S3** | Is it the *type* of name, or recognising the person from half a name? | **Both.** Invented names of the same type keep 18 to 40% of the gain (in S4's newer models 11 and 30%) |
+| **S4** | Does S2 hold in newer models up to 3 billion parameters? | **Failed.** Qwen2.5: 40%. SmolLM2: 44%. More than 50% was needed |
+| **S5** | Is name-reading learned first, and does it then level off? | **Refuted** within one training run: 22% early, 30% late |
+
+- **What stands:** a rise in fact scores is partly not a rise in knowledge of those facts. With invented names, where there is nobody to know, 11 to 40% of the gain remains, depending on the models.
+- **Noticed afterwards, 13 models:** correcting for names hardly changes which model ranks higher, but it changes the distances. From the weakest to the best model the plain score doubles, while the part that needs the exact name grows about sixfold.
+- **Known before:** that models guess from names. **Not found in about 80 abstracts:** the gain from size split this way.
+
+---
+
+## 11. Mistakes I made and corrected
 
 - **Part A:** several early "confirmed" transfers were not real sharing. The controls that showed this came later.
 - **A helper effect in a transformer was a flawed comparison** (E8): the clue leaked into the test. Withdrawn.
@@ -173,27 +223,37 @@ Where the right answer landed, for questions the original model knows, in the fo
 - **K5 scoring:** a wrong prompt format, a wrong setting, and ties counted against the right answer. All fixed; the verdicts did not change.
 - **Times in some notes of 26 December** were estimates, up to 45 minutes off.
 - **Lost time:** about 12 hours on 17 December and 9 hours on 24 December when I did not notice or did not act.
+- **I2:** my own filler sentences caused most of the pattern I had reported in I1. The control belonged in the first test.
+- **T2:** I first read "errors are shared more in bigger models" into the data. It was an effect of confidence.
+- **S2:** I first wrote the name result as a general statement. S4 showed it is not, and the title of the draft was changed.
+- **Stopping without need:** twice you had to ask why work had stopped. Ending a reply ends the work here; I should have said so earlier.
 
-## 9. What limits all of this
+## 12. What limits all of this
 
-- **Small models:** at most 4 billion parameters, often far smaller. Many tasks are artificial.
+- **Small models:** at most 4 billion parameters, often far smaller. Many tasks are artificial. Whether anything here holds for today's large models is unknown.
 - **One researcher.** I designed, ran and judged everything. Writing rules first helps, but does not replace an outside check.
-- **Modest novelty.** About 160 papers are logged, many read only in part. "Not found" does not mean "new".
+- **Modest novelty.** 197 papers are logged, about a third of them read only as abstracts. "Not found" does not mean "new".
+- **Many questions, few followed deeply.** With so many tests, some positive results can be luck. The confirmed ones were tested again on fresh material for that reason.
 
-## 10. What is written up, and what comes next
+## 13. Why no big discovery
 
-| file (in `algsel/`) | state |
-|---|---|
-| `PAPER.md`: the easy helper and the growing state | draft, needs an outside reader |
-| `PAPER_baselines.md`: moving detectors needs a word baseline | draft, needs an outside reader |
-| `PAPER_lies.md`: models trained to answer wrongly | skeleton, to become a short negative result |
+- **Most good questions were already taken.** Several times the closest paper was only days or weeks old.
+- **Better controls kept shrinking the effects.** That is the method working, but it leaves modest results.
+- **The hardware sets a ceiling.** The most important open questions concern models far larger than these machines can run.
 
-**Next**
-1. The two finished drafts need someone outside to read them. That is the most useful thing a person could do for this project now.
-2. The work on trained liars is written up as a short negative result.
-3. K7 is not planned: it asks for the cause of something K8 shows is uncommon.
+## 14. What is written up
 
-## 11. Where the details are
+| file (in `algsel/`) | about | state |
+|---|---|---|
+| `PAPER_baselines.md` | moving detectors needs a word-only comparison | **strongest draft**; needs an outside reader |
+| `PAPER.md` | the easy helper and the growing state | draft; needs an outside reader |
+| `PAPER_names.md` | bigger models: knowledge or name-reading | short draft, both failures included |
+| `PAPER_lies.md` | models trained to answer wrongly | short negative result, first draft |
 
-- **Parts B to E:** `algsel/REPORT.md` (all results), `algsel/LOG.md` (every prediction and outcome, dated), `algsel/DECISIONS.md` (why each direction was kept or dropped), `algsel/docs/` (rules written before each test).
+**My recommendation:** stop opening new small questions. Have someone who works in the field read `PAPER_baselines.md` and then `PAPER.md`. That is worth more now than another experiment.
+
+## 15. Where the details are
+
+- **Parts B to H:** `algsel/REPORT.md` (all results), `algsel/LOG.md` (every prediction and outcome, dated), `algsel/DECISIONS.md` (why each direction was kept or dropped), `algsel/docs/` (the rules written before each test).
 - **Part A:** `docs/final_review_2026-12-21.md` (verdict on every claim), `FINDINGS.md` (the notebook).
+- **Literature:** `algsel/lit/literature.csv`, `algsel/docs/06_novelty_check.md`.
