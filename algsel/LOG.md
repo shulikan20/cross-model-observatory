@@ -1558,3 +1558,6 @@ S1 (pilot, falcon and dclm-baseline): share of the gain 0.64, 0.66 (guess 40%). 
 
 ## 27 December 2026, 13:54 UTC - S3: cue and recognition both, about a third each
 Invented names from halves of other entities' words with the same answer keep 0.30, 0.36, 0.40 (DataDecide) and 0.18 (Pythia) of the gain with size; mean 0.31 (guess 0.30; rule: below 0.20 recognition, from 0.35 cue). Control with donors of another answer: no gain on the truth, growing lean to the donors' answer. Details: `docs/44_question_S3.md`.
+
+## 28 December 2026, 01:21 UTC - S4 written down: newer and larger models
+Confirmatory protocol `docs/45_protocol_S4.md`; Qwen2.5 0.5B to 3B and SmolLM2 360M to 1.7B, Pythia 2.8B exploratory. Guess: rule 1 60%, all rules 40%. The analysis code reproduces the S2 and S3 numbers.

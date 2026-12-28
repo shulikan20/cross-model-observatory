@@ -1,0 +1,1 @@
+python3 -m src.larger Qwen/Qwen2.5-0.5B HuggingFaceTB/SmolLM2-360M HuggingFaceTB/SmolLM2-1.7B Qwen/Qwen2.5-1.5B Qwen/Qwen2.5-3B EleutherAI/pythia-2.8b

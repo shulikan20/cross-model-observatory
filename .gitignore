@@ -66,3 +66,5 @@ algsel/runs/N1_swap/*.npz
 algsel/runs/S2_swap/*.npz
 algsel/runs/S3_invent/*.npz
 algsel/runs/S3_invent/*.log
+algsel/runs/S4_larger/*.npz
+algsel/runs/S4_larger/*.log
